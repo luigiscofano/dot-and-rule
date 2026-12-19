@@ -199,3 +199,7 @@ header + main > h1 { margin-top:16px; }
 .ring-targets { display:flex; flex-wrap:wrap; gap:.4rem; justify-content:center; font:.9rem var(--mono); }
 .ring-targets span { background:var(--wash); border-radius:1rem; padding:.35rem .65rem; }
 .ring-targets .matching { text-decoration:line-through; }
+
+#install-panel { width:min(calc(100% - 32px),990px); margin:0 auto 1rem; color:var(--fade); font-size:.82rem; }
+#install-panel button { min-height:44px; text-decoration:underline; text-underline-offset:.2em; }
+#install-panel p { margin:0; max-width:46em; }

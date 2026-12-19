@@ -1,0 +1,37 @@
+// Gerado por tools/build-offline.mjs.
+self.DOT_AND_RULE_ASSETS = {
+  "version": "deec1cf18ab961cc",
+  "entries": [
+    "./",
+    "./assets/icon-180.png",
+    "./assets/icon-192.png",
+    "./assets/icon-512.png",
+    "./assets/icon-maskable-512.png",
+    "./assets/icon.svg",
+    "./index.html",
+    "./manifest.webmanifest",
+    "./src/app/boards.mjs",
+    "./src/app/campaign.mjs",
+    "./src/app/install.mjs",
+    "./src/app/main.mjs",
+    "./src/app/session.mjs",
+    "./src/app/strings.mjs",
+    "./src/app/style.css",
+    "./src/logic/covers.mjs",
+    "./src/logic/deductions.mjs",
+    "./src/logic/generate.mjs",
+    "./src/logic/inflow.mjs",
+    "./src/logic/paired-routes.mjs",
+    "./src/logic/pattern-grids.mjs",
+    "./src/logic/placement.mjs",
+    "./src/logic/prints.mjs",
+    "./src/logic/rigid-line.mjs",
+    "./src/logic/rings.mjs",
+    "./src/logic/rotation-prints.mjs",
+    "./src/logic/search.mjs",
+    "./src/logic/split-vote.mjs",
+    "./src/logic/tandem.mjs",
+    "./src/logic/trails.mjs",
+    "./sw.js"
+  ]
+};
