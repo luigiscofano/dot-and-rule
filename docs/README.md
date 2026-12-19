@@ -1,5 +1,7 @@
 # Documentation
 
+[Play on mobile](https://dot-and-rule.luigiscofano.chatgpt.site) · [Play on desktop](https://dot-and-rule.luigiscofano.chatgpt.site) · [Installation and offline play](engenharia/pwa.md)
+
 [Project home](../README.md) · [Original reference](referencia/LEIA-ME.md)
 
 ## Regression baseline

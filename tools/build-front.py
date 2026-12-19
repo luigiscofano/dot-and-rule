@@ -17,6 +17,14 @@ UI=[
  ('Juega en local','Colección editorial de lógica visual, deducción y reconocimiento de patrones.', 'Ejecuta el comando desde un clon y abre la dirección local. En Windows, usa `py` en lugar de `python3`. Puedes comenzar sin cuenta, configuración ni datos personales.', 'El repositorio no está desplegado públicamente.', 'Guías y verificación','Colección de juegos','Libros','Capturas reales','Diagrama independiente de práctica','Código','Interfaz, idiomas, instalación y temas'),
  ('Jouez en local','Collection éditoriale de logique visuelle, de déduction et de reconnaissance de motifs.', 'Exécutez la commande depuis une copie du dépôt et ouvrez l’adresse locale. Sous Windows, utilisez `py` au lieu de `python3`. Jouez sans compte, configuration ni données personnelles.', 'Le dépôt n’est pas déployé publiquement.', 'Guides et vérification','Collection de jeux','Livres','Captures réelles','Diagramme indépendant d’entraînement','Code','Interface, langues, installation et thèmes'),
 ]
+# O mesmo jogo responde a toque, mouse e teclado; os dois atalhos abrem a mesma edição.
+PLAY_URL='https://dot-and-rule.luigiscofano.chatgpt.site'
+PLAY=[
+    ("Play on mobile", "Play on desktop", "Private game preview. Sign in to ChatGPT with the owner account.", "On iPhone, open in Safari; to install, tap Share → Add to Home Screen."),
+    ("Jogar no celular", "Jogar no computador", "Prévia privada. Entre no ChatGPT com a conta proprietária.", "No iPhone, abra no Safari; para instalar, toque em Compartilhar → Adicionar à Tela de Início."),
+    ("Jugar en el móvil", "Jugar en el ordenador", "Vista previa privada. Inicia sesión en ChatGPT con la cuenta propietaria.", "En iPhone, abre Safari; para instalar, pulsa Compartir → Añadir a pantalla de inicio."),
+    ("Jouer sur mobile", "Jouer sur ordinateur", "Aperçu privé. Connectez-vous à ChatGPT avec le compte propriétaire.", "Sur iPhone, ouvrez Safari ; pour installer, touchez Partager → Sur l’écran d’accueil."),
+]
 DETAILS=[
  ['The approved reference contains 145 boards. The current application connects 29 rule engines to ten campaign boards per game and three seeded random settings. A campaign board can be playable and still be a difficulty candidate.', 'Save data stays in the browser. From localhost or HTTPS, use the browser installation command where available; in iOS Safari use Share → Add to Home Screen. The first complete visit is required before offline use.', 'English is the default; Brazilian Portuguese, Spanish and French are available. The wordmark and game names do not change. Light and dark themes use separate palettes. Navigation and labels do not depend on language or colour.'],
  ['A referência aprovada contém 145 tabuleiros. A aplicação conecta 29 motores a dez tabuleiros de campanha por jogo e três faixas aleatórias com semente. Um tabuleiro pode ser jogável e ainda estar em avaliação de dificuldade.', 'O progresso fica no navegador. Em localhost ou HTTPS, use o comando de instalação onde disponível; no Safari para iPhone, Compartilhar → Adicionar à Tela de Início. É preciso concluir a primeira visita para jogar offline.', 'Inglês é o padrão; também há português brasileiro, espanhol e francês. A assinatura e os nomes dos jogos são invariáveis. Os temas claro e escuro têm paletas distintas. A navegação e os rótulos não dependem de um idioma ou de cor.'],
@@ -51,7 +59,10 @@ def covers(books):
 
 def rendering(records,books,i):
     ui=UI[i];labels=edition.LABELS[i]
+    mobile, desktop, access, install=PLAY[i]
     result=[
+        f'**[{mobile}]({PLAY_URL})** · **[{desktop}]({PLAY_URL})**','',
+        access+' '+install,'',
         '<p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>','',
         ' · '.join(f'[{each[0]}]({name})' for each,name in zip(edition.LABELS,ROOT_NAMES)),'',
         '# Dot & Rule.','',ui[1]+' **Luigi Scofano de Araujo.**','',
