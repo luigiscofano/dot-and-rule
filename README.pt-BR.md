@@ -933,7 +933,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 
 **Símbolos e pistas:** As duas inclinações de traço são as opções da casa; os números dos vértices contam pontas que os tocam.
 
-**Controles:** Acione a mesma casa para alternar: descendente, ascendente e vazio. Escolha um símbolo antes apenas para aplicá-lo direto na próxima casa. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+**Controles:** Acione a mesma casa para alternar: descendente, ascendente e vazio. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 **Primeira abordagem:** Um vértice com zero elimina toda diagonal que o tocaria. Confira as duas pontas de cada novo traço.
 
