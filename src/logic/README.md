@@ -122,3 +122,9 @@ Os geradores de reflexão e impressão aceitam configuração opcional
 para fases fixas intermediárias; chamadas com semente e faixa, usadas
 no modo aleatório, não mudam. Consulte os
 [sinais de dificuldade](../../docs/engenharia/dificuldade.md).
+
+Para as fases fixas de Beacon Run, Skip Turn e Reverse, `generateTrail`
+pode receber dimensões e comprimento de rota explícitos. Essas opções não
+participam de nova partida aleatória; tanto campanhas quanto aleatórios
+passam pela mesma prova de solução única. Veja a
+[calibração das rotas](../../docs/engenharia/dificuldade.md#segunda-calibração-beacon-run-skip-turn-e-reverse).

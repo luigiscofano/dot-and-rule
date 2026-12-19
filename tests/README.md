@@ -58,3 +58,7 @@ para limites de interpretação.
 Os perfis combinados da primeira calibração verificam ordem, dez
 tabuleiros distintos, âncoras nas posições aprovadas e preservação
 das partidas que não passaram por revisão.
+
+A regressão de rotas verifica a unicidade de todas as fases de Beacon Run,
+Skip Turn e Reverse, preserva suas quinze âncoras e testa a ordem da
+[progressão calibrada](../docs/engenharia/dificuldade.md#segunda-calibração-beacon-run-skip-turn-e-reverse).

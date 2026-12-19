@@ -90,12 +90,12 @@ function boardPath(id,l,random,minMoves,accept=()=>true,cap=2500){
   return visit();
 }
 
-function makeBeacon(rank,random){
-  const w=[4,5,6][rank],h=rank===0?4+random(2):[4,5,6][rank], end=w*h-1;
+function makeBeacon(rank,random,options={}){
+  const w=options.width??[4,5,6][rank],h=options.height??(rank===0?4+random(2):[4,5,6][rank]), end=w*h-1;
   const c={};
   const l={w,h,c};
-  const maxLength=[11,17,23][rank];
-  const target=boardPath('05',l,random,[6,9,12][rank],p=>p.length<=maxLength,700);
+  const maxLength=(options.steps??([11,17,23][rank]-1))+1;
+  const target=boardPath('05',l,random,options.steps??[6,9,12][rank],p=>p.length<=maxLength,options.steps?3500:700);
   if(!target) return null;
   const off=shuffle(range(end).filter(i=>!target.includes(i)),random);
   for(const i of off){
@@ -109,8 +109,8 @@ function makeBeacon(rank,random){
   return null;
 }
 
-function makeSkip(rank,random){
-  const w=[5,6,7][rank], length=[5,8,12][rank]+random(3),
+function makeSkip(rank,random,options={}){
+  const w=options.width??[5,6,7][rank], length=options.steps??([5,8,12][rank]+random(3)),
     start=random(w*w), l={w,start,end:-1,stars:[]};
   const witness=[start];
   while(witness.length<=length){
@@ -128,11 +128,33 @@ function makeSkip(rank,random){
   return null;
 }
 
-function makeReverse(rank,random){
-  const w=[4,5,7][rank],l={w,v:range(w*w).map(()=>random(2))};
+function makeReverse(rank,random,options={}){
+  const w=options.width??[4,5,7][rank],l={w,v:range(w*w).map(()=>random(2))};
   const increments=shuffle([...range(w-1).map(()=>1),...range(w-1).map(()=>w)],random);
   const target=[0];
   for(const n of increments) target.push(target.at(-1)+n);
+  if(options.steps!==undefined){
+    // Monte a rota primeiro sem cores; em seguida codifique suas curvas na tinta.
+    // As cores restantes conservam as bifurcações, verificadas pelo solucionador.
+    target.length=1;
+    const end=w*w-1;
+    let nodes=0;
+    function walk(){
+      if(++nodes>2500) return false;
+      const left=options.steps-target.length+1, pos=target.at(-1);
+      if(pos===end) return left===0;
+      if(left<2*(w-1)-row(pos,w)-col(pos,w)) return false;
+      for(const cell of shuffle(around(pos,w,w),random)){
+        if(target.includes(cell)) continue;
+        target.push(cell);
+        if(walk()) return true;
+        target.pop();
+      }
+      return false;
+    }
+    if(!walk()) return null;
+    increments.splice(0,increments.length,...target.slice(1).map((cell,i)=>cell-target[i]));
+  }
   const turns=increments.slice(1).filter((n,i)=>n!==increments[i]).length;
   if(turns<[1,2,4][rank]) return null;
   for(let i=1;i<target.length-1;i++){
@@ -145,12 +167,12 @@ function makeReverse(rank,random){
   return null;
 }
 
-export function generateTrail(id,seed,difficulty){
+export function generateTrail(id,seed,difficulty,options){
   const setup={'05':makeBeacon,'11':makeSkip,'18':makeReverse}[id];
   if(!setup) throw new RangeError('Unknown trail');
   const rank=difficultyIndex(difficulty),random=seeded(seed);
   for(let trial=0;trial<180;trial++){
-    const result=setup(rank,random);
+    const result=setup(rank,random,options);
     if(result) return result;
   }
   throw new Error('No validated trail for this seed');
