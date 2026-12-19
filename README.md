@@ -880,7 +880,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 
 **Rules and goal:** Pair each filled dot with an open circle. Each link must have a diamond at its exact midpoint. Use each diamond once. Links may cross.
 
-**Symbols and clues:** Filled dots and hollow circles are endpoints; diamonds are required midpoints, not waypoints.
+**Symbols and clues:** Filled dots and hollow circles are endpoints; diamonds are required midpoints, not waypoints. When a midpoint shares a square with an endpoint, a larger outlined diamond surrounds the dot or circle without covering it. A dashed outline marks a used midpoint.
 
 **Controls:** Select either endpoint and then one of the opposite kind. The link can run at any angle. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 

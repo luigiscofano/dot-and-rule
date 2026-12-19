@@ -880,7 +880,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 
 **Reglas y objetivo:** Une cada punto lleno con un círculo vacío. Cada conexión debe tener un rombo en su punto medio exacto. Usa cada rombo una vez. Las líneas pueden cruzarse.
 
-**Símbolos y pistas:** Los puntos llenos y los círculos vacíos son extremos; los rombos son puntos medios obligatorios, no paradas.
+**Símbolos y pistas:** Los puntos llenos y los círculos vacíos son extremos; los rombos son puntos medios obligatorios, no paradas. Cuando un punto medio comparte casilla con un extremo, un rombo más grande rodea el punto o el círculo sin taparlo. El contorno discontinuo indica un punto medio usado.
 
 **Controles:** Selecciona un extremo y luego otro del tipo opuesto. La conexión puede tener cualquier inclinación. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 

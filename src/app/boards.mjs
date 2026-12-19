@@ -212,7 +212,10 @@ function patternGrid(id,l,s,t,done){
 
 function pathBoard(id,l,s,t,done){
   const {w,h=w}=l, {dots,shapes}=s.board;
-  const rigid=id==='04', stride=id==='23';
+  const rigid=id==='04', stride=id==='23', halfway=id==='24';
+  // Há pistas no centro de uma casa que também é extremidade de outra ligação.
+  const sharedCenters=new Set(halfway?l.c.filter(([x,y])=>x%2===0&&y%2===0)
+    .map(([x,y])=>x/2+y/2*w).filter(i=>l.solid.includes(i)||l.hollow.includes(i)):[]);
   const pairs=rigid?dots.flatMap(i=>dots.filter(j=>j%w===i%w+1).map(j=>[i,j])):
     stride?dots.map((x,i)=>[(i===0?l.start:dots[i-1]),x]):Object.entries(shapes).map(([a,b])=>[+a,b]);
   const inPath=new Set(pairs.flat()), last=stride?(dots.at(-1)??l.start):-1;
@@ -221,7 +224,7 @@ function pathBoard(id,l,s,t,done){
     const hollow=(stride&&i===l.start)||(!stride&&!rigid&&l.hollow.includes(i));
     const blocked=rigid&&l.blocks.includes(i), crossedOut=rigid&&!blocked&&s.board.notes.includes(i);
     const classes=(blocked?'striped':marked||hollow?'printed-pin':crossedOut?'crossed':rigid?'vacant':'')+
-      ((inPath.has(i)||dots.includes(i))?' played':'')+(i===s.selected||i===last?' selected':'');
+      ((inPath.has(i)||dots.includes(i))?' played':'')+(i===s.selected||i===last?' selected':'')+(sharedCenters.has(i)?' shared-center':'');
     const off=done||blocked||(stride?(!marked||i===l.start||dots.includes(i)):!rigid&&((!marked&&!hollow)||inPath.has(i)));
     return cell(i,w,t,hollow?'<i class="hollow-dot" aria-hidden="true"></i>':marked?symbol(0):crossedOut?crossed:'',
       [t(blocked?'blocked':hollow?'hollow-circle':marked?'dot':crossedOut?'cross':'empty'),...(i===last?[t('selected')]:[])],classes,off);
@@ -230,12 +233,14 @@ function pathBoard(id,l,s,t,done){
   const clues=rigid?l.count.map((n,i)=>rim(n,'left',(i+.5)*100/h,t('row')+' '+(i+1))).join('')+
     l.d.map((n,i)=>rim(n,'above',(i+1)*100/w,`${t('col')} ${i+1} ↔ ${i+2}`)).join(''):'';
   const distances=stride?`<div class="distance-track" role="list" aria-label="${t('steps')}">${l.c.map((n,i)=>`<span role="listitem" ${i===dots.length?'aria-current="step"':''} class="${i<dots.length?'past':''}">${n}</span>`).join('')}</div>`:'';
-  const diamonds=rigid||stride?'':l.c.map(([x,y])=>{
+  const diamonds=halfway?l.c.map(([x,y])=>{
     const found=pairs.some(pair=>midpoint(...pair,w).every((v,i)=>v===[x,y][i]));
-    // O centro de uma casa fica meia célula depois da sua coordenada.
-    return `<span class="pair-diamond ${found?'used':''}" role="img" aria-label="${t(found?'used-midpoint':'midpoint')}: ${t('row')} ${1+y/2}, ${t('col')} ${1+x/2}" style="left:${(x+1)*50/w}%;top:${(y+1)*50/w}%"></span>`;
-  }).join('');
-  return distances+`<div class="board path-board ${rigid?'pattern-rim rigid-board':''}" style="--n:${w}">${cells}${lineLayer(w,h,pairs.map(([a,b])=>segment(a,b,w,'route')).join(''))}${clues}${diamonds}</div>`;
+    const shared=x%2===0&&y%2===0&&sharedCenters.has(x/2+y/2*w);
+    // O contorno tem centro transparente para não cobrir o ponto ou o círculo.
+    const outline='M20 2 38 20 20 38 2 20Z';
+    return `<svg class="pair-diamond${found?' used':''}${shared?' shared':''}" viewBox="0 0 40 40" role="img" aria-label="${t(found?'used-midpoint':'midpoint')}: ${t('row')} ${1+y/2}, ${t('col')} ${1+x/2}" style="left:${(x+1)*50/w}%;top:${(y+1)*50/w}%"><path class="diamond-halo" d="${outline}" vector-effect="non-scaling-stroke"/><path class="diamond-rim" d="${outline}" vector-effect="non-scaling-stroke"/></svg>`;
+  }).join(''):'';
+  return distances+`<div class="board path-board ${rigid?'pattern-rim rigid-board':halfway?'halfway-board':''}" style="--n:${w}">${cells}${lineLayer(w,h,pairs.map(([a,b])=>segment(a,b,w,'route')).join(''))}${clues}${diamonds}</div>`;
 }
 
 function trailBoard(id,l,s,t,done){

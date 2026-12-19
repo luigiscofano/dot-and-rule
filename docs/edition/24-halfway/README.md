@@ -20,7 +20,7 @@ A diamond must be exactly halfway along the link, not merely somewhere on it. Th
 Match endpoints with exact central symmetry.
 
 ### Symbols and clues
-Filled dots and hollow circles are endpoints; diamonds are required midpoints, not waypoints.
+Filled dots and hollow circles are endpoints; diamonds are required midpoints, not waypoints. When a midpoint shares a square with an endpoint, the web board uses a larger outlined diamond with an open centre; its dashed state indicates a used midpoint.
 
 ### Common mistake
 A segment passing through a diamond does not count if the diamond is off centre. Crossing another segment is not a violation.

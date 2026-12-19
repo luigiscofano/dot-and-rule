@@ -214,8 +214,15 @@ footer button { min-height:44px; padding:5px 9px; }
 .path-board .striped { background:repeating-linear-gradient(135deg,var(--paper) 0 4px,var(--structure) 4px 5px); }
 .path-board .route { stroke:var(--red); stroke-width:.07; stroke-linecap:round; }
 .path-board .drawing { opacity:.8; }
-.path-board .pair-diamond { position:absolute; pointer-events:none; width:clamp(9px,3vw,14px); aspect-ratio:1; background:var(--paper); border:1px solid var(--ink); z-index:2; transform:translate(-50%,-50%) rotate(45deg); }
-.path-board .pair-diamond.used { background:var(--red); border-color:var(--red); }
+.halfway-board .pair-diamond {
+  position:absolute; pointer-events:none; width:clamp(13px,4vw,22px); aspect-ratio:1;
+  fill:none; stroke-linejoin:round; z-index:4; transform:translate(-50%,-50%);
+}
+.halfway-board .pair-diamond.shared { width:min(calc(76% / var(--n)),52px); }
+.halfway-board .shared-center :is(.symbol.dot,.hollow-dot) { width:min(22%,24px); }
+.halfway-board .diamond-halo { stroke:var(--paper); stroke-width:4px; }
+.halfway-board .diamond-rim { stroke:var(--ink); stroke-width:2px; }
+.halfway-board .pair-diamond.used .diamond-rim { stroke:var(--red); stroke-dasharray:3px 2px; }
 .distance-track { display:flex; flex-wrap:wrap; justify-content:center; gap:3px; margin:0 0 8px; }
 .distance-track span { display:grid; place-items:center; min-width:22px; min-height:26px; padding:1px 3px; border:1px solid var(--fine); font:500 12px/1 var(--mono); }
 .distance-track [aria-current] { border-color:var(--red); color:var(--red); font-weight:700; }
