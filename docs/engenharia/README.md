@@ -73,3 +73,19 @@ Reprodução: `node --test tests/deductions.test.mjs`. A campanha completa
 desta branch soma 90 candidatos, sem que isso implique aprovação editorial.
 
 </details>
+
+<details>
+<summary>Tabuleiros de posicionamento e projeção</summary>
+
+Offset, Fold e Margin acrescentam 30 candidatos com solução única, dos quais
+15 preservam as pistas e marcas impressas da prévia. Os geradores foram
+verificados em 900 instâncias, 100 por jogo e faixa. Nenhuma das sementes
+testadas falhou; o teste exige pelo menos 95 representações distintas por faixa.
+O jogo calcula a vitória pelas regras, inclusive em um exemplo ambíguo do Fold
+usado unicamente nos testes. A grade projetada no Fold mostra somente as
+marcas atuais e as pistas impressas; não revela o tabuleiro resolvido.
+
+Reprodução: `node --test tests/placement.test.mjs`. A campanha cumulativa
+soma 120 candidatos, ainda sem calibração de dificuldade humana.
+
+</details>

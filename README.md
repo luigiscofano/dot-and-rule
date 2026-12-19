@@ -4,13 +4,13 @@ An editorial collection of visual logic puzzles by Luigi Scofano de Araujo.
 
 This repository starts with the approved reference: **29 games and 145 reference levels**. The final application is in development and is not deployed.
 
-## Run the nine-game integration
+## Run the twelve-game integration
 
 From a checkout, run `python3 -m http.server 8765 --bind 127.0.0.1` and open
 `http://127.0.0.1:8765/`. On Windows, use `py -m http.server 8765 --bind 127.0.0.1`.
 The first visit starts in Tandem, level 1.
 
-The application branch currently connects **Mirror Line, Blackout, Ripple, Inflow, Cascade, Slantwise, Sight Line, Tandem and Split Vote** to the shared layout, local save, ten candidate levels per game, seeded random mode, manual theme and four UI languages. It is not the full collection. The other mechanics, campaign calibration, tutorials, installable application, accessibility audit, screenshots and PDF manuals remain open.
+The application branch currently connects **Mirror Line, Blackout, Ripple, Inflow, Cascade, Offset, Fold, Margin, Slantwise, Sight Line, Tandem and Split Vote** to the shared layout, local save, ten candidate levels per game, seeded random mode, manual theme and four UI languages. It is not the full collection. The other mechanics, campaign calibration, tutorials, installable application, accessibility audit, screenshots and PDF manuals remain open.
 
 ## Run the reference
 
@@ -36,7 +36,7 @@ node docs/referencia/testes/inflow.cjs
 <details>
 <summary>Engineering progress</summary>
 
-The first independent engines cover Inflow, Tandem and Split Vote; Mirror Line and Blackout compute their results directly from the printed inputs. Ripple, Cascade, Slantwise and Sight Line use constraint propagation, with a uniqueness check for every new campaign candidate and generated board. The nine candidate campaigns and seeded generators are tested in Node. The interface is connected on this branch; difficulty and device qualification are tracked separately.
+The first independent engines cover Inflow, Tandem and Split Vote; Mirror Line and Blackout compute their results directly from the printed inputs. Ripple, Cascade, Offset, Fold, Margin, Slantwise and Sight Line use constraint propagation, with a uniqueness check for every new campaign candidate and generated board. Offset, Fold and Margin solve placements that satisfy the gaps and row/column limits. The twelve candidate campaigns and seeded generators are tested in Node. The interface is connected on this branch; difficulty and device qualification are tracked separately.
 
 - [Evidence and reproduction](docs/engenharia/README.md)
 - [29-game delivery matrix](docs/engenharia/matriz.csv)

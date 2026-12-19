@@ -90,6 +90,7 @@ root.addEventListener('click',event=>{
   else if (a==='restart') {
     if ((!s.undo.length && s.selected===null) || window.confirm(t('resetAsk'))) save.sessions[save.active]=newSession(level);
   } else if (a==='hint') message = ['reasoning',hint(game,level,s)];
+  else if (game==='16' && /^fold-(full|left|right)$/.test(a)) s.zoom=a.slice(5);
   else if (a==='tool-check') {
     const report = checkInflow(level,s.board.links);
     if (!report.valid) message=['review',report.reason];

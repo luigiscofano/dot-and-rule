@@ -35,3 +35,18 @@ buscador não conseguiu provar. A mesma propagação distingue conflito,
 jogo em andamento e vitória, e fundamenta dicas sem coordenada.
 
 </details>
+
+<details>
+<summary>Offset, Fold e Margin</summary>
+
+`placement.mjs` enumera posições por linha sem repetir colunas. Em Offset,
+compara os saltos entre linhas e entre colunas vizinhas. Em Fold, cada metade
+forma uma permutação; a pista mede a diferença entre as faixas refletidas.
+Em Margin, cruza as posições aceitas pelas duas parcelas de cada pista e
+exclui as próprias casas de pista. O motor recebe somente pistas e jogadas.
+Os geradores usam posições aleatórias para construir pistas, descartam
+instâncias sem prova de unicidade e mantêm separado o esforço da busca e a
+dificuldade percebida. Os testes incluem um Fold ambíguo que aceita ambas as
+soluções válidas, embora esse tipo de tabuleiro não passe pelo gerador.
+
+</details>
