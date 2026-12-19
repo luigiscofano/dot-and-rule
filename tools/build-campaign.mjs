@@ -5,6 +5,8 @@ import { generateMirror, generateBlackout } from '../src/logic/prints.mjs';
 
 import { generateDeduction } from '../src/logic/deductions.mjs';
 
+import {generatePlacement} from '../src/logic/placement.mjs';
+
 const reference = JSON.parse(readFileSync(new URL('../docs/referencia/dados/fases.json', import.meta.url)));
 const configurations = [
   ['01', generateMirror, [4211, 31726, 245106, 944211, 31657]],
@@ -12,6 +14,9 @@ const configurations = [
   ['03', (...a) => generateDeduction('03',...a), [147,2952,43851,751935,91657]],
   ['06', generateInflow, [4491, 227585, 710125, 401946, 36157]],
   ['08', (...a) => generateDeduction('08',...a), [731,4163,27659,855823,624037]],
+  ['09', (...a) => generatePlacement('09',...a), [1337,8321,279431,660953,731137]],
+  ['16', (...a) => generatePlacement('16',...a), [3312,5171,12759,465123,452037]],
+  ['17', (...a) => generatePlacement('17',...a), [4772,9283,19151,662249,458717]],
   ['25', (...a) => generateDeduction('25',...a), [477,9173,92451,672219,208617]],
   ['27', (...a) => generateDeduction('27',...a), [328,3347,11269,96517,848137]],
   ['28', generateTandem, [1873, 41767, 130573, 22861, 703001]],
@@ -25,7 +30,7 @@ const result = configurations.map(([id, generate, seeds]) => ({
     const original = ['08','29'].includes(id)
       ? {...data, givens:Object.fromEntries(g.map(cell => [cell, sol[cell]]))}
       : ['03','27'].includes(id) ? {...data,count:sol.length}
-      : ['01','28'].includes(id) ? {...data, g} : data;
+      : ['01','09','16','17','28'].includes(id) ? {...data, ...(g===undefined?{}:{g})} : data;
     const seed = seeds[i];
     const generated = generate(seed, difficulty[i]);
     return [

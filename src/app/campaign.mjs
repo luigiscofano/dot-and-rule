@@ -2004,6 +2004,685 @@ export const campaign = [
     ]
   },
   {
+    "id": "09",
+    "levels": [
+      {
+        "number": 1,
+        "originalLevel": 1,
+        "data": {
+          "w": 3,
+          "c": [
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "g": [
+            3
+          ]
+        }
+      },
+      {
+        "number": 2,
+        "seed": 1337,
+        "difficulty": "easy",
+        "evidence": {
+          "unique": true,
+          "nodes": 3,
+          "attempts": 1
+        },
+        "data": {
+          "w": 4,
+          "c": [
+            [
+              1,
+              1,
+              null
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "g": [
+            15,
+            10
+          ]
+        }
+      },
+      {
+        "number": 3,
+        "originalLevel": 2,
+        "data": {
+          "w": 4,
+          "c": [
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "g": [
+            12
+          ]
+        }
+      },
+      {
+        "number": 4,
+        "seed": 8321,
+        "difficulty": "easy",
+        "evidence": {
+          "unique": true,
+          "nodes": 3,
+          "attempts": 1
+        },
+        "data": {
+          "w": 4,
+          "c": [
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              null
+            ]
+          ],
+          "g": [
+            12,
+            5
+          ]
+        }
+      },
+      {
+        "number": 5,
+        "originalLevel": 3,
+        "data": {
+          "w": 5,
+          "c": [
+            [
+              2,
+              1,
+              4,
+              2
+            ],
+            [
+              3,
+              4,
+              3,
+              1
+            ]
+          ],
+          "g": [
+            15
+          ]
+        }
+      },
+      {
+        "number": 6,
+        "seed": 279431,
+        "difficulty": "medium",
+        "evidence": {
+          "unique": true,
+          "nodes": 4,
+          "attempts": 1
+        },
+        "data": {
+          "w": 5,
+          "c": [
+            [
+              1,
+              1,
+              2,
+              1
+            ],
+            [
+              1,
+              null,
+              1,
+              null
+            ]
+          ],
+          "g": [
+            4,
+            21
+          ]
+        }
+      },
+      {
+        "number": 7,
+        "originalLevel": 4,
+        "data": {
+          "w": 6,
+          "c": [
+            [
+              2,
+              1,
+              1,
+              3,
+              4
+            ],
+            [
+              2,
+              1,
+              1,
+              3,
+              4
+            ]
+          ],
+          "g": []
+        }
+      },
+      {
+        "number": 8,
+        "seed": 660953,
+        "difficulty": "medium",
+        "evidence": {
+          "unique": true,
+          "nodes": 4,
+          "attempts": 1
+        },
+        "data": {
+          "w": 5,
+          "c": [
+            [
+              1,
+              2,
+              1,
+              4
+            ],
+            [
+              null,
+              1,
+              null,
+              1
+            ]
+          ],
+          "g": [
+            13,
+            2
+          ]
+        }
+      },
+      {
+        "number": 9,
+        "originalLevel": 5,
+        "data": {
+          "w": 7,
+          "c": [
+            [
+              1,
+              4,
+              2,
+              3,
+              1,
+              3
+            ],
+            [
+              3,
+              4,
+              2,
+              1,
+              5,
+              1
+            ]
+          ],
+          "g": []
+        }
+      },
+      {
+        "number": 10,
+        "seed": 731137,
+        "difficulty": "hard",
+        "evidence": {
+          "unique": true,
+          "nodes": 7,
+          "attempts": 1
+        },
+        "data": {
+          "w": 7,
+          "c": [
+            [
+              4,
+              3,
+              4,
+              3,
+              1,
+              3
+            ],
+            [
+              null,
+              2,
+              4,
+              null,
+              2,
+              null
+            ]
+          ],
+          "g": [
+            9
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "16",
+    "levels": [
+      {
+        "number": 1,
+        "originalLevel": 1,
+        "data": {
+          "w": 6,
+          "c": [
+            0,
+            1,
+            1
+          ],
+          "g": [
+            2,
+            11,
+            16
+          ]
+        }
+      },
+      {
+        "number": 2,
+        "seed": 3312,
+        "difficulty": "easy",
+        "evidence": {
+          "unique": true,
+          "nodes": 16,
+          "attempts": 1
+        },
+        "data": {
+          "w": 8,
+          "c": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "g": [
+            19,
+            13
+          ]
+        }
+      },
+      {
+        "number": 3,
+        "originalLevel": 2,
+        "data": {
+          "w": 6,
+          "c": [
+            2,
+            2,
+            0
+          ],
+          "g": [
+            13,
+            9
+          ]
+        }
+      },
+      {
+        "number": 4,
+        "seed": 5171,
+        "difficulty": "easy",
+        "evidence": {
+          "unique": true,
+          "nodes": 17,
+          "attempts": 2
+        },
+        "data": {
+          "w": 8,
+          "c": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "g": [
+            9,
+            30
+          ]
+        }
+      },
+      {
+        "number": 5,
+        "originalLevel": 3,
+        "data": {
+          "w": 8,
+          "c": [
+            0,
+            2,
+            1,
+            1
+          ],
+          "g": [
+            12,
+            0,
+            19
+          ]
+        }
+      },
+      {
+        "number": 6,
+        "seed": 12759,
+        "difficulty": "medium",
+        "evidence": {
+          "unique": true,
+          "nodes": 11,
+          "attempts": 1
+        },
+        "data": {
+          "w": 10,
+          "c": [
+            1,
+            3,
+            0,
+            0,
+            2
+          ],
+          "g": [
+            39,
+            7,
+            23
+          ]
+        }
+      },
+      {
+        "number": 7,
+        "originalLevel": 4,
+        "data": {
+          "w": 10,
+          "c": [
+            0,
+            1,
+            2,
+            4,
+            1
+          ],
+          "g": [
+            27,
+            15,
+            34,
+            20
+          ]
+        }
+      },
+      {
+        "number": 8,
+        "seed": 465123,
+        "difficulty": "medium",
+        "evidence": {
+          "unique": true,
+          "nodes": 15,
+          "attempts": 1
+        },
+        "data": {
+          "w": 10,
+          "c": [
+            0,
+            2,
+            1,
+            1,
+            0
+          ],
+          "g": [
+            12,
+            46,
+            28
+          ]
+        }
+      },
+      {
+        "number": 9,
+        "originalLevel": 5,
+        "data": {
+          "w": 12,
+          "c": [
+            4,
+            1,
+            2,
+            4,
+            4,
+            1
+          ],
+          "g": [
+            11,
+            22,
+            32,
+            43
+          ]
+        }
+      },
+      {
+        "number": 10,
+        "seed": 452037,
+        "difficulty": "hard",
+        "evidence": {
+          "unique": true,
+          "nodes": 15,
+          "attempts": 1
+        },
+        "data": {
+          "w": 12,
+          "c": [
+            3,
+            4,
+            4,
+            3,
+            0,
+            2
+          ],
+          "g": [
+            35,
+            8,
+            22,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "17",
+    "levels": [
+      {
+        "number": 1,
+        "originalLevel": 1,
+        "data": {
+          "w": 3,
+          "c": {
+            "6": 2,
+            "7": 0
+          }
+        }
+      },
+      {
+        "number": 2,
+        "seed": 4772,
+        "difficulty": "easy",
+        "evidence": {
+          "unique": true,
+          "nodes": 5,
+          "attempts": 1
+        },
+        "data": {
+          "w": 4,
+          "c": {
+            "1": 0,
+            "2": 2,
+            "7": 2,
+            "8": 2,
+            "12": 4,
+            "13": 2
+          }
+        }
+      },
+      {
+        "number": 3,
+        "originalLevel": 2,
+        "data": {
+          "w": 4,
+          "c": {
+            "12": 3,
+            "13": 3
+          }
+        }
+      },
+      {
+        "number": 4,
+        "seed": 9283,
+        "difficulty": "easy",
+        "evidence": {
+          "unique": true,
+          "nodes": 5,
+          "attempts": 1
+        },
+        "data": {
+          "w": 4,
+          "c": {
+            "2": 0,
+            "3": 2,
+            "4": 2,
+            "7": 0,
+            "13": 2,
+            "14": 2
+          }
+        }
+      },
+      {
+        "number": 5,
+        "originalLevel": 3,
+        "data": {
+          "w": 5,
+          "c": {
+            "1": 0,
+            "8": 3,
+            "10": 3
+          }
+        }
+      },
+      {
+        "number": 6,
+        "seed": 19151,
+        "difficulty": "medium",
+        "evidence": {
+          "unique": true,
+          "nodes": 6,
+          "attempts": 1
+        },
+        "data": {
+          "w": 5,
+          "c": {
+            "0": 5,
+            "2": 2,
+            "4": 0,
+            "8": 0,
+            "10": 1,
+            "12": 0,
+            "14": 2,
+            "18": 2,
+            "19": 2,
+            "24": 5
+          }
+        }
+      },
+      {
+        "number": 7,
+        "originalLevel": 4,
+        "data": {
+          "w": 6,
+          "c": {
+            "3": 5,
+            "23": 4,
+            "25": 5
+          }
+        }
+      },
+      {
+        "number": 8,
+        "seed": 662249,
+        "difficulty": "medium",
+        "evidence": {
+          "unique": true,
+          "nodes": 6,
+          "attempts": 1
+        },
+        "data": {
+          "w": 5,
+          "c": {
+            "0": 1,
+            "3": 3,
+            "4": 5,
+            "5": 1,
+            "6": 0,
+            "11": 1,
+            "13": 2,
+            "17": 1,
+            "19": 0,
+            "22": 3
+          }
+        }
+      },
+      {
+        "number": 9,
+        "originalLevel": 5,
+        "data": {
+          "w": 7,
+          "c": {
+            "12": 3,
+            "18": 5,
+            "20": 6,
+            "25": 5,
+            "28": 4
+          }
+        }
+      },
+      {
+        "number": 10,
+        "seed": 458717,
+        "difficulty": "hard",
+        "evidence": {
+          "unique": true,
+          "nodes": 9,
+          "attempts": 1
+        },
+        "data": {
+          "w": 7,
+          "c": {
+            "4": 2,
+            "5": 5,
+            "6": 7,
+            "8": 2,
+            "12": 1,
+            "17": 5,
+            "22": 5,
+            "23": 3,
+            "25": 1,
+            "30": 3,
+            "31": 3,
+            "36": 4
+          }
+        }
+      }
+    ]
+  },
+  {
     "id": "25",
     "levels": [
       {

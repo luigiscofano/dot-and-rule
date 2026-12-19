@@ -78,6 +78,28 @@ try {
       await press('l10');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
     }
+    for(const [id,name,moves] of [['09','Offset',['c2','c7']],['16','Fold',['c3','c7','c12']],['17','Margin',['c0','c4','c8']]]) {
+      await press('menu');
+      await press('g'+id);
+      await page.getByRole('heading',{name,exact:true}).waitFor();
+      if(id==='16'){
+        await press('fold-right');
+        assert.equal(await el('c0').count(),0);
+        assert.equal(await el('fold-right').getAttribute('aria-pressed'),'true');
+        await page.reload();
+        assert.equal(await el('fold-right').getAttribute('aria-pressed'),'true');
+        await press('fold-full');
+        assert.equal(await el('c0').count(),1);
+      }
+      await press('hint');
+      assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
+      for(const move of moves) await press(move);
+      await el('advance').waitFor({state:'visible'});
+      await page.reload();
+      await el('advance').waitFor({state:'visible'});
+      await press('l10');
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
+    }
     assert.deepEqual(errors,[]);
     console.log(`Browser: ${width}×${height}, ${touch?'touch':'keyboard'}, all routes passed`);
     await context.close();

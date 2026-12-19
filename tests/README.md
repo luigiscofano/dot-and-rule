@@ -10,7 +10,7 @@ Use Node.js 22 or later. Run `node --test tests/logic.test.mjs` for the independ
 - `node --test tests/*.test.mjs`: ações, vitória, desfazer/refazer, anotações,
   retomada, geração por semente e chaves de dicas nos quatro idiomas.
 - `tests/browser.mjs`: navega com Chromium em 320×640, 390×844, 844×390 e
-  1440×900, exercitando toque ou teclado, salvamento e estado da interface, incluindo vitória e retomada nos quatro jogos da rodada de deduções.
+  1440×900, exercitando toque ou teclado, salvamento e estado da interface, incluindo vitória e retomada nas rodadas de dedução e de posicionamento.
   Instale `npm install --no-save --package-lock=false playwright@1.55.1` e
   `npx playwright install chromium`, inicie o servidor do README e execute
   `node tests/browser.mjs`. Navegador emulado não substitui aparelhos reais

@@ -1,4 +1,5 @@
 import { arrowGlyphs, cornerTerms, distance, isRippleBlocked, sightRay } from '../logic/deductions.mjs';
+import { layoutSize, placementIds } from '../logic/placement.mjs';
 import { tandemBlocked, tandemPairs } from './session.mjs';
 
 const lineLayer = (w, h, body) => `<svg class="drawing" viewBox="0 0 ${w} ${h}" aria-hidden="true">${body}</svg>`;
@@ -9,7 +10,7 @@ const symbol = n => `<span aria-hidden="true" class="symbol ${['dot','triangle',
 const button = (id, label, inner, opts = {}) => `<button type="button" data-action="${id}" title="${label}" aria-label="${label}" ${opts.off ? 'disabled' : ''} ${opts.pressed === undefined ? '' : `aria-pressed="${opts.pressed}"`} class="${opts.className ?? ''}">${inner}</button>`;
 const cell = (i, w, t, body, label, classes, off, display=i) =>
   button('c' + i, [coord(display, w, t), ...label].join(', '), body, { className: 'cell ' + classes, off });
-const tool = (k, t, active, off, inner) => button(k, t(k.replace('tool-', '')), inner, { className:'chip', off, pressed:active });
+const tool = (k, t, active, off, inner) => button(k, t(k.replace(/^tool-/, '')), inner, { className:'chip', off, pressed:active });
 const tools = (t, content) => `<div class="tools" role="group" aria-label="${t('tools')}">${content}</div>`;
 const segment = (a, b, w, cls) => {
   const {x, y} = pos(point(a, w)), [x2, y2] = point(b, w);
@@ -135,7 +136,44 @@ function slant(l,s,t,done) {
   return `<div class="board slant" style="--n:${l.w}">${cells}${corners}</div>`+shapeRack(names,t,done,s,slash);
 }
 
+function placement(id,l,s,t,done) {
+  const inFold=id==='16', [w,h]=layoutSize(id,l);
+  const selected = l.g?.concat(s.board.dots) ?? s.board.dots;
+  const view = inFold&&['left','right'].includes(s.zoom)?s.zoom:'full';
+  const cols = inFold&&view!=='full'?h:w;
+  const offset = view==='right'?h:0;
+  const outer = [];
+  const pin = (n,label,x,y) => `<span class="vote placement-pin" role="img" aria-label="${label}: ${n}" style="left:${x}%;top:${y}%">${n}</span>`;
+  if (id==='09') l.c.forEach((gaps,axis)=>gaps.forEach((n,i)=>{
+    if(n===null) return;
+    const line=i+1, along=100*line/w;
+    const label=t(axis?'col':'row')+' '+line+' ↔ '+(line+1);
+    outer.push(pin(n,label,axis?along:0,axis?0:along));
+  }));
+  if (inFold) l.c.forEach((n,r)=>outer.push(pin(n,t('row')+' '+(r+1),100,100*(r+.5)/h)));
+  const markup=Array.from({length:cols*h},(_,j)=>{
+    const i=Math.floor(j/cols)*w+j%cols+offset, fixed=l.g?.includes(i), marked=s.board.dots.includes(i);
+    if(id==='17'&&Object.hasOwn(l.c,i)) return `<span class="cell fixed numeric" role="img" aria-label="${coord(i,w,t)}: ${l.c[i]}">${l.c[i]}</span>`;
+    return cell(i,w,t,fixed||marked?symbol(0):'',fixed?[t('dot'),t('fixed')]:[t(marked?'dot':'empty')],
+      fixed?'fixed':marked?'played':'vacant',done||Boolean(fixed));
+  }).join('');
+  const settings = inFold ? tools(t,['full','left','right'].map(v=>tool('fold-'+v,t,v===view,false,t('fold-'+v))).join('')) : '';
+  // O tabuleiro da dobra mostra só a projeção das jogadas atuais, não a resposta.
+  let after='';
+  if(inFold) {
+    const lines = Array.from({length:h*h},(_,i)=>{
+      const row=Math.floor(i/h), c=i%h;
+      return Number(selected.includes(row*w+h-1-c))+Number(selected.includes(row*w+h+c));
+    });
+    const a=lines.flatMap((n,i)=>n?[coord(i,h,t)+': '+n+' '+t('dotCount')]:[]).join('; ');
+    after=`<section class="fold-result"><p>${t('folded')}</p><div class="board" role="img" aria-label="${t('folded')}${a?': '+a:''}" style="--n:${h}">${lines.map(n=>'<span aria-hidden="true" class="cell">'+(n===2?'◎':n?symbol(0):'')+'</span>').join('')}</div></section>`;
+  }
+  const axis=inFold&&view==='full'?lineLayer(w,h,`<line class="axis fold-axis" x1="${h}" x2="${h}" y1="0" y2="${h}"/>`):'';
+  return settings+`<div class="board placement p-${id}${view==='full'?'':' zoom'}" style="--n:${cols}">${markup}${outer.join('')}${axis}</div>`+after;
+}
+
 export function renderBoard(id, level, session, t, done) {
+  if(placementIds.includes(id)) return placement(id,level,session,t,done);
   const board = { '01':printGrid, '02':printGrid };
   if(id==='03'||id==='27') return clueGrid(id,level,session,t,done);
   if(id==='08'||id==='25') return (id==='08'?cascade:slant)(level,session,t,done);
