@@ -172,7 +172,6 @@ export const copy = {
   review: ['Check the clue', 'Confira a pista', 'Revisa la pista', 'Vérifiez l’indice'],
   verified: ['Solved', 'Resolvido', 'Resuelto', 'Résolu'],
   success: ['All clues are satisfied. Take your time before moving on.', 'Todas as pistas foram atendidas. Avance quando quiser.', 'Se cumplen todas las pistas. Avanza cuando quieras.', 'Tous les indices sont respectés. Passez à la suite quand vous voulez.'],
-  backToMenu: ['Back to menu', 'Voltar ao menu', 'Volver al menú', 'Retour au menu'],
   previousLevel: ['Previous level', 'Fase anterior', 'Nivel anterior', 'Niveau précédent'],
    'completion-unassisted':['Completed without assisted mode','Concluída sem modo assistido','Completado sin modo asistido','Terminé sans mode assisté'],
  'completion-assisted':['Completed with assisted mode','Concluída no modo assistido','Completado con modo asistido','Terminé en mode assisté'],
