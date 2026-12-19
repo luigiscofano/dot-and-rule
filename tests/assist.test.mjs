@@ -77,3 +77,16 @@ test('preferência e quatro traduções sobrevivem sem migrar os valores anterio
   assert.equal(readSave(storage).assisted,true);
   assert.ok(Object.values(assistCopy).every(labels=>labels.length===4&&labels.every(Boolean)));
 });
+
+test('Inflow preserva o aviso de canal inexistente e a seleção nos dois modos',()=>{
+  const level={w:2,h:2,root:0,channels:[[0,1],[0,2],[1,3],[2,3]],clues:{3:2}};
+  for(const assisted of [false,true]){
+    const session=newSession(level);
+    session.tool='link';
+    assert.equal(playMove('06',level,session,'cell',3,{assisted}).reason,null);
+    assert.equal(session.selected,3);
+    const before=structuredClone(session);
+    assert.equal(playMove('06',level,session,'cell',0,{assisted}).reason,'flow-channel-conflict');
+    assert.deepEqual(session,before);
+  }
+});
