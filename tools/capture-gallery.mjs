@@ -13,10 +13,10 @@ const python=process.env.PYTHON??'python3';
 // seleção ou vista própria, sem resolver o mapa na imagem editorial.
 const interactions={
   '01':['c3'], '02':['c0'], '03':['c4'], '04':['c8'],
-  '05':['c4','c5'], '06':['c0'], '07':['c1','tool-horizontal'], '08':['c3','tool-square'],
-  '09':['c2'], '10':['align-prints'], '11':['c3','c5'], '12':['c0'],
-  '13':['c0','c1'], '14':['rotate-0'], '15':['c2'], '16':['c3','fold-right'],
-  '17':['c0'], '18':['c3','c6'], '19':['c1','tool-digit-1'], '20':['c0','c1'],
+  '06':['c0'], '07':['c1','tool-horizontal'], '08':['c3','tool-square'],
+  '10':['align-prints'], '11':['c3','c5'], '12':['c0'],
+  '13':['c0','c1'], '14':['rotate-0'],
+  '17':['c0'], '20':['c0','c1'],
   '21':['c0','tool-vertical'], '22':['c6','c0'], '23':['c6'], '24':['c7','c1'],
   '25':['c0','tool-downward'], '26':['l3','c0'], '27':['c0'],
   '28':['tool-cross','first-cell'], '29':['first-cell','tool-triangle'],
@@ -50,7 +50,6 @@ const moment={
   '12':'Ativação de uma posição do anel de pulsos.',
   '13':'Primeira união entre duas casas adjacentes.',
   '14':'Uma peça após a rotação em quarto de volta.',
-  '15':'Primeira marca que afeta a composição sobreposta.',
   '16':'Vista de uma metade depois da primeira marcação.',
   '17':'Primeiro ponto ao calcular os intervalos das pistas.',
   '18':'Trecho da rota que distingue curvas de retas.',
@@ -93,7 +92,7 @@ function galleryMarkdown(){
     'As imagens de interação mostram ações parciais, não gabaritos. Os exemplos de celular não são evidência de teste em aparelho físico.', '',
     '## Navegação e ajuda', '',
     '| Tela | Computador | Celular |','|---|---|---|',overview,'',
-    '## 29 jogos', '',sections,
+    `## ${games.length} jogos`, '',sections,
     '## Reprodução local','',
     'Sirva a raiz em `http://127.0.0.1:8765` e execute `node tools/capture-gallery.mjs` após instalar Playwright, Chromium e Pillow. Use `GALLERY_DIR` para direcionar os arquivos a uma pasta de trabalho externa.',''
   ].join('\n');

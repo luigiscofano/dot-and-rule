@@ -34,8 +34,8 @@ try{
   assert.match(await live.textContent(),/Reasoning/);
   await key('c0');
   assert.equal(await live.textContent(),'','a move clears the previous hint');
-  await choose('05');
-  await key('c4');
+  await choose('11');
+  await key('c3');
   assert.match(await active(),/^c\d+$/,'the newly disabled route cell yields focus to a continuable board control');
 
   // A auditoria de nomes usa partidas novas: Cascade já foi concluído acima.

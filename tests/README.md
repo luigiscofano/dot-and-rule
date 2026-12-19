@@ -1,5 +1,7 @@
 # Tests
 
+> As menções a jogos retirados documentam versões anteriores; consulte a matriz atual para o catálogo vigente.
+
 [Project home](../README.md) · [Engineering evidence](../docs/engenharia/README.md)
 
 Use Node.js 22 or later. Run `node --test tests/logic.test.mjs` for the independent rule checks and the reproducible seeded batches. Reference compatibility tests stay with the archived preview and check its original interactions; they are not substitutes for a solver or browser test.
@@ -53,7 +55,7 @@ confere que nenhum é uma fase oficial candidata e renderiza cada etapa nos
 quatro idiomas. `tutorial-browser.mjs` abre os 29 tutoriais em desktop e
 celular emulado e testa o isolamento do save, retorno de foco e pausa.
 
-`difficulty-signals.test.mjs` garante que os perfis dos 290 tabuleiros
+`difficulty-signals.test.mjs` garante que os perfis dos 230 tabuleiros
 sejam completos e numéricos. Veja a [metodologia de dificuldade](../docs/engenharia/dificuldade.md)
 para limites de interpretação.
 

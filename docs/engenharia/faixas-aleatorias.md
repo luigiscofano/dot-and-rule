@@ -1,5 +1,7 @@
 # Faixas aleatórias: distribuição dos sinais
 
+> Parte das análises abaixo registra a edição anterior; consulte a [matriz atual de 23 jogos](matriz.csv) para o catálogo vigente.
+
 [Engenharia](README.md) · [Campanhas](dificuldade.md) · [Matriz](matriz.csv)
 
 Cada faixa foi observada em duas séries de 100 sementes por jogo, total de

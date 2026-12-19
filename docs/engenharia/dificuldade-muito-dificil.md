@@ -1,9 +1,9 @@
 # Muito difícil: medida de raciocínio e prova de partida
 
-A partida aleatória oferece **Fácil, Médio, Difícil e Muito difícil** nos 29
+A partida aleatória oferece **Fácil, Médio, Difícil e Muito difícil** nos 24
 jogos. Escolha a faixa e gere uma partida. Se a busca não encontrar uma fase
 válida dentro do limite, tente novamente; o jogo não diminui a dificuldade por
-conta própria. As 290 fases da campanha permanecem inalteradas.
+conta própria. As 230 fases da campanha permanecem inalteradas.
 
 ## O que foi medido
 
@@ -33,7 +33,7 @@ jogadores ou dificuldade humana medida.
 
 ## Unicidade e compatibilidade
 
-Quando as tentativas regulares falham, o gerador verifica uma reserva da **mesma faixa**, sem resposta incluída: doze sementes verificadas por jogo em Muito difícil. Beacon Run e Reverse recorrem à reserva mais cedo para limitar o tempo de busca.
+Quando as tentativas regulares falham, o gerador verifica uma reserva da **mesma faixa**, sem resposta incluída: doze sementes verificadas por jogo em Muito difícil.
 
 O filtro revalida a fase e procura uma segunda solução. Se a prova for
 inconclusiva, é descartada. Para tarefas de resultado direto, como Blackout,
@@ -62,7 +62,7 @@ para escolher os cortes. Ela verifica partida não resolvida no início,
 unicidade, faixa eleita e reabertura exata. O browser usa um servidor local e
 testa os quatro rótulos e a retomada de uma partida em desktop e celular.
 
-### Série anterior à calibração pela fase 10
+### Série histórica da edição com 29 jogos, anterior à calibração pela fase 10
 
 Antes da versão V3, dois lotes de 24 pedidos por combinação: **5.568 partidas**, nenhuma falha
 e máximo de 29 tentativas. Todos os jogos tiveram de 23 a 24 tabuleiros

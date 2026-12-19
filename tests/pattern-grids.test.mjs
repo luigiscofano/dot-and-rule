@@ -7,7 +7,7 @@ import {patternIds, changes, singletonSum, trackCells, trackDots, solveTracks, s
 
 const source = JSON.parse(readFileSync(new URL('../docs/referencia/dados/fases.json', import.meta.url)));
 const board=(id,d)=>id==='26'?solveTracks(d).solution:solveGrid(id,d).solutions[0];
-for(const id of patternIds){
+for(const {id} of campaign.filter(g=>patternIds.includes(g.id))){
   test(id+' preserva cinco âncoras e prova a unicidade de dez candidatos',()=>{
     const levels=campaign.find(g=>g.id===id).levels;
     const originals=source.find(g=>g.id===id).levels;

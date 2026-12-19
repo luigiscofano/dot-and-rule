@@ -13,21 +13,15 @@ export const randomCuts=Object.freeze({
   '02':[60,133], // Blackout
   '03':[38,53], // Ripple
   '04':[32,55], // Rigid Line
-  '05':[32,46], // Beacon Run
   '06':[35,65], // Inflow
   '07':[29,45], // Underpass
   '08':[17,34], // Cascade
-  '09':[21,32], // Offset
   '10':[175,369], // Misprint
   '11':[24,36], // Skip Turn
   '12':[31,44], // Pulse Ring
   '13':[52,102], // Seams
   '14':[93,153], // Quarter Turn
-  '15':[39,67], // Overprint
-  '16':[38,45], // Fold
   '17':[19,36], // Margin
-  '18':[19,28], // Reverse
-  '19':[22,49], // Core
   '20':[13,27], // Dial
   '21':[27,59], // Wave
   '22':[35,48], // Perforate
@@ -94,9 +88,7 @@ export function pickCalibrated(game,difficulty,start,isSolved){
   difficultyIndex(difficulty==='expert'?'hard':difficulty);
   if(!Object.hasOwn(randomCuts,game.id))throw new RangeError('Jogo sem faixa calibrada');
   const reserve=reserveSeeds[game.id]?.[difficulty]??[];
-  // A prova de rotas grandes é mais custosa. Mantemos novas amostras,
-  // mas usamos a reserva cedo para não prender a geração no celular.
-  const limit=difficulty==='expert'&&['05','18'].includes(game.id)?2:randomAttempts-reserve.length;
+  const limit=randomAttempts-reserve.length;
   for(let attempt=0;attempt<limit+reserve.length;attempt++){
     const fromReserve=attempt>=limit;
     const n=fromReserve

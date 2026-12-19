@@ -29,12 +29,6 @@ test('Quarter Turn distingue ângulo repetido mesmo quando os totais já confere
   expectHint('14:7',[0,0,0,1,1,3],'quarter-rim-under');
 });
 
-test('Overprint distingue fonte restrita, sobreposição, cotas e origem inviável',()=>{
-  expectHint('15:1',[],'overprint-origin-tight');
-  expectHint('15:1',[2,3,7],'overprint-ink-overlap');
-  expectHint('15:3',[7],'overprint-origin-blocked');
-  expectHint('15:3',[0,1,7],'overprint-total-over');
-});
 
 test('Dial altera a dica segundo a ponta ativa, a paridade e os enlaces já formados',()=>{
   expectHint('20:1',[],'dial-compare');

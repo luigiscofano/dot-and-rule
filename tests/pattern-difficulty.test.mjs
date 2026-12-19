@@ -6,7 +6,7 @@ import {solveGrid, solveTracks} from '../src/logic/pattern-grids.mjs';
 import {patternFingerprint, trackDependencies} from '../tools/pattern-difficulty.mjs';
 import {perceptionScore,signals} from '../tools/difficulty-signals.mjs';
 
-for(const id of ['19','21','26']){
+for(const id of ['21','26']){
   test(id+' tem dez tabuleiros não equivalentes por simetria e esforço crescente',()=>{
     const {levels}=campaign.find(x=>x.id===id);
     const scores=levels.map(({data})=>perceptionScore[id](signals(id,data)));

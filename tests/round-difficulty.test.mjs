@@ -48,6 +48,7 @@ function canonical(id,l){
 }
 
 for(const [id,score] of Object.entries(roundProfile)){
+  if(!campaign.some(game=>game.id===id)) continue;
   test(id+' progride em todas as etapas sem duplicar por simetria',()=>{
     const {levels}=campaign.find(g=>g.id===id);
     assert.equal(new Set(levels.map(({data})=>canonical(id,data))).size,10,id);

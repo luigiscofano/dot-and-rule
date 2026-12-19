@@ -2,11 +2,16 @@
 import json
 import re
 import sys
+import subprocess
 from pathlib import Path
 
 from PIL import Image
 
-expected_games = {f"{i:02}" for i in range(1, 30)}
+repository = Path(__file__).resolve().parents[1]
+expected_games = set(json.loads(subprocess.check_output(
+    ['node', '--input-type=module', '-e',
+     'import {games} from "./src/app/session.mjs"; console.log(JSON.stringify(games.map(g=>g.id)))'],
+    cwd=repository, text=True)))
 expected_screens = {"menu", "levels", "random", "theme", "hint", "tutorial"}
 devices = {"desktop": 1440, "mobile": 390}
 variants = {("light", "initial"), ("dark", "interaction")}

@@ -1,5 +1,7 @@
 # Dicas por estado: rotas e pontos médios
 
+> Parte das análises abaixo registra a edição anterior; consulte a [matriz atual de 23 jogos](matriz.csv) para o catálogo vigente.
+
 [Engenharia](README.md) · [Aplicação](../../src/app/README.md)
 
 | Jogo | Estado examinado | Decisão que a dica orienta |

@@ -28,4 +28,4 @@ const file=new URL('../src/logic/random-reserve.mjs',import.meta.url);
 if(process.argv.includes('--check')){
   if(await readFile(file,'utf8')!==code)throw Error('Regere a reserva de sementes.');
 }else await writeFile(file,code);
-console.log('116 combinações com sementes aprovadas; 12 por jogo em Muito difícil.');
+console.log(`${games.length*difficulties.length} combinações com sementes aprovadas; 12 por jogo em Muito difícil.`);

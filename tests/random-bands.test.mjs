@@ -7,7 +7,7 @@ import {difficultyPressure,puzzleProof} from '../src/logic/expert-profile.mjs';
 import {boardArea,expertBenchmark} from '../src/logic/expert-levels.mjs';
 import {expertCuts} from '../src/logic/expert-cuts.mjs';
 
-test('as 116 faixas são distintas, selecionáveis e reabrem o mapa pela semente guardada',()=>{
+test('as 92 faixas são distintas, selecionáveis e reabrem o mapa pela semente guardada',()=>{
   assert.deepEqual(Object.keys(randomCuts).sort(),games.map(g=>g.id).sort());
   assert.deepEqual(Object.keys(expertCuts).sort(),games.map(g=>g.id).sort());
   assert.deepEqual(difficulties,['easy','medium','hard','expert']);
@@ -54,9 +54,9 @@ test('esgotar as tentativas nunca devolve fase resolvida ou fora da faixa',()=>{
 });
 
 test('uma partida legada fora da faixa nova é restaurada sem troca de semente ou perda de rascunho',()=>{
-  const game=gameFor('05'),difficulty='hard';
-  const seed=Array.from({length:120},(_,i)=>i).find(i=>!scoreFits(game.id,difficulty,randomScore(game.id,game.generate(i,difficulty).level)));
-  assert.notEqual(seed,undefined);
+  const game=gameFor('01'),difficulty='expert',seed=6;
+  // Uma semente anterior à calibração v3 pode abrir mesmo abaixo da fase 10.
+  assert.ok(difficultyPressure(game.id,game.generate(seed,difficulty).level) < expertBenchmark(game.id,game.finalLevel).pressure);
   const key=game.id+':'+difficulty+':'+seed, level=game.generate(seed,difficulty).level;
   const s=newSession(level);
   s.board.dots=[1];

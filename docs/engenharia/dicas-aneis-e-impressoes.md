@@ -1,5 +1,7 @@
 # Dicas para círculos e impressões
 
+> As menções a jogos retirados documentam versões anteriores; consulte a matriz atual para o catálogo vigente.
+
 [Engenharia](README.md) · [Regras dos jogos](../referencia/Dot-and-Rule-Prompt.md#5-contrato-dos-29-jogos)
 
 A dica comenta uma relação que as jogadas atuais deixam visível; ela não

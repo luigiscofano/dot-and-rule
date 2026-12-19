@@ -5,9 +5,7 @@ import {copy} from '../src/app/strings.mjs';
 import {solveTrail,trailNext} from '../src/logic/trails.mjs';
 
 const cases=[
-  ['05',1,[1]],
   ['11',1,[1]],
-  ['18',1,[1]],
 ];
 for(const [id,compareLevel,blocked,blockedLevel=1] of cases){
   test(id+' distingue ramo impossível de rota bloqueada sem alterar estado ou fornecer casa',()=>{

@@ -234,44 +234,6 @@
         "width": 1440,
         "height": 1000
       },
-      "id": "05",
-      "title": "Beacon Run",
-      "screen": "game",
-      "level": 1,
-      "theme": "light",
-      "state": "initial",
-      "file": "jogos/05-desktop-light.webp",
-      "preview": "jogos/05-desktop-light-mini.webp",
-      "width": 1440,
-      "height": 1000
-    },
-    {
-      "device": "desktop",
-      "viewport": {
-        "width": 1440,
-        "height": 1000
-      },
-      "id": "05",
-      "title": "Beacon Run",
-      "screen": "game",
-      "level": 1,
-      "theme": "dark",
-      "state": "interaction",
-      "actions": [
-        "c4",
-        "c5"
-      ],
-      "file": "jogos/05-desktop-dark.webp",
-      "preview": "jogos/05-desktop-dark-mini.webp",
-      "width": 1440,
-      "height": 1000
-    },
-    {
-      "device": "desktop",
-      "viewport": {
-        "width": 1440,
-        "height": 1000
-      },
       "id": "06",
       "title": "Inflow",
       "screen": "game",
@@ -376,43 +338,6 @@
       ],
       "file": "jogos/08-desktop-dark.webp",
       "preview": "jogos/08-desktop-dark-mini.webp",
-      "width": 1440,
-      "height": 1000
-    },
-    {
-      "device": "desktop",
-      "viewport": {
-        "width": 1440,
-        "height": 1000
-      },
-      "id": "09",
-      "title": "Offset",
-      "screen": "game",
-      "level": 1,
-      "theme": "light",
-      "state": "initial",
-      "file": "jogos/09-desktop-light.webp",
-      "preview": "jogos/09-desktop-light-mini.webp",
-      "width": 1440,
-      "height": 1000
-    },
-    {
-      "device": "desktop",
-      "viewport": {
-        "width": 1440,
-        "height": 1000
-      },
-      "id": "09",
-      "title": "Offset",
-      "screen": "game",
-      "level": 1,
-      "theme": "dark",
-      "state": "interaction",
-      "actions": [
-        "c2"
-      ],
-      "file": "jogos/09-desktop-dark.webp",
-      "preview": "jogos/09-desktop-dark-mini.webp",
       "width": 1440,
       "height": 1000
     },
@@ -609,81 +534,6 @@
         "width": 1440,
         "height": 1000
       },
-      "id": "15",
-      "title": "Overprint",
-      "screen": "game",
-      "level": 1,
-      "theme": "light",
-      "state": "initial",
-      "file": "jogos/15-desktop-light.webp",
-      "preview": "jogos/15-desktop-light-mini.webp",
-      "width": 1440,
-      "height": 1000
-    },
-    {
-      "device": "desktop",
-      "viewport": {
-        "width": 1440,
-        "height": 1000
-      },
-      "id": "15",
-      "title": "Overprint",
-      "screen": "game",
-      "level": 1,
-      "theme": "dark",
-      "state": "interaction",
-      "actions": [
-        "c2"
-      ],
-      "file": "jogos/15-desktop-dark.webp",
-      "preview": "jogos/15-desktop-dark-mini.webp",
-      "width": 1440,
-      "height": 1000
-    },
-    {
-      "device": "desktop",
-      "viewport": {
-        "width": 1440,
-        "height": 1000
-      },
-      "id": "16",
-      "title": "Fold",
-      "screen": "game",
-      "level": 1,
-      "theme": "light",
-      "state": "initial",
-      "file": "jogos/16-desktop-light.webp",
-      "preview": "jogos/16-desktop-light-mini.webp",
-      "width": 1440,
-      "height": 1000
-    },
-    {
-      "device": "desktop",
-      "viewport": {
-        "width": 1440,
-        "height": 1000
-      },
-      "id": "16",
-      "title": "Fold",
-      "screen": "game",
-      "level": 1,
-      "theme": "dark",
-      "state": "interaction",
-      "actions": [
-        "c3",
-        "fold-right"
-      ],
-      "file": "jogos/16-desktop-dark.webp",
-      "preview": "jogos/16-desktop-dark-mini.webp",
-      "width": 1440,
-      "height": 1000
-    },
-    {
-      "device": "desktop",
-      "viewport": {
-        "width": 1440,
-        "height": 1000
-      },
       "id": "17",
       "title": "Margin",
       "screen": "game",
@@ -712,82 +562,6 @@
       ],
       "file": "jogos/17-desktop-dark.webp",
       "preview": "jogos/17-desktop-dark-mini.webp",
-      "width": 1440,
-      "height": 1000
-    },
-    {
-      "device": "desktop",
-      "viewport": {
-        "width": 1440,
-        "height": 1000
-      },
-      "id": "18",
-      "title": "Reverse",
-      "screen": "game",
-      "level": 1,
-      "theme": "light",
-      "state": "initial",
-      "file": "jogos/18-desktop-light.webp",
-      "preview": "jogos/18-desktop-light-mini.webp",
-      "width": 1440,
-      "height": 1000
-    },
-    {
-      "device": "desktop",
-      "viewport": {
-        "width": 1440,
-        "height": 1000
-      },
-      "id": "18",
-      "title": "Reverse",
-      "screen": "game",
-      "level": 1,
-      "theme": "dark",
-      "state": "interaction",
-      "actions": [
-        "c3",
-        "c6"
-      ],
-      "file": "jogos/18-desktop-dark.webp",
-      "preview": "jogos/18-desktop-dark-mini.webp",
-      "width": 1440,
-      "height": 1000
-    },
-    {
-      "device": "desktop",
-      "viewport": {
-        "width": 1440,
-        "height": 1000
-      },
-      "id": "19",
-      "title": "Core",
-      "screen": "game",
-      "level": 1,
-      "theme": "light",
-      "state": "initial",
-      "file": "jogos/19-desktop-light.webp",
-      "preview": "jogos/19-desktop-light-mini.webp",
-      "width": 1440,
-      "height": 1000
-    },
-    {
-      "device": "desktop",
-      "viewport": {
-        "width": 1440,
-        "height": 1000
-      },
-      "id": "19",
-      "title": "Core",
-      "screen": "game",
-      "level": 1,
-      "theme": "dark",
-      "state": "interaction",
-      "actions": [
-        "c1",
-        "tool-digit-1"
-      ],
-      "file": "jogos/19-desktop-dark.webp",
-      "preview": "jogos/19-desktop-dark-mini.webp",
       "width": 1440,
       "height": 1000
     },
@@ -1180,7 +954,7 @@
       "file": "interface/01-menu-mobile.webp",
       "preview": "interface/01-menu-mobile-mini.webp",
       "width": 390,
-      "height": 1662
+      "height": 1486
     },
     {
       "device": "mobile",
@@ -1402,44 +1176,6 @@
         "width": 390,
         "height": 844
       },
-      "id": "05",
-      "title": "Beacon Run",
-      "screen": "game",
-      "level": 1,
-      "theme": "light",
-      "state": "initial",
-      "file": "jogos/05-mobile-light.webp",
-      "preview": "jogos/05-mobile-light-mini.webp",
-      "width": 390,
-      "height": 897
-    },
-    {
-      "device": "mobile",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "id": "05",
-      "title": "Beacon Run",
-      "screen": "game",
-      "level": 1,
-      "theme": "dark",
-      "state": "interaction",
-      "actions": [
-        "c4",
-        "c5"
-      ],
-      "file": "jogos/05-mobile-dark.webp",
-      "preview": "jogos/05-mobile-dark-mini.webp",
-      "width": 390,
-      "height": 897
-    },
-    {
-      "device": "mobile",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
       "id": "06",
       "title": "Inflow",
       "screen": "game",
@@ -1546,43 +1282,6 @@
       "preview": "jogos/08-mobile-dark-mini.webp",
       "width": 390,
       "height": 896
-    },
-    {
-      "device": "mobile",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "id": "09",
-      "title": "Offset",
-      "screen": "game",
-      "level": 1,
-      "theme": "light",
-      "state": "initial",
-      "file": "jogos/09-mobile-light.webp",
-      "preview": "jogos/09-mobile-light-mini.webp",
-      "width": 390,
-      "height": 968
-    },
-    {
-      "device": "mobile",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "id": "09",
-      "title": "Offset",
-      "screen": "game",
-      "level": 1,
-      "theme": "dark",
-      "state": "interaction",
-      "actions": [
-        "c2"
-      ],
-      "file": "jogos/09-mobile-dark.webp",
-      "preview": "jogos/09-mobile-dark-mini.webp",
-      "width": 390,
-      "height": 968
     },
     {
       "device": "mobile",
@@ -1777,81 +1476,6 @@
         "width": 390,
         "height": 844
       },
-      "id": "15",
-      "title": "Overprint",
-      "screen": "game",
-      "level": 1,
-      "theme": "light",
-      "state": "initial",
-      "file": "jogos/15-mobile-light.webp",
-      "preview": "jogos/15-mobile-light-mini.webp",
-      "width": 390,
-      "height": 844
-    },
-    {
-      "device": "mobile",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "id": "15",
-      "title": "Overprint",
-      "screen": "game",
-      "level": 1,
-      "theme": "dark",
-      "state": "interaction",
-      "actions": [
-        "c2"
-      ],
-      "file": "jogos/15-mobile-dark.webp",
-      "preview": "jogos/15-mobile-dark-mini.webp",
-      "width": 390,
-      "height": 844
-    },
-    {
-      "device": "mobile",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "id": "16",
-      "title": "Fold",
-      "screen": "game",
-      "level": 1,
-      "theme": "light",
-      "state": "initial",
-      "file": "jogos/16-mobile-light.webp",
-      "preview": "jogos/16-mobile-light-mini.webp",
-      "width": 390,
-      "height": 985
-    },
-    {
-      "device": "mobile",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "id": "16",
-      "title": "Fold",
-      "screen": "game",
-      "level": 1,
-      "theme": "dark",
-      "state": "interaction",
-      "actions": [
-        "c3",
-        "fold-right"
-      ],
-      "file": "jogos/16-mobile-dark.webp",
-      "preview": "jogos/16-mobile-dark-mini.webp",
-      "width": 390,
-      "height": 1147
-    },
-    {
-      "device": "mobile",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
       "id": "17",
       "title": "Margin",
       "screen": "game",
@@ -1882,82 +1506,6 @@
       "preview": "jogos/17-mobile-dark-mini.webp",
       "width": 390,
       "height": 967
-    },
-    {
-      "device": "mobile",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "id": "18",
-      "title": "Reverse",
-      "screen": "game",
-      "level": 1,
-      "theme": "light",
-      "state": "initial",
-      "file": "jogos/18-mobile-light.webp",
-      "preview": "jogos/18-mobile-light-mini.webp",
-      "width": 390,
-      "height": 1023
-    },
-    {
-      "device": "mobile",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "id": "18",
-      "title": "Reverse",
-      "screen": "game",
-      "level": 1,
-      "theme": "dark",
-      "state": "interaction",
-      "actions": [
-        "c3",
-        "c6"
-      ],
-      "file": "jogos/18-mobile-dark.webp",
-      "preview": "jogos/18-mobile-dark-mini.webp",
-      "width": 390,
-      "height": 1023
-    },
-    {
-      "device": "mobile",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "id": "19",
-      "title": "Core",
-      "screen": "game",
-      "level": 1,
-      "theme": "light",
-      "state": "initial",
-      "file": "jogos/19-mobile-light.webp",
-      "preview": "jogos/19-mobile-light-mini.webp",
-      "width": 390,
-      "height": 1021
-    },
-    {
-      "device": "mobile",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "id": "19",
-      "title": "Core",
-      "screen": "game",
-      "level": 1,
-      "theme": "dark",
-      "state": "interaction",
-      "actions": [
-        "c1",
-        "tool-digit-1"
-      ],
-      "file": "jogos/19-mobile-dark.webp",
-      "preview": "jogos/19-mobile-dark-mini.webp",
-      "width": 390,
-      "height": 1021
     },
     {
       "device": "mobile",

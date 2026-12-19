@@ -48,7 +48,6 @@ function steps(id,l) {
     case '12': return solveRings(id,l)[0].map(i=>({moves:[['cell',i]],focus:[i,...pulseTargets(i)]}));
     case '13': case '22': return pairs(Object.entries(solveCovers(id,l)[0]));
     case '14': return solveRotation(id,l)[0].flatMap((turns,i)=>Array.from({length:turns},()=>({moves:[['cell',i]],focus:[i]})));
-    case '15': return list(solveRotation(id,l)[0]);
     case '19': case '21': return marks(solved(solveGrid(id,l)),l.givens);
     case '20': return pairs(Object.entries(solveRings(id,l)[0]));
     case '23': return list(solved(solveStride(l)).slice(1));

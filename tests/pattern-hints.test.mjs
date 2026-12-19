@@ -36,18 +36,6 @@ test('Blackout compara diferenças restantes da linha e distingue sobreposição
   expectHint('02',level,s,'blackout-unprinted-conflict');
 });
 
-test('Core identifica blocos que podam números, lacunas de linha e conflitos locais diferentes',()=>{
-  const level=getLevel('19:1'),s=newSession(level);
-  expectHint('19',level,s,'pattern-19-compare-totals');
-  s.board.shapes={1:1,4:2};
-  expectHint('19',level,s,'pattern-19-only-gap');
-  const fixture={w:3,c:[[0,0,0]],givens:{}};
-  s.board.shapes={0:1,1:2,3:3};
-  expectHint('19',fixture,s,'pattern-19-block-conflict');
-  s.board.shapes={0:1,1:1};
-  expectHint('19',fixture,s,'pattern-19-line-conflict');
-});
-
 test('Wave responde ao número de trocas que as marcas atuais ainda permitem',()=>{
   const level=getLevel('21:1'),s=newSession(level);
   expectHint('21',level,s,'pattern-21-no-changes-left');
@@ -72,7 +60,7 @@ test('Odd Tracks fundamenta o cancelamento no estado atual sem escolher qual fai
   expectHint('26',level,s,'pattern-26-parity');
 });
 
-for(const id of ['01','02','19','21','26']){
+for(const id of ['01','02','21','26']){
   test(id+' retorna texto estável e localizado em três etapas de todas as fases',()=>{
     for(let phase=1;phase<=10;phase++){
       const level=getLevel(id+':'+phase),s=newSession(level);

@@ -6,7 +6,7 @@ import {chooseCell,hint,newSession,redo,undo,won} from '../src/app/session.mjs';
 import {generateRotation,rotate,rotationIds,solveRotation,unionInk} from '../src/logic/rotation-prints.mjs';
 
 const original=JSON.parse(readFileSync(new URL('../docs/referencia/dados/fases.json',import.meta.url)));
-for(const id of rotationIds){
+for(const id of rotationIds.filter(id=>campaign.some(game=>game.id===id))){
   test(id+' resolve dez níveis e preserva as respostas das cinco âncoras',()=>{
     const levels=campaign.find(x=>x.id===id).levels;
     const anchors=original.find(x=>x.id===id).levels;
@@ -57,9 +57,4 @@ test('A posição central sobreposta recebe uma só impressão',()=>assert.deepE
 test('Misprint rejeita padrões com empate de impressões na mesma posição',()=>{
   const w=2, prints=[[],[],[rotate(0,w,2)],[rotate(0,w,3)]];
   assert.deepEqual(solveRotation('10',{w,prints}),[]);
-});
-test('Overprint impede marca fora da impressão sem modificar a jogada',()=>{
-  const l=campaign.find(x=>x.id==='15').levels[0].data,s=newSession(l);
-  assert.equal(chooseCell('15',l,s,0),'overprint-conflict');
-  assert.deepEqual(s.board.dots,[]);
 });
