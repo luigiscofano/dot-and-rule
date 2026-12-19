@@ -1,6 +1,6 @@
 # Instalação e partidas sem rede
 
-[Abra a edição jogável no celular ou no computador](https://dot-and-rule.luigiscofano.chatgpt.site). A edição hospedada pode ser jogada sem login. O repositório e a documentação continuam privados. O endereço serve a mesma edição nos dois dispositivos; progresso e preferências não migram entre o ZIP local e o site.
+[Abra a edição jogável no celular ou no computador](https://dot-and-rule.luigiscofano.chatgpt.site). A edição hospedada pode ser jogada sem login. O endereço serve a mesma edição nos dois dispositivos; progresso e preferências não migram entre o ZIP local e o site.
 
 A aplicação requer HTTPS ou localhost. O manifesto usa caminhos relativos para
 funcionar também no subdiretório de um projeto. Em Chromium, use “Instalar
