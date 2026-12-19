@@ -18,32 +18,39 @@ export function tandemDomains({ w, z, g }, dots = []) {
   });
 }
 
-export function solveTandem(level, dots, options) {
+function prune(level,domains) {
   const compatible = (a, b) => !touching(a, b, level.w);
-  return search(tandemDomains(level, dots), domains => {
-    let changed;
-    do {
-      changed = false;
-      for (let i = 0; i < domains.length; i++) {
-        const next = domains[i].filter(pair => domains.every((other, j) =>
-          i === j || other.some(candidate => compatible(pair, candidate))));
-        if (!next.length) return false;
-        if (next.length !== domains[i].length) { changed = true; domains[i] = next; }
-      }
-    } while (changed);
-    return true;
-  }, options);
+  let changed;
+  do {
+    changed = false;
+    for (let i = 0; i < domains.length; i++) {
+      const next = domains[i].filter(pair => domains.every((other, j) =>
+        i === j || other.some(candidate => compatible(pair, candidate))));
+      if (!next.length) return false;
+      if (next.length !== domains[i].length) { changed = true; domains[i] = next; }
+    }
+  } while (changed);
+  return true;
 }
 
-export function tandemHint(level, dots) {
-  const domains = tandemDomains(level, dots);
-  if (domains.some(domain => !domain.length)) return 'tandem-region-conflict';
-  if (domains.some((domain, i) => domains.some((other, j) => i !== j &&
-    domain.every(pair => other.every(candidate => touching(pair, candidate, level.w))))))
-    return 'tandem-border-conflict';
-  if (domains.some((domain, i) => domains.some((other, j) => i !== j &&
-    domain.some(pair => other.every(candidate => touching(pair, candidate, level.w))))))
-    return 'tandem-border-elimination';
+export function solveTandem(level, dots, options) {
+  return search(tandemDomains(level, dots), domains=>prune(level,domains), options);
+}
+
+export function tandemHint(level, dots, notes=[]) {
+  const raw=tandemDomains(level,dots), domains=raw.slice();
+  if(raw.some(domain=>!domain.length)) return 'tandem-region-conflict';
+  if(!prune(level,domains)) return 'tandem-border-conflict';
+  const proof=search(domains,d=>prune(level,d),{limit:1,budget:500});
+  if(proof.exhaustive&&!proof.solutions.length) return 'tandem-border-conflict';
+
+  // Riscos são hipóteses do jogador, nunca restrições para vencer.
+  const crossed=new Set(notes);
+  if(domains.some(domain=>!domain.some(pair=>pair.every(i=>!crossed.has(i)))))
+    return 'tandem-note-review';
+  if(domains.some((domain,i)=>domain.length<raw[i].length)) return 'tandem-border-elimination';
+  const placed=new Set([...level.g,...dots]);
+  if(domains.some(domain=>domain.length===1&&domain[0].some(i=>!placed.has(i)))) return 'tandem-pair-constrained';
   return 'tandem-compare-regions';
 }
 

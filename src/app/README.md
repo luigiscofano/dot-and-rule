@@ -53,3 +53,7 @@ das regras nem no identificador de uma partida aleatória.
 Beacon Run, Skip Turn, Reverse, Stride e Halfway verificam restrições do
 estado atual ao pedir dica. O [guia de engenharia](../../docs/engenharia/dicas.md)
 explica quais contradições são comprovadas e por que nenhum destino é marcado.
+
+Ripple, Cascade, Slantwise, Sight Line, Tandem e Split Vote também dispõem
+de [dicas baseadas no estado](../../docs/engenharia/dicas-deducao.md).
+Em Tandem, riscar casas representa hipótese, não regra obrigatória de vitória.

@@ -322,7 +322,7 @@ export function chooseShape(level, s, shape, id='29') {
   }
   if(patternIds.includes(id)) return patternStatus(id,level,s.board)==='conflict'?'pattern-'+id+'-conflict':null;
   if(deductionIds.includes(id)) return deductionStatus(id,level,s.board)==='conflict' ? 'reason-'+id+'-conflict' : null;
-  const reason = splitVoteHint(level, shapes);
+  const reason = splitVoteHint(level, shapes, {localOnly:true});
   return reason === 'split-count-conflict' ? reason : null;
 }
 
@@ -339,7 +339,7 @@ export function hint(id, level, s) {
   if (id === '01') return mirrorStatus(level,s.board.dots)==='conflict'?'mirror-conflict':'mirror-'+level.axis;
   if (id === '02') return blackoutStatus(level,s.board.dots)==='conflict'?'blackout-conflict':'blackout-compare';
   if (id === '06') return inflowHint(level, s.board.links);
-  if (id === '28') return tandemHint(level, s.board.dots);
+  if (id === '28') return tandemHint(level, s.board.dots, s.board.notes);
   return splitVoteHint(level, s.board.shapes);
 }
 export function won(id, level, s) {

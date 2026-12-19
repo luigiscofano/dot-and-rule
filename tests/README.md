@@ -66,3 +66,6 @@ Skip Turn e Reverse, preserva suas quinze âncoras e testa a ordem da
 `route-hints.test.mjs` prova que a dica distingue um desvio impossível
 quando outras rotas ainda funcionam de uma posição já bloqueada e que
 repeti-la não muda o estado nem devolve coordenadas.
+
+`deduction-hints.test.mjs` exercises representative states and contradictions
+of Ripple, Cascade, Slantwise, Sight Line, Tandem and Split Vote.

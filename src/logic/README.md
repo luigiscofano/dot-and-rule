@@ -136,3 +136,6 @@ mensagens de Beacon Run, Skip Turn, Reverse, Stride e Halfway. Consulte
 Rigid Line, Offset, Fold e Margin recebem parâmetros de campanha para
 controlar tamanho, listras ou quantidade de pistas, sem mudar a geração
 por semente do modo aleatório. Veja [os perfis verificados](../../docs/engenharia/dificuldade.md#terceira-calibração-alturas-deslocamentos-e-dobras).
+
+[Contagens, trios e regiões](../../docs/engenharia/dicas-deducao.md):
+dicas em seis motores derivadas dos domínios atuais sem ler gabaritos.
