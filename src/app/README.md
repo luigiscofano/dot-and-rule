@@ -35,9 +35,9 @@ As dez fases por jogo passaram pela calibração automatizada, que não substitu
 
 </details>
 
-Em Misprint, alinhamento e ampliação ficam na sessão, separados dos palpites. Quarter Turn gira a peça pelos dois controles; Overprint atualiza a impressão ao marcar o original.
+Em Misprint, alinhamento e ampliação ficam na sessão, separados dos palpites. Quarter Turn gira a peça pelos dois controles e volta à orientação de origem; Inflow percorre os canais válidos e volta à ausência de seta; Overprint atualiza a impressão ao marcar o original.
 
-Underpass permite escolher e editar a orientação de cada casa. Em Seams e Perforate, o primeiro toque seleciona uma ponta, o segundo confirma o par e repetir a primeira ponta cancela.
+Underpass, Cascade, Core, Wave, Slantwise, Tandem e Split Vote avançam por um estado a cada clique, toque, Enter ou Espaço na mesma casa, até voltar ao vazio. A paleta opcional prepara um único valor para a próxima casa. No modo assistido, a jogada recusada não entra no tabuleiro nem no histórico; repetir na mesma casa tenta a próxima opção. Em Seams e Perforate, o primeiro toque seleciona uma ponta, o segundo confirma o par e repetir a primeira ponta cancela.
 
 Pulse Ring atualiza as frações a cada ativação; Dial usa os mesmos controles de seleção de pares num tabuleiro circular.
 

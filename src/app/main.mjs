@@ -7,6 +7,7 @@ import { checkInflow } from '../logic/inflow.mjs';
 import { renderBoard } from './boards.mjs';
 import { copy } from './strings.mjs';
 import { playMove, redoMove } from './assist.mjs';
+import { shortcutMark, usesCellCycle } from './cell-cycles.mjs';
 import { assistCopy } from './assist-copy.mjs';
 import {technique,tutorialCopy} from './tutorial-copy.mjs';
 import {tutorials} from './tutorial-data.mjs';
@@ -39,7 +40,8 @@ panel?.addEventListener('click',event=>{
 });
 const groups = ['position','lines','patterns'];
 let menu = true, menuFilter = 'all', randomOpen = false, randomDifficulty = difficulties[0], message = null;
-let loadedKey, level, generation, rejectedCycle;
+let loadedKey, level, generation, rejectedCycle, armedShape;
+function clearPendingMove(){rejectedCycle=null;armedShape=undefined;}
 const id = () => save.active.split(':')[0];
 function gameState() {
   if (loadedKey !== save.active) {
@@ -50,7 +52,10 @@ function gameState() {
     }
     loadedKey = save.active;
   }
-  return save.sessions[loadedKey] ??= {...newSession(level),campaignRevision:campaignRevision(loadedKey)};
+  const session=save.sessions[loadedKey] ??= {...newSession(level),campaignRevision:campaignRevision(loadedKey)};
+  // Só havia seleção persistida quando a paleta exigia uma casa armada.
+  if(usesCellCycle(id())) session.selected=null;
+  return session;
 }
 const action = (id, label, opts = {}) =>
   `<button type="button" data-action="${id}" ${opts.className ? `class="${opts.className}"` : ''} ${opts.label ? `aria-label="${opts.label}"` : ''} ${opts.off ? 'disabled' : ''} ${opts.attrs ?? ''}>${label}</button>`;
@@ -58,6 +63,7 @@ const go = k => {
   const game=gameFor(k.split(':')[0]);
   save.lastGroup[game.group]=game.id;
   save.active=k;
+  clearPendingMove();
   message=null;
   randomOpen=false;
   const hash='#game-'+game.id;
@@ -67,7 +73,7 @@ const go = k => {
 function routeFromLocation(){
   const selected=gameFromHash(location.hash);
   menu=!selected;
-  rejectedCycle=null;
+  clearPendingMove();
   message=null;
   randomOpen=false;
   if(selected&&selected!==id()) save.active=campaignKey(selected,save.lastCampaign[selected]);
@@ -112,11 +118,11 @@ function newRandom(difficulty,keyboard){
     worker.postMessage({id:game,difficulty,seed});
   }catch{ runLocally(); }
 }
-function applyMove(game,s,kind,value){
+function applyMove(game,s,kind,value,mark){
   const key=[save.active,kind,value,s.tool].join('/');
   const priorCycle=rejectedCycle?.key===key?rejectedCycle.value:undefined;
-  const {reason,cycle}=playMove(game,level,s,kind,value,{assisted:save.assisted,priorCycle});
-  rejectedCycle=cycle===undefined?null:{key,value:cycle};
+  const {reason,cycle}=playMove(game,level,s,kind,value,{assisted:save.assisted,priorCycle,mark});
+  rejectedCycle=cycle===undefined?null:{key,value:cycle,cell:value};
   if(reason) message=['review',reason];
 }
 function render() {
@@ -152,7 +158,7 @@ function render() {
   if(liveStatus.textContent!==announcement) liveStatus.textContent=announcement;
   const primary = done ? random ? ['again','randomAgain'] : Number(value)===10 ? ['next','next'] : ['advance','nextLevel'] : ['hint','hint'];
   const controls = `<footer><div class="actions">${action('undo','↶ '+t('undo'),{off:!s.undo.length && s.selected===null})}${action('redo','↷ '+t('redo'),{off:!s.redo.length})}${action('restart',t('restart'))}</div>${action(primary[0],t(primary[1]),{className:'primary',off:!!generation&&primary[0]==='again'})}</footer>`;
-  root.innerHTML = mast+tabs+`<main><div class="layout">${intro}<div class="field" role="group" aria-label="${game.title}">${renderBoard(id(),level,{...s,unassisted:!save.assisted},t,done)}</div>${note}</div>${controls}${!stored?`<p role="status">${t('saveError')}</p>`:''}</main>`;
+  root.innerHTML = mast+tabs+`<main><div class="layout">${intro}<div class="field" role="group" aria-label="${game.title}">${renderBoard(id(),level,{...s,unassisted:!save.assisted,armedShape},t,done)}</div>${note}</div>${controls}${!stored?`<p role="status">${t('saveError')}</p>`:''}</main>`;
 }
 root.addEventListener('click',event=>{
   const pressed = event.target.closest('button[data-action]');
@@ -167,7 +173,7 @@ root.addEventListener('click',event=>{
   }
   if(a==='menu'||a.startsWith('style-')||/^g\d+$/.test(a)){
     cancelGeneration();
-    rejectedCycle=null;
+    clearPendingMove();
     if(a==='menu'){
       history.pushState(null,'',location.pathname+location.search);
       routeFromLocation();
@@ -181,6 +187,9 @@ root.addEventListener('click',event=>{
   const s=gameState(), game=id();
   if(generation&&!['theme','generate','again'].includes(a)){cancelGeneration();if(a==='tutorial')render();}
   if(a==='tutorial'){
+    const wasArmed=armedShape!==undefined;
+    clearPendingMove();
+    if(wasArmed) render();
     const {level:example,steps}=tutorials[game];
     const frames=makeTutorialFrames(game,example,steps);
     const captions=[t('tutorial-start'),...steps.map(({moves},i)=>{
@@ -193,10 +202,9 @@ root.addEventListener('click',event=>{
       notes:[t('rule-'+game),t('guide-'+game),technique[game][languages.indexOf(save.lang)]],t,opener:root.querySelector('[data-action="tutorial"]')});
     return;
   }
-  const priorSelection = s.selected;
   const index = games.findIndex(g=>g.id===game);
   message = null;
-  if(!/^c\d+$|^rotate-[0-3]$/.test(a)) rejectedCycle=null;
+  if(!/^(?:c\d+|rotate-[0-3]|tool-\w[\w-]*)$/.test(a)) clearPendingMove();
   if (a==='assist') save.assisted=!save.assisted;
   else if (a==='prev' || a==='next') goGame(games[(index+(a==='prev'?-1:1)+games.length)%games.length].id);
   else if (a.startsWith('tab-')) goGame(save.lastGroup[a.slice(4)]);
@@ -224,28 +232,40 @@ root.addEventListener('click',event=>{
     if (!report.valid) message=['review',report.reason];
   } else if (a.startsWith('tool-')) {
     const selected=a.slice(5);
-    if (['07','08','19','21','25','29'].includes(game)) {
-      const shape=/^digit-[1-7]$/.test(selected)?Number(selected.at(-1)):({dot:0,triangle:1,square:2,downward:0,upward:1,vertical:0,horizontal:1}[selected]??null);
-      applyMove(game,s,'shape',game==='07'&&shape!==null?1-shape:shape);
+    rejectedCycle=null;
+    if (usesCellCycle(game)) {
+      const mark=shortcutMark(game,selected);
+      armedShape=armedShape===mark?undefined:mark;
     } else { s.selected=null; s.tool=selected; }
   } else if (/^c\d+$/.test(a)) {
-    applyMove(game,s,'cell',Number(a.slice(1)));
+    const cell=Number(a.slice(1));
+    if(usesCellCycle(game)){
+      const mark=armedShape;
+      armedShape=undefined;
+      applyMove(game,s,mark===undefined?'cycle':'direct',cell,mark);
+    }else applyMove(game,s,'cell',cell);
   }
   render();
   if (event.detail===0) {
-    const destination=focusAfterAction(root,{action:a,game,session:s,priorSelection,menu});
+    const destination=focusAfterAction(root,{action:a,menu});
     (destination??root.querySelector('h1'))?.focus();
   }
 });
 root.addEventListener('keydown',event=>boardKeydown(event,root));
+root.addEventListener('focusin',event=>{
+  const action=event.target.dataset.action;
+  if(rejectedCycle&&/^c\d+$/.test(action??'')&&Number(action.slice(1))!==rejectedCycle.cell) rejectedCycle=null;
+});
 root.addEventListener('change',e=>{
   if (e.target.id==='language' && languages.includes(e.target.value)) {
     save.lang=e.target.value;
+    clearPendingMove();
     render();
     root.querySelector('#language').focus({preventScroll:true});
   }
   if (e.target.id==='difficulty' && difficulties.includes(e.target.value)) {
     randomDifficulty=e.target.value;
+    clearPendingMove();
     if(generation){cancelGeneration();render();root.querySelector('#difficulty')?.focus();}
   }
 });

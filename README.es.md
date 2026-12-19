@@ -362,7 +362,7 @@ El modo libre es el predeterminado. Activa Modo asistido dentro del juego para b
 
 **Símbolos y pistas:** Números: totales de extremos; trazos: orientación horizontal o vertical.
 
-**Controles:** Selecciona una casilla vacía y elige un trazo. Un trazo puede tocar dos pistas. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+**Controles:** Pulsa la misma casilla para alternar: horizontal, vertical y vacío. Elige antes un símbolo solo para colocarlo directamente en la siguiente casilla. Un trazo puede tocar dos pistas. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 **Primer enfoque:** Comprueba qué posiciones vecinas pueden contribuir a la pista. Una orientación que no la toca no cuenta.
 
@@ -413,7 +413,7 @@ El modo libre es el predeterminado. Activa Modo asistido dentro del juego para b
 
 **Símbolos y pistas:** Punto, triángulo y cuadrado: ciclo; símbolos fijos: pistas; casillas vacías: valores.
 
-**Controles:** Selecciona una casilla vacía o marcada y elige una figura. Las figuras impresas también dan pistas hacia arriba. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+**Controles:** Pulsa la misma casilla para alternar: punto, triángulo, cuadrado y vacío. Elige antes un símbolo solo para colocarlo directamente en la siguiente casilla. Las figuras impresas también dan pistas hacia arriba. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 **Primer enfoque:** Lee los dos padres y la pieza de abajo. Si coinciden, pasa al símbolo siguiente; si no, usa el símbolo que falta.
 
@@ -974,7 +974,7 @@ El modo libre es el predeterminado. Activa Modo asistido dentro del juego para b
 
 **Símbolos y pistas:** Los dígitos en casillas son entradas, los impresos son fijos y un círculo en un cruce describe las cuatro casillas vecinas.
 
-**Controles:** Selecciona una casilla y luego un número. Los números iguales en diagonal no cuentan; dos parejas dan cero. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+**Controles:** Pulsa la misma casilla para alternar: 1 hasta el número más alto y luego vacío. Elige antes un símbolo solo para colocarlo directamente en la siguiente casilla. Los números iguales en diagonal no cuentan; dos parejas dan cero. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 **Primer enfoque:** En el bloque de cuatro casillas, excluye ambas copias de un número repetido. Comprueba también las filas y columnas completas.
 
@@ -1076,7 +1076,7 @@ El modo libre es el predeterminado. Activa Modo asistido dentro del juego para b
 
 **Símbolos y pistas:** Trazos verticales y horizontales; los números del borde cuentan cambios en su fila o columna.
 
-**Controles:** Selecciona una casilla y un trazo. Cuenta los cambios, no los trazos. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+**Controles:** Pulsa la misma casilla para alternar: vertical, horizontal y vacío. Elige antes un símbolo solo para colocarlo directamente en la siguiente casilla. Cuenta los cambios, no los trazos. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 **Primer enfoque:** Cuenta los cambios entre trazos consecutivos, no los trazos en una dirección. Un cero obliga a que toda la línea sea igual.
 
@@ -1280,7 +1280,7 @@ El modo libre es el predeterminado. Activa Modo asistido dentro del juego para b
 
 **Símbolos y pistas:** Las dos inclinaciones de trazo son las opciones de la casilla; los números en los vértices cuentan los extremos que los tocan.
 
-**Controles:** Selecciona una casilla y elige su diagonal. Vuelve a la casilla para cambiar o borrar el trazo. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+**Controles:** Pulsa la misma casilla para alternar: descendente, ascendente y vacío. Elige antes un símbolo solo para colocarlo directamente en la siguiente casilla. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 **Primer enfoque:** Un vértice con cero descarta toda diagonal que lo tocaría. Comprueba ambos extremos de cada trazo nuevo.
 
@@ -1433,7 +1433,7 @@ El modo libre es el predeterminado. Activa Modo asistido dentro del juego para b
 
 **Símbolos y pistas:** Los contornos gruesos delimitan regiones; la línea une los puntos vecinos; la cruz anota una hipótesis.
 
-**Controles:** Los puntos fijos cuentan. Una línea une cada pareja completa; usa Tachar para anotar una hipótesis. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+**Controles:** Pulsa la misma casilla para alternar: punto, cruz y vacío; la cruz solo es una nota. Elige antes un símbolo solo para colocarlo directamente en la siguiente casilla. Los puntos fijos cuentan; una línea une cada pareja completa. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 **Primer enfoque:** Considera las casillas vecinas como parejas en cada región. Antes de marcar, verifica que el punto no bloquee la región del otro lado del borde.
 
@@ -1484,7 +1484,7 @@ El modo libre es el predeterminado. Activa Modo asistido dentro del juego para b
 
 **Símbolos y pistas:** Rellena con ● o △; una pista de círculo o triángulo pide tres de su símbolo; = pide dos de cada.
 
-**Controles:** Selecciona una casilla y elige su símbolo. Puedes volver a una marca y cambiarla. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+**Controles:** Pulsa la misma casilla para alternar: punto, triángulo y vacío. Elige antes un símbolo solo para colocarlo directamente en la siguiente casilla. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 **Primer enfoque:** Compara dos pistas que se superponen. Descuenta mentalmente las casillas comunes para ver qué dice cada pista de sus casillas exclusivas.
 

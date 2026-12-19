@@ -37,7 +37,7 @@ function tandem(l, s, t, done) {
       state, done || printed);
   }).join('');
   return `<div class="board tandem" style="--n:${l.w}">${cells}${lineLayer(l.w, l.w, tandemPairs(l, s.board.dots).map(([a,b]) => segment(a,b,l.w,'pair')).join(''))}</div>` +
-    tools(t, tool('tool-dot',t,s.tool !== 'cross',done,'● ' + t('dot')) + tool('tool-cross',t,s.tool === 'cross',done,'× ' + t('cross')));
+    tools(t, tool('tool-dot',t,s.armedShape===0,done,'● ' + t('dot')) + tool('tool-cross',t,s.armedShape===1,done,'× ' + t('cross')) + tool('tool-erase',t,s.armedShape===null,done,t('erase')));
 }
 
 function split(l, s, t, done) {
@@ -49,10 +49,9 @@ function split(l, s, t, done) {
       (fixed ? 'fixed' : shape === undefined ? 'vacant' : 'played') + (selected ? ' selected' : ''),done||fixed);
   }).join('');
   const clues = Object.entries(l.q).map(([i,n]) => `<span role="img" class="vote" aria-label="${t(['','threeDots','twoEach','threeTriangles'][n])}: ${coord(+i,l.w,t)}" style="left:${100*(i%l.w+1)/l.w}%;top:${100*(Math.floor(i/l.w)+1)/l.w}%">${['','●','=','△'][n]}</span>`).join('');
-  const off = s.selected === null || done;
   return `<div class="board" style="--n:${l.w}">${cells}${clues}</div>` +
-    tools(t, tool('tool-dot',t,undefined,off,symbol(0)) + tool('tool-triangle',t,undefined,off,symbol(1)) +
-      tool('tool-erase',t,undefined,off,'× ' + t('erase')));
+    tools(t, tool('tool-dot',t,s.armedShape===0,done,symbol(0)) + tool('tool-triangle',t,s.armedShape===1,done,symbol(1)) +
+      tool('tool-erase',t,s.armedShape===null,done,'× ' + t('erase')));
 }
 
 function flow(l, s, t, done) {
@@ -116,9 +115,8 @@ function drawChoice(i,w,t,s,done,fixed,value,visual,names,display=i) {
     (fixed?'fixed':value===undefined?'vacant':'played')+(selected?' selected':''),done||fixed,display);
 }
 function shapeRack(names,t,done,s,visual) {
-  const off=done||s.selected===null;
-  return tools(t,names.map((key,i)=>tool('tool-'+key,t,undefined,off,visual(i))).join('')+
-    tool('tool-erase',t,undefined,off,'× '+t('erase')));
+  return tools(t,names.map((key,i)=>tool('tool-'+key,t,s.armedShape===i,done,visual(i))).join('')+
+    tool('tool-erase',t,s.armedShape===null,done,'× '+t('erase')));
 }
 function cascade(l,s,t,done) {
   const names=['dot','triangle','square'];
@@ -203,9 +201,9 @@ function patternGrid(id,l,s,t,done){
   const clues=core?l.c.map(([y,x,n])=>`<span class="core-pin" role="img" aria-label="${t('block-clue')}, ${coord(y*w+x,w,t)}: ${n}" style="left:${(x+1)*100/w}%;top:${(y+1)*100/w}%">${n}</span>`).join('')
     :l.c.map((n,i)=>`<span class="rim-mark ${i<w?'left':'above'}" style="--at:${measure(i%w,w)}%" role="img" aria-label="${t(i<w?'row':'col')} ${i%w+1}: ${n}">${n}</span>`).join('');
   const keys=(core?Array.from({length:w},(_,i)=>['digit-'+(i+1),String(i+1)]):[['vertical','┃'],['horizontal','━']]);
-  const rack=keys.map(([key,glyph])=>button('tool-'+key,core?glyph:t(key),glyph,{className:'chip',off:done||s.selected===null})).join('');
+  const rack=keys.map(([key,glyph],i)=>button('tool-'+key,core?glyph:t(key),glyph,{className:'chip',off:done,pressed:s.armedShape===(core?i+1:i)})).join('');
   return `<div class="board clue-board ${core?'core-board':'pattern-rim wave-board'}" style="--n:${w}">${cells}${clues}</div>`+
-    tools(t,rack+tool('tool-erase',t,undefined,done||s.selected===null,t('erase')));
+    tools(t,rack+tool('tool-erase',t,s.armedShape===null,done,t('erase')));
 }
 
 function pathBoard(id,l,s,t,done){
@@ -335,7 +333,7 @@ function coverBoard(id,l,s,t,done){
       return `<rect class="covered-area" x="${r.x+.06}" y="${r.y+.06}" width="${r.w-.12}" height="${r.h-.12}"/>`;
     }).join('')):'';
   const controls=id==='07'?tools(t,['horizontal','vertical','erase'].map((k,i)=>
-    tool('tool-'+k,t,false,done||selected===null,['━','┃','×'][i])).join('')):'';
+    tool('tool-'+k,t,s.armedShape===[0,1,null][i],done,['━','┃','×'][i])).join('')):'';
   return `<div class="board cover-board" style="--n:${w};--h:${h}">${cells}${overlay}</div>`+controls;
 }
 

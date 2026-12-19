@@ -11,7 +11,7 @@
 Draw one diagonal per cell. Each corner number counts the diagonal ends meeting there.
 
 ### Controls
-Select a cell, then choose its diagonal. Revisit a cell to change or erase the stroke. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+Press the same cell to cycle: descending, ascending, then blank. Choose a symbol first only to place it directly in the next cell. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 ### First approach
 A zero corner excludes every diagonal that would touch it. Check each new slash against both endpoints.
@@ -74,7 +74,7 @@ A fixed seed makes the example reproducible. Difficulty is selected by the engin
 Trace uma diagonal por casa. O número de cada canto conta quantas pontas chegam ali.
 
 ### Controles
-Selecione uma casa e escolha a diagonal. Volte à casa para trocar ou apagar o traço. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+Acione a mesma casa para alternar: descendente, ascendente e vazio. Escolha um símbolo antes apenas para aplicá-lo direto na próxima casa. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 ### Primeira abordagem
 Um vértice com zero elimina toda diagonal que o tocaria. Confira as duas pontas de cada novo traço.
@@ -137,7 +137,7 @@ Uma semente fixa torna a amostra reproduzível. O motor seleciona a faixa; a mé
 Traza una diagonal por casilla. Cada número cuenta los extremos que llegan a esa esquina.
 
 ### Controles
-Selecciona una casilla y elige su diagonal. Vuelve a la casilla para cambiar o borrar el trazo. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+Pulsa la misma casilla para alternar: descendente, ascendente y vacío. Elige antes un símbolo solo para colocarlo directamente en la siguiente casilla. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 ### Primer enfoque
 Un vértice con cero descarta toda diagonal que lo tocaría. Comprueba ambos extremos de cada trazo nuevo.
@@ -200,7 +200,7 @@ Una semilla fija hace reproducible la muestra. El motor elige la franja; el indi
 Tracez une diagonale par case. Chaque nombre indique combien d’extrémités se rejoignent à ce sommet.
 
 ### Commandes
-Sélectionnez une case, puis sa diagonale. Revenez à la case pour modifier ou effacer le trait. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+Actionnez la même case pour alterner : descendante, montante, puis vide. Choisissez d’abord un symbole seulement pour le placer directement dans la prochaine case. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 ### Première approche
 Un sommet à zéro exclut toute diagonale qui le toucherait. Vérifiez les deux extrémités de chaque nouveau trait.
