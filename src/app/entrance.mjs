@@ -67,5 +67,6 @@ export function showOpening(root) {
   };
   paintOpeningInk(paths,0);
   frame=requestAnimationFrame(redraw);
-  timer=setTimeout(finish,2880);
+  // O evento encerra normalmente; a espera extra cobre navegadores sem o evento.
+  timer=setTimeout(finish,3630);
 }

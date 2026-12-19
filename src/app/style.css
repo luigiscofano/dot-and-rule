@@ -273,12 +273,13 @@ header + main > h1 { margin-top:16px; }
 .home-menu .catalog button { display:grid; grid-template-columns:2.1em minmax(0,1fr) 3em; align-items:center; gap:6px; }
 .home-menu .catalog button small:last-child { text-align:right; }
 .home-menu .catalog button:hover { background:var(--wash); }
-.opening { position:fixed; inset:0; z-index:20; display:grid; place-items:center; pointer-events:none; background:var(--paper); animation:opening-paper 2750ms ease-out both; }
-.opening .brand { animation:opening-type 2750ms ease-out both; }
-.arriving .home-menu { animation:opening-menu 2750ms ease-out both; }
-@keyframes opening-paper { 0%,87% { opacity:1; } 100% { opacity:0; } }
-@keyframes opening-type { 0% { opacity:0; transform:translateY(4px); } 11%,87% { opacity:1; transform:translateY(0); } 100% { opacity:0; } }
-@keyframes opening-menu { 0%,87% { opacity:0; } 100% { opacity:1; } }
+/* A marca completa fica visível 750 ms antes de dissolver para o menu. */
+.opening { position:fixed; inset:0; z-index:20; display:grid; place-items:center; pointer-events:none; background:var(--paper); animation:opening-paper 3500ms ease-out both; }
+.opening .brand { animation:opening-type 3500ms ease-out both; }
+.arriving .home-menu { animation:opening-menu 3500ms ease-out both; }
+@keyframes opening-paper { 0%,90% { opacity:1; } 100% { opacity:0; } }
+@keyframes opening-type { 0% { opacity:0; transform:translateY(4px); } 8.6%,90% { opacity:1; transform:translateY(0); } 100% { opacity:0; } }
+@keyframes opening-menu { 0%,90% { opacity:0; } 100% { opacity:1; } }
 @media (min-width:700px) { .home-menu .catalog { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media (prefers-reduced-motion:reduce) { .opening { display:none; } .arriving .home-menu { animation:none; } }
 /* Só o glifo histórico muda; a tipografia e a posição do ponto permanecem. */
@@ -297,13 +298,13 @@ header + main > h1 { margin-top:16px; }
 .opening-strokes { position:absolute; inset:0; width:100%; height:100%; overflow:visible; fill:var(--red); }
 
 /* O ponto cai no lugar da marca estática, sem alterar sua posição final. */
-.opening .brand::after { animation:opening-dot 2750ms linear both; }
+.opening .brand::after { animation:opening-dot 2400ms linear both; }
 @keyframes opening-dot {
-  0%,75% { opacity:0; transform:translateY(-.42em) scale(.7,1.3); }
-  77% { opacity:1; transform:translateY(-.33em) scale(.77,1.2); animation-timing-function:cubic-bezier(.5,.05,.85,1); }
-  83% { opacity:1; transform:translateY(0) scale(1.26,.75); }
-  85% { opacity:1; transform:translateY(-.045em) scale(.95,1.06); }
-  87%,100% { opacity:1; transform:none; }
+  0%,86% { opacity:0; transform:translateY(-.42em) scale(.7,1.3); }
+  88.2% { opacity:1; transform:translateY(-.33em) scale(.77,1.2); animation-timing-function:cubic-bezier(.5,.05,.85,1); }
+  95.1% { opacity:1; transform:translateY(0) scale(1.26,.75); }
+  97.4% { opacity:1; transform:translateY(-.045em) scale(.95,1.06); }
+  100% { opacity:1; transform:none; }
 }
 
 /* O estado também é comunicado pelo marcador e por aria-pressed. */
