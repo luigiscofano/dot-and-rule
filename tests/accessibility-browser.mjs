@@ -38,12 +38,17 @@ try{
   await key('c4');
   assert.match(await active(),/^c\d+$/,'the newly disabled route cell yields focus to a continuable board control');
 
+  // A auditoria de nomes usa partidas novas: Cascade já foi concluído acima.
+  const auditPage=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+  await auditPage.goto(process.env.APP_URL??'http://127.0.0.1:8765');
+  const auditKey=id=>auditPage.locator(`[data-action="${id}"]`).first().press('Enter');
   for(const language of languages){
-    await page.locator('#language').selectOption(language);
+    await auditPage.locator('#language').selectOption(language);
     for(const game of games){
-      await choose(game.id);
-      assert.equal(await page.locator('html').getAttribute('lang'),language);
-      const labels=await page.locator('.field button[data-action]:not(:disabled)').evaluateAll(buttons=>
+      await auditKey('menu');
+      await auditKey('g'+game.id);
+      assert.equal(await auditPage.locator('html').getAttribute('lang'),language);
+      const labels=await auditPage.locator('.field button[data-action]:not(:disabled)').evaluateAll(buttons=>
         buttons.map(button=>button.getAttribute('aria-label')||button.textContent.trim()));
       assert.ok(labels.length>0,game.title);
       assert.ok(labels.every(Boolean),game.title+' '+language+' has an unnamed action');
