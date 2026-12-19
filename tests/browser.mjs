@@ -275,6 +275,21 @@ try {
         assert.equal(await el('c3').locator('.symbol').count(),0);
         await press('assist');
       }
+      if(id==='25'){
+        assert.equal(await page.locator('.field .tools').count(),0);
+        const tip=page.locator('.slant-tip');
+        const cell=el('c0');
+        await page.locator('#language').selectOption('pt-BR');
+        assert.match(await tip.textContent(),/Clique ou toque na casa/);
+        await page.locator('#language').selectOption('fr');
+        assert.match(await tip.textContent(),/Cliquez ou touchez la case/);
+        await press('c0');
+        assert.equal(await cell.locator('.diagonal.descending').count(),1);
+        await press('c0');
+        assert.equal(await cell.locator('.diagonal.ascending').count(),1);
+        await press('c0');
+        assert.equal(await cell.locator('.diagonal').count(),0);
+      }
       if(id==='27'){
         const open=el('c0');
         await press('c0');

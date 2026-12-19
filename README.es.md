@@ -933,7 +933,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 
 **Símbolos y pistas:** Las dos inclinaciones de trazo son las opciones de la casilla; los números en los vértices cuentan los extremos que los tocan.
 
-**Controles:** Pulsa la misma casilla para alternar: descendente, ascendente y vacío. Elige antes un símbolo solo para colocarlo directamente en la siguiente casilla. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+**Controles:** Pulsa la misma casilla para alternar: descendente, ascendente y vacío. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 **Primer enfoque:** Un vértice con cero descarta toda diagonal que lo tocaría. Comprueba ambos extremos de cada trazo nuevo.
 

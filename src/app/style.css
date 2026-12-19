@@ -185,6 +185,7 @@ footer button { min-height:44px; padding:5px 9px; }
 .numeric.met { text-decoration:underline; text-underline-offset:3px; }
 .dot-total { color:var(--fade); font-size:13px; }
 .board.slant { width:min(calc(100% - 30px),500px); margin:12px 0; }
+.slant-tip { max-width:100%; margin:0; color:var(--fade); font-size:.85rem; text-align:center; }
 .corner.met { border-width:2px; background:var(--wash); text-decoration:underline; }
 .diagonal { display:block; position:absolute; width:141.421%; height:2px; background:currentColor; transform:rotate(45deg); pointer-events:none; }
 .diagonal.ascending { transform:rotate(-45deg); }

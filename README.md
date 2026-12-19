@@ -933,7 +933,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 
 **Symbols and clues:** The two slash directions are the cell choices; vertex numbers count ends touching them.
 
-**Controls:** Press the same cell to cycle: descending, ascending, then blank. Choose a symbol first only to place it directly in the next cell. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+**Controls:** Press the same cell to cycle: descending, ascending, then blank. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 **First approach:** A zero corner excludes every diagonal that would touch it. Check each new slash against both endpoints.
 
