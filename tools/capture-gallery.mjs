@@ -1,0 +1,197 @@
+import assert from 'node:assert/strict';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { resolve } from 'node:path';
+import { chromium } from 'playwright';
+import { games } from '../src/app/session.mjs';
+
+const output=resolve(process.env.GALLERY_DIR??'docs/galeria');
+const appUrl=process.env.APP_URL??'http://127.0.0.1:8765';
+const python=process.env.PYTHON??'python3';
+
+// Cada sequência usa ações reais na primeira fase. Mostra uma jogada,
+// seleção ou vista própria, sem resolver o mapa na imagem editorial.
+const interactions={
+  '01':['c3'], '02':['c0'], '03':['c4'], '04':['c8'],
+  '05':['c4','c5'], '06':['c0'], '07':['c1','tool-horizontal'], '08':['c3','tool-square'],
+  '09':['c2'], '10':['align-prints'], '11':['c3','c5'], '12':['c0'],
+  '13':['c0','c1'], '14':['rotate-0'], '15':['c2'], '16':['c3','fold-right'],
+  '17':['c0'], '18':['c3','c6'], '19':['c1','tool-digit-1'], '20':['c0','c1'],
+  '21':['c0','tool-vertical'], '22':['c6','c0'], '23':['c6'], '24':['c7','c1'],
+  '25':['c0','tool-downward'], '26':['l3','c0'], '27':['c0'],
+  '28':['tool-cross','first-cell'], '29':['first-cell','tool-triangle'],
+};
+const layout=[
+  {device:'desktop',viewport:{width:1440,height:1000},hasTouch:false,isMobile:false},
+  {device:'mobile',viewport:{width:390,height:844},hasTouch:true,isMobile:true},
+];
+const seed=872761;
+const records=[];
+const screens=[
+  ['menu','Catálogo dos jogos'],
+  ['levels','Seleção das dez fases'],
+  ['random','Tabuleiro gerado em dificuldade média'],
+  ['theme','Alternância para o tema escuro'],
+  ['hint','Dica de raciocínio durante a partida'],
+  ['tutorial','Segunda etapa do tutorial de Inflow'],
+];
+const moment={
+  '01':'Marca posicionada para testar a simetria do padrão.',
+  '02':'Marca no tabuleiro ao comparar as duas estampas.',
+  '03':'Marcação de ponto na grade com pistas de distância.',
+  '04':'Primeiro ponto em uma coluna da linha articulada.',
+  '05':'Dois passos da rota visualizada com faróis numerados.',
+  '06':'Primeira seta orientada pelo canal.',
+  '07':'Primeiro traço horizontal em uma casa editável.',
+  '08':'Primeira peça da composição triangular.',
+  '09':'Primeiro ponto em uma grade de deslocamentos.',
+  '10':'Estampas alinhadas para facilitar a comparação.',
+  '11':'Passo curto e salto longo, sem passar por um losango.',
+  '12':'Ativação de uma posição do anel de pulsos.',
+  '13':'Primeira união entre duas casas adjacentes.',
+  '14':'Uma peça após a rotação em quarto de volta.',
+  '15':'Primeira marca que afeta a composição sobreposta.',
+  '16':'Vista de uma metade depois da primeira marcação.',
+  '17':'Primeiro ponto ao calcular os intervalos das pistas.',
+  '18':'Trecho da rota que distingue curvas de retas.',
+  '19':'Primeiro algarismo na grade de somas parciais.',
+  '20':'Primeiro par selecionado no mostrador circular.',
+  '21':'Primeiro traço numa linha com contagem de mudanças.',
+  '22':'Primeiro par ligado por um retângulo.',
+  '23':'Primeiro avanço da sequência de distâncias.',
+  '24':'Primeira ligação com diamante no ponto médio.',
+  '25':'Primeira diagonal de um cruzamento.',
+  '26':'Uma faixa acionada na fase 3.',
+  '27':'Primeiro ponto colocado em relação às linhas de visão.',
+  '28':'Hipótese marcada sem confirmar uma ligação.',
+  '29':'Primeiro símbolo numa grade de pistas compartilhadas.',
+};
+const thumbnail=(record,label)=>`[![${label}](${record.preview})](${record.file})`;
+function galleryMarkdown(){
+  const overview=screens.map(([screen,label])=>{
+    const images=layout.map(({device})=>thumbnail(records.find(x=>x.screen===screen&&x.device===device),label+' em '+(device==='desktop'?'computador':'celular')));
+    return `| ${label} | ${images.join(' | ')} |`;
+  }).join('\n');
+  const sections=games.map(({id,title})=>{
+    const images=records.filter(x=>x.id===id);
+    const get=(device,state)=>thumbnail(images.find(x=>x.device===device&&x.state===state),
+      title+' em '+(device==='desktop'?'computador':'celular')+', '+(state==='initial'?'tema claro antes da primeira ação':'tema escuro em interação'));
+    return [
+      `<details><summary>${id} · ${title}</summary>`,'',
+      moment[id],'',
+      '| Estado | Computador | Celular |','|---|---|---|',
+      `| Início, tema claro | ${get('desktop','initial')} | ${get('mobile','initial')} |`,
+      `| Interação, tema escuro | ${get('desktop','interaction')} | ${get('mobile','interaction')} |`,
+      '', '</details>','',
+    ].join('\n');
+  }).join('\n');
+  return [
+    '# Galeria de Dot and Rule.', '',
+    '[Início](../../README.md) · [Documentação](../README.md) · [Manifesto de capturas](capturas.json)', '',
+    'Capturas do aplicativo real em Chromium (computador 1440 × 1000 e celular emulado 390 × 844).',
+    'O arquivo original sem perdas abre ao clicar em cada miniatura; capturas de página inteira podem exceder a altura da janela.',
+    'As imagens de interação mostram ações parciais, não gabaritos. Os exemplos de celular não são evidência de teste em aparelho físico.', '',
+    '## Navegação e ajuda', '',
+    '| Tela | Computador | Celular |','|---|---|---|',overview,'',
+    '## 29 jogos', '',sections,
+    '## Reprodução local','',
+    'Sirva a raiz em `http://127.0.0.1:8765` e execute `node tools/capture-gallery.mjs` após instalar Playwright, Chromium e Pillow. Use `GALLERY_DIR` para direcionar os arquivos a uma pasta de trabalho externa.',''
+  ].join('\n');
+}
+const browser=await chromium.launch({
+  headless:true,
+  ...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),
+});
+
+async function capture(page,folder,name,data){
+  await page.evaluate(()=>document.fonts.ready);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' tem rolagem horizontal');
+  assert.equal(await page.locator('html').getAttribute('data-theme'),data.theme,name);
+  const directory=resolve(output,folder);
+  await mkdir(directory,{recursive:true});
+  const file=folder+'/'+name+'.webp', preview=folder+'/'+name+'-mini.webp';
+  const result=spawnSync(python,[new URL('./gallery-webp.py',import.meta.url).pathname,
+    resolve(output,file),resolve(output,preview)],{
+    input:await page.screenshot({fullPage:true,animations:'disabled',caret:'hide'}),encoding:'utf8',
+  });
+  if(result.status!==0) throw new Error(result.error?.message??result.stderr);
+  records.push({...data,file,preview,...JSON.parse(result.stdout)});
+}
+
+try{
+  for(const {device,viewport,hasTouch,isMobile} of layout){
+    const context=await browser.newContext({viewport,hasTouch,isMobile,colorScheme:'light',
+      deviceScaleFactor:1,reducedMotion:'reduce',locale:'en-US',serviceWorkers:'block'});
+    const page=await context.newPage();
+    const errors=[];
+    page.on('pageerror',error=>errors.push(String(error)));
+    page.on('response',response=>{if(response.status()>=400&&response.url().includes(new URL(appUrl).origin)) errors.push(response.status()+' '+response.url());});
+    await page.addInitScript(value=>{
+      const original=Crypto.prototype.getRandomValues;
+      Crypto.prototype.getRandomValues=function(array){
+        if(array instanceof Uint32Array&&array.length===1){array[0]=value;return array;}
+        return original.call(this,array);
+      };
+    },seed);
+    const el=action=>page.locator(`#app [data-action="${action}"]`).first();
+    const press=async action=>{
+      const locator=action==='first-cell'?page.locator('#app .cell:not([disabled])').first():el(action);
+      assert.equal(await locator.getAttribute('disabled'),null,`Ação desabilitada: ${action}`);
+      if(hasTouch) await locator.tap(); else await locator.click();
+    };
+    await page.goto(appUrl);
+    const go=async id=>{await press('menu');await press('g'+id);};
+    const record=(page,folder,name,data)=>capture(page,folder,name,{device,viewport,...data});
+    await press('menu');
+    // A preferência inicial 'auto' é resolvida para claro pelo contexto;
+    // alternar duas vezes registra explicitamente o estado claro no aplicativo.
+    await press('theme');
+    await press('theme');
+    await record(page,'interface','01-menu-'+device,{screen:'menu',theme:'light'});
+    await press('g06');
+    await press('l5');
+    assert.equal(await el('l5').getAttribute('aria-pressed'),'true');
+    await record(page,'interface','02-levels-'+device,{screen:'levels',theme:'light'});
+    await press('random');
+    await page.locator('#difficulty').selectOption('medium');
+    await press('generate');
+    assert.match(await page.locator('.eyebrow').innerText(),new RegExp(String(seed)));
+    await record(page,'interface','03-random-'+device,{screen:'random',theme:'light',seed});
+    await press('campaign');
+    await press('theme');
+    await record(page,'interface','04-theme-'+device,{screen:'theme',theme:'dark'});
+    await press('hint');
+    await page.locator('.notice').getByText('Reasoning',{exact:true}).waitFor();
+    await record(page,'interface','05-hint-'+device,{screen:'hint',theme:'dark'});
+    await press('tutorial');
+    const tutorial=page.getByRole('dialog',{name:/Inflow/});
+    const step=tutorial.getByRole('button',{name:'Next step'});
+    await step.click();
+    assert.match(await tutorial.locator('.tutorial-count').textContent(),/^2 \/ \d+/);
+    await record(page,'interface','06-tutorial-'+device,{screen:'tutorial',theme:'dark'});
+    await page.keyboard.press('Escape');
+    await tutorial.waitFor({state:'detached'});
+    for(const {id,title} of games){
+      await go(id);
+      await page.getByRole('heading',{name:title,exact:true}).waitFor();
+      await press('l1');
+      await press('theme');
+      const data={id,title,screen:'game',level:1};
+      await record(page,'jogos',id+'-'+device+'-light',{...data,theme:'light',state:'initial'});
+      await press('theme');
+      const before=await page.locator('.field').innerHTML();
+      for(const action of interactions[id]) await press(action);
+      const after=await page.locator('.field').innerHTML();
+      assert.notEqual(after,before,id+' não mudou o tabuleiro ou a ferramenta');
+      assert.equal(await el('advance').count(),0,id+' resolveu a fase na captura interativa');
+      await record(page,'jogos',id+'-'+device+'-dark',{...data,
+        level:id==='26'?3:1,theme:'dark',state:'interaction',actions:interactions[id]});
+    }
+    assert.deepEqual(errors,[]);
+    await context.close();
+  }
+  assert.equal(records.length,games.length*4+12);
+  await writeFile(resolve(output,'capturas.json'),JSON.stringify({browser:browser.version(),records},null,2)+'\n');
+  await writeFile(resolve(output,'README.md'),galleryMarkdown());
+  console.log(`${records.length} capturas e ${records.length} miniaturas geradas.`);
+}finally{await browser.close();}
