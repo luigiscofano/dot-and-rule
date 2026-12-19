@@ -1,12 +1,16 @@
 # Instalação e partidas sem rede
 
-[Abra a edição jogável no celular ou no computador](https://dot-and-rule.luigiscofano.chatgpt.site). A edição hospedada pode ser jogada sem login. O endereço serve a mesma edição nos dois dispositivos; progresso e preferências não migram entre o ZIP local e o site.
+[Abra a edição jogável no celular ou no computador](https://luigiscofano.github.io/dot-and-rule/). A edição hospedada pode ser jogada sem login. O endereço serve a mesma edição nos dois dispositivos; progresso e preferências não migram entre o ZIP local e o site.
 
 A aplicação requer HTTPS ou localhost. O manifesto usa caminhos relativos para
 funcionar também no subdiretório de um projeto. Em Chromium, use “Instalar
 aplicativo” quando disponível; no Safari do iPhone, abra Compartilhar e escolha
 “Adicionar à Tela de Início”. Sem instalação, o navegador pode continuar
 oferecendo o mesmo jogo offline após a primeira carga completa.
+
+## Publicação no GitHub Pages
+
+O fluxo `.github/workflows/pages.yml` usa a mesma lista de ativos da edição offline e publica apenas os arquivos do jogo em `/dot-and-rule/`. Os manuais e a galeria ficam no repositório, fora do pacote hospedado. Com a origem mudando, uma partida iniciada no endereço anterior não é transferida automaticamente.
 
 ## Implementação e manutenção
 
