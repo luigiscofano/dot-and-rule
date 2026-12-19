@@ -1,11 +1,13 @@
 import { installation } from './install.mjs';
 import {
   games, gameFor, campaignKey, campaignRevision, readSave, writeSave, getLevel, newSession,
-  chooseCell, chooseShape, undo, redo, hint, won, languages, difficulties,
+  undo, hint, won, languages, difficulties,
 } from './session.mjs';
 import { checkInflow } from '../logic/inflow.mjs';
 import { renderBoard } from './boards.mjs';
 import { copy } from './strings.mjs';
+import { playMove, redoMove } from './assist.mjs';
+import { assistCopy } from './assist-copy.mjs';
 import {technique,tutorialCopy} from './tutorial-copy.mjs';
 import {tutorials} from './tutorial-data.mjs';
 import {makeTutorialFrames} from './tutorial-frames.mjs';
@@ -15,7 +17,7 @@ import {boardKeydown,focusAfterAction} from './keyboard.mjs';
 const storage = { getItem: k => window.localStorage.getItem(k), setItem: (k,v) => window.localStorage.setItem(k,v) };
 const save = readSave(storage);
 const root = document.querySelector('#app');
-const t = k => (copy[k]??tutorialCopy[k])?.[languages.indexOf(save.lang)] ?? '';
+const t = k => (copy[k]??tutorialCopy[k]??assistCopy[k])?.[languages.indexOf(save.lang)] ?? '';
 const panel=document.querySelector('#install-panel');
 const liveStatus=document.querySelector('#game-announcement');
 const appInstall=installation(renderInstall);
@@ -36,7 +38,7 @@ panel?.addEventListener('click',event=>{
 });
 const groups = ['position','lines','patterns'];
 let menu = false, randomOpen = false, randomDifficulty = difficulties[0], message = null;
-let loadedKey, level, generation;
+let loadedKey, level, generation, rejectedCycle;
 const id = () => save.active.split(':')[0];
 function gameState() {
   if (loadedKey !== save.active) {
@@ -91,6 +93,13 @@ function newRandom(difficulty,keyboard){
     worker.postMessage({id:game,difficulty,seed});
   }catch{ runLocally(); }
 }
+function applyMove(game,s,kind,value){
+  const key=[save.active,kind,value,s.tool].join('/');
+  const priorCycle=rejectedCycle?.key===key?rejectedCycle.value:undefined;
+  const {reason,cycle}=playMove(game,level,s,kind,value,{assisted:save.assisted,priorCycle});
+  rejectedCycle=cycle===undefined?null:{key,value:cycle};
+  if(reason) message=['review',reason];
+}
 function render() {
   const s = gameState(), game = gameFor(id()), done = won(id(),level,s);
   const [,value,seed] = save.active.split(':');
@@ -112,15 +121,15 @@ function render() {
     return action('l'+n,completed ? n+' ✓' : n,{label:t('level')+' '+n+(completed?' · '+t('verified'):''),attrs:`aria-pressed="${current}"`});
   }).join('')}</div>`;
   const randomForm = !randomOpen ? '' : `<div class="random"><label for="difficulty">${t('difficulty')}</label><select id="difficulty">${difficulties.map(d=>`<option value="${d}" ${d===randomDifficulty?'selected':''}>${t(d)}</option>`).join('')}</select>${action('generate',t('generate'),{off:!!generation})}</div>`;
-  const intro = `<section class="intro"><div class="eyebrow">${game.id} / 29 · ${random ? `${t(value)} · ${t('seed')} ${seed}` : t('level')+' '+value}</div>${levels}<div class="title"><h1 tabindex="-1">${game.title}</h1><div>${action('prev','←',{label:t('previous')})}${action('next','→',{label:t('next')})}</div></div><p>${t('rule-'+id())}</p><div class="modes">${action('tutorial',t('tutorial'),{attrs:'aria-haspopup="dialog"'})}${action('random',t('random'),{attrs:`aria-expanded="${randomOpen}"`})}${random?action('campaign',t('campaign')):''}</div>${randomForm}</section>`;
+  const intro = `<section class="intro"><div class="eyebrow">${game.id} / 29 · ${random ? `${t(value)} · ${t('seed')} ${seed}` : t('level')+' '+value}</div>${levels}<div class="title"><h1 tabindex="-1">${game.title}</h1><div>${action('prev','←',{label:t('previous')})}${action('next','→',{label:t('next')})}</div></div><p>${t('rule-'+id())}</p><div class="modes">${action('tutorial',t('tutorial'),{attrs:'aria-haspopup="dialog"'})}${action('assist',t('assisted'),{attrs:`aria-pressed="${save.assisted}"`})}${action('random',t('random'),{attrs:`aria-expanded="${randomOpen}"`})}${random?action('campaign',t('campaign')):''}</div>${randomForm}</section>`;
   const [notice,detail] = (generation?['randomWorking','randomBandSearch']:message) ?? (done ? ['verified','success'] : ['turn','guide-'+id()]);
   const note = `<aside class="notice ${notice==='review'?'warning':''}"><b>${t(notice)}</b>${t(detail)}</aside>`;
   const announcement=notice==='turn'?'':t(notice)+': '+t(detail);
   // Mantenha a região viva fora da área re-renderizada para que sua alteração seja anunciável.
   if(liveStatus.textContent!==announcement) liveStatus.textContent=announcement;
   const primary = done ? random ? ['again','randomAgain'] : Number(value)===10 ? ['next','next'] : ['advance','nextLevel'] : ['hint','hint'];
-  const controls = `<footer><div class="actions">${action('undo','↶ '+t('undo'),{off:!s.undo.length && s.selected===null})}${['04','05','06','11','18','19','21','23','24','26'].includes(id())?action('redo','↷ '+t('redo'),{off:!s.redo.length}):''}${action('restart',t('restart'))}</div>${action(primary[0],t(primary[1]),{className:'primary',off:!!generation&&primary[0]==='again'})}</footer>`;
-  root.innerHTML = mast+tabs+`<main><div class="layout">${intro}<div class="field" role="group" aria-label="${game.title}">${renderBoard(id(),level,s,t,done)}</div>${note}</div>${controls}${!stored?`<p role="status">${t('saveError')}</p>`:''}</main>`;
+  const controls = `<footer><div class="actions">${action('undo','↶ '+t('undo'),{off:!s.undo.length && s.selected===null})}${action('redo','↷ '+t('redo'),{off:!s.redo.length})}${action('restart',t('restart'))}</div>${action(primary[0],t(primary[1]),{className:'primary',off:!!generation&&primary[0]==='again'})}</footer>`;
+  root.innerHTML = mast+tabs+`<main><div class="layout">${intro}<div class="field" role="group" aria-label="${game.title}">${renderBoard(id(),level,{...s,unassisted:!save.assisted},t,done)}</div>${note}</div>${controls}${!stored?`<p role="status">${t('saveError')}</p>`:''}</main>`;
 }
 root.addEventListener('click',event=>{
   const pressed = event.target.closest('button[data-action]');
@@ -143,7 +152,9 @@ root.addEventListener('click',event=>{
   const priorSelection = s.selected;
   const index = games.findIndex(g=>g.id===game);
   message = null;
-  if (a==='menu') menu = !menu;
+  if(!/^c\d+$|^rotate-[0-3]$/.test(a)) rejectedCycle=null;
+  if (a==='assist') save.assisted=!save.assisted;
+  else if (a==='menu') menu = !menu;
   else if (a==='theme') {
     const dark = save.theme === 'auto' ? matchMedia('(prefers-color-scheme: dark)').matches : save.theme === 'dark';
     save.theme = dark ? 'light' : 'dark';
@@ -157,13 +168,17 @@ root.addEventListener('click',event=>{
   } else if (a==='random') randomOpen = !randomOpen;
   else if (a==='campaign') goGame(game);
   else if (a==='generate' || a==='again') newRandom(a==='generate' ? randomDifficulty : save.active.split(':')[1],event.detail===0);
-  else if (a==='undo' || a==='redo') (a==='undo' ? undo : redo)(s);
+  else if (a==='undo') undo(s);
+  else if (a==='redo') {
+    const reason=redoMove(game,level,s,save.assisted);
+    if(reason) message=['review',reason];
+  }
   else if (a==='restart') {
     if ((!s.undo.length && s.selected===null) || window.confirm(t('resetAsk'))) save.sessions[save.active]={...newSession(level),campaignRevision:campaignRevision(save.active)};
   } else if (a==='hint') message = ['reasoning',hint(game,level,s)];
   else if (game==='10' && a==='align-prints') s.aligned=!s.aligned;
   else if (game==='10' && /^print-zoom-[0-3]$/.test(a)) { const j=Number(a.at(-1));s.printZoom=s.printZoom===j?null:j; }
-  else if (game==='14' && /^rotate-[0-3]$/.test(a)) chooseCell(game,level,s,Number(a.at(-1)));
+  else if (game==='14' && /^rotate-[0-3]$/.test(a)) applyMove(game,s,'cell',Number(a.at(-1)));
   else if (game==='16' && /^fold-(full|left|right)$/.test(a)) s.zoom=a.slice(5);
   else if (a==='tool-check') {
     const report = checkInflow(level,s.board.links);
@@ -172,12 +187,10 @@ root.addEventListener('click',event=>{
     const selected=a.slice(5);
     if (['07','08','19','21','25','29'].includes(game)) {
       const shape=/^digit-[1-7]$/.test(selected)?Number(selected.at(-1)):({dot:0,triangle:1,square:2,downward:0,upward:1,vertical:0,horizontal:1}[selected]??null);
-      const reason=chooseShape(level,s,game==='07'&&shape!==null?1-shape:shape,game);
-      if (reason) message=['review',reason];
+      applyMove(game,s,'shape',game==='07'&&shape!==null?1-shape:shape);
     } else { s.selected=null; s.tool=selected; }
   } else if (/^c\d+$/.test(a)) {
-    const reason = chooseCell(game,level,s,Number(a.slice(1)));
-    if (reason) message=['review',reason];
+    applyMove(game,s,'cell',Number(a.slice(1)));
   }
   render();
   if (event.detail===0) {

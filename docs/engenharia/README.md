@@ -200,3 +200,8 @@ as 87 combinações e identifica quedas em sinais específicos nas
 
 - [Dicas por estado em rotas e pontos médios](dicas.md): provas e limites.
 - [Dicas por estado em contagens, trios e regiões](dicas-deducao.md).
+
+## Modos de jogo
+
+O [guia de assistência](modo-assistido.md) descreve os estados de prova,
+o comportamento do modo livre e os limites das buscas.

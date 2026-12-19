@@ -25,7 +25,7 @@ const segment = (a, b, w, cls) => {
 };
 
 function tandem(l, s, t, done) {
-  const blocked = new Set(tandemBlocked(l, s.board.dots));
+  const blocked = new Set(s.unassisted ? [] : tandemBlocked(l, s.board.dots));
   const cells = l.z.map((region, i) => {
     const printed = l.g.includes(i), marked = s.board.dots.includes(i);
     const struck = s.board.notes.includes(i), excluded = blocked.has(i);
@@ -72,7 +72,7 @@ function flow(l, s, t, done) {
     })}</div>`;
   }).join('');
   return `<div class="graph" style="--n:${l.w}">${lineLayer(l.w,l.h,channels+arrows)}${nodes}</div>` +
-    tools(t,['place','link','erase','check'].map(k=>tool('tool-'+k,t,k==='check'?undefined:s.tool===k,done,t(k))).join(''));
+    tools(t,(s.unassisted?['place','link','erase']:['place','link','erase','check']).map(k=>tool('tool-'+k,t,k==='check'?undefined:s.tool===k,done,t(k))).join(''));
 }
 
 function printGrid(id,l,s,t,done) {
@@ -103,7 +103,7 @@ function clueGrid(id,l,s,t,done) {
       return '<span class="cell fixed numeric'+(match?' met':'')+'" role="img" aria-label="'+coord(i,l.w,t)+', '+direction+value+(match?', '+t('matched'):'')+'">'+
         '<span aria-hidden="true">'+arrow+value+(match?' ·':'')+'</span></span>';
     }
-    const placed=dots.includes(i), excluded=id==='03'&&isRippleBlocked(l,i);
+    const placed=dots.includes(i), excluded=!s.unassisted&&id==='03'&&isRippleBlocked(l,i);
     return cell(i,l.w,t,placed?symbol(0):excluded?'×':'',[t(placed?'dot':excluded?'blocked':'empty')],placed?'played':excluded?'crossed':'vacant',done||excluded);
   }).join('');
   return `<div class="board clue-board" style="--n:${l.w}">${cells}</div><div class="dot-total">${t('dotCount')}: ${dots.length} / ${l.count}</div>`;

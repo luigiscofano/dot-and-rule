@@ -84,10 +84,11 @@ export function trackDots(l, active) {
   return values;
 }
 
-export function solveTracks(l) {
+export function solveTracks(l, active=[]) {
   const paths=l.g.map(direction=>trackCells(l.w,direction));
   const mask=l.g.length, base=2**mask;
   const equations=l.v.map((v,i)=>paths.reduce((sum,p,j)=>sum+(p.includes(i)?2**j:0),0)+(1-v)*base);
+  for(const i of new Set(active)) equations.push(2**i+base);
   const pivots=[];
   // Eliminar uma equação de outra equivale a cancelar inversões em comum.
   for(let col=0;col<mask;col++){

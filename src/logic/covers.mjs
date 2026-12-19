@@ -121,14 +121,14 @@ export function coversHint(id,l,shapes){
   if(id==='13') return l.c.some(([,,n])=>n===0||n===2)?'seams-edge':'seams-count';
   return 'perforate-edge';
 }
-export function chooseCoverPair(id,l,selected,i,shapes){
+export function chooseCoverPair(id,l,selected,i,shapes,{free=false}={}){
   const a=id==='22'?(l.solid.includes(selected)?selected:i):Math.min(selected,i);
   const b=a===selected?i:selected;
   const piece=pieces(id,l).find(p=>p.a===a&&p.b===b);
   if(!piece) return {error:id==='13'?'seams-neighbor':'perforate-rect'};
   if(Object.entries(shapes).some(([j,k])=>piece.cells.some(cell=>id==='13'?cell===+j||cell===k:boxCells(l.w,rect(l.w,+j,k)).includes(cell)))) return {error:'cover-overlap'};
   const next={...shapes,[a]:b};
-  return solveCovers(id,l,{placed:next,limit:1}).length?{next}:{error:'cover-conflict'};
+  return free||solveCovers(id,l,{placed:next,limit:1}).length?{next}:{error:'cover-conflict'};
 }
 
 function makeUnderpass(w,random){

@@ -128,9 +128,10 @@ export function deductionWaves(id,l) {
   }
   return {rounds,immediate,remaining:anyOpen(state)};
 }
-export function solveDeduction(id,l) {
+export function solveDeduction(id,l,board={dots:[],shapes:{}},options={}) {
   const m=constraints(id,l);
-  return search(domainsFor(id,m),d=>iterate(d,m,new Set()),{budget:16000});
+  if(!validInput(id,m,board)) return {solutions:[],exhaustive:true};
+  return search(domainsFor(id,m,board),d=>iterate(d,m,new Set()),{budget:16000,...options});
 }
 export function deductionStatus(id,l,board) {
   const m=constraints(id,l);

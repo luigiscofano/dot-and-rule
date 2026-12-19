@@ -53,8 +53,11 @@ export function inflowHint(level, links) {
 
 // Toda rota válida admite uma rotulagem por distâncias decrescentes até zero.
 // Cada nó só precisa de um vizinho com distância exatamente uma unidade menor.
-export function solveInflow(level, { budget = 100000 } = {}) {
+export function solveInflow(level, { budget = 100000, fixed } = {}) {
   const graph = flowChannels(level), { root, clues } = level;
+  if(fixed && ![null,'flow-pending'].includes(checkInflow(level,fixed).reason))
+    return {links:null,nodes:0,exhausted:false};
+  const outgoing = graph.map((neighbors,i) => fixed?.[i]>=0 ? [fixed[i]] : neighbors);
   const minimum = Array(graph.length).fill(Infinity);
   minimum[root] = 0;
   const queue = [root];
@@ -76,16 +79,22 @@ export function solveInflow(level, { budget = 100000 } = {}) {
       changed = false;
       for (let i = 0; i < input.length; i++) {
         if (i === root) continue;
-        const viable = input[i].filter(distance => graph[i].some(j => input[j].includes(distance - 1)));
+        const viable = input[i].filter(distance => outgoing[i].some(j => input[j].includes(distance - 1)));
         if (!viable.length) return null;
         if (viable.length !== input[i].length) { changed = true; input[i] = viable; }
+        // Uma seta fixa também restringe a distância da casa de destino.
+        if(fixed?.[i]>=0){
+          const to=fixed[i], tail=input[to].filter(distance=>viable.includes(distance+1));
+          if(!tail.length) return null;
+          if(tail.length!==input[to].length){changed=true;input[to]=tail;}
+        }
       }
     } while (changed);
     let cell = -1;
     for (let i = 0; i < input.length; i++)
       if (input[i].length > 1 && (cell < 0 || input[i].length < input[cell].length)) cell = i;
     if (cell < 0) return input.map(([value], i) =>
-      i === root ? -1 : graph[i].find(j => input[j][0] === value - 1));
+      i === root ? -1 : outgoing[i].find(j => input[j][0] === value - 1));
     for (const value of input[cell]) {
       const next = input.slice();
       next[cell] = [value];
