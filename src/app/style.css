@@ -179,3 +179,10 @@ header + main > h1 { margin-top:16px; }
 .repeat-angle { text-decoration:underline; }
 .rot-impression { display:grid; justify-items:center; gap:.2rem; margin-bottom:.75rem; }
 .rot-impression .board { width:min(36%, 12rem); }
+
+.cover-board .route { stroke:var(--red); stroke-width:.07; stroke-linecap:round; }
+.cover-board .covered-area { fill:none; stroke:var(--red); stroke-width:.05; }
+.cover-stroke { display:block; border-radius:2px; background:var(--red); width:64%; height:3px; }
+.cover-stroke.vertical { transform:rotate(90deg); }
+.seam-mark { position:absolute; transform:translate(-50%,-50%); display:grid; place-items:center; width:1.18rem; height:1.18rem; font:.73rem monospace; border-radius:50%; border:1px solid var(--fine); background:var(--paper); pointer-events:none; z-index:4; }
+.seam-mark.met { text-decoration:underline; }

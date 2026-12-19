@@ -1,3 +1,4 @@
+import {generateCovers} from '../src/logic/covers.mjs';
 import {generateRotation,misprintLevel} from '../src/logic/rotation-prints.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { generateTandem, generateSplitVote, generateInflow } from '../src/logic/generate.mjs';
@@ -22,10 +23,12 @@ const configurations = [
   ['04', generateRigid, [871, 3827, 19711, 427739, 778541]],
   ['05', (...a) => generateTrail('05',...a), [3761, 5795, 90081, 241115, 26713]],
   ['06', generateInflow, [4491, 227585, 710125, 401946, 36157]],
+  ['07', (...a)=>generateCovers('07',...a), [1328, 4237, 51331, 178427, 862231]],
   ['08', (...a) => generateDeduction('08',...a), [731,4163,27659,855823,624037]],
   ['09', (...a) => generatePlacement('09',...a), [1337,8321,279431,660953,731137]],
   ['10', (...a)=>generateRotation('10',...a), [875, 3127, 63315, 218277, 632809]],
   ['11', (...a) => generateTrail('11',...a), [5311, 42157, 90311, 199841, 888311]],
+  ['13', (...a)=>generateCovers('13',...a), [1328, 4237, 51331, 178427, 862231]],
   ['14', (...a)=>generateRotation('14',...a), [875, 3127, 63315, 218277, 632809]],
   ['15', (...a)=>generateRotation('15',...a), [875, 3127, 63315, 218277, 632809]],
   ['16', (...a) => generatePlacement('16',...a), [3312,5171,12759,465123,452037]],
@@ -33,6 +36,7 @@ const configurations = [
   ['18', (...a) => generateTrail('18',...a), [911, 3817, 40715, 147661, 888183]],
   ['19', (...a) => generatePattern('19',...a), [4821,73592,11581,792251,2587]],
   ['21', (...a) => generatePattern('21',...a), [1801,58592,54581,119251,92587]],
+  ['22', (...a)=>generateCovers('22',...a), [1328, 4237, 51331, 178427, 862231]],
   ['23', generateStride, [763, 3928, 25501, 777520, 889541]],
   ['24', generateHalfway, [921, 8313, 29031, 497120, 999147]],
   ['25', (...a) => generateDeduction('25',...a), [477,9173,92451,672219,208617]],
@@ -46,7 +50,9 @@ const result = configurations.map(([id, generate, seeds]) => ({
   id,
   levels: reference.find(game => game.id === id).levels.flatMap(({originalLevel, data: value}, i) => {
     const {sol, g, sourceLevel, ...data} = value;
-    const original = id==='10' ? misprintLevel(value) : id==='23'
+    const original = id==='22'
+      ? {...data,solid:sol.map(pair=>pair[0]).sort((a,b)=>a-b),hollow:sol.map(pair=>pair[1]).sort((a,b)=>a-b)}
+      : id==='10'  ? misprintLevel(value) : id==='23'
       ? {...data,start:sol[0],points:[...sol].sort((a,b)=>a-b)}
       : id==='24'
       ? {...data,solid:sol.map(p=>p[0]).sort((a,b)=>a-b),hollow:sol.map(p=>p[1]).sort((a,b)=>a-b)}

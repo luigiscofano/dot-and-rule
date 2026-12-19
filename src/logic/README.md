@@ -97,3 +97,13 @@ Overprint elimina candidatos sem suporte e filtra totais incompatíveis.
 A impressão é uma união de conjuntos, não uma soma de marcas.
 
 </details>
+
+<details>
+<summary>Underpass, Seams e Perforate</summary>
+
+[covers.mjs](covers.mjs) separa a contagem de pontas da busca por cobertura
+exata. Na cobertura, escolhe-se primeiro a casa com menos peças possíveis.
+Blocos de Seams acrescentam limites de contagem à busca; marcas de Perforate
+delimitam quais retângulos existem. Nenhum dos motores consulta um gabarito.
+
+</details>

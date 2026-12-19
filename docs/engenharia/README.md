@@ -146,3 +146,16 @@ dificuldade continua separada desses testes. Execute
 `node --test tests/rotation-prints.test.mjs`.
 
 </details>
+
+<details>
+<summary>Underpass, Seams e Perforate: pontas, pares e cobertura</summary>
+
+Underpass aplica cardinalidade a cada vizinhança; cada variável vale um
+traço e pode contar em pistas de ambos os lados. Seams busca uma cobertura
+por pares adjacentes, descartando blocos com quantidade impossível de
+pares inteiros. Perforate escolhe retângulos que cobrem cada casa uma vez e
+têm somente o ponto e o círculo selecionados. A campanha mantém as 15 âncoras
+e acrescenta 15 fases únicas. `node --test tests/covers.test.mjs`
+confere as fases, as jogadas, as contradições e 900 sementes.
+
+</details>
