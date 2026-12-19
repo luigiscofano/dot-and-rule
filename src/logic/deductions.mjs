@@ -103,6 +103,31 @@ function validInput(id,m,board) {
   return Object.entries(board.shapes??{}).every(([i,v])=>String(Number(i))===i&&m.positions.includes(+i)&&
     (id==='08'?values:[0,1]).includes(v)&&!Object.hasOwn(m.givens,i));
 }
+// Ondas simultâneas: uma conclusão desta rodada só alimenta a próxima.
+export function deductionWaves(id,l) {
+  const {sums,tables,...model}=constraints(id,l);
+  const rules=[
+    ...sums.map(rule=>({sums:[rule],tables:[]})),
+    ...tables.map(rule=>({sums:[],tables:[rule]})),
+  ];
+  let state=domainsFor(id,model), rounds=0, immediate=0;
+  const anyOpen=domains=>domains.filter(d=>d.length>1).length;
+  for(;;){
+    const next=state.slice();
+    for(const rule of rules){
+      const branch=state.slice();
+      if(!step(branch,rule,new Set())) return {rounds,immediate,remaining:anyOpen(state)};
+      for(let i=0;i<branch.length;i++){
+        if(branch[i]!==state[i]) next[i]=next[i].filter(v=>branch[i].includes(v));
+      }
+    }
+    if(next.some(d=>!d.length)||next.every((d,i)=>d.length===state[i].length)) break;
+    if(rounds===0) immediate=anyOpen(state)-anyOpen(next);
+    state=next;
+    rounds++;
+  }
+  return {rounds,immediate,remaining:anyOpen(state)};
+}
 export function solveDeduction(id,l) {
   const m=constraints(id,l);
   return search(domainsFor(id,m),d=>iterate(d,m,new Set()),{budget:16000});
@@ -126,7 +151,7 @@ export function deductionHint(id,l,board) {
 }
 export function isRippleBlocked(l,i) { return constraints('03',l).blocked.has(i); }
 
-function makeCandidate(id,w,random,rank) {
+function makeCandidate(id,w,random,rank,dotsCount) {
   const cells=range(w*w), order=shuffle(cells,random);
   if(id==='08') {
     const filled=range(w).map(()=>random(3));
@@ -137,7 +162,7 @@ function makeCandidate(id,w,random,rank) {
     const filled=cells.map(()=>random(2));
     return {w,c:Object.fromEntries(range((w+1)**2).map(i=>[i,cornerTerms(w,i).filter(([a,b])=>filled[a]===b).length]))};
   }
-  const count=[3,4,6][rank], dots=order.slice(0,count), remaining=order.slice(count);
+  const count=dotsCount??[3,4,6][rank], dots=order.slice(0,count), remaining=order.slice(count);
   if(id==='03') return {w,count,c:Object.fromEntries(remaining.map(i=>[i,Math.min(...dots.map(j=>distance(i,j,w)))]))};
   const c=Object.fromEntries(remaining.map(i=>[i,[0,0]]));
   for (const i of remaining) {
@@ -148,18 +173,19 @@ function makeCandidate(id,w,random,rank) {
   }
   return {w,count,c};
 }
-export function generateDeduction(id,seed,difficulty) {
+export function generateDeduction(id,seed,difficulty,{width,minClues,dotsCount}={}) {
   seeded(seed);
   const rank=difficultyIndex(difficulty);
   // Mistura sementes vizinhas antes de escolher a primeira casa.
   let x=Math.imul((seed^0x6d2b79f5)>>>0,0x7feb352d);
   x=Math.imul(x^(x>>>16),0x846ca68b);
   const random=seeded((x^(x>>>16))>>>0);
-  const w=(id==='08'?[4,5,7]:id==='25'?[3,4,5]:[4,5,6])[rank];
+  // Só fases fixas especificam ajustes, sem mudar o aleatório por semente.
+  const w=width??(id==='08'?[4,5,7]:id==='25'?[3,4,5]:[4,5,6])[rank];
   for(let attempt=0;attempt<6;attempt++) {
-    const candidate=makeCandidate(id,w,random,rank), key=id==='08'?'givens':'c';
+    const candidate=makeCandidate(id,w,random,rank,dotsCount), key=id==='08'?'givens':'c';
     const clues=candidate[key], indices=shuffle(Object.keys(clues),random);
-    const minimum=(id==='08'?[5,6,8]:id==='25'?[7,11,16]:[5,8,11])[rank];
+    const minimum=minClues??(id==='08'?[5,6,8]:id==='25'?[7,11,16]:[5,8,11])[rank];
     let result=solveDeduction(id,candidate);
     if(!result.exhaustive||result.solutions.length!==1) continue;
     let level=candidate;

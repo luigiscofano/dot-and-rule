@@ -11,6 +11,8 @@
 - A regressão do protótipo abrange os 29 jogos, mas os demais 26 ainda precisam de lógica independente e não devem ser marcados como concluídos.
 - O navegador gráfico não foi validado: o executável local não estava disponível e o servidor local não abriu no navegador remoto. A checagem da prévia foi executada em Node.
 
+A [calibração de Ripple, Cascade, Slantwise e Sight Line](progressao-deducao.md) documenta as métricas locais e a sequência completa.
+
 ## Reprodução
 
 ```sh
