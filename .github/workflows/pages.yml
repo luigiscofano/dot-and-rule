@@ -1,0 +1,58 @@
+name: GitHub Pages
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/build-offline.mjs --check
+      - name: Empacotar somente a versão jogável
+        run: |
+          # O mesmo manifesto da edição offline define os arquivos servidos.
+          python tools/build-preview.py "${RUNNER_TEMP}/jogo.zip"
+          unzip -q "${RUNNER_TEMP}/jogo.zip" -d "${RUNNER_TEMP}/pages"
+          rm "${RUNNER_TEMP}/pages/dot-and-rule/LEIA-ME.txt"
+      - name: Verificar a publicação no subdiretório do projeto
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 --directory "${RUNNER_TEMP}/pages" &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for asset in index.html sw.js manifest.webmanifest offline-assets.js; do
+            curl --fail --silent --show-error --retry 4 --retry-connrefused --retry-delay 1 \
+              "http://127.0.0.1:8765/dot-and-rule/$asset" -o /dev/null
+          done
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/pages/dot-and-rule
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: package
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
