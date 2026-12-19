@@ -69,6 +69,7 @@ header { flex-wrap:nowrap; justify-content:space-between; border-bottom:4px doub
 .utilities { flex-wrap:nowrap; gap:5px; font-size:13px; }
 .utilities button,.picker { min-height:44px; padding:0 4px; white-space:nowrap; }
 .utilities .theme-toggle { display:grid; place-items:center; min-width:44px; color:var(--ink); }
+.utilities .theme-toggle:not(:disabled):hover { color:var(--ink); }
 .theme-icon { width:21px; height:21px; }
 .theme-icon--sun,.theme-icon--moon { display:none; }
 :root[data-theme=dark] .theme-icon--sun,:root:not([data-theme=dark]) .theme-icon--moon { display:block; }

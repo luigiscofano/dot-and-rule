@@ -145,6 +145,10 @@ try {
     const selectedTheme=await page.locator('html').getAttribute('data-theme');
     assert.match(selectedTheme,/dark|light/);
     await checkPaper(page,selectedTheme);
+    if(!touch) {
+      await el('theme').hover();
+      assert.equal(await el('theme').evaluate(el=>getComputedStyle(el).color),ink[selectedTheme]);
+    }
     await page.locator(selectedTheme==='dark'?'.theme-icon--sun':'.theme-icon--moon').waitFor({state:'visible'});
     assert.equal(await meta(page,selectedTheme).getAttribute('media'),'all');
     await page.locator('#language').selectOption('fr');
