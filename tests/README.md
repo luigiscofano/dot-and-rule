@@ -34,3 +34,7 @@ A CI também conclui e recarrega cada fase inicial em Chromium.
 `rotation-prints.test.mjs` valida as 30 fases de Misprint, Quarter Turn e
 Overprint, a solução das âncoras, a variedade de 900 sementes, a rejeição de
 empates entre cópias e o caso da casa central impressa uma única vez.
+
+`covers.test.mjs` verifica as cinco âncoras e cinco fases novas de cada
+jogo de cobertura, 900 sementes, desfazer/refazer, pares que cruzam a
+borda de pistas e retângulos válidos com apenas uma casa de largura.

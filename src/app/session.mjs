@@ -1,3 +1,4 @@
+import {chooseCoverPair, coverIds, coversHint, coversWon, generateCovers, underpassClue} from '../logic/covers.mjs';
 import {generateRotation, rotate, rotationHint, rotationIds, rotationWon, unionInk} from '../logic/rotation-prints.mjs';
 import { campaign } from './campaign.mjs';
 import { checkInflow, flowChannels, inflowHint } from '../logic/inflow.mjs';
@@ -20,10 +21,12 @@ export const games = [
   { id: '04', title: 'Rigid Line', group: 'position', generate:generateRigid },
   { id: '05', title: 'Beacon Run', group: 'lines', generate:(...a)=>generateTrail('05',...a) },
   { id: '06', title: 'Inflow', group: 'lines', generate: generateInflow },
+  { id: '07', title: 'Underpass', group: 'lines', generate:(...a)=>generateCovers('07',...a) },
   { id: '08', title: 'Cascade', group: 'patterns', generate: (...args) => generateDeduction('08',...args) },
   { id: '09', title: 'Offset', group: 'position', generate: (...args) => generatePlacement('09',...args) },
   { id: '10', title: 'Misprint', group: 'patterns', generate:(...a)=>generateRotation('10',...a) },
   { id: '11', title: 'Skip Turn', group: 'lines', generate:(...a)=>generateTrail('11',...a) },
+  { id: '13', title: 'Seams', group: 'lines', generate:(...a)=>generateCovers('13',...a) },
   { id: '14', title: 'Quarter Turn', group: 'patterns', generate:(...a)=>generateRotation('14',...a) },
   { id: '15', title: 'Overprint', group: 'patterns', generate:(...a)=>generateRotation('15',...a) },
   { id: '16', title: 'Fold', group: 'position', generate: (...args) => generatePlacement('16',...args) },
@@ -31,6 +34,7 @@ export const games = [
   { id: '18', title: 'Reverse', group: 'lines', generate:(...a)=>generateTrail('18',...a) },
   { id: '19', title: 'Core', group: 'patterns', generate: (...a) => generatePattern('19',...a) },
   { id: '21', title: 'Wave', group: 'patterns', generate: (...a) => generatePattern('21',...a) },
+  { id: '22', title: 'Perforate', group: 'lines', generate:(...a)=>generateCovers('22',...a) },
   { id: '23', title: 'Stride', group: 'lines', generate:generateStride },
   { id: '24', title: 'Halfway', group: 'position', generate:generateHalfway },
   { id: '25', title: 'Slantwise', group: 'lines', generate: (...args) => generateDeduction('25',...args) },
@@ -131,6 +135,22 @@ export function tandemBlocked(level, dots) {
 }
 
 export function chooseCell(id, level, s, i) {
+  if(coverIds.includes(id)){
+    if(!Number.isInteger(i)||i<0||i>=level.w*(level.h??level.w)) return null;
+    if(id==='07'){
+      if(!Object.hasOwn(level.c,i)) s.selected=s.selected===i?null:i;
+      return null;
+    }
+    if(id==='22'&&!level.solid.includes(i)&&!level.hollow.includes(i)) return null;
+    if(Object.entries(s.board.shapes).some(([a,b])=>+a===i||b===i)) return null;
+    if(s.selected===i) {s.selected=null;return null;}
+    if(s.selected===null) {s.selected=i;return null;}
+    const {error,next}=chooseCoverPair(id,level,s.selected,i,s.board.shapes);
+    if(error) return error;
+    commit(s,{shapes:next});
+    s.selected=null;
+    return null;
+  }
   if(rotationIds.includes(id)){
     const w=level.w, n=w*w;
     const size=id==='10'?4*n:id==='14'?4:n;
@@ -265,6 +285,13 @@ export function chooseShape(level, s, shape, id='29') {
   else shapes[s.selected] = shape;
   commit(s, { shapes });
   s.selected = null;
+  if(id==='07') {
+    const conflict=Object.entries(level.c).some(([i,n])=>{
+      const {count,open}=underpassClue(level,shapes,+i);
+      return count>n||count+open<n;
+    });
+    return conflict?'cover-conflict':null;
+  }
   if(patternIds.includes(id)) return patternStatus(id,level,s.board)==='conflict'?'pattern-'+id+'-conflict':null;
   if(deductionIds.includes(id)) return deductionStatus(id,level,s.board)==='conflict' ? 'reason-'+id+'-conflict' : null;
   const reason = splitVoteHint(level, shapes);
@@ -272,6 +299,7 @@ export function chooseShape(level, s, shape, id='29') {
 }
 
 export function hint(id, level, s) {
+  if(coverIds.includes(id)) return coversHint(id,level,s.board.shapes);
   if(rotationIds.includes(id)) return rotationHint(id,level,s.board);
   if(trailIds.includes(id)) return trailHint(id,level,s.board.dots);
   if(id==='04') return rigidHint(level,s.board.dots);
@@ -287,6 +315,7 @@ export function hint(id, level, s) {
   return splitVoteHint(level, s.board.shapes);
 }
 export function won(id, level, s) {
+  if(coverIds.includes(id)) return coversWon(id,level,s.board.shapes);
   if(rotationIds.includes(id)) return rotationWon(id,level,s.board);
   if(trailIds.includes(id)) {
     const end=level.end??level.w*(level.h??level.w)-1;

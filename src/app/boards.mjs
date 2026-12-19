@@ -1,3 +1,4 @@
+import {coverIds, rect, seamCount, underpassClue} from '../logic/covers.mjs';
 import {range} from '../logic/generate.mjs';
 import {inkTotals, rotate, tileCounts, unionInk} from '../logic/rotation-prints.mjs';
 import {trailIds,trailNext} from '../logic/trails.mjs';
@@ -305,7 +306,40 @@ function overprintBoard(l,s,t,done){
     rimGrid(w,`<div class="board" style="--n:${w}">${grid}</div>`,l.v,t,inkTotals(w,dots));
 }
 
+function coverBoard(id,l,s,t,done){
+  const {w,h=w}=l,{shapes}=s.board,pairs=Object.entries(shapes).map(([a,b])=>[+a,b]),
+    selected=s.selected, used=new Set(pairs.flat());
+  const cells=range(w*h).map(i=>{
+    const select=i===selected?' selected':'';
+    if(id==='07'){
+      if(Object.hasOwn(l.c,i)){
+        const n=l.c[i],{count,open}=underpassClue(l,shapes,i);
+        const label=[coord(i,w,t),t('clue'),count+'/'+n].join(', ');
+        return `<span class="cell fixed numeric ${count===n&&!open?'met':''}" role="img" aria-label="${label}">${n}</span>`;
+      }
+      const n=shapes[i], key=n===0?'horizontal':n===1?'vertical':'empty';
+      return cell(i,w,t,n===undefined?'':`<span class="cover-stroke ${key}" aria-hidden="true"></span>`,[t(key)],(n===undefined?'vacant':'played')+select,done);
+    }
+    const dot=id==='13'||l.solid.includes(i), hollow=id==='22'&&l.hollow.includes(i);
+    return cell(i,w,t,dot?symbol(0):hollow?ring:'',[t(dot?'dot':hollow?'hollow-circle':'empty'),...(used.has(i)?[t('paired')]:[])],
+      (dot||hollow?'printed-pin':'vacant')+select+(used.has(i)?' played':''),done||used.has(i)||!(dot||hollow));
+  }).join('');
+  const overlay=id==='13'
+    ? lineLayer(w,h,pairs.map(([a,b])=>segment(a,b,w,'route')).join(''))+l.c.map(([y,x,n])=>{
+      const count=seamCount(w,pairs,y,x);
+      return `<span role="img" aria-label="${t('block-clue')}, ${coord(y*w+x,w,t)}: ${count}/${n}" class="seam-mark ${count===n?'met':''}" style="left:${(x+1)*100/w}%;top:${(y+1)*100/h}%">${n}</span>`;
+    }).join('')
+    :id==='22'?lineLayer(w,h,pairs.map(([a,b])=>{
+      const r=rect(w,a,b);
+      return `<rect class="covered-area" x="${r.x+.06}" y="${r.y+.06}" width="${r.w-.12}" height="${r.h-.12}"/>`;
+    }).join('')):'';
+  const controls=id==='07'?tools(t,['horizontal','vertical','erase'].map((k,i)=>
+    tool('tool-'+k,t,false,done||selected===null,['━','┃','×'][i])).join('')):'';
+  return `<div class="board cover-board" style="--n:${w};--h:${h}">${cells}${overlay}</div>`+controls;
+}
+
 export function renderBoard(id, level, session, t, done) {
+  if(coverIds.includes(id)) return coverBoard(id,level,session,t,done);
   if(id==='10') return copiesBoard(level,session,t,done);
   if(id==='14') return quarterBoard(level,session,t,done);
   if(id==='15') return overprintBoard(level,session,t,done);

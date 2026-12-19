@@ -100,9 +100,9 @@ root.addEventListener('click',event=>{
     if (!report.valid) message=['review',report.reason];
   } else if (a.startsWith('tool-')) {
     const selected=a.slice(5);
-    if (['08','19','21','25','29'].includes(game)) {
+    if (['07','08','19','21','25','29'].includes(game)) {
       const shape=/^digit-[1-7]$/.test(selected)?Number(selected.at(-1)):({dot:0,triangle:1,square:2,downward:0,upward:1,vertical:0,horizontal:1}[selected]??null);
-      const reason=chooseShape(level,s,shape,game);
+      const reason=chooseShape(level,s,game==='07'&&shape!==null?1-shape:shape,game);
       if (reason) message=['review',reason];
     } else { s.selected=null; s.tool=selected; }
   } else if (/^c\d+$/.test(a)) {
@@ -111,9 +111,9 @@ root.addEventListener('click',event=>{
   }
   render();
   if (event.detail===0) {
-    const destination = ['19','21'].includes(game)&&/^c\d+$/.test(a)&&s.selected!==null
+    const destination = ['07','19','21'].includes(game)&&/^c\d+$/.test(a)&&s.selected!==null
       ? root.querySelector('.tools button:not(:disabled)')
-      : ['19','21'].includes(game)&&a.startsWith('tool-')&&priorSelection!==null
+      : ['07','19','21'].includes(game)&&a.startsWith('tool-')&&priorSelection!==null
       ? root.querySelector(`[data-action="c${priorSelection}"]:not(:disabled)`)
       : a==='menu' && menu ? root.querySelector('.catalog button') :
       [...root.querySelectorAll('button[data-action]:not(:disabled)')].find(b=>b.dataset.action===a);
