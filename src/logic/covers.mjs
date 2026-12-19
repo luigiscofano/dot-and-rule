@@ -194,3 +194,6 @@ export function generateCovers(id,seed,difficulty,{width,height,removalTrials,re
   }
   throw new Error('Could not generate a unique coverage puzzle');
 }
+
+// Os candidatos geométricos também fundamentam deduções locais da interface.
+export {pieces as coverPieces};

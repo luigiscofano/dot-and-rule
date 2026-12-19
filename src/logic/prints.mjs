@@ -23,6 +23,43 @@ function assess(needed, marks) {
 export const mirrorStatus = (level,marks) => assess(solveMirror(level),marks);
 export const blackoutStatus = (level,marks) => assess(solveBlackout(level),marks);
 
+const axisOffset=(i,w,axis)=>{
+  const row=Math.floor(i/w),col=i%w;
+  return axis==='v'?2*col-(w-1):axis==='h'?2*row-(w-1):axis==='d'?row-col:row+col-(w-1);
+};
+
+export function mirrorHint({w,g,axis},marks){
+  const ink=new Set(g), marksSet=new Set(marks);
+  if(marks.some(i=>ink.has(i)&&!ink.has(reflect(i,w,axis)))) return 'mirror-same-side-conflict';
+  if(marks.some(i=>!ink.has(reflect(i,w,axis)))) return 'mirror-conflict';
+  // Compara as distâncias das pistas ainda sem par; não devolve casas ou lados.
+  const missing=g.filter(i=>!marksSet.has(reflect(i,w,axis))).map(i=>axisOffset(i,w,axis));
+  if(missing.some(d=>d<0)&&missing.some(d=>d>0)) return 'mirror-both-sides';
+  if(missing.some(d=>Math.abs(d)<=2)&&missing.some(d=>Math.abs(d)>2)) return 'mirror-distance';
+  if(marks.length&&missing.length) return 'mirror-unpaired';
+  return 'mirror-'+axis;
+}
+
+export function blackoutHint({w,v:[a,b]},marks){
+  const left=new Set(a),right=new Set(b), marked=new Set(marks);
+  if(marks.some(i=>left.has(i)&&right.has(i))) return 'blackout-cancelled-conflict';
+  if(marks.some(i=>!left.has(i)&&!right.has(i))) return 'blackout-unprinted-conflict';
+  // O progresso por linha distingue uma revisão parcial do primeiro exame.
+  let twoWays=false;
+  for(let y=0;y<w;y++){
+    let checked=0, leftOnly=false, rightOnly=false, rest=0;
+    for(let x=0;x<w;x++){
+      const cell=y*w+x, l=left.has(cell), r=right.has(cell);
+      if(l===r) continue;
+      if(marked.has(cell)) checked++;
+      else{rest++;leftOnly||=l;rightOnly||=r;}
+    }
+    if(checked&&rest) return 'blackout-partial-line';
+    twoWays||=leftOnly&&rightOnly;
+  }
+  return twoWays?'blackout-two-ways':'blackout-compare';
+}
+
 function printRandom(seed) {
   // Mistura sementes próximas para que a primeira escolha não prenda uma sequência no mesmo eixo.
   seeded(seed);

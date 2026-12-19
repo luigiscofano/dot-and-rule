@@ -18,7 +18,7 @@ function relations(id,l) {
       const row=range(w).map(i=>(mask>>i)&1);
       casesByClue[changes(row)].push(row);
     }
-    return lineCells(w).map((cells,i)=>[cells,casesByClue[c[i]]??[]]);
+    return lineCells(w).map((cells,i)=>[cells,casesByClue[c[i]]??[],'line']);
   }
   if (!tupletCache.has(w)) {
     const parts=digits(w), blocks=new Map();
@@ -32,26 +32,32 @@ function relations(id,l) {
   }
   const {lanes,blocks}=tupletCache.get(w);
   return [
-    ...lineCells(w).map(cells=>[cells,lanes]),
-    ...c.map(([y,x,n])=>[[keyOf(x,y,w),keyOf(x+1,y,w),keyOf(x,y+1,w),keyOf(x+1,y+1,w)],blocks.get(n)??[]]),
+    ...lineCells(w).map(cells=>[cells,lanes,'line']),
+    ...c.map(([y,x,n])=>[[keyOf(x,y,w),keyOf(x+1,y,w),keyOf(x,y+1,w),keyOf(x+1,y+1,w)],blocks.get(n)??[],'block']),
   ];
 }
 
-// Mantém só valores apoiados por pelo menos uma configuração de cada pista.
-export function solveGrid(id,l,marks={},opts={}) {
-  const allowed=id==='19'?digits(l.w):[0,1], rules=relations(id,l);
-  const domain=range(l.w*l.w).map(i=>{
+function gridDomains(id,l,marks) {
+  const allowed=id==='19'?digits(l.w):[0,1];
+  return range(l.w*l.w).map(i=>{
     if(Object.hasOwn(marks,i)&&Object.hasOwn(l.givens,i)&&marks[i]!==l.givens[i]) return [];
     const value=l.givens[i]??marks[i];
     return value===undefined?allowed:allowed.includes(value)?[value]:[];
   });
-  return search(domain,ds=>{
+}
+
+const supported=(cells,tuples,domains)=>tuples.filter(xs=>cells.every((cell,i)=>domains[cell].includes(xs[i])));
+
+// Mantém só valores apoiados por pelo menos uma configuração de cada pista.
+export function solveGrid(id,l,marks={},opts={}) {
+  const rules=relations(id,l);
+  return search(gridDomains(id,l,marks),ds=>{
     if(ds.some(d=>!d.length)) return false;
     let changed;
     do {
       changed=false;
       for(const [cells,tuples] of rules){
-        const possible=tuples.filter(xs=>cells.every((cell,i)=>ds[cell].includes(xs[i])));
+        const possible=supported(cells,tuples,ds);
         if(!possible.length) return false;
         for(let i=0;i<cells.length;i++){
           const cell=cells[i], keep=ds[cell].filter(x=>possible.some(xs=>xs[i]===x));
@@ -105,18 +111,53 @@ export function patternStatus(id,l,board) {
   return filled?'complete':'pending';
 }
 
-export function patternHint(id,l,board) {
-  if(id==='26'){
-    const remaining=trackDots(l,board.dots);
-    const paths=l.g.map(d=>trackCells(l.w,d));
-    return remaining.some((v,i)=>!v&&paths.filter(p=>p.includes(i)).length===1)?'pattern-26-single':'pattern-26-parity';
+function trackHint(l,active){
+  const values=trackDots(l,active);
+  const paths=l.g.map(d=>trackCells(l.w,d));
+  const incidence=values.map((_,i)=>paths.reduce((sum,path,j)=>sum+(path.includes(i)?2**j:0),0));
+  const single=mask=>mask!==0&&(mask&(mask-1))===0;
+  if(values.some((v,i)=>!v&&single(incidence[i]))) return 'pattern-26-single';
+  // Células com o mesmo conjunto exceto uma faixa: as demais somem na comparação.
+  if(incidence.some((a,i)=>incidence.slice(i+1).some((b,d)=>
+    (a&b)!==0&&values[i]!==values[i+d+1]&&single(a^b)))) return 'pattern-26-cancel-shared';
+  if(values.some((v,i)=>!v&&incidence[i]!==0)) return 'pattern-26-parity';
+  return 'pattern-26-review';
+}
+
+function gridHint(id,l,marks){
+  const domains=gridDomains(id,l,marks);
+  if(domains.some(d=>!d.length)) return 'pattern-'+id+'-conflict';
+  const tables=relations(id,l).map(([cells,tuples,type])=>({
+    cells,type,possible:supported(cells,tuples,domains),
+  }));
+  // Uma linha/bloco que isoladamente falha dá a explicação mais imediata.
+  for(const {type,possible} of tables) if(!possible.length)
+    return id==='19'?'pattern-19-'+type+'-conflict':'pattern-21-conflict';
+  const proof=solveGrid(id,l,marks,{limit:1,budget:500});
+  if(proof.exhaustive&&!proof.solutions.length) return 'pattern-'+id+'-conflict';
+  const prune=(cells,possible)=>cells.some((cell,i)=>domains[cell].some(v=>!possible.some(xs=>xs[i]===v)));
+  if(id==='19'){
+    if(tables.some(t=>t.type==='block'&&prune(t.cells,t.possible))) return 'pattern-19-compare-totals';
+    const lanes=tables.filter(t=>t.type==='line');
+    if(lanes.some(t=>t.cells.filter(i=>domains[i].length>1).length===1)) return 'pattern-19-only-gap';
+    if(lanes.some(t=>prune(t.cells,t.possible))) return 'pattern-19-line';
+    return 'pattern-19-single';
   }
-  if(patternStatus(id,l,board)==='conflict') return 'pattern-'+id+'-conflict';
-  if(id==='19') return l.c.some(([y,x])=>{
-    const a=y*l.w+x, d={...l.givens,...board.shapes};
-    return [a,a+1,a+l.w,a+l.w+1].filter(i=>Object.hasOwn(d,i)).length>=2;
-  })?'pattern-19-single':'pattern-19-line';
-  return l.c.some(n=>n===0||n===l.w-1)?'pattern-21-extreme':'pattern-21-parity';
+  for(const [i,{cells,possible}] of tables.entries()){
+    const isOpen=cells.some(j=>domains[j].length>1);
+    if(!isOpen) continue;
+    const pairs=cells.slice(1).map((b,j)=>[domains[cells[j]],domains[b]]);
+    const unknown=pairs.filter(pair=>pair.some(ds=>ds.length>1)).length;
+    const known=pairs.filter(([a,b])=>a.length===1&&b.length===1&&a[0]!==b[0]).length;
+    if(known===l.c[i]) return 'pattern-21-no-changes-left';
+    if(known+unknown===l.c[i]) return 'pattern-21-all-change';
+    if(prune(cells,possible)) return 'pattern-21-narrow-line';
+  }
+  return 'pattern-21-parity';
+}
+
+export function patternHint(id,l,board) {
+  return id==='26'?trackHint(l,board.dots):gridHint(id,l,board.shapes);
 }
 
 function makeGrid(id,rank,random,options) {

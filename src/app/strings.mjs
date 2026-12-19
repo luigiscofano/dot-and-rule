@@ -1,7 +1,17 @@
+import {junctionHintCopy} from './junction-hint-copy.mjs';
+import {positionHintCopy} from './position-hint-copy.mjs';
+import {linkHintCopy} from './link-hint-copy.mjs';
+import {ringHintCopy} from './ring-hint-copy.mjs';
+import {patternHintCopy} from './pattern-hint-copy.mjs';
 import {deductionHintCopy} from './deduction-hint-copy.mjs';
 
 // Use chaves iguais em todos os idiomas; nomes de jogos são dados invariáveis.
 export const copy = {
+  ...junctionHintCopy,
+  ...positionHintCopy,
+  ...linkHintCopy,
+  ...ringHintCopy,
+  ...patternHintCopy,
   ...deductionHintCopy,
   "route-05-blocked": ["This route cannot satisfy all beacons. Backtrack and check where a beacon became impossible to satisfy.", "A rota não consegue satisfazer todos os faróis. Volte e confira onde um farol deixou de poder ser atendido.", "La ruta no puede cumplir todos los faros. Retrocede y comprueba dónde uno dejó de poder cumplirse.", "Ce trajet ne peut satisfaire toutes les balises. Revenez en arrière et cherchez où une balise est devenue impossible à satisfaire."],
   "route-05-compare": ["Compare the exits: would passing through one make a beacon exceed its count or prevent you from reaching it enough times?", "Compare as saídas: passar por uma delas faria um farol estourar a contagem ou tiraria a chance de completá-la?", "Compara las salidas: ¿pasar por alguna haría superar la cuenta de un faro o impediría completarla?", "Comparez les sorties : l’une d’elles ferait-elle dépasser le compte d’une balise ou empêcherait-elle de l’atteindre ?"],
