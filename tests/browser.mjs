@@ -1,0 +1,59 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+
+const browser = await chromium.launch({ headless:true });
+try {
+  for (const [width,height,touch] of [[320,640,true],[390,844,true],[844,390,true],[1440,900,false]]) {
+    const context = await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch});
+    const page = await context.newPage();
+    await page.addInitScript(()=>window.__errors=[]);
+    const errors=[];
+    page.on('pageerror',error=>errors.push(String(error)));
+    const el = action=>page.locator(`[data-action="${action}"]`).first();
+    const press = async action=>touch ? el(action).tap() : el(action).press('Enter');
+    await page.goto(process.env.APP_URL ?? 'http://127.0.0.1:8765');
+    await page.getByRole('heading',{name:'Tandem',exact:true}).waitFor();
+    const start=await page.locator('.cell:not([disabled])').first().getAttribute('data-action');
+    await press('tool-cross');
+    await press(start);
+    await press('theme');
+    assert.match(await page.locator('html').getAttribute('data-theme'),/dark|light/);
+    await page.locator('#language').selectOption('fr');
+    await page.reload();
+    assert.equal(await page.locator('html').getAttribute('lang'),'fr');
+    assert.ok((await el(start).getAttribute('class')).includes('crossed'));
+    await press('undo');
+    await press('random');
+    await page.locator('#difficulty').selectOption('hard');
+    await press('generate');
+    assert.match(await page.locator('.eyebrow').textContent(),/Difficile.*Graine/);
+    const seedLabel=await page.locator('.eyebrow').textContent();
+    await page.reload();
+    assert.equal(await page.locator('.eyebrow').textContent(),seedLabel);
+    await press('campaign');
+    await press('g29');
+    const open=await page.locator('.cell:not([disabled])').first().getAttribute('data-action');
+    await press(open);
+    assert.match(await el(open).getAttribute('class'),/selected/);
+    await press('tool-triangle');
+    assert.match(await el(open).getAttribute('class'),/played/);
+    await press('hint');
+    assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
+    await press('g06');
+    await press('c0');
+    assert.match(await el('c0').getAttribute('aria-label'),/vers la droite/);
+    await press('undo');
+    assert.match(await el('c0').getAttribute('aria-label'),/sans flèche/);
+    await press('redo');
+    assert.match(await el('c0').getAttribute('aria-label'),/vers la droite/);
+    for(const a of ['l10','g28','l10','g29','l10','menu']) {
+      await press(a);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Horizontal overflow at ${width} on ${a}`);
+    }
+    assert.deepEqual(errors,[]);
+    console.log(`Browser: ${width}×${height}, ${touch?'touch':'keyboard'}, all routes passed`);
+    await context.close();
+  }
+} finally {
+  await browser.close();
+}

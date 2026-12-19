@@ -32,3 +32,14 @@ A tabela é de uma execução local de 100 sementes por combinação. “Distint
 | Split Vote | easy | 100 | 0 | 0.11 | 0.77 |
 | Split Vote | medium | 100 | 0 | 0.17 | 0.96 |
 | Split Vote | hard | 100 | 0 | 0.22 | 0.64 |
+
+<details>
+<summary>Integração inicial dos três jogos</summary>
+
+A interface em `index.html` conecta os motores de Inflow, Tandem e Split Vote.
+A [documentação da aplicação](../../src/app/README.md) distingue o que é
+jogável nesta etapa das exigências ainda abertas. A matriz mantém as 29
+linhas separadas. Os 30 mapas desta etapa continuam candidatos, não
+certificados pela revisão de dificuldade.
+
+</details>

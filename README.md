@@ -4,6 +4,14 @@ An editorial collection of visual logic puzzles by Luigi Scofano de Araujo.
 
 This repository starts with the approved reference: **29 games and 145 reference levels**. The final application is in development and is not deployed.
 
+## Run the three-game integration
+
+From a checkout, run `python3 -m http.server 8765 --bind 127.0.0.1` and open
+`http://127.0.0.1:8765/`. On Windows, use `py -m http.server 8765 --bind 127.0.0.1`.
+The first visit starts in Tandem, level 1.
+
+The application branch currently connects **Inflow, Tandem and Split Vote** to the shared layout, local save, ten candidate levels per game, seeded random mode, manual theme and four UI languages. It is not the full collection. The other mechanics, campaign calibration, tutorials, installable application, accessibility audit, screenshots and PDF manuals remain open.
+
 ## Run the reference
 
 Open [the reference HTML](docs/referencia/referencia/index.html) from a local checkout in a browser. It starts in Tandem, level 1.
@@ -28,7 +36,7 @@ node docs/referencia/testes/inflow.cjs
 <details>
 <summary>Engineering progress</summary>
 
-The first independent engines cover Inflow, Tandem and Split Vote. Their candidate campaigns and seeded generators are tested in Node; difficulty and browser integration are not yet qualified.
+The first independent engines cover Inflow, Tandem and Split Vote. Their candidate campaigns and seeded generators are tested in Node. The interface is connected on this branch; difficulty and device qualification are tracked separately.
 
 - [Evidence and reproduction](docs/engenharia/README.md)
 - [29-game delivery matrix](docs/engenharia/matriz.csv)
