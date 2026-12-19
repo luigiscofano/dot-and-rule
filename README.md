@@ -10,7 +10,7 @@ From a checkout, run `python3 -m http.server 8765 --bind 127.0.0.1` and open
 `http://127.0.0.1:8765/`. On Windows, use `py -m http.server 8765 --bind 127.0.0.1`.
 The first visit starts in Tandem, level 1.
 
-The application branch currently connects **Mirror Line, Blackout, Ripple, Rigid Line, Beacon Run, Inflow, Underpass, Cascade, Offset, Misprint, Skip Turn, Pulse Ring, Seams, Quarter Turn, Overprint, Fold, Margin, Reverse, Core, Dial, Wave, Perforate, Stride, Halfway, Slantwise, Odd Tracks, Sight Line, Tandem and Split Vote** to the shared layout, local save, ten candidate levels per game, seeded random mode, manual theme and four UI languages. All 29 game engines are playable on this branch; campaign calibration, tutorials, final installation checks, accessibility audit, screenshots and PDF manuals remain open.
+The application branch currently connects **Mirror Line, Blackout, Ripple, Rigid Line, Beacon Run, Inflow, Underpass, Cascade, Offset, Misprint, Skip Turn, Pulse Ring, Seams, Quarter Turn, Overprint, Fold, Margin, Reverse, Core, Dial, Wave, Perforate, Stride, Halfway, Slantwise, Odd Tracks, Sight Line, Tandem and Split Vote** to the shared layout, local save, ten candidate levels per game, seeded random mode, manual theme and four UI languages. All 29 game engines are playable on this branch, with a separate worked tutorial for each; campaign calibration, final installation checks, accessibility audit, screenshots and PDF manuals remain open.
 
 ## Run the reference
 
@@ -55,5 +55,17 @@ campaign and seeded games are available without a network connection. Progress
 is local to that browser or installed app; there is no account or cloud sync.
 When an update is ready, applying it reloads the app without deleting local saves.
 See the [installation notes](docs/engenharia/pwa.md) for checks and limitations.
+
+</details>
+
+## How to play
+
+<details>
+<summary>Optional, animated examples for all 29 games</summary>
+
+Choose **How to play** above any board. Walk through a different board with
+Previous/Next, Play/Pause and Replay. Learners who prefer reduced motion get
+static steps by default. An example never writes to the active game or
+reveals a campaign solution. See the [tutorial engineering notes](docs/engenharia/tutoriais.md).
 
 </details>

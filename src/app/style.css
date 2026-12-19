@@ -203,3 +203,18 @@ header + main > h1 { margin-top:16px; }
 #install-panel { width:min(calc(100% - 32px),990px); margin:0 auto 1rem; color:var(--fade); font-size:.82rem; }
 #install-panel button { min-height:44px; text-decoration:underline; text-underline-offset:.2em; }
 #install-panel p { margin:0; max-width:46em; }
+
+/* A ajuda mantém o tabuleiro jogável intacto e usa a mesma linguagem editorial. */
+.tutorial { color:var(--ink); background:var(--paper); width:min(670px,calc(100% - 24px)); max-height:calc(100% - 24px); border:1px solid var(--fine); padding:clamp(12px,4vw,22px); overflow:auto; }
+.tutorial::backdrop { background:#151410a0; }
+.tutorial h2 { margin:0; font-size:clamp(18px,4vw,26px); }
+.tutorial header button,.tutorial-controls button { min-height:44px; padding:0 9px; border:1px solid var(--fine); }
+.tutorial-notes { padding-inline-start:20px; margin:12px 0; }
+.tutorial-notes li+li { margin-top:5px; }
+.tutorial-board { width:min(100%,360px); margin:auto; }
+.tutorial-board [data-tutorial-focus] { outline:2px dashed var(--red); outline-offset:-3px; background:var(--rose); }
+.tutorial-board .tools { display:none; }
+.tutorial-caption { min-block-size:3em; margin:12px 0 8px; }
+.tutorial-controls { display:flex; flex-wrap:wrap; align-items:center; gap:6px; border-top:1px solid var(--fine); padding-top:8px; }
+.tutorial-controls button[aria-disabled=true] { opacity:.55; cursor:default; }
+.tutorial-count { color:var(--fade); font:500 12px/1.4 var(--mono); margin-inline-start:auto; }
