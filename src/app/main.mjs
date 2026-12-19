@@ -170,14 +170,8 @@ function render() {
       attrs:`aria-pressed="${current}"${style?` data-completion="${style}" title="${status}"`:''}`,
     });
   }).join('')}</div>${action('random',t('random'),{className:'random-toggle',attrs:`aria-expanded="${randomOpen}" aria-controls="random-setup"`})}</div>`;
-  const styles=['unassisted','assisted','legacy'].filter(style=>Array.from({length:10},(_,i)=>{
-    const mark=save.completed[campaignKey(id(),i+1)];
-    return style==='legacy'?mark===true:mark===style;
-  }).some(Boolean));
-  const completionLegend=styles.length?`<ul class="completion-legend" aria-label="${t('completion-legend')}">${styles.map(style=>
-    `<li><span data-completion="${style}" aria-hidden="true"></span>${t('completion-'+style)}</li>`).join('')}</ul>`:'';
   const randomForm = `<div id="random-setup" class="random" ${randomOpen?'':'hidden'}>${randomOpen?`<label for="difficulty">${t('difficulty')}</label><select id="difficulty">${difficulties.map(d=>`<option value="${d}" ${d===randomDifficulty?'selected':''}>${t(d)}</option>`).join('')}</select>${action('generate',t('generate'),{off:!!generation})}`:''}</div>`;
-  const intro = `<section class="intro"><div class="eyebrow">${game.id} / 29 · ${random ? `${t(value)} · ${t('seed')} ${seed}` : t('level')+' '+value}</div><h1 tabindex="-1">${game.title}</h1><p>${t('rule-'+id())}</p>${levels}${completionLegend}${randomForm}<div class="modes">${action('tutorial',t('tutorial'),{attrs:'aria-haspopup="dialog"'})}${action('assist',t('assisted'),{attrs:`aria-pressed="${save.assisted}"`})}${random?action('campaign',t('campaign')):''}</div></section>`;
+  const intro = `<section class="intro"><div class="eyebrow">${game.id} / 29 · ${random ? `${t(value)} · ${t('seed')} ${seed}` : t('level')+' '+value}</div><h1 tabindex="-1">${game.title}</h1><p>${t('rule-'+id())}</p>${levels}${randomForm}<div class="modes">${action('tutorial',t('tutorial'),{attrs:'aria-haspopup="dialog"'})}${action('assist',t('assisted'),{attrs:`aria-pressed="${save.assisted}"`})}${random?action('campaign',t('campaign')):''}</div></section>`;
   const [notice,detail] = (generation?['randomWorking','randomBandSearch']:message) ?? (done ? ['levelComplete','success'] : ['turn','guide-'+id()]);
   const note = `<aside class="notice ${notice==='review'?'warning':''}"><b>${t(notice)}</b>${t(detail)}</aside>`;
   const announcement=notice==='turn'?'':t(notice)+': '+t(detail);

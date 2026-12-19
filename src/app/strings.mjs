@@ -177,7 +177,6 @@ export const copy = {
    'completion-unassisted':['Completed without assisted mode','Concluída sem modo assistido','Completado sin modo asistido','Terminé sans mode assisté'],
  'completion-assisted':['Completed with assisted mode','Concluída no modo assistido','Completado con modo asistido','Terminé en mode assisté'],
  'completion-legacy':['Completed (mode unknown)','Concluída (modo não registrado)','Completado (modo desconocido)','Terminé (mode inconnu)'],
- 'completion-legend':['Completion markers','Marcas de conclusão','Marcas de finalización','Marques de réussite'],
  levelComplete: ['Level complete!', 'Fase concluída!', '¡Nivel completado!', 'Niveau terminé !'],
   nextLevel: ['Next level', 'Próxima fase', 'Siguiente nivel', 'Niveau suivant'],
   hint: ['Hint', 'Dica', 'Pista', 'Aide'],

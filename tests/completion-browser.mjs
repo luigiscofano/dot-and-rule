@@ -57,6 +57,8 @@ try {
     assert.equal(await style('l1'),'none');
     assert.equal(await el('l1').locator('.phase-check').count(),1);
     assert.match(await el('l1').getAttribute('aria-label'),/modo não registrado/);
+    assert.equal(await page.locator('.completion-legend').count(),0);
+    assert.equal(await page.getByText('Concluída no modo assistido',{exact:true}).count(),0);
     const spacing=async()=>{
       const {left,right,vertical,offset,numberWidth}=await el('l10').evaluate(node=>{
         const rect=node.getBoundingClientRect(), frame=getComputedStyle(node,'::after');
