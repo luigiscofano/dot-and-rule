@@ -2,6 +2,7 @@
 export const copy = {
   "trail-start": ["Start", "Início", "Inicio", "Départ"],
   "trail-finish": ["Finish", "Chegada", "Llegada", "Arrivée"],
+  "clue": ["Clue", "Pista", "Pista", "Indice"],
   "diamond": ["Diamond", "Losango", "Rombo", "Losange"],
   "next-distance": ["Next distance", "Próxima distância", "Siguiente distancia", "Prochaine distance"],
   "rule-05": ["Link the circle to the square through side neighbours. Never revisit a cell or enter a numbered cell. Each number counts its side neighbours on the route, including the endpoints.", "Ligue o círculo ao quadrado por casas vizinhas pelos lados. Não repita casas nem passe pelos números. Cada número conta as suas vizinhas laterais na rota, inclusive as pontas.", "Une el círculo al cuadrado por casillas vecinas de lado. No repitas casillas ni pises los números. Cada número cuenta sus vecinas laterales en la ruta, incluidos los extremos.", "Reliez le cercle au carré par les cases voisines de côté. Ne repassez pas par une case et évitez les nombres. Chaque nombre compte ses voisines latérales sur le trajet, extrémités comprises."],
