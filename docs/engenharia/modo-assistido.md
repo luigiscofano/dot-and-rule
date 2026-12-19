@@ -27,9 +27,12 @@ modos. Para as entradas representáveis, o motor retorna uma das três respostas
   uma mensagem diferente para não apresentar incerteza como prova.
 
 As notas do Tandem são hipóteses e não restringem o gabarito. Em um ajuste
-cíclico (setas do Inflow ou giros do Quarter Turn), pressionar novamente
-experimenta a próxima alternativa, sem registrar a opção rejeitada. Ao
-mudar de casa ou comando, a sequência retoma a posição visível. Toda
+cíclico (peças e traços de uma casa, setas do Inflow ou giros do Quarter
+Turn), pressionar novamente experimenta a próxima alternativa, sem
+registrar a opção rejeitada. Não há salto automático para um gabarito.
+Ao mudar de casa ou comando, a sequência retoma a posição visível.
+Nos jogos com paleta, o jogador também pode escolher um símbolo
+antes de tocar a casa; o atalho é usado uma vez e passa pela mesma prova. Toda
 rejeição preserva o tabuleiro, a seleção e o histórico.
 
 Testes: `node --test tests/assist.test.mjs`. Cobrem 290 fases no estado

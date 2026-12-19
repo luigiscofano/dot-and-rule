@@ -11,7 +11,7 @@
 Fill the gaps with horizontal or vertical strokes. Each clue counts adjacent ends pointing at it.
 
 ### Controls
-Select an empty cell, then choose a stroke. One stroke can meet two clues. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+Press the same cell to cycle: horizontal, vertical, then blank. Choose a symbol first only to place it directly in the next cell. One stroke can meet two clues. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 ### First approach
 Test which neighbouring slots can contribute to a clue. An orientation that does not touch it contributes nothing.
@@ -74,7 +74,7 @@ A fixed seed makes the example reproducible. Difficulty is selected by the engin
 Preencha as casas vazias com traços horizontais ou verticais. Cada pista conta as pontas vizinhas voltadas para ela.
 
 ### Controles
-Selecione uma casa vazia e escolha um traço. Um traço pode alcançar duas pistas. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+Acione a mesma casa para alternar: horizontal, vertical e vazio. Escolha um símbolo antes apenas para aplicá-lo direto na próxima casa. Um traço pode alcançar duas pistas. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 ### Primeira abordagem
 Teste quais posições vizinhas podem contribuir para a pista. Uma orientação que não a toca não conta.
@@ -137,7 +137,7 @@ Uma semente fixa torna a amostra reproduzível. O motor seleciona a faixa; a mé
 Llena las casillas vacías con trazos horizontales o verticales. Cada pista cuenta los extremos vecinos que apuntan hacia ella.
 
 ### Controles
-Selecciona una casilla vacía y elige un trazo. Un trazo puede tocar dos pistas. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+Pulsa la misma casilla para alternar: horizontal, vertical y vacío. Elige antes un símbolo solo para colocarlo directamente en la siguiente casilla. Un trazo puede tocar dos pistas. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 ### Primer enfoque
 Comprueba qué posiciones vecinas pueden contribuir a la pista. Una orientación que no la toca no cuenta.
@@ -200,7 +200,7 @@ Una semilla fija hace reproducible la muestra. El motor elige la franja; el indi
 Remplissez les cases vides de traits horizontaux ou verticaux. Chaque indice compte les extrémités voisines pointées vers lui.
 
 ### Commandes
-Sélectionnez une case vide, puis un trait. Un trait peut toucher deux indices. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+Actionnez la même case pour alterner : horizontal, vertical, puis vide. Choisissez d’abord un symbole seulement pour le placer directement dans la prochaine case. Un trait peut toucher deux indices. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 ### Première approche
 Vérifiez quelles positions voisines peuvent compter pour l’indice. Une orientation qui ne le touche pas ne compte pas.

@@ -35,9 +35,9 @@ As dez fases por jogo passaram pela calibração automatizada, que não substitu
 
 </details>
 
-Em Misprint, alinhamento e ampliação ficam na sessão, separados dos palpites. Quarter Turn gira a peça pelos dois controles; Overprint atualiza a impressão ao marcar o original.
+Em Misprint, alinhamento e ampliação ficam na sessão, separados dos palpites. Quarter Turn gira a peça pelos dois controles e volta à orientação de origem; Inflow percorre os canais válidos e volta à ausência de seta; Overprint atualiza a impressão ao marcar o original.
 
-Underpass permite escolher e editar a orientação de cada casa. Em Seams e Perforate, o primeiro toque seleciona uma ponta, o segundo confirma o par e repetir a primeira ponta cancela.
+Underpass, Cascade, Core, Wave, Slantwise, Tandem e Split Vote avançam por um estado a cada clique, toque, Enter ou Espaço na mesma casa, até voltar ao vazio. A paleta opcional prepara um único valor para a próxima casa. No modo assistido, a jogada recusada não entra no tabuleiro nem no histórico; repetir na mesma casa tenta a próxima opção. Em Seams e Perforate, o primeiro toque seleciona uma ponta, o segundo confirma o par e repetir a primeira ponta cancela.
 
 Pulse Ring atualiza as frações a cada ativação; Dial usa os mesmos controles de seleção de pares num tabuleiro circular.
 
@@ -63,5 +63,7 @@ Em Tandem, riscar casas representa hipótese, não regra obrigatória de vitóri
 A abertura e o cabeçalho usam apenas o contorno do **&** da capa original de *Dot-and-Rule-01.pdf*, composto em [Fraunces Italic](https://github.com/undercasetype/Fraunces) ([SIL OFL 1.1](https://github.com/undercasetype/Fraunces/blob/master/OFL.txt)). As outras letras, a cor de acento e o ponto final permanecem como estavam.
 
 O modo livre é o padrão. A jogada provisória do modo assistido passa pelo motor de dedução antes de entrar no histórico; veja [o funcionamento e os limites](../../docs/engenharia/modo-assistido.md).
+
+A [cor do aplicativo na abertura](../../docs/engenharia/pwa.md#cor-do-aplicativo-na-abertura) usa o mesmo papel do manual da marca desde a primeira pintura, com fallback nos navegadores sem `light-dark()`.
 
 O botão de geração oferece Fácil, Médio, Difícil e Muito difícil. Consulte [a prova de calibração e compatibilidade das sementes](../../docs/engenharia/dificuldade-muito-dificil.md).

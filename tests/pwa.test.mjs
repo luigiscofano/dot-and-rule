@@ -8,6 +8,8 @@ test('manifesto instalável declara ícones corretos e caminhos relativos',async
   const manifest=JSON.parse(await readFile(new URL('manifest.webmanifest',root),'utf8'));
   assert.equal(manifest.start_url,'./');assert.equal(manifest.scope,'./');
   assert.equal(manifest.display,'standalone');
+  assert.equal(manifest.background_color,'#FFFDF6');
+  assert.equal(manifest.theme_color,'#FFFDF6');
   assert.ok(manifest.icons.some(x=>x.purpose==='maskable'&&x.sizes==='512x512'));
   for(const icon of manifest.icons){
     const bytes=await readFile(new URL(icon.src,root));

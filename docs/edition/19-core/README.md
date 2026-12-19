@@ -11,7 +11,7 @@
 Use each digit from 1 to the grid width once in each row and column. A circle adds only the digits that occur once in its four surrounding cells.
 
 ### Controls
-Select a cell and then a digit. Equal diagonals in a block cancel out; two pairs give zero. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+Press the same cell to cycle: 1 through the largest digit, then blank. Choose a symbol first only to place it directly in the next cell. Equal diagonals in a block cancel out; two pairs give zero. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 ### First approach
 In a clue’s four-cell block, exclude both copies of a repeated digit. Still check each full row and column for repetition.
@@ -74,7 +74,7 @@ A fixed seed makes the example reproducible. Difficulty is selected by the engin
 Use cada número de 1 até a largura da grade uma vez por linha e coluna. Cada círculo soma apenas os números que aparecem uma vez nas quatro casas ao redor.
 
 ### Controles
-Selecione uma casa e depois um número. Números iguais em diagonais se anulam; dois pares dão zero. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+Acione a mesma casa para alternar: 1 até o maior número e depois vazio. Escolha um símbolo antes apenas para aplicá-lo direto na próxima casa. Números iguais em diagonais se anulam; dois pares dão zero. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 ### Primeira abordagem
 No bloco de quatro casas da pista, exclua as duas cópias de um número repetido. Ainda confira repetições nas linhas e colunas completas.
@@ -137,7 +137,7 @@ Uma semente fixa torna a amostra reproduzível. O motor seleciona a faixa; a mé
 Usa cada número del 1 al ancho de la cuadrícula una vez por fila y columna. Cada círculo suma solo los números que aparecen una vez en las cuatro casillas de alrededor.
 
 ### Controles
-Selecciona una casilla y luego un número. Los números iguales en diagonal no cuentan; dos parejas dan cero. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+Pulsa la misma casilla para alternar: 1 hasta el número más alto y luego vacío. Elige antes un símbolo solo para colocarlo directamente en la siguiente casilla. Los números iguales en diagonal no cuentan; dos parejas dan cero. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 ### Primer enfoque
 En el bloque de cuatro casillas, excluye ambas copias de un número repetido. Comprueba también las filas y columnas completas.
@@ -200,7 +200,7 @@ Una semilla fija hace reproducible la muestra. El motor elige la franja; el indi
 Utilisez chaque chiffre de 1 à la largeur de la grille une fois par ligne et colonne. Un cercle additionne seulement les chiffres présents une seule fois dans les quatre cases autour.
 
 ### Commandes
-Sélectionnez une case, puis un chiffre. Les chiffres identiques en diagonale ne comptent pas ; deux paires donnent zéro. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+Actionnez la même case pour alterner : 1 jusqu’au plus grand chiffre, puis vide. Choisissez d’abord un symbole seulement pour le placer directement dans la prochaine case. Les chiffres identiques en diagonale ne comptent pas ; deux paires donnent zéro. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 ### Première approche
 Dans le bloc de quatre cases, excluez les deux copies d’un chiffre répété. Vérifiez aussi les lignes et colonnes entières.

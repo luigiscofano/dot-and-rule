@@ -11,7 +11,7 @@
 Fill with vertical and horizontal strokes. Each side clue counts changes between neighbours in its row or column.
 
 ### Controls
-Select a cell and choose a stroke. Count transitions, not the strokes themselves. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+Press the same cell to cycle: vertical, horizontal, then blank. Choose a symbol first only to place it directly in the next cell. Count transitions, not the strokes themselves. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 ### First approach
 Count changes between consecutive strokes, not the number pointing in one direction. A zero forces the whole line to match.
@@ -74,7 +74,7 @@ A fixed seed makes the example reproducible. Difficulty is selected by the engin
 Preencha com traços verticais e horizontais. Cada pista da borda conta as mudanças entre vizinhos na sua linha ou coluna.
 
 ### Controles
-Selecione uma casa e escolha um traço. Conte as trocas, não os traços. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+Acione a mesma casa para alternar: vertical, horizontal e vazio. Escolha um símbolo antes apenas para aplicá-lo direto na próxima casa. Conte as trocas, não os traços. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 ### Primeira abordagem
 Conte as mudanças entre traços consecutivos, não os traços numa direção. Um zero obriga a linha inteira a ser uniforme.
@@ -137,7 +137,7 @@ Uma semente fixa torna a amostra reproduzível. O motor seleciona a faixa; a mé
 Rellena con trazos verticales y horizontales. Cada pista del borde cuenta los cambios entre vecinos de su fila o columna.
 
 ### Controles
-Selecciona una casilla y un trazo. Cuenta los cambios, no los trazos. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+Pulsa la misma casilla para alternar: vertical, horizontal y vacío. Elige antes un símbolo solo para colocarlo directamente en la siguiente casilla. Cuenta los cambios, no los trazos. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 ### Primer enfoque
 Cuenta los cambios entre trazos consecutivos, no los trazos en una dirección. Un cero obliga a que toda la línea sea igual.
@@ -200,7 +200,7 @@ Una semilla fija hace reproducible la muestra. El motor elige la franja; el indi
 Remplissez avec des traits verticaux ou horizontaux. Chaque indice du bord compte les changements entre voisins dans sa ligne ou sa colonne.
 
 ### Commandes
-Sélectionnez une case et choisissez un trait. Comptez les changements, pas les traits. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+Actionnez la même case pour alterner : vertical, horizontal, puis vide. Choisissez d’abord un symbole seulement pour le placer directement dans la prochaine case. Comptez les changements, pas les traits. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 ### Première approche
 Comptez les changements entre traits consécutifs, pas les traits d’un seul sens. Un zéro impose une ligne uniforme.

@@ -31,3 +31,9 @@ o jogo novamente conectado. O projeto não envia telemetria.
 `tests/pwa-browser.mjs` testa escopo em subdiretório, recuperação offline
 de partida aleatória e atualização aceita pelo usuário no Chromium. Testes
 em aparelhos físicos e a instalação pelo menu nativo são verificações distintas.
+
+## Cor do aplicativo na abertura
+
+O [manual da marca](../edition/books/brand.pdf) define papel claro `#FFFDF6` e carvão escuro `#24231F`. A tela, as margens e os fundos da abertura usam esses tokens, com valores compatíveis mesmo quando o navegador não implementa `light-dark()`. O HTML já declara papel e carvão na primeira pintura, antes de carregar o CSS e o aplicativo, e tenta reaplicar a preferência local para não piscar na cor oposta.
+
+A cor da barra do navegador acompanha a preferência quando suportada. O manifesto Android/PWA continua usando o papel oficial para a tela nativa inicial: esse manifesto estático fornece um único valor inicial e não lê a preferência do app; o tema escolhido é aplicado assim que o HTML começa a abrir. Isso não muda a paleta do modo escuro.

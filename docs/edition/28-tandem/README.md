@@ -11,7 +11,7 @@
 Place one side-by-side pair of dots in each bold region. Pairs in different regions may only touch diagonally.
 
 ### Controls
-Fixed dots count. A line joins a complete pair; use Cross out to mark a cell as a hypothesis. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+Press the same cell to cycle: dot, cross, then blank; the cross is just a note. Choose a symbol first only to place it directly in the next cell. Fixed dots count; the line joins a complete pair. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 ### First approach
 Treat neighbouring cells as pairs in each region. Before adding a dot, check that it does not block the next region across the boundary.
@@ -74,7 +74,7 @@ A fixed seed makes the example reproducible. Difficulty is selected by the engin
 Forme uma dupla de pontos lado a lado em cada região de contorno grosso. Duplas de regiões diferentes só podem se tocar na diagonal.
 
 ### Controles
-Pontos fixos contam. A linha une uma dupla completa; use Riscar para anotar uma hipótese. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+Acione a mesma casa para alternar: ponto, risco e vazio; o risco é só uma anotação. Escolha um símbolo antes apenas para aplicá-lo direto na próxima casa. Pontos fixos contam; a linha une uma dupla completa. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 ### Primeira abordagem
 Considere os vizinhos como pares em cada região. Antes de marcar, confira se o ponto não bloqueia um par na região do outro lado da borda.
@@ -137,7 +137,7 @@ Uma semente fixa torna a amostra reproduzível. O motor seleciona a faixa; a mé
 Coloca una pareja de puntos contiguos en cada región de borde grueso. Las parejas de regiones distintas solo pueden tocarse en diagonal.
 
 ### Controles
-Los puntos fijos cuentan. Una línea une cada pareja completa; usa Tachar para anotar una hipótesis. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+Pulsa la misma casilla para alternar: punto, cruz y vacío; la cruz solo es una nota. Elige antes un símbolo solo para colocarlo directamente en la siguiente casilla. Los puntos fijos cuentan; una línea une cada pareja completa. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 ### Primer enfoque
 Considera las casillas vecinas como parejas en cada región. Antes de marcar, verifica que el punto no bloquee la región del otro lado del borde.
@@ -200,7 +200,7 @@ Una semilla fija hace reproducible la muestra. El motor elige la franja; el indi
 Placez deux points côte à côte dans chaque région délimitée par un trait épais. Les paires de régions différentes ne peuvent se toucher qu’en diagonale.
 
 ### Commandes
-Les points fixes comptent. Un trait relie une paire complète ; utilisez Barrer pour noter une hypothèse. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+Actionnez la même case pour alterner : point, croix, puis vide ; la croix n’est qu’une note. Choisissez d’abord un symbole seulement pour le placer directement dans la prochaine case. Les points fixes comptent ; un trait relie une paire complète. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 ### Première approche
 Considérez les cases voisines par paires dans chaque région. Avant de marquer, vérifiez que le point ne bloque pas la région de l’autre côté de la frontière.

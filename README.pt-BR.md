@@ -362,7 +362,7 @@ O modo livre é o padrão. Ative Modo assistido dentro de qualquer jogo para blo
 
 **Símbolos e pistas:** Números: totais de pontas; traços: orientação horizontal ou vertical.
 
-**Controles:** Selecione uma casa vazia e escolha um traço. Um traço pode alcançar duas pistas. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+**Controles:** Acione a mesma casa para alternar: horizontal, vertical e vazio. Escolha um símbolo antes apenas para aplicá-lo direto na próxima casa. Um traço pode alcançar duas pistas. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 **Primeira abordagem:** Teste quais posições vizinhas podem contribuir para a pista. Uma orientação que não a toca não conta.
 
@@ -413,7 +413,7 @@ O modo livre é o padrão. Ative Modo assistido dentro de qualquer jogo para blo
 
 **Símbolos e pistas:** Ponto, triângulo e quadrado: ciclo; símbolos fixos: pistas; casas vazias: valores a escolher.
 
-**Controles:** Selecione uma casa vazia ou marcada e escolha um símbolo. Os símbolos impressos também dão pistas para cima. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+**Controles:** Acione a mesma casa para alternar: ponto, triângulo, quadrado e vazio. Escolha um símbolo antes apenas para aplicá-lo direto na próxima casa. Os símbolos impressos também dão pistas para cima. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 **Primeira abordagem:** Leia os dois pais e a peça abaixo deles. Pais iguais avançam para o próximo símbolo; diferentes produzem o símbolo que falta.
 
@@ -974,7 +974,7 @@ O modo livre é o padrão. Ative Modo assistido dentro de qualquer jogo para blo
 
 **Símbolos e pistas:** Números nas casas são entradas; números impressos são fixos; um círculo no cruzamento descreve as quatro casas vizinhas.
 
-**Controles:** Selecione uma casa e depois um número. Números iguais em diagonais se anulam; dois pares dão zero. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+**Controles:** Acione a mesma casa para alternar: 1 até o maior número e depois vazio. Escolha um símbolo antes apenas para aplicá-lo direto na próxima casa. Números iguais em diagonais se anulam; dois pares dão zero. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 **Primeira abordagem:** No bloco de quatro casas da pista, exclua as duas cópias de um número repetido. Ainda confira repetições nas linhas e colunas completas.
 
@@ -1076,7 +1076,7 @@ O modo livre é o padrão. Ative Modo assistido dentro de qualquer jogo para blo
 
 **Símbolos e pistas:** Traços verticais e horizontais; os números da borda contam mudanças na linha ou coluna correspondente.
 
-**Controles:** Selecione uma casa e escolha um traço. Conte as trocas, não os traços. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+**Controles:** Acione a mesma casa para alternar: vertical, horizontal e vazio. Escolha um símbolo antes apenas para aplicá-lo direto na próxima casa. Conte as trocas, não os traços. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 **Primeira abordagem:** Conte as mudanças entre traços consecutivos, não os traços numa direção. Um zero obriga a linha inteira a ser uniforme.
 
@@ -1280,7 +1280,7 @@ O modo livre é o padrão. Ative Modo assistido dentro de qualquer jogo para blo
 
 **Símbolos e pistas:** As duas inclinações de traço são as opções da casa; os números dos vértices contam pontas que os tocam.
 
-**Controles:** Selecione uma casa e escolha a diagonal. Volte à casa para trocar ou apagar o traço. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+**Controles:** Acione a mesma casa para alternar: descendente, ascendente e vazio. Escolha um símbolo antes apenas para aplicá-lo direto na próxima casa. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 **Primeira abordagem:** Um vértice com zero elimina toda diagonal que o tocaria. Confira as duas pontas de cada novo traço.
 
@@ -1433,7 +1433,7 @@ O modo livre é o padrão. Ative Modo assistido dentro de qualquer jogo para blo
 
 **Símbolos e pistas:** Contornos grossos delimitam regiões; a linha liga os pontos vizinhos; o risco anota uma hipótese.
 
-**Controles:** Pontos fixos contam. A linha une uma dupla completa; use Riscar para anotar uma hipótese. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+**Controles:** Acione a mesma casa para alternar: ponto, risco e vazio; o risco é só uma anotação. Escolha um símbolo antes apenas para aplicá-lo direto na próxima casa. Pontos fixos contam; a linha une uma dupla completa. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 **Primeira abordagem:** Considere os vizinhos como pares em cada região. Antes de marcar, confira se o ponto não bloqueia um par na região do outro lado da borda.
 
@@ -1484,7 +1484,7 @@ O modo livre é o padrão. Ative Modo assistido dentro de qualquer jogo para blo
 
 **Símbolos e pistas:** Preencha as casas com ● ou △; pista de círculo ou triângulo pede três do seu símbolo; = pede duas de cada.
 
-**Controles:** Selecione uma casa e escolha o símbolo. Você pode voltar a uma marca e alterá-la. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+**Controles:** Acione a mesma casa para alternar: ponto, triângulo e vazio. Escolha um símbolo antes apenas para aplicá-lo direto na próxima casa. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 **Primeira abordagem:** Compare duas pistas que se sobrepõem. Desconte mentalmente as casas em comum para entender o que cada pista diz sobre as suas casas exclusivas.
 

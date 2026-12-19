@@ -44,7 +44,7 @@ test('setas escolhem vizinho na direção visual, pulando casas desabilitadas om
   assert.equal(directionalIndex(origin,centres,'ArrowUp'),-1);
 });
 
-test('seleção, edição e vitória preservam foco nos seis seletores de peças',()=>{
+test('ciclo mantém o foco na casa e o atalho não desloca o teclado para o tabuleiro',()=>{
   const cell={dataset:{action:'c3'}};
   const tool={dataset:{action:'tool-triangle'}};
   const primary={dataset:{action:'advance'}};
@@ -52,9 +52,7 @@ test('seleção, edição e vitória preservam foco nos seis seletores de peças
     querySelectorAll:()=>[cell,tool,primary],
     querySelector:key=>key.startsWith('.tools')?tool:key.startsWith('footer')?primary:null,
   };
-  for(const game of ['07','08','19','21','25','29']){
-    assert.equal(focusAfterAction(root,{action:'c3',game,session:{selected:3}}),tool);
-    assert.equal(focusAfterAction(root,{action:'tool-triangle',game,session:{selected:null},priorSelection:3}),cell);
-    assert.equal(focusAfterAction(root,{action:'tool-triangle',game,session:{selected:null},priorSelection:4}),primary);
-  }
+  assert.equal(focusAfterAction(root,{action:'c3'}),cell);
+  assert.equal(focusAfterAction(root,{action:'tool-triangle'}),tool);
+  assert.equal(focusAfterAction(root,{action:'c4'}),primary);
 });
