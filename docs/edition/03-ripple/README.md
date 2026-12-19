@@ -11,7 +11,7 @@
 Find the hidden dots. A clue is its distance to the nearest dot, counting side steps even across clues.
 
 ### Controls
-Tap to mark or remove a dot. Crosses are cells too close to a clue. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+Tap repeatedly: mark → × (note) → empty. Dots cannot be closer to a clue than the distance it shows. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 ### First approach
 Use distance along rows and columns, not diagonals. Compare the possible locations nearest to each numbered clue.
@@ -74,7 +74,7 @@ A fixed seed makes the example reproducible. Difficulty is selected by the engin
 Encontre os pontos ocultos. Cada pista indica a distância ao ponto mais próximo; conte passos pelos lados, inclusive sobre pistas.
 
 ### Controles
-Toque para pôr ou retirar um ponto. As cruzes marcam casas próximas demais de alguma pista. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+Toque na mesma casa para alternar: marca → × (anotação) → vazio. Um ponto não pode ficar mais perto da pista que a distância indicada. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 ### Primeira abordagem
 Conte a distância por linhas e colunas, não pelas diagonais. Compare as posições possíveis mais próximas de cada pista numérica.
@@ -137,7 +137,7 @@ Uma semente fixa torna a amostra reproduzível. O motor seleciona a faixa; a mé
 Encuentra los puntos ocultos. Cada pista indica la distancia al punto más cercano; cuenta pasos por los lados, incluso sobre pistas.
 
 ### Controles
-Toca para poner o quitar un punto. Las cruces marcan casillas demasiado cerca de una pista. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+Toca varias veces: marca → × (nota) → vacío. Un punto no puede estar más cerca de una pista que la distancia indicada. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 ### Primer enfoque
 Cuenta la distancia por filas y columnas, no en diagonal. Compara las posiciones posibles más cercanas a cada pista numérica.
@@ -200,7 +200,7 @@ Una semilla fija hace reproducible la muestra. El motor elige la franja; el indi
 Trouvez les points cachés. Chaque indice donne la distance jusqu’au point le plus proche, en passant par les côtés, même sur les indices.
 
 ### Commandes
-Touchez pour ajouter ou retirer un point. Les croix signalent les cases trop proches d’un indice. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+Touchez plusieurs fois : marque → × (note) → vide. Un point ne peut pas être plus proche d’un indice que la distance indiquée. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 ### Première approche
 Comptez la distance par lignes et colonnes, sans diagonale. Comparez les positions possibles les plus proches de chaque indice chiffré.

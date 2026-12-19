@@ -1,4 +1,5 @@
 import {games,languages,legacyDifficulties,newSession} from '../src/app/session.mjs';
+import {usesExclusionMark} from '../src/app/cell-cycles.mjs';
 import {campaign} from '../src/app/campaign.mjs';
 import {copy} from '../src/app/strings.mjs';
 import {technique,tutorialCopy} from '../src/app/tutorial-copy.mjs';
@@ -34,7 +35,8 @@ const result=games.map(({id,title,group,generate})=>{
   const notes={...games01to10,...games11to20,...games21to29}[id];
   const translations=languages.map((language,i)=>{
     const t=key=>copy[key]?.[i];
-    const rule=t('rule-'+id),controls=t('guide-'+id),initial=technique[id]?.[i];
+    const rule=t('rule-'+id), guide=t('guide-'+id), initial=technique[id]?.[i];
+    const controls=guide&&(id==='10'||usesExclusionMark(id)&&id!=='28')?t('exclusion-cycle')+' '+guide:guide;
     if([rule,controls,initial,t(group)].some(s=>!s)) throw new Error('Tradução canônica ausente: '+id+' '+language);
     const fields=['skill','symbols','error','growth'];
     for(const field of fields) if(!notes[field]?.[i]) throw new Error('Nota editorial ausente: '+id+' '+language+' '+field);

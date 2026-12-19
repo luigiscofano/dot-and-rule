@@ -57,17 +57,19 @@ export function playMove(id,level,s,kind,value,{assisted=false,priorCycle,mark}=
   const chosen=kind==='cycle'?nextCellMark(id,level,s,value,priorCycle):mark;
   const attempt=target=>kind==='shape'?chooseShape(level,target,value,id,opts):
     kind==='cycle'||kind==='direct'?setCellMark(id,level,target,value,chosen):chooseCell(id,level,target,value,opts);
-  if(!assisted) return {reason:attempt(s)};
+  // Quando já há quatro emissores, o próximo toque ainda pode marcar o X.
+  const limitRejection=reason=>kind==='cycle'&&reason==='pulse-four'?{reason,cycle:chosen}:{reason};
+  if(!assisted) return limitRejection(attempt(s));
   const draft={...s,undo:[],redo:[]};
   const reason=attempt(draft);
   // A geometria da entrada vem antes da prova de completude.
-  if(reason) return {reason};
+  if(reason) return limitRejection(reason);
   const next=draft.board;
   if(next!==s.board){
     if(!relaxes(s.board,next)){
       const proof=completionStatus(id,level,next);
       if(proof!=='possible'){
-        const cycle=kind==='cycle'?chosen:kind==='direct'?undefined:id==='14'?next.shapes[value]:
+        const cycle=kind==='cycle'?chosen:kind==='direct'?undefined:id==='14'?next.shapes[value]:id==='10'?value:
           id==='06'&&!['link','erase'].includes(s.tool)?next.links[value]:undefined;
         return {reason:proof==='impossible'?'assistBlocked':'assistUnverified',cycle};
       }

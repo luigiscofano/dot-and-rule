@@ -85,7 +85,7 @@ O teste de navegador em Chromium confere a ordem e a pausa entre o & e o ponto e
 
 ## Ciclo de peças e símbolos
 
-`node --test tests/cell-cycles.test.mjs` testa as sete grades com mais de um preenchimento, a volta ao vazio, pistas fixas, atalhos, histórico e tentativas rejeitadas no modo assistido, além de verificar a rotação de Quarter Turn e os canais de Inflow. Os testes de navegador verificam cliques/toques sucessivos, teclado, foco e o caminho assistido que exige rejeitar duas opções antes de aceitar a terceira.
+`node --test tests/cell-cycles.test.mjs` testa as sete grades com mais de um preenchimento, a volta ao vazio, pistas fixas, atalhos, histórico e tentativas rejeitadas no modo assistido, além de verificar a rotação de Quarter Turn e os canais de Inflow. A suíte também cobre os doze jogos com posição opcional, o × fora do solucionador, as pistas fixas e o limite de emissores. No navegador, Sight Line verifica o × após recarregar, desfazer e refazer, tanto por toque quanto por teclado. Os testes de navegador verificam cliques/toques sucessivos, teclado, foco e o caminho assistido que exige rejeitar duas opções antes de aceitar a terceira.
 
 - `node tests/expert-browser.mjs` valida as quatro opções e seus nomes em EN/PT-BR/ES/FR, a partida Inflow Muito difícil e sua reabertura em telas de celular e computador.
 

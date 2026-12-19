@@ -11,7 +11,7 @@
 Place one dot per column. Top clues give the change in height between neighbouring columns. Left clues count dots by row. Avoid stripes.
 
 ### Controls
-Start with the columns with fewest free cells. Dots in adjoining columns are joined automatically. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+Tap repeatedly: mark → × (note) → empty. Start with the columns with fewest free cells. Dots in adjoining columns are joined automatically. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 ### First approach
 A height difference of zero puts both dots on the same row. For nonzero differences, consider both directions before placing a dot.
@@ -74,7 +74,7 @@ A fixed seed makes the example reproducible. Difficulty is selected by the engin
 Marque um ponto por coluna. As pistas acima indicam o desnível entre colunas vizinhas. As pistas à esquerda contam pontos por linha. Evite as listras.
 
 ### Controles
-Comece pelas colunas com menos casas livres. Os pontos em colunas vizinhas se ligam automaticamente. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+Toque na mesma casa para alternar: marca → × (anotação) → vazio. Comece pelas colunas com menos casas livres. Os pontos em colunas vizinhas se ligam automaticamente. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 ### Primeira abordagem
 Desnível zero coloca os pontos na mesma linha. Se não for zero, teste subir e descer antes de marcar.
@@ -137,7 +137,7 @@ Uma semente fixa torna a amostra reproduzível. O motor seleciona a faixa; a mé
 Marca un punto por columna. Las pistas de arriba indican el desnivel entre columnas vecinas. Las de la izquierda cuentan puntos por fila. Evita las rayas.
 
 ### Controles
-Empieza por las columnas con menos casillas libres. Los puntos de columnas vecinas se unen automáticamente. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+Toca varias veces: marca → × (nota) → vacío. Empieza por las columnas con menos casillas libres. Los puntos de columnas vecinas se unen automáticamente. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 ### Primer enfoque
 Un desnivel de cero deja ambos puntos en la misma fila. Si no es cero, considera subir o bajar antes de marcar.
@@ -200,7 +200,7 @@ Una semilla fija hace reproducible la muestra. El motor elige la franja; el indi
 Placez un point par colonne. En haut, les indices donnent l’écart de hauteur entre colonnes voisines. À gauche, ils comptent les points par ligne. Évitez les hachures.
 
 ### Commandes
-Commencez par les colonnes qui ont le moins de cases libres. Les points de colonnes voisines sont reliés automatiquement. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+Touchez plusieurs fois : marque → × (note) → vide. Commencez par les colonnes qui ont le moins de cases libres. Les points de colonnes voisines sont reliés automatiquement. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 ### Première approche
 Un écart nul place les deux points sur la même ligne. Sinon, envisagez de monter ou de descendre avant de marquer.

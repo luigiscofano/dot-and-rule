@@ -171,8 +171,11 @@ export function tandemBlocked(level, dots) {
   return level.z.map((_, i) => i).filter(i => !placed.includes(i) && !possible.has(i));
 }
 
-export function setTandemMark(level,s,i,mark){
-  if(level.g.includes(i)) return null;
+export function setDotMark(id,level,s,i,mark){
+  if(!Number.isInteger(i)||i<0||i>=(id==='12'?level.w:level.w*(placementIds.includes(id)?layoutSize(id,level)[1]:level.h??level.w))) return null;
+  if(level.g?.includes(i)||(id==='04'&&level.blocks.includes(i))||
+    (['03','17','27'].includes(id)&&Object.hasOwn(level.c,i))) return null;
+  if(id==='12'&&mark===0&&!s.board.dots.includes(i)&&s.board.dots.length===4) return 'pulse-four';
   const {dots,notes}=s.board;
   const changed=(list,on)=>on?list.includes(i)?list:[...list,i]:list.filter(x=>x!==i);
   // Uma batida troca o estado inteiro da casa, inclusive no histórico.
@@ -220,9 +223,17 @@ export function chooseCell(id, level, s, i, {free=false, priorCycle}={}) {
     if(!Number.isInteger(i)||i<0||i>=size) return null;
     if(id==='10'){
       const j=Math.floor(i/n), index=rotate(i%n,w,s.aligned?0:-j);
-      const shapes={...s.board.shapes};
-      if(shapes[j]===index) delete shapes[j]; else shapes[j]=index;
-      commit(s,{shapes});
+      const shapes={...s.board.shapes}, notes=s.board.notes, key=j*n+index;
+      // Cada folha tem uma única escolha; as anotações seguem a folha ao alinhar.
+      if(shapes[j]===index||priorCycle===i){
+        if(shapes[j]===index) delete shapes[j];
+        commit(s,{shapes,notes:notes.includes(key)?notes:[...notes,key]});
+      } else if(notes.includes(key)){
+        commit(s,{notes:notes.filter(k=>k!==key)});
+      } else {
+        shapes[j]=index;
+        commit(s,{shapes});
+      }
     } else if(id==='14'){
       commit(s,{shapes:{...s.board.shapes,[i]:((priorCycle??s.board.shapes[i]??0)+1)%4}});
     } else {

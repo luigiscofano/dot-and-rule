@@ -11,7 +11,7 @@
 Mark the reflection of every printed dot across the red axis.
 
 ### Controls
-Tap a cell to mark it. The printed dot and its partner must be equally far from the axis. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+Tap repeatedly: mark → × (note) → empty. Tap a cell to mark it. The printed dot and its partner must be equally far from the axis. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 ### First approach
 Trace a perpendicular to the axis. Count the same distance on the other side; do not rotate the pattern.
@@ -74,7 +74,7 @@ A fixed seed makes the example reproducible. Difficulty is selected by the engin
 Marque o reflexo de cada ponto impresso do outro lado do eixo vermelho.
 
 ### Controles
-Toque para marcar. O ponto impresso e o reflexo devem ficar à mesma distância do eixo. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+Toque na mesma casa para alternar: marca → × (anotação) → vazio. Toque para marcar. O ponto impresso e o reflexo devem ficar à mesma distância do eixo. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 ### Primeira abordagem
 Trace uma perpendicular ao eixo. Conte a mesma distância do outro lado; não gire o padrão.
@@ -137,7 +137,7 @@ Uma semente fixa torna a amostra reproduzível. O motor seleciona a faixa; a mé
 Marca el reflejo de cada punto impreso al otro lado del eje rojo.
 
 ### Controles
-Toca una casilla para marcarla. El punto impreso y su reflejo deben estar a la misma distancia del eje. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+Toca varias veces: marca → × (nota) → vacío. Toca una casilla para marcarla. El punto impreso y su reflejo deben estar a la misma distancia del eje. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 ### Primer enfoque
 Traza una perpendicular al eje. Cuenta la misma distancia al otro lado; no gires el patrón.
@@ -200,7 +200,7 @@ Una semilla fija hace reproducible la muestra. El motor elige la franja; el indi
 Marquez le reflet de chaque point imprimé de l’autre côté de l’axe rouge.
 
 ### Commandes
-Touchez une case pour la marquer. Le point imprimé et son reflet doivent être à la même distance de l’axe. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+Touchez plusieurs fois : marque → × (note) → vide. Touchez une case pour la marquer. Le point imprimé et son reflet doivent être à la même distance de l’axe. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 ### Première approche
 Tracez une perpendiculaire à l’axe. Reportez la même distance de l’autre côté ; ne tournez pas le motif.
