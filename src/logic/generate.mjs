@@ -3,17 +3,17 @@ import { solveTandem } from './tandem.mjs';
 import { solveSplitVote } from './split-vote.mjs';
 import { orthogonal } from './search.mjs';
 
-const range = n => Array.from({ length: n }, (_, i) => i);
+export const range = n => Array.from({ length: n }, (_, i) => i);
 const neighbors = (i, w, h = w) =>
   [i - w, i + 1, i + w, i - 1].filter(j => j >= 0 && j < w * h && orthogonal(i, j, w));
-const difficultyIndex = difficulty => {
+export const difficultyIndex = difficulty => {
   const index = ['easy', 'medium', 'hard'].indexOf(difficulty);
   if (index < 0) throw new RangeError('Invalid difficulty');
   return index;
 };
 
 // A semente se repete em qualquer navegador; não depende de horário nem idioma.
-function seeded(seed) {
+export function seeded(seed) {
   if (!(Number.isInteger(seed) && seed >= 0 && seed <= 0xffffffff))
     throw new RangeError('Seed must be an unsigned 32-bit integer');
   let state = seed >>> 0;
@@ -23,7 +23,7 @@ function seeded(seed) {
   };
 }
 
-function shuffle(values, random) {
+export function shuffle(values, random) {
   const copy = [...values];
   for (let i = copy.length - 1; i > 0; i--) {
     const j = random(i + 1);

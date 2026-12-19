@@ -99,7 +99,7 @@ test('Inflow: independent search resolves the five references and generated boar
 });
 
 import { campaign } from '../src/app/campaign.mjs';
-test('The three initial candidate campaigns contain ten distinct solvable boards each', () => {
+test('Candidate campaigns contain ten distinct solvable boards each', () => {
   for (const {id, levels} of campaign) {
     assert.equal(levels.length, 10);
     assert.equal(new Set(levels.map(x => JSON.stringify(x.data))).size, 10);

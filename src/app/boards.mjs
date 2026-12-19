@@ -66,6 +66,23 @@ function flow(l, s, t, done) {
     tools(t,['place','link','erase','check'].map(k=>tool('tool-'+k,t,k==='check'?undefined:s.tool===k,done,t(k))).join(''));
 }
 
+function printGrid(id,l,s,t,done) {
+  const row = (source, interactive) => Array.from({length:l.w*l.w},(_,i)=>{
+    if (!interactive) return `<span class="cell ${source.includes(i)?'fixed':'vacant'}" aria-hidden="true">${source.includes(i)?symbol(0):''}</span>`;
+    const print = l.g?.includes(i), marked = s.board.dots.includes(i);
+    return cell(i,l.w,t,print||marked?symbol(0):'',print?[t('dot'),t('fixed')]:[t(marked?'dot':'empty')],
+      print?'fixed':marked?'played':'vacant',done||Boolean(print));
+  }).join('');
+  const axes = {v:[l.w/2,0,l.w/2,l.w],h:[0,l.w/2,l.w,l.w/2],d:[0,0,l.w,l.w],a:[l.w,0,0,l.w]};
+  const [x1,y1,x2,y2] = axes[l.axis] ?? [];
+  const axis = l.axis ? lineLayer(l.w,l.w,`<line class="axis" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`) : '';
+  // Lista as posições impressas para que as duas grades sejam comparáveis sem depender de visão.
+  const reference = l.v ? `<div class="print-comparison">${l.v.map((source,k)=>`<div class="board print" aria-label="${t('print')} ${k+1}: ${source.map(i=>coord(i,l.w,t)).join('; ')}" role="img" style="--n:${l.w}">${row(source,false)}</div>`).join('<span aria-hidden="true">+</span>')}</div>` : '';
+  return reference + `<div class="board" role="group" ${l.axis?`aria-label="${t('axis-'+l.axis)}"`:''} style="--n:${l.w}">${row([],true)}${axis}</div>`;
+}
+
 export function renderBoard(id, level, session, t, done) {
+  const board = { '01':printGrid, '02':printGrid };
+  if (board[id]) return board[id](id,level,session,t,done);
   return (id === '06' ? flow : id === '28' ? tandem : split)(level,session,t,done);
 }
