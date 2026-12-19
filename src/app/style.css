@@ -79,7 +79,7 @@ header { flex-wrap:nowrap; justify-content:space-between; border-bottom:4px doub
 }
 .picker { display:grid; place-items:center; position:relative; min-width:40px; }
 .picker select { opacity:0; position:absolute; inset:0; width:100%; }
-.layout { display:grid; grid-template-areas:"intro" "field" "notice"; gap:12px; margin:14px 0; }
+.layout { display:grid; grid-template-columns:minmax(0,1fr); grid-template-areas:"intro" "field" "notice"; gap:12px; margin:14px 0; }
 .intro { grid-area:intro; min-width:0; }
 .eyebrow,.notice b,.catalog small { font:500 11px/1.4 var(--mono); color:var(--red); text-transform:uppercase; letter-spacing:.06em; }
 .levels { display:grid; grid-template-columns:repeat(5,40px); gap:5px; margin:.55em 0; }
@@ -90,8 +90,33 @@ h1,h2 { font-family:var(--serif); }
 h1 { font-size:clamp(30px,6vw,36px); letter-spacing:-.03em; line-height:1.1; margin:0; }
 h2 { font-size:22px; }
 p { margin:.45em 0; }
-.modes { gap:14px; }
-.modes button { color:var(--red); min-height:44px; text-decoration:underline; text-underline-offset:3px; }
+/* O contorno recuado deixa a face compacta sem encolher a área de toque. */
+.modes { gap:4px 8px; }
+.modes button { min-height:44px; }
+.modes .notebook-control {
+  position:relative; isolation:isolate; display:inline-flex; align-items:center; gap:6px;
+  min-width:44px; max-width:100%; padding:6px 8px; color:var(--ink);
+  font-size:11px; font-weight:700; line-height:1.25; text-align:start;
+}
+.notebook-control::before {
+  content:""; position:absolute; inset:6px 0; z-index:-1; pointer-events:none;
+  background:var(--paper); border:1px solid var(--structure); border-radius:5px;
+}
+.modes .notebook-control:hover { background:none; color:var(--ink); }
+@media(hover:hover) {
+  .notebook-control:hover::before { background:var(--wash); }
+}
+.notebook-control[aria-pressed=true]::before { background:var(--rose); border-color:var(--red); }
+.notebook-control svg,.turn-icon { flex:none; display:block; }
+.notebook-control[data-action=tutorial] { min-width:min(97px,100%); }
+.notebook-control[data-action=assist] { min-width:min(124px,100%); }
+.book-icon,.turn-icon { width:16px; height:14px; }
+.assist-icon { width:23px; height:14px; }
+.assist-icon rect { fill:var(--paper); stroke:var(--fade); }
+.assist-icon circle { fill:var(--fade); }
+.notebook-control[aria-pressed=true] .assist-icon rect { fill:var(--red); stroke:var(--red); }
+.notebook-control[aria-pressed=true] .assist-icon circle { transform:translateX(9px); fill:var(--paper); }
+.modes [data-action=campaign] { color:var(--red); text-decoration:underline; text-underline-offset:3px; }
 .random { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
 .random button,.random select { min-height:44px; padding:0 8px; background:var(--wash); border:1px solid var(--fine); }
 .field { grid-area:field; display:grid; gap:10px; place-items:center; min-width:0; align-self:center; }
@@ -129,9 +154,9 @@ p { margin:.45em 0; }
 .chip { display:inline-flex; gap:6px; align-items:center; justify-content:center; min-width:44px; min-height:44px; padding:5px 8px; border:1px solid var(--fine); border-radius:5px; }
 .chip[aria-pressed=true] { border-color:var(--red); background:var(--rose); }
 .chip:disabled,.actions button:disabled { opacity:.5; }
-.notice { grid-area:notice; align-self:start; padding:10px 12px; border-left:3px solid var(--red); background:var(--wash); min-height:76px; }
+.notice { grid-area:notice; align-self:start; min-width:0; padding:10px 12px; border:1px solid var(--fine); border-radius:5px; background:var(--paper); min-height:76px; }
 .notice.warning { background:var(--rose); }
-.notice b { display:block; margin-bottom:3px; }
+.notice b { display:flex; align-items:center; gap:6px; margin-bottom:7px; }
 footer { border-top:1px solid var(--fine); padding-top:8px; justify-content:space-between; }
 footer button { min-height:44px; padding:5px 9px; }
 .primary { border-radius:5px; padding-inline:16px; }
@@ -202,10 +227,10 @@ footer button { min-height:44px; padding:5px 9px; }
 .trail-diamond { width:26%; aspect-ratio:1; background:currentColor; transform:rotate(45deg); }
 
 /* Impressões: ampliar aumenta a área de toque sem alterar a geometria. */
-.rot-copies { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
+.rot-copies { display:grid; max-width:100%; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
 .rot-copies section { min-width:0; }
 .rot-copies .board { width:100%; }
-.rot-copies .chip { margin-top:.35rem; min-height:44px; }
+.rot-copies .chip { margin-top:.35rem; min-height:44px; max-width:100%; overflow-wrap:anywhere; }
 .rot-copies.magnified { grid-template-columns:minmax(0,1fr); }
 .rot-tiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px; }
 .rot-piece { padding:0; min-width:0; }
@@ -330,11 +355,6 @@ footer button { min-height:44px; padding:5px 9px; }
   97.4% { opacity:1; transform:translateY(-.045em) scale(.95,1.06); }
   100% { opacity:1; transform:none; }
 }
-
-/* O estado também é comunicado pelo marcador e por aria-pressed. */
-.modes [data-action=assist] { display:inline-flex; gap:6px; align-items:center; text-decoration:none; }
-.modes [data-action=assist]::before { content:""; width:.8em; height:.8em; border:1px solid currentColor; border-radius:50%; }
-.modes [data-action=assist][aria-pressed=true]::before { background:currentColor; box-shadow:inset 0 0 0 2px var(--paper); }
 
 /* O menu troca o jogo; as setas junto do tabuleiro trocam somente a fase. */
 .utilities .menu-back { min-width:44px; padding-inline:8px; border:1px solid var(--ink); border-radius:4px; background:var(--ink); color:var(--paper); font-weight:700; }

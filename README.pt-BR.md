@@ -44,6 +44,8 @@ O app abre no menu, não em um tabuleiro. Escolha um estilo ou veja todos os jog
 
 O modo livre é o padrão. Ative Modo assistido dentro de qualquer jogo para bloquear uma jogada que torna o tabuleiro impossível de resolver, sem revelar a solução. Se a verificação não for conclusiva, o jogo informa isso. Dica, Desfazer e Refazer continuam separados.
 
+Os controles compactos Como jogar e Modo assistido usam ícones desenhados e têm 32 px de altura visual, com área de toque de 44 px. O aviso Sua vez fica em um quadro separado do tabuleiro.
+
 [Modo offline](docs/engenharia/pwa.md)
 
 Use **Menu**, à esquerda do seletor de idioma, para trocar de jogo. Fase aleatória fica ao lado do seletor da campanha. Ao concluir, uma animação discreta indica a vitória e aparecem as setas de fase anterior e próxima fase.
