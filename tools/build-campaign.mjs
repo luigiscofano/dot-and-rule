@@ -1,3 +1,4 @@
+import {generateRings} from '../src/logic/rings.mjs';
 import {generateCovers} from '../src/logic/covers.mjs';
 import {generateRotation,misprintLevel} from '../src/logic/rotation-prints.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -28,6 +29,7 @@ const configurations = [
   ['09', (...a) => generatePlacement('09',...a), [1337,8321,279431,660953,731137]],
   ['10', (...a)=>generateRotation('10',...a), [875, 3127, 63315, 218277, 632809]],
   ['11', (...a) => generateTrail('11',...a), [5311, 42157, 90311, 199841, 888311]],
+  ['12', (...a)=>generateRings('12',...a), [819, 7129, 55029, 238109, 871583]],
   ['13', (...a)=>generateCovers('13',...a), [1328, 4237, 51331, 178427, 862231]],
   ['14', (...a)=>generateRotation('14',...a), [875, 3127, 63315, 218277, 632809]],
   ['15', (...a)=>generateRotation('15',...a), [875, 3127, 63315, 218277, 632809]],
@@ -35,6 +37,7 @@ const configurations = [
   ['17', (...a) => generatePlacement('17',...a), [4772,9283,19151,662249,458717]],
   ['18', (...a) => generateTrail('18',...a), [911, 3817, 40715, 147661, 888183]],
   ['19', (...a) => generatePattern('19',...a), [4821,73592,11581,792251,2587]],
+  ['20', (...a)=>generateRings('20',...a), [819, 7129, 55029, 238109, 871583]],
   ['21', (...a) => generatePattern('21',...a), [1801,58592,54581,119251,92587]],
   ['22', (...a)=>generateCovers('22',...a), [1328, 4237, 51331, 178427, 862231]],
   ['23', generateStride, [763, 3928, 25501, 777520, 889541]],
