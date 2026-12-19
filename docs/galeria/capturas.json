@@ -1,0 +1,2341 @@
+{
+  "browser": "140.0.7339.186",
+  "records": [
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "screen": "menu",
+      "theme": "light",
+      "file": "interface/01-menu-desktop.webp",
+      "preview": "interface/01-menu-desktop-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "screen": "levels",
+      "theme": "light",
+      "file": "interface/02-levels-desktop.webp",
+      "preview": "interface/02-levels-desktop-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "screen": "random",
+      "theme": "light",
+      "seed": 872761,
+      "file": "interface/03-random-desktop.webp",
+      "preview": "interface/03-random-desktop-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "screen": "theme",
+      "theme": "dark",
+      "file": "interface/04-theme-desktop.webp",
+      "preview": "interface/04-theme-desktop-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "screen": "hint",
+      "theme": "dark",
+      "file": "interface/05-hint-desktop.webp",
+      "preview": "interface/05-hint-desktop-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "screen": "tutorial",
+      "theme": "dark",
+      "file": "interface/06-tutorial-desktop.webp",
+      "preview": "interface/06-tutorial-desktop-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "01",
+      "title": "Mirror Line",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/01-desktop-light.webp",
+      "preview": "jogos/01-desktop-light-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "01",
+      "title": "Mirror Line",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c3"
+      ],
+      "file": "jogos/01-desktop-dark.webp",
+      "preview": "jogos/01-desktop-dark-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "02",
+      "title": "Blackout",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/02-desktop-light.webp",
+      "preview": "jogos/02-desktop-light-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "02",
+      "title": "Blackout",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c0"
+      ],
+      "file": "jogos/02-desktop-dark.webp",
+      "preview": "jogos/02-desktop-dark-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "03",
+      "title": "Ripple",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/03-desktop-light.webp",
+      "preview": "jogos/03-desktop-light-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "03",
+      "title": "Ripple",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c4"
+      ],
+      "file": "jogos/03-desktop-dark.webp",
+      "preview": "jogos/03-desktop-dark-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "04",
+      "title": "Rigid Line",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/04-desktop-light.webp",
+      "preview": "jogos/04-desktop-light-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "04",
+      "title": "Rigid Line",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c8"
+      ],
+      "file": "jogos/04-desktop-dark.webp",
+      "preview": "jogos/04-desktop-dark-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "05",
+      "title": "Beacon Run",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/05-desktop-light.webp",
+      "preview": "jogos/05-desktop-light-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "05",
+      "title": "Beacon Run",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c4",
+        "c5"
+      ],
+      "file": "jogos/05-desktop-dark.webp",
+      "preview": "jogos/05-desktop-dark-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "06",
+      "title": "Inflow",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/06-desktop-light.webp",
+      "preview": "jogos/06-desktop-light-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "06",
+      "title": "Inflow",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c0"
+      ],
+      "file": "jogos/06-desktop-dark.webp",
+      "preview": "jogos/06-desktop-dark-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "07",
+      "title": "Underpass",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/07-desktop-light.webp",
+      "preview": "jogos/07-desktop-light-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "07",
+      "title": "Underpass",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c1",
+        "tool-horizontal"
+      ],
+      "file": "jogos/07-desktop-dark.webp",
+      "preview": "jogos/07-desktop-dark-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "08",
+      "title": "Cascade",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/08-desktop-light.webp",
+      "preview": "jogos/08-desktop-light-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "08",
+      "title": "Cascade",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c3",
+        "tool-square"
+      ],
+      "file": "jogos/08-desktop-dark.webp",
+      "preview": "jogos/08-desktop-dark-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "09",
+      "title": "Offset",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/09-desktop-light.webp",
+      "preview": "jogos/09-desktop-light-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "09",
+      "title": "Offset",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c2"
+      ],
+      "file": "jogos/09-desktop-dark.webp",
+      "preview": "jogos/09-desktop-dark-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "10",
+      "title": "Misprint",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/10-desktop-light.webp",
+      "preview": "jogos/10-desktop-light-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "10",
+      "title": "Misprint",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "align-prints"
+      ],
+      "file": "jogos/10-desktop-dark.webp",
+      "preview": "jogos/10-desktop-dark-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "11",
+      "title": "Skip Turn",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/11-desktop-light.webp",
+      "preview": "jogos/11-desktop-light-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "11",
+      "title": "Skip Turn",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c3",
+        "c5"
+      ],
+      "file": "jogos/11-desktop-dark.webp",
+      "preview": "jogos/11-desktop-dark-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "12",
+      "title": "Pulse Ring",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/12-desktop-light.webp",
+      "preview": "jogos/12-desktop-light-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "12",
+      "title": "Pulse Ring",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c0"
+      ],
+      "file": "jogos/12-desktop-dark.webp",
+      "preview": "jogos/12-desktop-dark-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "13",
+      "title": "Seams",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/13-desktop-light.webp",
+      "preview": "jogos/13-desktop-light-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "13",
+      "title": "Seams",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c0",
+        "c1"
+      ],
+      "file": "jogos/13-desktop-dark.webp",
+      "preview": "jogos/13-desktop-dark-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "14",
+      "title": "Quarter Turn",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/14-desktop-light.webp",
+      "preview": "jogos/14-desktop-light-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "14",
+      "title": "Quarter Turn",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "rotate-0"
+      ],
+      "file": "jogos/14-desktop-dark.webp",
+      "preview": "jogos/14-desktop-dark-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "15",
+      "title": "Overprint",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/15-desktop-light.webp",
+      "preview": "jogos/15-desktop-light-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "15",
+      "title": "Overprint",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c2"
+      ],
+      "file": "jogos/15-desktop-dark.webp",
+      "preview": "jogos/15-desktop-dark-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "16",
+      "title": "Fold",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/16-desktop-light.webp",
+      "preview": "jogos/16-desktop-light-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "16",
+      "title": "Fold",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c3",
+        "fold-right"
+      ],
+      "file": "jogos/16-desktop-dark.webp",
+      "preview": "jogos/16-desktop-dark-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "17",
+      "title": "Margin",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/17-desktop-light.webp",
+      "preview": "jogos/17-desktop-light-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "17",
+      "title": "Margin",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c0"
+      ],
+      "file": "jogos/17-desktop-dark.webp",
+      "preview": "jogos/17-desktop-dark-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "18",
+      "title": "Reverse",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/18-desktop-light.webp",
+      "preview": "jogos/18-desktop-light-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "18",
+      "title": "Reverse",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c3",
+        "c6"
+      ],
+      "file": "jogos/18-desktop-dark.webp",
+      "preview": "jogos/18-desktop-dark-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "19",
+      "title": "Core",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/19-desktop-light.webp",
+      "preview": "jogos/19-desktop-light-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "19",
+      "title": "Core",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c1",
+        "tool-digit-1"
+      ],
+      "file": "jogos/19-desktop-dark.webp",
+      "preview": "jogos/19-desktop-dark-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "20",
+      "title": "Dial",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/20-desktop-light.webp",
+      "preview": "jogos/20-desktop-light-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "20",
+      "title": "Dial",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c0",
+        "c1"
+      ],
+      "file": "jogos/20-desktop-dark.webp",
+      "preview": "jogos/20-desktop-dark-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "21",
+      "title": "Wave",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/21-desktop-light.webp",
+      "preview": "jogos/21-desktop-light-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "21",
+      "title": "Wave",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c0",
+        "tool-vertical"
+      ],
+      "file": "jogos/21-desktop-dark.webp",
+      "preview": "jogos/21-desktop-dark-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "22",
+      "title": "Perforate",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/22-desktop-light.webp",
+      "preview": "jogos/22-desktop-light-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "22",
+      "title": "Perforate",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c6",
+        "c0"
+      ],
+      "file": "jogos/22-desktop-dark.webp",
+      "preview": "jogos/22-desktop-dark-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "23",
+      "title": "Stride",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/23-desktop-light.webp",
+      "preview": "jogos/23-desktop-light-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "23",
+      "title": "Stride",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c6"
+      ],
+      "file": "jogos/23-desktop-dark.webp",
+      "preview": "jogos/23-desktop-dark-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "24",
+      "title": "Halfway",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/24-desktop-light.webp",
+      "preview": "jogos/24-desktop-light-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "24",
+      "title": "Halfway",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c7",
+        "c1"
+      ],
+      "file": "jogos/24-desktop-dark.webp",
+      "preview": "jogos/24-desktop-dark-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "25",
+      "title": "Slantwise",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/25-desktop-light.webp",
+      "preview": "jogos/25-desktop-light-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "25",
+      "title": "Slantwise",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c0",
+        "tool-downward"
+      ],
+      "file": "jogos/25-desktop-dark.webp",
+      "preview": "jogos/25-desktop-dark-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "26",
+      "title": "Odd Tracks",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/26-desktop-light.webp",
+      "preview": "jogos/26-desktop-light-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "26",
+      "title": "Odd Tracks",
+      "screen": "game",
+      "level": 3,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "l3",
+        "c0"
+      ],
+      "file": "jogos/26-desktop-dark.webp",
+      "preview": "jogos/26-desktop-dark-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "27",
+      "title": "Sight Line",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/27-desktop-light.webp",
+      "preview": "jogos/27-desktop-light-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "27",
+      "title": "Sight Line",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c0"
+      ],
+      "file": "jogos/27-desktop-dark.webp",
+      "preview": "jogos/27-desktop-dark-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "28",
+      "title": "Tandem",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/28-desktop-light.webp",
+      "preview": "jogos/28-desktop-light-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "28",
+      "title": "Tandem",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "tool-cross",
+        "first-cell"
+      ],
+      "file": "jogos/28-desktop-dark.webp",
+      "preview": "jogos/28-desktop-dark-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "29",
+      "title": "Split Vote",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/29-desktop-light.webp",
+      "preview": "jogos/29-desktop-light-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "id": "29",
+      "title": "Split Vote",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "first-cell",
+        "tool-triangle"
+      ],
+      "file": "jogos/29-desktop-dark.webp",
+      "preview": "jogos/29-desktop-dark-mini.webp",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screen": "menu",
+      "theme": "light",
+      "file": "interface/01-menu-mobile.webp",
+      "preview": "interface/01-menu-mobile-mini.webp",
+      "width": 390,
+      "height": 1662
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screen": "levels",
+      "theme": "light",
+      "file": "interface/02-levels-mobile.webp",
+      "preview": "interface/02-levels-mobile-mini.webp",
+      "width": 390,
+      "height": 951
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screen": "random",
+      "theme": "light",
+      "seed": 872761,
+      "file": "interface/03-random-mobile.webp",
+      "preview": "interface/03-random-mobile-mini.webp",
+      "width": 390,
+      "height": 1042
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screen": "theme",
+      "theme": "dark",
+      "file": "interface/04-theme-mobile.webp",
+      "preview": "interface/04-theme-mobile-mini.webp",
+      "width": 390,
+      "height": 951
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screen": "hint",
+      "theme": "dark",
+      "file": "interface/05-hint-mobile.webp",
+      "preview": "interface/05-hint-mobile-mini.webp",
+      "width": 390,
+      "height": 929
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screen": "tutorial",
+      "theme": "dark",
+      "file": "interface/06-tutorial-mobile.webp",
+      "preview": "interface/06-tutorial-mobile-mini.webp",
+      "width": 390,
+      "height": 929
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "01",
+      "title": "Mirror Line",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/01-mobile-light.webp",
+      "preview": "jogos/01-mobile-light-mini.webp",
+      "width": 390,
+      "height": 945
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "01",
+      "title": "Mirror Line",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c3"
+      ],
+      "file": "jogos/01-mobile-dark.webp",
+      "preview": "jogos/01-mobile-dark-mini.webp",
+      "width": 390,
+      "height": 945
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "02",
+      "title": "Blackout",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/02-mobile-light.webp",
+      "preview": "jogos/02-mobile-light-mini.webp",
+      "width": 390,
+      "height": 1107
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "02",
+      "title": "Blackout",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c0"
+      ],
+      "file": "jogos/02-mobile-dark.webp",
+      "preview": "jogos/02-mobile-dark-mini.webp",
+      "width": 390,
+      "height": 1107
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "03",
+      "title": "Ripple",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/03-mobile-light.webp",
+      "preview": "jogos/03-mobile-light-mini.webp",
+      "width": 390,
+      "height": 968
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "03",
+      "title": "Ripple",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c4"
+      ],
+      "file": "jogos/03-mobile-dark.webp",
+      "preview": "jogos/03-mobile-dark-mini.webp",
+      "width": 390,
+      "height": 968
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "04",
+      "title": "Rigid Line",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/04-mobile-light.webp",
+      "preview": "jogos/04-mobile-light-mini.webp",
+      "width": 390,
+      "height": 876
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "04",
+      "title": "Rigid Line",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c8"
+      ],
+      "file": "jogos/04-mobile-dark.webp",
+      "preview": "jogos/04-mobile-dark-mini.webp",
+      "width": 390,
+      "height": 876
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "05",
+      "title": "Beacon Run",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/05-mobile-light.webp",
+      "preview": "jogos/05-mobile-light-mini.webp",
+      "width": 390,
+      "height": 897
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "05",
+      "title": "Beacon Run",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c4",
+        "c5"
+      ],
+      "file": "jogos/05-mobile-dark.webp",
+      "preview": "jogos/05-mobile-dark-mini.webp",
+      "width": 390,
+      "height": 897
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "06",
+      "title": "Inflow",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/06-mobile-light.webp",
+      "preview": "jogos/06-mobile-light-mini.webp",
+      "width": 390,
+      "height": 1042
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "06",
+      "title": "Inflow",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c0"
+      ],
+      "file": "jogos/06-mobile-dark.webp",
+      "preview": "jogos/06-mobile-dark-mini.webp",
+      "width": 390,
+      "height": 1042
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "07",
+      "title": "Underpass",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/07-mobile-light.webp",
+      "preview": "jogos/07-mobile-light-mini.webp",
+      "width": 390,
+      "height": 999
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "07",
+      "title": "Underpass",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c1",
+        "tool-horizontal"
+      ],
+      "file": "jogos/07-mobile-dark.webp",
+      "preview": "jogos/07-mobile-dark-mini.webp",
+      "width": 390,
+      "height": 999
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "08",
+      "title": "Cascade",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/08-mobile-light.webp",
+      "preview": "jogos/08-mobile-light-mini.webp",
+      "width": 390,
+      "height": 896
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "08",
+      "title": "Cascade",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c3",
+        "tool-square"
+      ],
+      "file": "jogos/08-mobile-dark.webp",
+      "preview": "jogos/08-mobile-dark-mini.webp",
+      "width": 390,
+      "height": 896
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "09",
+      "title": "Offset",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/09-mobile-light.webp",
+      "preview": "jogos/09-mobile-light-mini.webp",
+      "width": 390,
+      "height": 968
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "09",
+      "title": "Offset",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c2"
+      ],
+      "file": "jogos/09-mobile-dark.webp",
+      "preview": "jogos/09-mobile-dark-mini.webp",
+      "width": 390,
+      "height": 968
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "10",
+      "title": "Misprint",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/10-mobile-light.webp",
+      "preview": "jogos/10-mobile-light-mini.webp",
+      "width": 390,
+      "height": 969
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "10",
+      "title": "Misprint",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "align-prints"
+      ],
+      "file": "jogos/10-mobile-dark.webp",
+      "preview": "jogos/10-mobile-dark-mini.webp",
+      "width": 390,
+      "height": 969
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "11",
+      "title": "Skip Turn",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/11-mobile-light.webp",
+      "preview": "jogos/11-mobile-light-mini.webp",
+      "width": 390,
+      "height": 1023
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "11",
+      "title": "Skip Turn",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c3",
+        "c5"
+      ],
+      "file": "jogos/11-mobile-dark.webp",
+      "preview": "jogos/11-mobile-dark-mini.webp",
+      "width": 390,
+      "height": 1023
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "12",
+      "title": "Pulse Ring",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/12-mobile-light.webp",
+      "preview": "jogos/12-mobile-light-mini.webp",
+      "width": 390,
+      "height": 967
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "12",
+      "title": "Pulse Ring",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c0"
+      ],
+      "file": "jogos/12-mobile-dark.webp",
+      "preview": "jogos/12-mobile-dark-mini.webp",
+      "width": 390,
+      "height": 967
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "13",
+      "title": "Seams",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/13-mobile-light.webp",
+      "preview": "jogos/13-mobile-light-mini.webp",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "13",
+      "title": "Seams",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c0",
+        "c1"
+      ],
+      "file": "jogos/13-mobile-dark.webp",
+      "preview": "jogos/13-mobile-dark-mini.webp",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "14",
+      "title": "Quarter Turn",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/14-mobile-light.webp",
+      "preview": "jogos/14-mobile-light-mini.webp",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "14",
+      "title": "Quarter Turn",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "rotate-0"
+      ],
+      "file": "jogos/14-mobile-dark.webp",
+      "preview": "jogos/14-mobile-dark-mini.webp",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "15",
+      "title": "Overprint",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/15-mobile-light.webp",
+      "preview": "jogos/15-mobile-light-mini.webp",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "15",
+      "title": "Overprint",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c2"
+      ],
+      "file": "jogos/15-mobile-dark.webp",
+      "preview": "jogos/15-mobile-dark-mini.webp",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "16",
+      "title": "Fold",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/16-mobile-light.webp",
+      "preview": "jogos/16-mobile-light-mini.webp",
+      "width": 390,
+      "height": 985
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "16",
+      "title": "Fold",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c3",
+        "fold-right"
+      ],
+      "file": "jogos/16-mobile-dark.webp",
+      "preview": "jogos/16-mobile-dark-mini.webp",
+      "width": 390,
+      "height": 1147
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "17",
+      "title": "Margin",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/17-mobile-light.webp",
+      "preview": "jogos/17-mobile-light-mini.webp",
+      "width": 390,
+      "height": 967
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "17",
+      "title": "Margin",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c0"
+      ],
+      "file": "jogos/17-mobile-dark.webp",
+      "preview": "jogos/17-mobile-dark-mini.webp",
+      "width": 390,
+      "height": 967
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "18",
+      "title": "Reverse",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/18-mobile-light.webp",
+      "preview": "jogos/18-mobile-light-mini.webp",
+      "width": 390,
+      "height": 1023
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "18",
+      "title": "Reverse",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c3",
+        "c6"
+      ],
+      "file": "jogos/18-mobile-dark.webp",
+      "preview": "jogos/18-mobile-dark-mini.webp",
+      "width": 390,
+      "height": 1023
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "19",
+      "title": "Core",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/19-mobile-light.webp",
+      "preview": "jogos/19-mobile-light-mini.webp",
+      "width": 390,
+      "height": 1021
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "19",
+      "title": "Core",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c1",
+        "tool-digit-1"
+      ],
+      "file": "jogos/19-mobile-dark.webp",
+      "preview": "jogos/19-mobile-dark-mini.webp",
+      "width": 390,
+      "height": 1021
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "20",
+      "title": "Dial",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/20-mobile-light.webp",
+      "preview": "jogos/20-mobile-light-mini.webp",
+      "width": 390,
+      "height": 980
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "20",
+      "title": "Dial",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c0",
+        "c1"
+      ],
+      "file": "jogos/20-mobile-dark.webp",
+      "preview": "jogos/20-mobile-dark-mini.webp",
+      "width": 390,
+      "height": 980
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "21",
+      "title": "Wave",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/21-mobile-light.webp",
+      "preview": "jogos/21-mobile-light-mini.webp",
+      "width": 390,
+      "height": 1008
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "21",
+      "title": "Wave",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c0",
+        "tool-vertical"
+      ],
+      "file": "jogos/21-mobile-dark.webp",
+      "preview": "jogos/21-mobile-dark-mini.webp",
+      "width": 390,
+      "height": 1008
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "22",
+      "title": "Perforate",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/22-mobile-light.webp",
+      "preview": "jogos/22-mobile-light-mini.webp",
+      "width": 390,
+      "height": 967
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "22",
+      "title": "Perforate",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c6",
+        "c0"
+      ],
+      "file": "jogos/22-mobile-dark.webp",
+      "preview": "jogos/22-mobile-dark-mini.webp",
+      "width": 390,
+      "height": 967
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "23",
+      "title": "Stride",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/23-mobile-light.webp",
+      "preview": "jogos/23-mobile-light-mini.webp",
+      "width": 390,
+      "height": 1011
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "23",
+      "title": "Stride",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c6"
+      ],
+      "file": "jogos/23-mobile-dark.webp",
+      "preview": "jogos/23-mobile-dark-mini.webp",
+      "width": 390,
+      "height": 1011
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "24",
+      "title": "Halfway",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/24-mobile-light.webp",
+      "preview": "jogos/24-mobile-light-mini.webp",
+      "width": 390,
+      "height": 967
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "24",
+      "title": "Halfway",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c7",
+        "c1"
+      ],
+      "file": "jogos/24-mobile-dark.webp",
+      "preview": "jogos/24-mobile-dark-mini.webp",
+      "width": 390,
+      "height": 967
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "25",
+      "title": "Slantwise",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/25-mobile-light.webp",
+      "preview": "jogos/25-mobile-light-mini.webp",
+      "width": 390,
+      "height": 993
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "25",
+      "title": "Slantwise",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c0",
+        "tool-downward"
+      ],
+      "file": "jogos/25-mobile-dark.webp",
+      "preview": "jogos/25-mobile-dark-mini.webp",
+      "width": 390,
+      "height": 993
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "26",
+      "title": "Odd Tracks",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/26-mobile-light.webp",
+      "preview": "jogos/26-mobile-light-mini.webp",
+      "width": 390,
+      "height": 1043
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "26",
+      "title": "Odd Tracks",
+      "screen": "game",
+      "level": 3,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "l3",
+        "c0"
+      ],
+      "file": "jogos/26-mobile-dark.webp",
+      "preview": "jogos/26-mobile-dark-mini.webp",
+      "width": 390,
+      "height": 1043
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "27",
+      "title": "Sight Line",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/27-mobile-light.webp",
+      "preview": "jogos/27-mobile-light-mini.webp",
+      "width": 390,
+      "height": 968
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "27",
+      "title": "Sight Line",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "c0"
+      ],
+      "file": "jogos/27-mobile-dark.webp",
+      "preview": "jogos/27-mobile-dark-mini.webp",
+      "width": 390,
+      "height": 968
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "28",
+      "title": "Tandem",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/28-mobile-light.webp",
+      "preview": "jogos/28-mobile-light-mini.webp",
+      "width": 390,
+      "height": 999
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "28",
+      "title": "Tandem",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "tool-cross",
+        "first-cell"
+      ],
+      "file": "jogos/28-mobile-dark.webp",
+      "preview": "jogos/28-mobile-dark-mini.webp",
+      "width": 390,
+      "height": 999
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "29",
+      "title": "Split Vote",
+      "screen": "game",
+      "level": 1,
+      "theme": "light",
+      "state": "initial",
+      "file": "jogos/29-mobile-light.webp",
+      "preview": "jogos/29-mobile-light-mini.webp",
+      "width": 390,
+      "height": 1021
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "29",
+      "title": "Split Vote",
+      "screen": "game",
+      "level": 1,
+      "theme": "dark",
+      "state": "interaction",
+      "actions": [
+        "first-cell",
+        "tool-triangle"
+      ],
+      "file": "jogos/29-mobile-dark.webp",
+      "preview": "jogos/29-mobile-dark-mini.webp",
+      "width": 390,
+      "height": 1021
+    }
+  ]
+}

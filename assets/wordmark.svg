@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="108" viewBox="0 0 350 108" role="img" aria-label="Dot and Rule.">
+  <rect width="350" height="108" fill="#FFFDF6"/>
+  <text x="173" y="66" fill="#1D1E1A" text-anchor="middle" font-size="55" letter-spacing="-2" font-family="Georgia,'Times New Roman',serif" font-weight="bold">Dot <tspan fill="#A52F1B" font-style="italic" font-weight="normal">&amp;</tspan> Rule<tspan fill="#A52F1B">.</tspan></text>
+  <path fill="none" stroke="#C9C5BA" d="M64 87H286m-222 4h222"/>
+</svg>
