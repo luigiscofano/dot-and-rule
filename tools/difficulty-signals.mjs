@@ -48,7 +48,7 @@ export function signals(id,l){
     case '06': {
       const graph=flowChannels(l), {links,nodes}=solveInflow(l);
       const depth=i=>i===l.root?0:1+depth(links[i]);
-      return {open:n-1,branches:graph.filter(g=>g.length>=3).length,depth:maximum(range(n).map(depth)),searchNodes:nodes};
+      return {open:n-1,unclued:n-1-entries(l.clues),branches:graph.filter(g=>g.length>=3).length,depth:maximum(range(n).map(depth)),searchNodes:nodes};
     }
     case '07': {
       const use=range(n).map(()=>0);
@@ -98,6 +98,8 @@ export const perceptionScore={
   '02':x=>x.comparisons+2*x.overlaps+x.inkEntries,
   '10':x=>2*x.comparisons+x.inkEntries+x.inkSpread,
   '05':x=>2*x.steps+x.forks+x.turns,
+  '06':x=>x.open+2*x.unclued+x.branches+x.depth,
+  '07':x=>2*x.open+x.overlappingConstraints,
   '11':x=>2*x.steps+x.forks+x.turns,
   '18':x=>2*x.steps+x.forks+x.turns,
   '04':x=>2*x.columns+x.free+2*x.levelChanges,

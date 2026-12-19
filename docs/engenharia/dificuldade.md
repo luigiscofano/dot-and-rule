@@ -179,3 +179,16 @@ algoritmo e manter a versão de geração persistida para preservar sementes.
 | Perforate | 22/29/36 | 33/41/51 | 45/54/64 |
 | Stride | 10/11/12 | 17/18/20 | 29/31/33 |
 | Halfway | 9/9/11 | 18/20/24 | 36/42/47 |
+
+### Inflow e Underpass
+
+| Jogo | Perfil adotado | Fases 1–10 |
+|---|---|---|
+| Inflow | Células abertas, peso dobrado para as sem pista, bifurcações potenciais e profundidade de um percurso válido | 27, 30, 32, 35, 38, 47, 56, 69, 87, 100 |
+| Underpass | Duas vezes as células sem pista, mais as células cobertas por mais de uma restrição | 12, 15, 24, 25, 36, 41, 54, 68, 72, 91 |
+
+Os dez mapas de cada jogo não são equivalentes por transformação geométrica.
+Inflow aceita múltiplos encaminhamentos corretos; sua busca confirma um
+encaminhamento, sem inferir unicidade. Underpass mantém sua prova de unicidade.
+As cinco âncoras de cada jogo e a geração aleatória padrão foram preservadas.
+As duas métricas são proxies editoriais; não estimam tempo humano.

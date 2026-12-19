@@ -180,7 +180,7 @@ function makePerforate(w,random,rectangles=w+2){
 export function generateCovers(id,seed,difficulty,{width,height,removalTrials,rectangles}={}){
   const rank=difficultyIndex(difficulty), random=seeded(seed);
   for(let n=0;n<400;n++){
-    const l=id==='07'?makeUnderpass([4,5,6][rank],random)
+    const l=id==='07'?makeUnderpass(width??[4,5,6][rank],random)
       :id==='13'?makeSeams(width??[4,6,8][rank],height??[4,4,6][rank],random):makePerforate(width??[4,6,8][rank],random,rectangles);
     if(solveCovers(id,l).length!==1) continue;
     if(id==='13'){
