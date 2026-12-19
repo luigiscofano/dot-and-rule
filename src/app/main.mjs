@@ -125,10 +125,19 @@ function applyMove(game,s,kind,value,mark){
   rejectedCycle=cycle===undefined?null:{key,value:cycle,cell:value};
   if(reason) message=['review',reason];
 }
+function syncTheme(mode){
+  document.documentElement.dataset.theme=mode;
+  const themes=document.querySelectorAll('meta[name="theme-color"][data-color-scheme]');
+  for (const meta of themes) {
+    const own=meta.dataset.colorScheme;
+    const media=mode==='auto'?'(prefers-color-scheme: '+own+')':own===mode?'all':'not all';
+    if(meta.getAttribute('media')!==media) meta.setAttribute('media',media);
+  }
+}
 function render() {
   document.documentElement.lang = save.lang;
   renderInstall();
-  document.documentElement.dataset.theme = save.theme;
+  syncTheme(save.theme);
   const picker = `<label class="picker"><span aria-hidden="true">${['EN','PT','ES','FR'][languages.indexOf(save.lang)]} ﹀</span><select aria-label="${t('language')}" id="language">${['English','Português (Brasil)','Español','Français'].map((x,i)=>`<option value="${languages[i]}"${save.lang === languages[i] ? ' selected' : ''}>${x}</option>`).join('')}</select></label>`;
   const mast = `<header>${wordmark()}<div class="utilities">${menu?'':action('menu',t('menu'))}${picker}${action('theme',(save.theme==='dark'||(save.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))?'☀':'☾',{label:t('theme')})}</div></header>`;
   if(menu){

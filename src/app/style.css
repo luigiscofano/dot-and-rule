@@ -1,13 +1,13 @@
 :root {
   color-scheme: light dark;
-  --paper:light-dark(#fffdf6,#24231f);
-  --ink:light-dark(#1d1e1a,#faf7ed);
-  --fade:light-dark(#655f55,#cbc5b9);
-  --red:light-dark(#a52f1b,#ffab91);
-  --fine:light-dark(#c9c5ba,#615e56);
-  --structure:light-dark(#8e8577,#867f73);
-  --wash:light-dark(#efede4,#36352f);
-  --rose:light-dark(#fbe7dc,#492e26);
+  --paper:#fffdf6;
+  --ink:#1d1e1a;
+  --fade:#655f55;
+  --red:#a52f1b;
+  --fine:#c9c5ba;
+  --structure:#8e8577;
+  --wash:#efede4;
+  --rose:#fbe7dc;
   --serif:Georgia,"Times New Roman",serif;
   --mono:ui-monospace,Consolas,monospace;
   font:400 15px/1.45 "Helvetica Neue",Arial,sans-serif;
@@ -16,8 +16,45 @@
 }
 :root[data-theme=light] { color-scheme:light; }
 :root[data-theme=dark] { color-scheme:dark; }
+/* Navegadores antigos recebem os mesmos valores, sem fundo branco padrão. */
+@supports (color:light-dark(#fffdf6,#24231f)) {
+  :root {
+    --paper:light-dark(#fffdf6,#24231f);
+    --ink:light-dark(#1d1e1a,#faf7ed);
+    --fade:light-dark(#655f55,#cbc5b9);
+    --red:light-dark(#a52f1b,#ffab91);
+    --fine:light-dark(#c9c5ba,#615e56);
+    --structure:light-dark(#8e8577,#867f73);
+    --wash:light-dark(#efede4,#36352f);
+    --rose:light-dark(#fbe7dc,#492e26);
+  }
+}
+@supports not (color:light-dark(#fffdf6,#24231f)) {
+  :root[data-theme=dark] {
+    --paper:#24231f;
+    --ink:#faf7ed;
+    --fade:#cbc5b9;
+    --red:#ffab91;
+    --fine:#615e56;
+    --structure:#867f73;
+    --wash:#36352f;
+    --rose:#492e26;
+  }
+  @media (prefers-color-scheme:dark) {
+    :root:not([data-theme=light]) {
+      --paper:#24231f;
+      --ink:#faf7ed;
+      --fade:#cbc5b9;
+      --red:#ffab91;
+      --fine:#615e56;
+      --structure:#867f73;
+      --wash:#36352f;
+      --rose:#492e26;
+    }
+  }
+}
 * { box-sizing:border-box; }
-body { margin:0; }
+body { margin:0; background:var(--paper); }
 .visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
 #app { max-width:1110px; margin:auto; padding: max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left)); }
 button,select { font:inherit; color:inherit; touch-action:manipulation; }

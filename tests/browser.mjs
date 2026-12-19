@@ -5,6 +5,57 @@ const browserName=process.env.DAR_BROWSER??'chromium';
 const engine={chromium,firefox,webkit}[browserName];
 if(!engine) throw new Error('Navegador não disponível: '+browserName);
 const browser = await engine.launch({ headless:true });
+const paper={light:'rgb(255, 253, 246)',dark:'rgb(36, 35, 31)'};
+const ink={light:'rgb(29, 30, 26)',dark:'rgb(250, 247, 237)'};
+const appUrl=process.env.APP_URL??'http://127.0.0.1:8765';
+const meta=(page,mode)=>page.locator('meta[data-color-scheme="'+mode+'"]');
+async function checkPaper(page,mode,{htmlOnly=false}={}){
+  const actual=await page.evaluate(()=>({
+    html:getComputedStyle(document.documentElement).backgroundColor,
+    body:getComputedStyle(document.body).backgroundColor,
+    ink:getComputedStyle(document.body).color,
+  }));
+  assert.equal(actual.html,paper[mode],mode+' document canvas');
+  if(!htmlOnly) {
+    assert.equal(actual.body,paper[mode],mode+' body');
+    assert.equal(actual.ink,ink[mode],mode+' body ink');
+  }
+  assert.equal(await meta(page,'light').getAttribute('content'),'#FFFDF6');
+  assert.equal(await meta(page,'dark').getAttribute('content'),'#24231F');
+}
+async function checkStartupPaper(){
+  for(const [system,stored] of [['light',null],['dark',null],['light','dark'],['dark','light']]){
+    const context=await browser.newContext({viewport:{width:390,height:844},colorScheme:system,
+      hasTouch:true,isMobile:browserName!=='firefox',serviceWorkers:'block'});
+    const page=await context.newPage();
+    try {
+      if(stored) await page.addInitScript(mode=>localStorage.setItem('dot-and-rule.save.v1',
+        JSON.stringify({version:1,theme:mode})),stored);
+      await page.route('**/src/app/**',route=>route.abort());
+      await page.goto(appUrl);
+      await checkPaper(page,stored??system,{htmlOnly:true});
+      if(stored) assert.equal(await meta(page,stored).getAttribute('media'),'all');
+      assert.equal(await page.locator('#app').textContent(),'','external app remains unloaded');
+    } finally {await context.close();}
+  }
+
+  const context=await browser.newContext({viewport:{width:390,height:844},colorScheme:'dark',
+    hasTouch:true,isMobile:browserName!=='firefox',reducedMotion:'reduce',serviceWorkers:'block'});
+  const page=await context.newPage();
+  try {
+    await page.route('**/src/app/style.css',async route=>{
+      const response=await route.fetch();
+      const body=(await response.text()).replaceAll('color:light-dark(#fffdf6,#24231f)','color:__unsupported__');
+      await route.fulfill({response,body});
+    });
+    await page.goto(appUrl);
+    await checkPaper(page,'dark');
+    await page.locator('[data-action=theme]').tap();
+    await checkPaper(page,'light');
+    assert.equal(await meta(page,'light').getAttribute('media'),'all');
+    assert.equal(await meta(page,'dark').getAttribute('media'),'not all');
+  } finally {await context.close();}
+}
 async function checkOpening(page) {
   await page.addInitScript(() => {
     // Mantém a abertura disponível apenas no teste para inspecionar seus momentos.
@@ -30,6 +81,7 @@ async function checkOpening(page) {
 }
 
 try {
+  await checkStartupPaper();
   if(browserName==='chromium') {
     for(const [width,height] of [[390,844],[1440,900]]) {
       await checkOpening(await browser.newPage({viewport:{width,height}}));
@@ -55,7 +107,10 @@ try {
     await press('tool-cross');
     await press(start);
     await press('theme');
-    assert.match(await page.locator('html').getAttribute('data-theme'),/dark|light/);
+    const selectedTheme=await page.locator('html').getAttribute('data-theme');
+    assert.match(selectedTheme,/dark|light/);
+    await checkPaper(page,selectedTheme);
+    assert.equal(await meta(page,selectedTheme).getAttribute('media'),'all');
     await page.locator('#language').selectOption('fr');
     await page.reload();
     assert.equal(await page.locator('html').getAttribute('lang'),'fr');
