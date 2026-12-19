@@ -60,6 +60,24 @@ try {
     await page.getByRole('heading',{name:'Blackout',exact:true}).waitFor();
     assert.equal(await page.locator('.print-comparison [role=img]').count(),2);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    for (const [id,name,actions] of [
+      ['03','Ripple',['c4','c5']],
+      ['08','Cascade',['c3','tool-square','c4','tool-square','c5','tool-dot']],
+      ['25','Slantwise',Array.from({length:4},(_,i)=>['c'+i,'tool-downward']).flat()],
+      ['27','Sight Line',['c0','c1']],
+    ]) {
+      await press('menu');
+      await press('g'+id);
+      await page.getByRole('heading',{name,exact:true}).waitFor();
+      await press('hint');
+      assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
+      for (const a of actions) await press(a);
+      await el('advance').waitFor({state:'visible'});
+      await page.reload();
+      await el('advance').waitFor({state:'visible'});
+      await press('l10');
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
+    }
     assert.deepEqual(errors,[]);
     console.log(`Browser: ${width}×${height}, ${touch?'touch':'keyboard'}, all routes passed`);
     await context.close();

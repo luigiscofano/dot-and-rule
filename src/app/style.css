@@ -110,3 +110,17 @@ header + main > h1 { margin-top:16px; }
 .print-comparison { width:min(90%,340px); display:grid; align-items:center; gap:8px; grid-template-columns:1fr auto 1fr; }
 .print-comparison > span { color:var(--red); }
 .print .symbol { width:clamp(6px,1.5vw,13px); }
+.symbol.square { border:2px solid currentColor; }
+.cycle,.cascade-row { display:flex; align-items:center; justify-content:center; }
+.cycle { gap:8px; color:var(--red); align-self:end; }
+.cascade { width:min(100%,490px); }
+.cascade-row { gap:2px; margin-block:2px; }
+.cascade-row .cell { width:calc((100% - (var(--n) - 1) * 2px) / var(--n)); max-width:60px; border:1px solid var(--fine); }
+.clue-board .numeric,.dot-total { font:600 clamp(12px,3.3vw,20px)/1 var(--mono); }
+.numeric.met { text-decoration:underline; text-underline-offset:3px; }
+.dot-total { color:var(--fade); font-size:13px; }
+.board.slant { width:min(calc(100% - 30px),500px); margin:12px 0; }
+.corner.met { border-width:2px; background:var(--wash); text-decoration:underline; }
+.diagonal { display:block; position:absolute; width:141.421%; height:2px; background:currentColor; transform:rotate(45deg); pointer-events:none; }
+.diagonal.ascending { transform:rotate(-45deg); }
+.chip .diagonal { width:20px; position:relative; }

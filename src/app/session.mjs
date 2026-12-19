@@ -4,12 +4,17 @@ import { tandemDomains, tandemHint, tandemVictory } from '../logic/tandem.mjs';
 import { splitVoteHint, splitVoteVictory } from '../logic/split-vote.mjs';
 import { generateInflow, generateTandem, generateSplitVote } from '../logic/generate.mjs';
 import { generateMirror, generateBlackout, mirrorStatus, blackoutStatus } from '../logic/prints.mjs';
+import { deductionIds, dotGames, deductionStatus, deductionHint, generateDeduction } from '../logic/deductions.mjs';
 import { orthogonal } from '../logic/search.mjs';
 
 export const games = [
   { id: '01', title: 'Mirror Line', group: 'position', generate: generateMirror },
   { id: '02', title: 'Blackout', group: 'position', generate: generateBlackout },
+  { id: '03', title: 'Ripple', group: 'position', generate: (...args) => generateDeduction('03',...args) },
   { id: '06', title: 'Inflow', group: 'lines', generate: generateInflow },
+  { id: '08', title: 'Cascade', group: 'patterns', generate: (...args) => generateDeduction('08',...args) },
+  { id: '25', title: 'Slantwise', group: 'lines', generate: (...args) => generateDeduction('25',...args) },
+  { id: '27', title: 'Sight Line', group: 'position', generate: (...args) => generateDeduction('27',...args) },
   { id: '28', title: 'Tandem', group: 'position', generate: generateTandem },
   { id: '29', title: 'Split Vote', group: 'patterns', generate: generateSplitVote },
 ];
@@ -32,7 +37,7 @@ export function readSave(storage) {
     const save = defaults();
     if (languages.includes(raw.lang)) save.lang = raw.lang;
     if (['light', 'dark', 'auto'].includes(raw.theme)) save.theme = raw.theme;
-    const validKey = k => /^(01|02|06|28|29):([1-9]|10|(?:easy|medium|hard):\d{1,10})$/.test(k);
+    const validKey = k => Boolean(gameFor(k.split(':')[0])) && /^\d{2}:([1-9]|10|(?:easy|medium|hard):\d{1,10})$/.test(k);
     for (const [k, s] of Object.entries(raw.sessions ?? {})) {
       if (!validKey(k) || !s?.board || !Array.isArray(s.board.links) ||
           !Array.isArray(s.board.dots) || !Array.isArray(s.board.notes) ||
@@ -105,7 +110,18 @@ export function tandemBlocked(level, dots) {
 }
 
 export function chooseCell(id, level, s, i) {
-  if (!Number.isInteger(i) || i < 0 || i >= level.w * (level.h ?? level.w)) return null;
+  if (!Number.isInteger(i) || i < 0 || i >= (id==='08'?level.w*(level.w+1)/2:level.w*(level.h??level.w))) return null;
+  if (dotGames.includes(id)) {
+    if (Object.hasOwn(level.c,i)) return null;
+    const dots = s.board.dots.includes(i) ? s.board.dots.filter(x=>x!==i) : [...s.board.dots,i];
+    commit(s,{dots});
+    return deductionStatus(id,level,s.board)==='conflict' ? 'reason-'+id+'-conflict' : null;
+  }
+  if (id === '08' || id === '25') {
+    if (id==='08' && Object.hasOwn(level.givens,i)) return null;
+    s.selected = s.selected === i ? null : i;
+    return null;
+  }
   if (id === '01' || id === '02') {
     if (level.g?.includes(i)) return null;
     const dots = s.board.dots.includes(i) ? s.board.dots.filter(dot=>dot!==i) : [...s.board.dots,i];
@@ -150,18 +166,20 @@ export function chooseCell(id, level, s, i) {
   return null;
 }
 
-export function chooseShape(level, s, shape) {
-  if (s.selected === null || ![0, 1, null].includes(shape)) return null;
+export function chooseShape(level, s, shape, id='29') {
+  if (s.selected === null || !(id==='08'?[0,1,2,null]:[0,1,null]).includes(shape)) return null;
   const shapes = { ...s.board.shapes };
   if (shape === null) delete shapes[s.selected];
   else shapes[s.selected] = shape;
   commit(s, { shapes });
   s.selected = null;
+  if(deductionIds.includes(id)) return deductionStatus(id,level,s.board)==='conflict' ? 'reason-'+id+'-conflict' : null;
   const reason = splitVoteHint(level, shapes);
   return reason === 'split-count-conflict' ? reason : null;
 }
 
 export function hint(id, level, s) {
+  if(deductionIds.includes(id)) return deductionHint(id,level,s.board);
   if (id === '01') return mirrorStatus(level,s.board.dots)==='conflict'?'mirror-conflict':'mirror-'+level.axis;
   if (id === '02') return blackoutStatus(level,s.board.dots)==='conflict'?'blackout-conflict':'blackout-compare';
   if (id === '06') return inflowHint(level, s.board.links);
@@ -169,6 +187,7 @@ export function hint(id, level, s) {
   return splitVoteHint(level, s.board.shapes);
 }
 export function won(id, level, s) {
+  if(deductionIds.includes(id)) return deductionStatus(id,level,s.board)==='complete';
   if (id === '01') return mirrorStatus(level,s.board.dots)==='complete';
   if (id === '02') return blackoutStatus(level,s.board.dots)==='complete';
   if (id === '06') return checkInflow(level, s.board.links).valid;

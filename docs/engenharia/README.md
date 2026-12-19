@@ -1,8 +1,8 @@
-# Engenharia: primeira rodada de validação
+# Engenharia: validação da prévia e evolução dos motores
 
 [Início](../../README.md) · [Documentação](../README.md) · [Motores](../../src/logic/README.md)
 
-## O que existe
+## Linha de base: primeira rodada de motores
 
 - Inflow, Tandem e Split Vote têm regras independentes do DOM e do gabarito usado pela prévia.
 - As três campanhas candidatas contêm 10 tabuleiros cada: cinco originais nas posições ímpares e cinco gerados, sem resposta distribuída junto. Todos os 30 foram resolvidos pelo código; a ordem de dificuldade ainda exige calibração.
@@ -14,7 +14,7 @@
 ## Reprodução
 
 ```sh
-node --test tests/logic.test.mjs
+node --test tests/*.test.mjs
 node tools/build-campaign.mjs --check
 node tools/generator-audit.mjs
 ```
@@ -54,5 +54,22 @@ duas campanhas e verificam seiscentas gerações nos três níveis. No teste de
 diversidade, cada combinação deve produzir pelo menos 95 tabuleiros
 distintos em 100 sementes; sementes distintas podem produzir um desenho igual.
 A progressão usa tamanho, orientação e sobreposições, ainda sem calibração humana.
+
+</details>
+
+<details>
+<summary>Tabuleiros de dedução por distância, símbolos, pontas e linhas de visão</summary>
+
+Ripple, Cascade, Slantwise e Sight Line somam 40 candidatos resolvidos e
+com unicidade comprovada, incluindo as 20 âncoras da prévia aprovada.
+O teste detém a busca ao encontrar uma segunda solução e distingue
+limite computacional de prova. Em 1.200 gerações determinísticas
+(100 sementes por jogo e dificuldade), o teste não registrou falhas de
+solução e exige pelo menos 95 tabuleiros distintos por faixa. A escolha
+de pistas e as dimensões mudam com a dificuldade; a experiência de
+aprendizado e o tempo humano de resolução ainda não foram medidos.
+
+Reprodução: `node --test tests/deductions.test.mjs`. A campanha completa
+desta branch soma 90 candidatos, sem que isso implique aprovação editorial.
 
 </details>
