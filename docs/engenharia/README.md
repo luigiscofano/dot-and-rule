@@ -189,3 +189,5 @@ do progresso.
 O [relatório de dificuldade](dificuldade.md) atualiza a auditoria para
 as 87 combinações e identifica quedas em sinais específicos nas
 290 fases candidatas, sem proclamar calibração concluída.
+
+- [Dicas por estado em rotas e pontos médios](dicas.md): provas e limites.

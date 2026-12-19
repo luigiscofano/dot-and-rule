@@ -49,3 +49,7 @@ As revisões nos tabuleiros de desenvolvimento invalidam somente o
 rascunho incompatível da fase revisada; as demais fases continuam
 retomáveis. A revisão está nos metadados da campanha, não na lógica
 das regras nem no identificador de uma partida aleatória.
+
+Beacon Run, Skip Turn, Reverse, Stride e Halfway verificam restrições do
+estado atual ao pedir dica. O [guia de engenharia](../../docs/engenharia/dicas.md)
+explica quais contradições são comprovadas e por que nenhum destino é marcado.

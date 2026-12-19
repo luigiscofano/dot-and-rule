@@ -11,8 +11,9 @@ import { deductionIds, dotGames, deductionStatus, deductionHint, generateDeducti
 import { generatePlacement, layoutSize, placementIds, placementStatus, placementHint } from '../logic/placement.mjs';
 import { generatePattern, patternIds, patternHint, patternStatus } from '../logic/pattern-grids.mjs';
 import { generateRigid, rigidHint, solveRigid } from '../logic/rigid-line.mjs';
-import { generateStride, generateHalfway, solveStride, halfwayOptions, strideOptions, solveHalfway } from '../logic/paired-routes.mjs';
-import { generateTrail, solveTrail, trailHint, trailIds, trailNext } from '../logic/trails.mjs';
+import { generateStride, generateHalfway, solveStride, strideOptions, solveHalfway } from '../logic/paired-routes.mjs';
+import { generateTrail, solveTrail, trailIds, trailNext } from '../logic/trails.mjs';
+import {midpointHint,routeHint} from '../logic/route-hints.mjs';
 import { orthogonal } from '../logic/search.mjs';
 
 export const games = [
@@ -329,10 +330,9 @@ export function hint(id, level, s) {
   if(ringIds.includes(id)) return ringHint(id,level,s.board);
   if(coverIds.includes(id)) return coversHint(id,level,s.board.shapes);
   if(rotationIds.includes(id)) return rotationHint(id,level,s.board);
-  if(trailIds.includes(id)) return trailHint(id,level,s.board.dots);
+  if(trailIds.includes(id)||id==='23') return routeHint(id,level,s.board.dots);
   if(id==='04') return rigidHint(level,s.board.dots);
-  if(id==='23') return strideOptions(level,[level.start,...s.board.dots]).length===1?'stride-single':'stride-future';
-  if(id==='24') return level.solid.some(a=>!Object.hasOwn(s.board.shapes,a)&&halfwayOptions(level,a).length===1)?'halfway-single':'halfway-center';
+  if(id==='24') return midpointHint(level,s.board.shapes);
   if(patternIds.includes(id)) return patternHint(id,level,s.board);
   if(placementIds.includes(id)) return placementHint(id,level,s.board.dots);
   if(deductionIds.includes(id)) return deductionHint(id,level,s.board);

@@ -1,6 +1,6 @@
 // Gerado por tools/build-offline.mjs.
 self.DOT_AND_RULE_ASSETS = {
-  "version": "4621299c9369a881",
+  "version": "85a97a6eed529a91",
   "entries": [
     "./",
     "./assets/icon-180.png",
@@ -32,6 +32,7 @@ self.DOT_AND_RULE_ASSETS = {
     "./src/logic/rigid-line.mjs",
     "./src/logic/rings.mjs",
     "./src/logic/rotation-prints.mjs",
+    "./src/logic/route-hints.mjs",
     "./src/logic/search.mjs",
     "./src/logic/split-vote.mjs",
     "./src/logic/tandem.mjs",

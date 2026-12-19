@@ -62,3 +62,7 @@ das partidas que não passaram por revisão.
 A regressão de rotas verifica a unicidade de todas as fases de Beacon Run,
 Skip Turn e Reverse, preserva suas quinze âncoras e testa a ordem da
 [progressão calibrada](../docs/engenharia/dificuldade.md#segunda-calibração-beacon-run-skip-turn-e-reverse).
+
+`route-hints.test.mjs` prova que a dica distingue um desvio impossível
+quando outras rotas ainda funcionam de uma posição já bloqueada e que
+repeti-la não muda o estado nem devolve coordenadas.
