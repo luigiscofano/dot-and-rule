@@ -1,3 +1,4 @@
+import {pulseMetrics,dialMetrics,quarterMetrics,overprintMetrics,roundProfile} from './round-difficulty.mjs';
 import {solveRigid} from '../src/logic/rigid-line.mjs';
 import {solveTrail,trailNext} from '../src/logic/trails.mjs';
 import {flowChannels,solveInflow} from '../src/logic/inflow.mjs';
@@ -7,9 +8,9 @@ import {solvePlacement} from '../src/logic/placement.mjs';
 import {underpassTerms} from '../src/logic/covers.mjs';
 import {halfwayMetrics,linkProfile,rectangleMetrics,seamMetrics,strideMetrics} from './link-difficulty.mjs';
 import {rotate} from '../src/logic/rotation-prints.mjs';
-import {solveTandem,tandemDomains} from '../src/logic/tandem.mjs';
-import {solveSplitVote} from '../src/logic/split-vote.mjs';
-import {solveGrid,trackCells} from '../src/logic/pattern-grids.mjs';
+import {splitMetrics,tandemMetrics,voteProfile} from './vote-difficulty.mjs';
+import {solveGrid} from '../src/logic/pattern-grids.mjs';
+import {coreDependencies,patternProfile,trackDependencies,waveDependencies} from './pattern-difficulty.mjs';
 
 const entries=obj=>Object.keys(obj??{}).length;
 const tileArea=l=>l.w*(l.h??l.w);
@@ -59,40 +60,33 @@ export function signals(id,l){
     case '09': return {...place(id,l),missingClues:l.c.flat().filter(n=>n===null).length};
     case '10': return {comparisons:l.w*l.w*4,inkEntries:sum(l.prints.map(p=>p.length)),inkSpread:sum(l.prints.map(p=>coordinateSpread(p,l.w)))};
     case '11': return {...routeSignals(id,l),waypoints:l.stars.length};
-    case '12': return {missingClues:12-entries(l.c),nonzero:Object.values(l.c).filter(Boolean).length,overlappingTargets:Object.values(l.c).filter(n=>n>1).length};
+    case '12': return {missingClues:12-entries(l.c),nonzero:Object.values(l.c).filter(Boolean).length,overlappingTargets:Object.values(l.c).filter(n=>n>1).length,...pulseMetrics(l)};
     case '13': return {pairs:n/2,clues:l.c.length,mixedClues:l.c.filter(c=>c[2]===1).length,...seamMetrics(l)};
-    case '14': return {comparisons:l.w*l.w*4,missingClues:4*l.w-l.c.length,asymmetricMarks:sum(l.v.map(p=>p.filter(i=>!p.includes(rotate(i,l.w))).length))};
-    case '15': return {positions:l.c.length,overlapCandidates:l.c.filter(i=>l.c.includes(rotate(i,l.w))).length,comparisons:n};
+    case '14': return {comparisons:l.w*l.w*4,missingClues:4*l.w-l.c.length,asymmetricMarks:sum(l.v.map(p=>p.filter(i=>!p.includes(rotate(i,l.w))).length)),...quarterMetrics(l)};
+    case '15': return {positions:l.c.length,overlapCandidates:l.c.filter(i=>l.c.includes(rotate(i,l.w))).length,comparisons:n,...overprintMetrics(l)};
     case '16': return {...place(id,l),nonzero:l.c.filter(Boolean).length,distinctGaps:new Set(l.c).size};
     case '17': return {...place(id,l),clues:entries(l.c),nonzero:Object.values(l.c).filter(Boolean).length};
     case '18': return {...routeSignals(id,l),grid:n};
-    case '19': return latin(id,l);
-    case '20': return {pairs:l.w/2,pairChoices:sum(l.v.flatMap((a,i)=>l.v.slice(i+1).map(b=>+l.c.includes(a+b)))),repeatedTotals:l.c.length-new Set(l.c).size};
-    case '21': return latin(id,l);
+    case '19': return {...latin(id,l),...coreDependencies(l)};
+    case '20': return {pairs:l.w/2,pairChoices:sum(l.v.flatMap((a,i)=>l.v.slice(i+1).map(b=>+l.c.includes(a+b)))),repeatedTotals:l.c.length-new Set(l.c).size,...dialMetrics(l)};
+    case '21': return {...latin(id,l),...waveDependencies(l)};
     case '22': return {rectangles:l.solid.length,...rectangleMetrics(l),grid:n};
     case '23': return {...strideMetrics(l),openingChoices:strideOptions(l,[l.start]).length};
     case '24': return {...halfwayMetrics(l),searchNodes:solveHalfway(l).nodes};
     case '25': return deduce(id,l,n);
-    case '26': {
-      const touch=range(n).map(()=>0);
-      for(const d of l.g) for(const i of trackCells(l.w,d)) touch[i]++;
-      return {tracks:l.g.length,intersections:touch.filter(v=>v>1).length,peak:maximum(touch)};
-    }
+    case '26': return trackDependencies(l);
     case '27': return {grid:n,...deduce(id,l,n-entries(l.c)),directions:new Set(Object.values(l.c).map(c=>c[0])).size};
-    case '28': {
-      const domains=tandemDomains(l,[]);
-      return {undecided:domains.filter(d=>d.length>1).length,options:sum(domains.map(d=>d.length)),searchNodes:solveTandem(l,[],{limit:1}).nodes};
-    }
-    case '29': {
-      const {nodes,deductions}=solveSplitVote(l);
-      return {open:n-entries(l.givens),clues:entries(l.q),deductions,searchNodes:nodes};
-    }
+    case '28': return tandemMetrics(l);
+    case '29': return splitMetrics(l);
     default: throw new Error('Jogo ausente: '+id);
   }
 }
 
 // Combina volume e interferência. Usar apenas dentro do mesmo jogo.
 export const perceptionScore={
+  ...roundProfile,
+  ...patternProfile,
+  ...voteProfile,
   ...linkProfile,
   '01':x=>x.comparisons+2*x.reflections+5*x.axisComplexity+x.occupiedRows,
   '02':x=>x.comparisons+2*x.overlaps+x.inkEntries,

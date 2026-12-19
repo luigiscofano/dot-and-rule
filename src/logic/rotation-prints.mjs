@@ -105,7 +105,7 @@ export function rotationWon(id,l,board) {
   return unionInk(l.w,board.dots).join()===sorted(l.c).join()&&JSON.stringify(inkTotals(l.w,board.dots))===JSON.stringify(l.v);
 }
 
-export function generateRotation(id,seed,difficulty,{width}={}){
+export function generateRotation(id,seed,difficulty,{width,clues,marks}={}){
   const r=difficultyIndex(difficulty), random=seeded(seed), w=width??(id==='10'?[3,5,7]:id==='14'?[3,4,5]:[4,5,6])[r], cells=range(w*w);
   for(let attempt=0;attempt<180;attempt++){
     let level;
@@ -116,10 +116,10 @@ export function generateRotation(id,seed,difficulty,{width}={}){
       const v=range(4).map(()=>sorted(shuffle(cells,random).slice(0,2+r+random(w))));
       const totals=tileCounts({w,v},shuffle(range(4),random));
       const all=totals.flatMap((line,a)=>line.map((n,i)=>[a,i,n]));
-      const c=shuffle(all,random).slice(0,[9,7,6][r]);
+      const c=shuffle(all,random).slice(0,clues??[9,7,6][r]);
       level={w,v,c};
     }else{
-      const dots=shuffle(cells,random).slice(0,[5,10,16][r]+random(3));
+      const dots=shuffle(cells,random).slice(0,marks??([5,10,16][r]+random(3)));
       level={w,c:unionInk(w,dots),v:inkTotals(w,dots)};
     }
     if(solveRotation(id,level).length===1)

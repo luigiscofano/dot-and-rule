@@ -70,8 +70,8 @@ export function generateInflow(seed, difficulty, options={}) {
 
 const unique = result => result.exhaustive && result.solutions.length === 1;
 
-export function generateSplitVote(seed, difficulty) {
-  const rank = difficultyIndex(difficulty), random = seeded(seed), w = [3, 4, 5][rank];
+export function generateSplitVote(seed, difficulty, options={}) {
+  const rank = difficultyIndex(difficulty), random = seeded(seed), w = options.width??[3, 4, 5][rank];
   const cells = range(w * w);
   for (let attempt = 0; attempt < 40; attempt++) {
     const target = cells.map(() => random(2));
@@ -82,9 +82,9 @@ export function generateSplitVote(seed, difficulty) {
       if (sum > 0 && sum < 4) q[i] = sum;
     }
     const level = { w, q, givens: Object.fromEntries(cells.map(i => [i, target[i]])) };
-    const minimumOpen = [4, 8, 14][rank];
+    const minimumOpen = options.minimumOpen??[4, 8, 14][rank], targetOpen = options.targetOpen??(minimumOpen + rank);
     for (const i of shuffle(cells, random)) {
-      if (cells.length - Object.keys(level.givens).length >= minimumOpen + rank) break;
+      if (cells.length - Object.keys(level.givens).length >= targetOpen) break;
       delete level.givens[i];
       if (!unique(solveSplitVote(level))) level.givens[i] = target[i];
     }
@@ -109,9 +109,10 @@ function regionMap(w, pairs, random) {
   return z;
 }
 
-export function generateTandem(seed, difficulty) {
-  const rank = difficultyIndex(difficulty), random = seeded(seed), w = [4, 5, 7][rank];
-  const cells = range(w * w), count = [3, 4, 7][rank];
+export function generateTandem(seed, difficulty, options={}) {
+  const rank = difficultyIndex(difficulty), random = seeded(seed), w = options.width??[4, 5, 7][rank];
+  const cells = range(w * w), count = options.regions??[3, 4, 7][rank];
+  const targetOpen = options.targetOpen??[4, 7, 11][rank], minimumOpen = options.minimumOpen??[3, 5, 8][rank];
   const allPairs = cells.flatMap(a => neighbors(a, w).filter(b => b > a).map(b => [a, b]));
   for (let attempt = 0; attempt < 240; attempt++) {
     const pairs = [];
@@ -124,12 +125,12 @@ export function generateTandem(seed, difficulty) {
     const z = regionMap(w, pairs, random);
     const level = { w, z, g: pairs.flat() };
     for (const cell of shuffle(level.g, random)) {
-      if (count * 2 - level.g.length >= [4, 7, 11][rank]) break;
+      if (count * 2 - level.g.length >= targetOpen) break;
       const remaining = level.g.filter(i => i !== cell);
       if (unique(solveTandem({...level, g:remaining}))) level.g = remaining;
     }
     const open = count * 2 - level.g.length;
-    if (open < [3, 5, 8][rank]) continue;
+    if (open < minimumOpen) continue;
     const proof = solveTandem(level);
     if (unique(proof)) return { level, evidence: { open, count, nodes: proof.nodes, deductions: proof.deductions } };
   }

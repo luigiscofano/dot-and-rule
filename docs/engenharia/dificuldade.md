@@ -192,3 +192,72 @@ Inflow aceita múltiplos encaminhamentos corretos; sua busca confirma um
 encaminhamento, sem inferir unicidade. Underpass mantém sua prova de unicidade.
 As cinco âncoras de cada jogo e a geração aleatória padrão foram preservadas.
 As duas métricas são proxies editoriais; não estimam tempo humano.
+
+## Calibração de anéis e impressões
+
+| Jogo | Perfil combinado nas dez fases | O que muda na prática |
+|---|---|---|
+| Pulse Ring | 4 · 14 · 24 · 32 · 40 · 45 · 49 · 54 · 59 · 64 | A disponibilidade de emissores após excluir os zeros e a disputa entre pistas completam a contagem de pistas omitidas. O último relógio tem quatro pistas e não acrescenta posições. |
+| Quarter Turn | 28 · 55 · 72 · 79 · 86 · 109 · 132 · 167 · 201 · 205 | Compara o tamanho das quatro peças, a tinta assimétrica e os totais ausentes. O último mapa conserva a dimensão da última âncora, mas só três totais ficam visíveis. |
+| Overprint | 10 · 18 · 25 · 35 · 44 · 53 · 61 · 81 · 102 · 108 | Mais marcas têm duas origens plausíveis; mais linhas e colunas precisam usar sua capacidade para desempatar essas origens. O tabuleiro final permanece 6×6. |
+| Dial | 6 · 9 · 11 · 16 · 20 · 24 · 28 · 48 · 67 · 73 | A progressão considera pares aritmeticamente e geometricamente plausíveis e cruzamentos entre candidatos. O desafio final conserva 12 posições, mas aumenta os conflitos entre pares. |
+
+As 20 âncoras permaneceram nas posições ímpares. Os testes confirmam
+crescimento estrito pelo perfil editorial, unicidade e nenhuma vitória
+inicial nos 40 tabuleiros. Nenhuma fase é apenas um giro de outra;
+as simetrias que preservam as regras também foram testadas. Em Pulse
+Ring e Overprint, reflexões não são equivalências em geral: a regra
+depende de orientação horária. As métricas não medem tempo humano.
+
+Amostra aleatória de 100 sementes por faixa, P10/P50/P90 calculados pelos
+postos 10, 50 e 90:
+
+| Jogo | Fácil | Médio | Difícil |
+|---|---|---|---|
+| Pulse Ring | 16/22/26 | 37/41/45 | 44/49/54 |
+| Quarter Turn | 62/65/68 | 119/123/127 | 178/184/191 |
+| Overprint | 16/26/33 | 40/51/63 | 69/83/96 |
+| Dial | 9/10/11 | 14/17/21 | 28/39/53 |
+
+Há leve sobreposição entre Pulse Ring médio e difícil nesse perfil; isso
+não implica que os níveis sejam equivalentes. Os geradores aleatórios
+não mudaram: 1.500 comparações confirmam as mesmas saídas anteriores
+incluindo as de Misprint, que compartilha o módulo de impressão.
+
+## Calibração: Core, Wave e Odd Tracks
+
+As cinco fases aprovadas de cada jogo continuam nas posições originais.
+Os quinze tabuleiros novos foram verificados quanto à solução única,
+partida ainda não concluída e distinção sob rotações e reflexões.
+Em Wave, a verificação também elimina tabuleiros que só trocam todos
+os traços verticais pelos horizontais. Isso não é uma prova de ausência
+de toda transformação algébrica possível.
+
+| Jogo | Perfil combinado nas dez fases | Sinais utilizados |
+|---|---|---|
+| Core | 18 · 24 · 27 · 34 · 40 · 50 · 60 · 68 · 76 · 86 | 3× casas em aberto + 2× casas ligadas a mais de um bloco ainda indeciso + blocos com duas ou mais casas abertas. |
+| Wave | 17 · 29 · 40 · 50 · 63 · 80 · 96 · 112 · 128 · 150 | 2× casas em aberto + arestas com ambos os extremos indefinidos + linhas e colunas que exigem alguma, mas não toda mudança possível. |
+| Odd Tracks | 10 · 15 · 21 · 27 · 32 · 41 · 50 · 59 · 68 · 78 | 2× faixas + cruzamentos + cruzamentos triplos + rodadas de isolamento de faixas + faixas restantes que pediriam combinação de equações. |
+
+Core e Wave avançam por propagação no solucionador atual; a contagem de
+nós não separa esses tabuleiros. Os mapas de Odd Tracks continuam
+resolvíveis por isolamento sucessivo; o termo de eliminação geral foi
+mantido como diagnóstico e não é usado para afirmar que algum deles
+requer esse passo. São sinais de demanda editorial, não medições humanas.
+Os geradores aleatórios mantêm a sequência anterior: 900 tabuleiros
+amostrados nos três jogos e três faixas foram comparados integralmente
+com a versão sem as configurações de campanha.
+
+### Tandem e Split Vote
+
+| Jogo | Perfil nas fases 1–10 |
+|---|---|
+| Tandem | 11, 17, 23, 33, 57, 58, 73, 87, 119, 127 |
+| Split Vote | 13, 19, 26, 30, 33, 43, 53, 71, 89, 103 |
+
+Tandem combina pontos faltantes, pares locais possíveis e disputas entre
+regiões. Split Vote combina casas em aberto e dependência de mais de uma
+pista. As dez âncoras não mudaram; os testes confirmam vinte soluções
+únicas, nenhuma vitória inicial, nenhuma duplicata por simetria e 72
+resultados aleatórios de referência intactos. A faixa aleatória de Tandem
+ainda se sobrepõe às vizinhas na amostra; isso não mede dificuldade humana.
