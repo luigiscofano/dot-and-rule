@@ -1,0 +1,54 @@
+import { orthogonal, search } from './search.mjs';
+
+function touching(first, second, width) {
+  return first.some(a => second.some(b => orthogonal(a, b, width)));
+}
+
+export function tandemDomains({ w, z, g }, dots = []) {
+  const regions = new Map();
+  const fixed = new Set([...g, ...dots]);
+  z.forEach((region, cell) => {
+    if (!regions.has(region)) regions.set(region, []);
+    regions.get(region).push(cell);
+  });
+  return [...regions.values()].map(cells => {
+    const required = cells.filter(cell => fixed.has(cell));
+    return cells.flatMap(a => cells.filter(b => b > a && orthogonal(a, b, w))
+      .map(b => [a, b]).filter(pair => required.every(cell => pair.includes(cell))));
+  });
+}
+
+export function solveTandem(level, dots, options) {
+  const compatible = (a, b) => !touching(a, b, level.w);
+  return search(tandemDomains(level, dots), domains => {
+    let changed;
+    do {
+      changed = false;
+      for (let i = 0; i < domains.length; i++) {
+        const next = domains[i].filter(pair => domains.every((other, j) =>
+          i === j || other.some(candidate => compatible(pair, candidate))));
+        if (!next.length) return false;
+        if (next.length !== domains[i].length) { changed = true; domains[i] = next; }
+      }
+    } while (changed);
+    return true;
+  }, options);
+}
+
+export function tandemHint(level, dots) {
+  const domains = tandemDomains(level, dots);
+  if (domains.some(domain => !domain.length)) return 'tandem-region-conflict';
+  if (domains.some((domain, i) => domains.some((other, j) => i !== j &&
+    domain.every(pair => other.every(candidate => touching(pair, candidate, level.w))))))
+    return 'tandem-border-conflict';
+  if (domains.some((domain, i) => domains.some((other, j) => i !== j &&
+    domain.some(pair => other.every(candidate => touching(pair, candidate, level.w))))))
+    return 'tandem-border-elimination';
+  return 'tandem-compare-regions';
+}
+
+export function tandemVictory(level, dots) {
+  const placed = new Set([...level.g, ...dots]);
+  if (placed.size !== 2 * new Set(level.z).size) return false;
+  return solveTandem(level, dots, { limit: 1 }).solutions.length === 1;
+}

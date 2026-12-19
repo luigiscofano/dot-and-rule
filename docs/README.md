@@ -7,3 +7,6 @@
 The reference is archived as supplied and is separate from the product. Its compatibility tests ran with Node: 145 levels passed in each of English, Brazilian Portuguese and Spanish (435 level runs, 4,443 inputs). The Inflow regression also passed, including four-channel cycling, exact distances, and rejection of cycles. The campaign test uses the reference's answer-reveal control to drive inputs; this does not establish solver independence, unique solutions, or browser accessibility.
 
 The [acceptance matrix](referencia/dados/matriz.csv) is the supplied starting point, not a record of completed work. The final product must not carry over the reference's answer-reveal behavior.
+
+## Development
+[Board validation, generator report and regression coverage](engenharia/README.md) · [Current 29-game acceptance matrix](engenharia/matriz.csv).
