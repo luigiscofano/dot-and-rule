@@ -36,6 +36,8 @@ O progresso fica no navegador. Em localhost ou HTTPS, use o comando de instalaç
 
 Inglês é o padrão; também há português brasileiro, espanhol e francês. A assinatura e os nomes dos jogos são invariáveis. Os temas claro e escuro têm paletas distintas. A navegação e os rótulos não dependem de um idioma ou de cor.
 
+O app abre no menu, não em um tabuleiro. Escolha um estilo ou veja todos os jogos, depois selecione um título. O botão Menu volta ao catálogo sem perder o progresso. A abertura respeita a preferência por movimento reduzido.
+
 [Modo offline](docs/engenharia/pwa.md)
 
 </details>

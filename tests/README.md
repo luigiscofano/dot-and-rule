@@ -7,6 +7,8 @@ Use Node.js 22 or later. Run `node --test tests/logic.test.mjs` for the independ
 <details>
 <summary>Fluxos da aplicação</summary>
 
+`entrance.test.mjs` cobre a rota inicial, os filtros e os quatro idiomas. O roteiro de navegador confirma o catálogo antes do primeiro tabuleiro, filtra por estilo e só então inicia uma partida.
+
 - `node --test tests/*.test.mjs`: ações, vitória, desfazer/refazer, anotações,
   retomada, geração por semente e chaves de dicas nos quatro idiomas.
 - `tests/browser.mjs`: navega com Chromium em 320×640, 390×844, 844×390 e

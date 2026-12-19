@@ -31,6 +31,12 @@ DETAILS=[
  ['La referencia aprobada contiene 145 tableros. La aplicación vincula 29 motores a diez tableros de campaña por juego y tres niveles aleatorios con semilla. Un tablero jugable aún puede estar en evaluación de dificultad.', 'El progreso queda en el navegador. En localhost o HTTPS, usa la opción de instalación donde esté disponible; en Safari para iPhone, Compartir → Añadir a pantalla de inicio. Completa la primera visita para jugar sin conexión.', 'El inglés es el idioma inicial; también hay portugués brasileño, español y francés. La marca y los nombres de juegos no cambian. Los temas claro y oscuro tienen paletas distintas. La navegación y las etiquetas no dependen de un idioma o del color.'],
  ['La référence approuvée contient 145 plateaux. L’application relie 29 moteurs à dix plateaux de campagne par jeu et trois niveaux aléatoires avec graine. Un plateau jouable peut rester candidat pour la difficulté.', 'La progression reste dans le navigateur. Sur localhost ou HTTPS, utilisez l’installation si elle est disponible ; dans Safari sur iPhone, Partager → Sur l’écran d’accueil. Une première visite complète est requise avant le jeu hors ligne.', 'L’anglais est la langue initiale ; le portugais brésilien, l’espagnol et le français sont disponibles. La marque et les noms des jeux ne changent pas. Les thèmes clair et sombre ont leurs palettes. Navigation et libellés ne dépendent ni de la langue ni de la couleur.'],
 ]
+ENTRANCE=[
+    'The app opens to the menu, not to a board. Choose a style or browse all games, then select a title. The Menu button returns to the catalogue without losing your progress. The opening respects reduced motion.',
+    'O app abre no menu, não em um tabuleiro. Escolha um estilo ou veja todos os jogos, depois selecione um título. O botão Menu volta ao catálogo sem perder o progresso. A abertura respeita a preferência por movimento reduzido.',
+    'La aplicación abre en el menú, no en un tablero. Elige un estilo o mira todos los juegos y selecciona uno. El botón Menú vuelve al catálogo sin perder tu progreso. La apertura respeta la preferencia de movimiento reducido.',
+    'L’application s’ouvre sur le menu, pas sur un plateau. Choisissez un style ou parcourez tous les jeux, puis sélectionnez un titre. Le bouton Menu revient au catalogue sans effacer la progression. L’ouverture respecte la préférence de réduction des animations.',
+]
 TECH=[
  'Source files in `src/app` handle rendering, accessibility labels and progress; `src/logic` implements independent rule engines; `tools` reproduces campaigns, documents and offline assets; `tests` verifies rules and browser flows; `docs/referencia` preserves the approved reference. Use the engineering notes for limitations and run evidence. No external assets or licences are presumed.',
  'Em `src/app` ficam renderização, rótulos acessíveis e progresso; `src/logic` reúne motores independentes; `tools` reproduz campanhas, documentos e ativos offline; `tests` verifica regras e fluxos no navegador; `docs/referencia` preserva a referência aprovada. Consulte os registros de engenharia para limites e evidências. Não presuma licenças ou direitos sobre ativos externos.',
@@ -74,7 +80,7 @@ def rendering(records,books,i):
         '<a id="play"></a>',f'## {ui[0]}','',ui[2],'','```sh',
         'python3 -m http.server 8765 --bind 127.0.0.1','```','',
         '[http://127.0.0.1:8765/](http://127.0.0.1:8765/)','']
-    result += accord(ui[10],[DETAILS[i][1],'',DETAILS[i][2],'',f'[{NAV[i][4]}](docs/engenharia/pwa.md)'])
+    result += accord(ui[10],[DETAILS[i][1],'',DETAILS[i][2],'',ENTRANCE[i],'',f'[{NAV[i][4]}](docs/engenharia/pwa.md)'])
     result += ['<a id="games"></a>',f'## {ui[5]}','']
     for game in records:
         site=folder(game);tr=game['translations'][i]

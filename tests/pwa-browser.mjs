@@ -26,6 +26,7 @@ try{
   await page.goto(url);
   await page.locator('#install-panel[data-offline-ready="true"]').waitFor({state:'attached'});
   await page.locator('#language').selectOption('pt-BR');
+  await page.locator('[data-action="g28"]').tap();
   await page.locator('[data-action="random"]').tap();
   await page.locator('[data-action="generate"]').tap();
   await page.getByText(/Semente/).waitFor();

@@ -15,6 +15,12 @@ try {
     const el = action=>page.locator(`[data-action="${action}"]`).first();
     const press = async action=>touch ? el(action).tap() : el(action).press('Enter');
     await page.goto(process.env.APP_URL ?? 'http://127.0.0.1:8765');
+    assert.equal(await page.locator('.catalog button').count(),29);
+    assert.equal(await page.locator('.field').count(),0);
+    await press('style-position');
+    assert.equal(await page.locator('.catalog section').count(),1);
+    await press('style-all');
+    await press('g28');
     await page.getByRole('heading',{name:'Tandem',exact:true}).waitFor();
     const start=await page.locator('.cell:not([disabled])').first().getAttribute('data-action');
     await press('tool-cross');

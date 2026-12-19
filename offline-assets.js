@@ -1,6 +1,6 @@
 // Gerado por tools/build-offline.mjs.
 self.DOT_AND_RULE_ASSETS = {
-  "version": "c00726ef2b9575b1",
+  "version": "0433b71330e0c2cb",
   "entries": [
     "./",
     "./assets/icon-180.png",
@@ -14,6 +14,7 @@ self.DOT_AND_RULE_ASSETS = {
     "./src/app/boards.mjs",
     "./src/app/campaign.mjs",
     "./src/app/deduction-hint-copy.mjs",
+    "./src/app/entrance.mjs",
     "./src/app/install.mjs",
     "./src/app/junction-hint-copy.mjs",
     "./src/app/keyboard.mjs",
