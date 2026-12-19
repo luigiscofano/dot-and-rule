@@ -1,19 +1,23 @@
-import {dialPair, generateRings, ringHint, ringIds, ringsWon} from '../logic/rings.mjs';
-import {chooseCoverPair, coverIds, coversHint, coversWon, generateCovers, underpassClue} from '../logic/covers.mjs';
-import {generateRotation, rotate, rotationHint, rotationIds, rotationWon, unionInk} from '../logic/rotation-prints.mjs';
+import {inflowJunctionReason,misprintReason,underpassReason} from '../logic/junction-hints.mjs';
+import {dialReason,overprintReason,pulseReason,quarterReason} from '../logic/ring-hints.mjs';
+import {positionHint} from '../logic/position-hints.mjs';
+import {halfwayLinkHint,perforateHint,seamsHint,strideHint} from '../logic/link-hints.mjs';
+import {dialPair, generateRings, ringIds, ringsWon} from '../logic/rings.mjs';
+import {chooseCoverPair, coverIds, coversWon, generateCovers, underpassClue} from '../logic/covers.mjs';
+import {generateRotation, rotate, rotationIds, rotationWon, unionInk} from '../logic/rotation-prints.mjs';
 import { campaign } from './campaign.mjs';
-import { checkInflow, flowChannels, inflowHint } from '../logic/inflow.mjs';
+import { checkInflow, flowChannels } from '../logic/inflow.mjs';
 import { tandemDomains, tandemHint, tandemVictory } from '../logic/tandem.mjs';
 import { splitVoteHint, splitVoteVictory } from '../logic/split-vote.mjs';
 import { generateInflow, generateTandem, generateSplitVote } from '../logic/generate.mjs';
-import { generateMirror, generateBlackout, mirrorStatus, blackoutStatus } from '../logic/prints.mjs';
+import { generateMirror, generateBlackout, mirrorStatus, blackoutStatus, mirrorHint, blackoutHint } from '../logic/prints.mjs';
 import { deductionIds, dotGames, deductionStatus, deductionHint, generateDeduction } from '../logic/deductions.mjs';
-import { generatePlacement, layoutSize, placementIds, placementStatus, placementHint } from '../logic/placement.mjs';
+import { generatePlacement, layoutSize, placementIds, placementStatus } from '../logic/placement.mjs';
 import { generatePattern, patternIds, patternHint, patternStatus } from '../logic/pattern-grids.mjs';
-import { generateRigid, rigidHint, solveRigid } from '../logic/rigid-line.mjs';
+import { generateRigid, solveRigid } from '../logic/rigid-line.mjs';
 import { generateStride, generateHalfway, solveStride, strideOptions, solveHalfway } from '../logic/paired-routes.mjs';
 import { generateTrail, solveTrail, trailIds, trailNext } from '../logic/trails.mjs';
-import {midpointHint,routeHint} from '../logic/route-hints.mjs';
+import {routeHint} from '../logic/route-hints.mjs';
 import { orthogonal } from '../logic/search.mjs';
 
 export const games = [
@@ -327,18 +331,24 @@ export function chooseShape(level, s, shape, id='29') {
 }
 
 export function hint(id, level, s) {
-  if(ringIds.includes(id)) return ringHint(id,level,s.board);
-  if(coverIds.includes(id)) return coversHint(id,level,s.board.shapes);
-  if(rotationIds.includes(id)) return rotationHint(id,level,s.board);
-  if(trailIds.includes(id)||id==='23') return routeHint(id,level,s.board.dots);
-  if(id==='04') return rigidHint(level,s.board.dots);
-  if(id==='24') return midpointHint(level,s.board.shapes);
+  if(id==='12') return pulseReason(level,s.board.dots);
+  if(id==='14') return quarterReason(level,s.board.shapes);
+  if(id==='15') return overprintReason(level,s.board.dots);
+  if(id==='20') return dialReason(level,s.board.shapes,s.selected);
+  if(id==='13') return seamsHint(level,s.board.shapes);
+  if(id==='22') return perforateHint(level,s.board.shapes);
+  if(id==='07') return underpassReason(level,s.board.shapes);
+  if(id==='10') return misprintReason(level,s);
+  if(trailIds.includes(id)) return routeHint(id,level,s.board.dots);
+  if(id==='23') return strideHint(level,s.board.dots);
+  if(id==='04'||placementIds.includes(id)) return positionHint(id,level,s.board.dots);
+  if(id==='24') return halfwayLinkHint(level,s.board.shapes);
   if(patternIds.includes(id)) return patternHint(id,level,s.board);
-  if(placementIds.includes(id)) return placementHint(id,level,s.board.dots);
+
   if(deductionIds.includes(id)) return deductionHint(id,level,s.board);
-  if (id === '01') return mirrorStatus(level,s.board.dots)==='conflict'?'mirror-conflict':'mirror-'+level.axis;
-  if (id === '02') return blackoutStatus(level,s.board.dots)==='conflict'?'blackout-conflict':'blackout-compare';
-  if (id === '06') return inflowHint(level, s.board.links);
+  if (id === '01') return mirrorHint(level,s.board.dots);
+  if (id === '02') return blackoutHint(level,s.board.dots);
+  if (id === '06') return inflowJunctionReason(level,s.board.links);
   if (id === '28') return tandemHint(level, s.board.dots, s.board.notes);
   return splitVoteHint(level, s.board.shapes);
 }
