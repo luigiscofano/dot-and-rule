@@ -30,10 +30,10 @@ try {
       if(mobile) assert.equal(await dialog.getByRole('button',{name:'Reproduzir'}).count(),0);
       else if(id==='01'){
         await page.clock.install();
-        await tap(dialog.getByRole('button',{name:'Play'}));
+        await tap(dialog.getByRole('button',{name:'Play',exact:true}));
         await page.clock.runFor(2610);
         assert.match(await count.textContent(),/^2 \/ \d+$/);
-        await tap(dialog.getByRole('button',{name:'Pause'}));
+        await tap(dialog.getByRole('button',{name:'Pause',exact:true}));
         await page.clock.runFor(2700);
         assert.match(await count.textContent(),/^2 \/ \d+$/);
         await tap(dialog.getByRole('button',{name:'Replay from start'}));
