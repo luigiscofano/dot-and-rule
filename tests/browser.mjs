@@ -103,6 +103,15 @@ try {
     await page.goto(process.env.APP_URL ?? 'http://127.0.0.1:8765');
     assert.equal(await page.locator('.catalog button').count(),23);
     assert.equal(await page.locator('.field').count(),0);
+    assert.deepEqual(await page.locator('.catalog-index').allTextContents(),Array.from({length:23},(_,i)=>String(i+1).padStart(2,'0')));
+    assert.equal(await page.locator('.home-brand').evaluate(el=>getComputedStyle(el,'::after').borderTopStyle),'double');
+    assert.equal(await page.locator('.catalog-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width>760?3:2);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.locator('.theme-icon--moon').waitFor({state:'visible'});
+    await press('theme');
+    await page.locator('.theme-icon--sun').waitFor({state:'visible'});
+    await press('theme');
+    await page.locator('.theme-icon--moon').waitFor({state:'visible'});
     for (const removed of ['05','09','15','16','18','19']){
       assert.equal(await el('g'+removed).count(),0,removed);
       await page.goto(appUrl+'#game-'+removed);
@@ -110,7 +119,14 @@ try {
       assert.equal(await page.locator('.catalog button').count(),23);
       assert.equal(await page.locator('.field').count(),0);
     }
+    await page.goto(appUrl+'#game-06');
+    await page.getByRole('heading',{name:'Inflow',exact:true}).waitFor();
+    await page.goto(appUrl+'#game-27');
+    await page.getByRole('heading',{name:'Sight Line',exact:true}).waitFor();
+    await press('menu');
+    const positionNumber=await el('g27').locator('.catalog-index').textContent();
     await press('style-position');
+    assert.equal(await el('g27').locator('.catalog-index').textContent(),positionNumber);
     assert.equal(await page.locator('.catalog section').count(),1);
     await press('style-all');
     await press('g28');
@@ -129,6 +145,7 @@ try {
     const selectedTheme=await page.locator('html').getAttribute('data-theme');
     assert.match(selectedTheme,/dark|light/);
     await checkPaper(page,selectedTheme);
+    await page.locator(selectedTheme==='dark'?'.theme-icon--sun':'.theme-icon--moon').waitFor({state:'visible'});
     assert.equal(await meta(page,selectedTheme).getAttribute('media'),'all');
     await page.locator('#language').selectOption('fr');
     await page.reload();
