@@ -95,8 +95,9 @@ root.addEventListener('click',event=>{
     if (!report.valid) message=['review',report.reason];
   } else if (a.startsWith('tool-')) {
     const selected=a.slice(5);
-    if (game==='29') {
-      const reason=chooseShape(level,s,selected==='dot'?0:selected==='triangle'?1:null);
+    if (['08','25','29'].includes(game)) {
+      const shape={dot:0,triangle:1,square:2,downward:0,upward:1}[selected]??null;
+      const reason=chooseShape(level,s,shape,game);
       if (reason) message=['review',reason];
     } else { s.selected=null; s.tool=selected; }
   } else if (/^c\d+$/.test(a)) {

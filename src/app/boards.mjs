@@ -1,13 +1,14 @@
+import { arrowGlyphs, cornerTerms, distance, isRippleBlocked, sightRay } from '../logic/deductions.mjs';
 import { tandemBlocked, tandemPairs } from './session.mjs';
 
 const lineLayer = (w, h, body) => `<svg class="drawing" viewBox="0 0 ${w} ${h}" aria-hidden="true">${body}</svg>`;
 const point = (i, w) => [i % w + .5, Math.floor(i / w) + .5];
 const pos = ([x, y]) => ({ x, y });
 const coord = (i, w, t) => `${t('row')} ${Math.floor(i / w) + 1}, ${t('col')} ${i % w + 1}`;
-const symbol = n => `<span aria-hidden="true" class="symbol ${n === 1 ? 'triangle' : 'dot'}"></span>`;
+const symbol = n => `<span aria-hidden="true" class="symbol ${['dot','triangle','square'][n]}"></span>`;
 const button = (id, label, inner, opts = {}) => `<button type="button" data-action="${id}" title="${label}" aria-label="${label}" ${opts.off ? 'disabled' : ''} ${opts.pressed === undefined ? '' : `aria-pressed="${opts.pressed}"`} class="${opts.className ?? ''}">${inner}</button>`;
-const cell = (i, w, t, body, label, classes, off) =>
-  button('c' + i, [coord(i, w, t), ...label].join(', '), body, { className: 'cell ' + classes, off });
+const cell = (i, w, t, body, label, classes, off, display=i) =>
+  button('c' + i, [coord(display, w, t), ...label].join(', '), body, { className: 'cell ' + classes, off });
 const tool = (k, t, active, off, inner) => button(k, t(k.replace('tool-', '')), inner, { className:'chip', off, pressed:active });
 const tools = (t, content) => `<div class="tools" role="group" aria-label="${t('tools')}">${content}</div>`;
 const segment = (a, b, w, cls) => {
@@ -81,8 +82,63 @@ function printGrid(id,l,s,t,done) {
   return reference + `<div class="board" role="group" ${l.axis?`aria-label="${t('axis-'+l.axis)}"`:''} style="--n:${l.w}">${row([],true)}${axis}</div>`;
 }
 
+function clueGrid(id,l,s,t,done) {
+  const dots = s.board.dots;
+  const cells = Array.from({length:l.w*l.w},(_,i)=>{
+    if(Object.hasOwn(l.c,i)) {
+      const clue=l.c[i];
+      const actual=id==='03' ? Math.min(...dots.map(j=>distance(i,j,l.w))) :
+        sightRay(l.w,i,clue[0],l.c).filter(j=>dots.includes(j)).length;
+      const value=id==='03'?clue:clue[1], match=actual===value;
+      const arrow=id==='03'?'':arrowGlyphs[clue[0]];
+      const direction=id==='27' ? t('ray-'+clue[0])+' ' : '';
+      return '<span class="cell fixed numeric'+(match?' met':'')+'" role="img" aria-label="'+coord(i,l.w,t)+', '+direction+value+(match?', '+t('matched'):'')+'">'+
+        '<span aria-hidden="true">'+arrow+value+(match?' ·':'')+'</span></span>';
+    }
+    const placed=dots.includes(i), excluded=id==='03'&&isRippleBlocked(l,i);
+    return cell(i,l.w,t,placed?symbol(0):excluded?'×':'',[t(placed?'dot':excluded?'blocked':'empty')],placed?'played':excluded?'crossed':'vacant',done||excluded);
+  }).join('');
+  return `<div class="board clue-board" style="--n:${l.w}">${cells}</div><div class="dot-total">${t('dotCount')}: ${dots.length} / ${l.count}</div>`;
+}
+
+function drawChoice(i,w,t,s,done,fixed,value,visual,names,display=i) {
+  const selected=s.selected===i;
+  return cell(i,w,t,value===undefined?'':visual(value),
+    [t(value===undefined?'empty':names[value]),...(fixed?[t('fixed')]:[]),...(selected?[t('selected')]:[])],
+    (fixed?'fixed':value===undefined?'vacant':'played')+(selected?' selected':''),done||fixed,display);
+}
+function shapeRack(names,t,done,s,visual) {
+  const off=done||s.selected===null;
+  return tools(t,names.map((key,i)=>tool('tool-'+key,t,undefined,off,visual(i))).join('')+
+    tool('tool-erase',t,undefined,off,'× '+t('erase')));
+}
+function cascade(l,s,t,done) {
+  const names=['dot','triangle','square'];
+  let index=0;
+  const rows=Array.from({length:l.w},(_,r)=>'<div class="cascade-row">'+Array.from({length:l.w-r},(_,c)=>{
+    const i=index++, fixed=Object.hasOwn(l.givens,i);
+    return drawChoice(i,l.w,t,s,done,fixed,l.givens[i]??s.board.shapes[i],symbol,names,r*l.w+c);
+  }).join('')+'</div>').join('');
+  return `<div class="cycle" aria-label="${t('cycle')}" role="img">${[0,1,2,0].map(symbol).join('<span aria-hidden="true">→</span>')}</div><div class="cascade" style="--n:${l.w}">${rows}</div>`+
+    shapeRack(names,t,done,s,symbol);
+}
+
+const slash = v => '<span aria-hidden="true" class="diagonal '+(v?'ascending':'descending')+'"></span>';
+function slant(l,s,t,done) {
+  const names=['downward','upward'];
+  const cells = Array.from({length:l.w*l.w},(_,i)=>drawChoice(i,l.w,t,s,done,false,s.board.shapes[i],slash,names)).join('');
+  const corners = Object.entries(l.c).map(([sIndex,n])=>{
+    const q=+sIndex, w=l.w+1, terms=cornerTerms(l.w,q);
+    const matched=terms.every(([i])=>Object.hasOwn(s.board.shapes,i))&&terms.filter(([i,v])=>s.board.shapes[i]===v).length===n;
+    return `<span role="img" aria-label="${t('corner')}: ${coord(q,w,t)}, ${n}${matched?', '+t('matched'):''}" class="vote corner${matched?' met':''}" style="left:${100*(q%w)/l.w}%;top:${100*Math.floor(q/w)/l.w}%">${n}</span>`;
+  }).join('');
+  return `<div class="board slant" style="--n:${l.w}">${cells}${corners}</div>`+shapeRack(names,t,done,s,slash);
+}
+
 export function renderBoard(id, level, session, t, done) {
   const board = { '01':printGrid, '02':printGrid };
+  if(id==='03'||id==='27') return clueGrid(id,level,session,t,done);
+  if(id==='08'||id==='25') return (id==='08'?cascade:slant)(level,session,t,done);
   if (board[id]) return board[id](id,level,session,t,done);
   return (id === '06' ? flow : id === '28' ? tandem : split)(level,session,t,done);
 }
