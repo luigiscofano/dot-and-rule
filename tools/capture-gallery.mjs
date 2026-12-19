@@ -142,7 +142,6 @@ try{
     await page.goto(appUrl);
     const go=async id=>{await press('menu');await press('g'+id);};
     const record=(page,folder,name,data)=>capture(page,folder,name,{device,viewport,...data});
-    await press('menu');
     // A preferência inicial 'auto' é resolvida para claro pelo contexto;
     // alternar duas vezes registra explicitamente o estado claro no aplicativo.
     await press('theme');

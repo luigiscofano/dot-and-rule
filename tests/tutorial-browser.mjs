@@ -16,8 +16,8 @@ try {
     await page.goto(process.env.APP_URL??'http://127.0.0.1:8765');
     if(mobile) await page.locator('#language').selectOption('pt-BR');
     for(const {id,title} of games){
-      await el('menu').click();
-      assert.equal(await el('menu').getAttribute('aria-expanded'),'true',title);
+      if(await el('menu').count()) await el('menu').click();
+      assert.equal(await page.locator('.catalog button').count(),29,title);
       await el('g'+id).click();
       const saveBefore=await page.evaluate(()=>localStorage.getItem('dot-and-rule.save.v1'));
       await tap(el('tutorial'));
