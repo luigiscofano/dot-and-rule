@@ -142,3 +142,40 @@ As combinações são índices de esforço por jogo, não uma escala
 comparável entre jogos. Cada fase mantém solução única provada pelo
 motor. As opções extras de largura, distribuição de pistas ou peças
 fixas só se aplicam aos tabuleiros de campanha selecionados.
+
+## Calibração de cobertura e ligações
+
+As âncoras de Seams, Perforate, Stride e Halfway continuam nas posições 1,
+3, 5, 7 e 9. Reordenar as referências não foi necessário. A progressão
+cresce no perfil editorial de cada jogo, não em um índice compartilhado
+nem em tempo medido com jogadores.
+
+| Jogo | Perfil combinado nas dez fases | Foco do ajuste |
+|---|---|---|
+| Seams | 14 · 22 · 32 · 37 · 41 · 65 · 89 · 95 · 101 · 111 | Contagem de pares, arestas que as pistas zero ainda deixam abertas e blocos sem pista; o último mapa diminui o apoio sem ampliar a grade da âncora. |
+| Perforate | 18 · 27 · 36 · 37 · 44 · 50 · 62 · 83 · 107 · 117 | Retângulos admissíveis e conflitos de cobertura entre opções de marcas diferentes; o final tem 14 retângulos em uma grade 8×8. |
+| Stride | 8 · 11 · 14 · 19 · 24 · 28 · 31 · 36 · 40 · 51 | Número de saltos, maior intervalo e desvios localmente válidos ao longo da rota; no final, o trajeto inclui 18 pontos. |
+| Halfway | 6 · 11 · 18 · 24 · 31 · 38 · 45 · 52 · 65 · 75 | Quantidade de pares, ligações plausíveis e losangos disputados por pontos cheios diferentes; no final, 15 pares competem por seus pontos médios. |
+
+As soluções das 40 fases passaram nos testes de unicidade. A comparação
+canônica entre as dez fases de cada jogo ignora giros e reflexos e,
+quando aplicável, a troca global entre pontos cheios e vazios. Todos os
+tabuleiros são distintos nesse teste e começam sem vitória. Os parâmetros
+especiais da campanha não alteram nenhum mapa aleatório existente:
+1.500 comparações repetiram as mesmas sementes no código antigo e no novo.
+
+### Calibração diagnóstica do aleatório
+
+Amostra de 100 sementes por faixa, usando o gerador sem parâmetros de
+campanha; P10/P50/P90 pelos postos 10, 50 e 90. Os valores são sinais do
+tabuleiro, não tempos humanos. Perforate tem sobreposição entre faixas
+adjacentes: o nível de geração descreve uma tendência, não uma garantia
+de separação nesse perfil. Corrigir essa sobreposição exigiria revisar o
+algoritmo e manter a versão de geração persistida para preservar sementes.
+
+| Jogo | Fácil (P10/50/90) | Médio | Difícil |
+|---|---|---|---|
+| Seams | 35/39/44 | 60/66/71 | 130/139/147 |
+| Perforate | 22/29/36 | 33/41/51 | 45/54/64 |
+| Stride | 10/11/12 | 17/18/20 | 29/31/33 |
+| Halfway | 9/9/11 | 18/20/24 | 36/42/47 |

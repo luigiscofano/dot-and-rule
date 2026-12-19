@@ -158,11 +158,11 @@ function makeSeams(w,h,random){
   l.c=range(h-1).flatMap(y=>range(w-1).map(x=>[y,x,seamCount(w,pairs,y,x)]));
   return l;
 }
-function makePerforate(w,random){
+function makePerforate(w,random,rectangles=w+2){
   const boxes=[{x:0,y:0,w,h:w}];
   for(let n=0;n<w*2;n++){
     const choices=boxes.filter(({w,h})=>w*h>=4&&((h===1&&w>=4)||(w===1&&h>=4)||(w>1&&h>1)));
-    if(!choices.length||boxes.length>=w+2) break;
+    if(!choices.length||boxes.length>=rectangles) break;
     const b=choices[random(choices.length)];
     const axes=[...(b.w>=(b.h===1?4:2)?['w']:[]),...(b.h>=(b.w===1?4:2)?['h']:[])];
     const a=axes[random(axes.length)],min=(a==='w'?b.h:b.w)===1?2:1;
@@ -177,14 +177,14 @@ function makePerforate(w,random){
   }
   return {w,solid:solid.sort((a,b)=>a-b),hollow:hollow.sort((a,b)=>a-b)};
 }
-export function generateCovers(id,seed,difficulty){
+export function generateCovers(id,seed,difficulty,{width,height,removalTrials,rectangles}={}){
   const rank=difficultyIndex(difficulty), random=seeded(seed);
   for(let n=0;n<400;n++){
     const l=id==='07'?makeUnderpass([4,5,6][rank],random)
-      :id==='13'?makeSeams([4,6,8][rank],[4,4,6][rank],random):makePerforate([4,6,8][rank],random);
+      :id==='13'?makeSeams(width??[4,6,8][rank],height??[4,4,6][rank],random):makePerforate(width??[4,6,8][rank],random,rectangles);
     if(solveCovers(id,l).length!==1) continue;
     if(id==='13'){
-      const trials=shuffle(l.c,random).slice(0,[4,12,26][rank]);
+      const trials=shuffle(l.c,random).slice(0,removalTrials??[4,12,26][rank]);
       for(const clue of trials){
         const c=l.c.filter(x=>x!==clue);
         if(solveCovers(id,{...l,c}).length===1) l.c=c;
