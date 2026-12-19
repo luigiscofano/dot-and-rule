@@ -83,9 +83,9 @@ function solveOverprint(l, fixed=[],limit=2) {
   search(initial);
   return solutions;
 }
-export function solveRotation(id,l,{fixed=[],limit=2}={}){
-  if(id==='10') return solveMisprint(l);
-  if(id==='14') return angles.filter(a=>matches(l,a)).slice(0,limit);
+export function solveRotation(id,l,{fixed=id==='15'?[]:{},limit=2}={}){
+  if(id==='10') return solveMisprint(l).filter(a=>Object.entries(fixed).every(([i,v])=>a[i]===v)).slice(0,limit);
+  if(id==='14') return angles.filter(a=>Object.entries(fixed).every(([i,v])=>a[i]===v)&&matches(l,a)).slice(0,limit);
   return solveOverprint(l,fixed,limit);
 }
 export function rotationHint(id,l,board){

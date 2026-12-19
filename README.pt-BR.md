@@ -38,6 +38,8 @@ Inglês é o padrão; também há português brasileiro, espanhol e francês. A 
 
 O app abre no menu, não em um tabuleiro. Escolha um estilo ou veja todos os jogos, depois selecione um título. O botão Menu volta ao catálogo sem perder o progresso. A abertura respeita a preferência por movimento reduzido.
 
+O modo livre é o padrão. Ative Modo assistido dentro de qualquer jogo para bloquear uma jogada que torna o tabuleiro impossível de resolver, sem revelar a solução. Se a verificação não for conclusiva, o jogo informa isso. Dica, Desfazer e Refazer continuam separados.
+
 [Modo offline](docs/engenharia/pwa.md)
 
 </details>

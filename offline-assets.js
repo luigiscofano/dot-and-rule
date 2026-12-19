@@ -1,6 +1,6 @@
 // Gerado por tools/build-offline.mjs.
 self.DOT_AND_RULE_ASSETS = {
-  "version": "f0d154915b966734",
+  "version": "0c63851f53af4b89",
   "entries": [
     "./",
     "./assets/ampersand.svg",
@@ -12,6 +12,8 @@ self.DOT_AND_RULE_ASSETS = {
     "./assets/wordmark.svg",
     "./index.html",
     "./manifest.webmanifest",
+    "./src/app/assist-copy.mjs",
+    "./src/app/assist.mjs",
     "./src/app/boards.mjs",
     "./src/app/campaign.mjs",
     "./src/app/deduction-hint-copy.mjs",

@@ -38,6 +38,8 @@ El inglés es el idioma inicial; también hay portugués brasileño, español y 
 
 La aplicación abre en el menú, no en un tablero. Elige un estilo o mira todos los juegos y selecciona uno. El botón Menú vuelve al catálogo sin perder tu progreso. La apertura respeta la preferencia de movimiento reducido.
 
+El modo libre es el predeterminado. Activa Modo asistido dentro del juego para bloquear una jugada que impida resolver el tablero, sin revelar la solución. Si la comprobación no es concluyente, el juego lo indica. Pista, Deshacer y Rehacer siguen siendo controles independientes.
+
 [Modo sin conexión](docs/engenharia/pwa.md)
 
 </details>

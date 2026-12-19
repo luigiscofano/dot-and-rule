@@ -65,7 +65,7 @@ export function campaignRevision(k) {
 
 const defaults = () => ({
   version: 1,
-  lang: 'en', theme: 'auto', active: '28:1',
+  lang: 'en', theme: 'auto', assisted: false, active: '28:1',
   sessions: {}, completed: {}, lastCampaign: Object.fromEntries(games.map(g=>[g.id,1])),
   lastGroup: {position:'28',lines:'06',patterns:'29'},
 });
@@ -75,6 +75,7 @@ export function readSave(storage) {
     if (raw?.version !== 1) return defaults();
     const save = defaults();
     if (languages.includes(raw.lang)) save.lang = raw.lang;
+    save.assisted = raw.assisted === true;
     if (['light', 'dark', 'auto'].includes(raw.theme)) save.theme = raw.theme;
     const validKey = k => Boolean(gameFor(k.split(':')[0])) && /^\d{2}:([1-9]|10|(?:easy|medium|hard):\d{1,10})$/.test(k);
     for (const [k, s] of Object.entries(raw.sessions ?? {})) {
@@ -150,7 +151,7 @@ export function tandemBlocked(level, dots) {
   return level.z.map((_, i) => i).filter(i => !placed.includes(i) && !possible.has(i));
 }
 
-export function chooseCell(id, level, s, i) {
+export function chooseCell(id, level, s, i, {free=false, priorCycle}={}) {
   if(ringIds.includes(id)){
     if(!Number.isInteger(i)||i<0||i>=level.w) return null;
     if(id==='12'){
@@ -162,7 +163,7 @@ export function chooseCell(id, level, s, i) {
     if(Object.entries(s.board.shapes).some(([x,y])=>+x===i||y===i)) return null;
     if(s.selected===i) {s.selected=null;return null;}
     if(s.selected===null) {s.selected=i;return null;}
-    const {next,error}=dialPair(level,s.board.shapes,s.selected,i);
+    const {next,error}=dialPair(level,s.board.shapes,s.selected,i,{free});
     if(error) return error;
     commit(s,{shapes:next});s.selected=null;
     return null;
@@ -177,7 +178,7 @@ export function chooseCell(id, level, s, i) {
     if(Object.entries(s.board.shapes).some(([a,b])=>+a===i||b===i)) return null;
     if(s.selected===i) {s.selected=null;return null;}
     if(s.selected===null) {s.selected=i;return null;}
-    const {error,next}=chooseCoverPair(id,level,s.selected,i,s.board.shapes);
+    const {error,next}=chooseCoverPair(id,level,s.selected,i,s.board.shapes,{free});
     if(error) return error;
     commit(s,{shapes:next});
     s.selected=null;
@@ -193,10 +194,10 @@ export function chooseCell(id, level, s, i) {
       if(shapes[j]===index) delete shapes[j]; else shapes[j]=index;
       commit(s,{shapes});
     } else if(id==='14'){
-      commit(s,{shapes:{...s.board.shapes,[i]:((s.board.shapes[i]??0)+1)%4}});
+      commit(s,{shapes:{...s.board.shapes,[i]:((priorCycle??s.board.shapes[i]??0)+1)%4}});
     } else {
       const dots=s.board.dots.includes(i)?s.board.dots.filter(j=>j!==i):[...s.board.dots,i];
-      if(unionInk(w,dots).some(j=>!level.c.includes(j))) return 'overprint-conflict';
+      if(!free&&unionInk(w,dots).some(j=>!level.c.includes(j))) return 'overprint-conflict';
       commit(s,{dots});
     }
     return null;
@@ -213,24 +214,29 @@ export function chooseCell(id, level, s, i) {
   if(trailIds.includes(id)){
     const start=level.start??0, path=[start,...s.board.dots];
     if(!trailNext(id,level,path).includes(i)) return 'trail-move';
-    const dots=[...s.board.dots,i], proof=solveTrail(id,level,dots,{limit:1,budget:30000});
-    if(proof.exhaustive&&!proof.solutions.length) return 'trail-deadend';
+    const dots=[...s.board.dots,i];
+    if(!free){
+      const proof=solveTrail(id,level,dots,{limit:1,budget:30000});
+      if(proof.exhaustive&&!proof.solutions.length) return 'trail-deadend';
+    }
     commit(s,{dots});
     return null;
   }
   if(id==='04'){
     if(level.blocks.includes(i)) return null;
     if(s.board.dots.includes(i)){commit(s,{dots:s.board.dots.filter(x=>x!==i)});return null;}
-    if(s.board.dots.some(x=>x%level.w===i%level.w)) return 'rigid-column';
+    if(!free&&s.board.dots.some(x=>x%level.w===i%level.w)) return 'rigid-column';
     const dots=[...s.board.dots,i];
-    if(!solveRigid(level,dots,{limit:1}).solutions.length) return 'rigid-conflict';
+    if(!free&&!solveRigid(level,dots,{limit:1}).solutions.length) return 'rigid-conflict';
     commit(s,{dots});return null;
   }
   if(id==='23'){
     if(!strideOptions(level,[level.start,...s.board.dots]).includes(i)) return 'stride-distance';
     const path=[...s.board.dots,i];
-    const proof=solveStride(level,path,{limit:1});
-    if(proof.exhaustive&&!proof.solutions.length) return 'stride-future';
+    if(!free){
+      const proof=solveStride(level,path,{limit:1});
+      if(proof.exhaustive&&!proof.solutions.length) return 'stride-future';
+    }
     commit(s,{dots:path});return null;
   }
   if(id==='24'){
@@ -241,8 +247,10 @@ export function chooseCell(id, level, s, i) {
     if(s.selected===null){s.selected=i;return null;}
     if(level.solid.includes(i)===level.solid.includes(s.selected)){s.selected=i;return null;}
     const [a,b]=level.solid.includes(i)?[i,s.selected]:[s.selected,i];
-    const proof=solveHalfway(level,[...pairs,[a,b]],{limit:1});
-    if(proof.exhaustive&&!proof.solutions.length) return 'halfway-conflict';
+    if(!free){
+      const proof=solveHalfway(level,[...pairs,[a,b]],{limit:1});
+      if(proof.exhaustive&&!proof.solutions.length) return 'halfway-conflict';
+    }
     commit(s,{shapes:{...s.board.shapes,[a]:b}});
     s.selected=null;
     return null;
@@ -251,12 +259,14 @@ export function chooseCell(id, level, s, i) {
     if(level.g?.includes(i)||(id==='17'&&Object.hasOwn(level.c,i))) return null;
     const dots=s.board.dots.includes(i)?s.board.dots.filter(j=>j!==i):[...s.board.dots,i];
     commit(s,{dots});
+    if(free) return null;
     return placementStatus(id,level,dots)==='conflict'?'placement-'+id+'-conflict':null;
   }
   if (dotGames.includes(id)) {
     if (Object.hasOwn(level.c,i)) return null;
     const dots = s.board.dots.includes(i) ? s.board.dots.filter(x=>x!==i) : [...s.board.dots,i];
     commit(s,{dots});
+    if(free) return null;
     return deductionStatus(id,level,s.board)==='conflict' ? 'reason-'+id+'-conflict' : null;
   }
   if (id === '08' || id === '25') {
@@ -268,6 +278,7 @@ export function chooseCell(id, level, s, i) {
     if (level.g?.includes(i)) return null;
     const dots = s.board.dots.includes(i) ? s.board.dots.filter(dot=>dot!==i) : [...s.board.dots,i];
     commit(s,{dots});
+    if(free) return null;
     const result = (id==='01'?mirrorStatus:blackoutStatus)(level,dots);
     return result==='conflict' ? (id==='01'?'mirror-conflict':'blackout-conflict') : null;
   }
@@ -285,10 +296,11 @@ export function chooseCell(id, level, s, i) {
     } else {
       const links = s.board.links.slice();
       const choices = [...graph[i], -1];
-      links[i] = s.tool === 'erase' ? -1 : choices[(choices.indexOf(links[i]) + 1) % choices.length];
+      links[i] = s.tool === 'erase' ? -1 : choices[(choices.indexOf(priorCycle??links[i]) + 1) % choices.length];
       commit(s, { links });
       if (s.tool === 'erase') return null;
     }
+    if(free) return null;
     const reason = checkInflow(level, s.board.links).reason;
     return reason === 'flow-pending' ? null : reason;
   }
@@ -300,7 +312,7 @@ export function chooseCell(id, level, s, i) {
       return null;
     }
     if (dots.includes(i)) { commit(s, { dots: dots.filter(x => x !== i) }); return null; }
-    if (tandemBlocked(level, dots).includes(i)) return 'tandem-border-conflict';
+    if (!free&&tandemBlocked(level, dots).includes(i)) return 'tandem-border-conflict';
     commit(s, { dots: [...dots, i], notes: notes.filter(x => x !== i) });
     return null;
   }
@@ -308,7 +320,7 @@ export function chooseCell(id, level, s, i) {
   return null;
 }
 
-export function chooseShape(level, s, shape, id='29') {
+export function chooseShape(level, s, shape, id='29', {free=false}={}) {
   const values=id==='19'?Array.from({length:level.w},(_,i)=>i+1):id==='08'?[0,1,2]:[0,1];
   if (s.selected === null || (shape!==null&&!values.includes(shape))) return null;
   if (patternIds.includes(id)&&Object.hasOwn(level.givens??{},s.selected)) return null;
@@ -317,6 +329,7 @@ export function chooseShape(level, s, shape, id='29') {
   else shapes[s.selected] = shape;
   commit(s, { shapes });
   s.selected = null;
+  if(free) return null;
   if(id==='07') {
     const conflict=Object.entries(level.c).some(([i,n])=>{
       const {count,open}=underpassClue(level,shapes,+i);

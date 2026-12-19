@@ -17,8 +17,9 @@ export function crosses(a,b,c,d){
 }
 const allowedSums=l=>new Map(l.c.map(v=>[v,l.c.filter(x=>x===v).length]));
 const pairsOf=shapes=>Object.entries(shapes).map(([a,b])=>[+a,b]);
-export function dialPair(l,shapes,x,y){
+export function dialPair(l,shapes,x,y,{free=false}={}){
   const a=Math.min(x,y),b=Math.max(x,y), pairs=pairsOf(shapes);
+  if(free) return {next:{...shapes,[a]:b}};
   if(pairs.some(p=>crosses(a,b,...p))) return {error:'dial-cross'};
   const sum=l.v[a]+l.v[b];
   if(pairs.filter(([i,j])=>l.v[i]+l.v[j]===sum).length>=(allowedSums(l).get(sum)??0)) return {error:'dial-sum'};

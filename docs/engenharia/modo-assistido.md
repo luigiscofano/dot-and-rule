@@ -1,0 +1,37 @@
+# Modos livre e assistido
+
+Por padrão, o jogador experimenta sem avaliação automática. As regras de
+entrada continuam iguais: não é possível editar pistas impressas, usar duas
+peças na mesma casa ou selecionar uma aresta inexistente. Em uma jogada
+representável, o modo livre não impede um caminho sem saída. **Dica** continua
+sendo uma ação explícita e **Desfazer** e **Refazer** preservam a exploração.
+
+**Modo assistido** avalia o tabuleiro antes de gravar uma jogada. A solução,
+quando encontrada, jamais é mostrada: o jogo só informa se a jogada foi
+rejeitada. O modo é uma preferência local e funciona nos quatro idiomas.
+Ativá-lo não altera partidas anteriores; desfazer, apagar e reiniciar
+continuam possíveis se uma partida aberta no modo livre já não tiver solução.
+Uma posição incompatível também não pode ser reintroduzida pelo Refazer.
+
+## Como a prova funciona
+
+A interface aplica a entrada a um rascunho e consulta os mesmos modelos
+de restrições usados pelos 29 motores, fixando somente as escolhas do
+jogador. Não compara contra uma resposta armazenada e aceita caminhos
+alternativos. Entradas estruturalmente inválidas mantêm o aviso específico do jogo nos dois
+modos. Para as entradas representáveis, o motor retorna uma das três respostas:
+
+- **Possível:** encontrou pelo menos uma continuação válida.
+- **Impossível:** esgotou as alternativas e demonstrou que não há solução.
+- **Não verificado:** a busca atingiu o limite; a jogada não é gravada, com
+  uma mensagem diferente para não apresentar incerteza como prova.
+
+As notas do Tandem são hipóteses e não restringem o gabarito. Em um ajuste
+cíclico (setas do Inflow ou giros do Quarter Turn), pressionar novamente
+experimenta a próxima alternativa, sem registrar a opção rejeitada. Ao
+mudar de casa ou comando, a sequência retoma a posição visível. Toda
+rejeição preserva o tabuleiro, a seleção e o histórico.
+
+Testes: `node --test tests/assist.test.mjs`. Cobrem 290 fases no estado
+inicial, 29 tutoriais resolvidos, alternativas do Inflow, giros cíclicos,
+histórico, persistência e localização.

@@ -38,6 +38,8 @@ L’anglais est la langue initiale ; le portugais brésilien, l’espagnol et le
 
 L’application s’ouvre sur le menu, pas sur un plateau. Choisissez un style ou parcourez tous les jeux, puis sélectionnez un titre. Le bouton Menu revient au catalogue sans effacer la progression. L’ouverture respecte la préférence de réduction des animations.
 
+Le mode libre est le mode par défaut. Activez Mode assisté dans le jeu pour bloquer un coup qui rend le plateau impossible à résoudre, sans révéler la solution. Si la vérification ne permet pas de conclure, le jeu le signale. Indice, Annuler et Rétablir restent des commandes distinctes.
+
 [Mode hors ligne](docs/engenharia/pwa.md)
 
 </details>
