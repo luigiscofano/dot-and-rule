@@ -103,6 +103,17 @@ try {
     await page.goto(process.env.APP_URL ?? 'http://127.0.0.1:8765');
     assert.equal(await page.locator('.catalog button').count(),23);
     assert.equal(await page.locator('.field').count(),0);
+    assert.equal(await page.locator('.catalog button .catalog-icon[aria-hidden="true"]').count(),23);
+    const catalogFits=()=>page.locator('.catalog button').evaluateAll(cards=>cards.every(card=>{
+      const title=card.querySelector('.catalog-title');
+      const icon=card.querySelector('.catalog-icon');
+      const arrow=card.querySelector('.catalog-arrow');
+      return icon.getBoundingClientRect().right<=title.getBoundingClientRect().left
+        && title.getBoundingClientRect().right<=arrow.getBoundingClientRect().left
+        && title.scrollWidth<=title.clientWidth+1;
+    }));
+    assert.ok(await catalogFits(),'Ícone, título e seta cabem em cada cartão');
+
     assert.deepEqual(await page.locator('.catalog-index').allTextContents(),Array.from({length:23},(_,i)=>String(i+1).padStart(2,'0')));
     assert.equal(await page.locator('.home-brand').evaluate(el=>getComputedStyle(el,'::after').borderTopStyle),'double');
     assert.equal(await page.locator('.catalog-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width>760?3:2);
@@ -110,6 +121,7 @@ try {
     await page.locator('.theme-icon--moon').waitFor({state:'visible'});
     await press('theme');
     await page.locator('.theme-icon--sun').waitFor({state:'visible'});
+    assert.ok(await catalogFits(),'O tema escuro mantém os ícones e títulos alinhados');
     await press('theme');
     await page.locator('.theme-icon--moon').waitFor({state:'visible'});
     for (const removed of ['05','09','15','16','18','19']){

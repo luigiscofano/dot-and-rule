@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {catalogNumbers,entranceCopy,gameFromHash,gameMenu,themeIcon,wordmark} from '../src/app/entrance.mjs';
 import {campaignKey,games,getLevel,newSession} from '../src/app/session.mjs';
+import {catalogIcon} from '../src/app/catalog-icons.mjs';
 import {renderBoard} from '../src/app/boards.mjs';
 
 test('menu é a rota padrão e só aceita rotas de jogos do catálogo',()=>{
@@ -39,4 +40,14 @@ test('os tabuleiros não exibem a legenda redundante de alternância',()=>{
     const html=renderBoard(id,level,newSession(level),key=>key,false);
     assert.doesNotMatch(html,/exclusion-guide|exclusion-cycle/,id);
   }
+});
+
+test('cada jogo tem seu pictograma decorativo e os ajustes ficam restritos a Inflow e Margin',()=>{
+  const icons=games.map(({id})=>catalogIcon(id));
+  assert.equal(new Set(icons).size,games.length);
+  for(const icon of icons) assert.match(icon,/^<svg class="catalog-icon".*aria-hidden="true".*focusable="false"/);
+  assert.match(catalogIcon('06'),/<ellipse cx="25" cy="15" rx="1.85" ry="0.94"/);
+  assert.doesNotMatch(catalogIcon('17'),/M4 10v8/);
+  assert.match(catalogIcon('17'),/M9 9v10h10/);
+  assert.equal(catalogIcon('05'),'');
 });

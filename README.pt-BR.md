@@ -40,7 +40,7 @@ O progresso fica no navegador. Em localhost ou HTTPS, use o comando de instalaç
 
 Inglês é o padrão; também há português brasileiro, espanhol e francês. A assinatura e os nomes dos jogos são invariáveis. Os temas claro e escuro têm paletas distintas. A navegação e os rótulos não dependem de um idioma ou de cor.
 
-O app abre no menu, não em um tabuleiro. Escolha um estilo ou veja todos os jogos, depois selecione um título. O botão Menu volta ao catálogo sem perder o progresso. A abertura respeita a preferência por movimento reduzido. A marca completa fica visível por um instante antes de dar lugar ao menu. Os jogos são numerados pela ordem do catálogo, sem renumerar ao filtrar nem alterar os links. No cabeçalho, a lua ativa o modo escuro e o sol ativa o claro, com ícones de traço monocromático.
+O app abre no menu, não em um tabuleiro. Escolha um estilo ou veja todos os jogos, depois selecione um título. O botão Menu volta ao catálogo sem perder o progresso. A abertura respeita a preferência por movimento reduzido. A marca completa fica visível por um instante antes de dar lugar ao menu. Os jogos são numerados pela ordem do catálogo, sem renumerar ao filtrar nem alterar os links. No cabeçalho, a lua ativa o modo escuro e o sol ativa o claro, com ícones de traço monocromático. Cada jogo tem um pictograma ao lado do nome, inspirado na sua mecânica e legível nos dois temas.
 
 O modo livre é o padrão. Ative Modo assistido dentro de qualquer jogo para bloquear uma jogada que torna o tabuleiro impossível de resolver, sem revelar a solução. Se a verificação não for conclusiva, o jogo informa isso. Dica, Desfazer e Refazer continuam separados.
 
