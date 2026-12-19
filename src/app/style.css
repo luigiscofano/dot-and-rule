@@ -233,12 +233,12 @@ header + main > h1 { margin-top:16px; }
 .home-menu .catalog button { display:grid; grid-template-columns:2.1em minmax(0,1fr) 3em; align-items:center; gap:6px; }
 .home-menu .catalog button small:last-child { text-align:right; }
 .home-menu .catalog button:hover { background:var(--wash); }
-.opening { position:fixed; inset:0; z-index:20; display:grid; place-items:center; pointer-events:none; background:var(--paper); animation:opening-paper 740ms ease-out both; }
-.opening .brand { animation:opening-type 740ms ease-out both; }
-.arriving .home-menu { animation:opening-menu 740ms ease-out both; }
-@keyframes opening-paper { 0%,60% { opacity:1; } 100% { opacity:0; } }
-@keyframes opening-type { 0% { opacity:0; transform:translateY(5px); } 27%,64% { opacity:1; transform:translateY(0); } 100% { opacity:0; } }
-@keyframes opening-menu { 0%,55% { opacity:0; } 100% { opacity:1; } }
+.opening { position:fixed; inset:0; z-index:20; display:grid; place-items:center; pointer-events:none; background:var(--paper); animation:opening-paper 1450ms ease-out both; }
+.opening .brand { animation:opening-type 1450ms ease-out both; }
+.arriving .home-menu { animation:opening-menu 1450ms ease-out both; }
+@keyframes opening-paper { 0%,74% { opacity:1; } 100% { opacity:0; } }
+@keyframes opening-type { 0% { opacity:0; transform:translateY(4px); } 22%,78% { opacity:1; transform:translateY(0); } 100% { opacity:0; } }
+@keyframes opening-menu { 0%,72% { opacity:0; } 100% { opacity:1; } }
 @media (min-width:700px) { .home-menu .catalog { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media (prefers-reduced-motion:reduce) { .opening { display:none; } .arriving .home-menu { animation:none; } }
 /* Só o glifo histórico muda; a tipografia e a posição do ponto permanecem. */
@@ -251,6 +251,32 @@ header + main > h1 { margin-top:16px; }
   background:var(--red);
   mask:url("../../assets/ampersand.svg") center / contain no-repeat;
 }
+
+/* Os dois caminhos desenham o gesto; o acabamento usa o contorno original. */
+.opening .heritage-ampersand { position:relative; mask:none; background:none; }
+.opening-strokes,.opening-ink { display:block; position:absolute; inset:0; width:100%; height:100%; }
+.opening-ink {
+  background:var(--red);
+  mask:url("../../assets/ampersand.svg") center / contain no-repeat;
+  animation:opening-ink 1450ms linear both;
+}
+.opening-strokes {
+  overflow:visible;
+  fill:none;
+  stroke:var(--red);
+  stroke-width:1.04;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  animation:opening-traces 1450ms linear both;
+}
+.opening-strokes path {
+  stroke-dasharray:100 100;
+  animation:opening-draw 760ms 120ms cubic-bezier(.35,.1,.25,1) both;
+}
+.opening-strokes path + path { animation-duration:680ms; animation-delay:225ms; }
+@keyframes opening-draw { from { stroke-dashoffset:100; } to { stroke-dashoffset:0; } }
+@keyframes opening-ink { 0%,56% { opacity:0; } 69%,100% { opacity:1; } }
+@keyframes opening-traces { 0%,58% { opacity:1; } 72%,100% { opacity:0; } }
 
 /* O estado também é comunicado pelo marcador e por aria-pressed. */
 .modes [data-action=assist] { display:inline-flex; gap:6px; align-items:center; text-decoration:none; }

@@ -8,8 +8,14 @@ const shellLabels = {
 };
 export const entranceCopy=(key,lang)=>shellLabels[key]?.[lang];
 
-export function wordmark() {
-  return '<span class="brand" role="img" aria-label="Dot and Rule."><span aria-hidden="true">Dot <i class="heritage-ampersand">&amp;</i> Rule</span></span>';
+const inkStrokes = `<svg class="opening-strokes" viewBox="-0.94 -14.97 15.67 18.93" aria-hidden="true">
+  <path pathLength="100" d="M-.12 2.95C-.8 1.2.5-.15 2.1-1.6L10.9-8.7C13.3-10.55 14.02-12.42 13.47-14.2"/>
+  <path pathLength="100" d="M2.8-3.2C2.1-6.4 4.7-10.4 8-10.4C10.6-10.4 11.5-8.45 8.47-7.1L3.1-3C2.3-.8 4.2.05 6.45-.05C8.77-.05 10.95-1.78 10.9-4.77"/>
+</svg>`;
+
+export function wordmark(animated=false) {
+  const glyph=animated?`<span class="opening-ink"></span>${inkStrokes}`:'&amp;';
+  return `<span class="brand" role="img" aria-label="Dot and Rule."><span aria-hidden="true">Dot <i class="heritage-ampersand">${glyph}</i> Rule</span></span>`;
 }
 
 export function gameFromHash(hash) {
@@ -39,7 +45,7 @@ export function showOpening(root) {
   const opening=document.createElement('div');
   opening.className='opening';
   opening.setAttribute('aria-hidden','true');
-  opening.innerHTML=wordmark();
+  opening.innerHTML=wordmark(true);
   let timer;
   const finish=()=>{
     clearTimeout(timer);
@@ -52,5 +58,5 @@ export function showOpening(root) {
   opening.addEventListener('animationend',event=>{if(event.target===opening)finish();});
   root.classList.add('arriving');
   document.body.append(opening);
-  timer=setTimeout(finish,850);
+  timer=setTimeout(finish,1570);
 }
