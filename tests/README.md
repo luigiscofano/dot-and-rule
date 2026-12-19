@@ -3,3 +3,17 @@
 [Project home](../README.md) · [Engineering evidence](../docs/engenharia/README.md)
 
 Use Node.js 22 or later. Run `node --test tests/logic.test.mjs` for the independent rule checks and the reproducible seeded batches. Reference compatibility tests stay with the archived preview and check its original interactions; they are not substitutes for a solver or browser test.
+
+<details>
+<summary>Fluxos da aplicação</summary>
+
+- `node --test tests/*.test.mjs`: ações, vitória, desfazer/refazer, anotações,
+  retomada, geração por semente e chaves de dicas nos quatro idiomas.
+- `tests/browser.mjs`: navega com Chromium em 320×640, 390×844, 844×390 e
+  1440×900, exercitando toque ou teclado, salvamento e estado da interface.
+  Instale `npm install --no-save --package-lock=false playwright@1.55.1` e
+  `npx playwright install chromium`, inicie o servidor do README e execute
+  `node tests/browser.mjs`. Navegador emulado não substitui aparelhos reais
+  nem auditoria de acessibilidade.
+
+</details>

@@ -1,0 +1,34 @@
+# Aplicação web e estado da partida
+
+[Voltar à raiz](../../README.md) · [Matriz dos 29 jogos](../../docs/engenharia/matriz.csv) · [Testes](../../tests/README.md)
+
+<details>
+<summary>Como executar e o que esta etapa cobre</summary>
+
+Na raiz, execute `python3 -m http.server 8765 --bind 127.0.0.1` e abra
+`http://127.0.0.1:8765/`. O navegador carrega módulos ES sem dependências de produção.
+A interface inicial cobre apenas Inflow, Tandem e Split Vote. O catálogo mostra apenas
+jogos disponíveis e preserva a numeração original; o arquivo de referência não é
+carregado por essa aplicação. A fonte continua no formato de módulos ES para reutilizar
+os motores deste repositório sem empacotar ou importar as funções de revelação da prévia.
+
+</details>
+
+<details>
+<summary>Estado local, eventos e renderização</summary>
+
+- `session.mjs` liga as ações ao modelo e ao validador de cada jogo. O histórico e o rascunho de cada posição são isolados por jogo/fase; no aleatório, dificuldade e semente fazem parte do identificador.
+- `boards.mjs` exibe células, nós, conexões e pistas dos motores. As pistas estáticas são identificadas; as setas ficam sobre as arestas. A opção de riscar em Tandem é uma hipótese, não uma regra do solucionador.
+- `strings.mjs` mantém os quatro textos de cada chave. Nome, semente, tabuleiro e fase não mudam com o idioma.
+- `main.mjs` orquestra foco, menus, mensagens, regras, seletores de fases e tema. O formato de armazenamento tem versão 1 e usa uma chave exclusiva; não é um formato de exportação ou sincronização.
+- `style.css` usa as cores do prompt mestre e ajusta a área do tabuleiro à largura útil, sem carregar código da prévia.
+- Nenhuma dica lê um gabarito e mudar de tela não modifica o tabuleiro. Reiniciar limpa apenas a partida aberta, sem apagar conclusões anteriores.
+
+</details>
+
+<details>
+<summary>Limites e evidência</summary>
+
+Os mapas ainda são candidatos à calibração. A redação da interface existe nos quatro idiomas; tutoriais, documentação de jogo e experiência instalável ainda não existem nesta etapa. Verifique teclado, toque, contraste e legibilidade antes de aprovar a interface como final.
+
+</details>

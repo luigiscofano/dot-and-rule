@@ -1,0 +1,158 @@
+import { campaign } from './campaign.mjs';
+import { checkInflow, flowChannels, inflowHint } from '../logic/inflow.mjs';
+import { tandemDomains, tandemHint, tandemVictory } from '../logic/tandem.mjs';
+import { splitVoteHint, splitVoteVictory } from '../logic/split-vote.mjs';
+import { generateInflow, generateTandem, generateSplitVote } from '../logic/generate.mjs';
+import { orthogonal } from '../logic/search.mjs';
+
+export const games = [
+  { id: '06', title: 'Inflow', group: 'lines', generate: generateInflow },
+  { id: '28', title: 'Tandem', group: 'position', generate: generateTandem },
+  { id: '29', title: 'Split Vote', group: 'patterns', generate: generateSplitVote },
+];
+export const difficulties = ['easy', 'medium', 'hard'];
+export const languages = ['en', 'pt-BR', 'es', 'fr'];
+const key = 'dot-and-rule.save.v1';
+export const gameFor = id => games.find(game => game.id === id);
+export const campaignKey = (id, n) => id + ':' + n;
+
+const defaults = () => ({
+  version: 1,
+  lang: 'en', theme: 'auto', active: '28:1',
+  sessions: {}, completed: {}, lastCampaign: { '06': 1, '28': 1, '29': 1 },
+});
+export function readSave(storage) {
+  try {
+    const raw = JSON.parse(storage.getItem(key));
+    if (raw?.version !== 1) return defaults();
+    const save = defaults();
+    if (languages.includes(raw.lang)) save.lang = raw.lang;
+    if (['light', 'dark', 'auto'].includes(raw.theme)) save.theme = raw.theme;
+    const validKey = k => /^(06|28|29):([1-9]|10|(?:easy|medium|hard):\d{1,10})$/.test(k);
+    for (const [k, s] of Object.entries(raw.sessions ?? {})) {
+      if (!validKey(k) || !s?.board || !Array.isArray(s.board.links) ||
+          !Array.isArray(s.board.dots) || !Array.isArray(s.board.notes) ||
+          !s.board.shapes || !Array.isArray(s.undo) || !Array.isArray(s.redo)) continue;
+      save.sessions[k] = s;
+      if (raw.completed?.[k] === true) save.completed[k] = true;
+    }
+    if (typeof raw.active === 'string' && validKey(raw.active)) save.active = raw.active;
+    for (const id of games.map(g => g.id)) {
+      const n = raw.lastCampaign?.[id];
+      if (Number.isInteger(n) && n >= 1 && n <= 10) save.lastCampaign[id] = n;
+    }
+    return save;
+  } catch { return defaults(); }
+}
+export function writeSave(storage, save) {
+  try { storage.setItem(key, JSON.stringify(save)); return true; }
+  catch { return false; }
+}
+
+export function getLevel(k) {
+  const [id, value, seed] = k.split(':');
+  return seed === undefined
+    ? campaign.find(item => item.id === id).levels[Number(value) - 1].data
+    : gameFor(id).generate(Number(seed), value).level;
+}
+export function newSession(level) {
+  return {
+    board: { links: Array(level.w * (level.h ?? level.w)).fill(-1), dots: [], notes: [], shapes: {} },
+    tool: 'place', selected: null, undo: [], redo: [],
+  };
+}
+
+function commit(s, patch) {
+  if (Object.entries(patch).every(([k, v]) => JSON.stringify(s.board[k]) === JSON.stringify(v))) return;
+  // O histórico armazena só a jogada, sem reverter idioma, fase ou outras partidas.
+  s.undo.push(s.board);
+  s.board = { ...s.board, ...patch };
+  s.redo = [];
+}
+export function undo(s) {
+  if (s.selected !== null) { s.selected = null; return; }
+  if (!s.undo.length) return;
+  s.redo.push(s.board);
+  s.board = s.undo.pop();
+}
+export function redo(s) {
+  if (!s.redo.length) return;
+  s.undo.push(s.board);
+  s.board = s.redo.pop();
+  s.selected = null;
+}
+
+export function tandemPairs(level, dots) {
+  const placed = [...level.g, ...dots];
+  return [...new Set(level.z)].flatMap(region => {
+    const pair = placed.filter(i => level.z[i] === region);
+    return pair.length === 2 && orthogonal(...pair, level.w) ? [pair] : [];
+  });
+}
+export function tandemBlocked(level, dots) {
+  const placed = [...level.g, ...dots];
+  const possible = new Set(tandemDomains(level, dots).flatMap(pairs => pairs.filter(pair =>
+    !pair.some(a => placed.some(b => level.z[a] !== level.z[b] && orthogonal(a, b, level.w)))).flat()));
+  return level.z.map((_, i) => i).filter(i => !placed.includes(i) && !possible.has(i));
+}
+
+export function chooseCell(id, level, s, i) {
+  if (!Number.isInteger(i) || i < 0 || i >= level.w * (level.h ?? level.w)) return null;
+  if (id === '06') {
+    if (i === level.root && !(s.tool === 'link' && s.selected !== null)) return null;
+    const graph = flowChannels(level);
+    if (s.tool === 'link') {
+      if (s.selected === i) { s.selected = null; return null; }
+      if (s.selected === null) { s.selected = i; return null; }
+      if (!graph[s.selected].includes(i)) return 'flow-channel-conflict';
+      const links = s.board.links.slice();
+      links[s.selected] = i;
+      s.selected = null;
+      commit(s, { links });
+    } else {
+      const links = s.board.links.slice();
+      const choices = [...graph[i], -1];
+      links[i] = s.tool === 'erase' ? -1 : choices[(choices.indexOf(links[i]) + 1) % choices.length];
+      commit(s, { links });
+      if (s.tool === 'erase') return null;
+    }
+    const reason = checkInflow(level, s.board.links).reason;
+    return reason === 'flow-pending' ? null : reason;
+  }
+  if (id === '28') {
+    const { dots, notes } = s.board;
+    if (level.g.includes(i)) return null;
+    if (s.tool === 'cross') {
+      if (!dots.includes(i)) commit(s, { notes: notes.includes(i) ? notes.filter(x => x !== i) : [...notes, i] });
+      return null;
+    }
+    if (dots.includes(i)) { commit(s, { dots: dots.filter(x => x !== i) }); return null; }
+    if (tandemBlocked(level, dots).includes(i)) return 'tandem-border-conflict';
+    commit(s, { dots: [...dots, i], notes: notes.filter(x => x !== i) });
+    return null;
+  }
+  if (!Object.hasOwn(level.givens, i)) s.selected = s.selected === i ? null : i;
+  return null;
+}
+
+export function chooseShape(level, s, shape) {
+  if (s.selected === null || ![0, 1, null].includes(shape)) return null;
+  const shapes = { ...s.board.shapes };
+  if (shape === null) delete shapes[s.selected];
+  else shapes[s.selected] = shape;
+  commit(s, { shapes });
+  s.selected = null;
+  const reason = splitVoteHint(level, shapes);
+  return reason === 'split-count-conflict' ? reason : null;
+}
+
+export function hint(id, level, s) {
+  if (id === '06') return inflowHint(level, s.board.links);
+  if (id === '28') return tandemHint(level, s.board.dots);
+  return splitVoteHint(level, s.board.shapes);
+}
+export function won(id, level, s) {
+  if (id === '06') return checkInflow(level, s.board.links).valid;
+  if (id === '28') return tandemVictory(level, s.board.dots);
+  return splitVoteVictory(level, s.board.shapes);
+}

@@ -1,0 +1,120 @@
+import {
+  games, gameFor, campaignKey, readSave, writeSave, getLevel, newSession,
+  chooseCell, chooseShape, undo, redo, hint, won, languages, difficulties,
+} from './session.mjs';
+import { checkInflow } from '../logic/inflow.mjs';
+import { renderBoard } from './boards.mjs';
+import { copy } from './strings.mjs';
+
+const storage = { getItem: k => window.localStorage.getItem(k), setItem: (k,v) => window.localStorage.setItem(k,v) };
+const save = readSave(storage);
+const root = document.querySelector('#app');
+const t = k => copy[k]?.[languages.indexOf(save.lang)] ?? '';
+const groups = ['position','lines','patterns'];
+let menu = false, randomOpen = false, randomDifficulty = difficulties[0], message = null;
+let loadedKey, level;
+const id = () => save.active.split(':')[0];
+function gameState() {
+  if (loadedKey !== save.active) {
+    try { level = getLevel(save.active); }
+    catch {
+      save.active = campaignKey(id(),save.lastCampaign[id()]);
+      level = getLevel(save.active);
+    }
+    loadedKey = save.active;
+  }
+  return save.sessions[loadedKey] ??= newSession(level);
+}
+const action = (id, label, opts = {}) =>
+  `<button type="button" data-action="${id}" ${opts.className ? `class="${opts.className}"` : ''} ${opts.label ? `aria-label="${opts.label}"` : ''} ${opts.off ? 'disabled' : ''} ${opts.attrs ?? ''}>${label}</button>`;
+const go = k => { save.active = k; message = null; randomOpen = false; menu = false; };
+function goGame(otherId) { go(campaignKey(otherId,save.lastCampaign[otherId])); }
+function newRandom(difficulty) {
+  // A semente fica no identificador; gerar e reiniciar usam exatamente o mesmo mapa.
+  const seed = crypto.getRandomValues(new Uint32Array(1))[0];
+  const k = id() + ':' + difficulty + ':' + seed;
+  try {
+    level = getLevel(k);
+    go(k);
+    loadedKey = k;
+  } catch { message = ['review','cannotGenerate']; }
+}
+function render() {
+  const s = gameState(), game = gameFor(id()), done = won(id(),level,s);
+  const [,value,seed] = save.active.split(':');
+  const random = seed !== undefined;
+  if (done) save.completed[save.active] = true;
+  document.documentElement.lang = save.lang;
+  document.documentElement.dataset.theme = save.theme;
+  const stored = writeSave(storage,save);
+  const picker = `<label class="picker"><span aria-hidden="true">${['EN','PT','ES','FR'][languages.indexOf(save.lang)]} ﹀</span><select aria-label="${t('language')}" id="language">${['English','Português (Brasil)','Español','Français'].map((x,i)=>`<option value="${languages[i]}"${save.lang === languages[i] ? ' selected' : ''}>${x}</option>`).join('')}</select></label>`;
+  const mast = `<header><div aria-label="Dot and Rule." class="brand">Dot <i>&amp;</i> Rule</div><div class="utilities">${action('menu',menu?t('close')+' ×':games.length+' '+t('games'),{attrs:`aria-expanded="${menu}"`})}${picker}${action('theme',(save.theme==='dark'||(save.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))?'☀':'☾',{label:t('theme')})}</div></header>`;
+  if (menu) {
+    root.innerHTML = mast + `<main><h1>${t('games')}</h1><div class="catalog">${groups.map(g=>`<section><h2>${t(g)}</h2>${games.filter(k=>k.group===g).map(k=>action('g'+k.id,`<small>${k.id}</small> ${k.title} <small>${Array.from({length:10},(_,i)=>save.completed[campaignKey(k.id,i+1)]).filter(Boolean).length}/10</small>`,{attrs:k.id===game.id?'aria-current="true"':''})).join('')}</section>`).join('')}</div></main>`;
+    return;
+  }
+  const tabs = `<nav class="tabs">${groups.map(g=>action('g'+games.find(k=>k.group===g).id,t(g),{attrs:`aria-pressed="${g===game.group}"`})).join('')}</nav>`;
+  const levels = `<div class="levels">${Array.from({length:10},(_,idx)=>{
+    const n=idx+1, current=!random && Number(value)===n, completed=save.completed[campaignKey(id(),n)];
+    return action('l'+n,completed ? n+' ✓' : n,{label:t('level')+' '+n+(completed?' · '+t('verified'):''),attrs:`aria-pressed="${current}"`});
+  }).join('')}</div>`;
+  const randomForm = !randomOpen ? '' : `<div class="random"><label for="difficulty">${t('difficulty')}</label><select id="difficulty">${difficulties.map(d=>`<option value="${d}" ${d===randomDifficulty?'selected':''}>${t(d)}</option>`).join('')}</select>${action('generate',t('generate'))}</div>`;
+  const intro = `<section class="intro"><div class="eyebrow">${game.id} / 29 · ${random ? `${t(value)} · ${t('seed')} ${seed}` : t('level')+' '+value}</div>${levels}<div class="title"><h1 tabindex="-1">${game.title}</h1><div>${action('prev','←',{label:t('previous')})}${action('next','→',{label:t('next')})}</div></div><p>${t('rule-'+id())}</p><div class="modes">${action('random',t('random'),{attrs:`aria-expanded="${randomOpen}"`})}${random?action('campaign',t('campaign')):''}</div>${randomForm}</section>`;
+  const [notice,detail] = message ?? (done ? ['verified','success'] : ['turn','guide-'+id()]);
+  const note = `<aside class="notice ${notice==='review'?'warning':''}" role="status"><b>${t(notice)}</b>${t(detail)}</aside>`;
+  const primary = done ? random ? ['again','randomAgain'] : Number(value)===10 ? ['next','next'] : ['advance','nextLevel'] : ['hint','hint'];
+  const controls = `<footer><div class="actions">${action('undo','↶ '+t('undo'),{off:!s.undo.length && s.selected===null})}${id()==='06'?action('redo','↷ '+t('redo'),{off:!s.redo.length}):''}${action('restart',t('restart'))}</div>${action(primary[0],t(primary[1]),{className:'primary'})}</footer>`;
+  root.innerHTML = mast+tabs+`<main><div class="layout">${intro}<div class="field" role="group" aria-label="${game.title}">${renderBoard(id(),level,s,t,done)}</div>${note}</div>${controls}${!stored?`<p role="status">${t('saveError')}</p>`:''}</main>`;
+}
+root.addEventListener('click',event=>{
+  const pressed = event.target.closest('button[data-action]');
+  if (!pressed) return;
+  const a = pressed.dataset.action, s = gameState(), game = id();
+  const index = games.findIndex(g=>g.id===game);
+  message = null;
+  if (a==='menu') menu = !menu;
+  else if (a==='theme') {
+    const dark = save.theme === 'auto' ? matchMedia('(prefers-color-scheme: dark)').matches : save.theme === 'dark';
+    save.theme = dark ? 'light' : 'dark';
+  } else if (a==='prev' || a==='next') goGame(games[(index+(a==='prev'?-1:1)+games.length)%games.length].id);
+  else if (/^g\d+$/.test(a)) goGame(a.slice(1));
+  else if (/^l\d+$/.test(a) || a==='advance') {
+    const n = a==='advance' ? Number(save.active.split(':')[1])+1 : Number(a.slice(1));
+    save.lastCampaign[game] = n;
+    go(campaignKey(game,n));
+  } else if (a==='random') randomOpen = !randomOpen;
+  else if (a==='campaign') goGame(game);
+  else if (a==='generate' || a==='again') newRandom(a==='generate' ? randomDifficulty : save.active.split(':')[1]);
+  else if (a==='undo' || a==='redo') (a==='undo' ? undo : redo)(s);
+  else if (a==='restart') {
+    if ((!s.undo.length && s.selected===null) || window.confirm(t('resetAsk'))) save.sessions[save.active]=newSession(level);
+  } else if (a==='hint') message = ['reasoning',hint(game,level,s)];
+  else if (a==='tool-check') {
+    const report = checkInflow(level,s.board.links);
+    if (!report.valid) message=['review',report.reason];
+  } else if (a.startsWith('tool-')) {
+    const selected=a.slice(5);
+    if (game==='29') {
+      const reason=chooseShape(level,s,selected==='dot'?0:selected==='triangle'?1:null);
+      if (reason) message=['review',reason];
+    } else { s.selected=null; s.tool=selected; }
+  } else if (/^c\d+$/.test(a)) {
+    const reason = chooseCell(game,level,s,Number(a.slice(1)));
+    if (reason) message=['review',reason];
+  }
+  render();
+  if (event.detail===0) {
+    const destination = a==='menu' && menu ? root.querySelector('.catalog button') :
+      [...root.querySelectorAll('button[data-action]:not(:disabled)')].find(b=>b.dataset.action===a);
+    (destination ?? root.querySelector('h1'))?.focus({preventScroll:true});
+  }
+});
+root.addEventListener('change',e=>{
+  if (e.target.id==='language' && languages.includes(e.target.value)) {
+    save.lang=e.target.value;
+    render();
+    root.querySelector('#language').focus({preventScroll:true});
+  }
+  if (e.target.id==='difficulty' && difficulties.includes(e.target.value)) randomDifficulty=e.target.value;
+});
+render();
