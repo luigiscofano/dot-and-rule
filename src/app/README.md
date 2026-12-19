@@ -44,3 +44,8 @@ A entrada `install.mjs` integra o manifesto e o atualizador offline. O
 de instalação e atualização não resetam sessões nem alteram o tabuleiro.
 
 [Auxílio animado e exemplos independentes](../../docs/engenharia/tutoriais.md).
+
+As revisões nos tabuleiros de desenvolvimento invalidam somente o
+rascunho incompatível da fase revisada; as demais fases continuam
+retomáveis. A revisão está nos metadados da campanha, não na lógica
+das regras nem no identificador de uma partida aleatória.

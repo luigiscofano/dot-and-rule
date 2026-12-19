@@ -1,6 +1,6 @@
 import { installation } from './install.mjs';
 import {
-  games, gameFor, campaignKey, readSave, writeSave, getLevel, newSession,
+  games, gameFor, campaignKey, campaignRevision, readSave, writeSave, getLevel, newSession,
   chooseCell, chooseShape, undo, redo, hint, won, languages, difficulties,
 } from './session.mjs';
 import { checkInflow } from '../logic/inflow.mjs';
@@ -45,7 +45,7 @@ function gameState() {
     }
     loadedKey = save.active;
   }
-  return save.sessions[loadedKey] ??= newSession(level);
+  return save.sessions[loadedKey] ??= {...newSession(level),campaignRevision:campaignRevision(loadedKey)};
 }
 const action = (id, label, opts = {}) =>
   `<button type="button" data-action="${id}" ${opts.className ? `class="${opts.className}"` : ''} ${opts.label ? `aria-label="${opts.label}"` : ''} ${opts.off ? 'disabled' : ''} ${opts.attrs ?? ''}>${label}</button>`;
@@ -125,7 +125,7 @@ root.addEventListener('click',event=>{
   else if (a==='generate' || a==='again') newRandom(a==='generate' ? randomDifficulty : save.active.split(':')[1]);
   else if (a==='undo' || a==='redo') (a==='undo' ? undo : redo)(s);
   else if (a==='restart') {
-    if ((!s.undo.length && s.selected===null) || window.confirm(t('resetAsk'))) save.sessions[save.active]=newSession(level);
+    if ((!s.undo.length && s.selected===null) || window.confirm(t('resetAsk'))) save.sessions[save.active]={...newSession(level),campaignRevision:campaignRevision(save.active)};
   } else if (a==='hint') message = ['reasoning',hint(game,level,s)];
   else if (game==='10' && a==='align-prints') s.aligned=!s.aligned;
   else if (game==='10' && /^print-zoom-[0-3]$/.test(a)) { const j=Number(a.at(-1));s.printZoom=s.printZoom===j?null:j; }

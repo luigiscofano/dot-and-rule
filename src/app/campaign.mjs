@@ -17,21 +17,21 @@ export const campaign = [
       },
       {
         "number": 2,
-        "seed": 4211,
+        "seed": 10278608,
         "difficulty": "easy",
+        "revision": 2,
         "evidence": {
-          "count": 5,
+          "count": 4,
           "diagonal": false
         },
         "data": {
           "w": 4,
-          "axis": "v",
+          "axis": "h",
           "g": [
-            3,
-            6,
-            7,
+            2,
             10,
-            14
+            11,
+            13
           ]
         }
       },
@@ -52,21 +52,22 @@ export const campaign = [
       },
       {
         "number": 4,
-        "seed": 31726,
+        "seed": 136623684,
         "difficulty": "easy",
+        "revision": 2,
         "evidence": {
           "count": 5,
           "diagonal": false
         },
         "data": {
           "w": 4,
-          "axis": "v",
+          "axis": "h",
           "g": [
+            0,
             1,
-            3,
-            4,
-            13,
-            15
+            5,
+            8,
+            14
           ]
         }
       },
@@ -89,26 +90,26 @@ export const campaign = [
       },
       {
         "number": 6,
-        "seed": 245106,
+        "seed": 23618368,
         "difficulty": "medium",
+        "revision": 2,
         "evidence": {
-          "count": 10,
-          "diagonal": true
+          "count": 9,
+          "diagonal": false
         },
         "data": {
           "w": 6,
-          "axis": "a",
+          "axis": "h",
           "g": [
-            2,
             3,
-            11,
-            14,
+            4,
             16,
-            18,
-            19,
-            22,
-            27,
-            33
+            21,
+            25,
+            26,
+            30,
+            32,
+            35
           ]
         }
       },
@@ -137,23 +138,30 @@ export const campaign = [
         "number": 8,
         "seed": 944211,
         "difficulty": "medium",
+        "revision": 2,
+        "options": {
+          "width": 7,
+          "count": 11
+        },
         "evidence": {
-          "count": 9,
+          "count": 11,
           "diagonal": true
         },
         "data": {
-          "w": 6,
+          "w": 7,
           "axis": "a",
           "g": [
+            1,
             2,
             8,
-            12,
-            16,
+            13,
+            17,
+            26,
             27,
-            29,
             31,
-            32,
-            34
+            39,
+            45,
+            46
           ]
         }
       },
@@ -241,32 +249,29 @@ export const campaign = [
       },
       {
         "number": 2,
-        "seed": 9751,
+        "seed": 82157945,
         "difficulty": "easy",
+        "revision": 2,
         "evidence": {
-          "overlap": 4,
+          "overlap": 2,
           "unique": 6
         },
         "data": {
           "w": 4,
           "v": [
             [
-              0,
               4,
-              5,
               7,
+              9,
               11,
-              13,
               14
             ],
             [
+              0,
               3,
               4,
-              5,
-              6,
-              7,
-              11,
-              15
+              12,
+              14
             ]
           ]
         }
@@ -3085,8 +3090,9 @@ export const campaign = [
       },
       {
         "number": 2,
-        "seed": 875,
+        "seed": 1198683319,
         "difficulty": "easy",
+        "revision": 2,
         "evidence": {
           "width": 3,
           "clues": 4,
@@ -3096,28 +3102,22 @@ export const campaign = [
           "w": 3,
           "prints": [
             [
-              0,
-              1,
-              3,
-              4,
-              7
+              2,
+              3
             ],
             [
               1,
-              3,
-              4,
-              5,
-              7
+              2,
+              7,
+              8
             ],
             [
-              1,
-              4,
+              3,
               5
             ],
             [
-              3,
-              5,
-              7
+              0,
+              1
             ]
           ]
         }
@@ -3157,8 +3157,9 @@ export const campaign = [
       },
       {
         "number": 4,
-        "seed": 3127,
+        "seed": 389208276,
         "difficulty": "easy",
+        "revision": 2,
         "evidence": {
           "width": 3,
           "clues": 4,
@@ -3169,23 +3170,31 @@ export const campaign = [
           "prints": [
             [
               1,
-              3
-            ],
-            [
-              1,
               2,
-              3,
-              5
+              4,
+              5,
+              6
             ],
             [
               0,
+              1,
+              4,
               5,
+              7
+            ],
+            [
+              2,
+              3,
+              4,
               7,
               8
             ],
             [
+              1,
               3,
-              6
+              4,
+              5,
+              8
             ]
           ]
         }
@@ -3365,53 +3374,79 @@ export const campaign = [
         "number": 8,
         "seed": 218277,
         "difficulty": "medium",
+        "revision": 2,
+        "options": {
+          "width": 6
+        },
         "evidence": {
-          "width": 5,
+          "width": 6,
           "clues": 4,
           "unique": true
         },
         "data": {
-          "w": 5,
+          "w": 6,
           "prints": [
             [
               0,
-              1,
-              2,
-              7,
-              8,
-              11,
-              18,
-              19,
-              23
-            ],
-            [
               4,
-              7,
-              9,
-              13,
-              14,
-              15,
-              16
-            ],
-            [
-              1,
+              5,
               6,
-              13,
-              16,
-              17,
-              22,
-              24
-            ],
-            [
-              6,
-              8,
               9,
-              10,
               11,
-              14,
+              13,
               15,
+              18,
+              26,
+              32,
+              35
+            ],
+            [
+              2,
+              3,
+              4,
+              5,
+              9,
+              12,
+              13,
               17,
-              20
+              21,
+              22,
+              29,
+              30,
+              34,
+              35
+            ],
+            [
+              0,
+              3,
+              9,
+              14,
+              17,
+              20,
+              22,
+              24,
+              26,
+              29,
+              30,
+              31,
+              33,
+              35
+            ],
+            [
+              0,
+              1,
+              5,
+              6,
+              13,
+              14,
+              18,
+              22,
+              23,
+              26,
+              28,
+              30,
+              31,
+              33
             ]
           ]
         }

@@ -52,6 +52,12 @@ const key = 'dot-and-rule.save.v1';
 export const gameFor = id => games.find(game => game.id === id);
 export const campaignKey = (id, n) => id + ':' + n;
 
+export function campaignRevision(k) {
+  const [id,n,seed]=k.split(':');
+  if(seed!==undefined) return 1;
+  return campaign.find(game=>game.id===id)?.levels[Number(n)-1]?.revision??1;
+}
+
 const defaults = () => ({
   version: 1,
   lang: 'en', theme: 'auto', active: '28:1',
@@ -70,6 +76,8 @@ export function readSave(storage) {
       if (!validKey(k) || !s?.board || !Array.isArray(s.board.links) ||
           !Array.isArray(s.board.dots) || !Array.isArray(s.board.notes) ||
           !s.board.shapes || !Array.isArray(s.undo) || !Array.isArray(s.redo)) continue;
+      // Fases de desenvolvimento substituídas não podem carregar jogadas de outra grade.
+      if ((s.campaignRevision??1) !== campaignRevision(k)) continue;
       save.sessions[k] = s;
       if (raw.completed?.[k] === true) save.completed[k] = true;
     }
