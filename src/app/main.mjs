@@ -6,11 +6,15 @@ import {
 import { checkInflow } from '../logic/inflow.mjs';
 import { renderBoard } from './boards.mjs';
 import { copy } from './strings.mjs';
+import {technique,tutorialCopy} from './tutorial-copy.mjs';
+import {tutorials} from './tutorial-data.mjs';
+import {makeTutorialFrames} from './tutorial-frames.mjs';
+import {openTutorial} from './tutorial-dialog.mjs';
 
 const storage = { getItem: k => window.localStorage.getItem(k), setItem: (k,v) => window.localStorage.setItem(k,v) };
 const save = readSave(storage);
 const root = document.querySelector('#app');
-const t = k => copy[k]?.[languages.indexOf(save.lang)] ?? '';
+const t = k => (copy[k]??tutorialCopy[k])?.[languages.indexOf(save.lang)] ?? '';
 const panel=document.querySelector('#install-panel');
 const appInstall=installation(renderInstall);
 function renderInstall(state=appInstall.state){
@@ -78,7 +82,7 @@ function render() {
     return action('l'+n,completed ? n+' ✓' : n,{label:t('level')+' '+n+(completed?' · '+t('verified'):''),attrs:`aria-pressed="${current}"`});
   }).join('')}</div>`;
   const randomForm = !randomOpen ? '' : `<div class="random"><label for="difficulty">${t('difficulty')}</label><select id="difficulty">${difficulties.map(d=>`<option value="${d}" ${d===randomDifficulty?'selected':''}>${t(d)}</option>`).join('')}</select>${action('generate',t('generate'))}</div>`;
-  const intro = `<section class="intro"><div class="eyebrow">${game.id} / 29 · ${random ? `${t(value)} · ${t('seed')} ${seed}` : t('level')+' '+value}</div>${levels}<div class="title"><h1 tabindex="-1">${game.title}</h1><div>${action('prev','←',{label:t('previous')})}${action('next','→',{label:t('next')})}</div></div><p>${t('rule-'+id())}</p><div class="modes">${action('random',t('random'),{attrs:`aria-expanded="${randomOpen}"`})}${random?action('campaign',t('campaign')):''}</div>${randomForm}</section>`;
+  const intro = `<section class="intro"><div class="eyebrow">${game.id} / 29 · ${random ? `${t(value)} · ${t('seed')} ${seed}` : t('level')+' '+value}</div>${levels}<div class="title"><h1 tabindex="-1">${game.title}</h1><div>${action('prev','←',{label:t('previous')})}${action('next','→',{label:t('next')})}</div></div><p>${t('rule-'+id())}</p><div class="modes">${action('tutorial',t('tutorial'),{attrs:'aria-haspopup="dialog"'})}${action('random',t('random'),{attrs:`aria-expanded="${randomOpen}"`})}${random?action('campaign',t('campaign')):''}</div>${randomForm}</section>`;
   const [notice,detail] = message ?? (done ? ['verified','success'] : ['turn','guide-'+id()]);
   const note = `<aside class="notice ${notice==='review'?'warning':''}" role="status"><b>${t(notice)}</b>${t(detail)}</aside>`;
   const primary = done ? random ? ['again','randomAgain'] : Number(value)===10 ? ['next','next'] : ['advance','nextLevel'] : ['hint','hint'];
@@ -89,6 +93,19 @@ root.addEventListener('click',event=>{
   const pressed = event.target.closest('button[data-action]');
   if (!pressed) return;
   const a = pressed.dataset.action, s = gameState(), game = id();
+  if(a==='tutorial'){
+    const {level:example,steps}=tutorials[game];
+    const frames=makeTutorialFrames(game,example,steps);
+    const captions=[t('tutorial-start'),...steps.map(({moves},i)=>{
+      const motion=moves[0][0]==='align'?'align':moves.some(([kind])=>kind==='shape')?'place':
+        ['06','13','20','22','24'].includes(game)?'link':['05','11','18','23'].includes(game)?'move':
+        ({'12':'pulse','14':'turn','26':'track'}[game]??'mark');
+      return t('tutorial-'+motion)+(frames[i+1].complete?' '+t('tutorial-done'):'');
+    })];
+    openTutorial({id:game,title:gameFor(game).title,level:example,frames,captions,
+      notes:[t('rule-'+game),t('guide-'+game),technique[game][languages.indexOf(save.lang)]],t,opener:pressed});
+    return;
+  }
   const priorSelection = s.selected;
   const index = games.findIndex(g=>g.id===game);
   message = null;

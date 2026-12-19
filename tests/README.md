@@ -45,3 +45,8 @@ dos pulsos, cruzamentos e multiplicidade de somas no motor de Dial.
 `pwa.test.mjs` verifica dimensões, caminho-base e módulos do cache.
 `pwa-browser.mjs` testa recarga offline e atualização explícita, preservando
 a identificação do tabuleiro aleatório e o idioma selecionado.
+
+`tutorial-frames.test.mjs` reproduz 29 exemplos até a primeira vitória,
+confere que nenhum é uma fase oficial candidata e renderiza cada etapa nos
+quatro idiomas. `tutorial-browser.mjs` abre os 29 tutoriais em desktop e
+celular emulado e testa o isolamento do save, retorno de foco e pausa.

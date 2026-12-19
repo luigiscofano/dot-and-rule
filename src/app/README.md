@@ -29,7 +29,7 @@ os motores deste repositório sem empacotar ou importar as funções de revelaç
 <details>
 <summary>Limites e evidência</summary>
 
-Os mapas ainda são candidatos à calibração. A redação da interface existe nos quatro idiomas; tutoriais, documentação de jogo e experiência instalável ainda não existem nesta etapa. Verifique teclado, toque, contraste e legibilidade antes de aprovar a interface como final.
+Os mapas ainda são candidatos à calibração. A redação da interface existe nos quatro idiomas; há tutoriais por jogo e instalação offline, mas a documentação individual e a auditoria final ainda estão em andamento. Verifique teclado, toque, contraste e legibilidade antes de aprovar a interface como final.
 
 </details>
 
@@ -42,3 +42,5 @@ Pulse Ring atualiza as frações a cada ativação; Dial usa os mesmos controles
 A entrada `install.mjs` integra o manifesto e o atualizador offline. O
 [painel é independente da partida](../../docs/engenharia/pwa.md): as ações
 de instalação e atualização não resetam sessões nem alteram o tabuleiro.
+
+[Auxílio animado e exemplos independentes](../../docs/engenharia/tutoriais.md).

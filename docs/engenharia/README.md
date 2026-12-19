@@ -177,3 +177,9 @@ preservadas e dez fases novas, com unicidade verificada por
 
 Veja o [guia de instalação e cache](pwa.md) para reproduzir a versão offline
 e distinguir um teste de navegador de uma instalação em aparelho físico.
+
+## Ensino dentro do jogo
+
+O [guia de tutoriais](tutoriais.md) documenta a reprodução de exemplos
+independentes, o teste contra as fases oficiais candidatas e o isolamento
+do progresso.
