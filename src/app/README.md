@@ -17,6 +17,8 @@ os motores deste repositório sem empacotar ou importar as funções de revelaç
 <details>
 <summary>Estado local, eventos e renderização</summary>
 
+O menu é a rota inicial. `entrance.mjs` monta o catálogo por estilo e a abertura breve com a assinatura; qualquer interação ou foco dispensa a animação, que não é iniciada com movimento reduzido. A rota `#game-NN` restaura o jogo em uma recarga; o botão Menu retorna ao catálogo, sem alterar os dados salvos.
+
 - `session.mjs` liga as ações ao modelo e ao validador de cada jogo. O histórico e o rascunho de cada posição são isolados por jogo/fase; no aleatório, dificuldade e semente fazem parte do identificador.
 - `boards.mjs` exibe células, nós, conexões e pistas dos motores. Cascade usa a pirâmide e ciclo de três figuras; Slantwise usa números nas interseções; Fold oferece vista inteira, metades e a projeção espelhada das marcas atuais. Ripple e Sight Line mantêm suas pistas e contadores no tabuleiro. As pistas estáticas são identificadas; as setas ficam sobre as arestas. A opção de riscar em Tandem é uma hipótese, não uma regra do solucionador.
 - `strings.mjs` mantém os quatro textos de cada chave. Nome, semente, tabuleiro e fase não mudam com o idioma.
@@ -57,3 +59,7 @@ explica quais contradições são comprovadas e por que nenhum destino é marcad
 Ripple, Cascade, Slantwise, Sight Line, Tandem e Split Vote também dispõem
 de [dicas baseadas no estado](../../docs/engenharia/dicas-deducao.md).
 Em Tandem, riscar casas representa hipótese, não regra obrigatória de vitória.
+
+A abertura e o cabeçalho usam apenas o contorno do **&** da capa original de *Dot-and-Rule-01.pdf*, composto em [Fraunces Italic](https://github.com/undercasetype/Fraunces) ([SIL OFL 1.1](https://github.com/undercasetype/Fraunces/blob/master/OFL.txt)). As outras letras, a cor de acento e o ponto final permanecem como estavam.
+
+O modo livre é o padrão. A jogada provisória do modo assistido passa pelo motor de dedução antes de entrar no histórico; veja [o funcionamento e os limites](../../docs/engenharia/modo-assistido.md).

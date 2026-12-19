@@ -13,11 +13,12 @@ import {tutorials} from './tutorial-data.mjs';
 import {makeTutorialFrames} from './tutorial-frames.mjs';
 import {openTutorial} from './tutorial-dialog.mjs';
 import {boardKeydown,focusAfterAction} from './keyboard.mjs';
+import {entranceCopy,gameFromHash,gameMenu,showOpening,wordmark} from './entrance.mjs';
 
 const storage = { getItem: k => window.localStorage.getItem(k), setItem: (k,v) => window.localStorage.setItem(k,v) };
 const save = readSave(storage);
 const root = document.querySelector('#app');
-const t = k => (copy[k]??tutorialCopy[k]??assistCopy[k])?.[languages.indexOf(save.lang)] ?? '';
+const t = k => (copy[k]??tutorialCopy[k]??assistCopy[k])?.[languages.indexOf(save.lang)] ?? entranceCopy(k,languages.indexOf(save.lang)) ?? '';
 const panel=document.querySelector('#install-panel');
 const liveStatus=document.querySelector('#game-announcement');
 const appInstall=installation(renderInstall);
@@ -37,7 +38,7 @@ panel?.addEventListener('click',event=>{
   else if(action==='update') appInstall.update();
 });
 const groups = ['position','lines','patterns'];
-let menu = false, randomOpen = false, randomDifficulty = difficulties[0], message = null;
+let menu = true, menuFilter = 'all', randomOpen = false, randomDifficulty = difficulties[0], message = null;
 let loadedKey, level, generation, rejectedCycle;
 const id = () => save.active.split(':')[0];
 function gameState() {
@@ -53,7 +54,25 @@ function gameState() {
 }
 const action = (id, label, opts = {}) =>
   `<button type="button" data-action="${id}" ${opts.className ? `class="${opts.className}"` : ''} ${opts.label ? `aria-label="${opts.label}"` : ''} ${opts.off ? 'disabled' : ''} ${opts.attrs ?? ''}>${label}</button>`;
-const go = k => { const game=gameFor(k.split(':')[0]); save.lastGroup[game.group]=game.id; save.active = k; message = null; randomOpen = false; menu = false; };
+const go = k => {
+  const game=gameFor(k.split(':')[0]);
+  save.lastGroup[game.group]=game.id;
+  save.active=k;
+  message=null;
+  randomOpen=false;
+  const hash='#game-'+game.id;
+  if(location.hash!==hash) history[menu?'pushState':'replaceState'](null,'',hash);
+  menu=false;
+};
+function routeFromLocation(){
+  const selected=gameFromHash(location.hash);
+  menu=!selected;
+  rejectedCycle=null;
+  message=null;
+  randomOpen=false;
+  if(selected&&selected!==id()) save.active=campaignKey(selected,save.lastCampaign[selected]);
+}
+
 function goGame(otherId) { go(campaignKey(otherId,save.lastCampaign[otherId])); }
 function cancelGeneration(){
   generation?.worker?.terminate();
@@ -101,20 +120,24 @@ function applyMove(game,s,kind,value){
   if(reason) message=['review',reason];
 }
 function render() {
-  const s = gameState(), game = gameFor(id()), done = won(id(),level,s);
-  const [,value,seed] = save.active.split(':');
-  const random = seed !== undefined;
-  if (done) save.completed[save.active] = true;
   document.documentElement.lang = save.lang;
   renderInstall();
   document.documentElement.dataset.theme = save.theme;
-  const stored = writeSave(storage,save);
   const picker = `<label class="picker"><span aria-hidden="true">${['EN','PT','ES','FR'][languages.indexOf(save.lang)]} ﹀</span><select aria-label="${t('language')}" id="language">${['English','Português (Brasil)','Español','Français'].map((x,i)=>`<option value="${languages[i]}"${save.lang === languages[i] ? ' selected' : ''}>${x}</option>`).join('')}</select></label>`;
-  const mast = `<header><div aria-label="Dot and Rule." class="brand">Dot <i>&amp;</i> Rule</div><div class="utilities">${action('menu',menu?t('close')+' ×':games.length+' '+t('games'),{attrs:`aria-expanded="${menu}"`})}${picker}${action('theme',(save.theme==='dark'||(save.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))?'☀':'☾',{label:t('theme')})}</div></header>`;
-  if (menu) {
-    root.innerHTML = mast + `<main><h1>${t('games')}</h1><div class="catalog">${groups.map(g=>`<section><h2>${t(g)}</h2>${games.filter(k=>k.group===g).map(k=>action('g'+k.id,`<small>${k.id}</small> ${k.title} <small>${Array.from({length:10},(_,i)=>save.completed[campaignKey(k.id,i+1)]).filter(Boolean).length}/10</small>`,{attrs:k.id===game.id?'aria-current="true"':''})).join('')}</section>`).join('')}</div></main>`;
+  const mast = `<header>${wordmark()}<div class="utilities">${menu?'':action('menu',t('menu'))}${picker}${action('theme',(save.theme==='dark'||(save.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))?'☀':'☾',{label:t('theme')})}</div></header>`;
+  if(menu){
+    liveStatus.textContent='';
+    const stored=writeSave(storage,save);
+    root.innerHTML=mast+gameMenu({groups,filter:menuFilter,games,t,action,
+      completed:id=>Array.from({length:10},(_,i)=>save.completed[campaignKey(id,i+1)]).filter(Boolean).length})+
+      (!stored?`<p role="status">${t('saveError')}</p>`:'');
     return;
   }
+  const s = gameState(), game = gameFor(id()), done = won(id(),level,s);
+  const [,value,seed] = save.active.split(':');
+  const random = seed !== undefined;
+  if(done) save.completed[save.active]=true;
+  const stored=writeSave(storage,save);
   const tabs = `<nav class="tabs">${groups.map(g=>action('tab-'+g,t(g),{attrs:`aria-pressed="${g===game.group}"`})).join('')}</nav>`;
   const levels = `<div class="levels">${Array.from({length:10},(_,idx)=>{
     const n=idx+1, current=!random && Number(value)===n, completed=save.completed[campaignKey(id(),n)];
@@ -134,7 +157,28 @@ function render() {
 root.addEventListener('click',event=>{
   const pressed = event.target.closest('button[data-action]');
   if (!pressed) return;
-  const a = pressed.dataset.action, s = gameState(), game = id();
+  const a=pressed.dataset.action;
+  if(a==='theme'){
+    const dark=save.theme==='auto'?matchMedia('(prefers-color-scheme: dark)').matches:save.theme==='dark';
+    save.theme=dark?'light':'dark';
+    render();
+    if(event.detail===0) root.querySelector('[data-action="theme"]')?.focus();
+    return;
+  }
+  if(a==='menu'||a.startsWith('style-')||/^g\d+$/.test(a)){
+    cancelGeneration();
+    rejectedCycle=null;
+    if(a==='menu'){
+      history.pushState(null,'',location.pathname+location.search);
+      routeFromLocation();
+    } else if(a.startsWith('style-')) menuFilter=a.slice(6);
+    else if(a.slice(1)===id()) go(save.active);
+    else goGame(a.slice(1));
+    render();
+    if(event.detail===0) (a.startsWith('style-')?root.querySelector('[data-action="'+a+'"]'):root.querySelector('h1'))?.focus();
+    return;
+  }
+  const s=gameState(), game=id();
   if(generation&&!['theme','generate','again'].includes(a)){cancelGeneration();if(a==='tutorial')render();}
   if(a==='tutorial'){
     const {level:example,steps}=tutorials[game];
@@ -154,13 +198,8 @@ root.addEventListener('click',event=>{
   message = null;
   if(!/^c\d+$|^rotate-[0-3]$/.test(a)) rejectedCycle=null;
   if (a==='assist') save.assisted=!save.assisted;
-  else if (a==='menu') menu = !menu;
-  else if (a==='theme') {
-    const dark = save.theme === 'auto' ? matchMedia('(prefers-color-scheme: dark)').matches : save.theme === 'dark';
-    save.theme = dark ? 'light' : 'dark';
-  } else if (a==='prev' || a==='next') goGame(games[(index+(a==='prev'?-1:1)+games.length)%games.length].id);
+  else if (a==='prev' || a==='next') goGame(games[(index+(a==='prev'?-1:1)+games.length)%games.length].id);
   else if (a.startsWith('tab-')) goGame(save.lastGroup[a.slice(4)]);
-  else if (/^g\d+$/.test(a)) goGame(a.slice(1));
   else if (/^l\d+$/.test(a) || a==='advance') {
     const n = a==='advance' ? Number(save.active.split(':')[1])+1 : Number(a.slice(1));
     save.lastCampaign[game] = n;
@@ -210,4 +249,12 @@ root.addEventListener('change',e=>{
     if(generation){cancelGeneration();render();root.querySelector('#difficulty')?.focus();}
   }
 });
+window.addEventListener('popstate',()=>{
+  cancelGeneration();
+  routeFromLocation();
+  render();
+  root.querySelector('h1')?.focus();
+});
+routeFromLocation();
 render();
+if(menu)showOpening(root);

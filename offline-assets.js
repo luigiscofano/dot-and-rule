@@ -1,8 +1,9 @@
 // Gerado por tools/build-offline.mjs.
 self.DOT_AND_RULE_ASSETS = {
-  "version": "41c3d7873ffd15f3",
+  "version": "a2aa7a016ef2e0d2",
   "entries": [
     "./",
+    "./assets/ampersand.svg",
     "./assets/icon-180.png",
     "./assets/icon-192.png",
     "./assets/icon-512.png",
@@ -16,6 +17,7 @@ self.DOT_AND_RULE_ASSETS = {
     "./src/app/boards.mjs",
     "./src/app/campaign.mjs",
     "./src/app/deduction-hint-copy.mjs",
+    "./src/app/entrance.mjs",
     "./src/app/install.mjs",
     "./src/app/junction-hint-copy.mjs",
     "./src/app/keyboard.mjs",
