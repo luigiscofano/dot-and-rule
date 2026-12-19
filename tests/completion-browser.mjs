@@ -58,16 +58,19 @@ try {
     assert.equal(await el('l1').locator('.phase-check').count(),1);
     assert.match(await el('l1').getAttribute('aria-label'),/modo não registrado/);
     const spacing=async()=>{
-      const {left,right,vertical,offset}=await el('l10').evaluate(node=>{
+      const {left,right,vertical,offset,numberWidth}=await el('l10').evaluate(node=>{
         const rect=node.getBoundingClientRect(), frame=getComputedStyle(node,'::after');
         const border=parseFloat(getComputedStyle(node).borderLeftWidth);
         const inset=border+parseFloat(frame.left)+parseFloat(frame.borderLeftWidth);
         const number=node.querySelector('.phase-number').getBoundingClientRect();
         const check=node.querySelector('.phase-check').getBoundingClientRect();
-        return {left:number.left-(rect.left+inset),right:rect.right-inset-check.right,
-          vertical:Math.min(number.top-rect.top-inset,rect.bottom-inset-number.bottom),
-          offset:Math.abs((number.left+check.right-rect.left-rect.right)/2)};
+        const minX=Math.min(number.left,check.left), maxX=Math.max(number.right,check.right);
+        const minY=Math.min(number.top,check.top), maxY=Math.max(number.bottom,check.bottom);
+        return {left:minX-rect.left-inset,right:rect.right-inset-maxX,
+          vertical:Math.min(minY-rect.top-inset,rect.bottom-inset-maxY),
+          offset:Math.abs((minX+maxX-rect.left-rect.right)/2),numberWidth:number.width};
       });
+      assert.ok(numberWidth>8,"O número deve ser renderizado com uma fonte disponível");
       assert.ok(Math.min(left,right,vertical)>=3,JSON.stringify({left,right,vertical}));
       assert.ok(offset<1,`O número e o ✓ devem ficar centralizados: ${offset}px`);
     };
