@@ -95,6 +95,11 @@ p { margin:.45em 0; }
 .cell.vacant::before { content:""; background:var(--fine); width:3px; height:3px; border-radius:50%; }
 .cell.fixed,.cell.crossed { background:var(--wash); }
 .cell.crossed { color:var(--fade); font-family:var(--mono); }
+.exclusion-mark { color:var(--fade); font-weight:650; }
+.exclusion-guide { margin:.35rem 0; text-align:center; white-space:normal; }
+/* Uma hipótese em Misprint não encobre o desenho já impresso na folha. */
+.rot-copies .cell.crossed { position:relative; }
+.rot-copies .exclusion-mark { position:absolute; top:0; right:3px; font-size:.85em; }
 .cell.played { color:var(--red); }
 .selected { outline:2px dashed var(--red); outline-offset:-4px; background:var(--rose); z-index:2; }
 .symbol { display:inline-block; aspect-ratio:1; width:clamp(13px,3vw,26px); z-index:3; }
@@ -229,6 +234,9 @@ header + main > h1 { margin-top:16px; }
 .ring-peg.selected { background:var(--rose); }
 .ring-peg.matching { text-decoration:underline; border-color:var(--ink); }
 .ring-peg small { font:.65rem var(--mono); }
+/* Conserva à vista o número e a pista de cada emissor descartado. */
+.ring-peg.crossed { position:relative; }
+.ring-peg .exclusion-mark { position:absolute; top:1px; right:4px; font-size:.7em; }
 .ring-count { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); padding:.5rem; border-radius:50%; background:var(--paper); font:.95rem var(--mono); z-index:2; pointer-events:none; }
 .ring-targets { display:flex; flex-wrap:wrap; gap:.4rem; justify-content:center; font:.9rem var(--mono); }
 .ring-targets span { background:var(--wash); border-radius:1rem; padding:.35rem .65rem; }

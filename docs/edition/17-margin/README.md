@@ -11,7 +11,7 @@
 Place one dot per row and column, avoiding clue cells. A clue adds the cells strictly between it and its row dot, and between it and its column dot.
 
 ### Controls
-A clue cell cannot hold a dot, but another clue can count as a cell in a gap. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+Tap repeatedly: mark → × (note) → empty. A clue cell cannot hold a dot, but another clue can count as a cell in a gap. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 ### First approach
 Find the scope of each clue before counting. A zero can rule out several spots at once.
@@ -74,7 +74,7 @@ A fixed seed makes the example reproducible. Difficulty is selected by the engin
 Marque um ponto por linha e coluna, sem cobrir pistas. Cada número soma as casas estritamente entre a pista e o ponto da linha e entre a pista e o ponto da coluna.
 
 ### Controles
-Não coloque um ponto sobre a pista, mas conte outras pistas que estiverem no meio de um intervalo. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+Toque na mesma casa para alternar: marca → × (anotação) → vazio. Não coloque um ponto sobre a pista, mas conte outras pistas que estiverem no meio de um intervalo. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 ### Primeira abordagem
 Identifique o alcance de cada pista antes de contar. Um zero pode descartar várias casas de uma vez.
@@ -137,7 +137,7 @@ Uma semente fixa torna a amostra reproduzível. O motor seleciona a faixa; a mé
 Coloca un punto por fila y columna sin tapar pistas. Cada pista suma las casillas estrictamente intermedias hasta el punto de su fila y hasta el de su columna.
 
 ### Controles
-Una pista no puede contener un punto, pero otras pistas sí cuentan como casillas intermedias. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+Toca varias veces: marca → × (nota) → vacío. Una pista no puede contener un punto, pero otras pistas sí cuentan como casillas intermedias. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 ### Primer enfoque
 Identifica el alcance de cada pista antes de contar. Un cero puede descartar varias casillas a la vez.
@@ -200,7 +200,7 @@ Una semilla fija hace reproducible la muestra. El motor elige la franja; el indi
 Placez un point par ligne et par colonne sans couvrir les indices. Un indice additionne les cases strictement entre lui et le point de sa ligne, puis entre lui et le point de sa colonne.
 
 ### Commandes
-Un indice ne peut pas porter de point, mais les autres indices peuvent compter comme cases intermédiaires. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+Touchez plusieurs fois : marque → × (note) → vide. Un indice ne peut pas porter de point, mais les autres indices peuvent compter comme cases intermédiaires. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 ### Première approche
 Repérez la zone de chaque indice avant de compter. Un zéro peut exclure plusieurs cases à la fois.

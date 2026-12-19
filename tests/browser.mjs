@@ -4,7 +4,7 @@ import { chromium, firefox, webkit } from 'playwright';
 const browserName=process.env.DAR_BROWSER??'chromium';
 const engine={chromium,firefox,webkit}[browserName];
 if(!engine) throw new Error('Navegador não disponível: '+browserName);
-const browser = await engine.launch({ headless:true });
+const browser = await engine.launch({ headless:true, executablePath:browserName==='chromium'?process.env.CHROMIUM_PATH:undefined });
 const paper={light:'rgb(255, 253, 246)',dark:'rgb(36, 35, 31)'};
 const ink={light:'rgb(29, 30, 26)',dark:'rgb(250, 247, 237)'};
 const appUrl=process.env.APP_URL??'http://127.0.0.1:8765';
@@ -93,7 +93,7 @@ try {
     }
   }
   for (const [width,height,touch] of [[320,640,true],[390,844,true],[768,1024,true],[844,390,true],[1440,900,false]]) {
-    const context = await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch&&browserName!=='firefox'});
+    const context = await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch&&browserName!=='firefox',reducedMotion:'reduce'});
     const page = await context.newPage();
     await page.addInitScript(()=>window.__errors=[]);
     const errors=[];
@@ -187,6 +187,22 @@ try {
         await press('undo');
         assert.equal(await el('c3').locator('.symbol').count(),0);
         await press('assist');
+      }
+      if(id==='27'){
+        const open=el('c0');
+        await press('c0');
+        assert.equal(await open.locator('.symbol.dot').count(),1);
+        await press('c0');
+        assert.equal(await open.locator('.exclusion-mark').textContent(),'×');
+        assert.match(await open.getAttribute('aria-label'),/Barrer/);
+        await page.reload();
+        assert.equal(await open.locator('.exclusion-mark').count(),1);
+        await press('undo');
+        assert.equal(await open.locator('.symbol.dot').count(),1);
+        await press('redo');
+        assert.equal(await open.locator('.exclusion-mark').count(),1);
+        await press('c0');
+        assert.equal(await open.locator('.exclusion-mark').count(),0);
       }
       for (const a of actions) await press(a);
       await el('advance').waitFor({state:'visible'});
@@ -284,6 +300,16 @@ try {
       await press('menu');
       await press('g'+id);
       await page.getByRole('heading',{name,exact:true}).waitFor();
+      if(id==='10'){
+        await press('c7');
+        await press('c7');
+        assert.equal(await el('c7').locator('.exclusion-mark').count(),1);
+        await press('align-prints');
+        assert.equal(await page.locator('.rot-copies .exclusion-mark').count(),1);
+        await press('align-prints');
+        await press('c7');
+        assert.equal(await page.locator('.rot-copies .exclusion-mark').count(),0);
+      }
       await press('hint');
       assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
       for(const move of moves) await press(move);

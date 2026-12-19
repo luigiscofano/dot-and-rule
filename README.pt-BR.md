@@ -60,7 +60,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 
 **Símbolos e pistas:** Eixo vermelho: espelho; pontos escuros: fonte impressa; novos pontos: reflexo.
 
-**Controles:** Toque para marcar. O ponto impresso e o reflexo devem ficar à mesma distância do eixo. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+**Controles:** Toque na mesma casa para alternar: marca → × (anotação) → vazio. Toque para marcar. O ponto impresso e o reflexo devem ficar à mesma distância do eixo. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 **Primeira abordagem:** Trace uma perpendicular ao eixo. Conte a mesma distância do outro lado; não gire o padrão.
 
@@ -111,7 +111,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 
 **Símbolos e pistas:** Folhas de cima: entradas; folha de baixo: casas em que as estampas diferem.
 
-**Controles:** Compare as impressões linha a linha e toque nas casas que diferem, na grade inferior. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+**Controles:** Toque na mesma casa para alternar: marca → × (anotação) → vazio. Compare as impressões linha a linha e toque nas casas que diferem, na grade inferior. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 **Primeira abordagem:** Compare a mesma posição nas duas folhas. Tinta nas duas se anula; só uma diferença deixa marca.
 
@@ -162,7 +162,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 
 **Símbolos e pistas:** Números: distâncias ao ponto mais próximo; cruzes: casas impossíveis; contador: pontos encontrados.
 
-**Controles:** Toque para pôr ou retirar um ponto. As cruzes marcam casas próximas demais de alguma pista. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+**Controles:** Toque na mesma casa para alternar: marca → × (anotação) → vazio. Um ponto não pode ficar mais perto da pista que a distância indicada. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 **Primeira abordagem:** Conte a distância por linhas e colunas, não pelas diagonais. Compare as posições possíveis mais próximas de cada pista numérica.
 
@@ -213,7 +213,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 
 **Símbolos e pistas:** Acima: diferenças absolutas de altura; à esquerda: totais por linha; listras: casas proibidas.
 
-**Controles:** Comece pelas colunas com menos casas livres. Os pontos em colunas vizinhas se ligam automaticamente. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+**Controles:** Toque na mesma casa para alternar: marca → × (anotação) → vazio. Comece pelas colunas com menos casas livres. Os pontos em colunas vizinhas se ligam automaticamente. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 **Primeira abordagem:** Desnível zero coloca os pontos na mesma linha. Se não for zero, teste subir e descer antes de marcar.
 
@@ -468,7 +468,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 
 **Símbolos e pistas:** Números à esquerda: diferença de colunas entre linhas; acima: diferença de linhas entre colunas; pontos fixos contam.
 
-**Controles:** Toque para marcar ou retirar um ponto. Os pontos fixos contam; compare os saltos indicados nos dois eixos. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+**Controles:** Toque na mesma casa para alternar: marca → × (anotação) → vazio. Os pontos fixos contam; compare os saltos indicados nos dois eixos. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 **Primeira abordagem:** Aplique as restrições de linha e coluna separadamente. Uma casa que cabe na linha ainda pode contrariar a coluna.
 
@@ -519,7 +519,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 
 **Símbolos e pistas:** Quatro estampas giradas; rótulos de rotação distinguem as cópias; contorno marca um erro.
 
-**Controles:** Alinhe as cópias ou amplie uma delas. Toque no ponto excedente ou na casa vazia. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+**Controles:** Toque na mesma casa para alternar: marca → × (anotação) → vazio. Alinhe as cópias ou amplie uma delas. Toque no ponto excedente ou na casa vazia. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 **Primeira abordagem:** Alinhe as quatro impressões antes de comparar as posições. Distinga o motivo comum de uma marca isolada de uma só impressão.
 
@@ -621,7 +621,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 
 **Símbolos e pistas:** Posições acesas emitem pulsos; as frações mostram o recebido sobre a meta. Casas sem número não têm meta impressa.
 
-**Controles:** Toque para ativar ou desativar uma posição. A fração mostra os pulsos recebidos sobre a meta. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+**Controles:** Toque na mesma casa para alternar: marca → × (anotação) → vazio. Escolha até quatro emissores. A fração mostra os pulsos recebidos sobre a meta. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 **Primeira abordagem:** Uma meta zero elimina todos os interruptores que enviariam pulso a ela. Conte os sinais recebidos, não os interruptores vizinhos.
 
@@ -774,7 +774,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 
 **Símbolos e pistas:** Círculos vazios na impressão pedem tinta, pontos cheios indicam alvos preenchidos e os totais pertencem ao original.
 
-**Controles:** Toque na grade original; as duas marcas aparecem na impressão. Um círculo vazio ainda precisa de tinta. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+**Controles:** Toque na mesma casa para alternar: marca → × (anotação) → vazio. Toque na grade original; as duas marcas aparecem na impressão. Um círculo vazio ainda precisa de tinta. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 **Primeira abordagem:** Uma marca imprime na própria posição e na cópia girada. Duas impressões podem coincidir sem apagar a tinta.
 
@@ -825,7 +825,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 
 **Símbolos e pistas:** Eixo vermelho: dobra; número da linha: distância após dobrar; anel duplo na projeção: pontos sobrepostos.
 
-**Controles:** A grade menor mostra as metades refletidas conforme você joga. Um anel duplo significa que dois pontos se sobrepõem. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+**Controles:** Toque na mesma casa para alternar: marca → × (anotação) → vazio. A grade menor mostra as metades refletidas conforme você joga. Um anel duplo significa que dois pontos se sobrepõem. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 **Primeira abordagem:** Compare as posições correspondentes ao dobrar. Meça a distância depois da dobra, não na grade aberta.
 
@@ -876,7 +876,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 
 **Símbolos e pistas:** Casas numeradas são pistas e não recebem pontos; as vazias são jogáveis.
 
-**Controles:** Não coloque um ponto sobre a pista, mas conte outras pistas que estiverem no meio de um intervalo. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+**Controles:** Toque na mesma casa para alternar: marca → × (anotação) → vazio. Não coloque um ponto sobre a pista, mas conte outras pistas que estiverem no meio de um intervalo. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 **Primeira abordagem:** Identifique o alcance de cada pista antes de contar. Um zero pode descartar várias casas de uma vez.
 
@@ -1386,7 +1386,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 
 **Símbolos e pistas:** Setas indicam a direção e os números indicam a quantidade de pontos no raio; uma pista sublinhada já tem a contagem pedida.
 
-**Controles:** Toque para pôr ou retirar pontos. Uma pista sublinhada já enxerga o número de pontos que pede. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+**Controles:** Toque na mesma casa para alternar: marca → × (anotação) → vazio. Uma pista sublinhada já enxerga o número de pontos que pede. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 **Primeira abordagem:** Siga cada raio na direção da seta. Siga até a borda: outras pistas não bloqueiam o raio.
 

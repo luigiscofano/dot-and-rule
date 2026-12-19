@@ -11,7 +11,7 @@
 Place one dot per row and column. A left clue gives the column gap between dots in neighbouring rows. A top clue gives the row gap between dots in neighbouring columns.
 
 ### Controls
-Tap to mark or remove a dot. Fixed dots count; compare the visible gaps across both axes. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+Tap repeatedly: mark → × (note) → empty. Fixed dots count; compare the visible gaps across both axes. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 ### First approach
 Apply the row and column constraints independently. A spot that fits a row can still contradict its column.
@@ -74,7 +74,7 @@ A fixed seed makes the example reproducible. Difficulty is selected by the engin
 Marque um ponto por linha e coluna. À esquerda, a pista indica a diferença de colunas entre os pontos de duas linhas vizinhas. No alto, indica a diferença de linhas entre os pontos de duas colunas vizinhas.
 
 ### Controles
-Toque para marcar ou retirar um ponto. Os pontos fixos contam; compare os saltos indicados nos dois eixos. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+Toque na mesma casa para alternar: marca → × (anotação) → vazio. Os pontos fixos contam; compare os saltos indicados nos dois eixos. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 ### Primeira abordagem
 Aplique as restrições de linha e coluna separadamente. Uma casa que cabe na linha ainda pode contrariar a coluna.
@@ -137,7 +137,7 @@ Uma semente fixa torna a amostra reproduzível. O motor seleciona a faixa; a mé
 Coloca un punto por fila y columna. A la izquierda, cada pista mide la diferencia de columnas entre dos filas vecinas. Arriba, mide la diferencia de filas entre dos columnas vecinas.
 
 ### Controles
-Toca para marcar o quitar un punto. Los puntos fijos cuentan; compara las diferencias indicadas en ambos ejes. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+Toca varias veces: marca → × (nota) → vacío. Los puntos fijos cuentan; compara las diferencias indicadas en ambos ejes. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 ### Primer enfoque
 Aplica por separado las restricciones de filas y columnas. Una casilla válida en su fila puede contradecir su columna.
@@ -200,7 +200,7 @@ Una semilla fija hace reproducible la muestra. El motor elige la franja; el indi
 Placez un point par ligne et par colonne. À gauche, l’indice donne l’écart de colonnes entre les points de deux lignes voisines. En haut, il donne l’écart de lignes entre les points de deux colonnes voisines.
 
 ### Commandes
-Touchez pour ajouter ou retirer un point. Les points imprimés comptent ; comparez les écarts indiqués sur les deux axes. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+Touchez plusieurs fois : marque → × (note) → vide. Les points imprimés comptent ; comparez les écarts indiqués sur les deux axes. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 ### Première approche
 Appliquez séparément les contraintes de ligne et de colonne. Une case valable pour sa ligne peut contredire sa colonne.

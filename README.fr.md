@@ -60,7 +60,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 
 **Symboles et indices:** Axe rouge : miroir ; points sombres : source imprimée ; nouveaux points : reflet.
 
-**Commandes:** Touchez une case pour la marquer. Le point imprimé et son reflet doivent être à la même distance de l’axe. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+**Commandes:** Touchez plusieurs fois : marque → × (note) → vide. Touchez une case pour la marquer. Le point imprimé et son reflet doivent être à la même distance de l’axe. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 **Première approche:** Tracez une perpendiculaire à l’axe. Reportez la même distance de l’autre côté ; ne tournez pas le motif.
 
@@ -111,7 +111,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 
 **Symboles et indices:** Feuilles supérieures : entrées ; feuille du bas : cases qui diffèrent.
 
-**Commandes:** Comparez les impressions ligne par ligne, puis touchez les cases différentes sur la grille du bas. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+**Commandes:** Touchez plusieurs fois : marque → × (note) → vide. Comparez les impressions ligne par ligne, puis touchez les cases différentes sur la grille du bas. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 **Première approche:** Comparez la même position sur les deux feuilles. Deux marques s’annulent ; seule une différence laisse une trace.
 
@@ -162,7 +162,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 
 **Symboles et indices:** Nombres : distances au point le plus proche ; croix : cases impossibles ; compteur : points trouvés.
 
-**Commandes:** Touchez pour ajouter ou retirer un point. Les croix signalent les cases trop proches d’un indice. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+**Commandes:** Touchez plusieurs fois : marque → × (note) → vide. Un point ne peut pas être plus proche d’un indice que la distance indiquée. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 **Première approche:** Comptez la distance par lignes et colonnes, sans diagonale. Comparez les positions possibles les plus proches de chaque indice chiffré.
 
@@ -213,7 +213,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 
 **Symboles et indices:** En haut : écarts absolus de hauteur ; à gauche : totaux par ligne ; hachures : cases interdites.
 
-**Commandes:** Commencez par les colonnes qui ont le moins de cases libres. Les points de colonnes voisines sont reliés automatiquement. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+**Commandes:** Touchez plusieurs fois : marque → × (note) → vide. Commencez par les colonnes qui ont le moins de cases libres. Les points de colonnes voisines sont reliés automatiquement. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 **Première approche:** Un écart nul place les deux points sur la même ligne. Sinon, envisagez de monter ou de descendre avant de marquer.
 
@@ -468,7 +468,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 
 **Symboles et indices:** Nombres à gauche : écart de colonnes entre lignes ; en haut : écart de lignes entre colonnes ; les points fixes comptent.
 
-**Commandes:** Touchez pour ajouter ou retirer un point. Les points imprimés comptent ; comparez les écarts indiqués sur les deux axes. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+**Commandes:** Touchez plusieurs fois : marque → × (note) → vide. Les points imprimés comptent ; comparez les écarts indiqués sur les deux axes. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 **Première approche:** Appliquez séparément les contraintes de ligne et de colonne. Une case valable pour sa ligne peut contredire sa colonne.
 
@@ -519,7 +519,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 
 **Symboles et indices:** Quatre impressions tournées ; les angles distinguent les copies ; un contour marque une erreur.
 
-**Commandes:** Alignez les tirages ou agrandissez une copie. Touchez le point en trop ou la case vide. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+**Commandes:** Touchez plusieurs fois : marque → × (note) → vide. Alignez les tirages ou agrandissez une copie. Touchez le point en trop ou la case vide. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 **Première approche:** Alignez les quatre impressions avant de comparer les positions. Distinguez le motif commun d’une marque isolée d’une impression.
 
@@ -621,7 +621,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 
 **Symboles et indices:** Les positions allumées émettent ; les fractions indiquent les impulsions reçues sur la cible. Sans nombre, il n’y a pas de cible imprimée.
 
-**Commandes:** Touchez une position pour l’activer ou la désactiver. La fraction indique les impulsions reçues sur le total visé. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+**Commandes:** Touchez plusieurs fois : marque → × (note) → vide. Choisissez au plus quatre émetteurs. La fraction indique les impulsions reçues sur le total visé. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 **Première approche:** Une cible à zéro exclut tout interrupteur qui lui enverrait une impulsion. Comptez les impulsions reçues, pas les interrupteurs voisins.
 
@@ -774,7 +774,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 
 **Symboles et indices:** Les cercles vides de l’impression attendent de l’encre, les points pleins sont des cibles atteintes et les totaux portent sur l’original.
 
-**Commandes:** Touchez la grille originale : les deux marques apparaissent dans l’impression. Un cercle vide reste à encrer. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+**Commandes:** Touchez plusieurs fois : marque → × (note) → vide. Touchez la grille originale : les deux marques apparaissent dans l’impression. Un cercle vide reste à encrer. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 **Première approche:** Une marque s’imprime à sa place et dans sa copie tournée. Deux marques superposées ne s’effacent pas.
 
@@ -825,7 +825,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 
 **Symboles et indices:** Axe rouge : pli ; nombre de ligne : écart après pliage ; cercle double sur le schéma : points superposés.
 
-**Commandes:** La petite grille reflète les deux moitiés pendant la partie. Un double cercle indique que deux points se superposent. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+**Commandes:** Touchez plusieurs fois : marque → × (note) → vide. La petite grille reflète les deux moitiés pendant la partie. Un double cercle indique que deux points se superposent. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 **Première approche:** Comparez les positions correspondantes au pli. Mesurez l’écart après le pli, pas sur le plateau ouvert.
 
@@ -876,7 +876,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 
 **Symboles et indices:** Les cases numérotées sont des indices et ne reçoivent pas de point ; les cases vides sont jouables.
 
-**Commandes:** Un indice ne peut pas porter de point, mais les autres indices peuvent compter comme cases intermédiaires. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+**Commandes:** Touchez plusieurs fois : marque → × (note) → vide. Un indice ne peut pas porter de point, mais les autres indices peuvent compter comme cases intermédiaires. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 **Première approche:** Repérez la zone de chaque indice avant de compter. Un zéro peut exclure plusieurs cases à la fois.
 
@@ -1386,7 +1386,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 
 **Symboles et indices:** Les flèches donnent la direction et leur nombre indique le total de points sur le rayon ; un indice souligné a déjà atteint son compte.
 
-**Commandes:** Touchez pour ajouter ou retirer des points. Un indice souligné voit déjà le nombre de points demandé. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+**Commandes:** Touchez plusieurs fois : marque → × (note) → vide. Un indice souligné voit déjà le nombre de points demandé. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 **Première approche:** Suivez chaque rayon dans le sens de sa flèche. Allez jusqu’au bord : les autres indices ne bloquent pas le rayon.
 
