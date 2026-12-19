@@ -8,15 +8,16 @@ import subprocess
 from pathlib import Path
 
 from reportlab.lib import colors
+import editorial_plates as plates
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle, PageBreak
+from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle, PageBreak, Flowable
 
 ROOT = Path(__file__).resolve().parents[1]
 D = ROOT / 'docs' / 'edition'
-VERSION = '0.18'
+VERSION = '0.19'
 SKIN = ('#FFFDF6', '#1D1E1A', '#655F55', '#A52F1B', '#C9C5BA', '#EFEDE4')
 FONT_DIR = Path(os.environ.get('DAR_FONTS','/usr/share/fonts/truetype/dejavu'))
 for short, file in [('DRBody','DejaVuSans.ttf'),('DRBold','DejaVuSans-Bold.ttf'),('DRHead','DejaVuSerif-Bold.ttf'),('DRAmp','DejaVuSerif-Italic.ttf')]:
@@ -141,8 +142,22 @@ def readme(game, dest):
             section += [f'### {s[10] if random else s[7]}','',f'| # | {size_label(i)} | {name} | |','|---|---|---:|---|']
             section += ['| '+' | '.join(row)+' |' for row in rows]
             section += ['']
-        section += [LIMIT[i],'','</details>','']
+        section += [LIMIT[i],'',f'### {plates.STRATEGIES[i]}',
+                    f'[{s[14]}](manual.pdf) · {plates.SPOILER[i]}',
+                    plates.FOCUS[i],plates.CHALLENGE[i],plates.GENERATION[i],
+                    '','</details>','']
     dest.write_text('\n'.join(section),encoding='utf-8')
+
+class LanguageTarget(Flowable):
+    def __init__(self, index):
+        super().__init__()
+        self.index = index
+
+    def draw(self):
+        key = 'lang'+str(self.index)
+        self.canv.bookmarkPage(key)
+        self.canv.addOutlineEntry(LABELS[self.index][0], key)
+
 
 def pdf(game, dest, practice):
     def style(name, font='DRBody', size=10, leading=14, tone=1):
@@ -156,36 +171,46 @@ def pdf(game, dest, practice):
     story=[]
     story += [Spacer(1,52),p(game['title'],title),p(game['id']+' / 29 · Luigi Scofano de Araujo',accent),
               Spacer(1,22),p('Contents / Sumário / Índice / Sommaire',heading)]
-    for i,s in zip((2,4,6,8),LABELS):
-        story += [Spacer(1,5),Paragraph(f'<link href="#lang{i}">{i:02d}   {html.escape(s[0])}</link>',body)]
+    for i,s in enumerate(LABELS):
+        story += [Spacer(1,5),Paragraph(f'<link href="#lang{i}">{i+1:02d}   {html.escape(s[0])}</link>',body)]
     story += [Spacer(1,26),Image(str(practice),width=435,height=435*image_ratio(practice)),PageBreak()]
     for i,tr in enumerate(game['translations']):
         s = LABELS[i]
-        story += [p(tr['group']+' / '+s[0],accent),p(game['title'],title),p(tr['skill'],small),Spacer(1,10)]
+        story += [LanguageTarget(i),p(tr['group']+' / '+s[0],accent),p(game['title'],title),p(tr['skill'],small),Spacer(1,10)]
         for key,label in [('rule',s[1]),('controls',s[2]),('initial',s[3]),('advanced',s[4]),('symbols',EXTRA[i][1])]:
             if not tr[key]: continue
             value=tr[key] + (' '+TECH[i] if key=='controls' else '')
             story += [p(label,heading),p(value),Spacer(1,7)]
         story += [p(s[5]+' · '+s[6],heading),Image(str(practice),width=375,height=375*image_ratio(practice)),
                   p('SEED '+str(game['tutorial']['seed']),small),Spacer(1,9),PageBreak()]
-        story += [p(game['title'],title),Spacer(1,9)]
-        for random in (False,True):
-            name,rows=facts(game,i,random)
-            story += [p(s[10] if random else s[7],heading),Spacer(1,4)]
-            cols=[48,61,215,140]
-            data=[[p(cell,small) for cell in row] for row in [('#',('Size','Tamanho','Tamaño','Taille')[i],name,'')]+rows]
-            table=Table(data,colWidths=cols)
-            table.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor(SKIN[5])),('LINEBELOW',(0,0),(-1,-1),.3,colors.HexColor(SKIN[4])),('VALIGN',(0,0),(-1,-1),'TOP')]))
-            story += [table,Spacer(1,11)]
-        story += [p(EXTRA[i][2],heading),p(tr['error']),Spacer(1,8),
-                  p(EXTRA[i][3],heading),p(tr['growth']),Spacer(1,8),p(LIMIT[i],small)]
+        steps=plates.sequence(game,i)
+        for start in range(0,len(steps),6):
+            story += [p(game['title'],title),p(plates.STRATEGIES[i],heading),
+                      p(plates.SPOILER[i]),p(plates.FOCUS[i],small),
+                      Spacer(1,8),*plates.plate_tables(steps[start:start+6]),Spacer(1,15)]
+            if start+6>=len(steps):
+                story += [p(s[4],heading),p(tr['advanced']),p(plates.METHOD[i],small)]
+            story.append(PageBreak())
+        label, rows = facts(game,i)
+        story += [p(game['title'],title),p(plates.LEVELS[i],heading),p(plates.CHALLENGE[i]),
+                  *plates.plate_tables(plates.campaign_plates(game,i,label,rows)),
+                  Spacer(1,9),p(EXTRA[i][3],heading),p(tr['growth']),Spacer(1,10)]
+        story += [p(s[7],heading),Spacer(1,4)]
+        data=[[p(cell,small) for cell in row] for row in [('#',size_label(i),label,'')]+rows]
+        table=Table(data,colWidths=[48,61,215,140])
+        table.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor(SKIN[5])),
+                                  ('LINEBELOW',(0,0),(-1,-1),.3,colors.HexColor(SKIN[4])),
+                                  ('VALIGN',(0,0),(-1,-1),'TOP')]))
+        story += [table,Spacer(1,11)]
+        label, rows = facts(game,i,True)
+        story += [p(EXTRA[i][2],heading),p(tr['error']),p(LIMIT[i],small),PageBreak(),
+                  p(game['title'],title),p(s[9],heading),p(s[10]),p(plates.GENERATION[i]),
+                  *plates.plate_tables(plates.random_plates(game,rows,label)),Spacer(1,12),
+                  p(plates.METHOD[i]),p(MOTOR[int(game['id'])-1]+'.mjs',small)]
         if i+1<len(LABELS): story.append(PageBreak())
     doc=SimpleDocTemplate(str(dest),pagesize=A4,title=game['title']+' · Dot and Rule.',author='Luigi Scofano de Araujo',
                           leftMargin=48,rightMargin=48,topMargin=71,bottomMargin=44,invariant=True)
     def paginate(canvas,doc):
-        if doc.page in (2,4,6,8):
-            canvas.bookmarkPage('lang'+str(doc.page))
-            canvas.addOutlineEntry(LABELS[doc.page//2-1][0],'lang'+str(doc.page))
         canvas.setStrokeColor(colors.HexColor(SKIN[4]))
         canvas.line(48,786,547,786);canvas.line(48,36,547,36)
         canvas.setFillColor(colors.HexColor(SKIN[1]));canvas.setFont('DRHead',12)
@@ -204,10 +229,12 @@ def image_ratio(path):
     with Image.open(path) as picture:
         return picture.height / picture.width
 
-def build(ids, screenshots, diagrams):
+def build(ids, screenshots, diagrams, refresh_plates):
     if screenshots:
         from playwright.sync_api import sync_playwright
-    records = read_records()
+    records = [g for g in read_records() if not ids or g['id'] in ids]
+    if refresh_plates or any(not plates.output(g['id'],'step',0).exists() for g in records):
+        plates.capture(records)
     def each(page=None):
         for game in records:
             if ids and game['id'] not in ids: continue
@@ -235,6 +262,7 @@ if __name__=='__main__':
     parser.add_argument('--games',default='',help='IDs separados por vírgula; sem IDs, gera o catálogo inteiro')
     parser.add_argument('--capture',action='store_true',help='Recria as imagens do tutorial em Chromium')
     parser.add_argument('--diagrams',action='store_true',help='Desenha os exemplos editoriais dos jogos 01 a 10 sem navegador')
+    parser.add_argument('--refresh-plates',action='store_true',help='Refaz as figuras de todos os estados selecionados.')
     options=parser.parse_args()
     if options.capture and options.diagrams: parser.error('Use um único modo de ilustração.')
-    build(set(filter(bool,options.games.split(','))),options.capture,options.diagrams)
+    build(set(filter(bool,options.games.split(','))),options.capture,options.diagrams,options.refresh_plates)

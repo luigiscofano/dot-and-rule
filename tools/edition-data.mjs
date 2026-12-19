@@ -1,7 +1,7 @@
-import {games,languages,difficulties} from '../src/app/session.mjs';
+import {games,languages,difficulties,newSession} from '../src/app/session.mjs';
 import {campaign} from '../src/app/campaign.mjs';
 import {copy} from '../src/app/strings.mjs';
-import {technique} from '../src/app/tutorial-copy.mjs';
+import {technique,tutorialCopy} from '../src/app/tutorial-copy.mjs';
 import {tutorials} from '../src/app/tutorial-data.mjs';
 import {makeTutorialFrames} from '../src/app/tutorial-frames.mjs';
 import {renderBoard} from '../src/app/boards.mjs';
@@ -24,11 +24,12 @@ const result=games.map(({id,title,group,generate})=>{
   const frames=makeTutorialFrames(id,level,steps);
   if(!frames.at(-1).complete) throw new Error('Exemplo editorial não termina: '+title);
   const levels=campaign.find(g=>g.id===id).levels.map(({number,data,originalLevel})=>({
-    number,anchor:originalLevel!==undefined,...dimensions(id,data),metrics:signals(id,data)
+    number,anchor:originalLevel!==undefined,...dimensions(id,data),metrics:signals(id,data),
+    ...([1,5,10].includes(number)?{markup:renderBoard(id,data,newSession(data),key=>copy[key]?.[0]??key,false)}:{})
   }));
   const random=difficulties.map(difficulty=>{
     const {level}=generate(2026,difficulty);
-    return {difficulty,...dimensions(id,level),metrics:signals(id,level)};
+    return {difficulty,...dimensions(id,level),metrics:signals(id,level),markup:renderBoard(id,level,newSession(level),key=>copy[key]?.[0]??key,false)};
   });
   const notes={...games01to10,...games11to20,...games21to29}[id];
   const translations=languages.map((language,i)=>{
@@ -41,8 +42,29 @@ const result=games.map(({id,title,group,generate})=>{
     return {language,rule,controls,initial,...authored,advanced:tactics[id]?.[i]??authored.advanced,group:t(group)};
   });
   const t=key=>copy[key]?.[0]??key;
+  // Documenta os gestos reais separadamente das ações efetivas no jogo.
+  const captions=frames.map((frame,j)=>{
+    let key='tutorial-start';
+    if(frame.complete) key='tutorial-done';
+    else if(j){
+      const kinds=steps[j-1].moves.map(([kind])=>kind);
+      if(kinds.includes('align')) key='tutorial-align';
+      else if(kinds.includes('shape')) key='tutorial-place';
+      else if(id==='12') key='tutorial-pulse';
+      else if(id==='26') key='tutorial-track';
+      else if(id==='14') key='tutorial-turn';
+      else if(['05','11','18','23'].includes(id)) key='tutorial-move';
+      else if(['06','13','20','22','24'].includes(id)) key='tutorial-link';
+      else key='tutorial-mark';
+    }
+    return {
+      caption:tutorialCopy[key],
+      markup:renderBoard(id,level,frame.session,t,frame.complete),
+      focus:frame.focus
+    };
+  });
   const first=renderBoard(id,level,frames[0].session,t,false);
   const last=renderBoard(id,level,frames.at(-1).session,t,true);
-  return {id,title,group,levels,random,translations,tutorial:{seed,count:steps.length,level,board:frames.at(-1).session.board,first,last}};
+  return {id,title,group,levels,random,translations,tutorial:{seed,count:steps.length,level,frames:captions,board:frames.at(-1).session.board,first,last}};
 });
 console.log(JSON.stringify(result));

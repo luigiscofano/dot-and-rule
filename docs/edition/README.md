@@ -15,12 +15,29 @@ motor verifica antes da exportação. Não mostram uma solução da campanha.
 O modo `--capture` renderiza os mesmos estados com os componentes do
 aplicativo, sem carregar a partida de um jogador.
 
+## Figuras ampliadas e critérios de leitura
+
+Os 29 manuais e os seis volumes incorporam exemplos do renderizador web.
+Cada manual mostra as etapas do tutorial, com contorno tracejado indicando
+o gesto e um estado final verificado pelo motor; compara os tabuleiros
+ainda não resolvidos das fases 01, 05 e 10 e apresenta três amostras
+aleatórias com semente 2026. A campanha permanece sem gabaritos.
+As diferenças de tamanho e métricas devem ser lidas por jogo, nunca
+como uma escala comum ou como avaliação de pessoas.
+
+O manual da marca mostra a assinatura, o ícone e as oito cores de
+interface nos temas claro e escuro. As cores vêm da folha de estilos;
+o contraste de texto principal, secundário e acento usa o fundo real.
+Os manuais separam dicas, controles, símbolos, erro comum e progressão
+para leitura em quatro idiomas.
+
 ## Reproduzir
 
 - Node.js 22 para ler as fontes do aplicativo.
-- Python 3.11 ou posterior; instale `reportlab` e `Pillow`.
+- Python 3.11 ou posterior; instale `reportlab`, `Pillow` e `playwright`. Rode `python -m playwright install chromium` se não usar `DAR_CHROMIUM`.
 - A exportação usa fontes DejaVu, localizadas por `DAR_FONTS` ou, em
   distribuições Debian e Ubuntu, em `/usr/share/fonts/truetype/dejavu`.
+- As figuras ampliadas são capturadas automaticamente no primeiro build. Use `--refresh-plates` para refazer após mudar regras, CSS ou marca; `DAR_PLATES` aponta para um cache externo opcional.
 - Com desenhos já disponíveis: `python3 tools/build-edition.py`.
 - Para refazer todos os diagramas sem navegador: `python3 tools/build-edition.py --diagrams`. Use `--games` para passar uma lista de IDs, separada por vírgula.
 - Exporte os seis volumes com `python3 tools/build-books.py`. Depois, com `PyMuPDF` instalado, execute `python3 tools/build-front.py` e `python3 tools/check-edition.py`.

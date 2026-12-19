@@ -23,6 +23,7 @@ O roteiro da galeria captura o catálogo diretamente na abertura, sem abrir uma 
 - `capture-gallery.mjs` registra telas reais em Playwright; `gallery-webp.py` produz imagens otimizadas e o índice; `check-gallery.py` verifica a entrega.
 - `edition-data.mjs` reúne dados canônicos e textos em quatro idiomas.
 - `build-edition.py --diagrams`, `build-books.py` e `build-front.py` geram manuais, livros e READMEs.
+- `editorial_plates.py` captura passos do tutorial, tabuleiros sem resposta e variantes da marca com o renderizador de produção.
 - `check-edition.py` verifica PDFs e destinos locais; veja [a receita completa](../docs/edition/README.md).
 
 </details>

@@ -16,11 +16,15 @@ for file in manuals+books:
     assert all(int(item['page'])>0 for item in pdf[0].get_links()), file
     assert len(pdf)>=5, file
     if file in manuals:
-        assert len(pdf)==9, file
+        assert len(pdf)>=17, file
+        assert sum(len(page.get_images()) for page in pdf) >= 33, file
     for page in pdf:
         text=page.get_text()
         assert len(text)>65 and '\ufffd' not in text and 'Dot&Rule.' in text.replace(' ', ''),(file,page.number)
         assert abs(page.rect.width-595)<2 and abs(page.rect.height-842)<2,(file,page.number)
+        for graphic in page.get_image_info():
+            x,y,x1,y1=graphic['bbox']
+            assert 35<x<x1<560 and 35<y<y1<799, (file,page.number,graphic['bbox'])
         for x,y,x1,y1,*_ in page.get_text('words'):
             assert 36<x<x1<559 and 10<y<y1<834, (file,page.number,(x,y,x1,y1))
 front=list(ROOT.glob('README*.md'))

@@ -1,47 +1,182 @@
 {
  "concept": {
-  "titles":["Concept and curation","Conceito e curadoria","Concepto y curaduría","Concept et sélection"],
-  "sections":[
-   ["Visual reasoning is the collection’s shared language. A player should be able to make a first move after one short instruction, then notice the deeper constraint while playing.", "O raciocínio visual é a linguagem comum da coleção. O jogador deve conseguir dar o primeiro passo após uma instrução curta e descobrir a restrição mais profunda jogando.", "El razonamiento visual es el idioma común de la colección. Tras una indicación breve, el jugador debe poder realizar un primer movimiento y descubrir la restricción más profunda al jugar.", "Le raisonnement visuel est la langue commune de la collection. Après une brève consigne, le joueur doit pouvoir agir puis découvrir la contrainte plus profonde en jouant."],
-   ["Position makes relative placement the question. Lines gives each segment consequences elsewhere. Patterns asks what repeats, cancels or changes under a rule. They are browsing groups, not prerequisites.", "Position pergunta onde colocar uma peça em relação às outras. Lines faz cada trecho ter consequências em outro lugar. Patterns pergunta o que se repete, se cancela ou muda segundo uma regra. São grupos de navegação, não pré-requisitos.", "Position pregunta dónde situar una pieza respecto a otras. Lines hace que cada tramo tenga efectos en otro lugar. Patterns pregunta qué se repite, se anula o cambia según una regla. Son grupos de navegación, no prerrequisitos.", "Position interroge le placement relatif. Lines donne à chaque segment des conséquences ailleurs. Patterns demande ce qui se répète, s’annule ou change selon une règle. Ces groupes facilitent la navigation ; ils ne sont pas des prérequis."],
-   ["Use the browser to start without setup or install a local app to keep the notebook close at hand. Short repeat sessions replace streaks and notifications; the activity remains a puzzle, not a reward system.", "Use o navegador para começar sem configuração ou instale o aplicativo local para manter o caderno por perto. Sessões curtas e repetíveis substituem sequências e notificações; o foco continua no puzzle, não em recompensas.", "Usa el navegador para comenzar sin configuración o instala la aplicación local para tener el cuaderno a mano. Las sesiones breves y repetibles sustituyen las rachas y notificaciones; lo importante es el puzle, no las recompensas.", "Jouez dans le navigateur sans configuration ou installez l’application locale pour garder le carnet à portée de main. Des séances brèves et répétables remplacent les séries et notifications ; l’intérêt reste l’énigme, pas la récompense."]
+  "titles": [
+   "Concept and curation",
+   "Conceito e curadoria",
+   "Concepto y curaduría",
+   "Concept et sélection"
+  ],
+  "sections": [
+   [
+    "Visual reasoning is the collection’s shared language. A player should be able to make a first move after one short instruction, then notice the deeper constraint while playing.",
+    "O raciocínio visual é a linguagem comum da coleção. O jogador deve conseguir dar o primeiro passo após uma instrução curta e descobrir a restrição mais profunda jogando.",
+    "El razonamiento visual es el idioma común de la colección. Tras una indicación breve, el jugador debe poder realizar un primer movimiento y descubrir la restricción más profunda al jugar.",
+    "Le raisonnement visuel est la langue commune de la collection. Après une brève consigne, le joueur doit pouvoir agir puis découvrir la contrainte plus profonde en jouant."
+   ],
+   [
+    "Position makes relative placement the question. Lines gives each segment consequences elsewhere. Patterns asks what repeats, cancels or changes under a rule. They are browsing groups, not prerequisites.",
+    "Position pergunta onde colocar uma peça em relação às outras. Lines faz cada trecho ter consequências em outro lugar. Patterns pergunta o que se repete, se cancela ou muda segundo uma regra. São grupos de navegação, não pré-requisitos.",
+    "Position pregunta dónde situar una pieza respecto a otras. Lines hace que cada tramo tenga efectos en otro lugar. Patterns pregunta qué se repite, se anula o cambia según una regla. Son grupos de navegación, no prerrequisitos.",
+    "Position interroge le placement relatif. Lines donne à chaque segment des conséquences ailleurs. Patterns demande ce qui se répète, s’annule ou change selon une règle. Ces groupes facilitent la navigation ; ils ne sont pas des prérequis."
+   ],
+   [
+    "Use the browser to start without setup or install a local app to keep the notebook close at hand. Short repeat sessions replace streaks and notifications; the activity remains a puzzle, not a reward system.",
+    "Use o navegador para começar sem configuração ou instale o aplicativo local para manter o caderno por perto. Sessões curtas e repetíveis substituem sequências e notificações; o foco continua no puzzle, não em recompensas.",
+    "Usa el navegador para comenzar sin configuración o instala la aplicación local para tener el cuaderno a mano. Las sesiones breves y repetibles sustituyen las rachas y notificaciones; lo importante es el puzle, no las recompensas.",
+    "Jouez dans le navigateur sans configuration ou installez l’application locale pour garder le carnet à portée de main. Des séances brèves et répétables remplacent les séries et notifications ; l’intérêt reste l’énigme, pas la récompense."
+   ],
+   [
+    "The unit of design is a reversible decision: a cell, a link, an orientation, a position in a route. Let the board communicate whether an object is fixed, editable or selected before introducing a special rule. Difficulty should come from the interaction of clues rather than from learning a second vocabulary of controls.",
+    "A unidade de design é uma decisão reversível: uma casa, um vínculo, uma orientação ou um passo da rota. O tabuleiro indica se um objeto é fixo, editável ou selecionado antes de introduzir uma regra especial. A dificuldade vem da interação entre pistas, não de aprender um segundo vocabulário de controles.",
+    "La unidad de diseño es una decisión reversible: casilla, vínculo, orientación o paso. El tablero comunica si un objeto es fijo, editable o seleccionado antes de introducir una regla especial. La dificultad proviene de combinar pistas, no de un nuevo vocabulario de controles.",
+    "L’unité de conception est une décision réversible : case, lien, orientation ou pas. Le plateau précise ce qui est fixe, éditable ou sélectionné avant d’introduire une règle spéciale. La difficulté vient de l’interaction des indices, pas d’un nouveau vocabulaire de commandes."
+   ]
   ]
  },
  "brand": {
-  "titles":["Brand manual","Manual de marca","Manual de marca","Manuel de marque"],
-  "sections":[
-   ["Use Dot and Rule. for the accessible name and Dot & Rule. for the visual signature. The ampersand is light and italic in the accent colour. Draw one trailing dot, not an icon or a second typographic mark.", "Use Dot and Rule. como nome acessível e Dot & Rule. na assinatura visual. O & é leve, itálico e na cor de destaque. Desenhe um único ponto final, sem ícone ou segundo sinal tipográfico.", "Usa Dot and Rule. como nombre accesible y Dot & Rule. como firma visual. La & es ligera, cursiva y en el color de acento. Dibuja un único punto final, no un icono ni un segundo signo.", "Utilisez Dot and Rule. comme nom accessible et Dot & Rule. comme signature visuelle. L’esperluette est légère, en italique et de la couleur d’accent. Tracez un seul point final, sans icône ni second signe."],
-   ["Georgia (or Times New Roman) sets the wordmark and headings; Helvetica Neue or Arial sets body copy; use a monospace face for small labels and level numbers. Leave at least the width of the final dot twice over as clear space around compact signatures.", "Georgia (ou Times New Roman) compõe a assinatura e os títulos; Helvetica Neue ou Arial, o corpo; uma fonte monoespaçada, as etiquetas e fases. Como respiro em assinaturas compactas, deixe ao menos duas larguras do ponto final ao redor.", "Georgia (o Times New Roman) compone la firma y los títulos; Helvetica Neue o Arial, el cuerpo; una monoespaciada, las etiquetas y los niveles. Deja al menos el doble del ancho del punto final alrededor de las firmas compactas.", "Georgia (ou Times New Roman) compose la signature et les titres ; Helvetica Neue ou Arial, le corps ; une police à chasse fixe, les étiquettes et les numéros. Laissez autour des petites signatures au moins deux fois la largeur du point final."],
-   ["Do not stretch the signature or emboss it with shadows. Use Type + grid + light rule rather than ornamental cards. The accent marks actions and selected evidence; never make it the only difference between two states.", "Não estique a assinatura nem aplique sombras. Prefira tipografia, grade e filete fino a cartões ornamentais. O destaque sinaliza ações e evidências selecionadas; ele nunca deve ser a única diferença entre dois estados.", "No estires la firma ni apliques sombras. Prefiere tipografía, cuadrícula y filetes delgados a tarjetas decorativas. El acento señala acciones y evidencias seleccionadas; nunca debe ser la única diferencia entre estados.", "N’étirez pas la signature et n’ajoutez pas d’ombres. Préférez typographie, grille et filet fin aux encarts décoratifs. L’accent signale actions et indices sélectionnés ; il ne doit jamais être la seule différence entre deux états."]
+  "titles": [
+   "Brand manual",
+   "Manual de marca",
+   "Manual de marca",
+   "Manuel de marque"
+  ],
+  "sections": [
+   [
+    "Use Dot and Rule. for the accessible name and Dot & Rule. for the visual signature. The ampersand is light and italic in the accent colour. Draw one trailing dot, not an icon or a second typographic mark.",
+    "Use Dot and Rule. como nome acessível e Dot & Rule. na assinatura visual. O & é leve, itálico e na cor de destaque. Desenhe um único ponto final, sem ícone ou segundo sinal tipográfico.",
+    "Usa Dot and Rule. como nombre accesible y Dot & Rule. como firma visual. La & es ligera, cursiva y en el color de acento. Dibuja un único punto final, no un icono ni un segundo signo.",
+    "Utilisez Dot and Rule. comme nom accessible et Dot & Rule. comme signature visuelle. L’esperluette est légère, en italique et de la couleur d’accent. Tracez un seul point final, sans icône ni second signe."
+   ],
+   [
+    "Georgia (or Times New Roman) sets the wordmark and headings; Helvetica Neue or Arial sets body copy; use a monospace face for small labels and level numbers. Leave at least the width of the final dot twice over as clear space around compact signatures.",
+    "Georgia (ou Times New Roman) compõe a assinatura e os títulos; Helvetica Neue ou Arial, o corpo; uma fonte monoespaçada, as etiquetas e fases. Como respiro em assinaturas compactas, deixe ao menos duas larguras do ponto final ao redor.",
+    "Georgia (o Times New Roman) compone la firma y los títulos; Helvetica Neue o Arial, el cuerpo; una monoespaciada, las etiquetas y los niveles. Deja al menos el doble del ancho del punto final alrededor de las firmas compactas.",
+    "Georgia (ou Times New Roman) compose la signature et les titres ; Helvetica Neue ou Arial, le corps ; une police à chasse fixe, les étiquettes et les numéros. Laissez autour des petites signatures au moins deux fois la largeur du point final."
+   ],
+   [
+    "Do not stretch the signature or emboss it with shadows. Use Type + grid + light rule rather than ornamental cards. The accent marks actions and selected evidence; never make it the only difference between two states.",
+    "Não estique a assinatura nem aplique sombras. Prefira tipografia, grade e filete fino a cartões ornamentais. O destaque sinaliza ações e evidências selecionadas; ele nunca deve ser a única diferença entre dois estados.",
+    "No estires la firma ni apliques sombras. Prefiere tipografía, cuadrícula y filetes delgados a tarjetas decorativas. El acento señala acciones y evidencias seleccionadas; nunca debe ser la única diferencia entre estados.",
+    "N’étirez pas la signature et n’ajoutez pas d’ombres. Préférez typographie, grille et filet fin aux encarts décoratifs. L’accent signale actions et indices sélectionnés ; il ne doit jamais être la seule différence entre deux états."
+   ]
   ]
  },
  "interface": {
-  "titles":["Interface and accessibility","Interface e acessibilidade","Interfaz y accesibilidad","Interface et accessibilité"],
-  "sections":[
-   ["On wide screens, read the controls beside the board. On a phone the same board and controls are stacked. Open the game list to jump directly, or use the three families to return to the last board in each.", "Em telas largas, leia os controles ao lado do tabuleiro. No celular, o mesmo tabuleiro e os controles ficam em uma coluna. Abra a lista para saltar de jogo ou use as três famílias para retomar o último visitado em cada uma.", "En pantallas anchas, lee los controles junto al tablero. En el móvil se apilan el mismo tablero y controles. Abre la lista para cambiar de juego o usa las tres familias para volver al último de cada una.", "Sur écran large, les commandes sont à côté du plateau. Sur téléphone, les mêmes éléments s’empilent. Ouvrez la liste pour changer de jeu ou utilisez les trois familles pour revenir au dernier jeu visité."],
-   ["Use Tab to reach controls, then Enter or Space to activate native buttons. On touch, tap the same targets. Read fixed clues from their labels and shapes, not from colour alone. Undo cancels a selection before removing a committed move.", "Use Tab para focar os controles e Enter ou Espaço para ativar botões nativos. Na tela de toque, toque nos mesmos alvos. Reconheça pistas por rótulos e formas, não só pela cor. Desfazer cancela uma seleção antes de remover um lance confirmado.", "Usa Tab para enfocar los controles y Enter o Espacio para activar botones nativos. En pantalla táctil, toca los mismos blancos. Distingue pistas por etiquetas y formas, no solo color. Deshacer cancela una selección antes de quitar una jugada confirmada.", "Utilisez Tab pour atteindre les commandes, puis Entrée ou Espace pour activer les boutons natifs. Sur écran tactile, touchez les mêmes cibles. Reconnaissez les indices par leur libellé et leur forme, pas seulement la couleur. Annuler retire d’abord une sélection."],
-   ["Choose How to play for an independent example; pause, replay or step manually. Reduced motion starts on static steps. Theme, language and local progress are separate settings. Browser checks do not replace physical-device and assistive-technology checks.", "Abra Como jogar para um exemplo independente; pause, repita ou avance manualmente. Com movimento reduzido, as etapas começam estáticas. Tema, idioma e progresso local são separados. Testes de navegador não substituem aparelhos físicos e tecnologia assistiva.", "Abre Cómo jugar para ver un ejemplo independiente; pausa, repite o avanza manualmente. Con movimiento reducido, los pasos son estáticos por defecto. Tema, idioma y progreso se guardan por separado. El navegador no sustituye las pruebas en dispositivos físicos y tecnologías de apoyo.", "Ouvrez Comment jouer pour un exemple indépendant ; mettez en pause, relisez ou avancez par étape. En mouvement réduit, l’exemple commence en étapes statiques. Thème, langue et progression sont distincts. Les tests navigateur ne remplacent pas les appareils physiques et aides techniques."]
+  "titles": [
+   "Interface and accessibility",
+   "Interface e acessibilidade",
+   "Interfaz y accesibilidad",
+   "Interface et accessibilité"
+  ],
+  "sections": [
+   [
+    "The entrance shows the wordmark in a 2.75-second animation, then opens the catalog instead of starting a puzzle. Choose a game style or keep All, then select a game. The selected board takes over the main area. Theme and language remain available, and reduced-motion settings skip the animated entrance. On wide screens controls sit beside the board; on mobile the same controls and board are stacked.",
+    "A entrada mostra a marca numa animação de 2,75 segundos e abre o catálogo sem iniciar uma partida. Escolha um estilo, ou mantenha Todos, e abra um jogo. O tabuleiro assume a área principal. Tema e idioma continuam disponíveis; a preferência por movimento reduzido pula a animação. Em telas largas os controles ficam ao lado do tabuleiro; no celular os mesmos elementos ficam em uma coluna.",
+    "La entrada muestra la marca en una animación de 2,75 segundos y abre el catálogo sin iniciar una partida. Elige un estilo de juego o conserva Todos y abre un juego. El tablero ocupa el área principal. Tema e idioma siguen disponibles; la preferencia de movimiento reducido omite la animación. En pantallas anchas los controles están junto al tablero; en el móvil se apilan.",
+    "L’entrée affiche la marque dans une animation de 2,75 secondes puis ouvre le catalogue, sans débuter de partie. Choisissez un style ou gardez Tous, puis ouvrez un jeu. Le plateau occupe la zone principale. Thème et langue restent disponibles ; en mouvement réduit, l’animation est ignorée. Sur écran large, les commandes côtoient le plateau ; sur mobile, elles s’empilent."
+   ],
+   [
+    "Use Tab to reach controls, then Enter or Space to activate native buttons. On touch, tap the same targets. Read fixed clues from their labels and shapes, not from colour alone. Undo cancels a selection before removing a committed move.",
+    "Use Tab para focar os controles e Enter ou Espaço para ativar botões nativos. Na tela de toque, toque nos mesmos alvos. Reconheça pistas por rótulos e formas, não só pela cor. Desfazer cancela uma seleção antes de remover um lance confirmado.",
+    "Usa Tab para enfocar los controles y Enter o Espacio para activar botones nativos. En pantalla táctil, toca los mismos blancos. Distingue pistas por etiquetas y formas, no solo color. Deshacer cancela una selección antes de quitar una jugada confirmada.",
+    "Utilisez Tab pour atteindre les commandes, puis Entrée ou Espace pour activer les boutons natifs. Sur écran tactile, touchez les mêmes cibles. Reconnaissez les indices par leur libellé et leur forme, pas seulement la couleur. Annuler retire d’abord une sélection."
+   ],
+   [
+    "Choose How to play for an independent example; pause, replay or step manually. Reduced motion starts on static steps. Theme, language and local progress are separate settings. Browser checks do not replace physical-device and assistive-technology checks.",
+    "Abra Como jogar para um exemplo independente; pause, repita ou avance manualmente. Com movimento reduzido, as etapas começam estáticas. Tema, idioma e progresso local são separados. Testes de navegador não substituem aparelhos físicos e tecnologia assistiva.",
+    "Abre Cómo jugar para ver un ejemplo independiente; pausa, repite o avanza manualmente. Con movimiento reducido, los pasos son estáticos por defecto. Tema, idioma y progreso se guardan por separado. El navegador no sustituye las pruebas en dispositivos físicos y tecnologías de apoyo.",
+    "Ouvrez Comment jouer pour un exemple indépendant ; mettez en pause, relisez ou avancez par étape. En mouvement réduit, l’exemple commence en étapes statiques. Thème, langue et progression sont distincts. Les tests navigateur ne remplacent pas les appareils physiques et aides techniques."
+   ],
+   [
+    "Free play is the default: try legal gestures, undo, redo and request a hint when you want one. Turn on Assisted mode to reject a move proved to make completion impossible. If the check cannot finish, the move is not saved and the app says it was not verified; neither message reveals a move or a solution.",
+    "O modo livre é o padrão: experimente jogadas previstas pelas regras, desfaça, refaça e peça dicas quando quiser. Ative Modo assistido para rejeitar uma jogada comprovadamente sem continuação válida. Se a verificação não concluir, a jogada não é salva e o app avisa que ela não foi verificada; nenhum aviso entrega a solução.",
+    "El juego libre es el predeterminado: prueba jugadas permitidas, deshaz, rehace y pide pistas cuando quieras. Activa Modo asistido para rechazar jugadas que imposibilitan la solución. Si la comprobación no termina, la jugada no se guarda y la aplicación indica que no fue verificada; ningún aviso revela la solución.",
+    "Le jeu libre est le mode initial : essayez les coups permis, annulez, rétablissez et demandez un indice lorsque vous le souhaitez. Activez Mode assisté pour rejeter un coup qui rend la résolution impossible. Si la vérification n’aboutit pas, le coup n’est pas enregistré et l’application indique qu’il n’a pas été vérifié ; aucun message ne donne la solution."
+   ]
   ]
  },
  "games": {
-  "titles":["The complete game companion","Companheiro de todos os jogos","Guía de todos los juegos","Compagnon de tous les jeux"],
-  "sections":[
-   ["Read the goal, then look at the first move’s implication rather than memorising a solution. The illustrated examples are independent training boards.", "Leia o objetivo e observe a consequência do primeiro passo, em vez de decorar uma solução. Os exemplos ilustrados são tabuleiros independentes de treino.", "Lee el objetivo y observa la consecuencia del primer movimiento en lugar de memorizar una solución. Los ejemplos ilustrados son tableros independientes de práctica.", "Lisez l’objectif puis observez les conséquences du premier geste au lieu de mémoriser une solution. Les exemples illustrés sont des plateaux d’entraînement indépendants."]
+  "titles": [
+   "The complete game companion",
+   "Companheiro de todos os jogos",
+   "Guía de todos los juegos",
+   "Compagnon de tous les jeux"
+  ],
+  "sections": [
+   [
+    "Read the goal, then look at the first move’s implication rather than memorising a solution. The illustrated examples are independent training boards.",
+    "Leia o objetivo e observe a consequência do primeiro passo, em vez de decorar uma solução. Os exemplos ilustrados são tabuleiros independentes de treino.",
+    "Lee el objetivo y observa la consecuencia del primer movimiento en lugar de memorizar una solución. Los ejemplos ilustrados son tableros independientes de práctica.",
+    "Lisez l’objectif puis observez les conséquences du premier geste au lieu de mémoriser une solution. Les exemples illustrés sont des plateaux d’entraînement indépendants."
+   ]
   ]
  },
  "levels": {
-  "titles":["Level design notebook","Caderno de level design","Cuaderno de diseño de niveles","Carnet de conception des niveaux"],
-  "sections":[
-   ["The five original boards in each game are reference anchors. Other candidate boards come from fixed seeds and sometimes bounded campaign-only parameters. Review one mechanic at a time: compare clue density, plausible local choices and the cost of coordinating them, then verify all boards.", "Os cinco tabuleiros originais de cada jogo são âncoras de referência. Os demais candidatos vêm de sementes fixas e, às vezes, de parâmetros exclusivos da campanha. Revise uma mecânica por vez: compare densidade de pistas, escolhas locais plausíveis e o custo de coordená-las, depois valide todos os tabuleiros.", "Los cinco tableros originales de cada juego son anclas de referencia. Los otros candidatos provienen de semillas fijas y a veces de parámetros exclusivos de la campaña. Revisa una mecánica a la vez: compara densidad, opciones locales plausibles y su coordinación; después valida todos los tableros.", "Les cinq plateaux d’origine de chaque jeu sont des références. Les autres candidats proviennent de graines fixes et parfois de paramètres propres à la campagne. Révisez une mécanique à la fois : comparez densité des indices, choix locaux plausibles et coordination, puis vérifiez tous les plateaux."],
-   ["Interpret each exercise using the named signal in its table; it is not comparable across games. Ties can support practice without escalation. A solver proves that a goal is reachable, not that an unaided person will find it easy.", "Interprete cada exercício pelo sinal nomeado em sua tabela; ele não é comparável entre jogos. Empates permitem praticar sem subir o esforço. O solucionador prova que a meta é alcançável, não que uma pessoa vai achá-la fácil sem apoio.", "Interpreta cada ejercicio con la señal indicada en su tabla; no se compara entre juegos. Los empates permiten practicar sin elevar el esfuerzo. El solucionador prueba que la meta se puede alcanzar, no que resulte fácil sin ayuda.", "Interprétez chaque exercice par le signal nommé dans son tableau ; il ne se compare pas entre jeux. Les paliers permettent de pratiquer sans augmenter l’effort. Le solveur prouve que le but est accessible, non qu’une personne le trouvera facile sans aide."]
+  "titles": [
+   "Level design notebook",
+   "Caderno de level design",
+   "Cuaderno de diseño de niveles",
+   "Carnet de conception des niveaux"
+  ],
+  "sections": [
+   [
+    "The five original boards in each game are reference anchors. Other candidate boards come from fixed seeds and sometimes bounded campaign-only parameters. Review one mechanic at a time: compare clue density, plausible local choices and the cost of coordinating them, then verify all boards.",
+    "Os cinco tabuleiros originais de cada jogo são âncoras de referência. Os demais candidatos vêm de sementes fixas e, às vezes, de parâmetros exclusivos da campanha. Revise uma mecânica por vez: compare densidade de pistas, escolhas locais plausíveis e o custo de coordená-las, depois valide todos os tabuleiros.",
+    "Los cinco tableros originales de cada juego son anclas de referencia. Los otros candidatos provienen de semillas fijas y a veces de parámetros exclusivos de la campaña. Revisa una mecánica a la vez: compara densidad, opciones locales plausibles y su coordinación; después valida todos los tableros.",
+    "Les cinq plateaux d’origine de chaque jeu sont des références. Les autres candidats proviennent de graines fixes et parfois de paramètres propres à la campagne. Révisez une mécanique à la fois : comparez densité des indices, choix locaux plausibles et coordination, puis vérifiez tous les plateaux."
+   ],
+   [
+    "Interpret each exercise using the named signal in its table; it is not comparable across games. Ties can support practice without escalation. A solver proves that a goal is reachable, not that an unaided person will find it easy.",
+    "Interprete cada exercício pelo sinal nomeado em sua tabela; ele não é comparável entre jogos. Empates permitem praticar sem subir o esforço. O solucionador prova que a meta é alcançável, não que uma pessoa vai achá-la fácil sem apoio.",
+    "Interpreta cada ejercicio con la señal indicada en su tabla; no se compara entre juegos. Los empates permiten practicar sin elevar el esfuerzo. El solucionador prueba que la meta se puede alcanzar, no que resulte fácil sin ayuda.",
+    "Interprétez chaque exercice par le signal nommé dans son tableau ; il ne se compare pas entre jeux. Les paliers permettent de pratiquer sans augmenter l’effort. Le solveur prouve que le but est accessible, non qu’une personne le trouvera facile sans aide."
+   ],
+   [
+    "For each game, the plates show level 01, level 05 and level 10 without moves. Look first at the clue geometry, then compare the table of all ten levels. A greater board size or a smaller number of clues can raise the search burden but is not a universal difficulty formula.",
+    "Para cada jogo, as figuras mostram as fases 01, 05 e 10 sem jogadas. Observe primeiro a geometria das pistas e compare na tabela as dez fases. Um tabuleiro maior ou menos pistas podem exigir mais busca, mas não são uma fórmula universal da dificuldade.",
+    "Las imágenes de cada juego muestran los niveles 01, 05 y 10 sin jugadas. Observa la geometría de las pistas y después compara los diez niveles en la tabla. Un tablero mayor o menos pistas pueden exigir más búsqueda, pero no forman una fórmula universal.",
+    "Pour chaque jeu, les planches montrent les niveaux 01, 05 et 10 sans aucun coup. Observez la géométrie des indices et comparez les dix niveaux du tableau. Un plateau plus grand ou moins d’indices peuvent accroître la recherche, sans constituer une formule universelle."
+   ]
   ]
  },
  "generation": {
-  "titles":["Generation and hints","Geração e dicas","Generación y pistas","Génération et indices"],
-  "sections":[
-   ["Reproduce a random board with the game, difficulty and integer seed. The generation audit samples all 87 combinations and checks for errors, solved start states and duplicate board representations; generation time only describes the audit machine.", "Reproduza um tabuleiro com jogo, dificuldade e semente inteira. A auditoria amostra as 87 combinações e verifica erros, estados iniciais resolvidos e repetições de tabuleiro; o tempo de geração só descreve a máquina da auditoria.", "Reproduce un tablero con juego, dificultad y semilla entera. La auditoría muestrea las 87 combinaciones y comprueba errores, estados iniciales resueltos y tableros repetidos; el tiempo de generación solo describe la máquina de auditoría.", "Reproduisez un plateau par jeu, difficulté et graine entière. L’audit échantillonne les 87 combinaisons et vérifie erreurs, départs résolus et plateaux répétés ; le temps mesuré ne décrit que la machine d’audit."],
-   ["A candidate constructed from a witness must still pass the rule validator. If uniqueness is required, test for a second solution. Inflow instead accepts any legal connected orientation that reaches zero at the required distances.", "Um candidato construído a partir de uma resposta precisa passar pelo verificador de regras. Quando a unicidade é exigida, busque uma segunda solução. Inflow aceita qualquer orientação legal que chegue ao zero nas distâncias pedidas.", "Un candidato construido a partir de una respuesta debe pasar por el verificador de reglas. Si se exige unicidad, busca una segunda solución. Inflow acepta cualquier orientación legal que llegue al cero a las distancias pedidas.", "Un candidat construit à partir d’une solution doit passer le vérificateur de règles. Si l’unicité est requise, cherchez une seconde solution. Inflow accepte toute orientation légale qui atteint le zéro aux distances demandées."],
-   ["Hints should describe a constraint or consequence, not a move. A bounded solver that stops without proof has an unknown result. The tutorial may show an exact move because it uses a separate example and never touches the current board.", "A dica deve descrever uma restrição ou consequência, não um lance pronto. Um solucionador limitado que para sem prova tem resultado desconhecido. O tutorial pode mostrar um lance exato porque usa um exemplo separado e nunca altera o tabuleiro atual.", "Una pista debe describir una restricción o consecuencia, no una jugada. Un solucionador limitado que se detiene sin prueba tiene resultado desconocido. El tutorial puede mostrar una jugada porque usa un ejemplo separado y nunca altera el tablero actual.", "Un indice décrit une contrainte ou une conséquence, pas un coup prêt à jouer. Un solveur limité interrompu sans preuve rend un résultat inconnu. Le tutoriel peut montrer un geste exact car il utilise un exemple séparé et ne touche jamais le plateau courant."]
+  "titles": [
+   "Generation and hints",
+   "Geração e dicas",
+   "Generación y pistas",
+   "Génération et indices"
+  ],
+  "sections": [
+   [
+    "Reproduce a random board with the game, difficulty and integer seed. The generation audit samples all 87 combinations and checks for errors, solved start states and duplicate board representations; generation time only describes the audit machine.",
+    "Reproduza um tabuleiro com jogo, dificuldade e semente inteira. A auditoria amostra as 87 combinações e verifica erros, estados iniciais resolvidos e repetições de tabuleiro; o tempo de geração só descreve a máquina da auditoria.",
+    "Reproduce un tablero con juego, dificultad y semilla entera. La auditoría muestrea las 87 combinaciones y comprueba errores, estados iniciales resueltos y tableros repetidos; el tiempo de generación solo describe la máquina de auditoría.",
+    "Reproduisez un plateau par jeu, difficulté et graine entière. L’audit échantillonne les 87 combinaisons et vérifie erreurs, départs résolus et plateaux répétés ; le temps mesuré ne décrit que la machine d’audit."
+   ],
+   [
+    "A candidate constructed from a witness must still pass the rule validator. If uniqueness is required, test for a second solution. Inflow instead accepts any legal connected orientation that reaches zero at the required distances.",
+    "Um candidato construído a partir de uma resposta precisa passar pelo verificador de regras. Quando a unicidade é exigida, busque uma segunda solução. Inflow aceita qualquer orientação legal que chegue ao zero nas distâncias pedidas.",
+    "Un candidato construido a partir de una respuesta debe pasar por el verificador de reglas. Si se exige unicidad, busca una segunda solución. Inflow acepta cualquier orientación legal que llegue al cero a las distancias pedidas.",
+    "Un candidat construit à partir d’une solution doit passer le vérificateur de règles. Si l’unicité est requise, cherchez une seconde solution. Inflow accepte toute orientation légale qui atteint le zéro aux distances demandées."
+   ],
+   [
+    "Hints should describe a constraint or consequence, not a move. A bounded solver that stops without proof has an unknown result. The tutorial may show an exact move because it uses a separate example and never touches the current board.",
+    "A dica deve descrever uma restrição ou consequência, não um lance pronto. Um solucionador limitado que para sem prova tem resultado desconhecido. O tutorial pode mostrar um lance exato porque usa um exemplo separado e nunca altera o tabuleiro atual.",
+    "Una pista debe describir una restricción o consecuencia, no una jugada. Un solucionador limitado que se detiene sin prueba tiene resultado desconocido. El tutorial puede mostrar una jugada porque usa un ejemplo separado y nunca altera el tablero actual.",
+    "Un indice décrit une contrainte ou une conséquence, pas un coup prêt à jouer. Un solveur limité interrompu sans preuve rend un résultat inconnu. Le tutoriel peut montrer un geste exact car il utilise un exemple séparé et ne touche jamais le plateau courant."
+   ],
+   [
+    "Production chain: specify the permitted moves and victory condition; start from reference anchors and seed candidates; produce a board using the selected difficulty band; validate the board independently of the interface; then replay a separate example for training and export the actual states. The board shown here is the player's initial information, never the hidden witness.",
+    "Fluxo de criação: especifique as jogadas permitidas e a condição de vitória; parta das âncoras de referência e candidatos por semente; produza o tabuleiro na faixa de dificuldade; valide o resultado independentemente da interface; reproduza um exemplo separado de prática e exporte os estados reais. As figuras mostram a informação inicial do jogador, nunca a solução usada na construção.",
+    "Flujo de creación: especifica las jugadas y la victoria; parte de referencias y candidatos por semilla; produce el tablero en la franja elegida; valida aparte de la interfaz; reproduce un ejemplo de práctica y exporta los estados reales. En las figuras solo aparece la información inicial, no la solución de construcción.",
+    "Chaîne de création : spécifiez les coups et la victoire ; partez des références et des candidats par graine ; produisez le plateau dans la bande choisie ; validez hors interface ; rejouez un exemple distinct et exportez les états réels. Les figures montrent l’information initiale, jamais la solution de construction."
+   ],
+   [
+    "Assisted mode asks if a proposed position has a continuation under the same constraint model. One witness keeps the move; a completed proof of impossibility rejects it; an exhausted search budget keeps the outcome unknown and issues a separate notice. The player's board and undo history are left unchanged by rejected moves.",
+    "O modo assistido pergunta se a posição proposta tem continuação no mesmo modelo de restrições. Uma solução possível permite o lance; a prova de impossibilidade o rejeita; o limite de busca mantém o resultado desconhecido e produz um aviso separado. Lances rejeitados não mudam tabuleiro nem histórico.",
+    "El modo asistido pregunta si la posición propuesta tiene continuación en el mismo modelo de restricciones. Una solución permite la jugada; una prueba de imposibilidad la rechaza; agotar la búsqueda deja el resultado como desconocido y muestra otro aviso. El tablero y el historial no cambian al rechazar.",
+    "Le mode assisté demande si la position proposée admet une suite dans le même modèle de contraintes. Une solution autorise le coup ; une preuve d’impossibilité le rejette ; un budget de recherche épuisé laisse le résultat inconnu et affiche un autre message. Le plateau et l’historique ne changent pas lors d’un rejet."
+   ]
   ]
  }
 }
