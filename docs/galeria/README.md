@@ -6,6 +6,8 @@ Capturas do aplicativo real em Chromium (computador 1440 × 1000 e celular emula
 O arquivo original sem perdas abre ao clicar em cada miniatura; capturas de página inteira podem exceder a altura da janela.
 As imagens de interação mostram ações parciais, não gabaritos. Os exemplos de celular não são evidência de teste em aparelho físico.
 
+> As capturas de navegação registram o visual da data em que foram feitas; o catálogo publicado é a referência para os jogos disponíveis.
+
 ## Navegação e ajuda
 
 | Tela | Computador | Celular |
@@ -17,7 +19,7 @@ As imagens de interação mostram ações parciais, não gabaritos. Os exemplos 
 | Dica de raciocínio durante a partida | [![Dica de raciocínio durante a partida em computador](interface/05-hint-desktop-mini.webp)](interface/05-hint-desktop.webp) | [![Dica de raciocínio durante a partida em celular](interface/05-hint-mobile-mini.webp)](interface/05-hint-mobile.webp) |
 | Segunda etapa do tutorial de Inflow | [![Segunda etapa do tutorial de Inflow em computador](interface/06-tutorial-desktop-mini.webp)](interface/06-tutorial-desktop.webp) | [![Segunda etapa do tutorial de Inflow em celular](interface/06-tutorial-mobile-mini.webp)](interface/06-tutorial-mobile.webp) |
 
-## 23 jogos
+## 22 jogos
 
 <details><summary>01 · Mirror Line</summary>
 
@@ -137,17 +139,6 @@ Primeira união entre duas casas adjacentes.
 |---|---|---|
 | Início, tema claro | [![Seams em computador, tema claro antes da primeira ação](jogos/13-desktop-light-mini.webp)](jogos/13-desktop-light.webp) | [![Seams em celular, tema claro antes da primeira ação](jogos/13-mobile-light-mini.webp)](jogos/13-mobile-light.webp) |
 | Interação, tema escuro | [![Seams em computador, tema escuro em interação](jogos/13-desktop-dark-mini.webp)](jogos/13-desktop-dark.webp) | [![Seams em celular, tema escuro em interação](jogos/13-mobile-dark-mini.webp)](jogos/13-mobile-dark.webp) |
-
-</details>
-
-<details><summary>14 · Quarter Turn</summary>
-
-Uma peça após a rotação em quarto de volta.
-
-| Estado | Computador | Celular |
-|---|---|---|
-| Início, tema claro | [![Quarter Turn em computador, tema claro antes da primeira ação](jogos/14-desktop-light-mini.webp)](jogos/14-desktop-light.webp) | [![Quarter Turn em celular, tema claro antes da primeira ação](jogos/14-mobile-light-mini.webp)](jogos/14-mobile-light.webp) |
-| Interação, tema escuro | [![Quarter Turn em computador, tema escuro em interação](jogos/14-desktop-dark-mini.webp)](jogos/14-desktop-dark.webp) | [![Quarter Turn em celular, tema escuro em interação](jogos/14-mobile-dark-mini.webp)](jogos/14-mobile-dark.webp) |
 
 </details>
 

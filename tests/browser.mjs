@@ -101,9 +101,9 @@ try {
     const el = action=>page.locator(`[data-action="${action}"]`).first();
     const press = async action=>touch ? el(action).tap() : el(action).press('Enter');
     await page.goto(process.env.APP_URL ?? 'http://127.0.0.1:8765');
-    assert.equal(await page.locator('.catalog button').count(),23);
+    assert.equal(await page.locator('.catalog button').count(),22);
     assert.equal(await page.locator('.field').count(),0);
-    assert.equal(await page.locator('.catalog button .catalog-icon[aria-hidden="true"]').count(),23);
+    assert.equal(await page.locator('.catalog button .catalog-icon[aria-hidden="true"]').count(),22);
     const catalogFits=()=>page.locator('.catalog button').evaluateAll(cards=>cards.every(card=>{
       const title=card.querySelector('.catalog-title');
       const icon=card.querySelector('.catalog-icon');
@@ -114,7 +114,7 @@ try {
     }));
     assert.ok(await catalogFits(),'Ícone, título e seta cabem em cada cartão');
 
-    assert.deepEqual(await page.locator('.catalog-index').allTextContents(),Array.from({length:23},(_,i)=>String(i+1).padStart(2,'0')));
+    assert.deepEqual(await page.locator('.catalog-index').allTextContents(),Array.from({length:22},(_,i)=>String(i+1).padStart(2,'0')));
     assert.equal(await page.locator('.home-brand').evaluate(el=>getComputedStyle(el,'::after').borderTopStyle),'double');
     assert.equal(await page.locator('.catalog-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width>760?3:2);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -124,11 +124,11 @@ try {
     assert.ok(await catalogFits(),'O tema escuro mantém os ícones e títulos alinhados');
     await press('theme');
     await page.locator('.theme-icon--moon').waitFor({state:'visible'});
-    for (const removed of ['05','09','15','16','18','19']){
+    for (const removed of ['05','09','14','15','16','18','19']){
       assert.equal(await el('g'+removed).count(),0,removed);
       await page.goto(appUrl+'#game-'+removed);
       await page.waitForURL(url=>url.hash==='');
-      assert.equal(await page.locator('.catalog button').count(),23);
+      assert.equal(await page.locator('.catalog button').count(),22);
       assert.equal(await page.locator('.field').count(),0);
     }
     await page.goto(appUrl+'#game-06');
@@ -329,7 +329,6 @@ try {
     }
     for(const [id,name,moves] of [
       ['10','Misprint',['align-prints','print-zoom-0','c0','print-zoom-0','c7','c9','c14']],
-      ['14','Quarter Turn',['c0','rotate-0','c1','c1','c1','c3']],
     ]) {
       await press('menu');
       await press('g'+id);

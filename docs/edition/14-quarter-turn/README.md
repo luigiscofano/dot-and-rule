@@ -1,6 +1,10 @@
 # 14 · Quarter Turn
 
+> Arquivo histórico: Quarter Turn não faz mais parte do catálogo jogável.
+
 [Dot & Rule.](../../../README.md) · [PDF](manual.pdf) · [Code](../../../src/logic/rotation-prints.mjs)
+
+Capturas da edição anterior: [computador claro](capturas/14-desktop-light.webp) · [computador escuro](capturas/14-desktop-dark.webp) · [celular claro](capturas/14-mobile-light.webp) · [celular escuro](capturas/14-mobile-dark.webp).
 
 [![Practice board: before and after](practice.png)](practice.png)
 
@@ -57,7 +61,7 @@ Before and after · 347857
 | Medium | 4 × 4 | 9 |  |
 | Hard | 5 × 5 | 14 |  |
 
-These are snapshots of the current campaign and a fixed random sample, not a human difficulty rating.
+These are snapshots of the historical campaign and a fixed random sample, not a human difficulty rating.
 
 ### Strategy in action
 [Manual PDF](manual.pdf) · These moves solve a separate practice board, not a campaign level.
@@ -120,7 +124,7 @@ Antes e depois · 347857
 | Médio | 4 × 4 | 9 |  |
 | Difícil | 5 × 5 | 14 |  |
 
-São retratos da campanha atual e de uma amostra aleatória fixa, não uma medição da dificuldade humana.
+São retratos da campanha histórica e de uma amostra aleatória fixa, não uma medição da dificuldade humana.
 
 ### Estratégia em ação
 [Manual PDF](manual.pdf) · Os lances resolvem um tabuleiro independente de prática, não uma fase da campanha.
@@ -183,7 +187,7 @@ Antes y después · 347857
 | Medio | 4 × 4 | 9 |  |
 | Difícil | 5 × 5 | 14 |  |
 
-Son retratos de la campaña actual y de una muestra aleatoria fija, no una medida de dificultad humana.
+Son retratos de la campaña histórica y de una muestra aleatoria fija, no una medida de dificultad humana.
 
 ### Estrategia en acción
 [Manual PDF](manual.pdf) · Las jugadas resuelven un tablero de práctica independiente, no un nivel de la campaña.

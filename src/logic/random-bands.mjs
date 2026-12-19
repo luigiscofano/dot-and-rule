@@ -20,7 +20,6 @@ export const randomCuts=Object.freeze({
   '11':[24,36], // Skip Turn
   '12':[31,44], // Pulse Ring
   '13':[52,102], // Seams
-  '14':[93,153], // Quarter Turn
   '17':[19,36], // Margin
   '20':[13,27], // Dial
   '21':[27,59], // Wave

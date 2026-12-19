@@ -14,7 +14,7 @@ Editorial collection of visual logic, deduction and pattern recognition. **Luigi
 
 [![Tandem · Real screenshots](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-The approved reference contains 145 boards. The current application connects 23 rule engines to ten campaign boards per game and four seeded settings (Easy, Medium, Hard and Very hard; [how difficulty is verified](docs/engenharia/dificuldade-muito-dificil.md)). A campaign board can be playable and still be a difficulty candidate.
+The approved reference contains 145 boards. The current application connects 22 rule engines to ten campaign boards per game and four seeded settings (Easy, Medium, Hard and Very hard; [how difficulty is verified](docs/engenharia/dificuldade-muito-dificil.md)). A campaign board can be playable and still be a difficulty candidate.
 
 New Very hard puzzles are benchmarked against level 10 of each game for both board size and the complexity of its own clues or routes.
 
@@ -617,57 +617,6 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 </details>
 
 <details>
-<summary>14 · Quarter Turn</summary>
-
-**Patterns. Transform four pieces and reconcile constraints spanning the entire mosaic.**
-
-**Rules and goal:** Rotate the tiles. Use each quarter turn once and match the full row and column totals.
-
-**Symbols and clues:** Dots move with their tile, angle badges show orientation, and underlined rim counts already match.
-
-**Controls:** Tap a tile or its angle to turn it 90° clockwise. A matching total is underlined. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
-
-**First approach:** Track where the marks move when a tile turns. A half-turn is two quarter-turns; a rotation is not a reflection.
-
-**Common mistake:** Do not count each tile in isolation: an annotated row or column runs across two tiles.
-
-**Advanced approach:** If two angles fit one count, use an intersecting clue or reserve the angle forced by a different tile.
-
-**Progression:** Fewer printed rim counts and larger tiles press you to use the four-angle constraint jointly with the totals.
-
-[![Independent practice diagram: Quarter Turn](docs/edition/14-quarter-turn/practice.png)](docs/edition/14-quarter-turn/practice.png)
-
-<a href="docs/galeria/jogos/14-desktop-light.webp"><img src="docs/galeria/jogos/14-desktop-light.webp" width="225" alt="Quarter Turn · Real screenshots"></a>
-<a href="docs/galeria/jogos/14-mobile-dark.webp"><img src="docs/galeria/jogos/14-mobile-dark.webp" width="225" alt="Quarter Turn · Real screenshots"></a>
-
-**Ten campaign positions**
-
-| # | Size | missing totals | |
-|---|---|---:|---|
-| 01 | 2 × 2 | 0 | Reference |
-| 02 | 3 × 3 | 2 | Seeded board |
-| 03 | 3 × 3 | 4 | Reference |
-| 04 | 3 × 3 | 6 | Seeded board |
-| 05 | 3 × 3 | 7 | Reference |
-| 06 | 4 × 4 | 4 | Seeded board |
-| 07 | 4 × 4 | 12 | Reference |
-| 08 | 5 × 5 | 9 | Seeded board |
-| 09 | 5 × 5 | 17 | Reference |
-| 10 | 5 × 5 | 17 | Seeded board |
-
-**Sample seed 2026**
-
-| # | Size | missing totals | |
-|---|---|---:|---|
-| Easy | 3 × 3 | 3 |  |
-| Medium | 4 × 4 | 9 |  |
-| Hard | 5 × 5 | 14 |  |
-
-[Manual PDF](docs/edition/14-quarter-turn/manual.pdf) · [README](docs/edition/14-quarter-turn/README.md) · [Code](src/logic/rotation-prints.mjs)
-
-</details>
-
-<details>
 <summary>17 · Margin</summary>
 
 **Position. Split a total between two perpendicular intervals and respect independent line placements.**
@@ -1227,6 +1176,8 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 [Manual PDF](docs/edition/29-split-vote/manual.pdf) · [README](docs/edition/29-split-vote/README.md) · [Code](src/logic/split-vote.mjs)
 
 </details>
+
+Quarter Turn is no longer playable on the site; its [historical manual](docs/edition/14-quarter-turn/README.md) remains available.
 
 <a id="books"></a>
 ## Books

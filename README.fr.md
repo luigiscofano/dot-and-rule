@@ -14,7 +14,7 @@ Collection éditoriale de logique visuelle, de déduction et de reconnaissance d
 
 [![Tandem · Captures réelles](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-La référence approuvée contient 145 plateaux. L’application relie 23 moteurs à dix plateaux de campagne par jeu et quatre niveaux avec graine (Facile, Moyen, Difficile et Très difficile ; [comment la difficulté est vérifiée](docs/engenharia/dificuldade-muito-dificil.md)). Un plateau jouable peut rester candidat pour la difficulté.
+La référence approuvée contient 145 plateaux. L’application relie 22 moteurs à dix plateaux de campagne par jeu et quatre niveaux avec graine (Facile, Moyen, Difficile et Très difficile ; [comment la difficulté est vérifiée](docs/engenharia/dificuldade-muito-dificil.md)). Un plateau jouable peut rester candidat pour la difficulté.
 
 Les nouvelles parties Très difficile sont comparées au niveau 10 de chaque jeu selon la taille du plateau et la complexité des indices ou des trajets.
 
@@ -617,57 +617,6 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 </details>
 
 <details>
-<summary>14 · Quarter Turn</summary>
-
-**Motifs. Transformez quatre pièces et conciliez les contraintes de toute la mosaïque.**
-
-**Règles et objectif:** Tournez les pièces. Utilisez chaque angle une fois et respectez les totaux des lignes et colonnes entières.
-
-**Symboles et indices:** Les points tournent avec la pièce, les boutons indiquent l’angle et les totaux soulignés correspondent déjà.
-
-**Commandes:** Touchez une pièce ou son angle pour la tourner de 90° vers la droite. Un total atteint est souligné. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
-
-**Première approche:** Suivez les marques quand la tuile tourne. Un demi-tour vaut deux quarts de tour ; tourner n’est pas réfléchir.
-
-**Erreur courante:** Ne comptez pas la pièce isolément : une ligne ou colonne annotée traverse deux pièces.
-
-**Stratégie avancée:** Si deux angles conviennent à un total, croisez un autre indice ou réservez l’angle imposé par une autre pièce.
-
-**Progression:** Des totaux moins nombreux et de plus grandes pièces obligent à croiser les totaux et l’utilisation unique de chaque angle.
-
-[![Diagramme indépendant d’entraînement: Quarter Turn](docs/edition/14-quarter-turn/practice.png)](docs/edition/14-quarter-turn/practice.png)
-
-<a href="docs/galeria/jogos/14-desktop-light.webp"><img src="docs/galeria/jogos/14-desktop-light.webp" width="225" alt="Quarter Turn · Captures réelles"></a>
-<a href="docs/galeria/jogos/14-mobile-dark.webp"><img src="docs/galeria/jogos/14-mobile-dark.webp" width="225" alt="Quarter Turn · Captures réelles"></a>
-
-**Dix positions de campagne**
-
-| # | Taille | totaux cachés | |
-|---|---|---:|---|
-| 01 | 2 × 2 | 0 | Référence |
-| 02 | 3 × 3 | 2 | Plateau avec graine |
-| 03 | 3 × 3 | 4 | Référence |
-| 04 | 3 × 3 | 6 | Plateau avec graine |
-| 05 | 3 × 3 | 7 | Référence |
-| 06 | 4 × 4 | 4 | Plateau avec graine |
-| 07 | 4 × 4 | 12 | Référence |
-| 08 | 5 × 5 | 9 | Plateau avec graine |
-| 09 | 5 × 5 | 17 | Référence |
-| 10 | 5 × 5 | 17 | Plateau avec graine |
-
-**Exemple avec la graine 2026**
-
-| # | Taille | totaux cachés | |
-|---|---|---:|---|
-| Facile | 3 × 3 | 3 |  |
-| Moyen | 4 × 4 | 9 |  |
-| Difficile | 5 × 5 | 14 |  |
-
-[Manuel PDF](docs/edition/14-quarter-turn/manual.pdf) · [README](docs/edition/14-quarter-turn/README.md) · [Code](src/logic/rotation-prints.mjs)
-
-</details>
-
-<details>
 <summary>17 · Margin</summary>
 
 **Position. Partagez un total entre deux intervalles perpendiculaires sans répéter les points sur une ligne ou colonne.**
@@ -1227,6 +1176,8 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 [Manuel PDF](docs/edition/29-split-vote/manual.pdf) · [README](docs/edition/29-split-vote/README.md) · [Code](src/logic/split-vote.mjs)
 
 </details>
+
+Quarter Turn n’est plus jouable sur le site ; son [manuel historique](docs/edition/14-quarter-turn/README.md) reste disponible.
 
 <a id="books"></a>
 ## Livres
