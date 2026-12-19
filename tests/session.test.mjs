@@ -89,3 +89,26 @@ test('Dicas estáveis, com cópia nos quatro idiomas e sem coordenadas ou mutaç
   }
   Object.values(copy).forEach(values=>assert.ok(values.length===4 && values.every(Boolean)));
 });
+
+test('retirar jogos do catálogo não renumera fases nem descarta progresso dos demais', ()=>{
+  const retired=['05','09','16','18','19'];
+  const kept='06:1', random='27:hard:36';
+  const sessions=Object.fromEntries(retired.map(id=>[id+':1',newSession(getLevel(kept))]));
+  sessions[kept]=newSession(getLevel(kept));
+  sessions[random]=newSession(getLevel(random));
+  sessions[kept].board.notes=[1];
+  const raw={version:1,active:'05:1',lang:'pt-BR',theme:'dark',assisted:true,sessions,
+    completed:{[kept]:'unassisted','05:1':'assisted'},lastCampaign:{'06':6,'05':10},
+    lastGroup:{lines:'05',position:'27',patterns:'19'}};
+  const saved=readSave({getItem:()=>JSON.stringify(raw)});
+  assert.equal(saved.active,'28:1');
+  assert.deepEqual(Object.keys(saved.sessions),[kept,random]);
+  assert.deepEqual(saved.sessions[kept],sessions[kept]);
+  assert.deepEqual(saved.sessions[random],sessions[random]);
+  assert.deepEqual(saved.completed,{[kept]:'unassisted'});
+  assert.equal(saved.lastCampaign['06'],6);
+  assert.deepEqual(saved.lastGroup,{position:'27',lines:'06',patterns:'29'});
+  assert.equal(saved.theme,'dark');
+  assert.equal(saved.lang,'pt-BR');
+  assert.equal(saved.assisted,true);
+});

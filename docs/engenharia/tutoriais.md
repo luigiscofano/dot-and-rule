@@ -9,7 +9,7 @@ espanhol e francês. Os nomes dos jogos não mudam.
 
 ## Como funciona
 
-- As 29 sementes dos exemplos são exclusivas da demonstração e verificadas
+- As 24 sementes dos exemplos são exclusivas da demonstração e verificadas
   contra os dez candidatos de cada jogo. Não há solução da fase ativa na
   ajuda. Um gerador aleatório pode, por acaso, produzir um exemplo equivalente.
 - `tools/build-tutorials.mjs` prepara e reproduz cada sequência nas mesmas
@@ -32,5 +32,5 @@ node --test tests/tutorial-frames.test.mjs
 
 Não adapte um tutorial substituindo a sequência por coordenadas da
 campanha. Repita os checks após mudanças de regras, tabuleiro ou tradução.
-`tests/tutorial-browser.mjs` percorre as 29 janelas em desktop e celular
+`tests/tutorial-browser.mjs` percorre as 24 janelas em desktop e celular
 emulado, verifica reprodução, foco, layout e progresso.

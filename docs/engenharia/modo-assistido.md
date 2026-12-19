@@ -16,7 +16,7 @@ Uma posição incompatível também não pode ser reintroduzida pelo Refazer.
 ## Como a prova funciona
 
 A interface aplica a entrada a um rascunho e consulta os mesmos modelos
-de restrições usados pelos 29 motores, fixando somente as escolhas do
+de restrições usados pelos 24 motores, fixando somente as escolhas do
 jogador. Não compara contra uma resposta armazenada e aceita caminhos
 alternativos. Entradas estruturalmente inválidas mantêm o aviso específico do jogo nos dois
 modos. Para as entradas representáveis, o motor retorna uma das três respostas:
@@ -35,6 +35,6 @@ Nos jogos com paleta, o jogador também pode escolher um símbolo
 antes de tocar a casa; o atalho é usado uma vez e passa pela mesma prova. Toda
 rejeição preserva o tabuleiro, a seleção e o histórico.
 
-Testes: `node --test tests/assist.test.mjs`. Cobrem 290 fases no estado
-inicial, 29 tutoriais resolvidos, alternativas do Inflow, giros cíclicos,
+Testes: `node --test tests/assist.test.mjs`. Cobrem 240 fases no estado
+inicial, 24 tutoriais resolvidos, alternativas do Inflow, giros cíclicos,
 histórico, persistência e localização.

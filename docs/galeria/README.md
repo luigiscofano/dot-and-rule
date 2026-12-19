@@ -17,7 +17,7 @@ As imagens de interação mostram ações parciais, não gabaritos. Os exemplos 
 | Dica de raciocínio durante a partida | [![Dica de raciocínio durante a partida em computador](interface/05-hint-desktop-mini.webp)](interface/05-hint-desktop.webp) | [![Dica de raciocínio durante a partida em celular](interface/05-hint-mobile-mini.webp)](interface/05-hint-mobile.webp) |
 | Segunda etapa do tutorial de Inflow | [![Segunda etapa do tutorial de Inflow em computador](interface/06-tutorial-desktop-mini.webp)](interface/06-tutorial-desktop.webp) | [![Segunda etapa do tutorial de Inflow em celular](interface/06-tutorial-mobile-mini.webp)](interface/06-tutorial-mobile.webp) |
 
-## 29 jogos
+## 24 jogos
 
 <details><summary>01 · Mirror Line</summary>
 
@@ -63,17 +63,6 @@ Primeiro ponto em uma coluna da linha articulada.
 
 </details>
 
-<details><summary>05 · Beacon Run</summary>
-
-Dois passos da rota visualizada com faróis numerados.
-
-| Estado | Computador | Celular |
-|---|---|---|
-| Início, tema claro | [![Beacon Run em computador, tema claro antes da primeira ação](jogos/05-desktop-light-mini.webp)](jogos/05-desktop-light.webp) | [![Beacon Run em celular, tema claro antes da primeira ação](jogos/05-mobile-light-mini.webp)](jogos/05-mobile-light.webp) |
-| Interação, tema escuro | [![Beacon Run em computador, tema escuro em interação](jogos/05-desktop-dark-mini.webp)](jogos/05-desktop-dark.webp) | [![Beacon Run em celular, tema escuro em interação](jogos/05-mobile-dark-mini.webp)](jogos/05-mobile-dark.webp) |
-
-</details>
-
 <details><summary>06 · Inflow</summary>
 
 Primeira seta orientada pelo canal.
@@ -104,17 +93,6 @@ Primeira peça da composição triangular.
 |---|---|---|
 | Início, tema claro | [![Cascade em computador, tema claro antes da primeira ação](jogos/08-desktop-light-mini.webp)](jogos/08-desktop-light.webp) | [![Cascade em celular, tema claro antes da primeira ação](jogos/08-mobile-light-mini.webp)](jogos/08-mobile-light.webp) |
 | Interação, tema escuro | [![Cascade em computador, tema escuro em interação](jogos/08-desktop-dark-mini.webp)](jogos/08-desktop-dark.webp) | [![Cascade em celular, tema escuro em interação](jogos/08-mobile-dark-mini.webp)](jogos/08-mobile-dark.webp) |
-
-</details>
-
-<details><summary>09 · Offset</summary>
-
-Primeiro ponto em uma grade de deslocamentos.
-
-| Estado | Computador | Celular |
-|---|---|---|
-| Início, tema claro | [![Offset em computador, tema claro antes da primeira ação](jogos/09-desktop-light-mini.webp)](jogos/09-desktop-light.webp) | [![Offset em celular, tema claro antes da primeira ação](jogos/09-mobile-light-mini.webp)](jogos/09-mobile-light.webp) |
-| Interação, tema escuro | [![Offset em computador, tema escuro em interação](jogos/09-desktop-dark-mini.webp)](jogos/09-desktop-dark.webp) | [![Offset em celular, tema escuro em interação](jogos/09-mobile-dark-mini.webp)](jogos/09-mobile-dark.webp) |
 
 </details>
 
@@ -184,17 +162,6 @@ Primeira marca que afeta a composição sobreposta.
 
 </details>
 
-<details><summary>16 · Fold</summary>
-
-Vista de uma metade depois da primeira marcação.
-
-| Estado | Computador | Celular |
-|---|---|---|
-| Início, tema claro | [![Fold em computador, tema claro antes da primeira ação](jogos/16-desktop-light-mini.webp)](jogos/16-desktop-light.webp) | [![Fold em celular, tema claro antes da primeira ação](jogos/16-mobile-light-mini.webp)](jogos/16-mobile-light.webp) |
-| Interação, tema escuro | [![Fold em computador, tema escuro em interação](jogos/16-desktop-dark-mini.webp)](jogos/16-desktop-dark.webp) | [![Fold em celular, tema escuro em interação](jogos/16-mobile-dark-mini.webp)](jogos/16-mobile-dark.webp) |
-
-</details>
-
 <details><summary>17 · Margin</summary>
 
 Primeiro ponto ao calcular os intervalos das pistas.
@@ -203,28 +170,6 @@ Primeiro ponto ao calcular os intervalos das pistas.
 |---|---|---|
 | Início, tema claro | [![Margin em computador, tema claro antes da primeira ação](jogos/17-desktop-light-mini.webp)](jogos/17-desktop-light.webp) | [![Margin em celular, tema claro antes da primeira ação](jogos/17-mobile-light-mini.webp)](jogos/17-mobile-light.webp) |
 | Interação, tema escuro | [![Margin em computador, tema escuro em interação](jogos/17-desktop-dark-mini.webp)](jogos/17-desktop-dark.webp) | [![Margin em celular, tema escuro em interação](jogos/17-mobile-dark-mini.webp)](jogos/17-mobile-dark.webp) |
-
-</details>
-
-<details><summary>18 · Reverse</summary>
-
-Trecho da rota que distingue curvas de retas.
-
-| Estado | Computador | Celular |
-|---|---|---|
-| Início, tema claro | [![Reverse em computador, tema claro antes da primeira ação](jogos/18-desktop-light-mini.webp)](jogos/18-desktop-light.webp) | [![Reverse em celular, tema claro antes da primeira ação](jogos/18-mobile-light-mini.webp)](jogos/18-mobile-light.webp) |
-| Interação, tema escuro | [![Reverse em computador, tema escuro em interação](jogos/18-desktop-dark-mini.webp)](jogos/18-desktop-dark.webp) | [![Reverse em celular, tema escuro em interação](jogos/18-mobile-dark-mini.webp)](jogos/18-mobile-dark.webp) |
-
-</details>
-
-<details><summary>19 · Core</summary>
-
-Primeiro algarismo na grade de somas parciais.
-
-| Estado | Computador | Celular |
-|---|---|---|
-| Início, tema claro | [![Core em computador, tema claro antes da primeira ação](jogos/19-desktop-light-mini.webp)](jogos/19-desktop-light.webp) | [![Core em celular, tema claro antes da primeira ação](jogos/19-mobile-light-mini.webp)](jogos/19-mobile-light.webp) |
-| Interação, tema escuro | [![Core em computador, tema escuro em interação](jogos/19-desktop-dark-mini.webp)](jogos/19-desktop-dark.webp) | [![Core em celular, tema escuro em interação](jogos/19-mobile-dark-mini.webp)](jogos/19-mobile-dark.webp) |
 
 </details>
 

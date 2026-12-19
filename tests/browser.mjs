@@ -101,8 +101,15 @@ try {
     const el = action=>page.locator(`[data-action="${action}"]`).first();
     const press = async action=>touch ? el(action).tap() : el(action).press('Enter');
     await page.goto(process.env.APP_URL ?? 'http://127.0.0.1:8765');
-    assert.equal(await page.locator('.catalog button').count(),29);
+    assert.equal(await page.locator('.catalog button').count(),24);
     assert.equal(await page.locator('.field').count(),0);
+    for (const removed of ['05','09','16','18','19']){
+      assert.equal(await el('g'+removed).count(),0,removed);
+      await page.goto(appUrl+'#game-'+removed);
+      await page.waitForURL(url=>url.hash==='');
+      assert.equal(await page.locator('.catalog button').count(),24);
+      assert.equal(await page.locator('.field').count(),0);
+    }
     await press('style-position');
     assert.equal(await page.locator('.catalog section').count(),1);
     await press('style-all');
@@ -211,19 +218,10 @@ try {
       await press('l10');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
     }
-    for(const [id,name,moves] of [['09','Offset',['c2','c7']],['16','Fold',['c3','c7','c12']],['17','Margin',['c0','c4','c8']]]) {
+    for(const [id,name,moves] of [['17','Margin',['c0','c4','c8']]]) {
       await press('menu');
       await press('g'+id);
       await page.getByRole('heading',{name,exact:true}).waitFor();
-      if(id==='16'){
-        await press('fold-right');
-        assert.equal(await el('c0').count(),0);
-        assert.equal(await el('fold-right').getAttribute('aria-pressed'),'true');
-        await page.reload();
-        assert.equal(await el('fold-right').getAttribute('aria-pressed'),'true');
-        await press('fold-full');
-        assert.equal(await el('c0').count(),1);
-      }
       await press('hint');
       assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
       for(const move of moves) await press(move);
@@ -234,7 +232,6 @@ try {
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
     }
     for(const [id,name,moves] of [
-      ['19','Core',['c1','c4','c4','c7','c7','c7','c8','c8']],
       ['21','Wave',['c0','c3','c3','c6','c7','c8','c8']],
       ['26','Odd Tracks',['c0']],
     ]) {
@@ -276,9 +273,7 @@ try {
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
     }
     for(const [id,name,moves] of [
-      ['05','Beacon Run',['c4','c5','c1','c2','c6','c7','c11']],
       ['11','Skip Turn',['c3','c5','c8']],
-      ['18','Reverse',['c3','c6','c7','c8']],
     ]) {
       await press('menu');
       await press('g'+id);

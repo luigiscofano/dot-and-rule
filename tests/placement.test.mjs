@@ -7,7 +7,7 @@ import { placementIds, solvePlacement, generatePlacement, placementStatus } from
 
 const ref=JSON.parse(readFileSync(new URL('../docs/referencia/dados/fases.json',import.meta.url)));
 const sorted=xs=>xs.slice().sort((a,b)=>a-b);
-for (const id of placementIds) test(id+' preserva as cinco âncoras e valida os dez candidatos por regras',()=>{
+for (const {id} of campaign.filter(g=>placementIds.includes(g.id))) test(id+' preserva as cinco âncoras e valida os dez candidatos por regras',()=>{
   const levels=campaign.find(x=>x.id===id).levels;
   assert.equal(levels.length,10);
   for(const {data,originalLevel} of levels){

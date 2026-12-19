@@ -169,7 +169,7 @@ def pdf(game, dest, practice):
     accent=style('accent','DRBold',9,12,3)
     p=lambda data,sty=body: Paragraph(html.escape(data),sty)
     story=[]
-    story += [Spacer(1,52),p(game['title'],title),p(game['id']+' / 29 · Luigi Scofano de Araujo',accent),
+    story += [Spacer(1,52),p(game['title'],title),p('ID '+game['id']+' · Luigi Scofano de Araujo',accent),
               Spacer(1,22),p('Contents / Sumário / Índice / Sommaire',heading)]
     for i,s in enumerate(LABELS):
         story += [Spacer(1,5),Paragraph(f'<link href="#lang{i}">{i+1:02d}   {html.escape(s[0])}</link>',body)]

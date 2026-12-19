@@ -7,9 +7,9 @@ import {games,getLevel,newSession,undo,won} from '../src/app/session.mjs';
 
 const input={
   '01':[1,[0,1,null]],'02':[0,[0,1,null]],'03':[4,[0,1,null]],'04':[8,[0,1,null]],
-  '09':[2,[0,1,null]],'12':[0,[0,1,null]],'15':[2,[0,1,null]],'16':[12,[0,1,null]],
+  '12':[0,[0,1,null]],'15':[2,[0,1,null]],
   '17':[0,[0,1,null]],'27':[0,[0,1,null]],
-  '07':[1,[0,1,null]],'08':[3,[0,1,2,null]],'19':[1,[1,2,3,null]],
+  '07':[1,[0,1,null]],'08':[3,[0,1,2,null]],
   '21':[0,[0,1,null]],'25':[0,[0,1,null]],'28':[null,[0,1,null]],'29':[null,[0,1,null]],
 };
 
@@ -18,7 +18,7 @@ function editable(id,l,preferred){
     .find(i=>!(id==='28'?l.g.includes(i):Object.hasOwn(l.givens,i)));
 }
 
-test('os 29 jogos continuam classificados e os jogos com ciclo direto retornam ao vazio',()=>{
+test('os 24 jogos continuam classificados e os jogos com ciclo direto retornam ao vazio',()=>{
   assert.deepEqual(games.map(g=>g.id).filter(usesCellCycle),Object.keys(input).sort());
   for(const [id,[preferred,marks]] of Object.entries(input)){
     const l=getLevel(id+':1'),s=newSession(l),i=editable(id,l,preferred);
@@ -36,7 +36,7 @@ test('os 29 jogos continuam classificados e os jogos com ciclo direto retornam a
 });
 
 test('atalhos não editam pistas, são validados e usam o mesmo histórico das casas',()=>{
-  for(const [id,clues] of [['07','c'],['08','givens'],['19','givens'],['21','givens'],['29','givens']]){
+  for(const [id,clues] of [['07','c'],['08','givens'],['21','givens'],['29','givens']]){
     const l=getLevel(id+':1'),s=newSession(l),[fixed]=Object.keys(l[clues]);
     if(fixed===undefined)continue;
     const before=structuredClone(s);
@@ -115,7 +115,7 @@ test('Pulse Ring deixa riscar uma posição depois de recusar um quinto emissor'
 });
 
 test('pistas fixas e bloqueios não recebem notas',()=>{
-  for(const [id,i] of [['01',0],['03',0],['04',null],['09',3],['16',2],['17',null],['27',null],['28',2]]){
+  for(const [id,i] of [['01',0],['03',0],['04',null],['17',null],['27',null],['28',2]]){
     const l=getLevel(id+':1'), fixed=i??(l.blocks ?? Object.keys(l.c).map(Number))[0];
     const s=newSession(l);
     assert.equal(playMove(id,l,s,'direct',fixed,{mark:1}).reason,null);

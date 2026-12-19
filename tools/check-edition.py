@@ -3,13 +3,19 @@
 from pathlib import Path
 from urllib.parse import unquote
 import re
+import json
+import subprocess
 import fitz
 
 ROOT=Path(__file__).resolve().parents[1]
 folder=ROOT/'docs'/'edition'
 books=list((folder/'books').glob('*.pdf'))
 manuals=list(folder.glob('[0-9][0-9]-*/manual.pdf'))
-assert len(manuals)==29 and len(books)==6
+ids=set(json.loads(subprocess.check_output(
+    ['node','--input-type=module','-e',
+     'import {games} from "./src/app/session.mjs"; console.log(JSON.stringify(games.map(g=>g.id)))'],
+    cwd=ROOT,text=True)))
+assert {p.parent.name[:2] for p in manuals}==ids and len(books)==6
 for file in manuals+books:
     pdf=fitz.open(file)
     assert len(pdf[0].get_links())==len(pdf.get_toc())==4, file
@@ -31,7 +37,7 @@ front=list(ROOT.glob('README*.md'))
 assert len(front)==4
 for md in front:
     text=md.read_text()
-    assert len(re.findall(r'<summary>\d\d · ',text))==29, md
+    assert set(re.findall(r'<summary>(\d\d) · ',text))==ids, md
     for alt in front: assert alt.name in text, (md,alt)
 for md in [*folder.rglob('README.md'),*front]:
     for item in re.findall(r'\]\(([^)]+)\)',md.read_text())+re.findall(r'(?:href|src)="([^"]+)"',md.read_text()):

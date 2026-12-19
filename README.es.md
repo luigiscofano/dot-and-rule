@@ -12,7 +12,7 @@ Colección editorial de lógica visual, deducción y reconocimiento de patrones.
 
 [![Tandem · Capturas reales](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-La referencia aprobada contiene 145 tableros. La aplicación vincula 29 motores a diez tableros de campaña por juego y cuatro niveles con semilla (Fácil, Medio, Difícil y Muy difícil; [cómo se verifica la dificultad](docs/engenharia/dificuldade-muito-dificil.md)). Un tablero jugable aún puede estar en evaluación de dificultad.
+La referencia aprobada contiene 145 tableros. La aplicación vincula 24 motores a diez tableros de campaña por juego y cuatro niveles con semilla (Fácil, Medio, Difícil y Muy difícil; [cómo se verifica la dificultad](docs/engenharia/dificuldade-muito-dificil.md)). Un tablero jugable aún puede estar en evaluación de dificultad.
 
 Las nuevas partidas Muy difícil se comparan con el nivel 10 de cada juego por tamaño y por complejidad de sus pistas o recorridos.
 
@@ -258,57 +258,6 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 </details>
 
 <details>
-<summary>05 · Beacon Run</summary>
-
-**Líneas. Sigue ruta y contactos laterales**
-
-**Reglas y objetivo:** Une el círculo al cuadrado por casillas vecinas de lado. No repitas casillas ni pises los números. Cada número cuenta sus vecinas laterales en la ruta, incluidos los extremos.
-
-**Símbolos y pistas:** Círculo: salida; cuadrado: llegada; números: contactos ortogonales con la ruta.
-
-**Controles:** Toca la siguiente casilla junto al extremo. Las pistas subrayadas ya tienen suficientes vecinas. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
-
-**Primer enfoque:** Cuenta los contactos de la ruta con cada pista al avanzar. Deja espacio para las pistas a las que aún no llegas.
-
-**Error común:** No pises un faro y cuenta también los dos extremos de la ruta.
-
-**Estrategia avanzada:** Si un faro ya tiene suficientes contactos, un desvío no puede volver a tocarlo. Antes de pasar por una salida estrecha, comprueba cuántos contactos disponibles le quedan a un faro incompleto.
-
-**Progresión:** Las fases posteriores permiten desvíos que consumen un contacto necesario para otro faro.
-
-[![Diagrama independiente de práctica: Beacon Run](docs/edition/05-beacon-run/practice.png)](docs/edition/05-beacon-run/practice.png)
-
-<a href="docs/galeria/jogos/05-desktop-light.webp"><img src="docs/galeria/jogos/05-desktop-light.webp" width="225" alt="Beacon Run · Capturas reales"></a>
-<a href="docs/galeria/jogos/05-mobile-dark.webp"><img src="docs/galeria/jogos/05-mobile-dark.webp" width="225" alt="Beacon Run · Capturas reales"></a>
-
-**Diez posiciones de la campaña**
-
-| # | Tamaño | pasos de ruta | |
-|---|---|---:|---|
-| 01 | 4 × 3 | 7 | Referencia |
-| 02 | 4 × 4 | 8 | Tablero con semilla |
-| 03 | 4 × 4 | 8 | Referencia |
-| 04 | 4 × 5 | 13 | Tablero con semilla |
-| 05 | 5 × 5 | 16 | Referencia |
-| 06 | 5 × 5 | 18 | Tablero con semilla |
-| 07 | 5 × 5 | 18 | Referencia |
-| 08 | 5 × 6 | 21 | Tablero con semilla |
-| 09 | 6 × 6 | 22 | Referencia |
-| 10 | 6 × 6 | 22 | Tablero con semilla |
-
-**Muestra con semilla 2026**
-
-| # | Tamaño | pasos de ruta | |
-|---|---|---:|---|
-| Fácil | 4 × 4 | 8 |  |
-| Medio | 5 × 5 | 10 |  |
-| Difícil | 6 × 6 | 22 |  |
-
-[Manual PDF](docs/edition/05-beacon-run/manual.pdf) · [README](docs/edition/05-beacon-run/README.md) · [Código](src/logic/trails.mjs)
-
-</details>
-
-<details>
 <summary>06 · Inflow</summary>
 
 **Líneas. Sigue distancias en un grafo dirigido**
@@ -458,57 +407,6 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 | Difícil | 7 filas | 20 |  |
 
 [Manual PDF](docs/edition/08-cascade/manual.pdf) · [README](docs/edition/08-cascade/README.md) · [Código](src/logic/deductions.mjs)
-
-</details>
-
-<details>
-<summary>09 · Offset</summary>
-
-**Posición. Cruza dos permutaciones**
-
-**Reglas y objetivo:** Coloca un punto por fila y columna. A la izquierda, cada pista mide la diferencia de columnas entre dos filas vecinas. Arriba, mide la diferencia de filas entre dos columnas vecinas.
-
-**Símbolos y pistas:** Números a la izquierda: diferencia de columnas entre filas; arriba: diferencia de filas entre columnas; los puntos fijos cuentan.
-
-**Controles:** Toca varias veces: marca → × (nota) → vacío. Los puntos fijos cuentan; compara las diferencias indicadas en ambos ejes. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
-
-**Primer enfoque:** Aplica por separado las restricciones de filas y columnas. Una casilla válida en su fila puede contradecir su columna.
-
-**Error común:** Una distancia horizontal a la izquierda no indica cuál de los dos puntos queda más a la derecha.
-
-**Estrategia avanzada:** Una diferencia de N−1 usa las dos posiciones extremas del eje. Comprueba qué orientación también satisface las pistas del otro eje; la distancia no señala el sentido.
-
-**Progresión:** Las pistas ausentes y el mayor ancho dejan más opciones por eliminar al cruzar los ejes.
-
-[![Diagrama independiente de práctica: Offset](docs/edition/09-offset/practice.png)](docs/edition/09-offset/practice.png)
-
-<a href="docs/galeria/jogos/09-desktop-light.webp"><img src="docs/galeria/jogos/09-desktop-light.webp" width="225" alt="Offset · Capturas reales"></a>
-<a href="docs/galeria/jogos/09-mobile-dark.webp"><img src="docs/galeria/jogos/09-mobile-dark.webp" width="225" alt="Offset · Capturas reales"></a>
-
-**Diez posiciones de la campaña**
-
-| # | Tamaño | distancias ocultas | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 0 | Referencia |
-| 02 | 4 × 4 | 0 | Tablero con semilla |
-| 03 | 4 × 4 | 0 | Referencia |
-| 04 | 4 × 4 | 1 | Tablero con semilla |
-| 05 | 5 × 5 | 0 | Referencia |
-| 06 | 5 × 5 | 2 | Tablero con semilla |
-| 07 | 6 × 6 | 0 | Referencia |
-| 08 | 6 × 6 | 1 | Tablero con semilla |
-| 09 | 7 × 7 | 0 | Referencia |
-| 10 | 7 × 7 | 3 | Tablero con semilla |
-
-**Muestra con semilla 2026**
-
-| # | Tamaño | distancias ocultas | |
-|---|---|---:|---|
-| Fácil | 4 × 4 | 1 |  |
-| Medio | 5 × 5 | 2 |  |
-| Difícil | 7 × 7 | 3 |  |
-
-[Manual PDF](docs/edition/09-offset/manual.pdf) · [README](docs/edition/09-offset/README.md) · [Código](src/logic/placement.mjs)
 
 </details>
 
@@ -819,57 +717,6 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 </details>
 
 <details>
-<summary>16 · Fold</summary>
-
-**Posición. Piensa en distancias reflejadas sin perder el límite de un punto por fila y columna en cada mitad.**
-
-**Reglas y objetivo:** Coloca un punto por fila y columna en cada mitad. Dobla por el eje rojo. Cada pista indica la distancia entre los puntos de su fila tras el pliegue.
-
-**Símbolos y pistas:** Eje rojo: pliegue; número de fila: separación tras plegar; anillo doble en la proyección: puntos superpuestos.
-
-**Controles:** Toca varias veces: marca → × (nota) → vacío. El tablero pequeño refleja las dos mitades mientras juegas. Un anillo doble indica que dos puntos coinciden. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
-
-**Primer enfoque:** Compara las posiciones correspondientes al doblar. Mide la distancia después de doblar, no con el tablero abierto.
-
-**Error común:** No midas sobre la cuadrícula abierta; cuenta columnas desde el pliegue a cada lado y toma la diferencia.
-
-**Estrategia avanzada:** Conserva los dos desplazamientos de una pista no nula hasta que las columnas ocupadas eliminen uno.
-
-**Progresión:** Al ensancharse las mitades, cada distancia admite más franjas y varias filas compiten por una misma columna.
-
-[![Diagrama independiente de práctica: Fold](docs/edition/16-fold/practice.png)](docs/edition/16-fold/practice.png)
-
-<a href="docs/galeria/jogos/16-desktop-light.webp"><img src="docs/galeria/jogos/16-desktop-light.webp" width="225" alt="Fold · Capturas reales"></a>
-<a href="docs/galeria/jogos/16-mobile-dark.webp"><img src="docs/galeria/jogos/16-mobile-dark.webp" width="225" alt="Fold · Capturas reales"></a>
-
-**Diez posiciones de la campaña**
-
-| # | Tamaño | distancias distintas | |
-|---|---|---:|---|
-| 01 | 6 × 3 | 2 | Referencia |
-| 02 | 6 × 3 | 2 | Tablero con semilla |
-| 03 | 6 × 3 | 2 | Referencia |
-| 04 | 8 × 4 | 2 | Tablero con semilla |
-| 05 | 8 × 4 | 3 | Referencia |
-| 06 | 8 × 4 | 3 | Tablero con semilla |
-| 07 | 10 × 5 | 4 | Referencia |
-| 08 | 10 × 5 | 5 | Tablero con semilla |
-| 09 | 12 × 6 | 3 | Referencia |
-| 10 | 12 × 6 | 5 | Tablero con semilla |
-
-**Muestra con semilla 2026**
-
-| # | Tamaño | distancias distintas | |
-|---|---|---:|---|
-| Fácil | 8 × 4 | 2 |  |
-| Medio | 10 × 5 | 4 |  |
-| Difícil | 12 × 6 | 3 |  |
-
-[Manual PDF](docs/edition/16-fold/manual.pdf) · [README](docs/edition/16-fold/README.md) · [Código](src/logic/placement.mjs)
-
-</details>
-
-<details>
 <summary>17 · Margin</summary>
 
 **Posición. Divide un total entre dos intervalos perpendiculares sin repetir puntos en filas ni columnas.**
@@ -917,108 +764,6 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 | Difícil | 7 × 7 | 13 |  |
 
 [Manual PDF](docs/edition/17-margin/manual.pdf) · [README](docs/edition/17-margin/README.md) · [Código](src/logic/placement.mjs)
-
-</details>
-
-<details>
-<summary>18 · Reverse</summary>
-
-**Líneas. Anticipa tramos rectos obligatorios y conserva giros que abren salidas útiles.**
-
-**Reglas y objetivo:** Ve de la esquina superior izquierda a la inferior derecha, un paso lateral cada vez. Si los dos últimos círculos son iguales, sigue recto; si no, gira 90°. No vuelvas a una casilla.
-
-**Símbolos y pistas:** Compara el círculo lleno o vacío con el anterior; el contorno marca el extremo de la ruta.
-
-**Controles:** La casilla marcada es el extremo. Compara su círculo con el anterior antes de elegir una dirección. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
-
-**Primer enfoque:** Compara los dos últimos círculos, no el siguiente. Iguales: sigue recto; distintos: gira en ángulo recto.
-
-**Error común:** Los círculos iguales obligan a continuar en el mismo sentido, no a volver por el mismo eje.
-
-**Estrategia avanzada:** En un giro, sigue mentalmente cada rama por los tramos rectos obligatorios hasta otra decisión o un callejón sin salida.
-
-**Progresión:** En recorridos largos, un giro temprano condiciona una salida lejana tras varios tramos obligatorios.
-
-[![Diagrama independiente de práctica: Reverse](docs/edition/18-reverse/practice.png)](docs/edition/18-reverse/practice.png)
-
-<a href="docs/galeria/jogos/18-desktop-light.webp"><img src="docs/galeria/jogos/18-desktop-light.webp" width="225" alt="Reverse · Capturas reales"></a>
-<a href="docs/galeria/jogos/18-mobile-dark.webp"><img src="docs/galeria/jogos/18-mobile-dark.webp" width="225" alt="Reverse · Capturas reales"></a>
-
-**Diez posiciones de la campaña**
-
-| # | Tamaño | giros de ruta | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 1 | Referencia |
-| 02 | 4 × 4 | 3 | Tablero con semilla |
-| 03 | 4 × 4 | 5 | Referencia |
-| 04 | 5 × 5 | 6 | Tablero con semilla |
-| 05 | 5 × 5 | 9 | Referencia |
-| 06 | 6 × 6 | 10 | Tablero con semilla |
-| 07 | 6 × 6 | 10 | Referencia |
-| 08 | 6 × 6 | 12 | Tablero con semilla |
-| 09 | 7 × 7 | 12 | Referencia |
-| 10 | 8 × 8 | 14 | Tablero con semilla |
-
-**Muestra con semilla 2026**
-
-| # | Tamaño | giros de ruta | |
-|---|---|---:|---|
-| Fácil | 4 × 4 | 3 |  |
-| Medio | 5 × 5 | 5 |  |
-| Difícil | 7 × 7 | 7 |  |
-
-[Manual PDF](docs/edition/18-reverse/manual.pdf) · [README](docs/edition/18-reverse/README.md) · [Código](src/logic/trails.mjs)
-
-</details>
-
-<details>
-<summary>19 · Core</summary>
-
-**Patrones. Cruza la unicidad en las líneas con sumas que ignoran valores repetidos.**
-
-**Reglas y objetivo:** Usa cada número del 1 al ancho de la cuadrícula una vez por fila y columna. Cada círculo suma solo los números que aparecen una vez en las cuatro casillas de alrededor.
-
-**Símbolos y pistas:** Los dígitos en casillas son entradas, los impresos son fijos y un círculo en un cruce describe las cuatro casillas vecinas.
-
-**Controles:** Pulsa la misma casilla para alternar: 1 hasta el número más alto y luego vacío. Elige antes un símbolo solo para colocarlo directamente en la siguiente casilla. Los números iguales en diagonal no cuentan; dos parejas dan cero. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
-
-**Primer enfoque:** En el bloque de cuatro casillas, excluye ambas copias de un número repetido. Comprueba también las filas y columnas completas.
-
-**Error común:** Un número que aparece dos veces aporta cero a la pista, no una copia de su valor.
-
-**Estrategia avanzada:** Cuando un candidato se repite en diagonal, saca ambas apariciones de la suma y comprueba qué deben aportar las otras casillas.
-
-**Progresión:** Más dígitos y bloques superpuestos aumentan las posibilidades de cancelación antes de aplicar la unicidad.
-
-[![Diagrama independiente de práctica: Core](docs/edition/19-core/practice.png)](docs/edition/19-core/practice.png)
-
-<a href="docs/galeria/jogos/19-desktop-light.webp"><img src="docs/galeria/jogos/19-desktop-light.webp" width="225" alt="Core · Capturas reales"></a>
-<a href="docs/galeria/jogos/19-mobile-dark.webp"><img src="docs/galeria/jogos/19-mobile-dark.webp" width="225" alt="Core · Capturas reales"></a>
-
-**Diez posiciones de la campaña**
-
-| # | Tamaño | sumas de bloques | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 2 | Referencia |
-| 02 | 3 × 3 | 3 | Tablero con semilla |
-| 03 | 4 × 4 | 4 | Referencia |
-| 04 | 4 × 4 | 5 | Tablero con semilla |
-| 05 | 4 × 4 | 4 | Referencia |
-| 06 | 5 × 5 | 6 | Tablero con semilla |
-| 07 | 5 × 5 | 7 | Referencia |
-| 08 | 5 × 5 | 7 | Tablero con semilla |
-| 09 | 5 × 5 | 6 | Referencia |
-| 10 | 6 × 6 | 9 | Tablero con semilla |
-
-**Muestra con semilla 2026**
-
-| # | Tamaño | sumas de bloques | |
-|---|---|---:|---|
-| Fácil | 3 × 3 | 2 |  |
-| Medio | 4 × 4 | 5 |  |
-| Difícil | 5 × 5 | 10 |  |
-
-[Manual PDF](docs/edition/19-core/manual.pdf) · [README](docs/edition/19-core/README.md) · [Código](src/logic/pattern-grids.mjs)
 
 </details>
 

@@ -6,7 +6,7 @@ import {newSession,chooseCell,hint,won,undo,redo} from '../src/app/session.mjs';
 import {trailIds,generateTrail,solveTrail,trailNext} from '../src/logic/trails.mjs';
 
 const source=JSON.parse(readFileSync(new URL('../docs/referencia/dados/fases.json',import.meta.url)));
-for(const id of trailIds){
+for(const {id} of campaign.filter(g=>trailIds.includes(g.id))){
   test(id+' resolve dez fases fixas e reproduz as cinco âncoras',()=>{
     const levels=campaign.find(g=>g.id===id).levels, originals=source.find(g=>g.id===id).levels;
     assert.equal(levels.length,10);

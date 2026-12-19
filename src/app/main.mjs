@@ -71,7 +71,9 @@ const go = k => {
   menu=false;
 };
 function routeFromLocation(){
-  const selected=gameFromHash(location.hash);
+  const selected=gameFor(gameFromHash(location.hash))?.id;
+  // Endereços de jogos descontinuados voltam ao catálogo sem abrir um tabuleiro inválido.
+  if (!selected && location.hash) history.replaceState(null,'',location.pathname+location.search);
   menu=!selected;
   clearPendingMove();
   message=null;

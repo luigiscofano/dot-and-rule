@@ -12,7 +12,7 @@ Editorial collection of visual logic, deduction and pattern recognition. **Luigi
 
 [![Tandem · Real screenshots](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-The approved reference contains 145 boards. The current application connects 29 rule engines to ten campaign boards per game and four seeded settings (Easy, Medium, Hard and Very hard; [how difficulty is verified](docs/engenharia/dificuldade-muito-dificil.md)). A campaign board can be playable and still be a difficulty candidate.
+The approved reference contains 145 boards. The current application connects 24 rule engines to ten campaign boards per game and four seeded settings (Easy, Medium, Hard and Very hard; [how difficulty is verified](docs/engenharia/dificuldade-muito-dificil.md)). A campaign board can be playable and still be a difficulty candidate.
 
 New Very hard puzzles are benchmarked against level 10 of each game for both board size and the complexity of its own clues or routes.
 
@@ -258,57 +258,6 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 </details>
 
 <details>
-<summary>05 · Beacon Run</summary>
-
-**Lines. Track a path and its side contacts**
-
-**Rules and goal:** Link the circle to the square through side neighbours. Never revisit a cell or enter a numbered cell. Each number counts its side neighbours on the route, including the endpoints.
-
-**Symbols and clues:** Circle: start; square: finish; numbers: orthogonal path contacts.
-
-**Controls:** Tap the next cell next to the tip. Underlined clues already have enough neighbours. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
-
-**First approach:** Count the route’s contacts at each clue as you extend it. Leave room for clues you have not reached yet.
-
-**Common mistake:** Do not step on a beacon, and remember to count both endpoints.
-
-**Advanced approach:** If a beacon already has enough contacts, a detour cannot touch it again. Also count how many usable contacts an unfinished beacon still has before passing a narrow exit.
-
-**Progression:** Later stages add room for deceptive detours that borrow one contact from another beacon.
-
-[![Independent practice diagram: Beacon Run](docs/edition/05-beacon-run/practice.png)](docs/edition/05-beacon-run/practice.png)
-
-<a href="docs/galeria/jogos/05-desktop-light.webp"><img src="docs/galeria/jogos/05-desktop-light.webp" width="225" alt="Beacon Run · Real screenshots"></a>
-<a href="docs/galeria/jogos/05-mobile-dark.webp"><img src="docs/galeria/jogos/05-mobile-dark.webp" width="225" alt="Beacon Run · Real screenshots"></a>
-
-**Ten campaign positions**
-
-| # | Size | route steps | |
-|---|---|---:|---|
-| 01 | 4 × 3 | 7 | Reference |
-| 02 | 4 × 4 | 8 | Seeded board |
-| 03 | 4 × 4 | 8 | Reference |
-| 04 | 4 × 5 | 13 | Seeded board |
-| 05 | 5 × 5 | 16 | Reference |
-| 06 | 5 × 5 | 18 | Seeded board |
-| 07 | 5 × 5 | 18 | Reference |
-| 08 | 5 × 6 | 21 | Seeded board |
-| 09 | 6 × 6 | 22 | Reference |
-| 10 | 6 × 6 | 22 | Seeded board |
-
-**Sample seed 2026**
-
-| # | Size | route steps | |
-|---|---|---:|---|
-| Easy | 4 × 4 | 8 |  |
-| Medium | 5 × 5 | 10 |  |
-| Hard | 6 × 6 | 22 |  |
-
-[Manual PDF](docs/edition/05-beacon-run/manual.pdf) · [README](docs/edition/05-beacon-run/README.md) · [Code](src/logic/trails.mjs)
-
-</details>
-
-<details>
 <summary>06 · Inflow</summary>
 
 **Lines. Follow distances on a directed graph**
@@ -458,57 +407,6 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 | Hard | 7 rows | 20 |  |
 
 [Manual PDF](docs/edition/08-cascade/manual.pdf) · [README](docs/edition/08-cascade/README.md) · [Code](src/logic/deductions.mjs)
-
-</details>
-
-<details>
-<summary>09 · Offset</summary>
-
-**Position. Cross-check two permutations**
-
-**Rules and goal:** Place one dot per row and column. A left clue gives the column gap between dots in neighbouring rows. A top clue gives the row gap between dots in neighbouring columns.
-
-**Symbols and clues:** Left numbers: column gap across rows; top numbers: row gap across columns; fixed dots count.
-
-**Controls:** Tap repeatedly: mark → × (note) → empty. Fixed dots count; compare the visible gaps across both axes. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
-
-**First approach:** Apply the row and column constraints independently. A spot that fits a row can still contradict its column.
-
-**Common mistake:** A horizontal gap in the left margin tells you nothing about which of the two dots lies farther right.
-
-**Advanced approach:** A gap of N−1 uses the two extreme positions of that axis. Test which orientation can also fit the clues on the other axis; a gap alone does not give a direction.
-
-**Progression:** Missing clues and greater widths leave more assignments to eliminate across both axes.
-
-[![Independent practice diagram: Offset](docs/edition/09-offset/practice.png)](docs/edition/09-offset/practice.png)
-
-<a href="docs/galeria/jogos/09-desktop-light.webp"><img src="docs/galeria/jogos/09-desktop-light.webp" width="225" alt="Offset · Real screenshots"></a>
-<a href="docs/galeria/jogos/09-mobile-dark.webp"><img src="docs/galeria/jogos/09-mobile-dark.webp" width="225" alt="Offset · Real screenshots"></a>
-
-**Ten campaign positions**
-
-| # | Size | hidden gaps | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 0 | Reference |
-| 02 | 4 × 4 | 0 | Seeded board |
-| 03 | 4 × 4 | 0 | Reference |
-| 04 | 4 × 4 | 1 | Seeded board |
-| 05 | 5 × 5 | 0 | Reference |
-| 06 | 5 × 5 | 2 | Seeded board |
-| 07 | 6 × 6 | 0 | Reference |
-| 08 | 6 × 6 | 1 | Seeded board |
-| 09 | 7 × 7 | 0 | Reference |
-| 10 | 7 × 7 | 3 | Seeded board |
-
-**Sample seed 2026**
-
-| # | Size | hidden gaps | |
-|---|---|---:|---|
-| Easy | 4 × 4 | 1 |  |
-| Medium | 5 × 5 | 2 |  |
-| Hard | 7 × 7 | 3 |  |
-
-[Manual PDF](docs/edition/09-offset/manual.pdf) · [README](docs/edition/09-offset/README.md) · [Code](src/logic/placement.mjs)
 
 </details>
 
@@ -819,57 +717,6 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 </details>
 
 <details>
-<summary>16 · Fold</summary>
-
-**Position. Think in mirrored distances while maintaining one placement per line in each half.**
-
-**Rules and goal:** Place one dot per row and column in each half. Fold along the red line. The clue is the distance between the dots in that row after folding.
-
-**Symbols and clues:** Red axis: fold; row number: post-fold gap; double ring on the folded diagram: overlapping dots.
-
-**Controls:** Tap repeatedly: mark → × (note) → empty. The smaller board reflects the two halves as you play. A double ring means two dots overlap. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
-
-**First approach:** Compare corresponding positions across the fold. Measure the gap after folding, not the distance across the unfolded board.
-
-**Common mistake:** Do not measure across the unfolded grid; count columns outward from the fold on each side, then take the difference.
-
-**Advanced approach:** Keep both possible offsets for a nonzero clue until existing column occupations remove one.
-
-**Progression:** As the halves widen, matching distances leave more candidate lanes and different rows compete for the same column.
-
-[![Independent practice diagram: Fold](docs/edition/16-fold/practice.png)](docs/edition/16-fold/practice.png)
-
-<a href="docs/galeria/jogos/16-desktop-light.webp"><img src="docs/galeria/jogos/16-desktop-light.webp" width="225" alt="Fold · Real screenshots"></a>
-<a href="docs/galeria/jogos/16-mobile-dark.webp"><img src="docs/galeria/jogos/16-mobile-dark.webp" width="225" alt="Fold · Real screenshots"></a>
-
-**Ten campaign positions**
-
-| # | Size | distinct distances | |
-|---|---|---:|---|
-| 01 | 6 × 3 | 2 | Reference |
-| 02 | 6 × 3 | 2 | Seeded board |
-| 03 | 6 × 3 | 2 | Reference |
-| 04 | 8 × 4 | 2 | Seeded board |
-| 05 | 8 × 4 | 3 | Reference |
-| 06 | 8 × 4 | 3 | Seeded board |
-| 07 | 10 × 5 | 4 | Reference |
-| 08 | 10 × 5 | 5 | Seeded board |
-| 09 | 12 × 6 | 3 | Reference |
-| 10 | 12 × 6 | 5 | Seeded board |
-
-**Sample seed 2026**
-
-| # | Size | distinct distances | |
-|---|---|---:|---|
-| Easy | 8 × 4 | 2 |  |
-| Medium | 10 × 5 | 4 |  |
-| Hard | 12 × 6 | 3 |  |
-
-[Manual PDF](docs/edition/16-fold/manual.pdf) · [README](docs/edition/16-fold/README.md) · [Code](src/logic/placement.mjs)
-
-</details>
-
-<details>
 <summary>17 · Margin</summary>
 
 **Position. Split a total between two perpendicular intervals and respect independent line placements.**
@@ -917,108 +764,6 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 | Hard | 7 × 7 | 13 |  |
 
 [Manual PDF](docs/edition/17-margin/manual.pdf) · [README](docs/edition/17-margin/README.md) · [Code](src/logic/placement.mjs)
-
-</details>
-
-<details>
-<summary>18 · Reverse</summary>
-
-**Lines. Anticipate forced straight runs and save turns for useful exits.**
-
-**Rules and goal:** Go from the upper-left to the lower-right corner, one side step at a time. If the last two circles match, keep going straight; if they differ, turn 90°. Never revisit a cell.
-
-**Symbols and clues:** Hollow and filled circles are compared with the preceding cell; the outlined cell marks the route tip.
-
-**Controls:** The marked cell is the tip. Compare its circle with the preceding one before choosing a direction. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
-
-**First approach:** Compare the last two circles, not the next one. Equal means straight; different means a right-angle turn.
-
-**Common mistake:** Matching circles require continuing in the same direction, not reversing on the same axis.
-
-**Advanced approach:** At a turn, trace each branch through forced straight moves until it reaches another decision or a dead end.
-
-**Progression:** Longer paths make an early turn affect a distant exit after several forced segments.
-
-[![Independent practice diagram: Reverse](docs/edition/18-reverse/practice.png)](docs/edition/18-reverse/practice.png)
-
-<a href="docs/galeria/jogos/18-desktop-light.webp"><img src="docs/galeria/jogos/18-desktop-light.webp" width="225" alt="Reverse · Real screenshots"></a>
-<a href="docs/galeria/jogos/18-mobile-dark.webp"><img src="docs/galeria/jogos/18-mobile-dark.webp" width="225" alt="Reverse · Real screenshots"></a>
-
-**Ten campaign positions**
-
-| # | Size | route turns | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 1 | Reference |
-| 02 | 4 × 4 | 3 | Seeded board |
-| 03 | 4 × 4 | 5 | Reference |
-| 04 | 5 × 5 | 6 | Seeded board |
-| 05 | 5 × 5 | 9 | Reference |
-| 06 | 6 × 6 | 10 | Seeded board |
-| 07 | 6 × 6 | 10 | Reference |
-| 08 | 6 × 6 | 12 | Seeded board |
-| 09 | 7 × 7 | 12 | Reference |
-| 10 | 8 × 8 | 14 | Seeded board |
-
-**Sample seed 2026**
-
-| # | Size | route turns | |
-|---|---|---:|---|
-| Easy | 4 × 4 | 3 |  |
-| Medium | 5 × 5 | 5 |  |
-| Hard | 7 × 7 | 7 |  |
-
-[Manual PDF](docs/edition/18-reverse/manual.pdf) · [README](docs/edition/18-reverse/README.md) · [Code](src/logic/trails.mjs)
-
-</details>
-
-<details>
-<summary>19 · Core</summary>
-
-**Patterns. Cross line uniqueness with sums that ignore repeated values.**
-
-**Rules and goal:** Use each digit from 1 to the grid width once in each row and column. A circle adds only the digits that occur once in its four surrounding cells.
-
-**Symbols and clues:** Cell digits are entries, printed digits are fixed, and a circle at a crossing describes its four neighbouring cells.
-
-**Controls:** Press the same cell to cycle: 1 through the largest digit, then blank. Choose a symbol first only to place it directly in the next cell. Equal diagonals in a block cancel out; two pairs give zero. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
-
-**First approach:** In a clue’s four-cell block, exclude both copies of a repeated digit. Still check each full row and column for repetition.
-
-**Common mistake:** A digit that occurs twice contributes zero to that clue, not one copy of its value.
-
-**Advanced approach:** When a candidate repeats on a diagonal, remove both occurrences from that sum and check what the remaining positions must contribute.
-
-**Progression:** A wider digit alphabet and overlapping blocks increase the number of possible cancellations before line uniqueness resolves them.
-
-[![Independent practice diagram: Core](docs/edition/19-core/practice.png)](docs/edition/19-core/practice.png)
-
-<a href="docs/galeria/jogos/19-desktop-light.webp"><img src="docs/galeria/jogos/19-desktop-light.webp" width="225" alt="Core · Real screenshots"></a>
-<a href="docs/galeria/jogos/19-mobile-dark.webp"><img src="docs/galeria/jogos/19-mobile-dark.webp" width="225" alt="Core · Real screenshots"></a>
-
-**Ten campaign positions**
-
-| # | Size | block sums | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 2 | Reference |
-| 02 | 3 × 3 | 3 | Seeded board |
-| 03 | 4 × 4 | 4 | Reference |
-| 04 | 4 × 4 | 5 | Seeded board |
-| 05 | 4 × 4 | 4 | Reference |
-| 06 | 5 × 5 | 6 | Seeded board |
-| 07 | 5 × 5 | 7 | Reference |
-| 08 | 5 × 5 | 7 | Seeded board |
-| 09 | 5 × 5 | 6 | Reference |
-| 10 | 6 × 6 | 9 | Seeded board |
-
-**Sample seed 2026**
-
-| # | Size | block sums | |
-|---|---|---:|---|
-| Easy | 3 × 3 | 2 |  |
-| Medium | 4 × 4 | 5 |  |
-| Hard | 5 × 5 | 10 |  |
-
-[Manual PDF](docs/edition/19-core/manual.pdf) · [README](docs/edition/19-core/README.md) · [Code](src/logic/pattern-grids.mjs)
 
 </details>
 

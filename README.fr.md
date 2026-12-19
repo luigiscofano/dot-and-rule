@@ -12,7 +12,7 @@ Collection éditoriale de logique visuelle, de déduction et de reconnaissance d
 
 [![Tandem · Captures réelles](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-La référence approuvée contient 145 plateaux. L’application relie 29 moteurs à dix plateaux de campagne par jeu et quatre niveaux avec graine (Facile, Moyen, Difficile et Très difficile ; [comment la difficulté est vérifiée](docs/engenharia/dificuldade-muito-dificil.md)). Un plateau jouable peut rester candidat pour la difficulté.
+La référence approuvée contient 145 plateaux. L’application relie 24 moteurs à dix plateaux de campagne par jeu et quatre niveaux avec graine (Facile, Moyen, Difficile et Très difficile ; [comment la difficulté est vérifiée](docs/engenharia/dificuldade-muito-dificil.md)). Un plateau jouable peut rester candidat pour la difficulté.
 
 Les nouvelles parties Très difficile sont comparées au niveau 10 de chaque jeu selon la taille du plateau et la complexité des indices ou des trajets.
 
@@ -258,57 +258,6 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 </details>
 
 <details>
-<summary>05 · Beacon Run</summary>
-
-**Lignes. Suivez le trajet et ses contacts latéraux**
-
-**Règles et objectif:** Reliez le cercle au carré par les cases voisines de côté. Ne repassez pas par une case et évitez les nombres. Chaque nombre compte ses voisines latérales sur le trajet, extrémités comprises.
-
-**Symboles et indices:** Cercle : départ ; carré : arrivée ; nombres : contacts orthogonaux avec le trajet.
-
-**Commandes:** Touchez la case suivante près de l’extrémité. Les indices soulignés ont déjà assez de voisines. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
-
-**Première approche:** Comptez les contacts du trajet avec chaque indice en avançant. Gardez des possibilités pour les indices encore éloignés.
-
-**Erreur courante:** Ne traversez pas la balise et comptez également les deux extrémités du trajet.
-
-**Stratégie avancée:** Si une balise a déjà assez de contacts, un détour ne doit pas la toucher de nouveau. Avant de franchir un passage étroit, comptez les contacts encore disponibles autour d’une balise incomplète.
-
-**Progression:** Les dernières étapes permettent des détours qui prennent un contact nécessaire à une autre balise.
-
-[![Diagramme indépendant d’entraînement: Beacon Run](docs/edition/05-beacon-run/practice.png)](docs/edition/05-beacon-run/practice.png)
-
-<a href="docs/galeria/jogos/05-desktop-light.webp"><img src="docs/galeria/jogos/05-desktop-light.webp" width="225" alt="Beacon Run · Captures réelles"></a>
-<a href="docs/galeria/jogos/05-mobile-dark.webp"><img src="docs/galeria/jogos/05-mobile-dark.webp" width="225" alt="Beacon Run · Captures réelles"></a>
-
-**Dix positions de campagne**
-
-| # | Taille | pas du trajet | |
-|---|---|---:|---|
-| 01 | 4 × 3 | 7 | Référence |
-| 02 | 4 × 4 | 8 | Plateau avec graine |
-| 03 | 4 × 4 | 8 | Référence |
-| 04 | 4 × 5 | 13 | Plateau avec graine |
-| 05 | 5 × 5 | 16 | Référence |
-| 06 | 5 × 5 | 18 | Plateau avec graine |
-| 07 | 5 × 5 | 18 | Référence |
-| 08 | 5 × 6 | 21 | Plateau avec graine |
-| 09 | 6 × 6 | 22 | Référence |
-| 10 | 6 × 6 | 22 | Plateau avec graine |
-
-**Exemple avec la graine 2026**
-
-| # | Taille | pas du trajet | |
-|---|---|---:|---|
-| Facile | 4 × 4 | 8 |  |
-| Moyen | 5 × 5 | 10 |  |
-| Difficile | 6 × 6 | 22 |  |
-
-[Manuel PDF](docs/edition/05-beacon-run/manual.pdf) · [README](docs/edition/05-beacon-run/README.md) · [Code](src/logic/trails.mjs)
-
-</details>
-
-<details>
 <summary>06 · Inflow</summary>
 
 **Lignes. Suivez les distances dans un graphe orienté**
@@ -458,57 +407,6 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 | Difficile | 7 rangées | 20 |  |
 
 [Manuel PDF](docs/edition/08-cascade/manual.pdf) · [README](docs/edition/08-cascade/README.md) · [Code](src/logic/deductions.mjs)
-
-</details>
-
-<details>
-<summary>09 · Offset</summary>
-
-**Position. Croisez deux permutations**
-
-**Règles et objectif:** Placez un point par ligne et par colonne. À gauche, l’indice donne l’écart de colonnes entre les points de deux lignes voisines. En haut, il donne l’écart de lignes entre les points de deux colonnes voisines.
-
-**Symboles et indices:** Nombres à gauche : écart de colonnes entre lignes ; en haut : écart de lignes entre colonnes ; les points fixes comptent.
-
-**Commandes:** Touchez plusieurs fois : marque → × (note) → vide. Les points imprimés comptent ; comparez les écarts indiqués sur les deux axes. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
-
-**Première approche:** Appliquez séparément les contraintes de ligne et de colonne. Une case valable pour sa ligne peut contredire sa colonne.
-
-**Erreur courante:** Un écart horizontal à gauche n’indique pas lequel des deux points est plus à droite.
-
-**Stratégie avancée:** Un écart de N−1 utilise les deux positions extrêmes de l’axe. Vérifiez quelle orientation respecte aussi les indices de l’autre axe ; l’écart seul ne donne pas le sens.
-
-**Progression:** Des indices manquants et une largeur accrue laissent plus d’options à écarter en croisant les axes.
-
-[![Diagramme indépendant d’entraînement: Offset](docs/edition/09-offset/practice.png)](docs/edition/09-offset/practice.png)
-
-<a href="docs/galeria/jogos/09-desktop-light.webp"><img src="docs/galeria/jogos/09-desktop-light.webp" width="225" alt="Offset · Captures réelles"></a>
-<a href="docs/galeria/jogos/09-mobile-dark.webp"><img src="docs/galeria/jogos/09-mobile-dark.webp" width="225" alt="Offset · Captures réelles"></a>
-
-**Dix positions de campagne**
-
-| # | Taille | écarts cachés | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 0 | Référence |
-| 02 | 4 × 4 | 0 | Plateau avec graine |
-| 03 | 4 × 4 | 0 | Référence |
-| 04 | 4 × 4 | 1 | Plateau avec graine |
-| 05 | 5 × 5 | 0 | Référence |
-| 06 | 5 × 5 | 2 | Plateau avec graine |
-| 07 | 6 × 6 | 0 | Référence |
-| 08 | 6 × 6 | 1 | Plateau avec graine |
-| 09 | 7 × 7 | 0 | Référence |
-| 10 | 7 × 7 | 3 | Plateau avec graine |
-
-**Exemple avec la graine 2026**
-
-| # | Taille | écarts cachés | |
-|---|---|---:|---|
-| Facile | 4 × 4 | 1 |  |
-| Moyen | 5 × 5 | 2 |  |
-| Difficile | 7 × 7 | 3 |  |
-
-[Manuel PDF](docs/edition/09-offset/manual.pdf) · [README](docs/edition/09-offset/README.md) · [Code](src/logic/placement.mjs)
 
 </details>
 
@@ -819,57 +717,6 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 </details>
 
 <details>
-<summary>16 · Fold</summary>
-
-**Position. Raisonnez en distances réfléchies tout en gardant un point par ligne et par colonne dans chaque moitié.**
-
-**Règles et objectif:** Placez un point par ligne et par colonne dans chaque moitié. Pliez le long de l’axe rouge. L’indice donne la distance entre les points de la ligne après le pliage.
-
-**Symboles et indices:** Axe rouge : pli ; nombre de ligne : écart après pliage ; cercle double sur le schéma : points superposés.
-
-**Commandes:** Touchez plusieurs fois : marque → × (note) → vide. La petite grille reflète les deux moitiés pendant la partie. Un double cercle indique que deux points se superposent. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
-
-**Première approche:** Comparez les positions correspondantes au pli. Mesurez l’écart après le pli, pas sur le plateau ouvert.
-
-**Erreur courante:** Ne mesurez pas sur la grille ouverte : comptez les colonnes depuis le pli de chaque côté, puis prenez l’écart.
-
-**Stratégie avancée:** Gardez les deux décalages possibles pour un indice non nul jusqu’à ce qu’une colonne occupée en élimine un.
-
-**Progression:** Quand les moitiés s’élargissent, les écarts acceptent plus de colonnes candidates et les lignes se les disputent.
-
-[![Diagramme indépendant d’entraînement: Fold](docs/edition/16-fold/practice.png)](docs/edition/16-fold/practice.png)
-
-<a href="docs/galeria/jogos/16-desktop-light.webp"><img src="docs/galeria/jogos/16-desktop-light.webp" width="225" alt="Fold · Captures réelles"></a>
-<a href="docs/galeria/jogos/16-mobile-dark.webp"><img src="docs/galeria/jogos/16-mobile-dark.webp" width="225" alt="Fold · Captures réelles"></a>
-
-**Dix positions de campagne**
-
-| # | Taille | distances distinctes | |
-|---|---|---:|---|
-| 01 | 6 × 3 | 2 | Référence |
-| 02 | 6 × 3 | 2 | Plateau avec graine |
-| 03 | 6 × 3 | 2 | Référence |
-| 04 | 8 × 4 | 2 | Plateau avec graine |
-| 05 | 8 × 4 | 3 | Référence |
-| 06 | 8 × 4 | 3 | Plateau avec graine |
-| 07 | 10 × 5 | 4 | Référence |
-| 08 | 10 × 5 | 5 | Plateau avec graine |
-| 09 | 12 × 6 | 3 | Référence |
-| 10 | 12 × 6 | 5 | Plateau avec graine |
-
-**Exemple avec la graine 2026**
-
-| # | Taille | distances distinctes | |
-|---|---|---:|---|
-| Facile | 8 × 4 | 2 |  |
-| Moyen | 10 × 5 | 4 |  |
-| Difficile | 12 × 6 | 3 |  |
-
-[Manuel PDF](docs/edition/16-fold/manual.pdf) · [README](docs/edition/16-fold/README.md) · [Code](src/logic/placement.mjs)
-
-</details>
-
-<details>
 <summary>17 · Margin</summary>
 
 **Position. Partagez un total entre deux intervalles perpendiculaires sans répéter les points sur une ligne ou colonne.**
@@ -917,108 +764,6 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 | Difficile | 7 × 7 | 13 |  |
 
 [Manuel PDF](docs/edition/17-margin/manual.pdf) · [README](docs/edition/17-margin/README.md) · [Code](src/logic/placement.mjs)
-
-</details>
-
-<details>
-<summary>18 · Reverse</summary>
-
-**Lignes. Anticipez les lignes droites imposées et gardez les virages qui ouvrent des issues utiles.**
-
-**Règles et objectif:** Allez du coin supérieur gauche au coin inférieur droit, un pas latéral à la fois. Si les deux derniers cercles sont identiques, continuez tout droit ; sinon, tournez de 90°. Ne repassez pas sur une case.
-
-**Symboles et indices:** Comparez le cercle vide ou plein au précédent ; le contour marque le bout du trajet.
-
-**Commandes:** La case marquée est l’extrémité. Comparez son cercle à celui d’avant avant de choisir une direction. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
-
-**Première approche:** Comparez les deux derniers cercles, pas le suivant. Égaux : allez tout droit ; différents : tournez à angle droit.
-
-**Erreur courante:** Des cercles identiques imposent de continuer dans le même sens, pas de repartir en arrière sur le même axe.
-
-**Stratégie avancée:** Au virage, suivez mentalement chaque branche le long des segments droits imposés jusqu’à un prochain choix ou une impasse.
-
-**Progression:** Un trajet plus long permet à un virage précoce de bloquer une issue distante après plusieurs segments imposés.
-
-[![Diagramme indépendant d’entraînement: Reverse](docs/edition/18-reverse/practice.png)](docs/edition/18-reverse/practice.png)
-
-<a href="docs/galeria/jogos/18-desktop-light.webp"><img src="docs/galeria/jogos/18-desktop-light.webp" width="225" alt="Reverse · Captures réelles"></a>
-<a href="docs/galeria/jogos/18-mobile-dark.webp"><img src="docs/galeria/jogos/18-mobile-dark.webp" width="225" alt="Reverse · Captures réelles"></a>
-
-**Dix positions de campagne**
-
-| # | Taille | virages du trajet | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 1 | Référence |
-| 02 | 4 × 4 | 3 | Plateau avec graine |
-| 03 | 4 × 4 | 5 | Référence |
-| 04 | 5 × 5 | 6 | Plateau avec graine |
-| 05 | 5 × 5 | 9 | Référence |
-| 06 | 6 × 6 | 10 | Plateau avec graine |
-| 07 | 6 × 6 | 10 | Référence |
-| 08 | 6 × 6 | 12 | Plateau avec graine |
-| 09 | 7 × 7 | 12 | Référence |
-| 10 | 8 × 8 | 14 | Plateau avec graine |
-
-**Exemple avec la graine 2026**
-
-| # | Taille | virages du trajet | |
-|---|---|---:|---|
-| Facile | 4 × 4 | 3 |  |
-| Moyen | 5 × 5 | 5 |  |
-| Difficile | 7 × 7 | 7 |  |
-
-[Manuel PDF](docs/edition/18-reverse/manual.pdf) · [README](docs/edition/18-reverse/README.md) · [Code](src/logic/trails.mjs)
-
-</details>
-
-<details>
-<summary>19 · Core</summary>
-
-**Motifs. Croisez l’unicité sur les lignes et les sommes qui ignorent les valeurs répétées.**
-
-**Règles et objectif:** Utilisez chaque chiffre de 1 à la largeur de la grille une fois par ligne et colonne. Un cercle additionne seulement les chiffres présents une seule fois dans les quatre cases autour.
-
-**Symboles et indices:** Les chiffres en case sont les entrées, les chiffres imprimés restent fixes et un cercle au croisement décrit les quatre cases voisines.
-
-**Commandes:** Actionnez la même case pour alterner : 1 jusqu’au plus grand chiffre, puis vide. Choisissez d’abord un symbole seulement pour le placer directement dans la prochaine case. Les chiffres identiques en diagonale ne comptent pas ; deux paires donnent zéro. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
-
-**Première approche:** Dans le bloc de quatre cases, excluez les deux copies d’un chiffre répété. Vérifiez aussi les lignes et colonnes entières.
-
-**Erreur courante:** Un chiffre présent deux fois contribue zéro à l’indice, pas une copie de sa valeur.
-
-**Stratégie avancée:** Si un candidat se répète sur une diagonale, retirez les deux occurrences de la somme et examinez la contribution des cases restantes.
-
-**Progression:** Plus de chiffres et de blocs superposés multiplient les possibilités d’annulation avant de trancher par unicité.
-
-[![Diagramme indépendant d’entraînement: Core](docs/edition/19-core/practice.png)](docs/edition/19-core/practice.png)
-
-<a href="docs/galeria/jogos/19-desktop-light.webp"><img src="docs/galeria/jogos/19-desktop-light.webp" width="225" alt="Core · Captures réelles"></a>
-<a href="docs/galeria/jogos/19-mobile-dark.webp"><img src="docs/galeria/jogos/19-mobile-dark.webp" width="225" alt="Core · Captures réelles"></a>
-
-**Dix positions de campagne**
-
-| # | Taille | sommes des blocs | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 2 | Référence |
-| 02 | 3 × 3 | 3 | Plateau avec graine |
-| 03 | 4 × 4 | 4 | Référence |
-| 04 | 4 × 4 | 5 | Plateau avec graine |
-| 05 | 4 × 4 | 4 | Référence |
-| 06 | 5 × 5 | 6 | Plateau avec graine |
-| 07 | 5 × 5 | 7 | Référence |
-| 08 | 5 × 5 | 7 | Plateau avec graine |
-| 09 | 5 × 5 | 6 | Référence |
-| 10 | 6 × 6 | 9 | Plateau avec graine |
-
-**Exemple avec la graine 2026**
-
-| # | Taille | sommes des blocs | |
-|---|---|---:|---|
-| Facile | 3 × 3 | 2 |  |
-| Moyen | 4 × 4 | 5 |  |
-| Difficile | 5 × 5 | 10 |  |
-
-[Manuel PDF](docs/edition/19-core/manual.pdf) · [README](docs/edition/19-core/README.md) · [Code](src/logic/pattern-grids.mjs)
 
 </details>
 
