@@ -34,7 +34,6 @@ export const games = [
   { id: '11', title: 'Skip Turn', group: 'lines', generate:(...a)=>generateTrail('11',...a) },
   { id: '12', title: 'Pulse Ring', group: 'patterns', generate:(...a)=>generateRings('12',...a) },
   { id: '13', title: 'Seams', group: 'lines', generate:(...a)=>generateCovers('13',...a) },
-  { id: '14', title: 'Quarter Turn', group: 'patterns', generate:(...a)=>generateRotation('14',...a) },
   { id: '17', title: 'Margin', group: 'position', generate: (...args) => generatePlacement('17',...args) },
   { id: '20', title: 'Dial', group: 'patterns', generate:(...a)=>generateRings('20',...a) },
   { id: '21', title: 'Wave', group: 'patterns', generate: (...a) => generatePattern('21',...a) },

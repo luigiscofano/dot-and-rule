@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {catalogNumbers,entranceCopy,gameFromHash,gameMenu,themeIcon,wordmark} from '../src/app/entrance.mjs';
-import {campaignKey,games,getLevel,newSession} from '../src/app/session.mjs';
+import {campaignKey,games,getLevel,newSession,readSave} from '../src/app/session.mjs';
 import {catalogIcon} from '../src/app/catalog-icons.mjs';
 import {renderBoard} from '../src/app/boards.mjs';
 
@@ -12,7 +12,7 @@ test('menu é a rota padrão e só aceita rotas de jogos do catálogo',()=>{
 test('catálogo filtra por estilo sem abrir uma partida ou apagar opções',()=>{
   const groups=['position','lines','patterns'];
   const numbers=catalogNumbers(groups,games);
-  assert.deepEqual([...numbers.values()],Array.from({length:23},(_,i)=>String(i+1).padStart(2,'0')));
+  assert.deepEqual([...numbers.values()],Array.from({length:22},(_,i)=>String(i+1).padStart(2,'0')));
   for(const filter of ['all',...groups]){
     const html=gameMenu({groups,filter,games,numbers,t:k=>k,action:(id,label)=>`<button id="${id}">${label}</button>`,completed:()=>0});
     assert.equal((html.match(/id="g\d+"/g)??[]).length, games.filter(g=>filter==='all'||g.group===filter).length);
@@ -49,5 +49,24 @@ test('cada jogo tem seu pictograma decorativo e os ajustes ficam restritos a Inf
   assert.match(catalogIcon('06'),/<ellipse cx="25" cy="15" rx="1.85" ry="0.94"/);
   assert.doesNotMatch(catalogIcon('17'),/M4 10v8/);
   assert.match(catalogIcon('17'),/M9 9v10h10/);
-  assert.equal(catalogIcon('05'),'');
+  for(const retired of ['05','14']) assert.equal(catalogIcon(retired),'');
+  assert.ok(games.every(({id})=>id!=='14'));
+});
+
+test('progresso anterior de outros jogos continua disponível ao retirar Quarter Turn',()=>{
+  const state={
+    version:1, active:'14:1',
+    sessions:{
+      '14:1':newSession(getLevel('14:1')),
+      '06:1':newSession(getLevel('06:1')),
+    },
+    completed:{'14:1':'assisted','06:1':'unassisted'},
+    lastGroup:{patterns:'14',lines:'06'},
+  };
+  const saved=readSave({getItem:()=>JSON.stringify(state)});
+  assert.equal(saved.active,'28:1');
+  assert.equal(saved.lastGroup.patterns,'29');
+  assert.equal(saved.completed['14:1'],undefined);
+  assert.deepEqual(saved.sessions['06:1'],state.sessions['06:1']);
+  assert.equal(saved.completed['06:1'],'unassisted');
 });

@@ -15,7 +15,10 @@ ids=set(json.loads(subprocess.check_output(
     ['node','--input-type=module','-e',
      'import {games} from "./src/app/session.mjs"; console.log(JSON.stringify(games.map(g=>g.id)))'],
     cwd=ROOT,text=True)))
-assert {p.parent.name[:2] for p in manuals}==ids and len(books)==6
+# A ficha retirada permanece no acervo, mas não no catálogo.
+archived={'14'}
+assert ids.isdisjoint(archived)
+assert {p.parent.name[:2] for p in manuals}==ids|archived and len(books)==6
 for file in manuals+books:
     pdf=fitz.open(file)
     assert len(pdf[0].get_links())==len(pdf.get_toc())==4, file

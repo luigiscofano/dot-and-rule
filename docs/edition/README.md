@@ -21,7 +21,7 @@ na geração de novas partidas.
 
 ## Figuras ampliadas e critérios de leitura
 
-Os 23 manuais e os seis volumes incorporam exemplos do renderizador web.
+Os 22 manuais ativos incorporam exemplos do renderizador web. Os seis volumes são edições históricas e podem incluir jogos retirados.
 O ID de cada jogo vem da edição original e continua o mesmo; por isso a sequência tem lacunas.
 Cada manual mostra as etapas do tutorial, com contorno tracejado indicando
 o gesto e um estado final verificado pelo motor; compara os tabuleiros
@@ -70,7 +70,6 @@ redação, atualize as fontes, reexporte e confira links, exemplos e páginas.
 | 11 | [Skip Turn](11-skip-turn/README.md) | [PDF](11-skip-turn/manual.pdf) |
 | 12 | [Pulse Ring](12-pulse-ring/README.md) | [PDF](12-pulse-ring/manual.pdf) |
 | 13 | [Seams](13-seams/README.md) | [PDF](13-seams/manual.pdf) |
-| 14 | [Quarter Turn](14-quarter-turn/README.md) | [PDF](14-quarter-turn/manual.pdf) |
 | 17 | [Margin](17-margin/README.md) | [PDF](17-margin/manual.pdf) |
 | 20 | [Dial](20-dial/README.md) | [PDF](20-dial/manual.pdf) |
 | 21 | [Wave](21-wave/README.md) | [PDF](21-wave/manual.pdf) |
@@ -82,6 +81,10 @@ redação, atualize as fontes, reexporte e confira links, exemplos e páginas.
 | 27 | [Sight Line](27-sight-line/README.md) | [PDF](27-sight-line/manual.pdf) |
 | 28 | [Tandem](28-tandem/README.md) | [PDF](28-tandem/manual.pdf) |
 | 29 | [Split Vote](29-split-vote/README.md) | [PDF](29-split-vote/manual.pdf) |
+
+## Arquivo histórico
+
+- [Quarter Turn, retirado do site](14-quarter-turn/README.md) · [PDF](14-quarter-turn/manual.pdf)
 
 ## Volumes gerais
 

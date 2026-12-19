@@ -1,13 +1,13 @@
 # Aplicação web e estado da partida
 
-[Voltar à raiz](../../README.md) · [Matriz dos 23 jogos](../../docs/engenharia/matriz.csv) · [Testes](../../tests/README.md)
+[Voltar à raiz](../../README.md) · [Matriz dos 22 jogos](../../docs/engenharia/matriz.csv) · [Testes](../../tests/README.md)
 
 <details>
 <summary>Como executar e o que esta etapa cobre</summary>
 
 Na raiz, execute `python3 -m http.server 8765 --bind 127.0.0.1` e abra
 `http://127.0.0.1:8765/`. O navegador carrega módulos ES sem dependências de produção.
-A interface cobre Mirror Line, Blackout, Ripple, Rigid Line, Inflow, Underpass, Cascade, Misprint, Skip Turn, Pulse Ring, Seams, Quarter Turn, Margin, Dial, Wave, Perforate, Stride, Halfway, Slantwise, Odd Tracks, Sight Line, Tandem e Split Vote. O catálogo mostra
+Quarter Turn foi retirado da interface; sua [ficha histórica](../../docs/edition/14-quarter-turn/README.md) segue no acervo. A interface cobre Mirror Line, Blackout, Ripple, Rigid Line, Inflow, Underpass, Cascade, Misprint, Skip Turn, Pulse Ring, Seams, Margin, Dial, Wave, Perforate, Stride, Halfway, Slantwise, Odd Tracks, Sight Line, Tandem e Split Vote. O catálogo mostra
 jogos disponíveis e preserva a numeração original; o arquivo de referência não é
 carregado por essa aplicação. A fonte continua no formato de módulos ES para reutilizar
 os motores deste repositório sem empacotar ou importar as funções de revelação da prévia.
@@ -19,7 +19,7 @@ os motores deste repositório sem empacotar ou importar as funções de revelaç
 
 O menu é a rota inicial. `entrance.mjs` monta o catálogo por estilo e a abertura de 3,5 s: as duas palavras aparecem primeiro, dois traços contínuos se alongam e se cruzam até formar o & cursivo, sem troca de símbolo, há uma pausa de quase meio segundo, e o ponto cai; a marca completa permanece visível por 750 ms antes da transição para o catálogo; qualquer interação ou foco dispensa a animação, que não é iniciada com movimento reduzido. A rota `#game-NN` restaura o jogo em uma recarga; o botão **Menu**, à esquerda do seletor de idiomas no cabeçalho do jogo, retorna ao catálogo, sem alterar os dados salvos. A seleção aleatória fica ao lado da campanha. O quadro de vitória aparece abaixo do tabuleiro e oferece fase anterior e próxima fase no mesmo jogo. A numeração editorial do catálogo é estável por categoria e não altera IDs, links nem progresso. O seletor de tema usa SVGs de traço monocromático: lua para ativar o escuro e sol para ativar o claro.
 
-- `catalog-icons.mjs` reúne os 23 SVGs do catálogo por ID permanente; o nome continua sendo o rótulo acessível de cada cartão. Os desenhos herdam as cores do tema e não fazem parte do tabuleiro.
+- `catalog-icons.mjs` reúne os 22 SVGs do catálogo por ID permanente; o nome continua sendo o rótulo acessível de cada cartão. Os desenhos herdam as cores do tema e não fazem parte do tabuleiro.
 - `session.mjs` liga as ações ao modelo e ao validador de cada jogo. O histórico e o rascunho de cada posição são isolados por jogo/fase; no aleatório, dificuldade e semente fazem parte do identificador.
 - `boards.mjs` exibe células, nós, conexões e pistas dos motores. Cascade usa a pirâmide e ciclo de três figuras; Slantwise usa números nas interseções. Ripple e Sight Line mantêm suas pistas e contadores no tabuleiro. As pistas estáticas são identificadas; as setas ficam sobre as arestas. O ciclo peça → × → vazio está disponível onde a posição é opcional: Mirror Line, Blackout, Ripple, Rigid Line, Misprint, Pulse Ring, Margin, Sight Line e Tandem. Riscar é só uma anotação que fica no histórico; o solucionador, a assistência, os contadores e as pistas não usam o ×. Os percursos, os pares e as casas que exigem um valor mantêm os controles próprios.
 - `strings.mjs` mantém os quatro textos de cada chave. Nome, semente, tabuleiro e fase não mudam com o idioma.
@@ -32,11 +32,11 @@ O menu é a rota inicial. `entrance.mjs` monta o catálogo por estilo e a abertu
 <details>
 <summary>Limites e evidência</summary>
 
-As dez fases por jogo passaram pela calibração automatizada, que não substitui testes com jogadores. A interface, as dicas e os 29 tutoriais estão presentes nos quatro idiomas. Consulte as [fichas e os manuais](../../docs/edition/README.md), a [matriz de aceitação](../../docs/engenharia/matriz.csv) e os [testes](../../tests/README.md) para distinguir verificações automatizadas de validação manual.
+As dez fases por jogo passaram pela calibração automatizada, que não substitui testes com jogadores. A interface, as dicas e os 22 tutoriais estão presentes nos quatro idiomas. Consulte as [fichas e os manuais](../../docs/edition/README.md), a [matriz de aceitação](../../docs/engenharia/matriz.csv) e os [testes](../../tests/README.md) para distinguir verificações automatizadas de validação manual.
 
 </details>
 
-Em Misprint, alinhamento e ampliação ficam na sessão, separados dos palpites. Quarter Turn gira a peça pelos dois controles e volta à orientação de origem; Inflow percorre os canais válidos e volta à ausência de seta.
+Em Misprint, alinhamento e ampliação ficam na sessão, separados dos palpites. Inflow percorre os canais válidos e volta à ausência de seta.
 
 Underpass, Cascade, Wave, Slantwise, Tandem e Split Vote avançam por um estado a cada clique, toque, Enter ou Espaço na mesma casa, até voltar ao vazio. A paleta opcional prepara um único valor para a próxima casa. No modo assistido, a jogada recusada não entra no tabuleiro nem no histórico; repetir na mesma casa tenta a próxima opção. Em Seams e Perforate, o primeiro toque seleciona uma ponta, o segundo confirma o par e repetir a primeira ponta cancela.
 

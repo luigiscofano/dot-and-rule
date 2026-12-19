@@ -14,7 +14,7 @@ Coleção editorial de lógica visual, dedução e reconhecimento de padrões. *
 
 [![Tandem · Capturas reais](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-A referência aprovada contém 145 tabuleiros. A aplicação conecta 23 motores a dez tabuleiros de campanha por jogo e quatro faixas com semente (Fácil, Médio, Difícil e Muito difícil; [como a dificuldade é verificada](docs/engenharia/dificuldade-muito-dificil.md)). Um tabuleiro pode ser jogável e ainda estar em avaliação de dificuldade.
+A referência aprovada contém 145 tabuleiros. A aplicação conecta 22 motores a dez tabuleiros de campanha por jogo e quatro faixas com semente (Fácil, Médio, Difícil e Muito difícil; [como a dificuldade é verificada](docs/engenharia/dificuldade-muito-dificil.md)). Um tabuleiro pode ser jogável e ainda estar em avaliação de dificuldade.
 
 As novas partidas Muito difícil usam a fase 10 de cada jogo como referência de tamanho e de complexidade das pistas ou rotas.
 
@@ -617,57 +617,6 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 </details>
 
 <details>
-<summary>14 · Quarter Turn</summary>
-
-**Padrões. Transforme quatro peças e concilie restrições do mosaico inteiro.**
-
-**Regras e objetivo:** Gire as peças. Use cada ângulo uma vez e respeite os totais das linhas e colunas inteiras.
-
-**Símbolos e pistas:** Pontos giram com a peça, os botões mostram seu ângulo e totais sublinhados já conferem.
-
-**Controles:** Toque na peça ou no ângulo para girar 90° à direita. Totais que batem ficam sublinhados. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
-
-**Primeira abordagem:** Acompanhe as marcas quando a peça gira. Meia-volta são dois quartos de volta; girar não é espelhar.
-
-**Erro comum:** Não conte cada peça isoladamente: uma linha ou coluna anotada atravessa duas peças.
-
-**Estratégia avançada:** Se dois ângulos batem com uma contagem, cruze outra pista ou reserve o ângulo obrigatório de uma peça diferente.
-
-**Progressão:** Menos totais impressos e peças maiores exigem combinar os totais com o uso de cada ângulo uma vez.
-
-[![Diagrama independente de prática: Quarter Turn](docs/edition/14-quarter-turn/practice.png)](docs/edition/14-quarter-turn/practice.png)
-
-<a href="docs/galeria/jogos/14-desktop-light.webp"><img src="docs/galeria/jogos/14-desktop-light.webp" width="225" alt="Quarter Turn · Capturas reais"></a>
-<a href="docs/galeria/jogos/14-mobile-dark.webp"><img src="docs/galeria/jogos/14-mobile-dark.webp" width="225" alt="Quarter Turn · Capturas reais"></a>
-
-**Dez posições da campanha**
-
-| # | Tamanho | totais ocultos | |
-|---|---|---:|---|
-| 01 | 2 × 2 | 0 | Referência |
-| 02 | 3 × 3 | 2 | Tabuleiro semeado |
-| 03 | 3 × 3 | 4 | Referência |
-| 04 | 3 × 3 | 6 | Tabuleiro semeado |
-| 05 | 3 × 3 | 7 | Referência |
-| 06 | 4 × 4 | 4 | Tabuleiro semeado |
-| 07 | 4 × 4 | 12 | Referência |
-| 08 | 5 × 5 | 9 | Tabuleiro semeado |
-| 09 | 5 × 5 | 17 | Referência |
-| 10 | 5 × 5 | 17 | Tabuleiro semeado |
-
-**Amostra com semente 2026**
-
-| # | Tamanho | totais ocultos | |
-|---|---|---:|---|
-| Fácil | 3 × 3 | 3 |  |
-| Médio | 4 × 4 | 9 |  |
-| Difícil | 5 × 5 | 14 |  |
-
-[Manual PDF](docs/edition/14-quarter-turn/manual.pdf) · [README](docs/edition/14-quarter-turn/README.md) · [Código](src/logic/rotation-prints.mjs)
-
-</details>
-
-<details>
 <summary>17 · Margin</summary>
 
 **Posição. Divida um total entre dois intervalos perpendiculares sem repetir pontos nas linhas ou colunas.**
@@ -1227,6 +1176,8 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 [Manual PDF](docs/edition/29-split-vote/manual.pdf) · [README](docs/edition/29-split-vote/README.md) · [Código](src/logic/split-vote.mjs)
 
 </details>
+
+Quarter Turn foi retirado do site; o [manual histórico](docs/edition/14-quarter-turn/README.md) continua disponível.
 
 <a id="books"></a>
 ## Livros
