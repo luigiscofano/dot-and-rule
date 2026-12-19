@@ -78,3 +78,5 @@ ligações e percorre simetrias da grade para evitar variações repetidas.
 ## Edição em revisão
 
 O teste de navegação roda em Chromium, Firefox e WebKit nas larguras móveis de 320 e 390 px, tablet de 768 px, paisagem de 844 px e computador de 1440 px. O Chromium também verifica uso offline, os 29 tutoriais e foco e rótulos semânticos em quatro idiomas. Emulação não é teste em aparelhos físicos.
+
+O teste de navegador em Chromium confere a ordem e a pausa entre o & e o ponto em dois tamanhos, além de pular a abertura com o teclado.

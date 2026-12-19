@@ -9,8 +9,8 @@ const shellLabels = {
 export const entranceCopy=(key,lang)=>shellLabels[key]?.[lang];
 
 const inkStrokes = `<svg class="opening-strokes" viewBox="-0.94 -14.97 15.67 18.93" aria-hidden="true">
-  <path pathLength="100" d="M-.12 2.95C-.8 1.2.5-.15 2.1-1.6L10.9-8.7C13.3-10.55 14.02-12.42 13.47-14.2"/>
-  <path pathLength="100" d="M2.8-3.2C2.1-6.4 4.7-10.4 8-10.4C10.6-10.4 11.5-8.45 8.47-7.1L3.1-3C2.3-.8 4.2.05 6.45-.05C8.77-.05 10.95-1.78 10.9-4.77"/>
+  <path pathLength="100" d="M-6 3C-6-1-2-3 1-1C4.2 1 5.4 1.8 8.4.5C11.9-1.2 12-5.8 8.8-6.3C5.8-6.8 3.2-3.1 1.2-.3C-.9 2.5.2 3.9 2 3.2"/>
+  <path pathLength="100" d="M19-13C17.8-15.5 15.7-15.7 14.6-13.9C13.9-12.6 14.7-11 12.5-9C9.8-6.4 6-3.1 4-3.2C1.1-3.4 2.3-7.8 5.1-9.7C7.1-11.1 9.7-10.7 9.7-8.7C9.7-7.2 7.2-5.4 5.9-4.4"/>
 </svg>`;
 
 export function wordmark(animated=false) {
@@ -58,5 +58,5 @@ export function showOpening(root) {
   opening.addEventListener('animationend',event=>{if(event.target===opening)finish();});
   root.classList.add('arriving');
   document.body.append(opening);
-  timer=setTimeout(finish,1570);
+  timer=setTimeout(finish,2880);
 }
