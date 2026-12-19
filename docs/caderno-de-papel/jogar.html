@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dot and Rule. · Caderno de papel</title>
+<style>
+:root{color-scheme:light dark;--paper:#f6f2e8;--ink:#262a23;--muted:#7b8277;--fill:#c1cbbc}
+@media(prefers-color-scheme:dark){:root{--paper:#24231f;--ink:#f6f2e8;--muted:#a5a39b;--fill:#515e4e}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui}
+main{max-width:44rem;margin:auto;padding:1.1rem clamp(14px,4vw,36px) 2rem}
+header{border-bottom:1px solid var(--muted);padding-bottom:.7rem;letter-spacing:.05em}
+h1{font:clamp(2.1rem,8vw,3.4rem)/1.15 Georgia,serif;margin:1.2rem 0 .4rem}
+p{margin:.6rem 0}label{display:inline-flex;align-items:center;gap:.5rem;margin:.3rem .7rem .3rem 0}
+select,button{font:inherit;color:inherit;background:transparent;border:1px solid var(--muted);border-radius:4px;padding:.38rem .58rem;min-height:44px}
+button{cursor:pointer}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px;z-index:1}
+a{color:inherit}table{border-collapse:collapse;margin:1.1rem 0;table-layout:fixed;width:min(100%,29rem)}
+td,th{padding:0;text-align:center;font-size:clamp(.7rem,3.4vw,.95rem);font-variant-numeric:tabular-nums}
+td{border:1px solid var(--muted);width:auto}th[scope=row]{width:3rem;padding-right:.4rem;text-align:right}
+td button{width:100%;min-height:0;aspect-ratio:1;display:grid;place-items:center;border:0;border-radius:0;padding:0;touch-action:manipulation}
+td button.fill,td button.fixed-fill{background:var(--fill)}
+td button:disabled{opacity:1;cursor:default;font-weight:700}td button.mark{font-weight:700}
+.actions{display:flex;gap:.65rem;flex-wrap:wrap}#feedback{min-height:3em;font-weight:600}
+@media print{body{background:white;color:black}main{max-width:none}label,.actions,#feedback,header a{display:none}table{width:125mm}td button{print-color-adjust:exact}}
+</style>
+<main>
+<header><b>Dot and Rule.</b> · Caderno de papel · <a href="Dot-and-Rule-Caderno-de-Papel.pdf">PDF</a></header>
+<h1>Três jogos de papel</h1>
+<label>Jogo <select id="game"></select></label>
+<label>Fase <select id="level"></select></label>
+<p id="rules"></p>
+<p>Clique para alternar: vazio → pintado → × → vazio.</p>
+<table aria-label="Tabuleiro com pistas nas margens"></table>
+<div class="actions"><button id="verify">Verificar</button><button id="reset">Limpar</button><button id="print">Imprimir</button></div>
+<p id="feedback" aria-live="polite"></p>
+</main>
+<script>
+const puzzles=[{"game":"hush-rail","size":5,"rows":[3,3,3,3,3],"columns":[3,2,3,3,4],"stations":[[4,0],[2,1],[3,4],[4,2]],"fixed":[[4,0,1],[2,1,1],[3,4,1],[4,2,1]],"level":1},{"game":"hush-rail","size":6,"rows":[4,3,4,3,2,3],"columns":[3,2,3,5,3,3],"stations":[[3,5],[5,3],[2,0],[2,4]],"fixed":[[3,5,1],[5,3,1],[2,0,1],[2,4,1]],"level":2},{"game":"hush-rail","size":8,"rows":[4,6,2,5,4,5,4,4],"columns":[6,4,4,5,4,3,5,3],"stations":[[0,0],[1,1],[3,3],[5,2]],"fixed":[[0,0,1],[1,1,1],[3,3,1],[5,2,1]],"level":3},{"game":"latch-grid","size":5,"rows":[2,4,2,2,4],"columns":[2,3,4,3,2],"runs":[2,1,2,2,1],"fixed":[[2,0,0]],"level":1},{"game":"latch-grid","size":6,"rows":[1,2,3,5,4,4],"columns":[5,3,4,2,2,3],"runs":[1,2,3,2,2,2],"fixed":[],"level":2},{"game":"latch-grid","size":8,"rows":[3,4,4,4,5,5,7,3],"columns":[3,6,6,6,4,5,3,2],"runs":[1,2,1,3,2,4,1,3],"fixed":[],"level":3},{"game":"soundings","size":5,"rows":[2,3,1,3,4],"columns":[3,2,2,4,2],"docks":[[4,0,4],[4,2,3]],"fixed":[[4,0,1],[4,2,1],[0,2,1],[3,4,1]],"level":1},{"game":"soundings","size":6,"rows":[3,4,2,2,3,5],"columns":[3,2,3,4,4,3],"docks":[[2,3,3],[2,5,2],[5,1,4]],"fixed":[[2,3,1],[2,5,1],[5,1,1],[0,0,0],[1,2,1],[3,0,1],[4,1,0]],"level":2},{"game":"soundings","size":7,"rows":[4,2,4,4,4,1,6],"columns":[6,3,2,3,6,3,2],"docks":[[3,4,5],[4,0,7],[4,1,4]],"fixed":[[3,4,1],[4,0,1],[4,1,1],[2,6,1],[2,5,1],[0,2,1],[4,4,1],[3,3,0]],"level":3}];
+const meta={
+ 'hush-rail':['Hush Rail','Pinte um único caminho de 1 a 4, passando por 2 e 3 nessa ordem. Ande pelas laterais e não deixe trechos diferentes se tocarem por uma lateral. As pistas nas margens dão os totais pintados.'],
+ 'latch-grid':['Latch Grid','Todas as casas pintadas precisam formar uma só região por laterais, sem 2 × 2 cheio. À esquerda: total / blocos consecutivos na linha. Acima: total da coluna.'],
+ 'soundings':['Soundings','As pistas externas dão os totais. Uma casa numerada já está pintada e conta como uma. Some todas as casas pintadas visíveis em linha reta pelas quatro laterais, até bater numa casa branca ou na borda.']
+};
+const $=q=>document.querySelector(q),game=$('#game'),level=$('#level'),table=$('table'),feedback=$('#feedback');
+const option=(v,t)=>new Option(t,v);
+for(const [id,[name]] of Object.entries(meta))game.add(option(id,name));
+let p, board;
+function paint(btn,v){
+ btn.classList.toggle('fill',v===1);btn.classList.toggle('mark',v===-1);
+ const [y,x]=btn.dataset.pos.split(',').map(Number);
+ btn.setAttribute('aria-label',`Linha ${y+1}, coluna ${x+1}: ${v===1?'pintada':v===-1?'marcada com X':'sem marca'}`);
+ btn.textContent=v===-1?'×':'';
+}
+function start(){
+ p=puzzles.find(v=>v.game===game.value&&v.level===Number(level.value));
+ if(!p)return;
+ const n=p.size;
+ feedback.textContent='';
+ $('#rules').textContent=meta[p.game][1];
+ const fixed=new Map(p.fixed.map(([y,x,v])=>[`${y},${x}`,v===1?1:-1]));
+ const clue=new Map((p.stations||[]).map((v,i)=>[String(v),i+1]));
+ for(const [y,x,v] of p.docks||[])clue.set(`${y},${x}`,v);
+ board=Array.from({length:n},(_,y)=>Array.from({length:n},(_,x)=>fixed.get(`${y},${x}`)||0));
+ table.replaceChildren();
+ const top=table.insertRow();top.insertCell();
+ for(const k of p.columns){const th=document.createElement('th');th.scope='col';th.textContent=k;top.append(th);}
+ for(let y=0;y<n;y++){
+  const tr=table.insertRow(),th=document.createElement('th');th.scope='row';
+  th.textContent=p.runs?`${p.rows[y]} / ${p.runs[y]}`:p.rows[y];tr.append(th);
+  for(let x=0;x<n;x++){
+   const td=tr.insertCell(),btn=document.createElement('button'),key=`${y},${x}`;
+   btn.type='button';btn.dataset.pos=key;paint(btn,board[y][x]);
+   if(fixed.has(key)){
+    btn.disabled=true;
+    btn.textContent=clue.has(key)?String(clue.get(key)):board[y][x]===1?'●':'×';
+    if(clue.has(key))btn.setAttribute('aria-label',`Linha ${y+1}, coluna ${x+1}, pista ${clue.get(key)}`);
+    btn.classList.toggle('fixed-fill',board[y][x]===1);
+   }else btn.addEventListener('click',()=>{
+    const prev=board[y][x];board[y][x]=prev===0?1:prev===1?-1:0;paint(btn,board[y][x]);
+    feedback.textContent='';
+   });
+   td.append(btn);
+  }
+ }
+}
+function choices(){
+ level.replaceChildren(...puzzles.filter(p=>p.game===game.value).map(p=>option(p.level,`${p.level} · ${p.size} × ${p.size}`)));
+ start();
+}
+function check(p,board){
+ const n=p.size, ds=[[0,1],[0,-1],[1,0],[-1,0]];
+ const yes=(y,x)=>board[y]?.[x]===1;
+ const cells=board.flatMap((r,y)=>r.flatMap((v,x)=>v===1?[[y,x]]:[]));
+ if(!board.every((r,y)=>r.filter(v=>v===1).length===p.rows[y]))return 'Ainda há totais de linha para ajustar.';
+ if(!p.columns.every((v,x)=>board.filter(r=>r[x]===1).length===v))return 'Ainda há totais de coluna para ajustar.';
+ if(p.game==='soundings'){
+  for(const [y,x,k] of p.docks){
+   let sum=1;
+   for(const [dy,dx] of ds){let a=y+dy,b=x+dx;while(yes(a,b)){sum++;a+=dy;b+=dx;}}
+   if(sum!==k)return 'Pelo menos uma pista de visibilidade ainda não confere.';
+  }
+ }else{
+  const adjacent=(y,x)=>ds.map(([a,b])=>[y+a,x+b]).filter(([a,b])=>yes(a,b));
+  if(p.game==='hush-rail'){
+   const keys=p.stations.map(String);
+   for(const [y,x] of cells){
+    if(adjacent(y,x).length!==([keys[0],keys.at(-1)].includes(`${y},${x}`)?1:2))return 'O caminho tem uma ponta, contato lateral ou bifurcação fora do lugar.';
+   }
+   const seen=new Set(),matched=[];
+   for(let cur=p.stations[0];cur&&!seen.has(String(cur));cur=adjacent(...cur).find(v=>!seen.has(String(v)))){
+    const k=String(cur);seen.add(k);if(keys.includes(k))matched.push(k);
+   }
+   if(seen.size!==cells.length||matched.join(';')!==keys.join(';'))return 'O caminho precisa ser inteiro e visitar as estações na ordem.';
+  }else{
+   if(cells.some(([y,x])=>yes(y+1,x)&&yes(y,x+1)&&yes(y+1,x+1)))return 'Há um quadrado 2 × 2 todo pintado.';
+   if(!board.every((r,y)=>r.filter((v,x)=>v===1&&r[x-1]!==1).length===p.runs[y]))return 'Pelo menos uma linha tem o número errado de blocos.';
+   const queue=[cells[0]],seen=new Set(queue.map(String));
+   for(let i=0;i<queue.length;i++)for(const v of adjacent(...queue[i])){
+    if(!seen.has(String(v))){seen.add(String(v));queue.push(v);}
+   }
+   if(seen.size!==cells.length)return 'Há mais de uma região pintada.';
+  }
+ }
+ return 'Fase concluída! Todos os critérios conferem.';
+}
+game.onchange=choices;level.onchange=start;$('#reset').onclick=start;$('#print').onclick=()=>window.print();
+$('#verify').onclick=()=>{feedback.textContent=check(p,board)};
+choices();
+</script></html>

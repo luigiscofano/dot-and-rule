@@ -1,5 +1,7 @@
 **[Play on mobile](https://luigiscofano.github.io/dot-and-rule/)** · **[Play on desktop](https://luigiscofano.github.io/dot-and-rule/)**
 
+[Paper puzzle booklet · 9 printable levels](docs/caderno-de-papel/README.md)
+
 Play in your browser. No sign-in required. On iPhone, open in Safari; to install, tap Share → Add to Home Screen.
 
 <p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>
