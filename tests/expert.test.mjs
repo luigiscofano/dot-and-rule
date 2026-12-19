@@ -20,11 +20,15 @@ test('Inflow preserva partidas antigas e salva as fases únicas com uma semente 
   const oldKey='06:hard:347849';
   const current=pickCalibrated(gameFor('06'),'expert',2026,l=>won('06',l,newSession(l)));
   assert.ok(current);
-  assert.match(current.seed,/^v2-/);
+  assert.match(current.seed,/^v3-/);
   const newKey='06:expert:'+current.seed;
   const before=getLevel(oldKey);
   assert.deepEqual(before,gameFor('06').generate(347849,'hard').level);
-  assert.deepEqual(getLevel(newKey),generateInflowSeeded(Number(current.seed.slice(3)),'expert').level);
+  assert.deepEqual(getLevel(newKey),current.level);
+  const lastInflowSeed=3069310871;
+  assert.deepEqual(getLevel('06:expert:v2-'+lastInflowSeed),
+    generateInflowSeeded(lastInflowSeed,'expert').level);
+  assert.deepEqual(getLevel('01:expert:713459448'),gameFor('01').generate(713459448,'hard').level);
   const sessions={[oldKey]:newSession(before),[newKey]:newSession(current.level)};
   const loaded=readSave({getItem:()=>JSON.stringify({version:1,active:newKey,sessions})});
   assert.equal(loaded.active,newKey);

@@ -7,7 +7,8 @@ import {evaluateCandidate} from '../src/logic/random-bands.mjs';
 const rows=games.map(game=>{
   const byDifficulty=difficulties.map((difficulty,band)=>{
     const seeds=[],seen=new Set();
-    for(let i=0;i<512&&seeds.length<4;i++){
+    const count=difficulty==='expert'?12:4;
+    for(let i=0;i<1024&&seeds.length<count;i++){
       const n=Math.imul(69389+31*Number(game.id)+97*band+i,2654435761)>>>0;
       const result=evaluateCandidate(game,difficulty,n,l=>won(game.id,l,newSession(l)));
       if(!result)continue;
@@ -15,7 +16,7 @@ const rows=games.map(game=>{
       if(seen.has(key))continue;
       seen.add(key);seeds.push(n);
     }
-    if(seeds.length!==4)throw Error('Reserva incompleta: '+game.id+' '+difficulty);
+    if(seeds.length!==count)throw Error('Reserva incompleta: '+game.id+' '+difficulty);
     return [difficulty,seeds];
   });
   return '  '+JSON.stringify(game.id)+': '+JSON.stringify(Object.fromEntries(byDifficulty));
@@ -27,4 +28,4 @@ const file=new URL('../src/logic/random-reserve.mjs',import.meta.url);
 if(process.argv.includes('--check')){
   if(await readFile(file,'utf8')!==code)throw Error('Regere a reserva de sementes.');
 }else await writeFile(file,code);
-console.log('116 combinações, quatro sementes aprovadas em cada uma.');
+console.log('116 combinações com sementes aprovadas; 12 por jogo em Muito difícil.');

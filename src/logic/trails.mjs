@@ -90,10 +90,49 @@ function boardPath(id,l,random,minMoves,accept=()=>true,cap=2500){
   return visit();
 }
 
+// Amplia uma rota até o comprimento desejado trocando um passo
+// por três, sempre em casas novas. Evita buscas cegas no mapa maior.
+function detouredPath(w,h,steps,random){
+  const path=[0];
+  for(const n of shuffle([...Array(w-1).fill(1),...Array(h-1).fill(w)],random))
+    path.push(path.at(-1)+n);
+  for(let i=0;path.length<steps+1&&i<w*h;i++){
+    const occupied=new Set(path);
+    const detours=[];
+    for(let j=1;j<path.length;j++){
+      const a=path[j-1],b=path[j];
+      for(const c of around(a,w,h)){
+        const d=c+(b-a);
+        if(occupied.has(c)||occupied.has(d)||!around(c,w,h).includes(d)||!around(d,w,h).includes(b))continue;
+        detours.push([j,c,d]);
+      }
+    }
+    if(!detours.length)return null;
+    const [j,c,d]=detours[random(detours.length)];
+    path.splice(j,0,c,d);
+  }
+  return path.length===steps+1?path:null;
+}
+
 function makeBeacon(rank,random,options={}){
   const w=options.width??[4,5,6][rank],h=options.height??(rank===0?4+random(2):[4,5,6][rank]), end=w*h-1;
   const c={};
   const l={w,h,c};
+  if(options.expert){
+    const target=detouredPath(w,h,options.steps+2*random(3),random);
+    if(!target)return null;
+    const used=new Set(target);
+    const off=shuffle(range(end).filter(i=>!used.has(i)),random);
+    for(const i of off)c[i]=around(i,w,h).filter(j=>used.has(j)).length;
+    const unique=()=>{const p=solveTrail('05',l,[],{budget:12000});return p.exhaustive&&p.solutions.length===1;};
+    if(!unique())return null;
+    // Abre espaço para rotas tentadoras sem perder a solução única.
+    for(const i of off){
+      const clue=c[i]; delete c[i];
+      if(!unique())c[i]=clue;
+    }
+    return {level:l};
+  }
   const maxLength=(options.steps??([11,17,23][rank]-1))+1;
   const target=boardPath('05',l,random,options.steps??[6,9,12][rank],p=>p.length<=maxLength,options.steps?3500:700);
   if(!target) return null;
@@ -161,7 +200,7 @@ function makeReverse(rank,random,options={}){
     const straight=target[i+1]-target[i]===target[i]-target[i-1];
     l.v[target[i]]=l.v[target[i-1]]^(!straight);
   }
-  const proof=solveTrail('18',l);
+  const proof=solveTrail('18',l,[],options.expert?{budget:12000}:undefined);
   if(proof.exhaustive&&proof.solutions.length===1)
     return {level:l,assessment:{unique:true,nodes:proof.nodes,steps:target.length-1}};
   return null;
@@ -171,7 +210,7 @@ export function generateTrail(id,seed,difficulty,options){
   const setup={'05':makeBeacon,'11':makeSkip,'18':makeReverse}[id];
   if(!setup) throw new RangeError('Unknown trail');
   const rank=difficultyIndex(difficulty),random=seeded(seed);
-  for(let trial=0;trial<180;trial++){
+  for(let trial=0;trial<(options?.expert?28:180);trial++){
     const result=setup(rank,random,options);
     if(result) return result;
   }

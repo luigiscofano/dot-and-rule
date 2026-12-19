@@ -82,10 +82,10 @@ export function generateMirror(seed,difficulty,{width,count:fixedCount}={}) {
   if (solveMirror(level).some(i=>g.includes(i))) throw new Error('Mirror has a colliding clue');
   return {level,evidence:{count,diagonal:['a','d'].includes(axis)}};
 }
-export function generateBlackout(seed,difficulty) {
+export function generateBlackout(seed,difficulty,options={}) {
   const rank=difficultyIndex(difficulty), random=printRandom(seed);
-  const w=[4,6,8][rank];
-  const shared=[2,9,23][rank]+random(3), unique=[4,10,18][rank]+random(3);
+  const w=options.width??[4,6,8][rank];
+  const shared=(options.shared??[2,9,23][rank])+random(3), unique=(options.unique??[4,10,18][rank])+random(3);
   const cells=shuffle(range(w*w),random), common=cells.slice(0,shared);
   const lone=cells.slice(shared,shared+unique);
   const left=common.slice(),right=common.slice();

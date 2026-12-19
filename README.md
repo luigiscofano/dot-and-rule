@@ -14,6 +14,8 @@ Editorial collection of visual logic, deduction and pattern recognition. **Luigi
 
 The approved reference contains 145 boards. The current application connects 29 rule engines to ten campaign boards per game and four seeded settings (Easy, Medium, Hard and Very hard; [how difficulty is verified](docs/engenharia/dificuldade-muito-dificil.md)). A campaign board can be playable and still be a difficulty candidate.
 
+New Very hard puzzles are benchmarked against level 10 of each game for both board size and the complexity of its own clues or routes.
+
 The playable edition is published on GitHub Pages.
 
 [Play locally](#play) · [Game collection](#games) · [Books](#books) · [Guides and verification](#verification)
