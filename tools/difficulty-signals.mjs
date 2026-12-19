@@ -1,5 +1,5 @@
 import {solveRigid} from '../src/logic/rigid-line.mjs';
-import {solveTrail} from '../src/logic/trails.mjs';
+import {solveTrail,trailNext} from '../src/logic/trails.mjs';
 import {flowChannels,solveInflow} from '../src/logic/inflow.mjs';
 import {solveDeduction} from '../src/logic/deductions.mjs';
 import {halfwayOptions,solveHalfway,solveStride,strideOptions} from '../src/logic/paired-routes.mjs';
@@ -20,7 +20,9 @@ const routeSignals=(id,l)=>{
   const {solutions,nodes}=solveTrail(id,l,[],{limit:1});
   const path=solutions[0]??[];
   const moves=path.slice(1).map((i,j)=>i-path[j]);
-  return {steps:moves.length,turns:moves.slice(1).filter((m,i)=>m!==moves[i]).length,searchNodes:nodes};
+  const forks=sum(path.slice(0,-1).map((_,i)=>Math.max(0,trailNext(id,l,path.slice(0,i+1)).length-1)));
+  const axes=moves.map(m=>Math.abs(m)%l.w===0);
+  return {steps:moves.length,forks,turns:axes.slice(1).filter((axis,i)=>axis!==axes[i]).length,searchNodes:nodes};
 };
 const deduce=(id,l,open)=>{const {nodes,branches,deductions}=solveDeduction(id,l);return {open,deductions,branches,searchNodes:nodes};};
 const place=(id,l)=>{
@@ -101,4 +103,7 @@ export const perceptionScore={
   '01':x=>x.comparisons+2*x.reflections+5*x.axisComplexity+x.occupiedRows,
   '02':x=>x.comparisons+2*x.overlaps+x.inkEntries,
   '10':x=>2*x.comparisons+x.inkEntries+x.inkSpread,
+  '05':x=>2*x.steps+x.forks+x.turns,
+  '11':x=>2*x.steps+x.forks+x.turns,
+  '18':x=>2*x.steps+x.forks+x.turns,
 };

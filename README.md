@@ -74,6 +74,6 @@ The [difficulty report](docs/engenharia/dificuldade.md) tracks the 290
 candidate boards and 87 generated combinations. It separates verified
 solvability and generation from the ongoing difficulty review.
 
-The first combined progression pass covers **Mirror Line, Blackout and
-Misprint** without moving the approved reference boards. The remaining
-campaigns and the standardized difficulty bands are still under review.
+Combined progression has been checked for **Mirror Line, Blackout, Misprint,
+Beacon Run, Skip Turn and Reverse** without moving the approved reference
+boards. The other campaigns and the random difficulty bands are still under review.

@@ -1216,21 +1216,27 @@ export const campaign = [
       },
       {
         "number": 2,
-        "seed": 3761,
+        "seed": 3767311174,
         "difficulty": "easy",
+        "revision": 2,
+        "options": {
+          "width": 4,
+          "height": 4,
+          "steps": 8
+        },
         "assessment": {
           "unique": true,
-          "nodes": 32,
-          "steps": 10
+          "nodes": 56,
+          "steps": 8
         },
         "data": {
           "w": 4,
           "h": 4,
           "c": {
-            "2": 1,
-            "3": 0,
-            "4": 3,
-            "7": 1
+            "6": 1,
+            "7": 0,
+            "10": 1,
+            "11": 1
           }
         }
       },
@@ -1249,22 +1255,27 @@ export const campaign = [
       },
       {
         "number": 4,
-        "seed": 5795,
+        "seed": 3697468756,
         "difficulty": "easy",
+        "revision": 2,
+        "options": {
+          "width": 4,
+          "height": 5,
+          "steps": 13
+        },
         "assessment": {
           "unique": true,
-          "nodes": 15,
-          "steps": 6
+          "nodes": 65,
+          "steps": 13
         },
         "data": {
           "w": 4,
-          "h": 4,
+          "h": 5,
           "c": {
-            "5": 2,
-            "10": 2,
-            "12": 0,
-            "13": 0,
-            "14": 1
+            "6": 2,
+            "7": 1,
+            "9": 4,
+            "16": 2
           }
         }
       },
@@ -1285,24 +1296,29 @@ export const campaign = [
       },
       {
         "number": 6,
-        "seed": 90081,
+        "seed": 3240349421,
         "difficulty": "medium",
+        "revision": 2,
+        "options": {
+          "width": 5,
+          "height": 5,
+          "steps": 18
+        },
         "assessment": {
           "unique": true,
-          "nodes": 23,
-          "steps": 10
+          "nodes": 403,
+          "steps": 18
         },
         "data": {
           "w": 5,
           "h": 5,
           "c": {
-            "1": 2,
-            "2": 2,
+            "4": 2,
+            "5": 2,
             "10": 1,
-            "13": 2,
-            "16": 0,
-            "21": 0,
-            "22": 0
+            "11": 2,
+            "12": 3,
+            "19": 3
           }
         }
       },
@@ -1322,26 +1338,29 @@ export const campaign = [
       },
       {
         "number": 8,
-        "seed": 241115,
+        "seed": 368144717,
         "difficulty": "medium",
+        "revision": 2,
+        "options": {
+          "width": 5,
+          "height": 6,
+          "steps": 21
+        },
         "assessment": {
           "unique": true,
-          "nodes": 171,
-          "steps": 12
+          "nodes": 1142,
+          "steps": 21
         },
         "data": {
           "w": 5,
-          "h": 5,
+          "h": 6,
           "c": {
-            "3": 0,
-            "4": 0,
-            "7": 2,
-            "9": 0,
-            "13": 2,
-            "14": 0,
-            "19": 2,
-            "20": 1,
-            "21": 1
+            "2": 2,
+            "5": 2,
+            "10": 2,
+            "12": 2,
+            "25": 2,
+            "28": 3
           }
         }
       },
@@ -1363,28 +1382,29 @@ export const campaign = [
       },
       {
         "number": 10,
-        "seed": 26713,
+        "seed": 3913437239,
         "difficulty": "hard",
+        "revision": 2,
         "assessment": {
           "unique": true,
-          "nodes": 717,
+          "nodes": 3346,
           "steps": 22
         },
         "data": {
           "w": 6,
           "h": 6,
           "c": {
-            "3": 2,
-            "5": 0,
-            "11": 1,
-            "12": 1,
-            "17": 1,
-            "18": 2,
-            "21": 2,
+            "1": 3,
+            "16": 3,
             "22": 2,
-            "23": 1,
-            "26": 3,
-            "27": 2
+            "24": 1,
+            "25": 1,
+            "26": 1,
+            "27": 1,
+            "30": 0,
+            "31": 0,
+            "32": 0,
+            "33": 1
           }
         }
       }
@@ -3645,20 +3665,25 @@ export const campaign = [
       },
       {
         "number": 2,
-        "seed": 5311,
+        "seed": 1098417407,
         "difficulty": "easy",
+        "revision": 2,
+        "options": {
+          "width": 4,
+          "steps": 5
+        },
         "assessment": {
           "unique": true,
-          "nodes": 34,
+          "nodes": 14,
           "steps": 5
         },
         "data": {
-          "w": 5,
-          "start": 0,
-          "end": 21,
+          "w": 4,
+          "start": 14,
+          "end": 2,
           "stars": [
-            10,
-            11
+            4,
+            8
           ]
         }
       },
@@ -3675,20 +3700,25 @@ export const campaign = [
       },
       {
         "number": 4,
-        "seed": 42157,
+        "seed": 1894552690,
         "difficulty": "easy",
+        "revision": 2,
+        "options": {
+          "width": 5,
+          "steps": 8
+        },
         "assessment": {
           "unique": true,
-          "nodes": 27,
-          "steps": 6
+          "nodes": 46,
+          "steps": 8
         },
         "data": {
           "w": 5,
-          "start": 1,
-          "end": 10,
+          "start": 14,
+          "end": 4,
           "stars": [
-            2,
-            11
+            7,
+            10
           ]
         }
       },
@@ -3705,20 +3735,25 @@ export const campaign = [
       },
       {
         "number": 6,
-        "seed": 90311,
+        "seed": 1050156438,
         "difficulty": "medium",
+        "revision": 2,
+        "options": {
+          "width": 6,
+          "steps": 12
+        },
         "assessment": {
           "unique": true,
-          "nodes": 68,
-          "steps": 8
+          "nodes": 66,
+          "steps": 12
         },
         "data": {
           "w": 6,
-          "start": 28,
-          "end": 2,
+          "start": 29,
+          "end": 5,
           "stars": [
-            3,
-            16
+            7,
+            35
           ]
         }
       },
@@ -3735,20 +3770,25 @@ export const campaign = [
       },
       {
         "number": 8,
-        "seed": 199841,
+        "seed": 980314020,
         "difficulty": "medium",
+        "revision": 2,
+        "options": {
+          "width": 7,
+          "steps": 16
+        },
         "assessment": {
           "unique": true,
-          "nodes": 46,
-          "steps": 10
+          "nodes": 121,
+          "steps": 16
         },
         "data": {
-          "w": 6,
-          "start": 1,
-          "end": 16,
+          "w": 7,
+          "start": 34,
+          "end": 30,
           "stars": [
-            4,
-            12
+            1,
+            47
           ]
         }
       },
@@ -3765,20 +3805,25 @@ export const campaign = [
       },
       {
         "number": 10,
-        "seed": 888311,
+        "seed": 3656331230,
         "difficulty": "hard",
+        "revision": 2,
+        "options": {
+          "width": 8,
+          "steps": 23
+        },
         "assessment": {
           "unique": true,
-          "nodes": 78,
-          "steps": 12
+          "nodes": 153,
+          "steps": 23
         },
         "data": {
-          "w": 7,
-          "start": 36,
-          "end": 8,
+          "w": 8,
+          "start": 63,
+          "end": 43,
           "stars": [
-            19,
-            45
+            13,
+            24
           ]
         }
       }
@@ -5996,31 +6041,36 @@ export const campaign = [
       },
       {
         "number": 2,
-        "seed": 911,
+        "seed": 2304329729,
         "difficulty": "easy",
+        "revision": 2,
+        "options": {
+          "width": 4,
+          "steps": 6
+        },
         "assessment": {
           "unique": true,
-          "nodes": 11,
+          "nodes": 21,
           "steps": 6
         },
         "data": {
           "w": 4,
           "v": [
             1,
-            0,
             1,
-            0,
-            1,
-            0,
             0,
             0,
             1,
             0,
             0,
             1,
+            0,
             1,
+            0,
+            0,
             1,
-            1,
+            0,
+            0,
             0
           ]
         }
@@ -6052,32 +6102,46 @@ export const campaign = [
       },
       {
         "number": 4,
-        "seed": 3817,
+        "seed": 446029251,
         "difficulty": "easy",
+        "revision": 2,
+        "options": {
+          "width": 5,
+          "steps": 12
+        },
         "assessment": {
           "unique": true,
-          "nodes": 18,
-          "steps": 6
+          "nodes": 29,
+          "steps": 12
         },
         "data": {
-          "w": 4,
+          "w": 5,
           "v": [
+            0,
+            0,
             1,
+            0,
+            0,
             1,
-            1,
+            0,
+            0,
+            0,
             0,
             1,
             1,
             1,
             0,
             0,
-            1,
-            1,
+            0,
             0,
             1,
             0,
-            1,
-            1
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
           ]
         }
       },
@@ -6117,41 +6181,57 @@ export const campaign = [
       },
       {
         "number": 6,
-        "seed": 40715,
+        "seed": 3030622594,
         "difficulty": "medium",
+        "revision": 2,
+        "options": {
+          "width": 6,
+          "steps": 16
+        },
         "assessment": {
           "unique": true,
-          "nodes": 51,
-          "steps": 8
+          "nodes": 56,
+          "steps": 16
         },
         "data": {
-          "w": 5,
+          "w": 6,
           "v": [
-            0,
-            0,
             1,
-            1,
-            1,
-            1,
-            1,
-            0,
-            1,
-            1,
-            0,
-            1,
-            1,
-            1,
-            0,
             1,
             0,
             0,
             0,
             0,
             0,
+            1,
+            0,
+            1,
             0,
             1,
             1,
-            1
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
           ]
         }
       },
@@ -6202,38 +6282,54 @@ export const campaign = [
       },
       {
         "number": 8,
-        "seed": 147661,
+        "seed": 932971724,
         "difficulty": "medium",
+        "revision": 2,
+        "options": {
+          "width": 6,
+          "steps": 22
+        },
         "assessment": {
           "unique": true,
-          "nodes": 30,
-          "steps": 8
+          "nodes": 68,
+          "steps": 22
         },
         "data": {
-          "w": 5,
+          "w": 6,
           "v": [
-            1,
-            0,
             0,
             1,
-            1,
             0,
+            1,
             0,
             0,
             0,
             1,
             0,
-            1,
-            1,
-            1,
             0,
             1,
             0,
             1,
             1,
             0,
+            0,
+            0,
+            0,
             1,
             0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
             0,
             1,
             0
@@ -6300,55 +6396,33 @@ export const campaign = [
       },
       {
         "number": 10,
-        "seed": 888183,
+        "seed": 3996265851,
         "difficulty": "hard",
+        "revision": 2,
+        "options": {
+          "width": 8,
+          "steps": 28
+        },
         "assessment": {
           "unique": true,
-          "nodes": 76,
-          "steps": 12
+          "nodes": 411,
+          "steps": 28
         },
         "data": {
-          "w": 7,
+          "w": 8,
           "v": [
             1,
-            1,
-            1,
-            1,
-            1,
-            0,
-            1,
-            0,
-            0,
-            1,
-            1,
-            0,
-            1,
-            1,
             0,
             0,
             0,
-            1,
-            1,
-            1,
-            1,
-            1,
-            0,
-            1,
             1,
             0,
             1,
             0,
             1,
             0,
-            0,
-            1,
-            1,
-            1,
-            1,
-            1,
             1,
             0,
-            1,
             1,
             1,
             1,
@@ -6357,6 +6431,48 @@ export const campaign = [
             0,
             0,
             0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
             0,
             0
           ]

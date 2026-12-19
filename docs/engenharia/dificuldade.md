@@ -105,3 +105,22 @@ dispersão da tinta. São métricas editoriais, não tempos humanos. Ainda não
 há calibração oficial para os demais jogos. Rascunhos de prévias
 incompatíveis são descartados apenas para o tabuleiro revisado; âncoras,
 aleatórios e preferências mantêm o identificador anterior.
+
+## Segunda calibração: Beacon Run, Skip Turn e Reverse
+
+A carga editorial das rotas considera duas vezes o número de passos, mais
+as curvas e as alternativas locais ao longo da rota válida. As alternativas
+respeitam a geometria e a regra do passo; algumas ainda falham por uma
+restrição distante. Não são uma contagem de respostas aceitáveis. A carga
+de busca do solucionador continua no relatório como sinal separado.
+
+| Jogo | Perfil combinado nas dez fases | Foco do ajuste |
+|---|---|---|
+| Beacon Run | 23 · 25 · 27 · 40 · 53 · 54 · 56 · 64 · 72 · 73 | Introduzir desvios antes de combinar mais faróis e mais curvas; a última grade exige mais curvas, não mais passos. |
+| Skip Turn | 10 · 17 · 28 · 28 · 28 · 40 · 50 · 57 · 65 · 75 | Praticar a alternância dos passos num patamar estável antes de prolongar a rota; a última fase usa 23 passos em oito colunas. |
+| Reverse | 10 · 18 · 25 · 34 · 42 · 49 · 56 · 62 · 68 · 78 | Acrescentar desvios e retornos sem revisitar casas; candidatos sob medida mantêm as regras de seguir ou virar. |
+
+As quinze âncoras permanecem ímpares e intactas. Cada um dos 30 mapas
+continua com solução única, confirmada pelo mesmo verificador de jogadas.
+Os geradores aleatórios mantêm os parâmetros anteriores. As escalas dos
+três jogos não se comparam entre si nem substituem teste com jogadores.

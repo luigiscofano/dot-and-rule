@@ -18,7 +18,7 @@ test('cada campanha tem dez perfis de dificuldade calculáveis e sem valores inv
 import {campaignRevision,getLevel,newSession,readSave} from '../src/app/session.mjs';
 import {perceptionScore} from '../tools/difficulty-signals.mjs';
 
-test('Mirror Line, Blackout e Misprint progridem pela métrica combinada e mantêm as âncoras',()=>{
+test('Campanhas calibradas de impressão e de rotas progridem pela métrica combinada e mantêm as âncoras',()=>{
   for(const [id,score] of Object.entries(perceptionScore)){
     const {levels}=campaign.find(g=>g.id===id);
     const values=levels.map(l=>score(signals(id,l.data)));
