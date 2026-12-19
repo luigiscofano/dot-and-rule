@@ -49,15 +49,13 @@ Before and after · 347855
 | 09 | 12 positions | 7 | Reference |
 | 10 | 12 positions | 8 | Seeded board |
 
-### Sample seed 2026
-
-| # | Size | missing targets | |
-|---|---|---:|---|
-| Easy | 12 positions | 2 |  |
-| Medium | 12 positions | 5 |  |
-| Hard | 12 positions | 6 |  |
-
 These are snapshots of the current campaign and a fixed random sample, not a human difficulty rating.
+
+### Strategy in action
+[Manual PDF](manual.pdf) · These moves solve a separate practice board, not a campaign level.
+Dashed outlines locate the relevant cells; the final frame shows the completed rule.
+Compare the visible clues and available positions before making a move.
+A fixed seed makes the example reproducible. Difficulty is selected by the engine; the resulting signal is evidence for comparison, not a player rating.
 
 </details>
 
@@ -106,15 +104,13 @@ Antes e depois · 347855
 | 09 | 12 posições | 7 | Referência |
 | 10 | 12 posições | 8 | Tabuleiro semeado |
 
-### Amostra com semente 2026
-
-| # | Tamanho | metas ocultas | |
-|---|---|---:|---|
-| Fácil | 12 posições | 2 |  |
-| Médio | 12 posições | 5 |  |
-| Difícil | 12 posições | 6 |  |
-
 São retratos da campanha atual e de uma amostra aleatória fixa, não uma medição da dificuldade humana.
+
+### Estratégia em ação
+[Manual PDF](manual.pdf) · Os lances resolvem um tabuleiro independente de prática, não uma fase da campanha.
+O contorno tracejado localiza as casas; o último quadro mostra a regra satisfeita.
+Compare a distribuição das pistas e as posições disponíveis antes da primeira jogada.
+Uma semente fixa torna a amostra reproduzível. O motor seleciona a faixa; a métrica permite comparar exemplos, sem atribuir uma nota ao jogador.
 
 </details>
 
@@ -163,15 +159,13 @@ Antes y después · 347855
 | 09 | 12 posiciones | 7 | Referencia |
 | 10 | 12 posiciones | 8 | Tablero con semilla |
 
-### Muestra con semilla 2026
-
-| # | Tamaño | metas ocultas | |
-|---|---|---:|---|
-| Fácil | 12 posiciones | 2 |  |
-| Medio | 12 posiciones | 5 |  |
-| Difícil | 12 posiciones | 6 |  |
-
 Son retratos de la campaña actual y de una muestra aleatoria fija, no una medida de dificultad humana.
+
+### Estrategia en acción
+[Manual PDF](manual.pdf) · Las jugadas resuelven un tablero de práctica independiente, no un nivel de la campaña.
+El contorno discontinuo localiza las casillas; la última imagen muestra la regla cumplida.
+Compara la distribución de las pistas y las posiciones disponibles antes de jugar.
+Una semilla fija hace reproducible la muestra. El motor elige la franja; el indicador permite comparar, no puntuar a una persona.
 
 </details>
 
@@ -220,14 +214,12 @@ Avant et après · 347855
 | 09 | 12 positions | 7 | Référence |
 | 10 | 12 positions | 8 | Plateau avec graine |
 
-### Exemple avec la graine 2026
-
-| # | Taille | cibles cachées | |
-|---|---|---:|---|
-| Facile | 12 positions | 2 |  |
-| Moyen | 12 positions | 5 |  |
-| Difficile | 12 positions | 6 |  |
-
 Il s’agit d’un état de la campagne et d’un échantillon fixe, non d’une mesure de la difficulté humaine.
+
+### Stratégie en action
+[Manuel PDF](manual.pdf) · Ces coups résolvent un plateau d’entraînement distinct, pas un niveau de campagne.
+Le contour en pointillé localise les cases ; le dernier cadre montre la règle respectée.
+Comparez les indices visibles et les positions disponibles avant le premier coup.
+Une graine fixe rend l’exemple reproductible. Le moteur choisit la bande ; l’indice sert à comparer, pas à noter une personne.
 
 </details>

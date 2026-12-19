@@ -9,6 +9,8 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import Flowable, Image, KeepTogether, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 import json
+import re
+import editorial_plates as plates
 
 edition = ModuleType('edition')
 edition.__file__=str(Path(__file__).with_name('build-edition.py'))
@@ -20,15 +22,13 @@ HEAD = ParagraphStyle('head',fontName='DRHead',fontSize=17,leading=21,spaceAfter
 SMALL = ParagraphStyle('small',fontName='DRBody',fontSize=8,leading=11,spaceAfter=0,textColor=colors.HexColor(edition.SKIN[2]))
 RED = colors.HexColor(edition.SKIN[3])
 FINE = colors.HexColor(edition.SKIN[4])
-TOKENS = [
- ('Paper / Papel / Papel / Papier','#FFFDF6','#24231F'),
- ('Ink / Tinta / Tinta / Encre','#1D1E1A','#FAF7ED'),
- ('Secondary / Secundário / Secundario / Secondaire','#655F55','#CBC5B9'),
- ('Accent / Destaque / Acento / Accent','#A52F1B','#FFAB91'),
- ('Grid / Grade / Cuadrícula / Grille','#C9C5BA','#615E56'),
- ('Support / Apoio / Apoyo / Support','#EFEDE4','#36352F'),
- ('Selection / Seleção / Selección / Sélection','#FBE7DC','#492E26'),
-]
+BRAND = json.loads((edition.D/'brand-notes.json').read_text())
+def active_tokens():
+    css=(edition.ROOT/'src/app/style.css').read_text()
+    palette=dict((key,(light.upper(),dark.upper())) for key, light, dark in re.findall(
+        r'--([a-z-]+):light-dark\((#[a-f0-9]{6}),(#[a-f0-9]{6})\)',css,re.I))
+    return [(label,*palette[key],purpose) for label,key,purpose in BRAND['tokens']]
+
 def p(text,style=BODY):
     return Paragraph(escape(text),style)
 
@@ -54,25 +54,24 @@ class Target(Flowable):
         self.canv.bookmarkPage(self.key)
         self.canv.addOutlineEntry(self.label,self.key)
 
-def practice(game):
-    return edition.D / (game['id']+'-'+game['title'].lower().replace(' ','-')) / 'practice.png'
-
 def add_collection(story,records,i,mode):
     s=edition.LABELS[i]
     for game in records:
         tr=game['translations'][i]
         headline=game['id']+' · '+game['title']
         if mode=='concept':
-            story.append(KeepTogether([p(headline,HEAD),p(tr['skill']),p(tr['growth']),Spacer(1,6)]))
+            story.append(KeepTogether([p(headline,HEAD),p(tr['skill']),p(tr['symbols']),p(tr['growth']),
+                         *plates.plate_tables([plates.sequence(game,i)[0]],columns=3),Spacer(1,6)]))
         elif mode=='games':
-            photo=practice(game)
+            seq=plates.sequence(game,i)
             kit=[p(headline,HEAD),p(tr['rule']),p(tr['symbols']),p(tr['controls']+' '+edition.TECH[i]),
                  p(tr['initial']),p(tr['error']),p(tr['advanced']),
-                 Image(str(photo),width=290,height=290*edition.image_ratio(photo),hAlign='LEFT'),p(s[5]+' · '+s[6],SMALL)]
+                 *plates.plate_tables([seq[0],seq[len(seq)//2],seq[-1]]),p(plates.SPOILER[i],SMALL)]
             story.append(KeepTogether(kit+[Spacer(1,16)]))
         else:
             label,rows=edition.facts(game,i)
             story.append(KeepTogether([p(headline,HEAD),p(tr['growth']),
+                         *plates.plate_tables(plates.campaign_plates(game,i,label,rows)),
                          table([('#',edition.size_label(i),label,'')]+rows,[45,85,143,183]),Spacer(1,11)]))
 
 def book(key,spec,records):
@@ -86,25 +85,42 @@ def book(key,spec,records):
         story += [p(paragraph[i]) for paragraph in spec['sections']]
         if key in ('concept','games','levels'): add_collection(story,records,i,key)
         if key=='brand':
-            story += [Spacer(1,8),table([('Token','# Light','# Dark')]+TOKENS,[252,100,100]),Spacer(1,13)]
-            bg=TOKENS[0]
-            contrasts=[(role,color_ratio(bg[1],lo),color_ratio(bg[2],hi)) for role,lo,hi in TOKENS[1:4]]
-            story += [table([('Contrast on paper / Contraste sobre papel','Light','Dark')]+contrasts,[252,100,100]),Spacer(1,18)]
-            # Use casos reais para ver a separação entre tinta, pista e destaque.
-            for game in (records[0],):
-                path=practice(game);story += [p(game['title'],HEAD),Image(str(path),width=230,height=230*edition.image_ratio(path),hAlign='LEFT'),Spacer(1,12)]
+            tokens=active_tokens()
+            story += [p(BRAND['lockups'][0][i],HEAD)]
+            for kind in ('light','dark'):
+                story += [Image(str(plates.output('brand',kind,0)),width=220,height=67.89,hAlign='LEFT'),Spacer(1,9)]
+            story += [Image(str(plates.output('brand','icon',0)),width=74,height=74,hAlign='LEFT'),
+                      *[p(line[i]) for line in BRAND['lockups'][1:]],Spacer(1,10),PageBreak()]
+            swatches=table([('Token','Light','Dark','Role / Função / Función / Rôle')]+tokens,[145,65,65,181])
+            for row,(_,lo,hi,_) in enumerate(tokens,start=1):
+                for col,hexcode in enumerate((lo,hi),start=1):
+                    base=colors.HexColor(hexcode)
+                    style=ParagraphStyle('swatch',parent=SMALL,textColor=colors.black if color_ratio(hexcode,'#000000')>color_ratio(hexcode,'#FFFFFF') else colors.white)
+                    swatches._cellvalues[row][col]=p(hexcode,style)
+                    swatches.setStyle([('BACKGROUND',(col,row),(col,row),base)])
+            bg=tokens[0]
+            contrasts=[(role,color_ratio(bg[1],lo),color_ratio(bg[2],hi)) for role,lo,hi,_ in tokens[1:4]]
+            story += [swatches,Spacer(1,14),table([('Contrast on paper / Contraste sobre papel','Light','Dark')]+contrasts,[252,100,100]),Spacer(1,14)]
+            # Um caso real separa pista fixa, seleção e marca final.
+            game=records[0]
+            story += [p(game['title'],HEAD),p(game['translations'][i]['symbols']),
+                      *plates.plate_tables([plates.sequence(game,i)[n] for n in (0,1,-1)])]
         if key=='interface':
-            for game in (records[0],records[5],records[28]):
-                path=practice(game);story += [KeepTogether([p(game['title'],HEAD),p(game['translations'][i]['controls']), Image(str(path),width=271,height=271*edition.image_ratio(path),hAlign='LEFT'),Spacer(1,10)])]
+            for game in (records[0],records[5],records[11],records[15],records[19],records[28]):
+                seq=plates.sequence(game,i)
+                story += [KeepTogether([p(game['title'],HEAD),p(game['translations'][i]['controls']),
+                             *plates.plate_tables([seq[0],seq[1],seq[-1]]),Spacer(1,10)])]
         if key=='generation':
             for cmd in ['node tools/generator-audit.mjs --seeds=100','node tools/campaign-audit.mjs','node --test tests/*.test.mjs']:
                 story += [p(cmd,SMALL),Spacer(1,4)]
-            for j,k in ((0,'Position'),(5,'Lines'),(27,'Patterns')):
-                game=records[j]; title=game['title']; tr=game['translations'][i]
+            story += [p(plates.GENERATION[i])]
+            for game in records:
+                tr=game['translations'][i]
                 label,rows=edition.facts(game,i,True)
-                story += [KeepTogether([p(title+' / '+tr['group'],HEAD),
-                          table([('#',edition.size_label(i),label,'')]+rows,[70,90,155,141]),
-                          Spacer(1,8),p(tr['advanced']),Spacer(1,10)])]
+                story += [KeepTogether([p(game['title']+' / '+tr['group'],HEAD),
+                           *plates.plate_tables(plates.random_plates(game,rows,label)),
+                           table([('#',edition.size_label(i),label,'')]+rows,[70,90,155,141]),
+                           Spacer(1,8),p(tr['advanced']),Spacer(1,10)])]
     def footer(canvas,doc):
         canvas.setStrokeColor(FINE);canvas.line(48,786,547,786);canvas.line(48,36,547,36)
         canvas.setFillColor(RED);canvas.setFont('DRBold',10);canvas.drawString(48,795,'Dot & Rule.')
@@ -118,4 +134,6 @@ if __name__=='__main__':
     DOC.mkdir(exist_ok=True)
     specs=json.loads((edition.D/'books.json').read_text())
     records=edition.read_records()
+    if not plates.output('brand','light',0).exists() or any(not plates.output(g['id'],'step',0).exists() for g in records):
+        plates.capture(records)
     for key,spec in specs.items(): book(key,spec,records)

@@ -1,0 +1,70 @@
+{
+  "lockups": [
+    [
+      "Full wordmark in two themes, plus the current D-and-dot icon.",
+      "Assinatura completa nos dois temas e ícone D com ponto.",
+      "Firma completa en ambos temas e icono D con punto.",
+      "Signature complète dans les deux thèmes et icône D avec point."
+    ],
+    [
+      "The serif letters suggest an editorial title rather than a toolbar. The italic ampersand links the names without competing with them; the final dot belongs to the name. In the icon, D is the short identifier, the red dot repeats the punctuation and the double rule recalls the header and the ruled grid. The icon is not a replacement for a named button.",
+      "As letras serifadas lembram um título editorial, não uma barra de ferramentas. O & itálico liga os dois termos sem competir com eles; o ponto final faz parte do nome. No ícone, D é o identificador curto, o ponto vermelho repete a pontuação e o filete duplo remete ao cabeçalho e à grade. O ícone não substitui o rótulo de um botão.",
+      "Las letras con serifas recuerdan un título editorial. La & cursiva enlaza ambos términos y el punto final forma parte del nombre. En el icono, D abrevia la marca; el punto repite la puntuación y la doble línea recuerda la cabecera y la cuadrícula. El icono no sustituye el rótulo de un botón.",
+      "Les lettres à empattements évoquent un titre éditorial. L’esperluette italique relie les mots et le point final appartient au nom. Dans l’icône, D abrège la marque ; le point reprend la ponctuation et le double filet rappelle l’en-tête et la grille. L’icône ne remplace pas le libellé d’une commande."
+    ],
+    [
+      "Actual exports: wordmark.svg for the full signature; icon.svg for vector artwork; PNG 180 for Apple Home Screen, PNG 192 and 512 for general installation, and the 512 maskable entry for platform cropping. These sizes share the same visible mark.",
+      "Exportações reais: wordmark.svg para a assinatura completa; icon.svg para a arte vetorial; PNG 180 para a Tela de Início da Apple, PNG 192 e 512 para instalação e a entrada 512 maskable para recorte do sistema. Os tamanhos usam a mesma marca visível.",
+      "Exportaciones: wordmark.svg para la firma completa; icon.svg para el original vectorial; PNG 180 para la pantalla de inicio de Apple, PNG 192 y 512 para instalación y la entrada 512 maskable para recorte del sistema. Los tamaños comparten el mismo dibujo.",
+      "Exports : wordmark.svg pour la signature complète ; icon.svg pour le vectoriel ; PNG 180 pour l’écran d’accueil Apple, PNG 192 et 512 pour l’installation, et l’entrée maskable 512 pour le recadrage du système. Toutes les tailles partagent le même dessin."
+    ],
+    [
+      "The red ampersand restores the exact contour used in the original Dot-and-Rule-01.pdf cover dated 18 December: a Fraunces Italic glyph under the SIL Open Font License 1.1. The outline is stored separately in assets/ampersand.svg; the site does not download that font.",
+      "O & vermelho resgata o contorno exato da capa original Dot-and-Rule-01.pdf, de 18 de dezembro: um glifo de Fraunces Italic sob a SIL Open Font License 1.1. O contorno fica em assets/ampersand.svg; o site não baixa essa fonte.",
+      "La & roja recupera el contorno exacto de la portada original Dot-and-Rule-01.pdf del 18 de diciembre: un glifo de Fraunces Italic con licencia SIL Open Font License 1.1. El contorno está en assets/ampersand.svg; el sitio no descarga la fuente.",
+      "L’esperluette rouge reprend le contour exact de la couverture originale Dot-and-Rule-01.pdf du 18 décembre : un glyphe Fraunces Italic sous SIL Open Font License 1.1. Le contour figure dans assets/ampersand.svg ; le site ne télécharge pas cette police."
+    ]
+  ],
+  "tokens": [
+    [
+      "Paper / Papel / Papel / Papier",
+      "paper",
+      "Background / Fundo / Fondo / Fond"
+    ],
+    [
+      "Ink / Tinta / Tinta / Encre",
+      "ink",
+      "Primary content / Conteúdo primário / Contenido primario / Contenu principal"
+    ],
+    [
+      "Secondary / Secundário / Secundario / Secondaire",
+      "fade",
+      "Secondary text / Texto secundário / Texto secundario / Texte secondaire"
+    ],
+    [
+      "Accent / Destaque / Acento / Accent",
+      "red",
+      "Interaction and evidence / Interação e evidência / Interacción e indicios / Interaction et indices"
+    ],
+    [
+      "Grid / Grade / Cuadrícula / Grille",
+      "fine",
+      "Light rules / Filetes finos / Líneas finas / Filets"
+    ],
+    [
+      "Structure / Estrutura / Estructura / Structure",
+      "structure",
+      "Stronger geometry / Geometria reforçada / Geometría reforzada / Géométrie renforcée"
+    ],
+    [
+      "Support / Apoio / Apoyo / Support",
+      "wash",
+      "Fixed or secondary surface / Superfície fixa ou secundária / Superficie fija o secundaria / Surface fixe ou secondaire"
+    ],
+    [
+      "Selection / Seleção / Selección / Sélection",
+      "rose",
+      "Selected surface / Superfície selecionada / Superficie seleccionada / Surface sélectionnée"
+    ]
+  ]
+}

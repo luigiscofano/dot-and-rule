@@ -49,15 +49,13 @@ Before and after · 347864
 | 09 | 7 × 7 | 37 | Reference |
 | 10 | 8 × 8 | 44 | Seeded board |
 
-### Sample seed 2026
-
-| # | Size | empty cells | |
-|---|---|---:|---|
-| Easy | 3 × 3 | 4 |  |
-| Medium | 5 × 5 | 12 |  |
-| Hard | 7 × 7 | 23 |  |
-
 These are snapshots of the current campaign and a fixed random sample, not a human difficulty rating.
+
+### Strategy in action
+[Manual PDF](manual.pdf) · These moves solve a separate practice board, not a campaign level.
+Dashed outlines locate the relevant cells; the final frame shows the completed rule.
+Compare the visible clues and available positions before making a move.
+A fixed seed makes the example reproducible. Difficulty is selected by the engine; the resulting signal is evidence for comparison, not a player rating.
 
 </details>
 
@@ -106,15 +104,13 @@ Antes e depois · 347864
 | 09 | 7 × 7 | 37 | Referência |
 | 10 | 8 × 8 | 44 | Tabuleiro semeado |
 
-### Amostra com semente 2026
-
-| # | Tamanho | casas vazias | |
-|---|---|---:|---|
-| Fácil | 3 × 3 | 4 |  |
-| Médio | 5 × 5 | 12 |  |
-| Difícil | 7 × 7 | 23 |  |
-
 São retratos da campanha atual e de uma amostra aleatória fixa, não uma medição da dificuldade humana.
+
+### Estratégia em ação
+[Manual PDF](manual.pdf) · Os lances resolvem um tabuleiro independente de prática, não uma fase da campanha.
+O contorno tracejado localiza as casas; o último quadro mostra a regra satisfeita.
+Compare a distribuição das pistas e as posições disponíveis antes da primeira jogada.
+Uma semente fixa torna a amostra reproduzível. O motor seleciona a faixa; a métrica permite comparar exemplos, sem atribuir uma nota ao jogador.
 
 </details>
 
@@ -163,15 +159,13 @@ Antes y después · 347864
 | 09 | 7 × 7 | 37 | Referencia |
 | 10 | 8 × 8 | 44 | Tablero con semilla |
 
-### Muestra con semilla 2026
-
-| # | Tamaño | casillas vacías | |
-|---|---|---:|---|
-| Fácil | 3 × 3 | 4 |  |
-| Medio | 5 × 5 | 12 |  |
-| Difícil | 7 × 7 | 23 |  |
-
 Son retratos de la campaña actual y de una muestra aleatoria fija, no una medida de dificultad humana.
+
+### Estrategia en acción
+[Manual PDF](manual.pdf) · Las jugadas resuelven un tablero de práctica independiente, no un nivel de la campaña.
+El contorno discontinuo localiza las casillas; la última imagen muestra la regla cumplida.
+Compara la distribución de las pistas y las posiciones disponibles antes de jugar.
+Una semilla fija hace reproducible la muestra. El motor elige la franja; el indicador permite comparar, no puntuar a una persona.
 
 </details>
 
@@ -220,14 +214,12 @@ Avant et après · 347864
 | 09 | 7 × 7 | 37 | Référence |
 | 10 | 8 × 8 | 44 | Plateau avec graine |
 
-### Exemple avec la graine 2026
-
-| # | Taille | cases vides | |
-|---|---|---:|---|
-| Facile | 3 × 3 | 4 |  |
-| Moyen | 5 × 5 | 12 |  |
-| Difficile | 7 × 7 | 23 |  |
-
 Il s’agit d’un état de la campagne et d’un échantillon fixe, non d’une mesure de la difficulté humaine.
+
+### Stratégie en action
+[Manuel PDF](manual.pdf) · Ces coups résolvent un plateau d’entraînement distinct, pas un niveau de campagne.
+Le contour en pointillé localise les cases ; le dernier cadre montre la règle respectée.
+Comparez les indices visibles et les positions disponibles avant le premier coup.
+Une graine fixe rend l’exemple reproductible. Le moteur choisit la bande ; l’indice sert à comparer, pas à noter une personne.
 
 </details>
