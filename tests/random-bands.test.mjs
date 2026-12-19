@@ -1,0 +1,51 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {difficulties,games,gameFor,getLevel,newSession,readSave,won} from '../src/app/session.mjs';
+import {pickCalibrated,randomAttempts,randomCuts,randomScore,scoreFits} from '../src/logic/random-bands.mjs';
+
+test('as 87 faixas são distintas, selecionáveis e reabrem o mapa pela semente guardada',()=>{
+  assert.deepEqual(Object.keys(randomCuts).sort(),games.map(g=>g.id).sort());
+  for(const game of games){
+    const [a,b]=randomCuts[game.id];
+    assert.ok(a>=0&&b>a);
+    assert.equal(scoreFits(game.id,'medium',a),false);
+    assert.equal(scoreFits(game.id,'hard',b),false);
+    for(const difficulty of difficulties){
+      const valid=l=>won(game.id,l,newSession(l));
+      const accepted=pickCalibrated(game,difficulty,4294967295,valid);
+      assert.ok(accepted,game.id+' '+difficulty);
+      assert.ok(accepted.attempts<=randomAttempts);
+      assert.deepEqual(pickCalibrated(game,difficulty,4294967295,valid),accepted);
+      assert.equal(randomScore(game.id,accepted.level),accepted.score);
+      assert.ok(scoreFits(game.id,difficulty,accepted.score));
+      assert.deepEqual(getLevel(game.id+':'+difficulty+':'+accepted.seed),accepted.level);
+    }
+  }
+});
+
+test('esgotar as tentativas nunca devolve fase resolvida ou fora da faixa',()=>{
+  const game=gameFor('01'),seeds=[];
+  const invalid={id:game.id,generate(seed){
+    seeds.push(seed);
+    return game.generate(seed,'easy');
+  }};
+  assert.equal(pickCalibrated(invalid,'hard',0xffffffff,()=>false),null);
+  assert.equal(seeds.length,randomAttempts);
+  assert.equal(new Set(seeds).size,randomAttempts);
+  assert.ok(seeds.every(seed=>seed>=0&&seed<=0xffffffff));
+  assert.equal(pickCalibrated(game,'hard',30,()=>true),null);
+});
+
+test('uma partida legada fora da faixa nova é restaurada sem troca de semente ou perda de rascunho',()=>{
+  const game=gameFor('05'),difficulty='hard';
+  const seed=Array.from({length:120},(_,i)=>i).find(i=>!scoreFits(game.id,difficulty,randomScore(game.id,game.generate(i,difficulty).level)));
+  assert.notEqual(seed,undefined);
+  const key=game.id+':'+difficulty+':'+seed, level=game.generate(seed,difficulty).level;
+  const s=newSession(level);
+  s.board.dots=[1];
+  const data={version:1,active:key,sessions:{[key]:s},completed:{}};
+  const saved=readSave({getItem:()=>JSON.stringify(data)});
+  assert.equal(saved.active,key);
+  assert.deepEqual(saved.sessions[key].board.dots,s.board.dots);
+  assert.deepEqual(getLevel(saved.active),level);
+});

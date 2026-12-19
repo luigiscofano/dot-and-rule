@@ -36,7 +36,7 @@ panel?.addEventListener('click',event=>{
 });
 const groups = ['position','lines','patterns'];
 let menu = false, randomOpen = false, randomDifficulty = difficulties[0], message = null;
-let loadedKey, level;
+let loadedKey, level, generation;
 const id = () => save.active.split(':')[0];
 function gameState() {
   if (loadedKey !== save.active) {
@@ -53,15 +53,43 @@ const action = (id, label, opts = {}) =>
   `<button type="button" data-action="${id}" ${opts.className ? `class="${opts.className}"` : ''} ${opts.label ? `aria-label="${opts.label}"` : ''} ${opts.off ? 'disabled' : ''} ${opts.attrs ?? ''}>${label}</button>`;
 const go = k => { const game=gameFor(k.split(':')[0]); save.lastGroup[game.group]=game.id; save.active = k; message = null; randomOpen = false; menu = false; };
 function goGame(otherId) { go(campaignKey(otherId,save.lastCampaign[otherId])); }
-function newRandom(difficulty) {
-  // A semente fica no identificador; gerar e reiniciar usam exatamente o mesmo mapa.
-  const seed = crypto.getRandomValues(new Uint32Array(1))[0];
-  const k = id() + ':' + difficulty + ':' + seed;
-  try {
-    level = getLevel(k);
-    go(k);
-    loadedKey = k;
-  } catch { message = ['review','cannotGenerate']; }
+function cancelGeneration(){
+  generation?.worker?.terminate();
+  generation=null;
+}
+function newRandom(difficulty,keyboard){
+  cancelGeneration();
+  const game=id(), active=save.active;
+  const seed=crypto.getRandomValues(new Uint32Array(1))[0], request={worker:null};
+  generation=request;
+  function finish(result){
+    if(generation!==request)return;
+    cancelGeneration();
+    if(save.active!==active)return;
+    if(result){
+      // Guardamos a semente aprovada: reabrir ou reiniciar não filtra novamente.
+      const k=game+':'+difficulty+':'+result.seed;
+      go(k);
+      level=result.level;
+      loadedKey=k;
+    }else message=['review','cannotGenerate'];
+    render();
+    if(keyboard)(root.querySelector(result?'h1':'[data-action="generate"]:not(:disabled),[data-action="again"]:not(:disabled)')??root.querySelector('h1'))?.focus();
+  }
+  async function runLocally(){
+    try{
+      const {pickCalibrated}=await import('../logic/random-bands.mjs');
+      if(generation!==request)return;
+      finish(pickCalibrated(gameFor(game),difficulty,seed,l=>won(game,l,newSession(l))));
+    }catch{ finish(null); }
+  }
+  try{
+    const worker=new Worker(new URL('./random-worker.mjs',import.meta.url),{type:'module'});
+    request.worker=worker;
+    worker.addEventListener('message',({data})=>finish(data),{once:true});
+    worker.addEventListener('error',event=>{event.preventDefault();runLocally();},{once:true});
+    worker.postMessage({id:game,difficulty,seed});
+  }catch{ runLocally(); }
 }
 function render() {
   const s = gameState(), game = gameFor(id()), done = won(id(),level,s);
@@ -83,21 +111,22 @@ function render() {
     const n=idx+1, current=!random && Number(value)===n, completed=save.completed[campaignKey(id(),n)];
     return action('l'+n,completed ? n+' ✓' : n,{label:t('level')+' '+n+(completed?' · '+t('verified'):''),attrs:`aria-pressed="${current}"`});
   }).join('')}</div>`;
-  const randomForm = !randomOpen ? '' : `<div class="random"><label for="difficulty">${t('difficulty')}</label><select id="difficulty">${difficulties.map(d=>`<option value="${d}" ${d===randomDifficulty?'selected':''}>${t(d)}</option>`).join('')}</select>${action('generate',t('generate'))}</div>`;
+  const randomForm = !randomOpen ? '' : `<div class="random"><label for="difficulty">${t('difficulty')}</label><select id="difficulty">${difficulties.map(d=>`<option value="${d}" ${d===randomDifficulty?'selected':''}>${t(d)}</option>`).join('')}</select>${action('generate',t('generate'),{off:!!generation})}</div>`;
   const intro = `<section class="intro"><div class="eyebrow">${game.id} / 29 · ${random ? `${t(value)} · ${t('seed')} ${seed}` : t('level')+' '+value}</div>${levels}<div class="title"><h1 tabindex="-1">${game.title}</h1><div>${action('prev','←',{label:t('previous')})}${action('next','→',{label:t('next')})}</div></div><p>${t('rule-'+id())}</p><div class="modes">${action('tutorial',t('tutorial'),{attrs:'aria-haspopup="dialog"'})}${action('random',t('random'),{attrs:`aria-expanded="${randomOpen}"`})}${random?action('campaign',t('campaign')):''}</div>${randomForm}</section>`;
-  const [notice,detail] = message ?? (done ? ['verified','success'] : ['turn','guide-'+id()]);
+  const [notice,detail] = (generation?['randomWorking','randomBandSearch']:message) ?? (done ? ['verified','success'] : ['turn','guide-'+id()]);
   const note = `<aside class="notice ${notice==='review'?'warning':''}"><b>${t(notice)}</b>${t(detail)}</aside>`;
   const announcement=notice==='turn'?'':t(notice)+': '+t(detail);
   // Mantenha a região viva fora da área re-renderizada para que sua alteração seja anunciável.
   if(liveStatus.textContent!==announcement) liveStatus.textContent=announcement;
   const primary = done ? random ? ['again','randomAgain'] : Number(value)===10 ? ['next','next'] : ['advance','nextLevel'] : ['hint','hint'];
-  const controls = `<footer><div class="actions">${action('undo','↶ '+t('undo'),{off:!s.undo.length && s.selected===null})}${['04','05','06','11','18','19','21','23','24','26'].includes(id())?action('redo','↷ '+t('redo'),{off:!s.redo.length}):''}${action('restart',t('restart'))}</div>${action(primary[0],t(primary[1]),{className:'primary'})}</footer>`;
+  const controls = `<footer><div class="actions">${action('undo','↶ '+t('undo'),{off:!s.undo.length && s.selected===null})}${['04','05','06','11','18','19','21','23','24','26'].includes(id())?action('redo','↷ '+t('redo'),{off:!s.redo.length}):''}${action('restart',t('restart'))}</div>${action(primary[0],t(primary[1]),{className:'primary',off:!!generation&&primary[0]==='again'})}</footer>`;
   root.innerHTML = mast+tabs+`<main><div class="layout">${intro}<div class="field" role="group" aria-label="${game.title}">${renderBoard(id(),level,s,t,done)}</div>${note}</div>${controls}${!stored?`<p role="status">${t('saveError')}</p>`:''}</main>`;
 }
 root.addEventListener('click',event=>{
   const pressed = event.target.closest('button[data-action]');
   if (!pressed) return;
   const a = pressed.dataset.action, s = gameState(), game = id();
+  if(generation&&!['theme','generate','again'].includes(a)){cancelGeneration();if(a==='tutorial')render();}
   if(a==='tutorial'){
     const {level:example,steps}=tutorials[game];
     const frames=makeTutorialFrames(game,example,steps);
@@ -108,7 +137,7 @@ root.addEventListener('click',event=>{
       return t('tutorial-'+motion)+(frames[i+1].complete?' '+t('tutorial-done'):'');
     })];
     openTutorial({id:game,title:gameFor(game).title,level:example,frames,captions,
-      notes:[t('rule-'+game),t('guide-'+game),technique[game][languages.indexOf(save.lang)]],t,opener:pressed});
+      notes:[t('rule-'+game),t('guide-'+game),technique[game][languages.indexOf(save.lang)]],t,opener:root.querySelector('[data-action="tutorial"]')});
     return;
   }
   const priorSelection = s.selected;
@@ -127,7 +156,7 @@ root.addEventListener('click',event=>{
     go(campaignKey(game,n));
   } else if (a==='random') randomOpen = !randomOpen;
   else if (a==='campaign') goGame(game);
-  else if (a==='generate' || a==='again') newRandom(a==='generate' ? randomDifficulty : save.active.split(':')[1]);
+  else if (a==='generate' || a==='again') newRandom(a==='generate' ? randomDifficulty : save.active.split(':')[1],event.detail===0);
   else if (a==='undo' || a==='redo') (a==='undo' ? undo : redo)(s);
   else if (a==='restart') {
     if ((!s.undo.length && s.selected===null) || window.confirm(t('resetAsk'))) save.sessions[save.active]={...newSession(level),campaignRevision:campaignRevision(save.active)};
@@ -163,6 +192,9 @@ root.addEventListener('change',e=>{
     render();
     root.querySelector('#language').focus({preventScroll:true});
   }
-  if (e.target.id==='difficulty' && difficulties.includes(e.target.value)) randomDifficulty=e.target.value;
+  if (e.target.id==='difficulty' && difficulties.includes(e.target.value)) {
+    randomDifficulty=e.target.value;
+    if(generation){cancelGeneration();render();root.querySelector('#difficulty')?.focus();}
+  }
 });
 render();
