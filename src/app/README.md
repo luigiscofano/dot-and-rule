@@ -7,7 +7,7 @@
 
 Na raiz, execute `python3 -m http.server 8765 --bind 127.0.0.1` e abra
 `http://127.0.0.1:8765/`. O navegador carrega módulos ES sem dependências de produção.
-A interface inicial cobre apenas Inflow, Tandem e Split Vote. O catálogo mostra apenas
+A interface cobre Mirror Line, Blackout, Inflow, Tandem e Split Vote. O catálogo mostra apenas
 jogos disponíveis e preserva a numeração original; o arquivo de referência não é
 carregado por essa aplicação. A fonte continua no formato de módulos ES para reutilizar
 os motores deste repositório sem empacotar ou importar as funções de revelação da prévia.

@@ -1,8 +1,12 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { generateTandem, generateSplitVote, generateInflow } from '../src/logic/generate.mjs';
 
+import { generateMirror, generateBlackout } from '../src/logic/prints.mjs';
+
 const reference = JSON.parse(readFileSync(new URL('../docs/referencia/dados/fases.json', import.meta.url)));
 const configurations = [
+  ['01', generateMirror, [4211, 31726, 245106, 944211, 31657]],
+  ['02', generateBlackout, [9751, 41352, 870149, 701935, 16157]],
   ['06', generateInflow, [4491, 227585, 710125, 401946, 36157]],
   ['28', generateTandem, [1873, 41767, 130573, 22861, 703001]],
   ['29', generateSplitVote, [3223, 72469, 109561, 169087, 884789]],
@@ -14,7 +18,7 @@ const result = configurations.map(([id, generate, seeds]) => ({
     const {sol, g, sourceLevel, ...data} = value;
     const original = id === '29'
       ? {...data, givens:Object.fromEntries(g.map(cell => [cell, sol[cell]]))}
-      : id === '28' ? {...data, g} : data;
+      : ['01','28'].includes(id) ? {...data, g} : data;
     const seed = seeds[i];
     const generated = generate(seed, difficulty[i]);
     return [

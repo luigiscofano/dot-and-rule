@@ -27,7 +27,7 @@ function gameState() {
 }
 const action = (id, label, opts = {}) =>
   `<button type="button" data-action="${id}" ${opts.className ? `class="${opts.className}"` : ''} ${opts.label ? `aria-label="${opts.label}"` : ''} ${opts.off ? 'disabled' : ''} ${opts.attrs ?? ''}>${label}</button>`;
-const go = k => { save.active = k; message = null; randomOpen = false; menu = false; };
+const go = k => { const game=gameFor(k.split(':')[0]); save.lastGroup[game.group]=game.id; save.active = k; message = null; randomOpen = false; menu = false; };
 function goGame(otherId) { go(campaignKey(otherId,save.lastCampaign[otherId])); }
 function newRandom(difficulty) {
   // A semente fica no identificador; gerar e reiniciar usam exatamente o mesmo mapa.
@@ -53,7 +53,7 @@ function render() {
     root.innerHTML = mast + `<main><h1>${t('games')}</h1><div class="catalog">${groups.map(g=>`<section><h2>${t(g)}</h2>${games.filter(k=>k.group===g).map(k=>action('g'+k.id,`<small>${k.id}</small> ${k.title} <small>${Array.from({length:10},(_,i)=>save.completed[campaignKey(k.id,i+1)]).filter(Boolean).length}/10</small>`,{attrs:k.id===game.id?'aria-current="true"':''})).join('')}</section>`).join('')}</div></main>`;
     return;
   }
-  const tabs = `<nav class="tabs">${groups.map(g=>action('g'+games.find(k=>k.group===g).id,t(g),{attrs:`aria-pressed="${g===game.group}"`})).join('')}</nav>`;
+  const tabs = `<nav class="tabs">${groups.map(g=>action('tab-'+g,t(g),{attrs:`aria-pressed="${g===game.group}"`})).join('')}</nav>`;
   const levels = `<div class="levels">${Array.from({length:10},(_,idx)=>{
     const n=idx+1, current=!random && Number(value)===n, completed=save.completed[campaignKey(id(),n)];
     return action('l'+n,completed ? n+' ✓' : n,{label:t('level')+' '+n+(completed?' · '+t('verified'):''),attrs:`aria-pressed="${current}"`});
@@ -77,6 +77,7 @@ root.addEventListener('click',event=>{
     const dark = save.theme === 'auto' ? matchMedia('(prefers-color-scheme: dark)').matches : save.theme === 'dark';
     save.theme = dark ? 'light' : 'dark';
   } else if (a==='prev' || a==='next') goGame(games[(index+(a==='prev'?-1:1)+games.length)%games.length].id);
+  else if (a.startsWith('tab-')) goGame(save.lastGroup[a.slice(4)]);
   else if (/^g\d+$/.test(a)) goGame(a.slice(1));
   else if (/^l\d+$/.test(a) || a==='advance') {
     const n = a==='advance' ? Number(save.active.split(':')[1])+1 : Number(a.slice(1));

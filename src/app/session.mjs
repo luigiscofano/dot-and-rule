@@ -3,9 +3,12 @@ import { checkInflow, flowChannels, inflowHint } from '../logic/inflow.mjs';
 import { tandemDomains, tandemHint, tandemVictory } from '../logic/tandem.mjs';
 import { splitVoteHint, splitVoteVictory } from '../logic/split-vote.mjs';
 import { generateInflow, generateTandem, generateSplitVote } from '../logic/generate.mjs';
+import { generateMirror, generateBlackout, mirrorStatus, blackoutStatus } from '../logic/prints.mjs';
 import { orthogonal } from '../logic/search.mjs';
 
 export const games = [
+  { id: '01', title: 'Mirror Line', group: 'position', generate: generateMirror },
+  { id: '02', title: 'Blackout', group: 'position', generate: generateBlackout },
   { id: '06', title: 'Inflow', group: 'lines', generate: generateInflow },
   { id: '28', title: 'Tandem', group: 'position', generate: generateTandem },
   { id: '29', title: 'Split Vote', group: 'patterns', generate: generateSplitVote },
@@ -19,7 +22,8 @@ export const campaignKey = (id, n) => id + ':' + n;
 const defaults = () => ({
   version: 1,
   lang: 'en', theme: 'auto', active: '28:1',
-  sessions: {}, completed: {}, lastCampaign: { '06': 1, '28': 1, '29': 1 },
+  sessions: {}, completed: {}, lastCampaign: Object.fromEntries(games.map(g=>[g.id,1])),
+  lastGroup: {position:'28',lines:'06',patterns:'29'},
 });
 export function readSave(storage) {
   try {
@@ -28,7 +32,7 @@ export function readSave(storage) {
     const save = defaults();
     if (languages.includes(raw.lang)) save.lang = raw.lang;
     if (['light', 'dark', 'auto'].includes(raw.theme)) save.theme = raw.theme;
-    const validKey = k => /^(06|28|29):([1-9]|10|(?:easy|medium|hard):\d{1,10})$/.test(k);
+    const validKey = k => /^(01|02|06|28|29):([1-9]|10|(?:easy|medium|hard):\d{1,10})$/.test(k);
     for (const [k, s] of Object.entries(raw.sessions ?? {})) {
       if (!validKey(k) || !s?.board || !Array.isArray(s.board.links) ||
           !Array.isArray(s.board.dots) || !Array.isArray(s.board.notes) ||
@@ -40,6 +44,10 @@ export function readSave(storage) {
     for (const id of games.map(g => g.id)) {
       const n = raw.lastCampaign?.[id];
       if (Number.isInteger(n) && n >= 1 && n <= 10) save.lastCampaign[id] = n;
+    }
+    for (const g of Object.keys(save.lastGroup)) {
+      const selected = raw.lastGroup?.[g];
+      if (gameFor(selected)?.group === g) save.lastGroup[g] = selected;
     }
     return save;
   } catch { return defaults(); }
@@ -98,6 +106,13 @@ export function tandemBlocked(level, dots) {
 
 export function chooseCell(id, level, s, i) {
   if (!Number.isInteger(i) || i < 0 || i >= level.w * (level.h ?? level.w)) return null;
+  if (id === '01' || id === '02') {
+    if (level.g?.includes(i)) return null;
+    const dots = s.board.dots.includes(i) ? s.board.dots.filter(dot=>dot!==i) : [...s.board.dots,i];
+    commit(s,{dots});
+    const result = (id==='01'?mirrorStatus:blackoutStatus)(level,dots);
+    return result==='conflict' ? (id==='01'?'mirror-conflict':'blackout-conflict') : null;
+  }
   if (id === '06') {
     if (i === level.root && !(s.tool === 'link' && s.selected !== null)) return null;
     const graph = flowChannels(level);
@@ -147,11 +162,15 @@ export function chooseShape(level, s, shape) {
 }
 
 export function hint(id, level, s) {
+  if (id === '01') return mirrorStatus(level,s.board.dots)==='conflict'?'mirror-conflict':'mirror-'+level.axis;
+  if (id === '02') return blackoutStatus(level,s.board.dots)==='conflict'?'blackout-conflict':'blackout-compare';
   if (id === '06') return inflowHint(level, s.board.links);
   if (id === '28') return tandemHint(level, s.board.dots);
   return splitVoteHint(level, s.board.shapes);
 }
 export function won(id, level, s) {
+  if (id === '01') return mirrorStatus(level,s.board.dots)==='complete';
+  if (id === '02') return blackoutStatus(level,s.board.dots)==='complete';
   if (id === '06') return checkInflow(level, s.board.links).valid;
   if (id === '28') return tandemVictory(level, s.board.dots);
   return splitVoteVictory(level, s.board.shapes);

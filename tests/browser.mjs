@@ -31,7 +31,7 @@ try {
     await page.reload();
     assert.equal(await page.locator('.eyebrow').textContent(),seedLabel);
     await press('campaign');
-    await press('g29');
+    await press('tab-patterns');
     const open=await page.locator('.cell:not([disabled])').first().getAttribute('data-action');
     await press(open);
     assert.match(await el(open).getAttribute('class'),/selected/);
@@ -39,17 +39,27 @@ try {
     assert.match(await el(open).getAttribute('class'),/played/);
     await press('hint');
     assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
-    await press('g06');
+    await press('tab-lines');
     await press('c0');
     assert.match(await el('c0').getAttribute('aria-label'),/vers la droite/);
     await press('undo');
     assert.match(await el('c0').getAttribute('aria-label'),/sans flèche/);
     await press('redo');
     assert.match(await el('c0').getAttribute('aria-label'),/vers la droite/);
-    for(const a of ['l10','g28','l10','g29','l10','menu']) {
+    for(const a of ['l10','tab-position','l10','tab-patterns','l10','menu']) {
       await press(a);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Horizontal overflow at ${width} on ${a}`);
     }
+    await press('g01');
+    await page.getByRole('heading',{name:'Mirror Line',exact:true}).waitFor();
+    const editable=await page.locator('.cell:not([disabled])').first().getAttribute('data-action');
+    await press(editable);
+    assert.match(await el(editable).getAttribute('class'),/played/);
+    await press('menu');
+    await press('g02');
+    await page.getByRole('heading',{name:'Blackout',exact:true}).waitFor();
+    assert.equal(await page.locator('.print-comparison [role=img]').count(),2);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     assert.deepEqual(errors,[]);
     console.log(`Browser: ${width}×${height}, ${touch?'touch':'keyboard'}, all routes passed`);
     await context.close();

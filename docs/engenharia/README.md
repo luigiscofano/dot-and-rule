@@ -43,3 +43,16 @@ linhas separadas. Os 30 mapas desta etapa continuam candidatos, não
 certificados pela revisão de dificuldade.
 
 </details>
+
+<details>
+<summary>Tabuleiros de reflexão e sobreposição</summary>
+
+Mirror Line calcula a condição de vitória por reflexão no eixo, e Blackout por
+diferença simétrica das impressões. Os testes reproduzem os gabaritos das
+dez âncoras sem ler o gabarito no motor, conferem os vinte tabuleiros das
+duas campanhas e verificam seiscentas gerações nos três níveis. No teste de
+diversidade, cada combinação deve produzir pelo menos 95 tabuleiros
+distintos em 100 sementes; sementes distintas podem produzir um desenho igual.
+A progressão usa tamanho, orientação e sobreposições, ainda sem calibração humana.
+
+</details>
