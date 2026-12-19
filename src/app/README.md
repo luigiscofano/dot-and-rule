@@ -7,7 +7,7 @@
 
 Na raiz, execute `python3 -m http.server 8765 --bind 127.0.0.1` e abra
 `http://127.0.0.1:8765/`. O navegador carrega módulos ES sem dependências de produção.
-A interface cobre Mirror Line, Blackout, Ripple, Rigid Line, Beacon Run, Inflow, Cascade, Offset, Skip Turn, Fold, Margin, Reverse, Core, Wave, Stride, Halfway, Slantwise, Odd Tracks, Sight Line, Tandem e Split Vote. O catálogo mostra apenas
+A interface cobre Mirror Line, Blackout, Ripple, Rigid Line, Beacon Run, Inflow, Cascade, Offset, Misprint, Skip Turn, Quarter Turn, Overprint, Fold, Margin, Reverse, Core, Wave, Stride, Halfway, Slantwise, Odd Tracks, Sight Line, Tandem e Split Vote. O catálogo mostra apenas
 jogos disponíveis e preserva a numeração original; o arquivo de referência não é
 carregado por essa aplicação. A fonte continua no formato de módulos ES para reutilizar
 os motores deste repositório sem empacotar ou importar as funções de revelação da prévia.
@@ -32,3 +32,5 @@ os motores deste repositório sem empacotar ou importar as funções de revelaç
 Os mapas ainda são candidatos à calibração. A redação da interface existe nos quatro idiomas; tutoriais, documentação de jogo e experiência instalável ainda não existem nesta etapa. Verifique teclado, toque, contraste e legibilidade antes de aprovar a interface como final.
 
 </details>
+
+Em Misprint, alinhamento e ampliação ficam na sessão, separados dos palpites. Quarter Turn gira a peça pelos dois controles; Overprint atualiza a impressão ao marcar o original.

@@ -30,3 +30,7 @@ intervenções no percurso, meios exatos e o histórico de jogadas.
 `trails.test.mjs` resolve as 30 fases de Beacon Run, Skip Turn e Reverse,
 compara as 15 âncoras, exercita as ações públicas e audita 900 sementes.
 A CI também conclui e recarrega cada fase inicial em Chromium.
+
+`rotation-prints.test.mjs` valida as 30 fases de Misprint, Quarter Turn e
+Overprint, a solução das âncoras, a variedade de 900 sementes, a rejeição de
+empates entre cópias e o caso da casa central impressa uma única vez.

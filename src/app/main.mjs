@@ -91,6 +91,9 @@ root.addEventListener('click',event=>{
   else if (a==='restart') {
     if ((!s.undo.length && s.selected===null) || window.confirm(t('resetAsk'))) save.sessions[save.active]=newSession(level);
   } else if (a==='hint') message = ['reasoning',hint(game,level,s)];
+  else if (game==='10' && a==='align-prints') s.aligned=!s.aligned;
+  else if (game==='10' && /^print-zoom-[0-3]$/.test(a)) { const j=Number(a.at(-1));s.printZoom=s.printZoom===j?null:j; }
+  else if (game==='14' && /^rotate-[0-3]$/.test(a)) chooseCell(game,level,s,Number(a.at(-1)));
   else if (game==='16' && /^fold-(full|left|right)$/.test(a)) s.zoom=a.slice(5);
   else if (a==='tool-check') {
     const report = checkInflow(level,s.board.links);
