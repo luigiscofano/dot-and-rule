@@ -18,7 +18,7 @@ const interactions={
   '13':['c0','c1'],
   '17':['c0'], '20':['c0','c1'],
   '21':['c0','tool-vertical'], '22':['c6','c0'], '23':['c6'], '24':['c7','c1'],
-  '25':['c0','tool-downward'], '26':['l3','c0'], '27':['c0'],
+  '25':['c0'], '26':['l3','c0'], '27':['c0'],
   '28':['tool-cross','first-cell'], '29':['first-cell','tool-triangle'],
 };
 const layout=[
