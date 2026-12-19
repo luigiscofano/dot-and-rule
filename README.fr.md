@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 19801)
-Total output lines: 1572
-
 **[Jouer sur mobile](https://luigiscofano.github.io/dot-and-rule/)** · **[Jouer sur ordinateur](https://luigiscofano.github.io/dot-and-rule/)**
 
 Jouez dans le navigateur, sans compte. Sur iPhone, ouvrez Safari ; pour installer, touchez Partager → Sur l’écran d’accueil.
@@ -618,7 +615,399 @@ L’application s’ouvre sur le menu, pas sur un plateau. Choisissez un style o
 
 **Symboles et indices:** Les positions allumées émettent ; les fractions indiquent les impulsions reçues sur la cible. Sans nombre, il n’y a pas de cible imprimée.
 
-**Commandes:** Touchez une position pour l’activer ou la désactiver. La fraction indique les impulsions reçues sur le total visé. Sur ordinateur, cliquez ou placez le focus puis appuyez …4801 tokens truncated…en | 4 × 4 | 5 |  |
+**Commandes:** Touchez une position pour l’activer ou la désactiver. La fraction indique les impulsions reçues sur le total visé. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+
+**Première approche:** Une cible à zéro exclut tout interrupteur qui lui enverrait une impulsion. Comptez les impulsions reçues, pas les interrupteurs voisins.
+
+**Erreur courante:** Une cible ne compte pas tous les émetteurs proches : seules les deux positions précédentes et l’opposée peuvent lui envoyer une impulsion.
+
+**Stratégie avancée:** Croisez deux cibles partageant un émetteur et comptez combien des quatre activations restent à placer.
+
+**Progression:** La difficulté dépend des cibles visibles et des sources communes, non de la taille de l’anneau.
+
+[![Diagramme indépendant d’entraînement: Pulse Ring](docs/edition/12-pulse-ring/practice.png)](docs/edition/12-pulse-ring/practice.png)
+
+<a href="docs/galeria/jogos/12-desktop-light.webp"><img src="docs/galeria/jogos/12-desktop-light.webp" width="225" alt="Pulse Ring · Captures réelles"></a>
+<a href="docs/galeria/jogos/12-mobile-dark.webp"><img src="docs/galeria/jogos/12-mobile-dark.webp" width="225" alt="Pulse Ring · Captures réelles"></a>
+
+**Dix positions de campagne**
+
+| # | Taille | cibles cachées | |
+|---|---|---:|---|
+| 01 | 12 positions | 0 | Référence |
+| 02 | 12 positions | 1 | Plateau avec graine |
+| 03 | 12 positions | 3 | Référence |
+| 04 | 12 positions | 4 | Plateau avec graine |
+| 05 | 12 positions | 5 | Référence |
+| 06 | 12 positions | 5 | Plateau avec graine |
+| 07 | 12 positions | 6 | Référence |
+| 08 | 12 positions | 6 | Plateau avec graine |
+| 09 | 12 positions | 7 | Référence |
+| 10 | 12 positions | 8 | Plateau avec graine |
+
+**Exemple avec la graine 2026**
+
+| # | Taille | cibles cachées | |
+|---|---|---:|---|
+| Facile | 12 positions | 2 |  |
+| Moyen | 12 positions | 5 |  |
+| Difficile | 12 positions | 6 |  |
+
+[Manuel PDF](docs/edition/12-pulse-ring/manual.pdf) · [README](docs/edition/12-pulse-ring/README.md) · [Code](src/logic/rings.mjs)
+
+</details>
+
+<details>
+<summary>13 · Seams</summary>
+
+**Lignes. Associez les voisins en conciliant des comptages locaux superposés.**
+
+**Règles et objectif:** Reliez chaque point à un voisin par un côté. Chaque indice compte les paires entières dans les quatre cases voisines.
+
+**Symboles et indices:** Les points sont des extrémités ; un trait forme une paire ; chaque nombre au croisement concerne les quatre cases autour.
+
+**Commandes:** Touchez deux voisins par un côté pour les relier. Touchez le premier à nouveau pour annuler. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+
+**Première approche:** L’indice compte les paires entières dans ses quatre cases, pas les extrémités seules. Vérifiez que votre paire ne bloque pas une autre jointure nécessaire.
+
+**Erreur courante:** Une paire ne compte que si ses deux extrémités sont dans les quatre cases, pas si une seule y figure.
+
+**Stratégie avancée:** Une paire interne commune à deux fenêtres consomme une unité dans les deux indices et occupe ses deux extrémités.
+
+**Progression:** Avec plus d’extrémités et de fenêtres superposées, des paires localement possibles se disputent les voisins.
+
+[![Diagramme indépendant d’entraînement: Seams](docs/edition/13-seams/practice.png)](docs/edition/13-seams/practice.png)
+
+<a href="docs/galeria/jogos/13-desktop-light.webp"><img src="docs/galeria/jogos/13-desktop-light.webp" width="225" alt="Seams · Captures réelles"></a>
+<a href="docs/galeria/jogos/13-mobile-dark.webp"><img src="docs/galeria/jogos/13-mobile-dark.webp" width="225" alt="Seams · Captures réelles"></a>
+
+**Dix positions de campagne**
+
+| # | Taille | indices d’intersection | |
+|---|---|---:|---|
+| 01 | 3 × 2 | 1 | Référence |
+| 02 | 6 × 2 | 3 | Plateau avec graine |
+| 03 | 4 × 3 | 3 | Référence |
+| 04 | 4 × 4 | 5 | Plateau avec graine |
+| 05 | 4 × 4 | 4 | Référence |
+| 06 | 6 × 4 | 8 | Plateau avec graine |
+| 07 | 5 × 6 | 6 | Référence |
+| 08 | 6 × 6 | 15 | Plateau avec graine |
+| 09 | 6 × 6 | 8 | Référence |
+| 10 | 6 × 6 | 10 | Plateau avec graine |
+
+**Exemple avec la graine 2026**
+
+| # | Taille | indices d’intersection | |
+|---|---|---:|---|
+| Facile | 4 × 4 | 6 |  |
+| Moyen | 6 × 4 | 7 |  |
+| Difficile | 8 × 6 | 14 |  |
+
+[Manuel PDF](docs/edition/13-seams/manual.pdf) · [README](docs/edition/13-seams/README.md) · [Code](src/logic/covers.mjs)
+
+</details>
+
+<details>
+<summary>14 · Quarter Turn</summary>
+
+**Motifs. Transformez quatre pièces et conciliez les contraintes de toute la mosaïque.**
+
+**Règles et objectif:** Tournez les pièces. Utilisez chaque angle une fois et respectez les totaux des lignes et colonnes entières.
+
+**Symboles et indices:** Les points tournent avec la pièce, les boutons indiquent l’angle et les totaux soulignés correspondent déjà.
+
+**Commandes:** Touchez une pièce ou son angle pour la tourner de 90° vers la droite. Un total atteint est souligné. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+
+**Première approche:** Suivez les marques quand la tuile tourne. Un demi-tour vaut deux quarts de tour ; tourner n’est pas réfléchir.
+
+**Erreur courante:** Ne comptez pas la pièce isolément : une ligne ou colonne annotée traverse deux pièces.
+
+**Stratégie avancée:** Si deux angles conviennent à un total, croisez un autre indice ou réservez l’angle imposé par une autre pièce.
+
+**Progression:** Des totaux moins nombreux et de plus grandes pièces obligent à croiser les totaux et l’utilisation unique de chaque angle.
+
+[![Diagramme indépendant d’entraînement: Quarter Turn](docs/edition/14-quarter-turn/practice.png)](docs/edition/14-quarter-turn/practice.png)
+
+<a href="docs/galeria/jogos/14-desktop-light.webp"><img src="docs/galeria/jogos/14-desktop-light.webp" width="225" alt="Quarter Turn · Captures réelles"></a>
+<a href="docs/galeria/jogos/14-mobile-dark.webp"><img src="docs/galeria/jogos/14-mobile-dark.webp" width="225" alt="Quarter Turn · Captures réelles"></a>
+
+**Dix positions de campagne**
+
+| # | Taille | totaux cachés | |
+|---|---|---:|---|
+| 01 | 2 × 2 | 0 | Référence |
+| 02 | 3 × 3 | 2 | Plateau avec graine |
+| 03 | 3 × 3 | 4 | Référence |
+| 04 | 3 × 3 | 6 | Plateau avec graine |
+| 05 | 3 × 3 | 7 | Référence |
+| 06 | 4 × 4 | 4 | Plateau avec graine |
+| 07 | 4 × 4 | 12 | Référence |
+| 08 | 5 × 5 | 9 | Plateau avec graine |
+| 09 | 5 × 5 | 17 | Référence |
+| 10 | 5 × 5 | 17 | Plateau avec graine |
+
+**Exemple avec la graine 2026**
+
+| # | Taille | totaux cachés | |
+|---|---|---:|---|
+| Facile | 3 × 3 | 3 |  |
+| Moyen | 4 × 4 | 9 |  |
+| Difficile | 5 × 5 | 14 |  |
+
+[Manuel PDF](docs/edition/14-quarter-turn/manual.pdf) · [README](docs/edition/14-quarter-turn/README.md) · [Code](src/logic/rotation-prints.mjs)
+
+</details>
+
+<details>
+<summary>15 · Overprint</summary>
+
+**Motifs. Inversez une union visuelle en distinguant marques nécessaires et possibilités.**
+
+**Règles et objectif:** Retrouvez l’original à partir des totaux. L’impression réunit l’original et sa copie tournée de 90° vers la droite.
+
+**Symboles et indices:** Les cercles vides de l’impression attendent de l’encre, les points pleins sont des cibles atteintes et les totaux portent sur l’original.
+
+**Commandes:** Touchez la grille originale : les deux marques apparaissent dans l’impression. Un cercle vide reste à encrer. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+
+**Première approche:** Une marque s’imprime à sa place et dans sa copie tournée. Deux marques superposées ne s’effacent pas.
+
+**Erreur courante:** Deux marques sur la même case imprimée comptent pour un seul point.
+
+**Stratégie avancée:** Remontez d’une marque cible aux deux sources possibles et tranchez grâce aux totaux de ligne et de colonne.
+
+**Progression:** Les grandes impressions cachent plus de superpositions : remplir tous les cercles ne suffit pas sans respecter les totaux de l’original.
+
+[![Diagramme indépendant d’entraînement: Overprint](docs/edition/15-overprint/practice.png)](docs/edition/15-overprint/practice.png)
+
+<a href="docs/galeria/jogos/15-desktop-light.webp"><img src="docs/galeria/jogos/15-desktop-light.webp" width="225" alt="Overprint · Captures réelles"></a>
+<a href="docs/galeria/jogos/15-mobile-dark.webp"><img src="docs/galeria/jogos/15-mobile-dark.webp" width="225" alt="Overprint · Captures réelles"></a>
+
+**Dix positions de campagne**
+
+| # | Taille | superpositions possibles | |
+|---|---|---:|---|
+| 01 | 3 × 3 | 3 | Référence |
+| 02 | 3 × 3 | 4 | Plateau avec graine |
+| 03 | 3 × 3 | 6 | Référence |
+| 04 | 4 × 4 | 9 | Plateau avec graine |
+| 05 | 4 × 4 | 10 | Référence |
+| 06 | 5 × 5 | 13 | Plateau avec graine |
+| 07 | 5 × 5 | 15 | Référence |
+| 08 | 6 × 6 | 19 | Plateau avec graine |
+| 09 | 6 × 6 | 24 | Référence |
+| 10 | 6 × 6 | 27 | Plateau avec graine |
+
+**Exemple avec la graine 2026**
+
+| # | Taille | superpositions possibles | |
+|---|---|---:|---|
+| Facile | 4 × 4 | 5 |  |
+| Moyen | 5 × 5 | 16 |  |
+| Difficile | 6 × 6 | 17 |  |
+
+[Manuel PDF](docs/edition/15-overprint/manual.pdf) · [README](docs/edition/15-overprint/README.md) · [Code](src/logic/rotation-prints.mjs)
+
+</details>
+
+<details>
+<summary>16 · Fold</summary>
+
+**Position. Raisonnez en distances réfléchies tout en gardant un point par ligne et par colonne dans chaque moitié.**
+
+**Règles et objectif:** Placez un point par ligne et par colonne dans chaque moitié. Pliez le long de l’axe rouge. L’indice donne la distance entre les points de la ligne après le pliage.
+
+**Symboles et indices:** Axe rouge : pli ; nombre de ligne : écart après pliage ; cercle double sur le schéma : points superposés.
+
+**Commandes:** La petite grille reflète les deux moitiés pendant la partie. Un double cercle indique que deux points se superposent. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+
+**Première approche:** Comparez les positions correspondantes au pli. Mesurez l’écart après le pli, pas sur le plateau ouvert.
+
+**Erreur courante:** Ne mesurez pas sur la grille ouverte : comptez les colonnes depuis le pli de chaque côté, puis prenez l’écart.
+
+**Stratégie avancée:** Gardez les deux décalages possibles pour un indice non nul jusqu’à ce qu’une colonne occupée en élimine un.
+
+**Progression:** Quand les moitiés s’élargissent, les écarts acceptent plus de colonnes candidates et les lignes se les disputent.
+
+[![Diagramme indépendant d’entraînement: Fold](docs/edition/16-fold/practice.png)](docs/edition/16-fold/practice.png)
+
+<a href="docs/galeria/jogos/16-desktop-light.webp"><img src="docs/galeria/jogos/16-desktop-light.webp" width="225" alt="Fold · Captures réelles"></a>
+<a href="docs/galeria/jogos/16-mobile-dark.webp"><img src="docs/galeria/jogos/16-mobile-dark.webp" width="225" alt="Fold · Captures réelles"></a>
+
+**Dix positions de campagne**
+
+| # | Taille | distances distinctes | |
+|---|---|---:|---|
+| 01 | 6 × 3 | 2 | Référence |
+| 02 | 6 × 3 | 2 | Plateau avec graine |
+| 03 | 6 × 3 | 2 | Référence |
+| 04 | 8 × 4 | 2 | Plateau avec graine |
+| 05 | 8 × 4 | 3 | Référence |
+| 06 | 8 × 4 | 3 | Plateau avec graine |
+| 07 | 10 × 5 | 4 | Référence |
+| 08 | 10 × 5 | 5 | Plateau avec graine |
+| 09 | 12 × 6 | 3 | Référence |
+| 10 | 12 × 6 | 5 | Plateau avec graine |
+
+**Exemple avec la graine 2026**
+
+| # | Taille | distances distinctes | |
+|---|---|---:|---|
+| Facile | 8 × 4 | 2 |  |
+| Moyen | 10 × 5 | 4 |  |
+| Difficile | 12 × 6 | 3 |  |
+
+[Manuel PDF](docs/edition/16-fold/manual.pdf) · [README](docs/edition/16-fold/README.md) · [Code](src/logic/placement.mjs)
+
+</details>
+
+<details>
+<summary>17 · Margin</summary>
+
+**Position. Partagez un total entre deux intervalles perpendiculaires sans répéter les points sur une ligne ou colonne.**
+
+**Règles et objectif:** Placez un point par ligne et par colonne sans couvrir les indices. Un indice additionne les cases strictement entre lui et le point de sa ligne, puis entre lui et le point de sa colonne.
+
+**Symboles et indices:** Les cases numérotées sont des indices et ne reçoivent pas de point ; les cases vides sont jouables.
+
+**Commandes:** Un indice ne peut pas porter de point, mais les autres indices peuvent compter comme cases intermédiaires. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+
+**Première approche:** Repérez la zone de chaque indice avant de compter. Un zéro peut exclure plusieurs cases à la fois.
+
+**Erreur courante:** Excluez les extrémités de l’intervalle, pas les autres indices qui se trouvent entre elles.
+
+**Stratégie avancée:** Envisagez les décompositions d’un petit indice positif et comparez-les aux lignes et colonnes occupées.
+
+**Progression:** Sur de grandes grilles, les totaux admettent plus de décompositions et se croisent via la règle du point unique.
+
+[![Diagramme indépendant d’entraînement: Margin](docs/edition/17-margin/practice.png)](docs/edition/17-margin/practice.png)
+
+<a href="docs/galeria/jogos/17-desktop-light.webp"><img src="docs/galeria/jogos/17-desktop-light.webp" width="225" alt="Margin · Captures réelles"></a>
+<a href="docs/galeria/jogos/17-mobile-dark.webp"><img src="docs/galeria/jogos/17-mobile-dark.webp" width="225" alt="Margin · Captures réelles"></a>
+
+**Dix positions de campagne**
+
+| # | Taille | indices chiffrés | |
+|---|---|---:|---|
+| 01 | 3 × 3 | 2 | Référence |
+| 02 | 4 × 4 | 5 | Plateau avec graine |
+| 03 | 4 × 4 | 2 | Référence |
+| 04 | 5 × 5 | 6 | Plateau avec graine |
+| 05 | 5 × 5 | 3 | Référence |
+| 06 | 6 × 6 | 6 | Plateau avec graine |
+| 07 | 6 × 6 | 3 | Référence |
+| 08 | 7 × 7 | 10 | Plateau avec graine |
+| 09 | 7 × 7 | 5 | Référence |
+| 10 | 8 × 8 | 12 | Plateau avec graine |
+
+**Exemple avec la graine 2026**
+
+| # | Taille | indices chiffrés | |
+|---|---|---:|---|
+| Facile | 4 × 4 | 7 |  |
+| Moyen | 5 × 5 | 9 |  |
+| Difficile | 7 × 7 | 13 |  |
+
+[Manuel PDF](docs/edition/17-margin/manual.pdf) · [README](docs/edition/17-margin/README.md) · [Code](src/logic/placement.mjs)
+
+</details>
+
+<details>
+<summary>18 · Reverse</summary>
+
+**Lignes. Anticipez les lignes droites imposées et gardez les virages qui ouvrent des issues utiles.**
+
+**Règles et objectif:** Allez du coin supérieur gauche au coin inférieur droit, un pas latéral à la fois. Si les deux derniers cercles sont identiques, continuez tout droit ; sinon, tournez de 90°. Ne repassez pas sur une case.
+
+**Symboles et indices:** Comparez le cercle vide ou plein au précédent ; le contour marque le bout du trajet.
+
+**Commandes:** La case marquée est l’extrémité. Comparez son cercle à celui d’avant avant de choisir une direction. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+
+**Première approche:** Comparez les deux derniers cercles, pas le suivant. Égaux : allez tout droit ; différents : tournez à angle droit.
+
+**Erreur courante:** Des cercles identiques imposent de continuer dans le même sens, pas de repartir en arrière sur le même axe.
+
+**Stratégie avancée:** Au virage, suivez mentalement chaque branche le long des segments droits imposés jusqu’à un prochain choix ou une impasse.
+
+**Progression:** Un trajet plus long permet à un virage précoce de bloquer une issue distante après plusieurs segments imposés.
+
+[![Diagramme indépendant d’entraînement: Reverse](docs/edition/18-reverse/practice.png)](docs/edition/18-reverse/practice.png)
+
+<a href="docs/galeria/jogos/18-desktop-light.webp"><img src="docs/galeria/jogos/18-desktop-light.webp" width="225" alt="Reverse · Captures réelles"></a>
+<a href="docs/galeria/jogos/18-mobile-dark.webp"><img src="docs/galeria/jogos/18-mobile-dark.webp" width="225" alt="Reverse · Captures réelles"></a>
+
+**Dix positions de campagne**
+
+| # | Taille | virages du trajet | |
+|---|---|---:|---|
+| 01 | 3 × 3 | 1 | Référence |
+| 02 | 4 × 4 | 3 | Plateau avec graine |
+| 03 | 4 × 4 | 5 | Référence |
+| 04 | 5 × 5 | 6 | Plateau avec graine |
+| 05 | 5 × 5 | 9 | Référence |
+| 06 | 6 × 6 | 10 | Plateau avec graine |
+| 07 | 6 × 6 | 10 | Référence |
+| 08 | 6 × 6 | 12 | Plateau avec graine |
+| 09 | 7 × 7 | 12 | Référence |
+| 10 | 8 × 8 | 14 | Plateau avec graine |
+
+**Exemple avec la graine 2026**
+
+| # | Taille | virages du trajet | |
+|---|---|---:|---|
+| Facile | 4 × 4 | 3 |  |
+| Moyen | 5 × 5 | 5 |  |
+| Difficile | 7 × 7 | 7 |  |
+
+[Manuel PDF](docs/edition/18-reverse/manual.pdf) · [README](docs/edition/18-reverse/README.md) · [Code](src/logic/trails.mjs)
+
+</details>
+
+<details>
+<summary>19 · Core</summary>
+
+**Motifs. Croisez l’unicité sur les lignes et les sommes qui ignorent les valeurs répétées.**
+
+**Règles et objectif:** Utilisez chaque chiffre de 1 à la largeur de la grille une fois par ligne et colonne. Un cercle additionne seulement les chiffres présents une seule fois dans les quatre cases autour.
+
+**Symboles et indices:** Les chiffres en case sont les entrées, les chiffres imprimés restent fixes et un cercle au croisement décrit les quatre cases voisines.
+
+**Commandes:** Sélectionnez une case, puis un chiffre. Les chiffres identiques en diagonale ne comptent pas ; deux paires donnent zéro. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+
+**Première approche:** Dans le bloc de quatre cases, excluez les deux copies d’un chiffre répété. Vérifiez aussi les lignes et colonnes entières.
+
+**Erreur courante:** Un chiffre présent deux fois contribue zéro à l’indice, pas une copie de sa valeur.
+
+**Stratégie avancée:** Si un candidat se répète sur une diagonale, retirez les deux occurrences de la somme et examinez la contribution des cases restantes.
+
+**Progression:** Plus de chiffres et de blocs superposés multiplient les possibilités d’annulation avant de trancher par unicité.
+
+[![Diagramme indépendant d’entraînement: Core](docs/edition/19-core/practice.png)](docs/edition/19-core/practice.png)
+
+<a href="docs/galeria/jogos/19-desktop-light.webp"><img src="docs/galeria/jogos/19-desktop-light.webp" width="225" alt="Core · Captures réelles"></a>
+<a href="docs/galeria/jogos/19-mobile-dark.webp"><img src="docs/galeria/jogos/19-mobile-dark.webp" width="225" alt="Core · Captures réelles"></a>
+
+**Dix positions de campagne**
+
+| # | Taille | sommes des blocs | |
+|---|---|---:|---|
+| 01 | 3 × 3 | 2 | Référence |
+| 02 | 3 × 3 | 3 | Plateau avec graine |
+| 03 | 4 × 4 | 4 | Référence |
+| 04 | 4 × 4 | 5 | Plateau avec graine |
+| 05 | 4 × 4 | 4 | Référence |
+| 06 | 5 × 5 | 6 | Plateau avec graine |
+| 07 | 5 × 5 | 7 | Référence |
+| 08 | 5 × 5 | 7 | Plateau avec graine |
+| 09 | 5 × 5 | 6 | Référence |
+| 10 | 6 × 6 | 9 | Plateau avec graine |
+
+**Exemple avec la graine 2026**
+
+| # | Taille | sommes des blocs | |
+|---|---|---:|---|
+| Facile | 3 × 3 | 2 |  |
+| Moyen | 4 × 4 | 5 |  |
 | Difficile | 5 × 5 | 10 |  |
 
 [Manuel PDF](docs/edition/19-core/manual.pdf) · [README](docs/edition/19-core/README.md) · [Code](src/logic/pattern-grids.mjs)

@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 17790)
-Total output lines: 1572
-
 **[Play on mobile](https://luigiscofano.github.io/dot-and-rule/)** · **[Play on desktop](https://luigiscofano.github.io/dot-and-rule/)**
 
 Play in your browser. No sign-in required. On iPhone, open in Safari; to install, tap Share → Add to Home Screen.
@@ -681,7 +678,262 @@ The app opens to the menu, not to a board. Choose a style or browse all games, t
 
 [![Independent practice diagram: Seams](docs/edition/13-seams/practice.png)](docs/edition/13-seams/practice.png)
 
-<a href="docs/galeria/jogos/13-desktop-light.webp"><img src="docs/galeria/jogos/13-desktop-light.webp" width="225" alt="Seams · Real screenshots"…2790 tokens truncated…eal screenshots"></a>
+<a href="docs/galeria/jogos/13-desktop-light.webp"><img src="docs/galeria/jogos/13-desktop-light.webp" width="225" alt="Seams · Real screenshots"></a>
+<a href="docs/galeria/jogos/13-mobile-dark.webp"><img src="docs/galeria/jogos/13-mobile-dark.webp" width="225" alt="Seams · Real screenshots"></a>
+
+**Ten campaign positions**
+
+| # | Size | intersection clues | |
+|---|---|---:|---|
+| 01 | 3 × 2 | 1 | Reference |
+| 02 | 6 × 2 | 3 | Seeded board |
+| 03 | 4 × 3 | 3 | Reference |
+| 04 | 4 × 4 | 5 | Seeded board |
+| 05 | 4 × 4 | 4 | Reference |
+| 06 | 6 × 4 | 8 | Seeded board |
+| 07 | 5 × 6 | 6 | Reference |
+| 08 | 6 × 6 | 15 | Seeded board |
+| 09 | 6 × 6 | 8 | Reference |
+| 10 | 6 × 6 | 10 | Seeded board |
+
+**Sample seed 2026**
+
+| # | Size | intersection clues | |
+|---|---|---:|---|
+| Easy | 4 × 4 | 6 |  |
+| Medium | 6 × 4 | 7 |  |
+| Hard | 8 × 6 | 14 |  |
+
+[Manual PDF](docs/edition/13-seams/manual.pdf) · [README](docs/edition/13-seams/README.md) · [Code](src/logic/covers.mjs)
+
+</details>
+
+<details>
+<summary>14 · Quarter Turn</summary>
+
+**Patterns. Transform four pieces and reconcile constraints spanning the entire mosaic.**
+
+**Rules and goal:** Rotate the tiles. Use each quarter turn once and match the full row and column totals.
+
+**Symbols and clues:** Dots move with their tile, angle badges show orientation, and underlined rim counts already match.
+
+**Controls:** Tap a tile or its angle to turn it 90° clockwise. A matching total is underlined. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+
+**First approach:** Track where the marks move when a tile turns. A half-turn is two quarter-turns; a rotation is not a reflection.
+
+**Common mistake:** Do not count each tile in isolation: an annotated row or column runs across two tiles.
+
+**Advanced approach:** If two angles fit one count, use an intersecting clue or reserve the angle forced by a different tile.
+
+**Progression:** Fewer printed rim counts and larger tiles press you to use the four-angle constraint jointly with the totals.
+
+[![Independent practice diagram: Quarter Turn](docs/edition/14-quarter-turn/practice.png)](docs/edition/14-quarter-turn/practice.png)
+
+<a href="docs/galeria/jogos/14-desktop-light.webp"><img src="docs/galeria/jogos/14-desktop-light.webp" width="225" alt="Quarter Turn · Real screenshots"></a>
+<a href="docs/galeria/jogos/14-mobile-dark.webp"><img src="docs/galeria/jogos/14-mobile-dark.webp" width="225" alt="Quarter Turn · Real screenshots"></a>
+
+**Ten campaign positions**
+
+| # | Size | missing totals | |
+|---|---|---:|---|
+| 01 | 2 × 2 | 0 | Reference |
+| 02 | 3 × 3 | 2 | Seeded board |
+| 03 | 3 × 3 | 4 | Reference |
+| 04 | 3 × 3 | 6 | Seeded board |
+| 05 | 3 × 3 | 7 | Reference |
+| 06 | 4 × 4 | 4 | Seeded board |
+| 07 | 4 × 4 | 12 | Reference |
+| 08 | 5 × 5 | 9 | Seeded board |
+| 09 | 5 × 5 | 17 | Reference |
+| 10 | 5 × 5 | 17 | Seeded board |
+
+**Sample seed 2026**
+
+| # | Size | missing totals | |
+|---|---|---:|---|
+| Easy | 3 × 3 | 3 |  |
+| Medium | 4 × 4 | 9 |  |
+| Hard | 5 × 5 | 14 |  |
+
+[Manual PDF](docs/edition/14-quarter-turn/manual.pdf) · [README](docs/edition/14-quarter-turn/README.md) · [Code](src/logic/rotation-prints.mjs)
+
+</details>
+
+<details>
+<summary>15 · Overprint</summary>
+
+**Patterns. Invert a visual union by separating necessary marks from alternatives.**
+
+**Rules and goal:** Recover the original using its totals. The print is the union of the original and its 90° clockwise copy.
+
+**Symbols and clues:** Hollow rings in the print need ink, filled print dots are met targets, and the rim counts apply to the original.
+
+**Controls:** Tap the original grid; both dots appear in the print. An empty circle still needs ink. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+
+**First approach:** A mark prints at its own position and at its rotated copy. Two hits can overlap without erasing the ink.
+
+**Common mistake:** Two marks at the same printed cell count as one dot, not two.
+
+**Advanced approach:** Trace a target mark back to both possible source cells and use row and column totals to break a tie.
+
+**Progression:** Bigger prints can hide more collisions, so covering all rings visually is not enough without the original totals.
+
+[![Independent practice diagram: Overprint](docs/edition/15-overprint/practice.png)](docs/edition/15-overprint/practice.png)
+
+<a href="docs/galeria/jogos/15-desktop-light.webp"><img src="docs/galeria/jogos/15-desktop-light.webp" width="225" alt="Overprint · Real screenshots"></a>
+<a href="docs/galeria/jogos/15-mobile-dark.webp"><img src="docs/galeria/jogos/15-mobile-dark.webp" width="225" alt="Overprint · Real screenshots"></a>
+
+**Ten campaign positions**
+
+| # | Size | possible overlaps | |
+|---|---|---:|---|
+| 01 | 3 × 3 | 3 | Reference |
+| 02 | 3 × 3 | 4 | Seeded board |
+| 03 | 3 × 3 | 6 | Reference |
+| 04 | 4 × 4 | 9 | Seeded board |
+| 05 | 4 × 4 | 10 | Reference |
+| 06 | 5 × 5 | 13 | Seeded board |
+| 07 | 5 × 5 | 15 | Reference |
+| 08 | 6 × 6 | 19 | Seeded board |
+| 09 | 6 × 6 | 24 | Reference |
+| 10 | 6 × 6 | 27 | Seeded board |
+
+**Sample seed 2026**
+
+| # | Size | possible overlaps | |
+|---|---|---:|---|
+| Easy | 4 × 4 | 5 |  |
+| Medium | 5 × 5 | 16 |  |
+| Hard | 6 × 6 | 17 |  |
+
+[Manual PDF](docs/edition/15-overprint/manual.pdf) · [README](docs/edition/15-overprint/README.md) · [Code](src/logic/rotation-prints.mjs)
+
+</details>
+
+<details>
+<summary>16 · Fold</summary>
+
+**Position. Think in mirrored distances while maintaining one placement per line in each half.**
+
+**Rules and goal:** Place one dot per row and column in each half. Fold along the red line. The clue is the distance between the dots in that row after folding.
+
+**Symbols and clues:** Red axis: fold; row number: post-fold gap; double ring on the folded diagram: overlapping dots.
+
+**Controls:** The smaller board reflects the two halves as you play. A double ring means two dots overlap. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+
+**First approach:** Compare corresponding positions across the fold. Measure the gap after folding, not the distance across the unfolded board.
+
+**Common mistake:** Do not measure across the unfolded grid; count columns outward from the fold on each side, then take the difference.
+
+**Advanced approach:** Keep both possible offsets for a nonzero clue until existing column occupations remove one.
+
+**Progression:** As the halves widen, matching distances leave more candidate lanes and different rows compete for the same column.
+
+[![Independent practice diagram: Fold](docs/edition/16-fold/practice.png)](docs/edition/16-fold/practice.png)
+
+<a href="docs/galeria/jogos/16-desktop-light.webp"><img src="docs/galeria/jogos/16-desktop-light.webp" width="225" alt="Fold · Real screenshots"></a>
+<a href="docs/galeria/jogos/16-mobile-dark.webp"><img src="docs/galeria/jogos/16-mobile-dark.webp" width="225" alt="Fold · Real screenshots"></a>
+
+**Ten campaign positions**
+
+| # | Size | distinct distances | |
+|---|---|---:|---|
+| 01 | 6 × 3 | 2 | Reference |
+| 02 | 6 × 3 | 2 | Seeded board |
+| 03 | 6 × 3 | 2 | Reference |
+| 04 | 8 × 4 | 2 | Seeded board |
+| 05 | 8 × 4 | 3 | Reference |
+| 06 | 8 × 4 | 3 | Seeded board |
+| 07 | 10 × 5 | 4 | Reference |
+| 08 | 10 × 5 | 5 | Seeded board |
+| 09 | 12 × 6 | 3 | Reference |
+| 10 | 12 × 6 | 5 | Seeded board |
+
+**Sample seed 2026**
+
+| # | Size | distinct distances | |
+|---|---|---:|---|
+| Easy | 8 × 4 | 2 |  |
+| Medium | 10 × 5 | 4 |  |
+| Hard | 12 × 6 | 3 |  |
+
+[Manual PDF](docs/edition/16-fold/manual.pdf) · [README](docs/edition/16-fold/README.md) · [Code](src/logic/placement.mjs)
+
+</details>
+
+<details>
+<summary>17 · Margin</summary>
+
+**Position. Split a total between two perpendicular intervals and respect independent line placements.**
+
+**Rules and goal:** Place one dot per row and column, avoiding clue cells. A clue adds the cells strictly between it and its row dot, and between it and its column dot.
+
+**Symbols and clues:** Numbered cells are clues and cannot hold dots; the empty cells are playable.
+
+**Controls:** A clue cell cannot hold a dot, but another clue can count as a cell in a gap. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+
+**First approach:** Find the scope of each clue before counting. A zero can rule out several spots at once.
+
+**Common mistake:** Exclude the endpoints of an interval, not the clue cells that happen to lie between them.
+
+**Advanced approach:** Reserve both possible splits of a small positive clue and compare them against rows and columns already occupied.
+
+**Progression:** As grids widen, totals have more competing decompositions and overlap indirectly through the one-dot rule.
+
+[![Independent practice diagram: Margin](docs/edition/17-margin/practice.png)](docs/edition/17-margin/practice.png)
+
+<a href="docs/galeria/jogos/17-desktop-light.webp"><img src="docs/galeria/jogos/17-desktop-light.webp" width="225" alt="Margin · Real screenshots"></a>
+<a href="docs/galeria/jogos/17-mobile-dark.webp"><img src="docs/galeria/jogos/17-mobile-dark.webp" width="225" alt="Margin · Real screenshots"></a>
+
+**Ten campaign positions**
+
+| # | Size | numbered clues | |
+|---|---|---:|---|
+| 01 | 3 × 3 | 2 | Reference |
+| 02 | 4 × 4 | 5 | Seeded board |
+| 03 | 4 × 4 | 2 | Reference |
+| 04 | 5 × 5 | 6 | Seeded board |
+| 05 | 5 × 5 | 3 | Reference |
+| 06 | 6 × 6 | 6 | Seeded board |
+| 07 | 6 × 6 | 3 | Reference |
+| 08 | 7 × 7 | 10 | Seeded board |
+| 09 | 7 × 7 | 5 | Reference |
+| 10 | 8 × 8 | 12 | Seeded board |
+
+**Sample seed 2026**
+
+| # | Size | numbered clues | |
+|---|---|---:|---|
+| Easy | 4 × 4 | 7 |  |
+| Medium | 5 × 5 | 9 |  |
+| Hard | 7 × 7 | 13 |  |
+
+[Manual PDF](docs/edition/17-margin/manual.pdf) · [README](docs/edition/17-margin/README.md) · [Code](src/logic/placement.mjs)
+
+</details>
+
+<details>
+<summary>18 · Reverse</summary>
+
+**Lines. Anticipate forced straight runs and save turns for useful exits.**
+
+**Rules and goal:** Go from the upper-left to the lower-right corner, one side step at a time. If the last two circles match, keep going straight; if they differ, turn 90°. Never revisit a cell.
+
+**Symbols and clues:** Hollow and filled circles are compared with the preceding cell; the outlined cell marks the route tip.
+
+**Controls:** The marked cell is the tip. Compare its circle with the preceding one before choosing a direction. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+
+**First approach:** Compare the last two circles, not the next one. Equal means straight; different means a right-angle turn.
+
+**Common mistake:** Matching circles require continuing in the same direction, not reversing on the same axis.
+
+**Advanced approach:** At a turn, trace each branch through forced straight moves until it reaches another decision or a dead end.
+
+**Progression:** Longer paths make an early turn affect a distant exit after several forced segments.
+
+[![Independent practice diagram: Reverse](docs/edition/18-reverse/practice.png)](docs/edition/18-reverse/practice.png)
+
+<a href="docs/galeria/jogos/18-desktop-light.webp"><img src="docs/galeria/jogos/18-desktop-light.webp" width="225" alt="Reverse · Real screenshots"></a>
 <a href="docs/galeria/jogos/18-mobile-dark.webp"><img src="docs/galeria/jogos/18-mobile-dark.webp" width="225" alt="Reverse · Real screenshots"></a>
 
 **Ten campaign positions**

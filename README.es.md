@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 18936)
-Total output lines: 1572
-
 **[Jugar en el móvil](https://luigiscofano.github.io/dot-and-rule/)** · **[Jugar en el ordenador](https://luigiscofano.github.io/dot-and-rule/)**
 
 Juega en el navegador sin iniciar sesión. En iPhone, abre Safari; para instalar, pulsa Compartir → Añadir a pantalla de inicio.
@@ -641,7 +638,345 @@ La aplicación abre en el menú, no en un tablero. Elige un estilo o mira todos 
 | 02 | 12 posiciones | 1 | Tablero con semilla |
 | 03 | 12 posiciones | 3 | Referencia |
 | 04 | 12 posiciones | 4 | Tablero con semilla |
-|…3936 tokens truncated…ero a la pista, no una copia de su valor.
+| 05 | 12 posiciones | 5 | Referencia |
+| 06 | 12 posiciones | 5 | Tablero con semilla |
+| 07 | 12 posiciones | 6 | Referencia |
+| 08 | 12 posiciones | 6 | Tablero con semilla |
+| 09 | 12 posiciones | 7 | Referencia |
+| 10 | 12 posiciones | 8 | Tablero con semilla |
+
+**Muestra con semilla 2026**
+
+| # | Tamaño | metas ocultas | |
+|---|---|---:|---|
+| Fácil | 12 posiciones | 2 |  |
+| Medio | 12 posiciones | 5 |  |
+| Difícil | 12 posiciones | 6 |  |
+
+[Manual PDF](docs/edition/12-pulse-ring/manual.pdf) · [README](docs/edition/12-pulse-ring/README.md) · [Código](src/logic/rings.mjs)
+
+</details>
+
+<details>
+<summary>13 · Seams</summary>
+
+**Líneas. Empareja vecinos conciliando recuentos locales superpuestos.**
+
+**Reglas y objetivo:** Une cada punto con un vecino por un lado. Cada pista cuenta parejas enteras en las cuatro casillas vecinas.
+
+**Símbolos y pistas:** Los puntos son extremos; una línea es una pareja; cada número de cruce corresponde a las cuatro casillas alrededor.
+
+**Controles:** Toca dos vecinos por un lado para unirlos. Vuelve a tocar el primero para cancelar. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+
+**Primer enfoque:** La pista cuenta parejas enteras dentro de sus cuatro casillas, no extremos sueltos. Verifica que la pareja no quite espacio a otra unión necesaria.
+
+**Error común:** Una pareja cuenta solo si ambos extremos están dentro de las cuatro casillas, no si entra uno solo.
+
+**Estrategia avanzada:** Una pareja interna común a ventanas superpuestas consume una unidad en ambas pistas y ocupa los dos extremos.
+
+**Progresión:** Con más extremos y ventanas superpuestas, parejas locales aparentemente válidas compiten por vecinos.
+
+[![Diagrama independiente de práctica: Seams](docs/edition/13-seams/practice.png)](docs/edition/13-seams/practice.png)
+
+<a href="docs/galeria/jogos/13-desktop-light.webp"><img src="docs/galeria/jogos/13-desktop-light.webp" width="225" alt="Seams · Capturas reales"></a>
+<a href="docs/galeria/jogos/13-mobile-dark.webp"><img src="docs/galeria/jogos/13-mobile-dark.webp" width="225" alt="Seams · Capturas reales"></a>
+
+**Diez posiciones de la campaña**
+
+| # | Tamaño | pistas en cruces | |
+|---|---|---:|---|
+| 01 | 3 × 2 | 1 | Referencia |
+| 02 | 6 × 2 | 3 | Tablero con semilla |
+| 03 | 4 × 3 | 3 | Referencia |
+| 04 | 4 × 4 | 5 | Tablero con semilla |
+| 05 | 4 × 4 | 4 | Referencia |
+| 06 | 6 × 4 | 8 | Tablero con semilla |
+| 07 | 5 × 6 | 6 | Referencia |
+| 08 | 6 × 6 | 15 | Tablero con semilla |
+| 09 | 6 × 6 | 8 | Referencia |
+| 10 | 6 × 6 | 10 | Tablero con semilla |
+
+**Muestra con semilla 2026**
+
+| # | Tamaño | pistas en cruces | |
+|---|---|---:|---|
+| Fácil | 4 × 4 | 6 |  |
+| Medio | 6 × 4 | 7 |  |
+| Difícil | 8 × 6 | 14 |  |
+
+[Manual PDF](docs/edition/13-seams/manual.pdf) · [README](docs/edition/13-seams/README.md) · [Código](src/logic/covers.mjs)
+
+</details>
+
+<details>
+<summary>14 · Quarter Turn</summary>
+
+**Patrones. Transforma cuatro piezas y concilia restricciones de todo el mosaico.**
+
+**Reglas y objetivo:** Gira las piezas. Usa cada ángulo una vez y respeta los totales de las filas y columnas completas.
+
+**Símbolos y pistas:** Los puntos giran con su pieza, los botones muestran el ángulo y las cifras subrayadas ya coinciden.
+
+**Controles:** Toca una pieza o su ángulo para girarla 90° a la derecha. Los totales correctos se subrayan. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+
+**Primer enfoque:** Sigue las marcas al girar la pieza. Media vuelta son dos cuartos de vuelta; girar no es reflejar.
+
+**Error común:** No cuentes cada pieza aislada: una fila o columna con pista cruza dos piezas.
+
+**Estrategia avanzada:** Si dos ángulos coinciden con un recuento, cruza otra pista o reserva el ángulo que exige otra pieza.
+
+**Progresión:** Menos totales impresos y piezas mayores exigen combinar los totales con el uso único de cada ángulo.
+
+[![Diagrama independiente de práctica: Quarter Turn](docs/edition/14-quarter-turn/practice.png)](docs/edition/14-quarter-turn/practice.png)
+
+<a href="docs/galeria/jogos/14-desktop-light.webp"><img src="docs/galeria/jogos/14-desktop-light.webp" width="225" alt="Quarter Turn · Capturas reales"></a>
+<a href="docs/galeria/jogos/14-mobile-dark.webp"><img src="docs/galeria/jogos/14-mobile-dark.webp" width="225" alt="Quarter Turn · Capturas reales"></a>
+
+**Diez posiciones de la campaña**
+
+| # | Tamaño | totales ocultos | |
+|---|---|---:|---|
+| 01 | 2 × 2 | 0 | Referencia |
+| 02 | 3 × 3 | 2 | Tablero con semilla |
+| 03 | 3 × 3 | 4 | Referencia |
+| 04 | 3 × 3 | 6 | Tablero con semilla |
+| 05 | 3 × 3 | 7 | Referencia |
+| 06 | 4 × 4 | 4 | Tablero con semilla |
+| 07 | 4 × 4 | 12 | Referencia |
+| 08 | 5 × 5 | 9 | Tablero con semilla |
+| 09 | 5 × 5 | 17 | Referencia |
+| 10 | 5 × 5 | 17 | Tablero con semilla |
+
+**Muestra con semilla 2026**
+
+| # | Tamaño | totales ocultos | |
+|---|---|---:|---|
+| Fácil | 3 × 3 | 3 |  |
+| Medio | 4 × 4 | 9 |  |
+| Difícil | 5 × 5 | 14 |  |
+
+[Manual PDF](docs/edition/14-quarter-turn/manual.pdf) · [README](docs/edition/14-quarter-turn/README.md) · [Código](src/logic/rotation-prints.mjs)
+
+</details>
+
+<details>
+<summary>15 · Overprint</summary>
+
+**Patrones. Invierte una unión visual separando las marcas necesarias de las alternativas.**
+
+**Reglas y objetivo:** Recupera el original con sus totales. La impresión es la unión del original y su copia girada 90° a la derecha.
+
+**Símbolos y pistas:** Los círculos vacíos de la impresión requieren tinta, los puntos llenos ya se cubrieron y los totales pertenecen al original.
+
+**Controles:** Toca la cuadrícula original; ambas marcas aparecen en la impresión. Un círculo vacío aún necesita tinta. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+
+**Primer enfoque:** Una marca imprime en su posición y en su copia rotada. Dos impresiones pueden superponerse sin borrar la tinta.
+
+**Error común:** Dos marcas en la misma casilla impresa cuentan como un punto, no dos.
+
+**Estrategia avanzada:** Rastrea una marca objetivo hasta sus dos orígenes posibles y resuelve el empate con los totales de fila y columna.
+
+**Progresión:** Las impresiones mayores esconden más coincidencias: no basta con cubrir todos los círculos sin respetar los totales originales.
+
+[![Diagrama independiente de práctica: Overprint](docs/edition/15-overprint/practice.png)](docs/edition/15-overprint/practice.png)
+
+<a href="docs/galeria/jogos/15-desktop-light.webp"><img src="docs/galeria/jogos/15-desktop-light.webp" width="225" alt="Overprint · Capturas reales"></a>
+<a href="docs/galeria/jogos/15-mobile-dark.webp"><img src="docs/galeria/jogos/15-mobile-dark.webp" width="225" alt="Overprint · Capturas reales"></a>
+
+**Diez posiciones de la campaña**
+
+| # | Tamaño | superposiciones posibles | |
+|---|---|---:|---|
+| 01 | 3 × 3 | 3 | Referencia |
+| 02 | 3 × 3 | 4 | Tablero con semilla |
+| 03 | 3 × 3 | 6 | Referencia |
+| 04 | 4 × 4 | 9 | Tablero con semilla |
+| 05 | 4 × 4 | 10 | Referencia |
+| 06 | 5 × 5 | 13 | Tablero con semilla |
+| 07 | 5 × 5 | 15 | Referencia |
+| 08 | 6 × 6 | 19 | Tablero con semilla |
+| 09 | 6 × 6 | 24 | Referencia |
+| 10 | 6 × 6 | 27 | Tablero con semilla |
+
+**Muestra con semilla 2026**
+
+| # | Tamaño | superposiciones posibles | |
+|---|---|---:|---|
+| Fácil | 4 × 4 | 5 |  |
+| Medio | 5 × 5 | 16 |  |
+| Difícil | 6 × 6 | 17 |  |
+
+[Manual PDF](docs/edition/15-overprint/manual.pdf) · [README](docs/edition/15-overprint/README.md) · [Código](src/logic/rotation-prints.mjs)
+
+</details>
+
+<details>
+<summary>16 · Fold</summary>
+
+**Posición. Piensa en distancias reflejadas sin perder el límite de un punto por fila y columna en cada mitad.**
+
+**Reglas y objetivo:** Coloca un punto por fila y columna en cada mitad. Dobla por el eje rojo. Cada pista indica la distancia entre los puntos de su fila tras el pliegue.
+
+**Símbolos y pistas:** Eje rojo: pliegue; número de fila: separación tras plegar; anillo doble en la proyección: puntos superpuestos.
+
+**Controles:** El tablero pequeño refleja las dos mitades mientras juegas. Un anillo doble indica que dos puntos coinciden. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+
+**Primer enfoque:** Compara las posiciones correspondientes al doblar. Mide la distancia después de doblar, no con el tablero abierto.
+
+**Error común:** No midas sobre la cuadrícula abierta; cuenta columnas desde el pliegue a cada lado y toma la diferencia.
+
+**Estrategia avanzada:** Conserva los dos desplazamientos de una pista no nula hasta que las columnas ocupadas eliminen uno.
+
+**Progresión:** Al ensancharse las mitades, cada distancia admite más franjas y varias filas compiten por una misma columna.
+
+[![Diagrama independiente de práctica: Fold](docs/edition/16-fold/practice.png)](docs/edition/16-fold/practice.png)
+
+<a href="docs/galeria/jogos/16-desktop-light.webp"><img src="docs/galeria/jogos/16-desktop-light.webp" width="225" alt="Fold · Capturas reales"></a>
+<a href="docs/galeria/jogos/16-mobile-dark.webp"><img src="docs/galeria/jogos/16-mobile-dark.webp" width="225" alt="Fold · Capturas reales"></a>
+
+**Diez posiciones de la campaña**
+
+| # | Tamaño | distancias distintas | |
+|---|---|---:|---|
+| 01 | 6 × 3 | 2 | Referencia |
+| 02 | 6 × 3 | 2 | Tablero con semilla |
+| 03 | 6 × 3 | 2 | Referencia |
+| 04 | 8 × 4 | 2 | Tablero con semilla |
+| 05 | 8 × 4 | 3 | Referencia |
+| 06 | 8 × 4 | 3 | Tablero con semilla |
+| 07 | 10 × 5 | 4 | Referencia |
+| 08 | 10 × 5 | 5 | Tablero con semilla |
+| 09 | 12 × 6 | 3 | Referencia |
+| 10 | 12 × 6 | 5 | Tablero con semilla |
+
+**Muestra con semilla 2026**
+
+| # | Tamaño | distancias distintas | |
+|---|---|---:|---|
+| Fácil | 8 × 4 | 2 |  |
+| Medio | 10 × 5 | 4 |  |
+| Difícil | 12 × 6 | 3 |  |
+
+[Manual PDF](docs/edition/16-fold/manual.pdf) · [README](docs/edition/16-fold/README.md) · [Código](src/logic/placement.mjs)
+
+</details>
+
+<details>
+<summary>17 · Margin</summary>
+
+**Posición. Divide un total entre dos intervalos perpendiculares sin repetir puntos en filas ni columnas.**
+
+**Reglas y objetivo:** Coloca un punto por fila y columna sin tapar pistas. Cada pista suma las casillas estrictamente intermedias hasta el punto de su fila y hasta el de su columna.
+
+**Símbolos y pistas:** Las casillas numeradas son pistas y no admiten puntos; las vacías son jugables.
+
+**Controles:** Una pista no puede contener un punto, pero otras pistas sí cuentan como casillas intermedias. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+
+**Primer enfoque:** Identifica el alcance de cada pista antes de contar. Un cero puede descartar varias casillas a la vez.
+
+**Error común:** Excluye los extremos del intervalo, no las otras pistas que queden entre ellos.
+
+**Estrategia avanzada:** Considera las descomposiciones de una pista positiva pequeña y contrástalas con las filas y columnas ocupadas.
+
+**Progresión:** En cuadrículas más anchas, los totales tienen más descomposiciones y se cruzan gracias a la regla de un punto.
+
+[![Diagrama independiente de práctica: Margin](docs/edition/17-margin/practice.png)](docs/edition/17-margin/practice.png)
+
+<a href="docs/galeria/jogos/17-desktop-light.webp"><img src="docs/galeria/jogos/17-desktop-light.webp" width="225" alt="Margin · Capturas reales"></a>
+<a href="docs/galeria/jogos/17-mobile-dark.webp"><img src="docs/galeria/jogos/17-mobile-dark.webp" width="225" alt="Margin · Capturas reales"></a>
+
+**Diez posiciones de la campaña**
+
+| # | Tamaño | pistas numeradas | |
+|---|---|---:|---|
+| 01 | 3 × 3 | 2 | Referencia |
+| 02 | 4 × 4 | 5 | Tablero con semilla |
+| 03 | 4 × 4 | 2 | Referencia |
+| 04 | 5 × 5 | 6 | Tablero con semilla |
+| 05 | 5 × 5 | 3 | Referencia |
+| 06 | 6 × 6 | 6 | Tablero con semilla |
+| 07 | 6 × 6 | 3 | Referencia |
+| 08 | 7 × 7 | 10 | Tablero con semilla |
+| 09 | 7 × 7 | 5 | Referencia |
+| 10 | 8 × 8 | 12 | Tablero con semilla |
+
+**Muestra con semilla 2026**
+
+| # | Tamaño | pistas numeradas | |
+|---|---|---:|---|
+| Fácil | 4 × 4 | 7 |  |
+| Medio | 5 × 5 | 9 |  |
+| Difícil | 7 × 7 | 13 |  |
+
+[Manual PDF](docs/edition/17-margin/manual.pdf) · [README](docs/edition/17-margin/README.md) · [Código](src/logic/placement.mjs)
+
+</details>
+
+<details>
+<summary>18 · Reverse</summary>
+
+**Líneas. Anticipa tramos rectos obligatorios y conserva giros que abren salidas útiles.**
+
+**Reglas y objetivo:** Ve de la esquina superior izquierda a la inferior derecha, un paso lateral cada vez. Si los dos últimos círculos son iguales, sigue recto; si no, gira 90°. No vuelvas a una casilla.
+
+**Símbolos y pistas:** Compara el círculo lleno o vacío con el anterior; el contorno marca el extremo de la ruta.
+
+**Controles:** La casilla marcada es el extremo. Compara su círculo con el anterior antes de elegir una dirección. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+
+**Primer enfoque:** Compara los dos últimos círculos, no el siguiente. Iguales: sigue recto; distintos: gira en ángulo recto.
+
+**Error común:** Los círculos iguales obligan a continuar en el mismo sentido, no a volver por el mismo eje.
+
+**Estrategia avanzada:** En un giro, sigue mentalmente cada rama por los tramos rectos obligatorios hasta otra decisión o un callejón sin salida.
+
+**Progresión:** En recorridos largos, un giro temprano condiciona una salida lejana tras varios tramos obligatorios.
+
+[![Diagrama independiente de práctica: Reverse](docs/edition/18-reverse/practice.png)](docs/edition/18-reverse/practice.png)
+
+<a href="docs/galeria/jogos/18-desktop-light.webp"><img src="docs/galeria/jogos/18-desktop-light.webp" width="225" alt="Reverse · Capturas reales"></a>
+<a href="docs/galeria/jogos/18-mobile-dark.webp"><img src="docs/galeria/jogos/18-mobile-dark.webp" width="225" alt="Reverse · Capturas reales"></a>
+
+**Diez posiciones de la campaña**
+
+| # | Tamaño | giros de ruta | |
+|---|---|---:|---|
+| 01 | 3 × 3 | 1 | Referencia |
+| 02 | 4 × 4 | 3 | Tablero con semilla |
+| 03 | 4 × 4 | 5 | Referencia |
+| 04 | 5 × 5 | 6 | Tablero con semilla |
+| 05 | 5 × 5 | 9 | Referencia |
+| 06 | 6 × 6 | 10 | Tablero con semilla |
+| 07 | 6 × 6 | 10 | Referencia |
+| 08 | 6 × 6 | 12 | Tablero con semilla |
+| 09 | 7 × 7 | 12 | Referencia |
+| 10 | 8 × 8 | 14 | Tablero con semilla |
+
+**Muestra con semilla 2026**
+
+| # | Tamaño | giros de ruta | |
+|---|---|---:|---|
+| Fácil | 4 × 4 | 3 |  |
+| Medio | 5 × 5 | 5 |  |
+| Difícil | 7 × 7 | 7 |  |
+
+[Manual PDF](docs/edition/18-reverse/manual.pdf) · [README](docs/edition/18-reverse/README.md) · [Código](src/logic/trails.mjs)
+
+</details>
+
+<details>
+<summary>19 · Core</summary>
+
+**Patrones. Cruza la unicidad en las líneas con sumas que ignoran valores repetidos.**
+
+**Reglas y objetivo:** Usa cada número del 1 al ancho de la cuadrícula una vez por fila y columna. Cada círculo suma solo los números que aparecen una vez en las cuatro casillas de alrededor.
+
+**Símbolos y pistas:** Los dígitos en casillas son entradas, los impresos son fijos y un círculo en un cruce describe las cuatro casillas vecinas.
+
+**Controles:** Selecciona una casilla y luego un número. Los números iguales en diagonal no cuentan; dos parejas dan cero. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+
+**Primer enfoque:** En el bloque de cuatro casillas, excluye ambas copias de un número repetido. Comprueba también las filas y columnas completas.
+
+**Error común:** Un número que aparece dos veces aporta cero a la pista, no una copia de su valor.
 
 **Estrategia avanzada:** Cuando un candidato se repite en diagonal, saca ambas apariciones de la suma y comprueba qué deben aportar las otras casillas.
 

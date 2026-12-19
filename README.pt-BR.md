@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 18769)
-Total output lines: 1572
-
 **[Jogar no celular](https://luigiscofano.github.io/dot-and-rule/)** · **[Jogar no computador](https://luigiscofano.github.io/dot-and-rule/)**
 
 Jogue no navegador, sem precisar entrar em uma conta. No iPhone, abra no Safari; para instalar, toque em Compartilhar → Adicionar à Tela de Início.
@@ -645,7 +642,337 @@ O app abre no menu, não em um tabuleiro. Escolha um estilo ou veja todos os jog
 | 06 | 12 posições | 5 | Tabuleiro semeado |
 | 07 | 12 posições | 6 | Referência |
 | 08 | 12 posições | 6 | Tabuleiro semeado |
-| 09 | 12 posições …3769 tokens truncated…u foque o controle e pressione Enter; na tela de toque, toque nele.
+| 09 | 12 posições | 7 | Referência |
+| 10 | 12 posições | 8 | Tabuleiro semeado |
+
+**Amostra com semente 2026**
+
+| # | Tamanho | metas ocultas | |
+|---|---|---:|---|
+| Fácil | 12 posições | 2 |  |
+| Médio | 12 posições | 5 |  |
+| Difícil | 12 posições | 6 |  |
+
+[Manual PDF](docs/edition/12-pulse-ring/manual.pdf) · [README](docs/edition/12-pulse-ring/README.md) · [Código](src/logic/rings.mjs)
+
+</details>
+
+<details>
+<summary>13 · Seams</summary>
+
+**Linhas. Forme pares vizinhos conciliando contagens locais sobrepostas.**
+
+**Regras e objetivo:** Una cada ponto a um vizinho pelo lado. Cada pista conta pares inteiros nas quatro casas ao redor.
+
+**Símbolos e pistas:** Pontos são pontas; a linha indica um par; cada número na interseção vale para as quatro casas ao redor.
+
+**Controles:** Toque em dois vizinhos pelo lado para ligá-los. Toque de novo no primeiro para cancelar. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+
+**Primeira abordagem:** A pista conta pares inteiros nas quatro casas, não pontas soltas. Confira se o par não tira espaço de outra emenda necessária.
+
+**Erro comum:** Um par só conta quando as duas pontas estão dentro das quatro casas, não quando só uma está.
+
+**Estratégia avançada:** Um par interno comum a janelas sobrepostas consome uma unidade em cada pista e ocupa as duas pontas.
+
+**Progressão:** Com mais pontas e janelas sobrepostas, pares locais aparentemente válidos passam a disputar vizinhos.
+
+[![Diagrama independente de prática: Seams](docs/edition/13-seams/practice.png)](docs/edition/13-seams/practice.png)
+
+<a href="docs/galeria/jogos/13-desktop-light.webp"><img src="docs/galeria/jogos/13-desktop-light.webp" width="225" alt="Seams · Capturas reais"></a>
+<a href="docs/galeria/jogos/13-mobile-dark.webp"><img src="docs/galeria/jogos/13-mobile-dark.webp" width="225" alt="Seams · Capturas reais"></a>
+
+**Dez posições da campanha**
+
+| # | Tamanho | pistas nos cruzamentos | |
+|---|---|---:|---|
+| 01 | 3 × 2 | 1 | Referência |
+| 02 | 6 × 2 | 3 | Tabuleiro semeado |
+| 03 | 4 × 3 | 3 | Referência |
+| 04 | 4 × 4 | 5 | Tabuleiro semeado |
+| 05 | 4 × 4 | 4 | Referência |
+| 06 | 6 × 4 | 8 | Tabuleiro semeado |
+| 07 | 5 × 6 | 6 | Referência |
+| 08 | 6 × 6 | 15 | Tabuleiro semeado |
+| 09 | 6 × 6 | 8 | Referência |
+| 10 | 6 × 6 | 10 | Tabuleiro semeado |
+
+**Amostra com semente 2026**
+
+| # | Tamanho | pistas nos cruzamentos | |
+|---|---|---:|---|
+| Fácil | 4 × 4 | 6 |  |
+| Médio | 6 × 4 | 7 |  |
+| Difícil | 8 × 6 | 14 |  |
+
+[Manual PDF](docs/edition/13-seams/manual.pdf) · [README](docs/edition/13-seams/README.md) · [Código](src/logic/covers.mjs)
+
+</details>
+
+<details>
+<summary>14 · Quarter Turn</summary>
+
+**Padrões. Transforme quatro peças e concilie restrições do mosaico inteiro.**
+
+**Regras e objetivo:** Gire as peças. Use cada ângulo uma vez e respeite os totais das linhas e colunas inteiras.
+
+**Símbolos e pistas:** Pontos giram com a peça, os botões mostram seu ângulo e totais sublinhados já conferem.
+
+**Controles:** Toque na peça ou no ângulo para girar 90° à direita. Totais que batem ficam sublinhados. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+
+**Primeira abordagem:** Acompanhe as marcas quando a peça gira. Meia-volta são dois quartos de volta; girar não é espelhar.
+
+**Erro comum:** Não conte cada peça isoladamente: uma linha ou coluna anotada atravessa duas peças.
+
+**Estratégia avançada:** Se dois ângulos batem com uma contagem, cruze outra pista ou reserve o ângulo obrigatório de uma peça diferente.
+
+**Progressão:** Menos totais impressos e peças maiores exigem combinar os totais com o uso de cada ângulo uma vez.
+
+[![Diagrama independente de prática: Quarter Turn](docs/edition/14-quarter-turn/practice.png)](docs/edition/14-quarter-turn/practice.png)
+
+<a href="docs/galeria/jogos/14-desktop-light.webp"><img src="docs/galeria/jogos/14-desktop-light.webp" width="225" alt="Quarter Turn · Capturas reais"></a>
+<a href="docs/galeria/jogos/14-mobile-dark.webp"><img src="docs/galeria/jogos/14-mobile-dark.webp" width="225" alt="Quarter Turn · Capturas reais"></a>
+
+**Dez posições da campanha**
+
+| # | Tamanho | totais ocultos | |
+|---|---|---:|---|
+| 01 | 2 × 2 | 0 | Referência |
+| 02 | 3 × 3 | 2 | Tabuleiro semeado |
+| 03 | 3 × 3 | 4 | Referência |
+| 04 | 3 × 3 | 6 | Tabuleiro semeado |
+| 05 | 3 × 3 | 7 | Referência |
+| 06 | 4 × 4 | 4 | Tabuleiro semeado |
+| 07 | 4 × 4 | 12 | Referência |
+| 08 | 5 × 5 | 9 | Tabuleiro semeado |
+| 09 | 5 × 5 | 17 | Referência |
+| 10 | 5 × 5 | 17 | Tabuleiro semeado |
+
+**Amostra com semente 2026**
+
+| # | Tamanho | totais ocultos | |
+|---|---|---:|---|
+| Fácil | 3 × 3 | 3 |  |
+| Médio | 4 × 4 | 9 |  |
+| Difícil | 5 × 5 | 14 |  |
+
+[Manual PDF](docs/edition/14-quarter-turn/manual.pdf) · [README](docs/edition/14-quarter-turn/README.md) · [Código](src/logic/rotation-prints.mjs)
+
+</details>
+
+<details>
+<summary>15 · Overprint</summary>
+
+**Padrões. Inverta uma união visual separando marcas obrigatórias e alternativas.**
+
+**Regras e objetivo:** Recupere o original pelos totais. A impressão é a união do original com a cópia girada 90° à direita.
+
+**Símbolos e pistas:** Círculos vazios na impressão pedem tinta, pontos cheios indicam alvos preenchidos e os totais pertencem ao original.
+
+**Controles:** Toque na grade original; as duas marcas aparecem na impressão. Um círculo vazio ainda precisa de tinta. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+
+**Primeira abordagem:** Uma marca imprime na própria posição e na cópia girada. Duas impressões podem coincidir sem apagar a tinta.
+
+**Erro comum:** Duas marcas na mesma casa impressa contam como um ponto, não dois.
+
+**Estratégia avançada:** Rastreie um alvo da impressão até suas duas possíveis origens e desempate pelos totais da linha e da coluna.
+
+**Progressão:** Impressões maiores escondem mais colisões: preencher todos os círculos não basta sem respeitar os totais do original.
+
+[![Diagrama independente de prática: Overprint](docs/edition/15-overprint/practice.png)](docs/edition/15-overprint/practice.png)
+
+<a href="docs/galeria/jogos/15-desktop-light.webp"><img src="docs/galeria/jogos/15-desktop-light.webp" width="225" alt="Overprint · Capturas reais"></a>
+<a href="docs/galeria/jogos/15-mobile-dark.webp"><img src="docs/galeria/jogos/15-mobile-dark.webp" width="225" alt="Overprint · Capturas reais"></a>
+
+**Dez posições da campanha**
+
+| # | Tamanho | sobreposições possíveis | |
+|---|---|---:|---|
+| 01 | 3 × 3 | 3 | Referência |
+| 02 | 3 × 3 | 4 | Tabuleiro semeado |
+| 03 | 3 × 3 | 6 | Referência |
+| 04 | 4 × 4 | 9 | Tabuleiro semeado |
+| 05 | 4 × 4 | 10 | Referência |
+| 06 | 5 × 5 | 13 | Tabuleiro semeado |
+| 07 | 5 × 5 | 15 | Referência |
+| 08 | 6 × 6 | 19 | Tabuleiro semeado |
+| 09 | 6 × 6 | 24 | Referência |
+| 10 | 6 × 6 | 27 | Tabuleiro semeado |
+
+**Amostra com semente 2026**
+
+| # | Tamanho | sobreposições possíveis | |
+|---|---|---:|---|
+| Fácil | 4 × 4 | 5 |  |
+| Médio | 5 × 5 | 16 |  |
+| Difícil | 6 × 6 | 17 |  |
+
+[Manual PDF](docs/edition/15-overprint/manual.pdf) · [README](docs/edition/15-overprint/README.md) · [Código](src/logic/rotation-prints.mjs)
+
+</details>
+
+<details>
+<summary>16 · Fold</summary>
+
+**Posição. Pense em distâncias espelhadas sem perder o limite de um ponto por linha e coluna em cada metade.**
+
+**Regras e objetivo:** Marque um ponto por linha e coluna em cada metade. Dobre no eixo vermelho. A pista é a distância entre os pontos daquela linha depois da dobra.
+
+**Símbolos e pistas:** Eixo vermelho: dobra; número da linha: distância após dobrar; anel duplo na projeção: pontos sobrepostos.
+
+**Controles:** A grade menor mostra as metades refletidas conforme você joga. Um anel duplo significa que dois pontos se sobrepõem. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+
+**Primeira abordagem:** Compare as posições correspondentes ao dobrar. Meça a distância depois da dobra, não na grade aberta.
+
+**Erro comum:** Não meça pela grade aberta; conte colunas a partir da dobra em cada lado e tire a diferença.
+
+**Estratégia avançada:** Mantenha os dois deslocamentos de uma pista não nula até as colunas já ocupadas eliminarem um deles.
+
+**Progressão:** À medida que as metades crescem, uma distância admite mais faixas e linhas disputam as mesmas colunas.
+
+[![Diagrama independente de prática: Fold](docs/edition/16-fold/practice.png)](docs/edition/16-fold/practice.png)
+
+<a href="docs/galeria/jogos/16-desktop-light.webp"><img src="docs/galeria/jogos/16-desktop-light.webp" width="225" alt="Fold · Capturas reais"></a>
+<a href="docs/galeria/jogos/16-mobile-dark.webp"><img src="docs/galeria/jogos/16-mobile-dark.webp" width="225" alt="Fold · Capturas reais"></a>
+
+**Dez posições da campanha**
+
+| # | Tamanho | distâncias distintas | |
+|---|---|---:|---|
+| 01 | 6 × 3 | 2 | Referência |
+| 02 | 6 × 3 | 2 | Tabuleiro semeado |
+| 03 | 6 × 3 | 2 | Referência |
+| 04 | 8 × 4 | 2 | Tabuleiro semeado |
+| 05 | 8 × 4 | 3 | Referência |
+| 06 | 8 × 4 | 3 | Tabuleiro semeado |
+| 07 | 10 × 5 | 4 | Referência |
+| 08 | 10 × 5 | 5 | Tabuleiro semeado |
+| 09 | 12 × 6 | 3 | Referência |
+| 10 | 12 × 6 | 5 | Tabuleiro semeado |
+
+**Amostra com semente 2026**
+
+| # | Tamanho | distâncias distintas | |
+|---|---|---:|---|
+| Fácil | 8 × 4 | 2 |  |
+| Médio | 10 × 5 | 4 |  |
+| Difícil | 12 × 6 | 3 |  |
+
+[Manual PDF](docs/edition/16-fold/manual.pdf) · [README](docs/edition/16-fold/README.md) · [Código](src/logic/placement.mjs)
+
+</details>
+
+<details>
+<summary>17 · Margin</summary>
+
+**Posição. Divida um total entre dois intervalos perpendiculares sem repetir pontos nas linhas ou colunas.**
+
+**Regras e objetivo:** Marque um ponto por linha e coluna, sem cobrir pistas. Cada número soma as casas estritamente entre a pista e o ponto da linha e entre a pista e o ponto da coluna.
+
+**Símbolos e pistas:** Casas numeradas são pistas e não recebem pontos; as vazias são jogáveis.
+
+**Controles:** Não coloque um ponto sobre a pista, mas conte outras pistas que estiverem no meio de um intervalo. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+
+**Primeira abordagem:** Identifique o alcance de cada pista antes de contar. Um zero pode descartar várias casas de uma vez.
+
+**Erro comum:** Exclua as pontas do intervalo, não as outras pistas que estejam entre elas.
+
+**Estratégia avançada:** Considere as decomposições de uma pista positiva pequena e cruze as posições com linhas e colunas já ocupadas.
+
+**Progressão:** Em grades mais largas, os totais têm mais decomposições concorrentes e se cruzam pela regra de um ponto.
+
+[![Diagrama independente de prática: Margin](docs/edition/17-margin/practice.png)](docs/edition/17-margin/practice.png)
+
+<a href="docs/galeria/jogos/17-desktop-light.webp"><img src="docs/galeria/jogos/17-desktop-light.webp" width="225" alt="Margin · Capturas reais"></a>
+<a href="docs/galeria/jogos/17-mobile-dark.webp"><img src="docs/galeria/jogos/17-mobile-dark.webp" width="225" alt="Margin · Capturas reais"></a>
+
+**Dez posições da campanha**
+
+| # | Tamanho | pistas numeradas | |
+|---|---|---:|---|
+| 01 | 3 × 3 | 2 | Referência |
+| 02 | 4 × 4 | 5 | Tabuleiro semeado |
+| 03 | 4 × 4 | 2 | Referência |
+| 04 | 5 × 5 | 6 | Tabuleiro semeado |
+| 05 | 5 × 5 | 3 | Referência |
+| 06 | 6 × 6 | 6 | Tabuleiro semeado |
+| 07 | 6 × 6 | 3 | Referência |
+| 08 | 7 × 7 | 10 | Tabuleiro semeado |
+| 09 | 7 × 7 | 5 | Referência |
+| 10 | 8 × 8 | 12 | Tabuleiro semeado |
+
+**Amostra com semente 2026**
+
+| # | Tamanho | pistas numeradas | |
+|---|---|---:|---|
+| Fácil | 4 × 4 | 7 |  |
+| Médio | 5 × 5 | 9 |  |
+| Difícil | 7 × 7 | 13 |  |
+
+[Manual PDF](docs/edition/17-margin/manual.pdf) · [README](docs/edition/17-margin/README.md) · [Código](src/logic/placement.mjs)
+
+</details>
+
+<details>
+<summary>18 · Reverse</summary>
+
+**Linhas. Antecipe retas obrigatórias e preserve curvas que abrem saídas úteis.**
+
+**Regras e objetivo:** Vá do canto superior esquerdo ao inferior direito, uma casa pela lateral de cada vez. Se os dois últimos círculos forem iguais, siga reto; se forem diferentes, vire 90°. Não repita casas.
+
+**Símbolos e pistas:** Compare o círculo vazio ou cheio com o anterior; a casa contornada marca a ponta da rota.
+
+**Controles:** A casa contornada é a ponta. Compare seu círculo com o anterior antes de escolher uma direção. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+
+**Primeira abordagem:** Compare os dois últimos círculos, não o próximo. Iguais: siga reto; diferentes: vire em ângulo reto.
+
+**Erro comum:** Círculos iguais obrigam a continuar no mesmo sentido, não retornar pelo mesmo eixo.
+
+**Estratégia avançada:** Numa curva, siga mentalmente cada ramo pelas retas obrigatórias até outra escolha ou um beco sem saída.
+
+**Progressão:** Caminhos mais longos fazem uma curva inicial afetar uma saída distante depois de várias retas obrigatórias.
+
+[![Diagrama independente de prática: Reverse](docs/edition/18-reverse/practice.png)](docs/edition/18-reverse/practice.png)
+
+<a href="docs/galeria/jogos/18-desktop-light.webp"><img src="docs/galeria/jogos/18-desktop-light.webp" width="225" alt="Reverse · Capturas reais"></a>
+<a href="docs/galeria/jogos/18-mobile-dark.webp"><img src="docs/galeria/jogos/18-mobile-dark.webp" width="225" alt="Reverse · Capturas reais"></a>
+
+**Dez posições da campanha**
+
+| # | Tamanho | curvas da rota | |
+|---|---|---:|---|
+| 01 | 3 × 3 | 1 | Referência |
+| 02 | 4 × 4 | 3 | Tabuleiro semeado |
+| 03 | 4 × 4 | 5 | Referência |
+| 04 | 5 × 5 | 6 | Tabuleiro semeado |
+| 05 | 5 × 5 | 9 | Referência |
+| 06 | 6 × 6 | 10 | Tabuleiro semeado |
+| 07 | 6 × 6 | 10 | Referência |
+| 08 | 6 × 6 | 12 | Tabuleiro semeado |
+| 09 | 7 × 7 | 12 | Referência |
+| 10 | 8 × 8 | 14 | Tabuleiro semeado |
+
+**Amostra com semente 2026**
+
+| # | Tamanho | curvas da rota | |
+|---|---|---:|---|
+| Fácil | 4 × 4 | 3 |  |
+| Médio | 5 × 5 | 5 |  |
+| Difícil | 7 × 7 | 7 |  |
+
+[Manual PDF](docs/edition/18-reverse/manual.pdf) · [README](docs/edition/18-reverse/README.md) · [Código](src/logic/trails.mjs)
+
+</details>
+
+<details>
+<summary>19 · Core</summary>
+
+**Padrões. Cruze a unicidade nas linhas com somas que ignoram valores repetidos.**
+
+**Regras e objetivo:** Use cada número de 1 até a largura da grade uma vez por linha e coluna. Cada círculo soma apenas os números que aparecem uma vez nas quatro casas ao redor.
+
+**Símbolos e pistas:** Números nas casas são entradas; números impressos são fixos; um círculo no cruzamento descreve as quatro casas vizinhas.
+
+**Controles:** Selecione uma casa e depois um número. Números iguais em diagonais se anulam; dois pares dão zero. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 **Primeira abordagem:** No bloco de quatro casas da pista, exclua as duas cópias de um número repetido. Ainda confira repetições nas linhas e colunas completas.
 
