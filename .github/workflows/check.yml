@@ -12,3 +12,5 @@ jobs:
           node-version: '22'
       - run: node docs/referencia/testes/campanha.cjs
       - run: node docs/referencia/testes/inflow.cjs
+      - run: node --test tests/logic.test.mjs
+      - run: node tools/build-campaign.mjs --check

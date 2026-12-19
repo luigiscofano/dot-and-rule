@@ -24,3 +24,15 @@ node docs/referencia/testes/inflow.cjs
 - [Reference verification](docs/README.md)
 
 </details>
+
+<details>
+<summary>Engineering progress</summary>
+
+The first independent engines cover Inflow, Tandem and Split Vote. Their candidate campaigns and seeded generators are tested in Node; difficulty and browser integration are not yet qualified.
+
+- [Evidence and reproduction](docs/engenharia/README.md)
+- [29-game delivery matrix](docs/engenharia/matriz.csv)
+- [Rule modules](src/logic/README.md)
+- [Tests](tests/README.md)
+
+</details>
