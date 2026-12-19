@@ -18,8 +18,8 @@ import {generateTrail} from '../src/logic/trails.mjs';
 
 const reference = JSON.parse(readFileSync(new URL('../docs/referencia/dados/fases.json', import.meta.url)));
 const configurations = [
-  ['01', generateMirror, [4211, 31726, 245106, 944211, 31657]],
-  ['02', generateBlackout, [9751, 41352, 870149, 701935, 16157]],
+  ['01', generateMirror, [10278608, 136623684, 23618368, 944211, 31657]],
+  ['02', generateBlackout, [82157945, 41352, 870149, 701935, 16157]],
   ['03', (...a) => generateDeduction('03',...a), [147,2952,43851,751935,91657]],
   ['04', generateRigid, [871, 3827, 19711, 427739, 778541]],
   ['05', (...a) => generateTrail('05',...a), [3761, 5795, 90081, 241115, 26713]],
@@ -27,7 +27,7 @@ const configurations = [
   ['07', (...a)=>generateCovers('07',...a), [1328, 4237, 51331, 178427, 862231]],
   ['08', (...a) => generateDeduction('08',...a), [731,4163,27659,855823,624037]],
   ['09', (...a) => generatePlacement('09',...a), [1337,8321,279431,660953,731137]],
-  ['10', (...a)=>generateRotation('10',...a), [875, 3127, 63315, 218277, 632809]],
+  ['10', (...a)=>generateRotation('10',...a), [1198683319, 389208276, 63315, 218277, 632809]],
   ['11', (...a) => generateTrail('11',...a), [5311, 42157, 90311, 199841, 888311]],
   ['12', (...a)=>generateRings('12',...a), [819, 7129, 55029, 238109, 871583]],
   ['13', (...a)=>generateCovers('13',...a), [1328, 4237, 51331, 178427, 862231]],
@@ -49,6 +49,12 @@ const configurations = [
   ['29', generateSplitVote, [3223, 72469, 109561, 169087, 884789]],
 ];
 const difficulty = ['easy', 'easy', 'medium', 'medium', 'hard'];
+// Faixas intermediárias sob medida apenas na campanha, sem alterar as sementes aleatórias existentes.
+const campaignOptions={
+  '01:8': {width:7,count:11},
+  '10:8': {width:6},
+};
+const revisedEntries=new Set(['01:2','01:4','01:6','01:8','02:2','10:2','10:4','10:8']);
 const result = configurations.map(([id, generate, seeds]) => ({
   id,
   levels: reference.find(game => game.id === id).levels.flatMap(({originalLevel, data: value}, i) => {
@@ -64,10 +70,12 @@ const result = configurations.map(([id, generate, seeds]) => ({
       : ['03','27'].includes(id) ? {...data,count:sol.length}
       : ['01','09','16','17','26','28'].includes(id) ? {...data, ...(g===undefined?{}:{g})} : data;
     const seed = seeds[i];
-    const generated = generate(seed, difficulty[i]);
+    const key=id+':'+originalLevel*2;
+    const options=campaignOptions[key];
+    const generated = generate(seed, difficulty[i], options);
     return [
       {number: originalLevel * 2 - 1, originalLevel, data: original},
-      {number: originalLevel * 2, seed, difficulty: difficulty[i], ...generated, data: generated.level},
+      {number: originalLevel * 2, seed, difficulty: difficulty[i], ...(revisedEntries.has(key)?{revision:2}:{}), ...(options?{options}:{}), ...generated, data: generated.level},
     ].map(({level, ...entry}) => entry);
   }),
 }));

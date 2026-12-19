@@ -95,3 +95,10 @@ export function signals(id,l){
     default: throw new Error('Jogo ausente: '+id);
   }
 }
+
+// Combina volume e interferência. Usar apenas dentro do mesmo jogo.
+export const perceptionScore={
+  '01':x=>x.comparisons+2*x.reflections+5*x.axisComplexity+x.occupiedRows,
+  '02':x=>x.comparisons+2*x.overlaps+x.inkEntries,
+  '10':x=>2*x.comparisons+x.inkEntries+x.inkSpread,
+};

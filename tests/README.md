@@ -54,3 +54,7 @@ celular emulado e testa o isolamento do save, retorno de foco e pausa.
 `difficulty-signals.test.mjs` garante que os perfis dos 290 tabuleiros
 sejam completos e numéricos. Veja a [metodologia de dificuldade](../docs/engenharia/dificuldade.md)
 para limites de interpretação.
+
+Os perfis combinados da primeira calibração verificam ordem, dez
+tabuleiros distintos, âncoras nas posições aprovadas e preservação
+das partidas que não passaram por revisão.

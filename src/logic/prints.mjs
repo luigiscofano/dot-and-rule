@@ -32,13 +32,14 @@ function printRandom(seed) {
   return seeded((x ^ (x >>> 16)) >>> 0);
 }
 
-export function generateMirror(seed,difficulty) {
+export function generateMirror(seed,difficulty,{width,count:fixedCount}={}) {
   const rank=difficultyIndex(difficulty), random=printRandom(seed);
-  const w=[4,6,8][rank], axes=[['v','h'],['v','h','d','a'],['d','a']][rank];
+  const w=width??[4,6,8][rank], axes=[['v','h'],['v','h','d','a'],['d','a']][rank];
   const axis=axes[random(axes.length)];
   // Escolhe cada órbita de reflexão uma vez, sem criar pistas sobre o eixo.
   const pairs=range(w*w).map(i=>[i,reflect(i,w,axis)]).filter(([a,b])=>a<b);
-  const count=[4,9,16][rank]+random(2);
+  const count=fixedCount??([4,9,16][rank]+random(2));
+  if(!Number.isInteger(count)||count<1||count>pairs.length) throw new RangeError('Invalid mirror mark count');
   const g=shuffle(pairs,random).slice(0,count).map(pair=>pair[random(2)]).sort((a,b)=>a-b);
   const level={w,axis,g};
   if (solveMirror(level).some(i=>g.includes(i))) throw new Error('Mirror has a colliding clue');

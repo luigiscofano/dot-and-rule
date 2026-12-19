@@ -105,8 +105,8 @@ export function rotationWon(id,l,board) {
   return unionInk(l.w,board.dots).join()===sorted(l.c).join()&&JSON.stringify(inkTotals(l.w,board.dots))===JSON.stringify(l.v);
 }
 
-export function generateRotation(id,seed,difficulty){
-  const r=difficultyIndex(difficulty), random=seeded(seed), w=(id==='10'?[3,5,7]:id==='14'?[3,4,5]:[4,5,6])[r], cells=range(w*w);
+export function generateRotation(id,seed,difficulty,{width}={}){
+  const r=difficultyIndex(difficulty), random=seeded(seed), w=width??(id==='10'?[3,5,7]:id==='14'?[3,4,5]:[4,5,6])[r], cells=range(w*w);
   for(let attempt=0;attempt<180;attempt++){
     let level;
     if(id==='10'){

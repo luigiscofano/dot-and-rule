@@ -117,3 +117,8 @@ calculadas a partir das pistas e dos totais publicados. Em Dial, uma corda
 separa os pontos livres em duas partes; cada parte precisa ter tamanho par.
 
 </details>
+
+Os geradores de reflexão e impressão aceitam configuração opcional
+para fases fixas intermediárias; chamadas com semente e faixa, usadas
+no modo aleatório, não mudam. Consulte os
+[sinais de dificuldade](../../docs/engenharia/dificuldade.md).

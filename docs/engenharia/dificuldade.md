@@ -85,3 +85,23 @@ provas de regra e estabilidade com o índice novo. A calibração também
 deve procurar sobreposição entre as faixas fácil/médio/difícil,
 comparando distribuições em vez de confiar em três tamanhos nominais.
 As 290 fases não são tratadas como campanha oficial neste relatório.
+
+## Primeira calibração: reflexão e impressão
+
+As cinco âncoras de Mirror Line, Blackout e Misprint continuam nas
+posições 1, 3, 5, 7 e 9. As demais usam semente fixa, e os dois
+tabuleiros intermediários sob medida não alteram o modo aleatório.
+
+| Jogo | Perfil combinado nas dez fases | Ajustes e foco pedagógico |
+|---|---|---|
+| Mirror Line | 25 · 27 · 28 · 30 · 48 · 59 · 69 · 83 · 90 · 107 | Fases 2, 4, 6 e 8: distribuição de marcas, passagem a eixos diagonais e mapa de dimensão intermediária. |
+| Blackout | 21 · 30 · 38 · 38 · 61 · 84 · 92 · 92 · 121 · 174 | Fase 2 menos densa, para praticar cancelamento; empates são novas configurações no mesmo patamar, não aumento artificial. |
+| Misprint | 46 · 88 · 99 · 104 · 170 · 254 · 271 · 366 · 383 · 481 | Fases 2, 4 e 8: mais separação entre busca visual simples, comparação concentrada e padrão mais espalhado. |
+
+Mirror Line combina casas a comparar, marcas refletidas, eixo diagonal e
+distribuição em linhas. Blackout soma volume de comparação, coincidências e
+marcas totais. Misprint soma comparação de quatro cópias, densidade e
+dispersão da tinta. São métricas editoriais, não tempos humanos. Ainda não
+há calibração oficial para os demais jogos. Rascunhos de prévias
+incompatíveis são descartados apenas para o tabuleiro revisado; âncoras,
+aleatórios e preferências mantêm o identificador anterior.
