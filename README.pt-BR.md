@@ -1,4 +1,4 @@
-**[Jogar no celular](https://dot-and-rule.luigiscofano.chatgpt.site)** · **[Jogar no computador](https://dot-and-rule.luigiscofano.chatgpt.site)**
+**[Jogar no celular](https://luigiscofano.github.io/dot-and-rule/)** · **[Jogar no computador](https://luigiscofano.github.io/dot-and-rule/)**
 
 Jogue no navegador, sem precisar entrar em uma conta. No iPhone, abra no Safari; para instalar, toque em Compartilhar → Adicionar à Tela de Início.
 
