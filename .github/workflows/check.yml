@@ -15,6 +15,8 @@ jobs:
       - run: node --test tests/*.test.mjs
       - run: node tools/build-campaign.mjs --check
       - run: node tools/build-tutorials.mjs --check
+      - run: node tools/campaign-audit.mjs > /tmp/campaign-audit.json
+      - run: node tools/generator-audit.mjs --seeds=3 > /tmp/generator-audit.md
       - run: node tools/build-offline.mjs --check
   browser:
     runs-on: ubuntu-24.04

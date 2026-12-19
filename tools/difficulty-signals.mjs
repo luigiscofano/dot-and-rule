@@ -1,0 +1,97 @@
+import {solveRigid} from '../src/logic/rigid-line.mjs';
+import {solveTrail} from '../src/logic/trails.mjs';
+import {flowChannels,solveInflow} from '../src/logic/inflow.mjs';
+import {solveDeduction} from '../src/logic/deductions.mjs';
+import {halfwayOptions,solveHalfway,solveStride,strideOptions} from '../src/logic/paired-routes.mjs';
+import {solvePlacement} from '../src/logic/placement.mjs';
+import {underpassTerms,rect} from '../src/logic/covers.mjs';
+import {rotate} from '../src/logic/rotation-prints.mjs';
+import {solveTandem,tandemDomains} from '../src/logic/tandem.mjs';
+import {solveSplitVote} from '../src/logic/split-vote.mjs';
+import {solveGrid,trackCells} from '../src/logic/pattern-grids.mjs';
+
+const entries=obj=>Object.keys(obj??{}).length;
+const tileArea=l=>l.w*(l.h??l.w);
+const sum=values=>values.reduce((a,b)=>a+b,0);
+const maximum=values=>Math.max(0,...values);
+const range=n=>Array.from({length:n},(_,i)=>i);
+const coordinateSpread=(positions,w)=>new Set(positions.map(i=>Math.floor(i/w))).size;
+const routeSignals=(id,l)=>{
+  const {solutions,nodes}=solveTrail(id,l,[],{limit:1});
+  const path=solutions[0]??[];
+  const moves=path.slice(1).map((i,j)=>i-path[j]);
+  return {steps:moves.length,turns:moves.slice(1).filter((m,i)=>m!==moves[i]).length,searchNodes:nodes};
+};
+const deduce=(id,l,open)=>{const {nodes,branches,deductions}=solveDeduction(id,l);return {open,deductions,branches,searchNodes:nodes};};
+const place=(id,l)=>{
+  const {nodes}=solvePlacement(id,l);
+  return {width:l.w,supplied:l.g?.length??0,searchNodes:nodes};
+};
+const latin=(id,l)=>{
+  const {nodes,deductions}=solveGrid(id,l);
+  return {open:l.w*l.w-entries(l.givens),clues:entries(l.c),deductions,searchNodes:nodes};
+};
+
+// Não é nota de dificuldade humana. O primeiro sinal é carga do problema;
+// os demais revelam dependências e escolhas que ele pode esconder.
+export function signals(id,l){
+  const n=tileArea(l);
+  switch(id){
+    case '01': return {comparisons:n,reflections:l.g.length,axisComplexity:['a','d'].includes(l.axis)?1:0,occupiedRows:coordinateSpread(l.g,l.w)};
+    case '02': return {comparisons:n,overlaps:l.v[0].filter(i=>l.v[1].includes(i)).length,inkEntries:sum(l.v.map(v=>v.length))};
+    case '03': return {grid:n,...deduce(id,l,n-entries(l.c)),hiddenDots:l.count};
+    case '04': return {columns:l.w,free:n-l.blocks.length,levelChanges:l.d.filter(Boolean).length,searchNodes:solveRigid(l).nodes};
+    case '05': return {...routeSignals(id,l),clues:entries(l.c)};
+    case '06': {
+      const graph=flowChannels(l), {links,nodes}=solveInflow(l);
+      const depth=i=>i===l.root?0:1+depth(links[i]);
+      return {open:n-1,branches:graph.filter(g=>g.length>=3).length,depth:maximum(range(n).map(depth)),searchNodes:nodes};
+    }
+    case '07': {
+      const use=range(n).map(()=>0);
+      for(const i of Object.keys(l.c)) for(const [c] of underpassTerms(l,+i)) use[c]++;
+      return {open:n-entries(l.c),overlappingConstraints:use.filter(v=>v>1).length,clues:entries(l.c)};
+    }
+    case '08': return deduce(id,l,l.w*(l.w+1)/2-entries(l.givens));
+    case '09': return {...place(id,l),missingClues:l.c.flat().filter(n=>n===null).length};
+    case '10': return {comparisons:l.w*l.w*4,inkEntries:sum(l.prints.map(p=>p.length)),inkSpread:sum(l.prints.map(p=>coordinateSpread(p,l.w)))};
+    case '11': return {...routeSignals(id,l),waypoints:l.stars.length};
+    case '12': return {missingClues:12-entries(l.c),nonzero:Object.values(l.c).filter(Boolean).length,overlappingTargets:Object.values(l.c).filter(n=>n>1).length};
+    case '13': return {pairs:n/2,clues:l.c.length,mixedClues:l.c.filter(c=>c[2]===1).length};
+    case '14': return {comparisons:l.w*l.w*4,missingClues:4*l.w-l.c.length,asymmetricMarks:sum(l.v.map(p=>p.filter(i=>!p.includes(rotate(i,l.w))).length))};
+    case '15': return {positions:l.c.length,overlapCandidates:l.c.filter(i=>l.c.includes(rotate(i,l.w))).length,comparisons:n};
+    case '16': return {...place(id,l),nonzero:l.c.filter(Boolean).length,distinctGaps:new Set(l.c).size};
+    case '17': return {...place(id,l),clues:entries(l.c),nonzero:Object.values(l.c).filter(Boolean).length};
+    case '18': return {...routeSignals(id,l),grid:n};
+    case '19': return latin(id,l);
+    case '20': return {pairs:l.w/2,pairChoices:sum(l.v.flatMap((a,i)=>l.v.slice(i+1).map(b=>+l.c.includes(a+b)))),repeatedTotals:l.c.length-new Set(l.c).size};
+    case '21': return latin(id,l);
+    case '22': {
+      const marks=[...l.solid,...l.hollow];
+      let candidates=0;
+      for(const a of l.solid) for(const b of l.hollow){
+        const box=rect(l.w,a,b);
+        if(marks.filter(i=>i%l.w>=box.x&&i%l.w<box.x+box.w&&Math.floor(i/l.w)>=box.y&&Math.floor(i/l.w)<box.y+box.h).length===2) candidates++;
+      }
+      return {rectangles:l.solid.length,candidates,grid:n};
+    }
+    case '23': return {steps:l.c.length,openingChoices:strideOptions(l,[l.start]).length,maxGap:maximum(l.c),searchNodes:solveStride(l).nodes};
+    case '24': return {pairs:l.solid.length,candidates:sum(l.solid.map(a=>halfwayOptions(l,a).length)),searchNodes:solveHalfway(l).nodes};
+    case '25': return deduce(id,l,n);
+    case '26': {
+      const touch=range(n).map(()=>0);
+      for(const d of l.g) for(const i of trackCells(l.w,d)) touch[i]++;
+      return {tracks:l.g.length,intersections:touch.filter(v=>v>1).length,peak:maximum(touch)};
+    }
+    case '27': return {grid:n,...deduce(id,l,n-entries(l.c)),directions:new Set(Object.values(l.c).map(c=>c[0])).size};
+    case '28': {
+      const domains=tandemDomains(l,[]);
+      return {undecided:domains.filter(d=>d.length>1).length,options:sum(domains.map(d=>d.length)),searchNodes:solveTandem(l,[],{limit:1}).nodes};
+    }
+    case '29': {
+      const {nodes,deductions}=solveSplitVote(l);
+      return {open:n-entries(l.givens),clues:entries(l.q),deductions,searchNodes:nodes};
+    }
+    default: throw new Error('Jogo ausente: '+id);
+  }
+}
