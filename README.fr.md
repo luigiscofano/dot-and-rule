@@ -1,6 +1,6 @@
 **[Jouer sur mobile](https://dot-and-rule.luigiscofano.chatgpt.site)** · **[Jouer sur ordinateur](https://dot-and-rule.luigiscofano.chatgpt.site)**
 
-Aperçu privé. Connectez-vous à ChatGPT avec le compte propriétaire. Sur iPhone, ouvrez Safari ; pour installer, touchez Partager → Sur l’écran d’accueil.
+Jouez dans le navigateur, sans compte. Sur iPhone, ouvrez Safari ; pour installer, touchez Partager → Sur l’écran d’accueil.
 
 <p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>
 
