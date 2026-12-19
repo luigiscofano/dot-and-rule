@@ -74,3 +74,15 @@ Cruzamentos são permitidos. Em Stride e Halfway, atingir um limite de busca
 não é tratado como prova de que uma jogada deixou o mapa sem solução.
 
 </details>
+
+<details>
+<summary>Beacon Run, Skip Turn e Reverse</summary>
+
+`trails.mjs` enumera continuidades de rotas a partir de pistas impressas,
+sem copiar a ordem das âncoras. Beacon Run conta início e chegada nas
+pistas. Skip Turn mantém a ocupação dos pontos intermediários de saltos,
+exige pousar nos dois losangos e começa com distância um. Em Reverse,
+círculos iguais exigem o mesmo sentido; diferentes exigem outro eixo.
+Uma busca interrompida não se transforma em prova de incompatibilidade.
+
+</details>

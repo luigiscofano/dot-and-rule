@@ -155,3 +155,8 @@ header + main > h1 { margin-top:16px; }
 .distance-track span { display:grid; place-items:center; min-width:22px; min-height:26px; padding:1px 3px; border:1px solid var(--fine); font:500 12px/1 var(--mono); }
 .distance-track [aria-current] { border-color:var(--red); color:var(--red); font-weight:700; }
 .distance-track .past { color:var(--fade); background:var(--wash); }
+
+.trail-board .fulfilled { background:var(--wash); text-decoration:underline; text-underline-offset:.2em; }
+.trail-board .path-option { background:var(--wash); }
+.trail-board .finish-cell { box-shadow:inset 0 0 0 1.5px var(--ink); }
+.trail-diamond { width:26%; aspect-ratio:1; background:currentColor; transform:rotate(45deg); }
