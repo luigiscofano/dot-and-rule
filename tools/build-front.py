@@ -20,10 +20,10 @@ UI=[
 # O mesmo jogo responde a toque, mouse e teclado; os dois atalhos abrem a mesma edição.
 PLAY_URL='https://dot-and-rule.luigiscofano.chatgpt.site'
 PLAY=[
-    ("Play on mobile", "Play on desktop", "Private game preview. Sign in to ChatGPT with the owner account.", "On iPhone, open in Safari; to install, tap Share → Add to Home Screen."),
-    ("Jogar no celular", "Jogar no computador", "Prévia privada. Entre no ChatGPT com a conta proprietária.", "No iPhone, abra no Safari; para instalar, toque em Compartilhar → Adicionar à Tela de Início."),
-    ("Jugar en el móvil", "Jugar en el ordenador", "Vista previa privada. Inicia sesión en ChatGPT con la cuenta propietaria.", "En iPhone, abre Safari; para instalar, pulsa Compartir → Añadir a pantalla de inicio."),
-    ("Jouer sur mobile", "Jouer sur ordinateur", "Aperçu privé. Connectez-vous à ChatGPT avec le compte propriétaire.", "Sur iPhone, ouvrez Safari ; pour installer, touchez Partager → Sur l’écran d’accueil."),
+    ("Play on mobile", "Play on desktop", "Play in your browser. No sign-in required.", "On iPhone, open in Safari; to install, tap Share → Add to Home Screen."),
+    ("Jogar no celular", "Jogar no computador", "Jogue no navegador, sem precisar entrar em uma conta.", "No iPhone, abra no Safari; para instalar, toque em Compartilhar → Adicionar à Tela de Início."),
+    ("Jugar en el móvil", "Jugar en el ordenador", "Juega en el navegador sin iniciar sesión.", "En iPhone, abre Safari; para instalar, pulsa Compartir → Añadir a pantalla de inicio."),
+    ("Jouer sur mobile", "Jouer sur ordinateur", "Jouez dans le navigateur, sans compte.", "Sur iPhone, ouvrez Safari ; pour installer, touchez Partager → Sur l’écran d’accueil."),
 ]
 DETAILS=[
  ['The approved reference contains 145 boards. The current application connects 29 rule engines to ten campaign boards per game and three seeded random settings. A campaign board can be playable and still be a difficulty candidate.', 'Save data stays in the browser. From localhost or HTTPS, use the browser installation command where available; in iOS Safari use Share → Add to Home Screen. The first complete visit is required before offline use.', 'English is the default; Brazilian Portuguese, Spanish and French are available. The wordmark and game names do not change. Light and dark themes use separate palettes. Navigation and labels do not depend on language or colour.'],
