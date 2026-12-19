@@ -10,5 +10,11 @@ The [acceptance matrix](referencia/dados/matriz.csv) is the supplied starting po
 
 ## Development
 
-The independent application currently links twenty-one games. CPU-side validation, hardware/browser limits and pending delivery criteria are separated in the engineering notes.
+The independent application contains 29 games, 290 stable campaign levels and 87 calibrated game/difficulty combinations. The current matrix links the evidence; the engineering notes preserve earlier milestones as historical records.
 [Board validation, generator report and regression coverage](engenharia/README.md) · [Current 29-game acceptance matrix](engenharia/matriz.csv).
+
+## Edição completa
+
+- [29 fichas, manuais e seis volumes editoriais](edition/README.md)
+- [Galeria de capturas reais](galeria/README.md)
+- [README histórico de implementação](engenharia/historico/README-etapas.md)

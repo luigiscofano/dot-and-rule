@@ -29,7 +29,7 @@ os motores deste repositório sem empacotar ou importar as funções de revelaç
 <details>
 <summary>Limites e evidência</summary>
 
-Os mapas ainda são candidatos à calibração. A redação da interface existe nos quatro idiomas; há tutoriais por jogo e instalação offline, mas a documentação individual e a auditoria final ainda estão em andamento. Verifique teclado, toque, contraste e legibilidade antes de aprovar a interface como final.
+As dez fases por jogo passaram pela calibração automatizada, que não substitui testes com jogadores. A interface, as dicas e os 29 tutoriais estão presentes nos quatro idiomas. Consulte as [fichas e os manuais](../../docs/edition/README.md), a [matriz de aceitação](../../docs/engenharia/matriz.csv) e os [testes](../../tests/README.md) para distinguir verificações automatizadas de validação manual.
 
 </details>
 

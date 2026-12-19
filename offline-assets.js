@@ -1,6 +1,6 @@
 // Gerado por tools/build-offline.mjs.
 self.DOT_AND_RULE_ASSETS = {
-  "version": "3c107534187bc480",
+  "version": "c00726ef2b9575b1",
   "entries": [
     "./",
     "./assets/icon-180.png",
@@ -8,6 +8,7 @@ self.DOT_AND_RULE_ASSETS = {
     "./assets/icon-512.png",
     "./assets/icon-maskable-512.png",
     "./assets/icon.svg",
+    "./assets/wordmark.svg",
     "./index.html",
     "./manifest.webmanifest",
     "./src/app/boards.mjs",
