@@ -128,3 +128,7 @@ pode receber dimensões e comprimento de rota explícitos. Essas opções não
 participam de nova partida aleatória; tanto campanhas quanto aleatórios
 passam pela mesma prova de solução única. Veja a
 [calibração das rotas](../../docs/engenharia/dificuldade.md#segunda-calibração-beacon-run-skip-turn-e-reverse).
+
+`route-hints.mjs` conecta opções locais e provas de exclusão limitadas às
+mensagens de Beacon Run, Skip Turn, Reverse, Stride e Halfway. Consulte
+[como as dicas usam o estado](../../docs/engenharia/dicas.md).

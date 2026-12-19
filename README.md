@@ -77,3 +77,7 @@ solvability and generation from the ongoing difficulty review.
 Combined progression has been checked for **Mirror Line, Blackout, Misprint,
 Beacon Run, Skip Turn and Reverse** without moving the approved reference
 boards. The other campaigns and the random difficulty bands are still under review.
+
+The [reasoning hints](docs/engenharia/dicas.md) for Beacon Run, Skip Turn,
+Reverse, Stride and Halfway now use current moves to check for blocked
+continuations, without marking or entering an answer.
