@@ -10,12 +10,14 @@ import {technique,tutorialCopy} from './tutorial-copy.mjs';
 import {tutorials} from './tutorial-data.mjs';
 import {makeTutorialFrames} from './tutorial-frames.mjs';
 import {openTutorial} from './tutorial-dialog.mjs';
+import {boardKeydown,focusAfterAction} from './keyboard.mjs';
 
 const storage = { getItem: k => window.localStorage.getItem(k), setItem: (k,v) => window.localStorage.setItem(k,v) };
 const save = readSave(storage);
 const root = document.querySelector('#app');
 const t = k => (copy[k]??tutorialCopy[k])?.[languages.indexOf(save.lang)] ?? '';
 const panel=document.querySelector('#install-panel');
+const liveStatus=document.querySelector('#game-announcement');
 const appInstall=installation(renderInstall);
 function renderInstall(state=appInstall.state){
   if(!panel) return;
@@ -84,7 +86,10 @@ function render() {
   const randomForm = !randomOpen ? '' : `<div class="random"><label for="difficulty">${t('difficulty')}</label><select id="difficulty">${difficulties.map(d=>`<option value="${d}" ${d===randomDifficulty?'selected':''}>${t(d)}</option>`).join('')}</select>${action('generate',t('generate'))}</div>`;
   const intro = `<section class="intro"><div class="eyebrow">${game.id} / 29 · ${random ? `${t(value)} · ${t('seed')} ${seed}` : t('level')+' '+value}</div>${levels}<div class="title"><h1 tabindex="-1">${game.title}</h1><div>${action('prev','←',{label:t('previous')})}${action('next','→',{label:t('next')})}</div></div><p>${t('rule-'+id())}</p><div class="modes">${action('tutorial',t('tutorial'),{attrs:'aria-haspopup="dialog"'})}${action('random',t('random'),{attrs:`aria-expanded="${randomOpen}"`})}${random?action('campaign',t('campaign')):''}</div>${randomForm}</section>`;
   const [notice,detail] = message ?? (done ? ['verified','success'] : ['turn','guide-'+id()]);
-  const note = `<aside class="notice ${notice==='review'?'warning':''}" role="status"><b>${t(notice)}</b>${t(detail)}</aside>`;
+  const note = `<aside class="notice ${notice==='review'?'warning':''}"><b>${t(notice)}</b>${t(detail)}</aside>`;
+  const announcement=notice==='turn'?'':t(notice)+': '+t(detail);
+  // Mantenha a região viva fora da área re-renderizada para que sua alteração seja anunciável.
+  if(liveStatus.textContent!==announcement) liveStatus.textContent=announcement;
   const primary = done ? random ? ['again','randomAgain'] : Number(value)===10 ? ['next','next'] : ['advance','nextLevel'] : ['hint','hint'];
   const controls = `<footer><div class="actions">${action('undo','↶ '+t('undo'),{off:!s.undo.length && s.selected===null})}${['04','05','06','11','18','19','21','23','24','26'].includes(id())?action('redo','↷ '+t('redo'),{off:!s.redo.length}):''}${action('restart',t('restart'))}</div>${action(primary[0],t(primary[1]),{className:'primary'})}</footer>`;
   root.innerHTML = mast+tabs+`<main><div class="layout">${intro}<div class="field" role="group" aria-label="${game.title}">${renderBoard(id(),level,s,t,done)}</div>${note}</div>${controls}${!stored?`<p role="status">${t('saveError')}</p>`:''}</main>`;
@@ -147,15 +152,11 @@ root.addEventListener('click',event=>{
   }
   render();
   if (event.detail===0) {
-    const destination = ['07','19','21'].includes(game)&&/^c\d+$/.test(a)&&s.selected!==null
-      ? root.querySelector('.tools button:not(:disabled)')
-      : ['07','19','21'].includes(game)&&a.startsWith('tool-')&&priorSelection!==null
-      ? root.querySelector(`[data-action="c${priorSelection}"]:not(:disabled)`)
-      : a==='menu' && menu ? root.querySelector('.catalog button') :
-      [...root.querySelectorAll('button[data-action]:not(:disabled)')].find(b=>b.dataset.action===a);
-    (destination ?? root.querySelector('h1'))?.focus({preventScroll:true});
+    const destination=focusAfterAction(root,{action:a,game,session:s,priorSelection,menu});
+    (destination??root.querySelector('h1'))?.focus();
   }
 });
+root.addEventListener('keydown',event=>boardKeydown(event,root));
 root.addEventListener('change',e=>{
   if (e.target.id==='language' && languages.includes(e.target.value)) {
     save.lang=e.target.value;

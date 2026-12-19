@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright';
+import { chromium, firefox, webkit } from 'playwright';
 
-const browser = await chromium.launch({ headless:true });
+const browserName=process.env.DAR_BROWSER??'chromium';
+const engine={chromium,firefox,webkit}[browserName];
+if(!engine) throw new Error('Navegador não disponível: '+browserName);
+const browser = await engine.launch({ headless:true });
 try {
   for (const [width,height,touch] of [[320,640,true],[390,844,true],[844,390,true],[1440,900,false]]) {
-    const context = await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch});
+    const context = await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch&&browserName!=='firefox'});
     const page = await context.newPage();
     await page.addInitScript(()=>window.__errors=[]);
     const errors=[];
