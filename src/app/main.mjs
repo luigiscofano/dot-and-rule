@@ -14,7 +14,7 @@ import {tutorials} from './tutorial-data.mjs';
 import {makeTutorialFrames} from './tutorial-frames.mjs';
 import {openTutorial} from './tutorial-dialog.mjs';
 import {boardKeydown,focusAfterAction} from './keyboard.mjs';
-import {entranceCopy,gameFromHash,gameMenu,showOpening,wordmark} from './entrance.mjs';
+import {catalogNumbers,entranceCopy,gameFromHash,gameMenu,showOpening,themeIcon,wordmark} from './entrance.mjs';
 
 const storage = { getItem: k => window.localStorage.getItem(k), setItem: (k,v) => window.localStorage.setItem(k,v) };
 const save = readSave(storage);
@@ -39,6 +39,7 @@ panel?.addEventListener('click',event=>{
   else if(action==='update') appInstall.update();
 });
 const groups = ['position','lines','patterns'];
+const numbers = catalogNumbers(groups,games);
 let menu = true, menuFilter = 'all', randomOpen = false, randomDifficulty = difficulties[0], message = null;
 let loadedKey, level, generation, rejectedCycle, armedShape, victoryFrame;
 function clearPendingMove(){rejectedCycle=null;armedShape=undefined;}
@@ -145,12 +146,12 @@ function render() {
   syncTheme(save.theme);
   const picker = `<label class="picker"><span aria-hidden="true">${['EN','PT','ES','FR'][languages.indexOf(save.lang)]} ﹀</span><select aria-label="${t('language')}" id="language">${['English','Português (Brasil)','Español','Français'].map((x,i)=>`<option value="${languages[i]}"${save.lang === languages[i] ? ' selected' : ''}>${x}</option>`).join('')}</select></label>`;
   const menuButton=menu?'':action('menu','Menu',{className:'menu-back'});
-  const mast = `<header>${wordmark()}<div class="utilities">${menuButton}${picker}${action('theme',(save.theme==='dark'||(save.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))?'☀':'☾',{label:t('theme')})}</div></header>`;
+  const mast = `<header>${wordmark()}<div class="utilities">${menuButton}${picker}${action('theme',themeIcon('sun')+themeIcon('moon'),{label:t('theme'),className:'theme-toggle'})}</div></header>`;
   if(menu){
     victoryFrame=null;
     liveStatus.textContent='';
     const stored=writeSave(storage,save);
-    root.innerHTML=mast+gameMenu({groups,filter:menuFilter,games,t,action,
+    root.innerHTML=mast+gameMenu({groups,filter:menuFilter,games,numbers,t,action,
       completed:id=>Array.from({length:10},(_,i)=>save.completed[campaignKey(id,i+1)]).filter(Boolean).length})+
       (!stored?`<p role="status">${t('saveError')}</p>`:'');
     return;
@@ -174,7 +175,7 @@ function render() {
     });
   }).join('')}</div>${action('random',t('random'),{className:'random-toggle',attrs:`aria-expanded="${randomOpen}" aria-controls="random-setup"`})}</div>`;
   const randomForm = `<div id="random-setup" class="random" ${randomOpen?'':'hidden'}>${randomOpen?`<label for="difficulty">${t('difficulty')}</label><select id="difficulty">${difficulties.map(d=>`<option value="${d}" ${d===randomDifficulty?'selected':''}>${t(d)}</option>`).join('')}</select>${action('generate',t('generate'),{off:!!generation})}`:''}</div>`;
-  const intro = `<section class="intro"><div class="eyebrow">${game.id} / 29 · ${random ? `${t(value)} · ${t('seed')} ${seed}` : t('level')+' '+value}</div><h1 tabindex="-1">${game.title}</h1><p>${t('rule-'+id())}</p>${levels}${randomForm}<div class="modes">${action('tutorial',t('tutorial'),{attrs:'aria-haspopup="dialog"'})}${action('assist',t('assisted'),{attrs:`aria-pressed="${save.assisted}"`})}${random?action('campaign',t('campaign')):''}</div></section>`;
+  const intro = `<section class="intro"><div class="eyebrow">${numbers.get(game.id)} / ${games.length} · ${random ? `${t(value)} · ${t('seed')} ${seed}` : t('level')+' '+value}</div><h1 tabindex="-1">${game.title}</h1><p>${t('rule-'+id())}</p>${levels}${randomForm}<div class="modes">${action('tutorial',t('tutorial'),{attrs:'aria-haspopup="dialog"'})}${action('assist',t('assisted'),{attrs:`aria-pressed="${save.assisted}"`})}${random?action('campaign',t('campaign')):''}</div></section>`;
   const [notice,detail] = (generation?['randomWorking','randomBandSearch']:message) ?? (done ? ['levelComplete','success'] : ['turn','guide-'+id()]);
   const note = `<aside class="notice ${notice==='review'?'warning':''}"><b>${t(notice)}</b>${t(detail)}</aside>`;
   const announcement=notice==='turn'?'':t(notice)+': '+t(detail);

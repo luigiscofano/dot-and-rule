@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {entranceCopy,gameFromHash,gameMenu,wordmark} from '../src/app/entrance.mjs';
+import {catalogNumbers,entranceCopy,gameFromHash,gameMenu,themeIcon,wordmark} from '../src/app/entrance.mjs';
 import {games} from '../src/app/session.mjs';
 
 test('menu é a rota padrão e só aceita rotas de jogos do catálogo',()=>{
@@ -9,13 +9,25 @@ test('menu é a rota padrão e só aceita rotas de jogos do catálogo',()=>{
 });
 test('catálogo filtra por estilo sem abrir uma partida ou apagar opções',()=>{
   const groups=['position','lines','patterns'];
+  const numbers=catalogNumbers(groups,games);
+  assert.deepEqual([...numbers.values()],Array.from({length:23},(_,i)=>String(i+1).padStart(2,'0')));
   for(const filter of ['all',...groups]){
-    const html=gameMenu({groups,filter,games,t:k=>k,action:(id,label)=>`<button id="${id}">${label}</button>`,completed:()=>0});
+    const html=gameMenu({groups,filter,games,numbers,t:k=>k,action:(id,label)=>`<button id="${id}">${label}</button>`,completed:()=>0});
     assert.equal((html.match(/id="g\d+"/g)??[]).length, games.filter(g=>filter==='all'||g.group===filter).length);
     assert.equal((html.match(/id="style-/g)??[]).length,4);
+    for(const game of games.filter(g=>filter==='all'||g.group===filter)){
+      assert.ok(html.includes(`id="g${game.id}"><small class="catalog-index" aria-hidden="true">${numbers.get(game.id)}</small>`));
+    }
   }
 });
 test('textos de entrada são completos nos quatro idiomas e a marca é invariável',()=>{
-  for(let lang=0;lang<4;lang++) for(const key of ['menu','styles','all','byline','progress','heading']) assert.ok(entranceCopy(key,lang));
+  for(let lang=0;lang<4;lang++) for(const key of ['styles','all','gameCount','progress','heading']) assert.ok(entranceCopy(key,lang));
   assert.ok(wordmark().includes('aria-label="Dot and Rule."'));
+});
+
+test('sol e lua são vetores decorativos de traço monocromático',()=>{
+  for(const kind of ['sun','moon']){
+    assert.match(themeIcon(kind),new RegExp('^<svg class="theme-icon theme-icon--'+kind+'"'));
+    assert.match(themeIcon(kind),/aria-hidden="true".*stroke="currentColor"/);
+  }
 });
