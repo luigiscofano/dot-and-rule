@@ -60,7 +60,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 
 **Símbolos y pistas:** Eje rojo: espejo; puntos oscuros: fuente impresa; puntos nuevos: reflejo.
 
-**Controles:** Toca una casilla para marcarla. El punto impreso y su reflejo deben estar a la misma distancia del eje. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+**Controles:** Toca varias veces: marca → × (nota) → vacío. Toca una casilla para marcarla. El punto impreso y su reflejo deben estar a la misma distancia del eje. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 **Primer enfoque:** Traza una perpendicular al eje. Cuenta la misma distancia al otro lado; no gires el patrón.
 
@@ -111,7 +111,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 
 **Símbolos y pistas:** Láminas superiores: entradas; lámina inferior: casillas donde difieren.
 
-**Controles:** Compara las impresiones fila por fila y toca las casillas que difieren en la cuadrícula inferior. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+**Controles:** Toca varias veces: marca → × (nota) → vacío. Compara las impresiones fila por fila y toca las casillas que difieren en la cuadrícula inferior. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 **Primer enfoque:** Compara la misma posición en ambas hojas. La tinta en las dos se anula; solo una diferencia deja marca.
 
@@ -162,7 +162,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 
 **Símbolos y pistas:** Números: distancias al punto más cercano; cruces: casillas imposibles; contador: puntos hallados.
 
-**Controles:** Toca para poner o quitar un punto. Las cruces marcan casillas demasiado cerca de una pista. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+**Controles:** Toca varias veces: marca → × (nota) → vacío. Un punto no puede estar más cerca de una pista que la distancia indicada. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 **Primer enfoque:** Cuenta la distancia por filas y columnas, no en diagonal. Compara las posiciones posibles más cercanas a cada pista numérica.
 
@@ -213,7 +213,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 
 **Símbolos y pistas:** Arriba: diferencias absolutas de altura; izquierda: totales por fila; rayas: casillas prohibidas.
 
-**Controles:** Empieza por las columnas con menos casillas libres. Los puntos de columnas vecinas se unen automáticamente. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+**Controles:** Toca varias veces: marca → × (nota) → vacío. Empieza por las columnas con menos casillas libres. Los puntos de columnas vecinas se unen automáticamente. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 **Primer enfoque:** Un desnivel de cero deja ambos puntos en la misma fila. Si no es cero, considera subir o bajar antes de marcar.
 
@@ -468,7 +468,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 
 **Símbolos y pistas:** Números a la izquierda: diferencia de columnas entre filas; arriba: diferencia de filas entre columnas; los puntos fijos cuentan.
 
-**Controles:** Toca para marcar o quitar un punto. Los puntos fijos cuentan; compara las diferencias indicadas en ambos ejes. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+**Controles:** Toca varias veces: marca → × (nota) → vacío. Los puntos fijos cuentan; compara las diferencias indicadas en ambos ejes. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 **Primer enfoque:** Aplica por separado las restricciones de filas y columnas. Una casilla válida en su fila puede contradecir su columna.
 
@@ -519,7 +519,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 
 **Símbolos y pistas:** Cuatro impresiones giradas; las etiquetas de rotación distinguen las copias; el contorno marca un error.
 
-**Controles:** Alinea las copias o amplía una. Toca el punto sobrante o la casilla vacía. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+**Controles:** Toca varias veces: marca → × (nota) → vacío. Alinea las copias o amplía una. Toca el punto sobrante o la casilla vacía. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 **Primer enfoque:** Alinea las cuatro impresiones antes de comparar posiciones. Distingue el motivo común de una marca aislada de una impresión.
 
@@ -621,7 +621,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 
 **Símbolos y pistas:** Las posiciones encendidas emiten pulsos; las fracciones indican los recibidos respecto a la meta. Las posiciones sin número no tienen meta impresa.
 
-**Controles:** Toca para activar o desactivar una posición. La fracción muestra los pulsos recibidos respecto al objetivo. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+**Controles:** Toca varias veces: marca → × (nota) → vacío. Elige hasta cuatro emisores. La fracción muestra los pulsos recibidos respecto al objetivo. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 **Primer enfoque:** Un objetivo cero descarta todo interruptor que le envíe un pulso. Cuenta las señales recibidas, no los interruptores vecinos.
 
@@ -774,7 +774,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 
 **Símbolos y pistas:** Los círculos vacíos de la impresión requieren tinta, los puntos llenos ya se cubrieron y los totales pertenecen al original.
 
-**Controles:** Toca la cuadrícula original; ambas marcas aparecen en la impresión. Un círculo vacío aún necesita tinta. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+**Controles:** Toca varias veces: marca → × (nota) → vacío. Toca la cuadrícula original; ambas marcas aparecen en la impresión. Un círculo vacío aún necesita tinta. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 **Primer enfoque:** Una marca imprime en su posición y en su copia rotada. Dos impresiones pueden superponerse sin borrar la tinta.
 
@@ -825,7 +825,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 
 **Símbolos y pistas:** Eje rojo: pliegue; número de fila: separación tras plegar; anillo doble en la proyección: puntos superpuestos.
 
-**Controles:** El tablero pequeño refleja las dos mitades mientras juegas. Un anillo doble indica que dos puntos coinciden. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+**Controles:** Toca varias veces: marca → × (nota) → vacío. El tablero pequeño refleja las dos mitades mientras juegas. Un anillo doble indica que dos puntos coinciden. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 **Primer enfoque:** Compara las posiciones correspondientes al doblar. Mide la distancia después de doblar, no con el tablero abierto.
 
@@ -876,7 +876,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 
 **Símbolos y pistas:** Las casillas numeradas son pistas y no admiten puntos; las vacías son jugables.
 
-**Controles:** Una pista no puede contener un punto, pero otras pistas sí cuentan como casillas intermedias. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+**Controles:** Toca varias veces: marca → × (nota) → vacío. Una pista no puede contener un punto, pero otras pistas sí cuentan como casillas intermedias. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 **Primer enfoque:** Identifica el alcance de cada pista antes de contar. Un cero puede descartar varias casillas a la vez.
 
@@ -1386,7 +1386,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 
 **Símbolos y pistas:** Las flechas marcan la dirección y sus números cuentan los puntos del rayo; una pista subrayada ya tiene la cantidad pedida.
 
-**Controles:** Toca para poner o quitar puntos. Una pista subrayada ya ve tantos puntos como indica. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+**Controles:** Toca varias veces: marca → × (nota) → vacío. Una pista subrayada ya ve tantos puntos como indica. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 **Primer enfoque:** Sigue cada rayo en la dirección de la flecha. Sigue hasta el borde: las otras pistas no bloquean el rayo.
 

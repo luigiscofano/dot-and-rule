@@ -1,12 +1,15 @@
-import {chooseCell,chooseShape,setTandemMark} from './session.mjs';
+import {chooseCell,chooseShape,setDotMark} from './session.mjs';
 
 const binary=[0,1];
+// O X representa uma casa descartada apenas onde se pode deixar a posição sem peça.
+const optionalDots = new Set(['01','02','03','04','09','12','15','16','17','27','28']);
+export const usesExclusionMark=id=>optionalDots.has(id);
 const options={'07':binary,'08':[0,1,2],'19':null,'21':binary,'25':binary,'28':binary,'29':binary};
-export const usesCellCycle=id=>Object.hasOwn(options,id);
-const values=(id,level)=>options[id]??Array.from({length:level.w},(_,i)=>i+1);
+export const usesCellCycle=id=>usesExclusionMark(id)||Object.hasOwn(options,id);
+const values=(id,level)=>usesExclusionMark(id)?binary:options[id]??Array.from({length:level.w},(_,i)=>i+1);
 
 export function cellMark(id,s,i){
-  if(id==='28') return s.board.dots.includes(i)?0:s.board.notes.includes(i)?1:null;
+  if(usesExclusionMark(id)) return s.board.dots.includes(i)?0:s.board.notes.includes(i)?1:null;
   return s.board.shapes[i]??null;
 }
 
@@ -21,7 +24,7 @@ export function nextCellMark(id,level,s,i,lastAttempt){
 export function setCellMark(id,level,s,i,mark){
   if(!usesCellCycle(id)||!Number.isInteger(i)||i<0||i>=level.w*(level.h??level.w)||
     (mark!==null&&!values(id,level).includes(mark))) return null;
-  if(id==='28') return setTandemMark(level,s,i,mark);
+  if(usesExclusionMark(id)) return setDotMark(id,level,s,i,mark);
   const previous=s.selected;
   s.selected=null;
   chooseCell(id,level,s,i,{free:true});

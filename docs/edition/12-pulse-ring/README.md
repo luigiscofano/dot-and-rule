@@ -11,7 +11,7 @@
 Activate four positions. Each sends a pulse to the next two clockwise and the opposite position. Match the targets.
 
 ### Controls
-Tap to turn a position on or off. The fraction shows received pulses over the target. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+Tap repeatedly: mark → × (note) → empty. Choose up to four emitters. The fraction shows received pulses over the target. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 ### First approach
 A zero target rules out every switch that would send it a pulse. Count incoming signals, not switches next to the target.
@@ -74,7 +74,7 @@ A fixed seed makes the example reproducible. Difficulty is selected by the engin
 Ative quatro posições. Cada uma envia um pulso às duas seguintes no sentido horário e à posição oposta. Alcance as metas.
 
 ### Controles
-Toque para ativar ou desativar uma posição. A fração mostra os pulsos recebidos sobre a meta. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+Toque na mesma casa para alternar: marca → × (anotação) → vazio. Escolha até quatro emissores. A fração mostra os pulsos recebidos sobre a meta. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 ### Primeira abordagem
 Uma meta zero elimina todos os interruptores que enviariam pulso a ela. Conte os sinais recebidos, não os interruptores vizinhos.
@@ -137,7 +137,7 @@ Uma semente fixa torna a amostra reproduzível. O motor seleciona a faixa; a mé
 Activa cuatro posiciones. Cada una envía un pulso a las dos siguientes en sentido horario y a la opuesta. Alcanza las metas.
 
 ### Controles
-Toca para activar o desactivar una posición. La fracción muestra los pulsos recibidos respecto al objetivo. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+Toca varias veces: marca → × (nota) → vacío. Elige hasta cuatro emisores. La fracción muestra los pulsos recibidos respecto al objetivo. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 ### Primer enfoque
 Un objetivo cero descarta todo interruptor que le envíe un pulso. Cuenta las señales recibidas, no los interruptores vecinos.
@@ -200,7 +200,7 @@ Una semilla fija hace reproducible la muestra. El motor elige la franja; el indi
 Activez quatre positions. Chacune envoie une impulsion aux deux suivantes dans le sens horaire et à l’opposée. Atteignez les cibles.
 
 ### Commandes
-Touchez une position pour l’activer ou la désactiver. La fraction indique les impulsions reçues sur le total visé. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+Touchez plusieurs fois : marque → × (note) → vide. Choisissez au plus quatre émetteurs. La fraction indique les impulsions reçues sur le total visé. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 ### Première approche
 Une cible à zéro exclut tout interrupteur qui lui enverrait une impulsion. Comptez les impulsions reçues, pas les interrupteurs voisins.

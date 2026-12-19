@@ -11,7 +11,7 @@
 Mark the cells that have a dot in exactly one of the two prints. Matching dots cancel out.
 
 ### Controls
-Compare the two prints one row at a time, then tap the cells that differ on the lower grid. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+Tap repeatedly: mark → × (note) → empty. Compare the two prints one row at a time, then tap the cells that differ on the lower grid. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 ### First approach
 Compare the same position on both sheets. Ink in both cancels; only a difference leaves a mark.
@@ -74,7 +74,7 @@ A fixed seed makes the example reproducible. Difficulty is selected by the engin
 Marque as casas com ponto em apenas uma das duas impressões. Pontos coincidentes se anulam.
 
 ### Controles
-Compare as impressões linha a linha e toque nas casas que diferem, na grade inferior. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+Toque na mesma casa para alternar: marca → × (anotação) → vazio. Compare as impressões linha a linha e toque nas casas que diferem, na grade inferior. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 ### Primeira abordagem
 Compare a mesma posição nas duas folhas. Tinta nas duas se anula; só uma diferença deixa marca.
@@ -137,7 +137,7 @@ Uma semente fixa torna a amostra reproduzível. O motor seleciona a faixa; a mé
 Marca las casillas con un punto en solo una de las dos impresiones. Los puntos que coinciden se anulan.
 
 ### Controles
-Compara las impresiones fila por fila y toca las casillas que difieren en la cuadrícula inferior. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+Toca varias veces: marca → × (nota) → vacío. Compara las impresiones fila por fila y toca las casillas que difieren en la cuadrícula inferior. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 ### Primer enfoque
 Compara la misma posición en ambas hojas. La tinta en las dos se anula; solo una diferencia deja marca.
@@ -200,7 +200,7 @@ Una semilla fija hace reproducible la muestra. El motor elige la franja; el indi
 Marquez les cases qui portent un point sur une seule des deux impressions. Deux points qui coïncident s’annulent.
 
 ### Commandes
-Comparez les impressions ligne par ligne, puis touchez les cases différentes sur la grille du bas. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+Touchez plusieurs fois : marque → × (note) → vide. Comparez les impressions ligne par ligne, puis touchez les cases différentes sur la grille du bas. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 ### Première approche
 Comparez la même position sur les deux feuilles. Deux marques s’annulent ; seule une différence laisse une trace.

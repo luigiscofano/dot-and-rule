@@ -11,7 +11,7 @@
 Place one dot per row and column in each half. Fold along the red line. The clue is the distance between the dots in that row after folding.
 
 ### Controls
-The smaller board reflects the two halves as you play. A double ring means two dots overlap. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+Tap repeatedly: mark → × (note) → empty. The smaller board reflects the two halves as you play. A double ring means two dots overlap. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 ### First approach
 Compare corresponding positions across the fold. Measure the gap after folding, not the distance across the unfolded board.
@@ -74,7 +74,7 @@ A fixed seed makes the example reproducible. Difficulty is selected by the engin
 Marque um ponto por linha e coluna em cada metade. Dobre no eixo vermelho. A pista é a distância entre os pontos daquela linha depois da dobra.
 
 ### Controles
-A grade menor mostra as metades refletidas conforme você joga. Um anel duplo significa que dois pontos se sobrepõem. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+Toque na mesma casa para alternar: marca → × (anotação) → vazio. A grade menor mostra as metades refletidas conforme você joga. Um anel duplo significa que dois pontos se sobrepõem. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 ### Primeira abordagem
 Compare as posições correspondentes ao dobrar. Meça a distância depois da dobra, não na grade aberta.
@@ -137,7 +137,7 @@ Uma semente fixa torna a amostra reproduzível. O motor seleciona a faixa; a mé
 Coloca un punto por fila y columna en cada mitad. Dobla por el eje rojo. Cada pista indica la distancia entre los puntos de su fila tras el pliegue.
 
 ### Controles
-El tablero pequeño refleja las dos mitades mientras juegas. Un anillo doble indica que dos puntos coinciden. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+Toca varias veces: marca → × (nota) → vacío. El tablero pequeño refleja las dos mitades mientras juegas. Un anillo doble indica que dos puntos coinciden. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 ### Primer enfoque
 Compara las posiciones correspondientes al doblar. Mide la distancia después de doblar, no con el tablero abierto.
@@ -200,7 +200,7 @@ Una semilla fija hace reproducible la muestra. El motor elige la franja; el indi
 Placez un point par ligne et par colonne dans chaque moitié. Pliez le long de l’axe rouge. L’indice donne la distance entre les points de la ligne après le pliage.
 
 ### Commandes
-La petite grille reflète les deux moitiés pendant la partie. Un double cercle indique que deux points se superposent. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+Touchez plusieurs fois : marque → × (note) → vide. La petite grille reflète les deux moitiés pendant la partie. Un double cercle indique que deux points se superposent. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 ### Première approche
 Comparez les positions correspondantes au pli. Mesurez l’écart après le pli, pas sur le plateau ouvert.

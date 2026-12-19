@@ -11,7 +11,7 @@
 Find the hidden dots. Each arrow counts dots in its direction up to the edge, even through other clues.
 
 ### Controls
-Tap to add or remove dots. An underlined clue already sees as many dots as it asks for. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+Tap repeatedly: mark → × (note) → empty. An underlined clue already sees as many dots as it asks for. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 ### First approach
 Trace each ray in the direction of its arrow. Follow it to the edge: other clues do not block the ray.
@@ -74,7 +74,7 @@ A fixed seed makes the example reproducible. Difficulty is selected by the engin
 Encontre os pontos ocultos. Cada seta conta os pontos na sua direção até a borda, mesmo através de outras pistas.
 
 ### Controles
-Toque para pôr ou retirar pontos. Uma pista sublinhada já enxerga o número de pontos que pede. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+Toque na mesma casa para alternar: marca → × (anotação) → vazio. Uma pista sublinhada já enxerga o número de pontos que pede. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 ### Primeira abordagem
 Siga cada raio na direção da seta. Siga até a borda: outras pistas não bloqueiam o raio.
@@ -137,7 +137,7 @@ Uma semente fixa torna a amostra reproduzível. O motor seleciona a faixa; a mé
 Encuentra los puntos ocultos. Cada flecha cuenta los puntos hasta el borde en su dirección, incluso a través de otras pistas.
 
 ### Controles
-Toca para poner o quitar puntos. Una pista subrayada ya ve tantos puntos como indica. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+Toca varias veces: marca → × (nota) → vacío. Una pista subrayada ya ve tantos puntos como indica. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 ### Primer enfoque
 Sigue cada rayo en la dirección de la flecha. Sigue hasta el borde: las otras pistas no bloquean el rayo.
@@ -200,7 +200,7 @@ Una semilla fija hace reproducible la muestra. El motor elige la franja; el indi
 Trouvez les points cachés. Chaque flèche compte les points jusqu’au bord dans sa direction, même au-delà des autres indices.
 
 ### Commandes
-Touchez pour ajouter ou retirer des points. Un indice souligné voit déjà le nombre de points demandé. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+Touchez plusieurs fois : marque → × (note) → vide. Un indice souligné voit déjà le nombre de points demandé. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 ### Première approche
 Suivez chaque rayon dans le sens de sa flèche. Allez jusqu’au bord : les autres indices ne bloquent pas le rayon.

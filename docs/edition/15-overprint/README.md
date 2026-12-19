@@ -11,7 +11,7 @@
 Recover the original using its totals. The print is the union of the original and its 90° clockwise copy.
 
 ### Controls
-Tap the original grid; both dots appear in the print. An empty circle still needs ink. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+Tap repeatedly: mark → × (note) → empty. Tap the original grid; both dots appear in the print. An empty circle still needs ink. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 ### First approach
 A mark prints at its own position and at its rotated copy. Two hits can overlap without erasing the ink.
@@ -74,7 +74,7 @@ A fixed seed makes the example reproducible. Difficulty is selected by the engin
 Recupere o original pelos totais. A impressão é a união do original com a cópia girada 90° à direita.
 
 ### Controles
-Toque na grade original; as duas marcas aparecem na impressão. Um círculo vazio ainda precisa de tinta. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+Toque na mesma casa para alternar: marca → × (anotação) → vazio. Toque na grade original; as duas marcas aparecem na impressão. Um círculo vazio ainda precisa de tinta. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 ### Primeira abordagem
 Uma marca imprime na própria posição e na cópia girada. Duas impressões podem coincidir sem apagar a tinta.
@@ -137,7 +137,7 @@ Uma semente fixa torna a amostra reproduzível. O motor seleciona a faixa; a mé
 Recupera el original con sus totales. La impresión es la unión del original y su copia girada 90° a la derecha.
 
 ### Controles
-Toca la cuadrícula original; ambas marcas aparecen en la impresión. Un círculo vacío aún necesita tinta. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+Toca varias veces: marca → × (nota) → vacío. Toca la cuadrícula original; ambas marcas aparecen en la impresión. Un círculo vacío aún necesita tinta. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 ### Primer enfoque
 Una marca imprime en su posición y en su copia rotada. Dos impresiones pueden superponerse sin borrar la tinta.
@@ -200,7 +200,7 @@ Una semilla fija hace reproducible la muestra. El motor elige la franja; el indi
 Retrouvez l’original à partir des totaux. L’impression réunit l’original et sa copie tournée de 90° vers la droite.
 
 ### Commandes
-Touchez la grille originale : les deux marques apparaissent dans l’impression. Un cercle vide reste à encrer. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+Touchez plusieurs fois : marque → × (note) → vide. Touchez la grille originale : les deux marques apparaissent dans l’impression. Un cercle vide reste à encrer. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 ### Première approche
 Une marque s’imprime à sa place et dans sa copie tournée. Deux marques superposées ne s’effacent pas.

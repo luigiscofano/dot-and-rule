@@ -60,7 +60,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 
 **Symbols and clues:** Red axis: mirror; dark dots: printed source; new dots: reflection.
 
-**Controls:** Tap a cell to mark it. The printed dot and its partner must be equally far from the axis. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+**Controls:** Tap repeatedly: mark → × (note) → empty. Tap a cell to mark it. The printed dot and its partner must be equally far from the axis. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 **First approach:** Trace a perpendicular to the axis. Count the same distance on the other side; do not rotate the pattern.
 
@@ -111,7 +111,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 
 **Symbols and clues:** Top sheets: inputs; lower sheet: positions where the prints differ.
 
-**Controls:** Compare the two prints one row at a time, then tap the cells that differ on the lower grid. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+**Controls:** Tap repeatedly: mark → × (note) → empty. Compare the two prints one row at a time, then tap the cells that differ on the lower grid. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 **First approach:** Compare the same position on both sheets. Ink in both cancels; only a difference leaves a mark.
 
@@ -162,7 +162,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 
 **Symbols and clues:** Numbers: nearest-dot distances; crosses: impossible cells; counter: dots found.
 
-**Controls:** Tap to mark or remove a dot. Crosses are cells too close to a clue. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+**Controls:** Tap repeatedly: mark → × (note) → empty. Dots cannot be closer to a clue than the distance it shows. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 **First approach:** Use distance along rows and columns, not diagonals. Compare the possible locations nearest to each numbered clue.
 
@@ -213,7 +213,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 
 **Symbols and clues:** Top: absolute height gaps; left: row quotas; stripes: blocked cells.
 
-**Controls:** Start with the columns with fewest free cells. Dots in adjoining columns are joined automatically. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+**Controls:** Tap repeatedly: mark → × (note) → empty. Start with the columns with fewest free cells. Dots in adjoining columns are joined automatically. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 **First approach:** A height difference of zero puts both dots on the same row. For nonzero differences, consider both directions before placing a dot.
 
@@ -468,7 +468,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 
 **Symbols and clues:** Left numbers: column gap across rows; top numbers: row gap across columns; fixed dots count.
 
-**Controls:** Tap to mark or remove a dot. Fixed dots count; compare the visible gaps across both axes. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+**Controls:** Tap repeatedly: mark → × (note) → empty. Fixed dots count; compare the visible gaps across both axes. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 **First approach:** Apply the row and column constraints independently. A spot that fits a row can still contradict its column.
 
@@ -519,7 +519,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 
 **Symbols and clues:** Four rotated prints; rotation labels identify the copies; contour marks an error.
 
-**Controls:** Align the prints or enlarge a copy. Tap the extra dot or its blank position. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+**Controls:** Tap repeatedly: mark → × (note) → empty. Align the prints or enlarge a copy. Tap the extra dot or its blank position. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 **First approach:** Align the four impressions before comparing positions. Prefer the common motif to an isolated mark made by one impression.
 
@@ -621,7 +621,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 
 **Symbols and clues:** Lit positions are active emitters; the fractions show pulses received over the target. Unlabelled positions have no printed target.
 
-**Controls:** Tap to turn a position on or off. The fraction shows received pulses over the target. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+**Controls:** Tap repeatedly: mark → × (note) → empty. Choose up to four emitters. The fraction shows received pulses over the target. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 **First approach:** A zero target rules out every switch that would send it a pulse. Count incoming signals, not switches next to the target.
 
@@ -774,7 +774,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 
 **Symbols and clues:** Hollow rings in the print need ink, filled print dots are met targets, and the rim counts apply to the original.
 
-**Controls:** Tap the original grid; both dots appear in the print. An empty circle still needs ink. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+**Controls:** Tap repeatedly: mark → × (note) → empty. Tap the original grid; both dots appear in the print. An empty circle still needs ink. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 **First approach:** A mark prints at its own position and at its rotated copy. Two hits can overlap without erasing the ink.
 
@@ -825,7 +825,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 
 **Symbols and clues:** Red axis: fold; row number: post-fold gap; double ring on the folded diagram: overlapping dots.
 
-**Controls:** The smaller board reflects the two halves as you play. A double ring means two dots overlap. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+**Controls:** Tap repeatedly: mark → × (note) → empty. The smaller board reflects the two halves as you play. A double ring means two dots overlap. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 **First approach:** Compare corresponding positions across the fold. Measure the gap after folding, not the distance across the unfolded board.
 
@@ -876,7 +876,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 
 **Symbols and clues:** Numbered cells are clues and cannot hold dots; the empty cells are playable.
 
-**Controls:** A clue cell cannot hold a dot, but another clue can count as a cell in a gap. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+**Controls:** Tap repeatedly: mark → × (note) → empty. A clue cell cannot hold a dot, but another clue can count as a cell in a gap. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 **First approach:** Find the scope of each clue before counting. A zero can rule out several spots at once.
 
@@ -1386,7 +1386,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 
 **Symbols and clues:** Arrows give direction and their numbers give the dot count on that ray; an underlined clue already has its count.
 
-**Controls:** Tap to add or remove dots. An underlined clue already sees as many dots as it asks for. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+**Controls:** Tap repeatedly: mark → × (note) → empty. An underlined clue already sees as many dots as it asks for. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 **First approach:** Trace each ray in the direction of its arrow. Follow it to the edge: other clues do not block the ray.
 
