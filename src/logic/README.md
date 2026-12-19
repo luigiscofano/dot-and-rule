@@ -107,3 +107,13 @@ Blocos de Seams acrescentam limites de contagem à busca; marcas de Perforate
 delimitam quais retângulos existem. Nenhum dos motores consulta um gabarito.
 
 </details>
+
+<details>
+<summary>Pulse Ring e Dial</summary>
+
+[rings.mjs](rings.mjs) contém a aritmética modular de pulsos e o teste de
+intercalação de extremidades para segmentos no círculo. As soluções são
+calculadas a partir das pistas e dos totais publicados. Em Dial, uma corda
+separa os pontos livres em duas partes; cada parte precisa ter tamanho par.
+
+</details>

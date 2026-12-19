@@ -159,3 +159,16 @@ e acrescenta 15 fases únicas. `node --test tests/covers.test.mjs`
 confere as fases, as jogadas, as contradições e 900 sementes.
 
 </details>
+
+<details>
+<summary>Pulse Ring e Dial: dedução circular</summary>
+
+Pulse Ring filtra as 495 escolhas de quatro emissores segundo os pulsos
+visíveis, com remoção de pistas preservando unicidade. Dial procura pares
+não cruzados dentro da lista de somas; a busca registra o número de vezes
+que cada soma ainda precisa aparecer. O gerador cria emparelhamentos
+não cruzados, atribui números e rejeita instâncias ambíguas. Dez âncoras
+preservadas e dez fases novas, com unicidade verificada por
+`node --test tests/rings.test.mjs`, além de 600 sementes.
+
+</details>

@@ -193,6 +193,22 @@ try {
       await press('l10');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
     }
+    for(const [id,name,moves] of [
+      ['12','Pulse Ring',['c0','c1','c5','c6']],
+      ['20','Dial',['c0','c1','c2','c3']],
+    ]) {
+      await press('menu');
+      await press('g'+id);
+      await page.getByRole('heading',{name,exact:true}).waitFor();
+      await press('hint');
+      assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
+      for(const move of moves) await press(move);
+      await el('advance').waitFor({state:'visible'});
+      await page.reload();
+      await el('advance').waitFor({state:'visible'});
+      await press('l10');
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
+    }
     assert.deepEqual(errors,[]);
     console.log(`Browser: ${width}×${height}, ${touch?'touch':'keyboard'}, all routes passed`);
     await context.close();

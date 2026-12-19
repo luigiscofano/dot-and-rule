@@ -38,3 +38,6 @@ empates entre cópias e o caso da casa central impressa uma única vez.
 `covers.test.mjs` verifica as cinco âncoras e cinco fases novas de cada
 jogo de cobertura, 900 sementes, desfazer/refazer, pares que cruzam a
 borda de pistas e retângulos válidos com apenas uma casa de largura.
+
+`rings.test.mjs` cobre as 20 fases circulares, 600 sementes, o giro modular
+dos pulsos, cruzamentos e multiplicidade de somas no motor de Dial.

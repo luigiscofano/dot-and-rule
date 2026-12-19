@@ -1,3 +1,4 @@
+import {ringIds, pulseTargets, pulses} from '../logic/rings.mjs';
 import {coverIds, rect, seamCount, underpassClue} from '../logic/covers.mjs';
 import {range} from '../logic/generate.mjs';
 import {inkTotals, rotate, tileCounts, unionInk} from '../logic/rotation-prints.mjs';
@@ -338,7 +339,35 @@ function coverBoard(id,l,s,t,done){
   return `<div class="board cover-board" style="--n:${w};--h:${h}">${cells}${overlay}</div>`+controls;
 }
 
+function circularBoard(id,l,s,t,done){
+  const pulse=id==='12', {dots,shapes}=s.board, pairs=Object.entries(shapes).map(([a,b])=>[+a,b]);
+  const position=i=>[50+41*Math.sin(i*2*Math.PI/l.w),50-41*Math.cos(i*2*Math.PI/l.w)];
+  const paths=pulse?dots.flatMap(i=>pulseTargets(i).map(j=>[i,j])):pairs;
+  const lines=paths.map(([a,b])=>{
+    const [x1,y1]=position(a),[x2,y2]=position(b);
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="ring-link ${pulse?'pulse-link':''}"/>`;
+  }).join('');
+  const matched=pairs.map(([a,b])=>l.v[a]+l.v[b]);
+  const display=pulse?`<div class="ring-count" aria-label="${t('ring-active')}">${dots.length}/4</div>`:'';
+  const pegs=range(l.w).map(i=>{
+    const [x,y]=position(i), value=pulse?i||12:l.v[i], target=pulse?l.c[i]:undefined;
+    const count=pulse&&target!==undefined?pulses(dots,i):null;
+    const met=count!==null&&count===target, used=!pulse&&pairs.some(p=>p.includes(i));
+    const active=pulse?dots.includes(i):i===s.selected;
+    const label=[t('ring-position')+' '+(pulse?value:i+1),...(!pulse?[String(value)]:[]),...(count===null?[]:[count+'/'+target]),...(used?[t('paired')]:[])].join(', ');
+    const inner=String(value)+(count===null?'':`<small>${count}/${target}</small>`);
+    return `<div class="ring-slot" style="left:${x}%;top:${y}%">${button('c'+i,label,inner,
+      {className:'ring-peg '+(met?'matching ':'')+(active?'selected ':'')+(used?'played':''),pressed:active,off:done||used})}</div>`;
+  }).join('');
+  const targets=pulse?'':`<div class="ring-targets" role="list" aria-label="${t('dial-goals')}">${l.c.map((n,i)=>{
+    const completed=l.c.slice(0,i+1).filter(k=>k===n).length<=matched.filter(k=>k===n).length;
+    return `<span role="listitem" aria-label="${n}${completed?', '+t('paired'):''}" class="${completed?'matching':''}">${n}</span>`;
+  }).join('')}</div>`;
+  return `<div class="game-ring">${lineLayer(100,100,lines)}${display}${pegs}</div>`+targets;
+}
+
 export function renderBoard(id, level, session, t, done) {
+  if(ringIds.includes(id)) return circularBoard(id,level,session,t,done);
   if(coverIds.includes(id)) return coverBoard(id,level,session,t,done);
   if(id==='10') return copiesBoard(level,session,t,done);
   if(id==='14') return quarterBoard(level,session,t,done);

@@ -1,3 +1,4 @@
+import {dialPair, generateRings, ringHint, ringIds, ringsWon} from '../logic/rings.mjs';
 import {chooseCoverPair, coverIds, coversHint, coversWon, generateCovers, underpassClue} from '../logic/covers.mjs';
 import {generateRotation, rotate, rotationHint, rotationIds, rotationWon, unionInk} from '../logic/rotation-prints.mjs';
 import { campaign } from './campaign.mjs';
@@ -26,6 +27,7 @@ export const games = [
   { id: '09', title: 'Offset', group: 'position', generate: (...args) => generatePlacement('09',...args) },
   { id: '10', title: 'Misprint', group: 'patterns', generate:(...a)=>generateRotation('10',...a) },
   { id: '11', title: 'Skip Turn', group: 'lines', generate:(...a)=>generateTrail('11',...a) },
+  { id: '12', title: 'Pulse Ring', group: 'patterns', generate:(...a)=>generateRings('12',...a) },
   { id: '13', title: 'Seams', group: 'lines', generate:(...a)=>generateCovers('13',...a) },
   { id: '14', title: 'Quarter Turn', group: 'patterns', generate:(...a)=>generateRotation('14',...a) },
   { id: '15', title: 'Overprint', group: 'patterns', generate:(...a)=>generateRotation('15',...a) },
@@ -33,6 +35,7 @@ export const games = [
   { id: '17', title: 'Margin', group: 'position', generate: (...args) => generatePlacement('17',...args) },
   { id: '18', title: 'Reverse', group: 'lines', generate:(...a)=>generateTrail('18',...a) },
   { id: '19', title: 'Core', group: 'patterns', generate: (...a) => generatePattern('19',...a) },
+  { id: '20', title: 'Dial', group: 'patterns', generate:(...a)=>generateRings('20',...a) },
   { id: '21', title: 'Wave', group: 'patterns', generate: (...a) => generatePattern('21',...a) },
   { id: '22', title: 'Perforate', group: 'lines', generate:(...a)=>generateCovers('22',...a) },
   { id: '23', title: 'Stride', group: 'lines', generate:generateStride },
@@ -135,6 +138,22 @@ export function tandemBlocked(level, dots) {
 }
 
 export function chooseCell(id, level, s, i) {
+  if(ringIds.includes(id)){
+    if(!Number.isInteger(i)||i<0||i>=level.w) return null;
+    if(id==='12'){
+      const active=s.board.dots.includes(i);
+      if(!active&&s.board.dots.length===4) return 'pulse-four';
+      commit(s,{dots:active?s.board.dots.filter(x=>x!==i):[...s.board.dots,i]});
+      return null;
+    }
+    if(Object.entries(s.board.shapes).some(([x,y])=>+x===i||y===i)) return null;
+    if(s.selected===i) {s.selected=null;return null;}
+    if(s.selected===null) {s.selected=i;return null;}
+    const {next,error}=dialPair(level,s.board.shapes,s.selected,i);
+    if(error) return error;
+    commit(s,{shapes:next});s.selected=null;
+    return null;
+  }
   if(coverIds.includes(id)){
     if(!Number.isInteger(i)||i<0||i>=level.w*(level.h??level.w)) return null;
     if(id==='07'){
@@ -299,6 +318,7 @@ export function chooseShape(level, s, shape, id='29') {
 }
 
 export function hint(id, level, s) {
+  if(ringIds.includes(id)) return ringHint(id,level,s.board);
   if(coverIds.includes(id)) return coversHint(id,level,s.board.shapes);
   if(rotationIds.includes(id)) return rotationHint(id,level,s.board);
   if(trailIds.includes(id)) return trailHint(id,level,s.board.dots);
@@ -315,6 +335,7 @@ export function hint(id, level, s) {
   return splitVoteHint(level, s.board.shapes);
 }
 export function won(id, level, s) {
+  if(ringIds.includes(id)) return ringsWon(id,level,s.board);
   if(coverIds.includes(id)) return coversWon(id,level,s.board.shapes);
   if(rotationIds.includes(id)) return rotationWon(id,level,s.board);
   if(trailIds.includes(id)) {
