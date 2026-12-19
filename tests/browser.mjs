@@ -141,7 +141,13 @@ try {
         assert.ok(await button.evaluate(node=>node.scrollWidth<=node.clientWidth),language+' control fits');
       }
       assert.equal(await page.locator('.notice .turn-icon[aria-hidden="true"]').count(),1);
-      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      const overflow=await page.evaluate(()=>{
+        const edge=document.documentElement.clientWidth;
+        if(document.documentElement.scrollWidth<=edge) return [];
+        return [...document.querySelectorAll('.layout, .layout *')].filter(n=>n.getBoundingClientRect().right>edge+1)
+          .slice(0,8).map(n=>[n.tagName,n.getAttribute('class'),Math.round(n.getBoundingClientRect().right),edge]);
+      });
+      assert.deepEqual(overflow,[], `Misprint · ${language} · ${width}px`);
     }
     assert.equal(await tutorial.getAttribute('aria-haspopup'),'dialog');
     await press('tutorial');
@@ -155,6 +161,8 @@ try {
     await press('assist');
     assert.equal(await assist.getAttribute('aria-pressed'),'false');
     await press('theme');
+    // Os fluxos de vitória abaixo usam a primeira fase persistida.
+    await press('l1');
     await press('menu');
     for (const removed of ['05','09','14','15','16','18','19']){
       assert.equal(await el('g'+removed).count(),0,removed);

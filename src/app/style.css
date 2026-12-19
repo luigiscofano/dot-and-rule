@@ -79,7 +79,7 @@ header { flex-wrap:nowrap; justify-content:space-between; border-bottom:4px doub
 }
 .picker { display:grid; place-items:center; position:relative; min-width:40px; }
 .picker select { opacity:0; position:absolute; inset:0; width:100%; }
-.layout { display:grid; grid-template-areas:"intro" "field" "notice"; gap:12px; margin:14px 0; }
+.layout { display:grid; grid-template-columns:minmax(0,1fr); grid-template-areas:"intro" "field" "notice"; gap:12px; margin:14px 0; }
 .intro { grid-area:intro; min-width:0; }
 .eyebrow,.notice b,.catalog small { font:500 11px/1.4 var(--mono); color:var(--red); text-transform:uppercase; letter-spacing:.06em; }
 .levels { display:grid; grid-template-columns:repeat(5,40px); gap:5px; margin:.55em 0; }
@@ -154,7 +154,7 @@ p { margin:.45em 0; }
 .chip { display:inline-flex; gap:6px; align-items:center; justify-content:center; min-width:44px; min-height:44px; padding:5px 8px; border:1px solid var(--fine); border-radius:5px; }
 .chip[aria-pressed=true] { border-color:var(--red); background:var(--rose); }
 .chip:disabled,.actions button:disabled { opacity:.5; }
-.notice { grid-area:notice; align-self:start; padding:10px 12px; border:1px solid var(--fine); border-radius:5px; background:var(--paper); min-height:76px; }
+.notice { grid-area:notice; align-self:start; min-width:0; padding:10px 12px; border:1px solid var(--fine); border-radius:5px; background:var(--paper); min-height:76px; }
 .notice.warning { background:var(--rose); }
 .notice b { display:flex; align-items:center; gap:6px; margin-bottom:7px; }
 footer { border-top:1px solid var(--fine); padding-top:8px; justify-content:space-between; }
@@ -227,10 +227,10 @@ footer button { min-height:44px; padding:5px 9px; }
 .trail-diamond { width:26%; aspect-ratio:1; background:currentColor; transform:rotate(45deg); }
 
 /* Impressões: ampliar aumenta a área de toque sem alterar a geometria. */
-.rot-copies { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
+.rot-copies { display:grid; max-width:100%; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
 .rot-copies section { min-width:0; }
 .rot-copies .board { width:100%; }
-.rot-copies .chip { margin-top:.35rem; min-height:44px; }
+.rot-copies .chip { margin-top:.35rem; min-height:44px; max-width:100%; overflow-wrap:anywhere; }
 .rot-copies.magnified { grid-template-columns:minmax(0,1fr); }
 .rot-tiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px; }
 .rot-piece { padding:0; min-width:0; }
