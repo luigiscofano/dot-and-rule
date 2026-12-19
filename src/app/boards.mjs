@@ -1,3 +1,4 @@
+import {midpoint} from "../logic/paired-routes.mjs";
 import { patternIds, trackDots } from '../logic/pattern-grids.mjs';
 import { arrowGlyphs, cornerTerms, distance, isRippleBlocked, sightRay } from '../logic/deductions.mjs';
 import { layoutSize, placementIds } from '../logic/placement.mjs';
@@ -202,7 +203,36 @@ function patternGrid(id,l,s,t,done){
     tools(t,rack+tool('tool-erase',t,undefined,done||s.selected===null,t('erase')));
 }
 
+function pathBoard(id,l,s,t,done){
+  const {w,h=w}=l, {dots,shapes}=s.board;
+  const rigid=id==='04', stride=id==='23';
+  const pairs=rigid?dots.flatMap(i=>dots.filter(j=>j%w===i%w+1).map(j=>[i,j])):
+    stride?dots.map((x,i)=>[(i===0?l.start:dots[i-1]),x]):Object.entries(shapes).map(([a,b])=>[+a,b]);
+  const inPath=new Set(pairs.flat()), last=stride?(dots.at(-1)??l.start):-1;
+  const cells=Array.from({length:w*h},(_,i)=>{
+    const marked=rigid?dots.includes(i):stride?l.points.includes(i):l.solid.includes(i);
+    const hollow=(stride&&i===l.start)||(!stride&&!rigid&&l.hollow.includes(i));
+    const blocked=rigid&&l.blocks.includes(i);
+    const classes=(blocked?'striped':marked||hollow?'printed-pin':rigid?'vacant':'')+
+      ((inPath.has(i)||dots.includes(i))?' played':'')+(i===s.selected||i===last?' selected':'');
+    const off=done||blocked||(stride?(!marked||i===l.start||dots.includes(i)):!rigid&&((!marked&&!hollow)||inPath.has(i)));
+    return cell(i,w,t,hollow?'<i class="hollow-dot" aria-hidden="true"></i>':marked?symbol(0):'',
+      [t(blocked?'blocked':hollow?'hollow-circle':marked?'dot':'empty'),...(i===last?[t('selected')]:[])],classes,off);
+  }).join('');
+  const rim=(n,side,loc,label)=>`<span class="rim-mark ${side}" style="--at:${loc}%" role="img" aria-label="${label}: ${n}">${n}</span>`;
+  const clues=rigid?l.count.map((n,i)=>rim(n,'left',(i+.5)*100/h,t('row')+' '+(i+1))).join('')+
+    l.d.map((n,i)=>rim(n,'above',(i+1)*100/w,`${t('col')} ${i+1} ↔ ${i+2}`)).join(''):'';
+  const distances=stride?`<div class="distance-track" role="list" aria-label="${t('steps')}">${l.c.map((n,i)=>`<span role="listitem" ${i===dots.length?'aria-current="step"':''} class="${i<dots.length?'past':''}">${n}</span>`).join('')}</div>`:'';
+  const diamonds=rigid||stride?'':l.c.map(([x,y])=>{
+    const found=pairs.some(pair=>midpoint(...pair,w).every((v,i)=>v===[x,y][i]));
+    // O centro de uma casa fica meia célula depois da sua coordenada.
+    return `<span class="pair-diamond ${found?'used':''}" role="img" aria-label="${t(found?'used-midpoint':'midpoint')}: ${t('row')} ${1+y/2}, ${t('col')} ${1+x/2}" style="left:${(x+1)*50/w}%;top:${(y+1)*50/w}%"></span>`;
+  }).join('');
+  return distances+`<div class="board path-board ${rigid?'pattern-rim rigid-board':''}" style="--n:${w}">${cells}${lineLayer(w,h,pairs.map(([a,b])=>segment(a,b,w,'route')).join(''))}${clues}${diamonds}</div>`;
+}
+
 export function renderBoard(id, level, session, t, done) {
+  if(['04','23','24'].includes(id)) return pathBoard(id,level,session,t,done);
   if(patternIds.includes(id)) return patternGrid(id,level,session,t,done);
   if(placementIds.includes(id)) return placement(id,level,session,t,done);
   const board = { '01':printGrid, '02':printGrid };

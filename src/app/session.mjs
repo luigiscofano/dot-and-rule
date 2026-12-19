@@ -7,12 +7,15 @@ import { generateMirror, generateBlackout, mirrorStatus, blackoutStatus } from '
 import { deductionIds, dotGames, deductionStatus, deductionHint, generateDeduction } from '../logic/deductions.mjs';
 import { generatePlacement, layoutSize, placementIds, placementStatus, placementHint } from '../logic/placement.mjs';
 import { generatePattern, patternIds, patternHint, patternStatus } from '../logic/pattern-grids.mjs';
+import { generateRigid, rigidHint, solveRigid } from '../logic/rigid-line.mjs';
+import { generateStride, generateHalfway, solveStride, halfwayOptions, strideOptions, solveHalfway } from '../logic/paired-routes.mjs';
 import { orthogonal } from '../logic/search.mjs';
 
 export const games = [
   { id: '01', title: 'Mirror Line', group: 'position', generate: generateMirror },
   { id: '02', title: 'Blackout', group: 'position', generate: generateBlackout },
   { id: '03', title: 'Ripple', group: 'position', generate: (...args) => generateDeduction('03',...args) },
+  { id: '04', title: 'Rigid Line', group: 'position', generate:generateRigid },
   { id: '06', title: 'Inflow', group: 'lines', generate: generateInflow },
   { id: '08', title: 'Cascade', group: 'patterns', generate: (...args) => generateDeduction('08',...args) },
   { id: '09', title: 'Offset', group: 'position', generate: (...args) => generatePlacement('09',...args) },
@@ -20,6 +23,8 @@ export const games = [
   { id: '17', title: 'Margin', group: 'position', generate: (...args) => generatePlacement('17',...args) },
   { id: '19', title: 'Core', group: 'patterns', generate: (...a) => generatePattern('19',...a) },
   { id: '21', title: 'Wave', group: 'patterns', generate: (...a) => generatePattern('21',...a) },
+  { id: '23', title: 'Stride', group: 'lines', generate:generateStride },
+  { id: '24', title: 'Halfway', group: 'position', generate:generateHalfway },
   { id: '25', title: 'Slantwise', group: 'lines', generate: (...args) => generateDeduction('25',...args) },
   { id: '26', title: 'Odd Tracks', group: 'patterns', generate: (...a) => generatePattern('26',...a) },
   { id: '27', title: 'Sight Line', group: 'position', generate: (...args) => generateDeduction('27',...args) },
@@ -127,6 +132,35 @@ export function chooseCell(id, level, s, i) {
   const placement=placementIds.includes(id);
   const count=id==='08'?level.w*(level.w+1)/2:level.w*(placement?layoutSize(id,level)[1]:level.h??level.w);
   if (!Number.isInteger(i) || i<0 || i>=count) return null;
+  if(id==='04'){
+    if(level.blocks.includes(i)) return null;
+    if(s.board.dots.includes(i)){commit(s,{dots:s.board.dots.filter(x=>x!==i)});return null;}
+    if(s.board.dots.some(x=>x%level.w===i%level.w)) return 'rigid-column';
+    const dots=[...s.board.dots,i];
+    if(!solveRigid(level,dots,{limit:1}).solutions.length) return 'rigid-conflict';
+    commit(s,{dots});return null;
+  }
+  if(id==='23'){
+    if(!strideOptions(level,[level.start,...s.board.dots]).includes(i)) return 'stride-distance';
+    const path=[...s.board.dots,i];
+    const proof=solveStride(level,path,{limit:1});
+    if(proof.exhaustive&&!proof.solutions.length) return 'stride-future';
+    commit(s,{dots:path});return null;
+  }
+  if(id==='24'){
+    if(!level.solid.includes(i)&&!level.hollow.includes(i)) return null;
+    const pairs=Object.entries(s.board.shapes).map(([a,b])=>[+a,b]);
+    const occupied=pairs.some(p=>p.includes(i));
+    if(occupied||s.selected===i){s.selected=null;return null;}
+    if(s.selected===null){s.selected=i;return null;}
+    if(level.solid.includes(i)===level.solid.includes(s.selected)){s.selected=i;return null;}
+    const [a,b]=level.solid.includes(i)?[i,s.selected]:[s.selected,i];
+    const proof=solveHalfway(level,[...pairs,[a,b]],{limit:1});
+    if(proof.exhaustive&&!proof.solutions.length) return 'halfway-conflict';
+    commit(s,{shapes:{...s.board.shapes,[a]:b}});
+    s.selected=null;
+    return null;
+  }
   if (placement) {
     if(level.g?.includes(i)||(id==='17'&&Object.hasOwn(level.c,i))) return null;
     const dots=s.board.dots.includes(i)?s.board.dots.filter(j=>j!==i):[...s.board.dots,i];
@@ -204,6 +238,9 @@ export function chooseShape(level, s, shape, id='29') {
 }
 
 export function hint(id, level, s) {
+  if(id==='04') return rigidHint(level,s.board.dots);
+  if(id==='23') return strideOptions(level,[level.start,...s.board.dots]).length===1?'stride-single':'stride-future';
+  if(id==='24') return level.solid.some(a=>!Object.hasOwn(s.board.shapes,a)&&halfwayOptions(level,a).length===1)?'halfway-single':'halfway-center';
   if(patternIds.includes(id)) return patternHint(id,level,s.board);
   if(placementIds.includes(id)) return placementHint(id,level,s.board.dots);
   if(deductionIds.includes(id)) return deductionHint(id,level,s.board);
@@ -214,6 +251,12 @@ export function hint(id, level, s) {
   return splitVoteHint(level, s.board.shapes);
 }
 export function won(id, level, s) {
+  if(id==='04') return s.board.dots.length===level.w&&solveRigid(level,s.board.dots,{limit:1}).solutions.length===1;
+  if(id==='23') return s.board.dots.length===level.c.length&&solveStride(level,s.board.dots,{limit:1}).solutions.length===1;
+  if(id==='24') {
+    const pairs=Object.entries(s.board.shapes).map(([a,b])=>[+a,b]);
+    return pairs.length===level.solid.length&&solveHalfway(level,pairs,{limit:1}).solutions.length===1;
+  }
   if(patternIds.includes(id)) return patternStatus(id,level,s.board)==='complete';
   if(placementIds.includes(id)) return placementStatus(id,level,s.board.dots)==='complete';
   if(deductionIds.includes(id)) return deductionStatus(id,level,s.board)==='complete';
