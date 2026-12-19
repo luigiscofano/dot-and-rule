@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH});
 const url=process.env.APP_URL??'http://127.0.0.1:8765';
 try {
   for(const phone of [true,false]){
@@ -23,7 +23,7 @@ try {
     await press('assist');
     for(const i of [3,6,11]) await press('c'+i);
     assert.equal(await el('l1').getAttribute('data-completion'),'assisted');
-    assert.equal(await style('l1'),'dashed');
+    assert.equal(await style('l1'),'dotted');
     assert.equal(await el('back-level').isDisabled(),true);
     assert.equal(await el('advance').isEnabled(),true);
     assert.match(await el('l1').getAttribute('aria-label'),/modo assistido/);
@@ -42,19 +42,39 @@ try {
     await press('assist');
     page.once('dialog',dialog=>dialog.accept());
     await press('restart');
-    assert.equal(await style('l1'),'dashed');
+    assert.equal(await style('l1'),'dotted');
     for(const i of [3,6,11]) await press('c'+i);
     assert.equal(await style('l1'),'solid');
     await page.evaluate(()=>{
       const key='dot-and-rule.save.v1', save=JSON.parse(localStorage.getItem(key));
       save.completed['01:1']=true;
+      save.completed['01:10']='assisted';
       localStorage.setItem(key,JSON.stringify(save));
     });
     await page.reload();
-    assert.equal(await style('l1'),'dotted');
+    assert.equal(await style('l1'),'none');
+    assert.equal(await el('l1').locator('.phase-check').count(),1);
     assert.match(await el('l1').getAttribute('aria-label'),/modo não registrado/);
+    const spacing=async()=>{
+      const {left,right,vertical,offset}=await el('l10').evaluate(node=>{
+        const rect=node.getBoundingClientRect(), frame=getComputedStyle(node,'::after');
+        const border=parseFloat(getComputedStyle(node).borderLeftWidth);
+        const inset=border+parseFloat(frame.left)+parseFloat(frame.borderLeftWidth);
+        const number=node.querySelector('.phase-number').getBoundingClientRect();
+        const check=node.querySelector('.phase-check').getBoundingClientRect();
+        return {left:number.left-(rect.left+inset),right:rect.right-inset-check.right,
+          vertical:Math.min(number.top-rect.top-inset,rect.bottom-inset-number.bottom),
+          offset:Math.abs((number.left+check.right-rect.left-rect.right)/2)};
+      });
+      assert.ok(Math.min(left,right,vertical)>=3,JSON.stringify({left,right,vertical}));
+      assert.ok(offset<1,`O número e o ✓ devem ficar centralizados: ${offset}px`);
+    };
+    assert.equal(await style('l10'),'dotted');
+    await spacing();
+    await press('l10');
     await press('theme');
-    assert.equal(await style('l1'),'dotted');
+    await spacing();
+    assert.equal(await style('l1'),'none');
     assert.equal(await style('l2'),'solid');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.close();

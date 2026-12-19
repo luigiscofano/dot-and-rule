@@ -24,7 +24,7 @@ O menu é a rota inicial. `entrance.mjs` monta o catálogo por estilo e a abertu
 - `strings.mjs` mantém os quatro textos de cada chave. Nome, semente, tabuleiro e fase não mudam com o idioma.
 - `main.mjs` orquestra foco, menus, mensagens, regras, seletores de fases e tema. O formato de armazenamento tem versão 1 e usa uma chave exclusiva; não é um formato de exportação ou sincronização.
 - `style.css` usa as cores do prompt mestre e ajusta a área do tabuleiro à largura útil, sem carregar código da prévia.
-- Nenhuma dica lê um gabarito e mudar de tela não modifica o tabuleiro. Reiniciar limpa apenas a partida aberta, sem apagar conclusões anteriores. O contorno de uma fase é contínuo sem modo assistido, tracejado se houve uma jogada ou bloqueio assistido e pontilhado se uma vitória antiga não registra o modo. Uma vitória sem modo assistido prevalece mesmo se a fase for repetida com ajuda.
+- Nenhuma dica lê um gabarito e mudar de tela não modifica o tabuleiro. Reiniciar limpa apenas a partida aberta, sem apagar conclusões anteriores. O contorno de uma fase é contínuo sem modo assistido, pontilhado se houve uma jogada ou bloqueio assistido; uma vitória antiga sem modo registrado mostra apenas o ✓. Uma vitória sem modo assistido prevalece mesmo se a fase for repetida com ajuda.
 
 </details>
 

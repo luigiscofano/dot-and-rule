@@ -165,7 +165,7 @@ function render() {
     const n=idx+1, current=!random && Number(value)===n, completed=save.completed[campaignKey(id(),n)];
     const style=completed===true?'legacy':completed;
     const status=style?t('completion-'+style):'';
-    return action('l'+n,completed ? n+' <span aria-hidden="true">✓</span>' : n,{
+    return action('l'+n,completed ? `<span class="phase-number">${n}</span><svg class="phase-check" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6l3 3 5-6"/></svg>` : n,{
       label:t('level')+' '+n+(status?' · '+status:''),
       attrs:`aria-pressed="${current}"${style?` data-completion="${style}" title="${status}"`:''}`,
     });
