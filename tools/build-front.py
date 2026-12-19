@@ -18,7 +18,7 @@ UI=[
  ('Jouez en local','Collection éditoriale de logique visuelle, de déduction et de reconnaissance de motifs.', 'Exécutez la commande depuis une copie du dépôt et ouvrez l’adresse locale. Sous Windows, utilisez `py` au lieu de `python3`. Jouez sans compte, configuration ni données personnelles.', 'Le dépôt n’est pas déployé publiquement.', 'Guides et vérification','Collection de jeux','Livres','Captures réelles','Diagramme indépendant d’entraînement','Code','Interface, langues, installation et thèmes'),
 ]
 # O mesmo jogo responde a toque, mouse e teclado; os dois atalhos abrem a mesma edição.
-PLAY_URL='https://dot-and-rule.luigiscofano.chatgpt.site'
+PLAY_URL='https://luigiscofano.github.io/dot-and-rule/'
 PLAY=[
     ("Play on mobile", "Play on desktop", "Play in your browser. No sign-in required.", "On iPhone, open in Safari; to install, tap Share → Add to Home Screen."),
     ("Jogar no celular", "Jogar no computador", "Jogue no navegador, sem precisar entrar em uma conta.", "No iPhone, abra no Safari; para instalar, toque em Compartilhar → Adicionar à Tela de Início."),
