@@ -70,7 +70,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 
 **Erro comum:** Não gire a figura inteira; só a distância perpendicular ao eixo muda de lado.
 
-**Estratégia avançada:** Num eixo diagonal, um ponto refletido pode mudar tanto de linha quanto de coluna. Compare as distâncias perpendiculares e confira primeiro os pontos mais próximos do eixo.
+**Estratégia avançada:** Num eixo diagonal, um ponto refletido pode mudar tanto de linha quanto de coluna. Compare as distâncias perpendiculares e confira primeiro os pontos mais próximos do eixo. Cada jogo tem um pictograma ao lado do nome, inspirado na sua mecânica e legível nos dois temas.
 
 **Progressão:** Passar de um eixo reto para um diagonal elimina o atalho de comparar só por coluna.
 

@@ -280,6 +280,8 @@ footer button { min-height:44px; padding:5px 9px; }
 .catalog-entries { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
 .catalog button { display:grid; grid-template-columns:22px minmax(0,1fr) auto; align-items:center; gap:8px; min-height:49px; padding:8px; border:1px solid var(--fine); text-align:left; }
 .catalog .catalog-index { color:var(--red); }
+.catalog-content { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:6px; }
+.catalog-icon { width:26px; height:26px; display:block; color:var(--ink); }
 .catalog-title { font-weight:700; }
 .catalog-title small { display:block; }
 .catalog-arrow { color:var(--fade); font-size:18px; }
@@ -292,7 +294,9 @@ footer button { min-height:44px; padding:5px 9px; }
 }
 @media (max-width:360px) {
   .style-filter button { padding-inline:8px; }
-  .catalog button { gap:4px; padding-inline:5px; }
+  .catalog button { grid-template-columns:18px minmax(0,1fr) auto; gap:4px; padding-inline:5px; }
+  .catalog-content { gap:3px; }
+  .catalog-icon { width:22px; height:22px; }
 }
 /* A marca completa fica visível 750 ms antes de dissolver para o menu. */
 .opening { position:fixed; inset:0; z-index:20; display:grid; place-items:center; pointer-events:none; background:var(--paper); animation:opening-paper 3500ms ease-out both; }

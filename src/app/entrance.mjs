@@ -1,4 +1,5 @@
 import {paintOpeningInk} from './opening-ink.mjs';
+import {catalogIcon} from './catalog-icons.mjs';
 
 const shellLabels = {
   styles:['Game styles','Estilos de jogo','Estilos de juego','Styles de jeu'],
@@ -32,7 +33,7 @@ export function gameMenu({groups, filter, games, numbers, t, action, completed})
     const shelf=games.filter(k=>k.group===g);
     const entries=shelf.map(k=>{
       const count=completed(k.id);
-      return action('g'+k.id,`<small class="catalog-index" aria-hidden="true">${numbers.get(k.id)}</small><span class="catalog-title">${k.title}<small>${count}/10</small></span><span class="catalog-arrow" aria-hidden="true">→</span>`,{label:`${k.title}: ${count}/10 ${t('progress')}`});
+      return action('g'+k.id,`<small class="catalog-index" aria-hidden="true">${numbers.get(k.id)}</small><span class="catalog-content">${catalogIcon(k.id)}<span class="catalog-title">${k.title}<small>${count}/10</small></span></span><span class="catalog-arrow" aria-hidden="true">→</span>`,{label:`${k.title}: ${count}/10 ${t('progress')}`});
     }).join('');
     return `<section class="catalog-shelf"><div class="shelf-title"><h3>${t(g)}</h3><small>${shelf.length} ${t('gameCount')}</small></div><div class="catalog-entries">${entries}</div></section>`;
   }).join('');
