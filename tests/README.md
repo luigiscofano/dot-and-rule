@@ -69,3 +69,6 @@ repeti-la não muda o estado nem devolve coordenadas.
 
 `deduction-hints.test.mjs` exercises representative states and contradictions
 of Ripple, Cascade, Slantwise, Sight Line, Tandem and Split Vote.
+
+`link-difficulty.test.mjs` verifica a progressão dos quatro jogos de
+ligações e percorre simetrias da grade para evitar variações repetidas.

@@ -2,9 +2,10 @@ import {solveRigid} from '../src/logic/rigid-line.mjs';
 import {solveTrail,trailNext} from '../src/logic/trails.mjs';
 import {flowChannels,solveInflow} from '../src/logic/inflow.mjs';
 import {solveDeduction} from '../src/logic/deductions.mjs';
-import {halfwayOptions,solveHalfway,solveStride,strideOptions} from '../src/logic/paired-routes.mjs';
+import {solveHalfway,strideOptions} from '../src/logic/paired-routes.mjs';
 import {solvePlacement} from '../src/logic/placement.mjs';
-import {underpassTerms,rect} from '../src/logic/covers.mjs';
+import {underpassTerms} from '../src/logic/covers.mjs';
+import {halfwayMetrics,linkProfile,rectangleMetrics,seamMetrics,strideMetrics} from './link-difficulty.mjs';
 import {rotate} from '../src/logic/rotation-prints.mjs';
 import {solveTandem,tandemDomains} from '../src/logic/tandem.mjs';
 import {solveSplitVote} from '../src/logic/split-vote.mjs';
@@ -59,7 +60,7 @@ export function signals(id,l){
     case '10': return {comparisons:l.w*l.w*4,inkEntries:sum(l.prints.map(p=>p.length)),inkSpread:sum(l.prints.map(p=>coordinateSpread(p,l.w)))};
     case '11': return {...routeSignals(id,l),waypoints:l.stars.length};
     case '12': return {missingClues:12-entries(l.c),nonzero:Object.values(l.c).filter(Boolean).length,overlappingTargets:Object.values(l.c).filter(n=>n>1).length};
-    case '13': return {pairs:n/2,clues:l.c.length,mixedClues:l.c.filter(c=>c[2]===1).length};
+    case '13': return {pairs:n/2,clues:l.c.length,mixedClues:l.c.filter(c=>c[2]===1).length,...seamMetrics(l)};
     case '14': return {comparisons:l.w*l.w*4,missingClues:4*l.w-l.c.length,asymmetricMarks:sum(l.v.map(p=>p.filter(i=>!p.includes(rotate(i,l.w))).length))};
     case '15': return {positions:l.c.length,overlapCandidates:l.c.filter(i=>l.c.includes(rotate(i,l.w))).length,comparisons:n};
     case '16': return {...place(id,l),nonzero:l.c.filter(Boolean).length,distinctGaps:new Set(l.c).size};
@@ -68,17 +69,9 @@ export function signals(id,l){
     case '19': return latin(id,l);
     case '20': return {pairs:l.w/2,pairChoices:sum(l.v.flatMap((a,i)=>l.v.slice(i+1).map(b=>+l.c.includes(a+b)))),repeatedTotals:l.c.length-new Set(l.c).size};
     case '21': return latin(id,l);
-    case '22': {
-      const marks=[...l.solid,...l.hollow];
-      let candidates=0;
-      for(const a of l.solid) for(const b of l.hollow){
-        const box=rect(l.w,a,b);
-        if(marks.filter(i=>i%l.w>=box.x&&i%l.w<box.x+box.w&&Math.floor(i/l.w)>=box.y&&Math.floor(i/l.w)<box.y+box.h).length===2) candidates++;
-      }
-      return {rectangles:l.solid.length,candidates,grid:n};
-    }
-    case '23': return {steps:l.c.length,openingChoices:strideOptions(l,[l.start]).length,maxGap:maximum(l.c),searchNodes:solveStride(l).nodes};
-    case '24': return {pairs:l.solid.length,candidates:sum(l.solid.map(a=>halfwayOptions(l,a).length)),searchNodes:solveHalfway(l).nodes};
+    case '22': return {rectangles:l.solid.length,...rectangleMetrics(l),grid:n};
+    case '23': return {...strideMetrics(l),openingChoices:strideOptions(l,[l.start]).length};
+    case '24': return {...halfwayMetrics(l),searchNodes:solveHalfway(l).nodes};
     case '25': return deduce(id,l,n);
     case '26': {
       const touch=range(n).map(()=>0);
@@ -100,6 +93,7 @@ export function signals(id,l){
 
 // Combina volume e interferência. Usar apenas dentro do mesmo jogo.
 export const perceptionScore={
+  ...linkProfile,
   '01':x=>x.comparisons+2*x.reflections+5*x.axisComplexity+x.occupiedRows,
   '02':x=>x.comparisons+2*x.overlaps+x.inkEntries,
   '10':x=>2*x.comparisons+x.inkEntries+x.inkSpread,

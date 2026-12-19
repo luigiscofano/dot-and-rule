@@ -67,8 +67,8 @@ export function solveHalfway(l,pairs=[],{limit=2,budget=60000}={}) {
   return {solutions,nodes,exhaustive:exhaustive&&solutions.length<limit};
 }
 
-export function generateStride(seed,difficulty){
-  const random=seeded(seed),rank=difficultyIndex(difficulty),w=[4,5,7][rank],length=[5,8,13][rank];
+export function generateStride(seed,difficulty,{width,points}={}){
+  const random=seeded(seed),rank=difficultyIndex(difficulty),w=width??[4,5,7][rank],length=points??[5,8,13][rank];
   for(let attempt=0;attempt<140;attempt++){
     const start=random(w*w), path=[start], tiles=range(w*w);
     while(path.length<length){
@@ -91,8 +91,8 @@ export function generateStride(seed,difficulty){
   throw new Error('No validated Stride board for this seed');
 }
 
-export function generateHalfway(seed,difficulty){
-  const random=seeded(seed),rank=difficultyIndex(difficulty),w=[4,6,7][rank],length=[3,6,10][rank];
+export function generateHalfway(seed,difficulty,{width,pairs}={}){
+  const random=seeded(seed),rank=difficultyIndex(difficulty),w=width??[4,6,7][rank],length=pairs??[3,6,10][rank];
   for(let attempt=0;attempt<100;attempt++){
     const cells=shuffle(range(w*w),random);
     const solid=cells.slice(0,length).sort((a,b)=>a-b),partner=cells.slice(length,2*length),

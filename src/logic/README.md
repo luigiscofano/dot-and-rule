@@ -139,3 +139,8 @@ por semente do modo aleatório. Veja [os perfis verificados](../../docs/engenhar
 
 [Contagens, trios e regiões](../../docs/engenharia/dicas-deducao.md):
 dicas em seis motores derivadas dos domínios atuais sem ler gabaritos.
+
+Seams, Perforate, Stride e Halfway aceitam parâmetros explícitos para
+alguns tabuleiros de campanha, sem trocar o modo aleatório padrão.
+[Progressão de ligações](../../docs/engenharia/dificuldade.md) compara
+ligações plausíveis, cruzamentos de restrições e profundidade de percurso.
