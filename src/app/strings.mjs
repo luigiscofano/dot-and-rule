@@ -1,5 +1,8 @@
+import {deductionHintCopy} from './deduction-hint-copy.mjs';
+
 // Use chaves iguais em todos os idiomas; nomes de jogos são dados invariáveis.
 export const copy = {
+  ...deductionHintCopy,
   "route-05-blocked": ["This route cannot satisfy all beacons. Backtrack and check where a beacon became impossible to satisfy.", "A rota não consegue satisfazer todos os faróis. Volte e confira onde um farol deixou de poder ser atendido.", "La ruta no puede cumplir todos los faros. Retrocede y comprueba dónde uno dejó de poder cumplirse.", "Ce trajet ne peut satisfaire toutes les balises. Revenez en arrière et cherchez où une balise est devenue impossible à satisfaire."],
   "route-05-compare": ["Compare the exits: would passing through one make a beacon exceed its count or prevent you from reaching it enough times?", "Compare as saídas: passar por uma delas faria um farol estourar a contagem ou tiraria a chance de completá-la?", "Compara las salidas: ¿pasar por alguna haría superar la cuenta de un faro o impediría completarla?", "Comparez les sorties : l’une d’elles ferait-elle dépasser le compte d’une balise ou empêcherait-elle de l’atteindre ?"],
   "route-11-blocked": ["No continuation fits the remaining diamonds and step lengths. Check the last turn and which squares a long step must cross.", "Não há como continuar respeitando os losangos restantes e os comprimentos dos passos. Reveja a última curva e as casas atravessadas pelo salto.", "No hay continuación compatible con los rombos restantes y la longitud de los pasos. Revisa el último giro y las casillas cruzadas en el salto.", "Aucune suite ne respecte les losanges restants et les longueurs de pas. Revoyez le dernier virage et les cases traversées par le saut."],

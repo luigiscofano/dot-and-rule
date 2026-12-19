@@ -82,3 +82,6 @@ campaigns and the random difficulty bands are still under review.
 The [reasoning hints](docs/engenharia/dicas.md) for Beacon Run, Skip Turn,
 Reverse, Stride and Halfway now use current moves to check for blocked
 continuations, without marking or entering an answer.
+
+Six more games use the [current clues and marks](docs/engenharia/dicas-deducao.md)
+to suggest a deduction: Ripple, Cascade, Slantwise, Sight Line, Tandem and Split Vote.

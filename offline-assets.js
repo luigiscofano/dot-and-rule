@@ -1,6 +1,6 @@
 // Gerado por tools/build-offline.mjs.
 self.DOT_AND_RULE_ASSETS = {
-  "version": "de2402b1e706b643",
+  "version": "4d3c76c421ce9ed6",
   "entries": [
     "./",
     "./assets/icon-180.png",
@@ -12,6 +12,7 @@ self.DOT_AND_RULE_ASSETS = {
     "./manifest.webmanifest",
     "./src/app/boards.mjs",
     "./src/app/campaign.mjs",
+    "./src/app/deduction-hint-copy.mjs",
     "./src/app/install.mjs",
     "./src/app/main.mjs",
     "./src/app/session.mjs",

@@ -39,7 +39,7 @@ function constraints(id,l) {
   const sums=[], blocked=new Set();
   if (id==='25') for(const [q,n] of Object.entries(l.c)) sums.push({terms:cornerTerms(w,+q),lo:n,hi:n});
   if (dots) {
-    sums.push(sum(positions,l.count));
+    sums.push({...sum(positions,l.count),total:true});
     for(const [q,clue] of Object.entries(l.c)) {
       if (id==='03') {
         positions.filter(i=>distance(i,+q,w)<clue).forEach(i=>blocked.add(i));
@@ -54,7 +54,7 @@ function constraints(id,l) {
 
 function step(domains,{tables,sums},forced) {
   // Os limites contam opções obrigatórias e possíveis; a poda não usa um gabarito.
-  for(const {terms,lo,hi} of sums) {
+  for(const {terms,lo,hi,total} of sums) {
     let min=0,max=0;
     const free=[];
     for (const [i,v] of terms) if(domains[i].includes(v)) {
@@ -64,16 +64,18 @@ function step(domains,{tables,sums},forced) {
     }
     if (min>hi||max<lo) return false;
     if (free.length&&(min===hi||max===lo)) {
-      forced.add(min===hi?'exclude':'require');
+      forced.add((total?'total-':'')+(min===hi?'exclude':'require'));
       for (const [i,v] of free) domains[i]=min===hi?domains[i].filter(a=>a!==v):[v];
     }
   }
   for(const ids of tables) {
     const rows=trios.filter(row=>ids.every((i,k)=>domains[i].includes(row[k])));
     if(!rows.length) return false;
+    const [left,right,lower]=ids.map(i=>domains[i].length===1);
     ids.forEach((i,k)=>{
       const allowed=domains[i].filter(v=>rows.some(row=>row[k]===v));
-      if(allowed.length<domains[i].length) forced.add('trio');
+      if(allowed.length<domains[i].length)
+        forced.add(k===2&&left&&right?'trio-down':k!==2&&lower?'trio-up':'trio-link');
       domains[i]=allowed;
     });
   }
@@ -115,9 +117,12 @@ export function deductionStatus(id,l,board) {
 export function deductionHint(id,l,board) {
   const m=constraints(id,l), forced=new Set();
   if(deductionStatus(id,l,board)==='conflict') return 'reason-'+id+'-conflict';
-  iterate(domainsFor(id,m,board),m,forced);
-  if(id==='08') return 'reason-08-'+(forced.has('trio')?'trio':'compare');
-  return 'reason-'+id+'-'+(forced.has('exclude')?'exclude':forced.has('require')?'require':'compare');
+  const domains=domainsFor(id,m,board);
+  // A primeira poda é explicável pelas marcas atuais, sem sugerir uma casa.
+  step(domains,m,forced);
+  const proof=search(domains,d=>iterate(d,m,new Set()),{limit:1,budget:500});
+  if(proof.exhaustive&&!proof.solutions.length) return 'reason-'+id+'-conflict';
+  return 'reason-'+id+'-'+(forced.values().next().value??'compare');
 }
 export function isRippleBlocked(l,i) { return constraints('03',l).blocked.has(i); }
 

@@ -191,3 +191,4 @@ as 87 combinações e identifica quedas em sinais específicos nas
 290 fases candidatas, sem proclamar calibração concluída.
 
 - [Dicas por estado em rotas e pontos médios](dicas.md): provas e limites.
+- [Dicas por estado em contagens, trios e regiões](dicas-deducao.md).
