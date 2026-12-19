@@ -159,6 +159,23 @@ try {
       await press('l10');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
     }
+    for(const [id,name,moves] of [
+      ['10','Misprint',['align-prints','print-zoom-0','c0','print-zoom-0','c7','c9','c14']],
+      ['14','Quarter Turn',['c0','rotate-0','c1','c1','c1','c3']],
+      ['15','Overprint',['c2','c3','c7']],
+    ]) {
+      await press('menu');
+      await press('g'+id);
+      await page.getByRole('heading',{name,exact:true}).waitFor();
+      await press('hint');
+      assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
+      for(const move of moves) await press(move);
+      await el('advance').waitFor({state:'visible'});
+      await page.reload();
+      await el('advance').waitFor({state:'visible'});
+      await press('l10');
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
+    }
     assert.deepEqual(errors,[]);
     console.log(`Browser: ${width}×${height}, ${touch?'touch':'keyboard'}, all routes passed`);
     await context.close();

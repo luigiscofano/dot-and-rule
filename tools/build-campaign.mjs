@@ -1,3 +1,4 @@
+import {generateRotation,misprintLevel} from '../src/logic/rotation-prints.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { generateTandem, generateSplitVote, generateInflow } from '../src/logic/generate.mjs';
 
@@ -23,7 +24,10 @@ const configurations = [
   ['06', generateInflow, [4491, 227585, 710125, 401946, 36157]],
   ['08', (...a) => generateDeduction('08',...a), [731,4163,27659,855823,624037]],
   ['09', (...a) => generatePlacement('09',...a), [1337,8321,279431,660953,731137]],
+  ['10', (...a)=>generateRotation('10',...a), [875, 3127, 63315, 218277, 632809]],
   ['11', (...a) => generateTrail('11',...a), [5311, 42157, 90311, 199841, 888311]],
+  ['14', (...a)=>generateRotation('14',...a), [875, 3127, 63315, 218277, 632809]],
+  ['15', (...a)=>generateRotation('15',...a), [875, 3127, 63315, 218277, 632809]],
   ['16', (...a) => generatePlacement('16',...a), [3312,5171,12759,465123,452037]],
   ['17', (...a) => generatePlacement('17',...a), [4772,9283,19151,662249,458717]],
   ['18', (...a) => generateTrail('18',...a), [911, 3817, 40715, 147661, 888183]],
@@ -42,7 +46,7 @@ const result = configurations.map(([id, generate, seeds]) => ({
   id,
   levels: reference.find(game => game.id === id).levels.flatMap(({originalLevel, data: value}, i) => {
     const {sol, g, sourceLevel, ...data} = value;
-    const original = id==='23'
+    const original = id==='10' ? misprintLevel(value) : id==='23'
       ? {...data,start:sol[0],points:[...sol].sort((a,b)=>a-b)}
       : id==='24'
       ? {...data,solid:sol.map(p=>p[0]).sort((a,b)=>a-b),hollow:sol.map(p=>p[1]).sort((a,b)=>a-b)}

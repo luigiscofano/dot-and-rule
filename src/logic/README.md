@@ -86,3 +86,14 @@ círculos iguais exigem o mesmo sentido; diferentes exigem outro eixo.
 Uma busca interrompida não se transforma em prova de incompatibilidade.
 
 </details>
+
+<details>
+<summary>Misprint, Quarter Turn e Overprint</summary>
+
+Em [rotation-prints.mjs](rotation-prints.mjs), as coordenadas giram em torno
+do centro da grade. Misprint compara as marcas em coordenadas canônicas;
+Quarter Turn testa conjuntos de quatro ângulos com totais globais;
+Overprint elimina candidatos sem suporte e filtra totais incompatíveis.
+A impressão é uma união de conjuntos, não uma soma de marcas.
+
+</details>

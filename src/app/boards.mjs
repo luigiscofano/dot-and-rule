@@ -1,3 +1,5 @@
+import {range} from '../logic/generate.mjs';
+import {inkTotals, rotate, tileCounts, unionInk} from '../logic/rotation-prints.mjs';
 import {trailIds,trailNext} from '../logic/trails.mjs';
 import {midpoint} from "../logic/paired-routes.mjs";
 import { patternIds, trackDots } from '../logic/pattern-grids.mjs';
@@ -254,7 +256,59 @@ function trailBoard(id,l,s,t,done){
   return `<div class="board clue-board path-board trail-board" style="--n:${w}">${cells}${lineLayer(w,h,lines)}</div>`+cap;
 }
 
+const printCell = (body,cls='') => `<span class="cell ${cls}">${body}</span>`;
+const ring = '<i class="hollow-dot" aria-hidden="true"></i>';
+function copiesBoard(l,s,t,done){
+  const {w}=l,n=w*w, zoom=s.printZoom;
+  const cards=l.prints.map((source,j)=>{
+    if(zoom!=null&&zoom!==j) return '';
+    const printed=new Set(source.map(i=>rotate(i,w,s.aligned?-j:0)));
+    const guess=s.board.shapes[j], mark=guess===undefined?-1:rotate(guess,w,s.aligned?0:j);
+    const grid=range(n).map(i=>cell(j*n+i,w,t,printed.has(i)?symbol(0):'',
+      [j*90+'°',t(printed.has(i)?'dot':'empty'),...(mark===i?[t('selected')]:[])],
+      mark===i?'selected played':printed.has(i)?'fixed':'vacant',done,i)).join('');
+    const label=(zoom==null?t('print-enlarge'):t('print-all'))+' · '+j*90+'°';
+    return `<section><div class="board" style="--n:${w}" role="group" aria-label="${j*90}°">${grid}</div>${button('print-zoom-'+j,label,label,{className:'chip'})}</section>`;
+  }).join('');
+  return `<div class="rot-copies ${zoom==null?'':'magnified'}">${cards}</div>`+
+    tools(t,button('align-prints',t(s.aligned?'unaligned':'aligned'),t(s.aligned?'unaligned':'aligned'),{className:'chip',pressed:!!s.aligned}));
+}
+function totalTag(n,live,kind,i,t){
+  if(n===undefined) return '<span></span>';
+  return `<span class="rot-total ${n===live?'matching':''}" aria-label="${t(kind)} ${i+1}: ${live}/${n}">${n}</span>`;
+}
+function rimGrid(w,center,labels,t,live){
+  const line=(a,k)=>labels[a].map((n,i)=>totalTag(n,live[a][i],k,i,t)).join('');
+  return `<div class="rot-rim" style="--m:${w}"><div class="rot-col">${line(1,'col')}</div><div class="rot-row">${line(0,'row')}</div><div class="rot-main">${center}</div></div>`;
+}
+function quarterBoard(l,s,t,done){
+  const {w}=l, angles=range(4).map(j=>s.board.shapes[j]??0), compass=['↖','↗','↙','↘'];
+  const label=j=>[t('rotation-tile')+' '+compass[j],angles[j]*90+'°',l.v[j].map(i=>coord(rotate(i,w,angles[j]),w,t)).join('; ')].join(' · ');
+  const grid=l.v.map((source,j)=>{
+    const printed=new Set(source.map(i=>rotate(i,w,angles[j])));
+    const dots=range(w*w).map(i=>printCell(printed.has(i)?symbol(0):'')).join('');
+    return button('c'+j,label(j),`<span class="board" style="--n:${w}">${dots}</span>`,{className:'rot-piece',off:done});
+  }).join('');
+  const labels=[Array(2*w).fill(undefined),Array(2*w).fill(undefined)];
+  l.c.forEach(([a,i,n])=>{labels[a][i]=n;});
+  return rimGrid(2*w,`<div class="rot-tiles">${grid}</div>`,labels,t,tileCounts(l,angles))+
+    tools(t,angles.map((n,j)=>button('rotate-'+j,label(j),compass[j]+' '+n*90+'°',
+      {className:'chip'+(angles.filter(a=>a===n).length>1?' repeat-angle':''),off:done})).join(''));
+}
+function overprintBoard(l,s,t,done){
+  const {w}=l,dots=s.board.dots, ink=new Set(unionInk(w,dots)), allowed=new Set(l.c);
+  const paper=range(w*w).map(i=>printCell(allowed.has(i)?ink.has(i)?symbol(0):ring:'')).join('');
+  const specs=l.c.map(i=>coord(i,w,t)+' '+t(ink.has(i)?'dot':'hollow-circle')).join('; ');
+  const grid=range(w*w).map(i=>cell(i,w,t,dots.includes(i)?symbol(0):'',
+    [t(dots.includes(i)?'dot':'empty')],dots.includes(i)?'played':'vacant',done)).join('');
+  return `<div class="rot-impression"><span>${t('print')}</span><div class="board print" style="--n:${w}" role="img" aria-label="${t('print')}: ${specs}">${paper}</div></div>`+
+    rimGrid(w,`<div class="board" style="--n:${w}">${grid}</div>`,l.v,t,inkTotals(w,dots));
+}
+
 export function renderBoard(id, level, session, t, done) {
+  if(id==='10') return copiesBoard(level,session,t,done);
+  if(id==='14') return quarterBoard(level,session,t,done);
+  if(id==='15') return overprintBoard(level,session,t,done);
   if(trailIds.includes(id)) return trailBoard(id,level,session,t,done);
   if(['04','23','24'].includes(id)) return pathBoard(id,level,session,t,done);
   if(patternIds.includes(id)) return patternGrid(id,level,session,t,done);

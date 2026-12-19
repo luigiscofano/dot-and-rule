@@ -128,3 +128,21 @@ para montar as pistas de círculos. O solucionador valida as trinta fases e
 900 amostras dos geradores; os mapas só serão oficiais após calibração.
 
 </details>
+
+<details>
+<summary>Misprint, Quarter Turn e Overprint: giros e impressão</summary>
+
+Misprint preserva as quatro cópias, inclusive os erros por ausência, e não
+embute a figura original nem a lista de erros no pacote jogável. O motor
+compara as cópias na mesma orientação e só aceita a posição minoritária.
+Quarter Turn testa as 24 atribuições de ângulos e valida pistas de linhas
+e colunas inteiras. Overprint combina propagação de totais com a condição
+de que toda marca impressa precisa de pelo menos uma das duas origens.
+
+As quinze âncoras e as quinze fases novas têm solução única pelo motor.
+A suíte também verifica 900 tabuleiros gerados por semente, estabilidade
+do estado ao desfazer/refazer e conflitos demonstráveis. A calibração de
+dificuldade continua separada desses testes. Execute
+`node --test tests/rotation-prints.test.mjs`.
+
+</details>
