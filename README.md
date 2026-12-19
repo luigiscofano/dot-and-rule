@@ -69,3 +69,7 @@ static steps by default. An example never writes to the active game or
 reveals a campaign solution. See the [tutorial engineering notes](docs/engenharia/tutoriais.md).
 
 </details>
+
+The [difficulty report](docs/engenharia/dificuldade.md) tracks the 290
+candidate boards and 87 generated combinations. It separates verified
+solvability and generation from the ongoing difficulty review.

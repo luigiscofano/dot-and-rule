@@ -1,0 +1,87 @@
+# Dificuldade: linha de base para calibrar as campanhas
+
+[Engenharia](README.md) · [Matriz](matriz.csv) · [Testes](../../tests/README.md)
+
+As campanhas contêm dez candidatos por jogo. Solubilidade não basta:
+surpresas de esforço entre duas fases e um último nível mais simples do
+que a fase anterior pedem investigação. Este relatório registra os
+sinais do motor antes de mexer na ordem ou nos tabuleiros de referência.
+
+```sh
+node tools/campaign-audit.mjs > campaign-audit.json
+node tools/generator-audit.mjs --json > generator-audit.json
+```
+
+## O que interpretar
+
+O sinal primário de cada jogo é apenas uma primeira medida de carga:
+número de comparações, regiões ainda ambíguas, comprimento da rota ou
+quantidade de peças a coordenar. Um decréscimo pede leitura dos sinais
+secundários. Por exemplo, uma rota curta pode exigir mais planejamento
+por ter mais curvas e saídas plausíveis; um Dial maior pode ser mais
+fácil se quase todos os pares forem imediatamente forçados.
+
+O programa também relata sinais próprios de cada mecânica: pistas
+sobrepostas, eixos diagonais, interseções de trilhas, lacunas nas pistas,
+mais de uma composição para um alvo e esforço do solucionador. Nós de
+busca dependem do algoritmo de busca, não medem diretamente o esforço
+humano. Dimensão ou número de cliques sozinhos também não validam a
+dificuldade.
+
+## Linha de base dos 29 jogos
+
+A tabela é da sequência candidata, antes do ajuste. Cada inversão
+conta uma queda entre fases adjacentes no primeiro sinal. Zero quedas
+não significa que a campanha já esteja calibrada.
+
+| Jogo | Sinal inicial | Quedas | Valores nas dez fases |
+|---|---|---:|---|
+| Mirror Line | comparações | 0 | 16 · 16 · 16 · 16 · 25 · 36 · 36 · 36 · 49 · 64 |
+| Blackout | comparações | 0 | 9 · 16 · 16 · 16 · 25 · 36 · 36 · 36 · 49 · 64 |
+| Ripple | área da grade | 1 | 9 · 16 · 16 · 16 · 25 · 25 · 36 · 25 · 36 · 36 |
+| Rigid Line | colunas | 2 | 4 · 4 · 5 · 4 · 6 · 6 · 7 · 6 · 7 · 8 |
+| Beacon Run | passos | 4 | 7 · 10 · 8 · 6 · 16 · 10 · 18 · 12 · 22 · 22 |
+| Inflow | casas abertas | 1 | 8 · 8 · 11 · 8 · 11 · 15 · 15 · 15 · 24 · 24 |
+| Underpass | casas abertas | 2 | 4 · 8 · 8 · 8 · 12 · 14 · 18 · 13 · 24 · 19 |
+| Cascade | casas abertas | 3 | 3 · 5 · 6 · 5 · 10 · 9 · 14 · 9 · 20 · 20 |
+| Offset | largura | 1 | 3 · 4 · 4 · 4 · 5 · 5 · 6 · 5 · 7 · 7 |
+| Misprint | comparações | 0 | 16 · 36 · 36 · 36 · 64 · 100 · 100 · 100 · 144 · 196 |
+| Skip Turn | passos | 3 | 3 · 5 · 8 · 6 · 8 · 8 · 15 · 10 · 19 · 12 |
+| Pulse Ring | pistas ausentes | 3 | 0 · 2 · 3 · 2 · 5 · 5 · 6 · 5 · 7 · 6 |
+| Seams | pares | 2 | 3 · 8 · 6 · 8 · 8 · 12 · 15 · 12 · 18 · 24 |
+| Quarter Turn | comparações | 0 | 16 · 36 · 36 · 36 · 36 · 64 · 64 · 64 · 100 · 100 |
+| Overprint | posições | 2 | 5 · 11 · 7 · 11 · 12 · 16 · 17 · 17 · 27 · 24 |
+| Fold | largura | 1 | 6 · 8 · 6 · 8 · 8 · 10 · 10 · 10 · 12 · 12 |
+| Margin | largura | 1 | 3 · 4 · 4 · 4 · 5 · 5 · 6 · 5 · 7 · 7 |
+| Reverse | passos | 4 | 4 · 6 · 8 · 6 · 14 · 8 · 20 · 8 · 24 · 12 |
+| Core | casas abertas | 4 | 4 · 4 · 7 · 4 · 11 · 8 · 15 · 8 · 20 · 15 |
+| Dial | pares | 1 | 2 · 3 · 3 · 3 · 4 · 4 · 5 · 4 · 6 · 6 |
+| Wave | casas abertas | 5 | 5 · 4 · 11 · 4 · 18 · 12 · 27 · 12 · 37 · 23 |
+| Perforate | retângulos | 2 | 3 · 6 · 5 · 6 · 6 · 8 · 8 · 8 · 11 · 10 |
+| Stride | passos | 4 | 3 · 4 · 5 · 4 · 8 · 7 · 11 · 7 · 14 · 12 |
+| Halfway | pares | 3 | 2 · 3 · 4 · 3 · 6 · 6 · 8 · 6 · 11 · 10 |
+| Slantwise | casas abertas | 2 | 4 · 9 · 9 · 9 · 16 · 16 · 25 · 16 · 36 · 25 |
+| Odd Tracks | trilhas | 3 | 3 · 4 · 5 · 4 · 8 · 8 · 11 · 8 · 14 · 13 |
+| Sight Line | área da grade | 0 | 9 · 16 · 16 · 16 · 25 · 25 · 25 · 25 · 36 · 36 |
+| Tandem | regiões indecisas | 4 | 1 · 1 · 2 · 1 · 5 · 3 · 7 · 1 · 10 · 4 |
+| Split Vote | casas abertas | 5 | 5 · 4 · 10 · 4 · 12 · 9 · 20 · 9 · 32 · 16 |
+
+## Geração aleatória
+
+A execução de referência usou 100 sementes por combinação: 8.700
+amostras nas 87 combinações, com nenhuma falha de geração ou tabuleiro
+inicialmente resolvido. Houve 28 repetições de representação dentro da
+mesma combinação (por exemplo, Skip Turn fácil produziu 94 tabuleiros
+distintos). Comparar JSON canônico não detecta simetrias, então a
+diversidade real não é maior que a reportada. Latência aparece separada
+e depende do equipamento; não é uma medida da dificuldade.
+
+## Próxima etapa de calibração
+
+Para cada queda, comparar opções iniciais e dependências, desenhar um
+exemplo para o objetivo da fase e escolher uma semente alternativa ou
+mover uma âncora apenas com justificativa e mapeamento. Reexecutar
+provas de regra e estabilidade com o índice novo. A calibração também
+deve procurar sobreposição entre as faixas fácil/médio/difícil,
+comparando distribuições em vez de confiar em três tamanhos nominais.
+As 290 fases não são tratadas como campanha oficial neste relatório.

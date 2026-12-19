@@ -50,3 +50,7 @@ a identificação do tabuleiro aleatório e o idioma selecionado.
 confere que nenhum é uma fase oficial candidata e renderiza cada etapa nos
 quatro idiomas. `tutorial-browser.mjs` abre os 29 tutoriais em desktop e
 celular emulado e testa o isolamento do save, retorno de foco e pausa.
+
+`difficulty-signals.test.mjs` garante que os perfis dos 290 tabuleiros
+sejam completos e numéricos. Veja a [metodologia de dificuldade](../docs/engenharia/dificuldade.md)
+para limites de interpretação.

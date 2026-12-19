@@ -183,3 +183,9 @@ e distinguir um teste de navegador de uma instalação em aparelho físico.
 O [guia de tutoriais](tutoriais.md) documenta a reprodução de exemplos
 independentes, o teste contra as fases oficiais candidatas e o isolamento
 do progresso.
+
+## Linha de base de dificuldade
+
+O [relatório de dificuldade](dificuldade.md) atualiza a auditoria para
+as 87 combinações e identifica quedas em sinais específicos nas
+290 fases candidatas, sem proclamar calibração concluída.
