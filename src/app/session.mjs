@@ -6,6 +6,7 @@ import { generateInflow, generateTandem, generateSplitVote } from '../logic/gene
 import { generateMirror, generateBlackout, mirrorStatus, blackoutStatus } from '../logic/prints.mjs';
 import { deductionIds, dotGames, deductionStatus, deductionHint, generateDeduction } from '../logic/deductions.mjs';
 import { generatePlacement, layoutSize, placementIds, placementStatus, placementHint } from '../logic/placement.mjs';
+import { generatePattern, patternIds, patternHint, patternStatus } from '../logic/pattern-grids.mjs';
 import { orthogonal } from '../logic/search.mjs';
 
 export const games = [
@@ -17,7 +18,10 @@ export const games = [
   { id: '09', title: 'Offset', group: 'position', generate: (...args) => generatePlacement('09',...args) },
   { id: '16', title: 'Fold', group: 'position', generate: (...args) => generatePlacement('16',...args) },
   { id: '17', title: 'Margin', group: 'position', generate: (...args) => generatePlacement('17',...args) },
+  { id: '19', title: 'Core', group: 'patterns', generate: (...a) => generatePattern('19',...a) },
+  { id: '21', title: 'Wave', group: 'patterns', generate: (...a) => generatePattern('21',...a) },
   { id: '25', title: 'Slantwise', group: 'lines', generate: (...args) => generateDeduction('25',...args) },
+  { id: '26', title: 'Odd Tracks', group: 'patterns', generate: (...a) => generatePattern('26',...a) },
   { id: '27', title: 'Sight Line', group: 'position', generate: (...args) => generateDeduction('27',...args) },
   { id: '28', title: 'Tandem', group: 'position', generate: generateTandem },
   { id: '29', title: 'Split Vote', group: 'patterns', generate: generateSplitVote },
@@ -114,6 +118,12 @@ export function tandemBlocked(level, dots) {
 }
 
 export function chooseCell(id, level, s, i) {
+  if(id==='26'){
+    if(!Number.isInteger(i)||i<0||i>=level.g.length) return null;
+    const dots=s.board.dots.includes(i)?s.board.dots.filter(j=>j!==i):[...s.board.dots,i];
+    commit(s,{dots});
+    return null;
+  }
   const placement=placementIds.includes(id);
   const count=id==='08'?level.w*(level.w+1)/2:level.w*(placement?layoutSize(id,level)[1]:level.h??level.w);
   if (!Number.isInteger(i) || i<0 || i>=count) return null;
@@ -179,18 +189,22 @@ export function chooseCell(id, level, s, i) {
 }
 
 export function chooseShape(level, s, shape, id='29') {
-  if (s.selected === null || !(id==='08'?[0,1,2,null]:[0,1,null]).includes(shape)) return null;
+  const values=id==='19'?Array.from({length:level.w},(_,i)=>i+1):id==='08'?[0,1,2]:[0,1];
+  if (s.selected === null || (shape!==null&&!values.includes(shape))) return null;
+  if (patternIds.includes(id)&&Object.hasOwn(level.givens??{},s.selected)) return null;
   const shapes = { ...s.board.shapes };
   if (shape === null) delete shapes[s.selected];
   else shapes[s.selected] = shape;
   commit(s, { shapes });
   s.selected = null;
+  if(patternIds.includes(id)) return patternStatus(id,level,s.board)==='conflict'?'pattern-'+id+'-conflict':null;
   if(deductionIds.includes(id)) return deductionStatus(id,level,s.board)==='conflict' ? 'reason-'+id+'-conflict' : null;
   const reason = splitVoteHint(level, shapes);
   return reason === 'split-count-conflict' ? reason : null;
 }
 
 export function hint(id, level, s) {
+  if(patternIds.includes(id)) return patternHint(id,level,s.board);
   if(placementIds.includes(id)) return placementHint(id,level,s.board.dots);
   if(deductionIds.includes(id)) return deductionHint(id,level,s.board);
   if (id === '01') return mirrorStatus(level,s.board.dots)==='conflict'?'mirror-conflict':'mirror-'+level.axis;
@@ -200,6 +214,7 @@ export function hint(id, level, s) {
   return splitVoteHint(level, s.board.shapes);
 }
 export function won(id, level, s) {
+  if(patternIds.includes(id)) return patternStatus(id,level,s.board)==='complete';
   if(placementIds.includes(id)) return placementStatus(id,level,s.board.dots)==='complete';
   if(deductionIds.includes(id)) return deductionStatus(id,level,s.board)==='complete';
   if (id === '01') return mirrorStatus(level,s.board.dots)==='complete';

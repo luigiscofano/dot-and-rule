@@ -89,3 +89,17 @@ Reprodução: `node --test tests/placement.test.mjs`. A campanha cumulativa
 soma 120 candidatos, ainda sem calibração de dificuldade humana.
 
 </details>
+
+<details>
+<summary>Core, Wave e Odd Tracks: pistas e paridade</summary>
+
+Os três jogos acrescentam 30 fases candidatas de solução única (15 são as
+âncoras da prévia) e três novas faixas de geração por jogo. A matriz distingue
+checagem formal de dificuldade medida por jogadores. Em Core e Wave, as
+regras combinam os valores dados pela linha, pela coluna e pelas pistas; em
+Odd Tracks, cada interseção conserva apenas a paridade das inversões. A dica
+chama atenção para a regra que pode ser aplicada, sem selecionar a casa nem
+marcar uma seta em nome do jogador. A auditoria automatizada de sementes
+verifica 100 tabuleiros em cada uma das nove combinações de jogo e faixa.
+
+</details>

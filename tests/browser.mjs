@@ -100,6 +100,31 @@ try {
       await press('l10');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
     }
+    for(const [id,name,moves] of [
+      ['19','Core',['c1','tool-digit-1','c4','tool-digit-2','c7','tool-digit-3','c8','tool-digit-2']],
+      ['21','Wave',['c0','tool-vertical','c3','tool-horizontal','c6','tool-vertical','c7','tool-vertical','c8','tool-horizontal']],
+      ['26','Odd Tracks',['c0']],
+    ]) {
+      await press('menu');
+      await press('g'+id);
+      await page.getByRole('heading',{name,exact:true}).waitFor();
+      await press('hint');
+      assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
+      for(const move of moves) await press(move);
+      await el('advance').waitFor({state:'visible'});
+      await page.reload();
+      await el('advance').waitFor({state:'visible'});
+      await press('undo');
+      assert.equal(await el('advance').count(),0);
+      await press('redo');
+      await el('advance').waitFor({state:'visible'});
+      await press('l10');
+      for(const lang of ['en','pt-BR','es','fr']){
+        await page.locator('#language').selectOption(lang);
+        assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      }
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
+    }
     assert.deepEqual(errors,[]);
     console.log(`Browser: ${width}×${height}, ${touch?'touch':'keyboard'}, all routes passed`);
     await context.close();

@@ -17,3 +17,8 @@ Use Node.js 22 or later. Run `node --test tests/logic.test.mjs` for the independ
   nem auditoria de acessibilidade.
 
 </details>
+
+`pattern-grids.test.mjs` confere as 30 fases de Core, Wave e Odd Tracks,
+compara as 15 âncoras com a referência, prova unicidade, testa estados
+incompatíveis e equivalentes e valida 900 amostras de geração. O roteiro
+Chromium também joga as três fases iniciais, recarrega e usa desfazer/refazer.

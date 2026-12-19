@@ -1,3 +1,4 @@
+import { patternIds, trackDots } from '../logic/pattern-grids.mjs';
 import { arrowGlyphs, cornerTerms, distance, isRippleBlocked, sightRay } from '../logic/deductions.mjs';
 import { layoutSize, placementIds } from '../logic/placement.mjs';
 import { tandemBlocked, tandemPairs } from './session.mjs';
@@ -172,7 +173,37 @@ function placement(id,l,s,t,done) {
   return settings+`<div class="board placement p-${id}${view==='full'?'':' zoom'}" style="--n:${cols}">${markup}${outer.join('')}${axis}</div>`+after;
 }
 
+function patternGrid(id,l,s,t,done){
+  const {w}=l, tracks=id==='26', core=id==='19';
+  const measure=(n,w)=>(n+.5)*100/w;
+  if(tracks){
+    const filled=trackDots(l,s.board.dots);
+    const cells=filled.map((v,i)=>`<span class="cell track-circle" role="img" aria-label="${coord(i,w,t)}, ${t(v?'solid-circle':'hollow-circle')}">${v?symbol(0):'<i class="hollow-dot" aria-hidden="true"></i>'}</span>`).join('');
+    const switches=l.g.map((d,i)=>{
+      const [direction, place, axis, n]=d<w
+        ? ['↓','above','col',d] : d<2*w ? ['→','left','row',d-w] : ['↗','below','col',d-2*w];
+      const action=button('c'+i,`${direction} ${t(axis)} ${n+1}`,direction,{className:'track-switch',pressed:s.board.dots.includes(i),off:done});
+      return `<span class="rim-mark ${place}" style="--at:${measure(n,w)}%">${action}</span>`;
+    }).join('');
+    return `<div class="board pattern-rim track-board" style="--n:${w}">${cells}${switches}</div><p class="dot-total" aria-live="polite">${t('solid-circle')}: ${filled.filter(Boolean).length} / ${w*w}</p>`;
+  }
+  const text = value => core ? String(value) : value===0 ? '┃' : '━';
+  const label = v => core ? String(v) : t(v===0?'vertical':'horizontal');
+  const cells=Array.from({length:w*w},(_,i)=>{
+    const printed=Object.hasOwn(l.givens,i), v=l.givens[i]??s.board.shapes[i];
+    return cell(i,w,t,v===undefined?'':text(v),[v===undefined?t('empty'):label(v),...(printed?[t('fixed')]:[]),...(s.selected===i?[t('selected')]:[])],
+      'numeric '+(printed?'fixed':v===undefined?'vacant':'played')+(s.selected===i?' selected':''),done||printed);
+  }).join('');
+  const clues=core?l.c.map(([y,x,n])=>`<span class="core-pin" role="img" aria-label="${t('block-clue')}, ${coord(y*w+x,w,t)}: ${n}" style="left:${(x+1)*100/w}%;top:${(y+1)*100/w}%">${n}</span>`).join('')
+    :l.c.map((n,i)=>`<span class="rim-mark ${i<w?'left':'above'}" style="--at:${measure(i%w,w)}%" role="img" aria-label="${t(i<w?'row':'col')} ${i%w+1}: ${n}">${n}</span>`).join('');
+  const keys=(core?Array.from({length:w},(_,i)=>['digit-'+(i+1),String(i+1)]):[['vertical','┃'],['horizontal','━']]);
+  const rack=keys.map(([key,glyph])=>button('tool-'+key,core?glyph:t(key),glyph,{className:'chip',off:done||s.selected===null})).join('');
+  return `<div class="board clue-board ${core?'core-board':'pattern-rim wave-board'}" style="--n:${w}">${cells}${clues}</div>`+
+    tools(t,rack+tool('tool-erase',t,undefined,done||s.selected===null,t('erase')));
+}
+
 export function renderBoard(id, level, session, t, done) {
+  if(patternIds.includes(id)) return patternGrid(id,level,session,t,done);
   if(placementIds.includes(id)) return placement(id,level,session,t,done);
   const board = { '01':printGrid, '02':printGrid };
   if(id==='03'||id==='27') return clueGrid(id,level,session,t,done);
