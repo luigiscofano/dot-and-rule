@@ -17,6 +17,7 @@ jobs:
       - run: node tools/build-tutorials.mjs --check
       - run: node tools/campaign-audit.mjs > /tmp/campaign-audit.json
       - run: node tools/generator-audit.mjs --seeds=3 > /tmp/generator-audit.md
+      - run: node tools/random-calibration-audit.mjs --seeds=10 > /tmp/random-band-audit.json
       - run: node tools/build-offline.mjs --check
   browser:
     runs-on: ubuntu-24.04

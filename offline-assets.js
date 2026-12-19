@@ -1,6 +1,6 @@
 // Gerado por tools/build-offline.mjs.
 self.DOT_AND_RULE_ASSETS = {
-  "version": "05d2a797c4cb72f8",
+  "version": "3c107534187bc480",
   "entries": [
     "./",
     "./assets/icon-180.png",
@@ -20,6 +20,7 @@ self.DOT_AND_RULE_ASSETS = {
     "./src/app/main.mjs",
     "./src/app/pattern-hint-copy.mjs",
     "./src/app/position-hint-copy.mjs",
+    "./src/app/random-worker.mjs",
     "./src/app/ring-hint-copy.mjs",
     "./src/app/session.mjs",
     "./src/app/strings.mjs",
@@ -30,24 +31,30 @@ self.DOT_AND_RULE_ASSETS = {
     "./src/app/tutorial-frames.mjs",
     "./src/logic/covers.mjs",
     "./src/logic/deductions.mjs",
+    "./src/logic/difficulty-signals.mjs",
     "./src/logic/generate.mjs",
     "./src/logic/inflow.mjs",
     "./src/logic/junction-hints.mjs",
+    "./src/logic/link-difficulty.mjs",
     "./src/logic/link-hints.mjs",
     "./src/logic/paired-routes.mjs",
+    "./src/logic/pattern-difficulty.mjs",
     "./src/logic/pattern-grids.mjs",
     "./src/logic/placement.mjs",
     "./src/logic/position-hints.mjs",
     "./src/logic/prints.mjs",
+    "./src/logic/random-bands.mjs",
     "./src/logic/rigid-line.mjs",
     "./src/logic/ring-hints.mjs",
     "./src/logic/rings.mjs",
     "./src/logic/rotation-prints.mjs",
+    "./src/logic/round-difficulty.mjs",
     "./src/logic/route-hints.mjs",
     "./src/logic/search.mjs",
     "./src/logic/split-vote.mjs",
     "./src/logic/tandem.mjs",
     "./src/logic/trails.mjs",
+    "./src/logic/vote-difficulty.mjs",
     "./sw.js"
   ]
 };

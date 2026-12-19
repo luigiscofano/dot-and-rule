@@ -29,12 +29,21 @@ try{
   await page.locator('[data-action="random"]').tap();
   await page.locator('[data-action="generate"]').tap();
   await page.getByText(/Semente/).waitFor();
-  const active=await page.locator('.eyebrow').textContent();
+  let active=await page.locator('.eyebrow').textContent();
   await context.setOffline(true);
   await page.reload();
   assert.equal(await page.locator('.eyebrow').textContent(),active);
   await page.locator('[data-action="hint"]').tap();
   assert.match(await page.locator('.notice').textContent(),/Raciocínio/);
+  // O trabalhador e seus módulos precisam estar no cache, não só o mapa anterior.
+  await page.locator('[data-action="random"]').tap();
+  await page.locator('#difficulty').selectOption('hard');
+  await page.locator('[data-action="generate"]').tap();
+  await page.waitForFunction(previous=>{
+    const label=document.querySelector('.eyebrow')?.textContent;
+    return label!==previous&&label?.includes('Difícil')&&label.includes('Semente');
+  },active);
+  active=await page.locator('.eyebrow').textContent();
   await context.setOffline(false);
   revision=2;
   await page.evaluate(async()=>{const sw=await navigator.serviceWorker.getRegistration();await sw.update();});

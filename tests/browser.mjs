@@ -29,6 +29,7 @@ try {
     await press('random');
     await page.locator('#difficulty').selectOption('hard');
     await press('generate');
+    await el('campaign').waitFor();
     assert.match(await page.locator('.eyebrow').textContent(),/Difficile.*Graine/);
     const seedLabel=await page.locator('.eyebrow').textContent();
     await page.reload();
