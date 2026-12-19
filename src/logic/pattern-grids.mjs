@@ -119,14 +119,14 @@ export function patternHint(id,l,board) {
   return l.c.some(n=>n===0||n===l.w-1)?'pattern-21-extreme':'pattern-21-parity';
 }
 
-function makeGrid(id,rank,random) {
-  const w=(id==='19'?[3,4,5]:[3,5,7])[rank];
+function makeGrid(id,rank,random,options) {
+  const w=options.width??(id==='19'?[3,4,5]:[3,5,7])[rank];
   let values,c;
   if(id==='19'){
     const rows=shuffle(range(w),random),cols=shuffle(range(w),random),numbers=shuffle(digits(w),random);
     values=rows.flatMap(y=>cols.map(x=>numbers[(y+x)%w]));
     const windows=range(w-1).flatMap(y=>range(w-1).map(x=>[y,x]));
-    c=shuffle(windows,random).slice(0,[2,5,10][rank]).map(([y,x])=>{
+    c=shuffle(windows,random).slice(0,options.clues??[2,5,10][rank]).map(([y,x])=>{
       const a=keyOf(x,y,w);
       return [y,x,singletonSum([a,a+1,a+w,a+w+1].map(i=>values[i]))];
     });
@@ -136,7 +136,7 @@ function makeGrid(id,rank,random) {
   }
   const givens=Object.fromEntries(values.map((x,i)=>[i,x])), l={w,c,givens};
   let removed=0;
-  const required=(id==='19'?[4,8,15]:[4,12,23])[rank];
+  const required=options.open??(id==='19'?[4,8,15]:[4,12,23])[rank];
   for(const i of shuffle(range(w*w),random)){
     delete givens[i];
     const r=solveGrid(id,l,{}, {budget:18000});
@@ -147,8 +147,8 @@ function makeGrid(id,rank,random) {
   return removed<required ? null : {level:l,assessment:{unique:true,open:removed,nodes:final.nodes,deductions:final.deductions}};
 }
 
-function makeTracks(rank,random) {
-  const w=[3,5,7][rank], desired=[4,8,13][rank], g=[];
+function makeTracks(rank,random,options) {
+  const w=options.width??[3,5,7][rank], desired=options.tracks??[4,8,13][rank], g=[];
   const v=Array(w*w).fill(1);
   for(const d of shuffle(range(3*w),random)){
     const candidate=[...g,d];
@@ -162,11 +162,11 @@ function makeTracks(rank,random) {
   return {level,assessment:{unique:true,switches:g.length,rank:solveTracks(level).rank}};
 }
 
-export function generatePattern(id,seed,difficulty) {
+export function generatePattern(id,seed,difficulty,options={}) {
   if(!patternIds.includes(id)) throw new RangeError('Unknown pattern');
   const rank=difficultyIndex(difficulty), random=seeded(seed);
   for(let trial=0;trial<30;trial++){
-    const result=id==='26'?makeTracks(rank,random):makeGrid(id,rank,random);
+    const result=id==='26'?makeTracks(rank,random,options):makeGrid(id,rank,random,options);
     if(result) return result;
   }
   throw new Error('No validated board for this seed');

@@ -68,8 +68,8 @@ export function ringHint(id,l,board){
   return 'pulse-sources';
 }
 
-function buildPulse(random,r){
-  const {counts}=prepared[random(prepared.length)], c=Object.fromEntries(counts.entries()), min=[10,7,5][r];
+function buildPulse(random,r,clues){
+  const {counts}=prepared[random(prepared.length)], c=Object.fromEntries(counts.entries()), min=clues??[10,7,5][r];
   // Uma contagem completa também pode coincidir para dois conjuntos de emissores.
   if(solvePulse({c},[],2).length!==1) return null;
   for(const i of shuffle(range(12),random)){
@@ -85,16 +85,16 @@ function randomPairs(cells,random){
   const i=1+2*random(cells.length/2);
   return [[cells[0],cells[i]],...randomPairs(cells.slice(1,i),random),...randomPairs(cells.slice(i+1),random)];
 }
-export function generateRings(id,seed,difficulty){
+export function generateRings(id,seed,difficulty,{width,clues}={}){
   const r=difficultyIndex(difficulty),random=seeded(seed);
   if(id==='12'){
     for(let i=0;i<150;i++){
-      const candidate=buildPulse(random,r);
+      const candidate=buildPulse(random,r,clues);
       if(candidate) return candidate;
     }
     throw new Error('Could not generate a unique pulse pattern');
   }
-  const w=[6,8,12][r],cells=range(w);
+  const w=width??[6,8,12][r],cells=range(w);
   for(let i=0;i<150;i++){
     const v=shuffle(cells.map(j=>j+1),random);
     const c=randomPairs(cells,random).map(([a,b])=>v[a]+v[b]).sort((a,b)=>a-b);
