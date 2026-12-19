@@ -32,8 +32,8 @@ export function shuffle(values, random) {
   return copy;
 }
 
-function inflowCandidate(rank, random) {
-  const w = [3, 4, 5][rank], h = [3, 4, 5][rank], n = w * h;
+function inflowCandidate(rank, random, options) {
+  const w = options.width??[3, 4, 5][rank], h = options.height??[3, 4, 5][rank], n = w * h;
   const root = random(n), depth = Array(n).fill(-1), links = Array(n).fill(-1);
   depth[root] = 0;
   const frontier = neighbors(root, w, h).map(j => [root, j]);
@@ -48,19 +48,19 @@ function inflowCandidate(rank, random) {
   const extra = range(n).flatMap(i => neighbors(i, w, h)
     .filter(j => i < j && links[i] !== j && links[j] !== i).map(j => [i, j]));
   const channels = links.flatMap((from, i) => from < 0 ? [] : [[Math.min(i, from), Math.max(i, from)]])
-    .concat(shuffle(extra, random).slice(0, [1, 4, 9][rank]))
+    .concat(shuffle(extra, random).slice(0, options.extra??[1, 4, 9][rank]))
     .sort(([a,b],[c,d]) => a-c || b-d);
   const candidates = shuffle(range(n).filter(i => i !== root), random).sort((a, b) => depth[b] - depth[a]);
-  const clues = Object.fromEntries(candidates.slice(0, [4, 5, 6][rank]).map(i => [i, depth[i]]));
+  const clues = Object.fromEntries(candidates.slice(0, options.clues??[4, 5, 6][rank]).map(i => [i, depth[i]]));
   const level = { w, h, root, channels, clues };
   if (!checkInflow(level, links).valid) throw new Error('Generated routing did not satisfy the clues');
   return { level, evidence: { openNodes: n - 1, redundantChannels: channels.length - n + 1, maxDepth: Math.max(...depth) } };
 }
 
-export function generateInflow(seed, difficulty) {
+export function generateInflow(seed, difficulty, options={}) {
   const rank = difficultyIndex(difficulty), random = seeded(seed);
   for (let attempt = 0; attempt < 30; attempt++) {
-    const result = inflowCandidate(rank, random);
+    const result = inflowCandidate(rank, random, options);
     const proof = solveInflow(result.level, { budget: 3500 });
     if (proof.links && checkInflow(result.level, proof.links).valid)
       return { ...result, evidence: { ...result.evidence, nodes: proof.nodes } };
