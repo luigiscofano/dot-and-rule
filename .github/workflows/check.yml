@@ -15,7 +15,7 @@ jobs:
       - run: node --test tests/*.test.mjs
       - run: node tools/build-campaign.mjs --check
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
