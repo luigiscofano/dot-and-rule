@@ -1,0 +1,38 @@
+name: Incorporar a galeria verificada
+on:
+  push:
+    branches: [docs/galeria-importacao]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  incorporar:
+    if: github.repository == 'luigiscofano/dot-and-rule'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: dot-and-rule-galeria
+          path: /tmp/dot-and-rule-galeria
+          github-token: ${{ github.token }}
+          run-id: 50459648075
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pillow==11.3.0
+      - name: Conferir e gravar os arquivos na branch de revisão
+        run: |
+          set -euo pipefail
+          python tools/check-gallery.py /tmp/dot-and-rule-galeria
+          git switch -c docs/galeria-real
+          mkdir -p docs/galeria
+          cp -a /tmp/dot-and-rule-galeria/. docs/galeria/
+          git rm .github/workflows/import-gallery.yml
+          git add docs/galeria
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Incluir as capturas reais e miniaturas verificadas'
+          git push origin HEAD:refs/heads/docs/galeria-real
