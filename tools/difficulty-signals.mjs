@@ -1,7 +1,7 @@
 import {solveRigid} from '../src/logic/rigid-line.mjs';
 import {solveTrail,trailNext} from '../src/logic/trails.mjs';
 import {flowChannels,solveInflow} from '../src/logic/inflow.mjs';
-import {solveDeduction} from '../src/logic/deductions.mjs';
+import {deductionWaves,solveDeduction} from '../src/logic/deductions.mjs';
 import {solveHalfway,strideOptions} from '../src/logic/paired-routes.mjs';
 import {solvePlacement} from '../src/logic/placement.mjs';
 import {underpassTerms} from '../src/logic/covers.mjs';
@@ -25,7 +25,7 @@ const routeSignals=(id,l)=>{
   const axes=moves.map(m=>Math.abs(m)%l.w===0);
   return {steps:moves.length,forks,turns:axes.slice(1).filter((axis,i)=>axis!==axes[i]).length,searchNodes:nodes};
 };
-const deduce=(id,l,open)=>{const {nodes,branches,deductions}=solveDeduction(id,l);return {open,deductions,branches,searchNodes:nodes};};
+const deduce=(id,l,open)=>{const {nodes,branches,deductions}=solveDeduction(id,l);return {open,...deductionWaves(id,l),deductions,branches,searchNodes:nodes};};
 const place=(id,l)=>{
   const {nodes}=solvePlacement(id,l);
   return {width:l.w,supplied:l.g?.length??0,searchNodes:nodes};
@@ -102,6 +102,10 @@ export const perceptionScore={
   '07':x=>2*x.open+x.overlappingConstraints,
   '11':x=>2*x.steps+x.forks+x.turns,
   '18':x=>2*x.steps+x.forks+x.turns,
+  '03':x=>x.grid+4*x.hiddenDots+2*x.rounds+3*x.remaining,
+  '08':x=>2*x.open+x.rounds+x.remaining,
+  '25':x=>x.open+2*x.rounds,
+  '27':x=>4*x.grid+4*x.rounds+x.remaining,
   '04':x=>2*x.columns+x.free+2*x.levelChanges,
   '09':x=>5*x.width-2*x.supplied+2*x.missingClues,
   '16':x=>4*x.width-2*x.supplied+x.nonzero+x.distinctGaps,
