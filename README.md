@@ -44,6 +44,8 @@ The app opens to the menu, not to a board. Choose a style or browse all games, t
 
 Free play is the default. Turn on Assisted mode inside any game to reject a move when it proves impossible to finish the puzzle; no solution is shown. If a difficult search cannot decide, the game says it could not verify the move. Hint, Undo and Redo remain separate controls.
 
+The compact, illustrated How to play and Assisted mode controls stay easy to tap: their visible faces are 32 px tall, with 44 px touch targets. The framed Your turn note stays separate from the board.
+
 [Offline](docs/engenharia/pwa.md)
 
 Use **Menu**, just left of the language selector, to switch games. Random levels sit beside the campaign picker. Finish a board to reveal a brief victory animation and navigate between levels of the same game.

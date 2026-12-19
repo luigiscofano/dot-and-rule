@@ -124,6 +124,38 @@ try {
     assert.ok(await catalogFits(),'O tema escuro mantém os ícones e títulos alinhados');
     await press('theme');
     await page.locator('.theme-icon--moon').waitFor({state:'visible'});
+    // O exemplo aprovado foi Misprint, na terceira fase, com as duas variantes de assistência.
+    await press('g10');
+    await press('l3');
+    const tutorial=el('tutorial'), assist=el('assist');
+    for (const language of ['pt-BR','es','fr','en']) {
+      await page.locator('#language').selectOption(language);
+      for (const button of [tutorial,assist]) {
+        const box=await button.boundingBox();
+        const insets=await button.evaluate(node=>{
+          const face=getComputedStyle(node,'::before');
+          return [parseFloat(face.top),parseFloat(face.bottom)];
+        });
+        assert.ok(box.width>=44 && box.height>=44,language+' touch target');
+        assert.equal(box.height-insets[0]-insets[1],32,language+' visible face');
+        assert.ok(await button.evaluate(node=>node.scrollWidth<=node.clientWidth),language+' control fits');
+      }
+      assert.equal(await page.locator('.notice .turn-icon[aria-hidden="true"]').count(),1);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    }
+    assert.equal(await tutorial.getAttribute('aria-haspopup'),'dialog');
+    await press('tutorial');
+    await page.locator('.tutorial[open]').waitFor();
+    await page.locator('.tutorial header button').click();
+    assert.equal(await page.locator('.tutorial[open]').count(),0);
+    await press('theme');
+    await press('assist');
+    assert.equal(await assist.getAttribute('aria-pressed'),'true');
+    assert.notEqual(await assist.locator('circle').evaluate(node=>getComputedStyle(node).transform),'none');
+    await press('assist');
+    assert.equal(await assist.getAttribute('aria-pressed'),'false');
+    await press('theme');
+    await press('menu');
     for (const removed of ['05','09','14','15','16','18','19']){
       assert.equal(await el('g'+removed).count(),0,removed);
       await page.goto(appUrl+'#game-'+removed);

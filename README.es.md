@@ -44,6 +44,8 @@ La aplicación abre en el menú, no en un tablero. Elige un estilo o mira todos 
 
 El modo libre es el predeterminado. Activa Modo asistido dentro del juego para bloquear una jugada que impida resolver el tablero, sin revelar la solución. Si la comprobación no es concluyente, el juego lo indica. Pista, Deshacer y Rehacer siguen siendo controles independientes.
 
+Los controles compactos Cómo jugar y Modo asistido tienen iconos propios, 32 px de altura visible y un área táctil de 44 px. El aviso Tu turno permanece en un recuadro separado del tablero.
+
 [Modo sin conexión](docs/engenharia/pwa.md)
 
 Usa **Menu**, a la izquierda del selector de idioma, para cambiar de juego. El nivel aleatorio está junto al selector de campaña. Al ganar, una animación breve da paso a las flechas del nivel anterior y siguiente.
