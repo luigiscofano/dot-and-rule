@@ -36,6 +36,8 @@ La progression reste dans le navigateur. Sur localhost ou HTTPS, utilisez l’in
 
 L’anglais est la langue initiale ; le portugais brésilien, l’espagnol et le français sont disponibles. La marque et les noms des jeux ne changent pas. Les thèmes clair et sombre ont leurs palettes. Navigation et libellés ne dépendent ni de la langue ni de la couleur.
 
+L’application s’ouvre sur le menu, pas sur un plateau. Choisissez un style ou parcourez tous les jeux, puis sélectionnez un titre. Le bouton Menu revient au catalogue sans effacer la progression. L’ouverture respecte la préférence de réduction des animations.
+
 [Mode hors ligne](docs/engenharia/pwa.md)
 
 </details>

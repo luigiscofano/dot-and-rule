@@ -49,6 +49,14 @@ Before and after · 347850
 | 09 | 7 × 7 | 24 | Reference |
 | 10 | 8 × 8 | 29 | Seeded board |
 
+### Sample seed 2026
+
+| # | Size | cells touching multiple clues | |
+|---|---|---:|---|
+| Easy | 4 × 4 | 6 |  |
+| Medium | 5 × 5 | 10 |  |
+| Hard | 6 × 6 | 13 |  |
+
 These are snapshots of the current campaign and a fixed random sample, not a human difficulty rating.
 
 ### Strategy in action
@@ -103,6 +111,14 @@ Antes e depois · 347850
 | 08 | 7 × 7 | 18 | Tabuleiro semeado |
 | 09 | 7 × 7 | 24 | Referência |
 | 10 | 8 × 8 | 29 | Tabuleiro semeado |
+
+### Amostra com semente 2026
+
+| # | Tamanho | casas ligadas a várias pistas | |
+|---|---|---:|---|
+| Fácil | 4 × 4 | 6 |  |
+| Médio | 5 × 5 | 10 |  |
+| Difícil | 6 × 6 | 13 |  |
 
 São retratos da campanha atual e de uma amostra aleatória fixa, não uma medição da dificuldade humana.
 
@@ -159,6 +175,14 @@ Antes y después · 347850
 | 09 | 7 × 7 | 24 | Referencia |
 | 10 | 8 × 8 | 29 | Tablero con semilla |
 
+### Muestra con semilla 2026
+
+| # | Tamaño | casillas ligadas a varias pistas | |
+|---|---|---:|---|
+| Fácil | 4 × 4 | 6 |  |
+| Medio | 5 × 5 | 10 |  |
+| Difícil | 6 × 6 | 13 |  |
+
 Son retratos de la campaña actual y de una muestra aleatoria fija, no una medida de dificultad humana.
 
 ### Estrategia en acción
@@ -213,6 +237,14 @@ Avant et après · 347850
 | 08 | 7 × 7 | 18 | Plateau avec graine |
 | 09 | 7 × 7 | 24 | Référence |
 | 10 | 8 × 8 | 29 | Plateau avec graine |
+
+### Exemple avec la graine 2026
+
+| # | Taille | cases liées à plusieurs indices | |
+|---|---|---:|---|
+| Facile | 4 × 4 | 6 |  |
+| Moyen | 5 × 5 | 10 |  |
+| Difficile | 6 × 6 | 13 |  |
 
 Il s’agit d’un état de la campagne et d’un échantillon fixe, non d’une mesure de la difficulté humaine.
 

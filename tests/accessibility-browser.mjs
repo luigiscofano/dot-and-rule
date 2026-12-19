@@ -8,7 +8,7 @@ try{
   const button=id=>page.locator(`[data-action="${id}"]`).first();
   const active=()=>page.evaluate(()=>document.activeElement?.dataset.action);
   const key=id=>button(id).press('Enter');
-  const choose=async id=>{await key('menu');await key('g'+id);};
+  const choose=async id=>{if(await button('menu').count())await key('menu');await key('g'+id);};
   await page.goto(process.env.APP_URL??'http://127.0.0.1:8765');
   await choose('08');
   await key('c3');
@@ -45,7 +45,7 @@ try{
   for(const language of languages){
     await auditPage.locator('#language').selectOption(language);
     for(const game of games){
-      await auditKey('menu');
+      if(await auditPage.locator('[data-action=menu]').count()) await auditKey('menu');
       await auditKey('g'+game.id);
       assert.equal(await auditPage.locator('html').getAttribute('lang'),language);
       const labels=await auditPage.locator('.field button[data-action]:not(:disabled)').evaluateAll(buttons=>

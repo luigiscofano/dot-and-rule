@@ -7,6 +7,8 @@ Use Node.js 22 or later. Run `node --test tests/logic.test.mjs` for the independ
 <details>
 <summary>Fluxos da aplicação</summary>
 
+`entrance.test.mjs` cobre a rota inicial, os filtros e os quatro idiomas. O roteiro de navegador confirma o catálogo antes do primeiro tabuleiro, filtra por estilo e só então inicia uma partida.
+
 - `node --test tests/*.test.mjs`: ações, vitória, desfazer/refazer, anotações,
   retomada, geração por semente e chaves de dicas nos quatro idiomas.
 - `tests/browser.mjs`: navega com Chromium em 320×640, 390×844, 844×390 e
@@ -76,3 +78,5 @@ ligações e percorre simetrias da grade para evitar variações repetidas.
 ## Edição em revisão
 
 O teste de navegação roda em Chromium, Firefox e WebKit nas larguras móveis de 320 e 390 px, tablet de 768 px, paisagem de 844 px e computador de 1440 px. O Chromium também verifica uso offline, os 29 tutoriais e foco e rótulos semânticos em quatro idiomas. Emulação não é teste em aparelhos físicos.
+
+O teste de navegador em Chromium confere a ordem e a pausa entre o & e o ponto em dois tamanhos, além de pular a abertura com o teclado.

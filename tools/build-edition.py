@@ -137,7 +137,7 @@ def readme(game, dest):
             section += [f'### {label}',tr[field],'']
         section += [f'### {s[4]}',tr['advanced'],'']
         section += [f'### {s[5]}',f'{s[6]} · {game["tutorial"]["seed"]}','']
-        for random in (False,):
+        for random in (False,True):
             name,rows=facts(game,i,random)
             section += [f'### {s[10] if random else s[7]}','',f'| # | {size_label(i)} | {name} | |','|---|---|---:|---|']
             section += ['| '+' | '.join(row)+' |' for row in rows]
