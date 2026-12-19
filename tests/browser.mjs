@@ -121,6 +121,7 @@ try {
     await page.locator('.theme-icon--moon').waitFor({state:'visible'});
     await press('theme');
     await page.locator('.theme-icon--sun').waitFor({state:'visible'});
+    assert.ok(await catalogFits(),'O tema escuro mantém os ícones e títulos alinhados');
     await press('theme');
     await page.locator('.theme-icon--moon').waitFor({state:'visible'});
     for (const removed of ['05','09','15','16','18','19']){

@@ -282,7 +282,7 @@ footer button { min-height:44px; padding:5px 9px; }
 .catalog .catalog-index { color:var(--red); }
 .catalog-content { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:6px; }
 .catalog-icon { width:26px; height:26px; display:block; color:var(--ink); }
-.catalog-title { font-weight:700; }
+.catalog-title { font-weight:700; overflow-wrap:anywhere; }
 .catalog-title small { display:block; }
 .catalog-arrow { color:var(--fade); font-size:18px; }
 @media (max-width:760px) {
