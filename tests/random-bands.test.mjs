@@ -4,6 +4,7 @@ import {difficulties,games,gameFor,getLevel,newSession,readSave,won} from '../sr
 import {pickCalibrated,randomAttempts,randomCuts,randomScore,scoreFits,profileFits} from '../src/logic/random-bands.mjs';
 
 import {difficultyPressure,puzzleProof} from '../src/logic/expert-profile.mjs';
+import {boardArea,expertBenchmark} from '../src/logic/expert-levels.mjs';
 import {expertCuts} from '../src/logic/expert-cuts.mjs';
 
 test('as 116 faixas são distintas, selecionáveis e reabrem o mapa pela semente guardada',()=>{
@@ -26,15 +27,13 @@ test('as 116 faixas são distintas, selecionáveis e reabrem o mapa pela semente
       assert.ok(profileFits(game.id,difficulty,accepted));
       assert.ok(puzzleProof(game.id,accepted.level).unique);
       assert.equal(accepted.pressure,difficultyPressure(game.id,accepted.level));
-      if(game.id==='06')assert.match(accepted.seed,/^v2-\d+$/);
-      if(difficulty==='hard'||difficulty==='expert'){
-        const other=difficulty==='hard'?'expert':'hard';
-        assert.equal(profileFits(game.id,other,accepted),false);
-        if(game.id!=='06'){
-          const sameDimensions=game.generate(accepted.seed,'hard').level;
-          assert.equal(accepted.level.w,sameDimensions.w);
-          assert.equal(accepted.level.h,sameDimensions.h);
-        }
+      if(game.id==='06'&&difficulty!=='expert')assert.match(accepted.seed,/^v2-\d+$/);
+      if(difficulty==='expert'){
+        assert.match(accepted.seed,/^v3-\d+$/);
+        assert.equal(profileFits(game.id,'hard',accepted),false);
+        const baseline=expertBenchmark(game.id,game.finalLevel);
+        assert.ok(accepted.campaignPressure>=baseline.pressure,game.title);
+        assert.ok(boardArea(game.id,accepted.level)>=baseline.area,game.title);
       }
       assert.deepEqual(getLevel(game.id+':'+difficulty+':'+accepted.seed),accepted.level);
     }

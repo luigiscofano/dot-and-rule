@@ -27,3 +27,7 @@ O roteiro da galeria captura o catálogo diretamente na abertura, sem abrir uma 
 - `check-edition.py` verifica PDFs e destinos locais; veja [a receita completa](../docs/edition/README.md).
 
 </details>
+
+### Auditoria do modo Muito difícil
+
+`node tools/random-calibration-audit.mjs --seeds=10` confere se as novas partidas alcançam o tamanho e a pressão da fase 10 de cada jogo; `node tools/build-random-reserve.mjs --check` confere a reserva reproduzível.

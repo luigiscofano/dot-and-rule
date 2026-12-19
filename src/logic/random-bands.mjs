@@ -1,3 +1,4 @@
+import {boardArea,expertBenchmark,expertPressure,expertSeedPrefix} from './expert-levels.mjs';
 import {difficultyIndex} from './generate.mjs';
 import {perceptionScore,signals} from './difficulty-signals.mjs';
 import {difficultyPressure,puzzleProof} from './expert-profile.mjs';
@@ -54,12 +55,12 @@ export function scoreFits(id,difficulty,score){
   return score>mediumMax;
 }
 
-// O recorte entre os patamares altos é comum: não há sobreposição em
-// partidas novas. Sementes legadas continuam reabrindo sem filtragem.
-export function profileFits(id,difficulty,{score,pressure}){
+// Difícil mantém o corte antigo. Muito difícil usa a calibração da
+// campanha: a pressão nova não é comparável diretamente ao corte antigo.
+export function profileFits(id,difficulty,{score,pressure,campaignPressure}){
   if(!scoreFits(id,difficulty,score))return false;
-  if(difficulty==='expert')return Number.isFinite(pressure)&&pressure>expertCuts[id];
-  if(difficulty==='hard')return Number.isFinite(pressure)&&pressure<=expertCuts[id];
+  if(difficulty==='expert')return Number.isFinite(campaignPressure);
+  if(difficulty==='hard')return campaignPressure===undefined&&Number.isFinite(pressure)&&pressure<=expertCuts[id];
   return true;
 }
 
@@ -68,7 +69,8 @@ export function profileFits(id,difficulty,{score,pressure}){
 export function evaluateCandidate(game,difficulty,n,isSolved){
   let level;
   try {
-    ({level}=game.id==='06'?generateInflowSeeded(n,difficulty):game.generate(n,difficulty));
+    ({level}=difficulty==='expert'?game.generateExpert(n):
+      game.id==='06'?generateInflowSeeded(n,difficulty):game.generate(n,difficulty));
   }catch {return null;}
   if(isSolved(level))return null;
   const score=randomScore(game.id,level);
@@ -76,8 +78,15 @@ export function evaluateCandidate(game,difficulty,n,isSolved){
   const proof=puzzleProof(game.id,level);
   if(!proof.unique)return null;
   const pressure=difficultyPressure(game.id,level,proof);
-  if(!profileFits(game.id,difficulty,{score,pressure}))return null;
-  return {seed:game.id==='06'?inflowSeedPrefix+n:n,level,score,pressure};
+  let campaignPressure;
+  if(difficulty==='expert'){
+    const baseline=expertBenchmark(game.id,game.finalLevel);
+    campaignPressure=expertPressure(game.id,level,proof,pressure);
+    if(boardArea(game.id,level)<baseline.area||campaignPressure<baseline.pressure)return null;
+  }
+  if(!profileFits(game.id,difficulty,{score,pressure,campaignPressure}))return null;
+  const prefix=difficulty==='expert'?expertSeedPrefix:game.id==='06'?inflowSeedPrefix:'';
+  return {seed:prefix?prefix+n:n,level,score,pressure,...(campaignPressure===undefined?{}:{campaignPressure})};
 }
 
 export function pickCalibrated(game,difficulty,start,isSolved){
@@ -85,11 +94,13 @@ export function pickCalibrated(game,difficulty,start,isSolved){
   difficultyIndex(difficulty==='expert'?'hard':difficulty);
   if(!Object.hasOwn(randomCuts,game.id))throw new RangeError('Jogo sem faixa calibrada');
   const reserve=reserveSeeds[game.id]?.[difficulty]??[];
-  const sampleLimit=randomAttempts-reserve.length;
-  for(let attempt=0;attempt<randomAttempts;attempt++){
-    const fromReserve=attempt>=sampleLimit;
+  // A prova de rotas grandes é mais custosa. Mantemos novas amostras,
+  // mas usamos a reserva cedo para não prender a geração no celular.
+  const limit=difficulty==='expert'&&['05','18'].includes(game.id)?2:randomAttempts-reserve.length;
+  for(let attempt=0;attempt<limit+reserve.length;attempt++){
+    const fromReserve=attempt>=limit;
     const n=fromReserve
-      ? reserve[(start%reserve.length+attempt-sampleLimit)%reserve.length]
+      ? reserve[(start%reserve.length+attempt-limit)%reserve.length]
       : (start+Math.imul(attempt,277803737))>>>0;
     const result=evaluateCandidate(game,difficulty,n,isSolved);
     if(result)return {...result,attempts:attempt+1,fromReserve};

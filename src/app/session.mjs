@@ -1,3 +1,4 @@
+import {expertOptions,expertSeedPrefix} from '../logic/expert-levels.mjs';
 import {generateInflowSeeded,inflowSeedPrefix} from '../logic/inflow-seeded.mjs';
 import {inflowJunctionReason,misprintReason,underpassReason} from '../logic/junction-hints.mjs';
 import {dialReason,overprintReason,pulseReason,quarterReason} from '../logic/ring-hints.mjs';
@@ -51,9 +52,11 @@ export const games = [
   { id: '27', title: 'Sight Line', group: 'position', generate: (...args) => generateDeduction('27',...args) },
   { id: '28', title: 'Tandem', group: 'position', generate: generateTandem },
   { id: '29', title: 'Split Vote', group: 'patterns', generate: generateSplitVote },
-].map(game=>({...game,generate:(seed,difficulty,...args)=>
-  difficulty==='expert'&&game.id==='06'?generateInflowSeeded(seed,difficulty):
-    game.generate(seed,difficulty==='expert'?'hard':difficulty,...args)
+].map(game=>({...game,
+  finalLevel:campaign.find(entry=>entry.id===game.id).levels[9].data,
+  generate:(seed,difficulty,...args)=>game.generate(seed,difficulty==='expert'?'hard':difficulty,...args),
+  generateExpert:seed=>game.id==='06'?generateInflowSeeded(seed,'expert',expertOptions[game.id]):
+    game.generate(seed,'hard',expertOptions[game.id]),
 }));
 export const legacyDifficulties = Object.freeze(['easy', 'medium', 'hard']);
 export const difficulties = Object.freeze([...legacyDifficulties,'expert']);
@@ -87,8 +90,9 @@ export function readSave(storage) {
       if(!gameFor(id))return false;
       if(parts.length===2)return /^(?:[1-9]|10)$/.test(value);
       if(parts.length!==3||!difficulties.includes(value))return false;
-      const versioned=id==='06'&&seed.startsWith(inflowSeedPrefix);
-      const code=versioned?seed.slice(inflowSeedPrefix.length):seed;
+      const prefix=value==='expert'&&seed.startsWith(expertSeedPrefix)?expertSeedPrefix:
+        id==='06'&&seed.startsWith(inflowSeedPrefix)?inflowSeedPrefix:'';
+      const code=seed.slice(prefix.length);
       return /^\d{1,10}$/.test(code)&&Number(code)<=0xffffffff;
     };
     for (const [k, s] of Object.entries(raw.sessions ?? {})) {
@@ -126,6 +130,8 @@ export function writeSave(storage, save) {
 export function getLevel(k) {
   const [id, value, seed] = k.split(':');
   if(seed===undefined)return campaign.find(item => item.id === id).levels[Number(value) - 1].data;
+  if(value==='expert'&&seed.startsWith(expertSeedPrefix))
+    return gameFor(id).generateExpert(Number(seed.slice(expertSeedPrefix.length))).level;
   if(id==='06'&&seed.startsWith(inflowSeedPrefix))
     return generateInflowSeeded(Number(seed.slice(inflowSeedPrefix.length)),value).level;
   return gameFor(id).generate(Number(seed),value).level;

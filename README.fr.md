@@ -14,6 +14,8 @@ Collection éditoriale de logique visuelle, de déduction et de reconnaissance d
 
 La référence approuvée contient 145 plateaux. L’application relie 29 moteurs à dix plateaux de campagne par jeu et quatre niveaux avec graine (Facile, Moyen, Difficile et Très difficile ; [comment la difficulté est vérifiée](docs/engenharia/dificuldade-muito-dificil.md)). Un plateau jouable peut rester candidat pour la difficulté.
 
+Les nouvelles parties Très difficile sont comparées au niveau 10 de chaque jeu selon la taille du plateau et la complexité des indices ou des trajets.
+
 Le dépôt n’est pas déployé publiquement.
 
 [Jouez en local](#play) · [Collection de jeux](#games) · [Livres](#books) · [Guides et vérification](#verification)

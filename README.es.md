@@ -14,6 +14,8 @@ Colección editorial de lógica visual, deducción y reconocimiento de patrones.
 
 La referencia aprobada contiene 145 tableros. La aplicación vincula 29 motores a diez tableros de campaña por juego y cuatro niveles con semilla (Fácil, Medio, Difícil y Muy difícil; [cómo se verifica la dificultad](docs/engenharia/dificuldade-muito-dificil.md)). Un tablero jugable aún puede estar en evaluación de dificultad.
 
+Las nuevas partidas Muy difícil se comparan con el nivel 10 de cada juego por tamaño y por complejidad de sus pistas o recorridos.
+
 El repositorio no está desplegado públicamente.
 
 [Juega en local](#play) · [Colección de juegos](#games) · [Libros](#books) · [Guías y verificación](#verification)
