@@ -18,7 +18,8 @@ Uma posição incompatível também não pode ser reintroduzida pelo Refazer.
 A interface aplica a entrada a um rascunho e consulta os mesmos modelos
 de restrições usados pelos 29 motores, fixando somente as escolhas do
 jogador. Não compara contra uma resposta armazenada e aceita caminhos
-alternativos. O motor retorna uma das três respostas:
+alternativos. Entradas estruturalmente inválidas mantêm o aviso específico do jogo nos dois
+modos. Para as entradas representáveis, o motor retorna uma das três respostas:
 
 - **Possível:** encontrou pelo menos uma continuação válida.
 - **Impossível:** esgotou as alternativas e demonstrou que não há solução.
