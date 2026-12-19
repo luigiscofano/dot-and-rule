@@ -3,12 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#FFFDF6">
+  <meta name="theme-color" content="#FFFDF6" media="(prefers-color-scheme: light)" data-color-scheme="light">
+  <meta name="theme-color" content="#24231F" media="(prefers-color-scheme: dark)" data-color-scheme="dark">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./assets/icon-180.png">
   <meta name="color-scheme" content="light dark">
   <title>Dot and Rule.</title>
+  <!-- Papel da marca no primeiro quadro, antes de baixar a folha de estilos. -->
+  <style>
+    html { background:#fffdf6; color-scheme:light dark; }
+    html[data-theme="light"] { color-scheme:light; }
+    html[data-theme="dark"] { background:#24231f; color-scheme:dark; }
+    @media (prefers-color-scheme:dark) { html:not([data-theme="light"]) { background:#24231f; } }
+  </style>
+  <script>
+    (() => {
+      try {
+        const save=JSON.parse(localStorage.getItem('dot-and-rule.save.v1'));
+        const mode=save?.version===1?save.theme:'auto';
+        if(mode!=='light'&&mode!=='dark') return;
+        document.documentElement.dataset.theme=mode;
+        const themes=document.querySelectorAll('meta[name="theme-color"][data-color-scheme]');
+    for (const meta of themes) {
+      const own=meta.dataset.colorScheme;
+      meta.setAttribute('media', mode==='auto'?'(prefers-color-scheme: '+own+')':own===mode?'all':'not all');
+    }
+      } catch {
+        // Sem armazenamento, vale o tema do dispositivo.
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="./src/app/style.css">
   <script type="module" src="./src/app/main.mjs"></script>
 </head>
