@@ -352,9 +352,3 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
 }
 .phase-picker .levels button[data-completion=assisted]::after { border-style:dotted; }
 .phase-picker .levels button[data-completion=assisted][aria-pressed=false]::after { color:var(--red); }
-.completion-legend { padding:0; margin:4px 0 8px; list-style:none; display:flex; flex-wrap:wrap; gap:4px 10px; color:var(--fade); font-size:11px; }
-.completion-legend li { display:flex; align-items:center; gap:4px; }
-.completion-legend span { flex:none; width:10px; height:10px; border:1.5px solid var(--ink); border-radius:2px; }
-.completion-legend [data-completion=assisted] { border-style:dotted; border-color:var(--red); }
-.completion-legend [data-completion=legacy] { border:0; }
-.completion-legend [data-completion=legacy]::after { content:"✓"; }

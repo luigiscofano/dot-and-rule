@@ -44,7 +44,7 @@ Le mode libre est le mode par défaut. Activez Mode assisté dans le jeu pour bl
 
 Utilisez Retour au menu pour changer de jeu. Le niveau aléatoire se trouve à côté du sélecteur de campagne. Une animation discrète confirme la victoire et révèle les flèches du niveau précédent et suivant.
 
-Dans la campagne, un contour plein signale une victoire sans mode assisté, un contour pointillé son utilisation, et une simple coche une victoire ancienne dont le mode est inconnu.
+Dans la campagne, un contour plein signale une victoire sans mode assisté, un contour pointillé son utilisation, et une simple coche une victoire ancienne dont le mode est inconnu. L’état de réussite figure sur le bouton du niveau, sans légende séparée dans le jeu.
 
 </details>
 
