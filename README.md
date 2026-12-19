@@ -74,9 +74,10 @@ The [difficulty report](docs/engenharia/dificuldade.md) tracks the 290
 candidate boards and 87 generated combinations. It separates verified
 solvability and generation from the ongoing difficulty review.
 
-Combined progression has been checked for **Mirror Line, Blackout, Misprint,
-Beacon Run, Skip Turn and Reverse** without moving the approved reference
-boards. The other campaigns and the random difficulty bands are still under review.
+Combined progression has been checked for **ten campaigns**: Mirror Line, Blackout,
+Misprint, Beacon Run, Skip Turn, Reverse, Rigid Line, Offset, Fold and Margin.
+The approved reference boards in those campaigns stayed in place. The other
+campaigns and the random difficulty bands are still under review.
 
 The [reasoning hints](docs/engenharia/dicas.md) for Beacon Run, Skip Turn,
 Reverse, Stride and Halfway now use current moves to check for blocked

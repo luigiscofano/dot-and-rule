@@ -902,31 +902,39 @@ export const campaign = [
       },
       {
         "number": 2,
-        "seed": 871,
+        "seed": 385487396,
         "difficulty": "easy",
+        "revision": 2,
+        "options": {
+          "width": 5,
+          "height": 3,
+          "stripes": 4
+        },
         "assessment": {
           "unique": true,
-          "nodes": 6,
+          "nodes": 9,
           "rows": 3
         },
         "data": {
-          "w": 4,
+          "w": 5,
           "h": 3,
           "d": [
             1,
-            0,
-            2
+            1,
+            2,
+            1
           ],
           "count": [
-            2,
             1,
-            1
+            2,
+            2
           ],
           "blocks": [
             0,
-            3,
-            5,
-            8
+            2,
+            4,
+            7,
+            14
           ]
         }
       },
@@ -959,31 +967,45 @@ export const campaign = [
       },
       {
         "number": 4,
-        "seed": 3827,
+        "seed": 2857075423,
         "difficulty": "easy",
+        "revision": 2,
+        "options": {
+          "width": 6,
+          "height": 5,
+          "stripes": 8
+        },
         "assessment": {
           "unique": true,
-          "nodes": 8,
-          "rows": 3
+          "nodes": 9,
+          "rows": 5
         },
         "data": {
-          "w": 4,
-          "h": 3,
+          "w": 6,
+          "h": 5,
           "d": [
-            1,
-            1,
-            0
-          ],
-          "count": [
+            0,
             2,
             1,
+            0,
+            2
+          ],
+          "count": [
+            0,
+            1,
+            2,
+            2,
             1
           ],
           "blocks": [
-            1,
+            2,
+            3,
             4,
             7,
-            10
+            10,
+            12,
+            17,
+            23
           ]
         }
       },
@@ -1019,37 +1041,47 @@ export const campaign = [
       },
       {
         "number": 6,
-        "seed": 19711,
+        "seed": 3061504606,
         "difficulty": "medium",
+        "revision": 2,
+        "options": {
+          "width": 7,
+          "height": 5,
+          "stripes": 8
+        },
         "assessment": {
           "unique": true,
-          "nodes": 9,
+          "nodes": 12,
           "rows": 5
         },
         "data": {
-          "w": 6,
+          "w": 7,
           "h": 5,
           "d": [
-            4,
-            0,
             1,
-            1,
-            3
-          ],
-          "count": [
             3,
-            1,
             0,
+            3,
             1,
             1
           ],
-          "blocks": [
+          "count": [
+            2,
             0,
+            1,
+            3,
+            1
+          ],
+          "blocks": [
+            6,
+            7,
+            8,
+            9,
             10,
-            15,
-            17,
-            22,
-            26
+            14,
+            16,
+            30,
+            34
           ]
         }
       },
@@ -1087,37 +1119,49 @@ export const campaign = [
       },
       {
         "number": 8,
-        "seed": 427739,
+        "seed": 3118007264,
         "difficulty": "medium",
+        "revision": 2,
+        "options": {
+          "width": 7,
+          "height": 6,
+          "stripes": 8
+        },
         "assessment": {
           "unique": true,
-          "nodes": 13,
-          "rows": 5
+          "nodes": 17,
+          "rows": 6
         },
         "data": {
-          "w": 6,
-          "h": 5,
+          "w": 7,
+          "h": 6,
           "d": [
-            4,
-            3,
-            1,
-            4,
-            1
-          ],
-          "count": [
             2,
             1,
-            0,
+            2,
             1,
-            2
+            2,
+            3
+          ],
+          "count": [
+            1,
+            1,
+            1,
+            2,
+            1,
+            1
           ],
           "blocks": [
-            4,
-            10,
-            11,
-            21,
-            26,
-            29
+            0,
+            5,
+            8,
+            12,
+            13,
+            22,
+            23,
+            28,
+            37,
+            40
           ]
         }
       },
@@ -2830,8 +2874,14 @@ export const campaign = [
       },
       {
         "number": 2,
-        "seed": 1337,
+        "seed": 4088572113,
         "difficulty": "easy",
+        "revision": 2,
+        "options": {
+          "size": 4,
+          "fixed": 2,
+          "missing": 0
+        },
         "evidence": {
           "unique": true,
           "nodes": 3,
@@ -2842,18 +2892,18 @@ export const campaign = [
           "c": [
             [
               1,
-              1,
-              null
+              2,
+              1
             ],
             [
               1,
-              1,
+              2,
               1
             ]
           ],
           "g": [
-            15,
-            10
+            6,
+            8
           ]
         }
       },
@@ -2881,29 +2931,34 @@ export const campaign = [
       },
       {
         "number": 4,
-        "seed": 8321,
+        "seed": 1251288618,
         "difficulty": "easy",
+        "revision": 2,
+        "options": {
+          "size": 4,
+          "fixed": 1,
+          "missing": 1
+        },
         "evidence": {
           "unique": true,
-          "nodes": 3,
+          "nodes": 5,
           "attempts": 1
         },
         "data": {
           "w": 4,
           "c": [
             [
+              null,
               2,
-              1,
-              2
+              3
             ],
             [
               2,
               1,
-              null
+              2
             ]
           ],
           "g": [
-            12,
             5
           ]
         }
@@ -2989,33 +3044,38 @@ export const campaign = [
       },
       {
         "number": 8,
-        "seed": 660953,
+        "seed": 4166656220,
         "difficulty": "medium",
+        "revision": 2,
+        "options": {
+          "size": 6,
+          "fixed": 0,
+          "missing": 1
+        },
         "evidence": {
           "unique": true,
-          "nodes": 4,
+          "nodes": 23,
           "attempts": 1
         },
         "data": {
-          "w": 5,
+          "w": 6,
           "c": [
             [
-              1,
+              2,
               2,
               1,
+              2,
               4
             ],
             [
               null,
               1,
-              null,
-              1
+              2,
+              4,
+              5
             ]
           ],
-          "g": [
-            13,
-            2
-          ]
+          "g": []
         }
       },
       {
@@ -5636,24 +5696,29 @@ export const campaign = [
       },
       {
         "number": 2,
-        "seed": 3312,
+        "seed": 2555853810,
         "difficulty": "easy",
+        "revision": 2,
+        "options": {
+          "size": 3,
+          "fixed": 3
+        },
         "evidence": {
           "unique": true,
-          "nodes": 16,
+          "nodes": 4,
           "attempts": 1
         },
         "data": {
-          "w": 8,
+          "w": 6,
           "c": [
-            1,
             2,
-            3,
-            0
+            1,
+            1
           ],
           "g": [
-            19,
-            13
+            2,
+            7,
+            12
           ]
         }
       },
@@ -5675,24 +5740,31 @@ export const campaign = [
       },
       {
         "number": 4,
-        "seed": 5171,
+        "seed": 1359101850,
         "difficulty": "easy",
+        "revision": 2,
+        "options": {
+          "size": 4,
+          "fixed": 4
+        },
         "evidence": {
           "unique": true,
-          "nodes": 17,
-          "attempts": 2
+          "nodes": 6,
+          "attempts": 1
         },
         "data": {
           "w": 8,
           "c": [
-            3,
-            1,
+            0,
+            2,
             0,
             2
           ],
           "g": [
-            9,
-            30
+            30,
+            21,
+            18,
+            7
           ]
         }
       },
@@ -5716,26 +5788,28 @@ export const campaign = [
       },
       {
         "number": 6,
-        "seed": 12759,
+        "seed": 162349890,
         "difficulty": "medium",
+        "revision": 2,
+        "options": {
+          "size": 4,
+          "fixed": 1
+        },
         "evidence": {
           "unique": true,
-          "nodes": 11,
-          "attempts": 1
+          "nodes": 50,
+          "attempts": 4
         },
         "data": {
-          "w": 10,
+          "w": 8,
           "c": [
             1,
-            3,
+            2,
             0,
-            0,
-            2
+            1
           ],
           "g": [
-            39,
-            7,
-            23
+            31
           ]
         }
       },
@@ -5761,26 +5835,30 @@ export const campaign = [
       },
       {
         "number": 8,
-        "seed": 465123,
+        "seed": 4274469452,
         "difficulty": "medium",
+        "revision": 2,
+        "options": {
+          "size": 5,
+          "fixed": 2
+        },
         "evidence": {
           "unique": true,
-          "nodes": 15,
-          "attempts": 1
+          "nodes": 23,
+          "attempts": 2
         },
         "data": {
           "w": 10,
           "c": [
+            3,
             0,
             2,
             1,
-            1,
-            0
+            4
           ],
           "g": [
-            12,
-            46,
-            28
+            36,
+            11
           ]
         }
       },
@@ -5807,28 +5885,31 @@ export const campaign = [
       },
       {
         "number": 10,
-        "seed": 452037,
+        "seed": 3077717492,
         "difficulty": "hard",
+        "revision": 2,
+        "options": {
+          "size": 6,
+          "fixed": 2
+        },
         "evidence": {
           "unique": true,
-          "nodes": 15,
-          "attempts": 1
+          "nodes": 80,
+          "attempts": 58
         },
         "data": {
           "w": 12,
           "c": [
-            3,
             4,
-            4,
-            3,
-            0,
-            2
+            1,
+            5,
+            1,
+            2,
+            3
           ],
           "g": [
-            35,
-            8,
             22,
-            0
+            35
           ]
         }
       }
@@ -5850,22 +5931,26 @@ export const campaign = [
       },
       {
         "number": 2,
-        "seed": 4772,
+        "seed": 2261613802,
         "difficulty": "easy",
+        "revision": 2,
+        "options": {
+          "size": 4,
+          "clues": 5
+        },
         "evidence": {
           "unique": true,
-          "nodes": 5,
+          "nodes": 6,
           "attempts": 1
         },
         "data": {
           "w": 4,
           "c": {
-            "1": 0,
-            "2": 2,
-            "7": 2,
-            "8": 2,
-            "12": 4,
-            "13": 2
+            "5": 0,
+            "8": 0,
+            "10": 0,
+            "12": 2,
+            "13": 0
           }
         }
       },
@@ -5882,22 +5967,27 @@ export const campaign = [
       },
       {
         "number": 4,
-        "seed": 9283,
+        "seed": 1839415676,
         "difficulty": "easy",
+        "revision": 2,
+        "options": {
+          "size": 5,
+          "clues": 6
+        },
         "evidence": {
           "unique": true,
-          "nodes": 5,
+          "nodes": 9,
           "attempts": 1
         },
         "data": {
-          "w": 4,
+          "w": 5,
           "c": {
-            "2": 0,
-            "3": 2,
-            "4": 2,
-            "7": 0,
-            "13": 2,
-            "14": 2
+            "6": 0,
+            "9": 3,
+            "13": 1,
+            "17": 0,
+            "20": 3,
+            "23": 0
           }
         }
       },
@@ -5915,26 +6005,27 @@ export const campaign = [
       },
       {
         "number": 6,
-        "seed": 19151,
+        "seed": 1212788367,
         "difficulty": "medium",
+        "revision": 2,
+        "options": {
+          "size": 6,
+          "clues": 6
+        },
         "evidence": {
           "unique": true,
-          "nodes": 6,
+          "nodes": 10,
           "attempts": 1
         },
         "data": {
-          "w": 5,
+          "w": 6,
           "c": {
-            "0": 5,
-            "2": 2,
-            "4": 0,
-            "8": 0,
-            "10": 1,
-            "12": 0,
-            "14": 2,
-            "18": 2,
-            "19": 2,
-            "24": 5
+            "6": 2,
+            "7": 0,
+            "9": 0,
+            "10": 3,
+            "17": 5,
+            "29": 0
           }
         }
       },
@@ -5952,26 +6043,31 @@ export const campaign = [
       },
       {
         "number": 8,
-        "seed": 662249,
+        "seed": 3297099477,
         "difficulty": "medium",
+        "revision": 2,
+        "options": {
+          "size": 7,
+          "clues": 10
+        },
         "evidence": {
           "unique": true,
-          "nodes": 6,
+          "nodes": 18,
           "attempts": 1
         },
         "data": {
-          "w": 5,
+          "w": 7,
           "c": {
-            "0": 1,
-            "3": 3,
-            "4": 5,
-            "5": 1,
-            "6": 0,
-            "11": 1,
-            "13": 2,
-            "17": 1,
-            "19": 0,
-            "22": 3
+            "9": 4,
+            "12": 0,
+            "17": 2,
+            "22": 2,
+            "30": 0,
+            "33": 2,
+            "35": 2,
+            "38": 0,
+            "42": 2,
+            "45": 2
           }
         }
       },
@@ -5991,28 +6087,33 @@ export const campaign = [
       },
       {
         "number": 10,
-        "seed": 458717,
+        "seed": 3888805577,
         "difficulty": "hard",
+        "revision": 2,
+        "options": {
+          "size": 8,
+          "clues": 12
+        },
         "evidence": {
           "unique": true,
-          "nodes": 9,
+          "nodes": 10,
           "attempts": 1
         },
         "data": {
-          "w": 7,
+          "w": 8,
           "c": {
-            "4": 2,
-            "5": 5,
-            "6": 7,
-            "8": 2,
-            "12": 1,
-            "17": 5,
-            "22": 5,
-            "23": 3,
-            "25": 1,
-            "30": 3,
-            "31": 3,
-            "36": 4
+            "0": 3,
+            "1": 3,
+            "5": 2,
+            "16": 2,
+            "25": 0,
+            "31": 8,
+            "32": 0,
+            "42": 7,
+            "47": 0,
+            "53": 5,
+            "54": 0,
+            "59": 4
           }
         }
       }

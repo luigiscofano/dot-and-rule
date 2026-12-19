@@ -132,3 +132,7 @@ passam pela mesma prova de solução única. Veja a
 `route-hints.mjs` conecta opções locais e provas de exclusão limitadas às
 mensagens de Beacon Run, Skip Turn, Reverse, Stride e Halfway. Consulte
 [como as dicas usam o estado](../../docs/engenharia/dicas.md).
+
+Rigid Line, Offset, Fold e Margin recebem parâmetros de campanha para
+controlar tamanho, listras ou quantidade de pistas, sem mudar a geração
+por semente do modo aleatório. Veja [os perfis verificados](../../docs/engenharia/dificuldade.md#terceira-calibração-alturas-deslocamentos-e-dobras).
