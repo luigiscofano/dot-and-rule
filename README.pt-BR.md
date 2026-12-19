@@ -44,7 +44,7 @@ O modo livre é o padrão. Ative Modo assistido dentro de qualquer jogo para blo
 
 Use Voltar ao menu para trocar de jogo. Fase aleatória fica ao lado do seletor da campanha. Ao concluir, uma animação discreta indica a vitória e aparecem as setas de fase anterior e próxima fase.
 
-As fases da campanha ganham contorno contínuo quando concluídas sem usar o modo assistido, tracejado quando houve assistência e pontilhado nas vitórias antigas sem modo registrado.
+As fases da campanha ganham contorno contínuo quando concluídas sem usar o modo assistido, pontilhado quando houve assistência; vitórias antigas sem modo registrado exibem apenas o ✓.
 
 </details>
 

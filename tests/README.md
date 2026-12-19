@@ -91,5 +91,6 @@ O teste de navegador em Chromium confere a ordem e a pausa entre o & e o ponto e
 
 `completion.test.mjs` verifica a migração e a prioridade de uma conclusão
 sem modo assistido. `completion-browser.mjs` joga duas fases de Mirror Line
-por toque e teclado, confere os três contornos, alterna o modo assistido,
+por toque e teclado, confere os dois contornos e o ✓ sem contorno de vitórias antigas,
+mede a folga do número e do ✓ na fase 10, alterna o modo assistido,
 recupera o progresso e testa a navegação após a vitória.

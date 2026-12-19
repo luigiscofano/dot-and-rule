@@ -44,7 +44,7 @@ El modo libre es el predeterminado. Activa Modo asistido dentro del juego para b
 
 Usa Volver al menú para cambiar de juego. El nivel aleatorio está junto al selector de campaña. Al ganar, una animación breve da paso a las flechas del nivel anterior y siguiente.
 
-En la campaña, un contorno continuo indica una victoria sin modo asistido, un contorno discontinuo indica que se utilizó y uno punteado distingue las victorias antiguas sin modo registrado.
+En la campaña, un contorno continuo indica una victoria sin modo asistido, un contorno punteado indica que se utilizó y las victorias antiguas sin modo registrado muestran solo una marca de verificación.
 
 </details>
 
