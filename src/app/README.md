@@ -59,3 +59,5 @@ explica quais contradições são comprovadas e por que nenhum destino é marcad
 Ripple, Cascade, Slantwise, Sight Line, Tandem e Split Vote também dispõem
 de [dicas baseadas no estado](../../docs/engenharia/dicas-deducao.md).
 Em Tandem, riscar casas representa hipótese, não regra obrigatória de vitória.
+
+A abertura e o cabeçalho usam apenas o contorno do **&** da capa original de *Dot-and-Rule-01.pdf*, composto em [Fraunces Italic](https://github.com/undercasetype/Fraunces) ([SIL OFL 1.1](https://github.com/undercasetype/Fraunces/blob/master/OFL.txt)). As outras letras, a cor de acento e o ponto final permanecem como estavam.

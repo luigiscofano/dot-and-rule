@@ -9,7 +9,7 @@ const shellLabels = {
 export const entranceCopy=(key,lang)=>shellLabels[key]?.[lang];
 
 export function wordmark() {
-  return '<span class="brand" role="img" aria-label="Dot and Rule."><span aria-hidden="true">Dot <i>&amp;</i> Rule</span></span>';
+  return '<span class="brand" role="img" aria-label="Dot and Rule."><span aria-hidden="true">Dot <i class="heritage-ampersand">&amp;</i> Rule</span></span>';
 }
 
 export function gameFromHash(hash) {

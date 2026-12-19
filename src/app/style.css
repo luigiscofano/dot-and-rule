@@ -241,3 +241,13 @@ header + main > h1 { margin-top:16px; }
 @keyframes opening-menu { 0%,55% { opacity:0; } 100% { opacity:1; } }
 @media (min-width:700px) { .home-menu .catalog { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media (prefers-reduced-motion:reduce) { .opening { display:none; } .arriving .home-menu { animation:none; } }
+/* Só o glifo histórico muda; a tipografia e a posição do ponto permanecem. */
+.brand .heritage-ampersand {
+  display:inline-block;
+  width:.69em;
+  height:.83em;
+  vertical-align:-.16em;
+  color:transparent;
+  background:var(--red);
+  mask:url("../../assets/ampersand.svg") center / contain no-repeat;
+}
