@@ -1,4 +1,4 @@
-**[Play on mobile](https://dot-and-rule.luigiscofano.chatgpt.site)** · **[Play on desktop](https://dot-and-rule.luigiscofano.chatgpt.site)**
+**[Play on mobile](https://luigiscofano.github.io/dot-and-rule/)** · **[Play on desktop](https://luigiscofano.github.io/dot-and-rule/)**
 
 Play in your browser. No sign-in required. On iPhone, open in Safari; to install, tap Share → Add to Home Screen.
 
