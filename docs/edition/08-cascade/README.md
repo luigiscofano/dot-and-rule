@@ -11,7 +11,7 @@
 Each lower shape comes from the two above. If they differ, use the missing shape. If they match, take the next shape in the cycle.
 
 ### Controls
-Select an empty or marked cell and choose a shape. Printed shapes can also give clues upwards. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+Press the same cell to cycle: dot, triangle, square, then blank. Choose a symbol first only to place it directly in the next cell. Printed shapes can also give clues upwards. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 ### First approach
 Read two parents and the child directly below them. Equal parents cycle to the next symbol; different parents produce the missing symbol.
@@ -74,7 +74,7 @@ A fixed seed makes the example reproducible. Difficulty is selected by the engin
 Cada símbolo de baixo vem dos dois acima. Se forem diferentes, use o que falta. Se forem iguais, avance no ciclo.
 
 ### Controles
-Selecione uma casa vazia ou marcada e escolha um símbolo. Os símbolos impressos também dão pistas para cima. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+Acione a mesma casa para alternar: ponto, triângulo, quadrado e vazio. Escolha um símbolo antes apenas para aplicá-lo direto na próxima casa. Os símbolos impressos também dão pistas para cima. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 ### Primeira abordagem
 Leia os dois pais e a peça abaixo deles. Pais iguais avançam para o próximo símbolo; diferentes produzem o símbolo que falta.
@@ -137,7 +137,7 @@ Uma semente fixa torna a amostra reproduzível. O motor seleciona a faixa; a mé
 Cada figura de abajo depende de las dos de arriba. Si son distintas, pon la que falta. Si son iguales, avanza en el ciclo.
 
 ### Controles
-Selecciona una casilla vacía o marcada y elige una figura. Las figuras impresas también dan pistas hacia arriba. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+Pulsa la misma casilla para alternar: punto, triángulo, cuadrado y vacío. Elige antes un símbolo solo para colocarlo directamente en la siguiente casilla. Las figuras impresas también dan pistas hacia arriba. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 ### Primer enfoque
 Lee los dos padres y la pieza de abajo. Si coinciden, pasa al símbolo siguiente; si no, usa el símbolo que falta.
@@ -200,7 +200,7 @@ Una semilla fija hace reproducible la muestra. El motor elige la franja; el indi
 Chaque forme dépend des deux au-dessus. Si elles diffèrent, prenez la forme manquante. Si elles sont identiques, avancez dans le cycle.
 
 ### Commandes
-Sélectionnez une case vide ou marquée et choisissez une forme. Les formes imprimées donnent aussi des indices vers le haut. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+Actionnez la même case pour alterner : point, triangle, carré, puis vide. Choisissez d’abord un symbole seulement pour le placer directement dans la prochaine case. Les formes imprimées donnent aussi des indices vers le haut. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 ### Première approche
 Lisez les deux parents et la pièce juste dessous. S’ils sont identiques, prenez le symbole suivant ; sinon, prenez le symbole manquant.

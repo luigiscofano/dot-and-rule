@@ -73,9 +73,11 @@ try {
     await press('tab-patterns');
     const open=await page.locator('.cell:not([disabled])').first().getAttribute('data-action');
     await press(open);
-    assert.match(await el(open).getAttribute('class'),/selected/);
-    await press('tool-triangle');
-    assert.match(await el(open).getAttribute('class'),/played/);
+    assert.equal(await el(open).locator('.symbol.dot').count(),1);
+    await press(open);
+    assert.equal(await el(open).locator('.symbol.triangle').count(),1);
+    await press(open);
+    assert.equal(await el(open).locator('.symbol').count(),0);
     await press('hint');
     assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
     await press('tab-lines');
@@ -101,8 +103,8 @@ try {
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     for (const [id,name,actions] of [
       ['03','Ripple',['c4','c5']],
-      ['08','Cascade',['c3','tool-square','c4','tool-square','c5','tool-dot']],
-      ['25','Slantwise',Array.from({length:4},(_,i)=>['c'+i,'tool-downward']).flat()],
+      ['08','Cascade',['c3','c3','c3','c4','c4','c4','c5']],
+      ['25','Slantwise',Array.from({length:4},(_,i)=>'c'+i)],
       ['27','Sight Line',['c0','c1']],
     ]) {
       await press('menu');
@@ -110,6 +112,19 @@ try {
       await page.getByRole('heading',{name,exact:true}).waitFor();
       await press('hint');
       assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
+      if(id==='08'){
+        await press('assist');
+        for(let attempt=0;attempt<2;attempt++){
+          await press('c3');
+          assert.match(await page.locator('.notice').textContent(),/empêcherait/);
+          assert.equal(await el('c3').locator('.symbol').count(),0);
+        }
+        await press('c3');
+        assert.equal(await el('c3').locator('.symbol.square').count(),1);
+        await press('undo');
+        assert.equal(await el('c3').locator('.symbol').count(),0);
+        await press('assist');
+      }
       for (const a of actions) await press(a);
       await el('advance').waitFor({state:'visible'});
       await page.reload();
@@ -140,8 +155,8 @@ try {
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
     }
     for(const [id,name,moves] of [
-      ['19','Core',['c1','tool-digit-1','c4','tool-digit-2','c7','tool-digit-3','c8','tool-digit-2']],
-      ['21','Wave',['c0','tool-vertical','c3','tool-horizontal','c6','tool-vertical','c7','tool-vertical','c8','tool-horizontal']],
+      ['19','Core',['c1','c4','c4','c7','c7','c7','c8','c8']],
+      ['21','Wave',['c0','c3','c3','c6','c7','c8','c8']],
       ['26','Odd Tracks',['c0']],
     ]) {
       await press('menu');
@@ -216,7 +231,7 @@ try {
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
     }
     for(const [id,name,moves] of [
-      ['07','Underpass',['c1','tool-horizontal','c3','tool-horizontal','c5','tool-horizontal','c7','tool-vertical']],
+      ['07','Underpass',['c1','c3','c5','c7','c7']],
       ['13','Seams',['c0','c1','c2','c5','c3','c4']],
       ['22','Perforate',['c6','c0','c7','c1','c2','c8']],
     ]) {

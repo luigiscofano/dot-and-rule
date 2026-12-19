@@ -1,4 +1,5 @@
 import { chooseCell, chooseShape, redo } from './session.mjs';
+import { nextCellMark, setCellMark } from './cell-cycles.mjs';
 import { solveMirror, solveBlackout } from '../logic/prints.mjs';
 import { deductionIds, solveDeduction } from '../logic/deductions.mjs';
 import { ringIds, solveRings } from '../logic/rings.mjs';
@@ -51,9 +52,11 @@ function relaxes(before,after){
 
 // A rejeição não altera seleção, tabuleiro, histórico ou marcas do jogador. A
 // próxima pressão cíclica pode experimentar a opção seguinte sem gravar a anterior.
-export function playMove(id,level,s,kind,value,{assisted=false,priorCycle}={}){
+export function playMove(id,level,s,kind,value,{assisted=false,priorCycle,mark}={}){
   const opts={free:true,priorCycle};
-  const attempt=target=>kind==='shape'?chooseShape(level,target,value,id,opts):chooseCell(id,level,target,value,opts);
+  const chosen=kind==='cycle'?nextCellMark(id,level,s,value,priorCycle):mark;
+  const attempt=target=>kind==='shape'?chooseShape(level,target,value,id,opts):
+    kind==='cycle'||kind==='direct'?setCellMark(id,level,target,value,chosen):chooseCell(id,level,target,value,opts);
   if(!assisted) return {reason:attempt(s)};
   const draft={...s,undo:[],redo:[]};
   const reason=attempt(draft);
@@ -64,7 +67,7 @@ export function playMove(id,level,s,kind,value,{assisted=false,priorCycle}={}){
     if(!relaxes(s.board,next)){
       const proof=completionStatus(id,level,next);
       if(proof!=='possible'){
-        const cycle=id==='14'?next.shapes[value]:
+        const cycle=kind==='cycle'?chosen:kind==='direct'?undefined:id==='14'?next.shapes[value]:
           id==='06'&&!['link','erase'].includes(s.tool)?next.links[value]:undefined;
         return {reason:proof==='impossible'?'assistBlocked':'assistUnverified',cycle};
       }

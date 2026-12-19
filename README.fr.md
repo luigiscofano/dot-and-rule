@@ -362,7 +362,7 @@ Le mode libre est le mode par défaut. Activez Mode assisté dans le jeu pour bl
 
 **Symboles et indices:** Nombres : totaux d’extrémités ; traits : orientation horizontale ou verticale.
 
-**Commandes:** Sélectionnez une case vide, puis un trait. Un trait peut toucher deux indices. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+**Commandes:** Actionnez la même case pour alterner : horizontal, vertical, puis vide. Choisissez d’abord un symbole seulement pour le placer directement dans la prochaine case. Un trait peut toucher deux indices. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 **Première approche:** Vérifiez quelles positions voisines peuvent compter pour l’indice. Une orientation qui ne le touche pas ne compte pas.
 
@@ -413,7 +413,7 @@ Le mode libre est le mode par défaut. Activez Mode assisté dans le jeu pour bl
 
 **Symboles et indices:** Point, triangle et carré : cycle ; symboles fixes : indices ; cases vides : valeurs à choisir.
 
-**Commandes:** Sélectionnez une case vide ou marquée et choisissez une forme. Les formes imprimées donnent aussi des indices vers le haut. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+**Commandes:** Actionnez la même case pour alterner : point, triangle, carré, puis vide. Choisissez d’abord un symbole seulement pour le placer directement dans la prochaine case. Les formes imprimées donnent aussi des indices vers le haut. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 **Première approche:** Lisez les deux parents et la pièce juste dessous. S’ils sont identiques, prenez le symbole suivant ; sinon, prenez le symbole manquant.
 
@@ -974,7 +974,7 @@ Le mode libre est le mode par défaut. Activez Mode assisté dans le jeu pour bl
 
 **Symboles et indices:** Les chiffres en case sont les entrées, les chiffres imprimés restent fixes et un cercle au croisement décrit les quatre cases voisines.
 
-**Commandes:** Sélectionnez une case, puis un chiffre. Les chiffres identiques en diagonale ne comptent pas ; deux paires donnent zéro. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+**Commandes:** Actionnez la même case pour alterner : 1 jusqu’au plus grand chiffre, puis vide. Choisissez d’abord un symbole seulement pour le placer directement dans la prochaine case. Les chiffres identiques en diagonale ne comptent pas ; deux paires donnent zéro. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 **Première approche:** Dans le bloc de quatre cases, excluez les deux copies d’un chiffre répété. Vérifiez aussi les lignes et colonnes entières.
 
@@ -1076,7 +1076,7 @@ Le mode libre est le mode par défaut. Activez Mode assisté dans le jeu pour bl
 
 **Symboles et indices:** Traits verticaux et horizontaux ; les nombres au bord comptent les changements de leur ligne ou colonne.
 
-**Commandes:** Sélectionnez une case et choisissez un trait. Comptez les changements, pas les traits. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+**Commandes:** Actionnez la même case pour alterner : vertical, horizontal, puis vide. Choisissez d’abord un symbole seulement pour le placer directement dans la prochaine case. Comptez les changements, pas les traits. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 **Première approche:** Comptez les changements entre traits consécutifs, pas les traits d’un seul sens. Un zéro impose une ligne uniforme.
 
@@ -1280,7 +1280,7 @@ Le mode libre est le mode par défaut. Activez Mode assisté dans le jeu pour bl
 
 **Symboles et indices:** Les deux inclinaisons sont les choix de la case ; les nombres aux sommets comptent les extrémités qui les touchent.
 
-**Commandes:** Sélectionnez une case, puis sa diagonale. Revenez à la case pour modifier ou effacer le trait. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+**Commandes:** Actionnez la même case pour alterner : descendante, montante, puis vide. Choisissez d’abord un symbole seulement pour le placer directement dans la prochaine case. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 **Première approche:** Un sommet à zéro exclut toute diagonale qui le toucherait. Vérifiez les deux extrémités de chaque nouveau trait.
 
@@ -1433,7 +1433,7 @@ Le mode libre est le mode par défaut. Activez Mode assisté dans le jeu pour bl
 
 **Symboles et indices:** Les contours épais délimitent les régions ; un trait unit les points voisins ; une croix note une hypothèse.
 
-**Commandes:** Les points fixes comptent. Un trait relie une paire complète ; utilisez Barrer pour noter une hypothèse. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+**Commandes:** Actionnez la même case pour alterner : point, croix, puis vide ; la croix n’est qu’une note. Choisissez d’abord un symbole seulement pour le placer directement dans la prochaine case. Les points fixes comptent ; un trait relie une paire complète. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 **Première approche:** Considérez les cases voisines par paires dans chaque région. Avant de marquer, vérifiez que le point ne bloque pas la région de l’autre côté de la frontière.
 
@@ -1484,7 +1484,7 @@ Le mode libre est le mode par défaut. Activez Mode assisté dans le jeu pour bl
 
 **Symboles et indices:** Remplissez avec ● ou △ ; un indice cercle ou triangle demande trois de son symbole ; = en demande deux de chaque.
 
-**Commandes:** Sélectionnez une case, puis choisissez son symbole. Vous pouvez revenir sur une marque pour la modifier. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+**Commandes:** Actionnez la même case pour alterner : point, triangle, puis vide. Choisissez d’abord un symbole seulement pour le placer directement dans la prochaine case. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 **Première approche:** Comparez deux indices qui se recouvrent. Retranchez mentalement les cases communes pour isoler ce que dit chaque indice sur ses cases propres.
 

@@ -151,6 +151,16 @@ export function tandemBlocked(level, dots) {
   return level.z.map((_, i) => i).filter(i => !placed.includes(i) && !possible.has(i));
 }
 
+export function setTandemMark(level,s,i,mark){
+  if(level.g.includes(i)) return null;
+  const {dots,notes}=s.board;
+  const changed=(list,on)=>on?list.includes(i)?list:[...list,i]:list.filter(x=>x!==i);
+  // Uma batida troca o estado inteiro da casa, inclusive no histórico.
+  commit(s,{dots:changed(dots,mark===0),notes:changed(notes,mark===1)});
+  s.selected=null;
+  return null;
+}
+
 export function chooseCell(id, level, s, i, {free=false, priorCycle}={}) {
   if(ringIds.includes(id)){
     if(!Number.isInteger(i)||i<0||i>=level.w) return null;

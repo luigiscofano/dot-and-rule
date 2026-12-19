@@ -362,7 +362,7 @@ Free play is the default. Turn on Assisted mode inside any game to reject a move
 
 **Symbols and clues:** Numbers: endpoint quotas; strokes: horizontal or vertical orientation.
 
-**Controls:** Select an empty cell, then choose a stroke. One stroke can meet two clues. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+**Controls:** Press the same cell to cycle: horizontal, vertical, then blank. Choose a symbol first only to place it directly in the next cell. One stroke can meet two clues. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 **First approach:** Test which neighbouring slots can contribute to a clue. An orientation that does not touch it contributes nothing.
 
@@ -413,7 +413,7 @@ Free play is the default. Turn on Assisted mode inside any game to reject a move
 
 **Symbols and clues:** Dot, triangle and square: cycle; fixed symbols: clues; blank cells: assignments.
 
-**Controls:** Select an empty or marked cell and choose a shape. Printed shapes can also give clues upwards. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+**Controls:** Press the same cell to cycle: dot, triangle, square, then blank. Choose a symbol first only to place it directly in the next cell. Printed shapes can also give clues upwards. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 **First approach:** Read two parents and the child directly below them. Equal parents cycle to the next symbol; different parents produce the missing symbol.
 
@@ -974,7 +974,7 @@ Free play is the default. Turn on Assisted mode inside any game to reject a move
 
 **Symbols and clues:** Cell digits are entries, printed digits are fixed, and a circle at a crossing describes its four neighbouring cells.
 
-**Controls:** Select a cell and then a digit. Equal diagonals in a block cancel out; two pairs give zero. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+**Controls:** Press the same cell to cycle: 1 through the largest digit, then blank. Choose a symbol first only to place it directly in the next cell. Equal diagonals in a block cancel out; two pairs give zero. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 **First approach:** In a clue’s four-cell block, exclude both copies of a repeated digit. Still check each full row and column for repetition.
 
@@ -1076,7 +1076,7 @@ Free play is the default. Turn on Assisted mode inside any game to reject a move
 
 **Symbols and clues:** Vertical and horizontal strokes; edge numbers count transitions in the corresponding row or column.
 
-**Controls:** Select a cell and choose a stroke. Count transitions, not the strokes themselves. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+**Controls:** Press the same cell to cycle: vertical, horizontal, then blank. Choose a symbol first only to place it directly in the next cell. Count transitions, not the strokes themselves. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 **First approach:** Count changes between consecutive strokes, not the number pointing in one direction. A zero forces the whole line to match.
 
@@ -1280,7 +1280,7 @@ Free play is the default. Turn on Assisted mode inside any game to reject a move
 
 **Symbols and clues:** The two slash directions are the cell choices; vertex numbers count ends touching them.
 
-**Controls:** Select a cell, then choose its diagonal. Revisit a cell to change or erase the stroke. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+**Controls:** Press the same cell to cycle: descending, ascending, then blank. Choose a symbol first only to place it directly in the next cell. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 **First approach:** A zero corner excludes every diagonal that would touch it. Check each new slash against both endpoints.
 
@@ -1433,7 +1433,7 @@ Free play is the default. Turn on Assisted mode inside any game to reject a move
 
 **Symbols and clues:** Thick contours divide regions; the line joins the two adjacent dots; a cross records a hypothesis.
 
-**Controls:** Fixed dots count. A line joins a complete pair; use Cross out to mark a cell as a hypothesis. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+**Controls:** Press the same cell to cycle: dot, cross, then blank; the cross is just a note. Choose a symbol first only to place it directly in the next cell. Fixed dots count; the line joins a complete pair. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 **First approach:** Treat neighbouring cells as pairs in each region. Before adding a dot, check that it does not block the next region across the boundary.
 
@@ -1484,7 +1484,7 @@ Free play is the default. Turn on Assisted mode inside any game to reject a move
 
 **Symbols and clues:** Fill cells with ● or △; a circle or triangle clue asks for three of its own symbol; = asks for two of each.
 
-**Controls:** Select a cell, then choose its shape. You can return to an existing mark and change it. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+**Controls:** Press the same cell to cycle: dot, triangle, then blank. Choose a symbol first only to place it directly in the next cell. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 **First approach:** Compare two overlapping clues. Remove their shared cells mentally to see what each clue tells you about its own cells.
 

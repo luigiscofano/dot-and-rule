@@ -11,7 +11,7 @@
 Fill with ● and △. Each clue covers the four surrounding cells: three of the symbol shown, or two of each for =.
 
 ### Controls
-Select a cell, then choose its shape. You can return to an existing mark and change it. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+Press the same cell to cycle: dot, triangle, then blank. Choose a symbol first only to place it directly in the next cell. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 ### First approach
 Compare two overlapping clues. Remove their shared cells mentally to see what each clue tells you about its own cells.
@@ -74,7 +74,7 @@ A fixed seed makes the example reproducible. Difficulty is selected by the engin
 Preencha com ● e △. Cada pista vale para as quatro casas ao redor: três do símbolo mostrado, ou dois de cada para =.
 
 ### Controles
-Selecione uma casa e escolha o símbolo. Você pode voltar a uma marca e alterá-la. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+Acione a mesma casa para alternar: ponto, triângulo e vazio. Escolha um símbolo antes apenas para aplicá-lo direto na próxima casa. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 ### Primeira abordagem
 Compare duas pistas que se sobrepõem. Desconte mentalmente as casas em comum para entender o que cada pista diz sobre as suas casas exclusivas.
@@ -137,7 +137,7 @@ Uma semente fixa torna a amostra reproduzível. O motor seleciona a faixa; a mé
 Rellena con ● y △. Cada pista abarca las cuatro casillas de alrededor: tres del símbolo indicado, o dos de cada para =.
 
 ### Controles
-Selecciona una casilla y elige su símbolo. Puedes volver a una marca y cambiarla. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+Pulsa la misma casilla para alternar: punto, triángulo y vacío. Elige antes un símbolo solo para colocarlo directamente en la siguiente casilla. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 ### Primer enfoque
 Compara dos pistas que se superponen. Descuenta mentalmente las casillas comunes para ver qué dice cada pista de sus casillas exclusivas.
@@ -200,7 +200,7 @@ Una semilla fija hace reproducible la muestra. El motor elige la franja; el indi
 Remplissez la grille avec ● et △. Chaque indice concerne les quatre cases voisines : trois du symbole indiqué, ou deux de chaque pour =.
 
 ### Commandes
-Sélectionnez une case, puis choisissez son symbole. Vous pouvez revenir sur une marque pour la modifier. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+Actionnez la même case pour alterner : point, triangle, puis vide. Choisissez d’abord un symbole seulement pour le placer directement dans la prochaine case. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 ### Première approche
 Comparez deux indices qui se recouvrent. Retranchez mentalement les cases communes pour isoler ce que dit chaque indice sur ses cases propres.
