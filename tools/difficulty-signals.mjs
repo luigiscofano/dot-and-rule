@@ -106,4 +106,9 @@ export const perceptionScore={
   '05':x=>2*x.steps+x.forks+x.turns,
   '11':x=>2*x.steps+x.forks+x.turns,
   '18':x=>2*x.steps+x.forks+x.turns,
+  '04':x=>2*x.columns+x.free+2*x.levelChanges,
+  '09':x=>5*x.width-2*x.supplied+2*x.missingClues,
+  '16':x=>4*x.width-2*x.supplied+x.nonzero+x.distinctGaps,
+  '17':x=>x.width*x.width-x.clues+x.nonzero,
+
 };

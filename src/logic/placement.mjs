@@ -86,34 +86,34 @@ export function placementHint(id,l,dots) {
   return Object.values(l.c).includes(0) ? 'placement-17-neighbour':'placement-17-between';
 }
 
-function makeLevel(id,n,rank,random){
+function makeLevel(id,n,rank,random,options){
   const fold=id==='16', margin=id==='17', w=fold?2*n:n;
   const a=shuffle(range(n),random), b=fold?shuffle(range(n),random):[];
   const cells=fold?a.flatMap((j,r)=>[r*w+j,r*w+n+b[r]]):a.map((j,r)=>r*w+j);
   const sampled=shuffle(cells,random);
-  if(fold) return {w,c:a.map((c,r)=>Math.abs(lane(c,n)-lane(n+b[r],n))),g:sampled.slice(0,[2,3,4][rank])};
+  if(fold) return {w,c:a.map((c,r)=>Math.abs(lane(c,n)-lane(n+b[r],n))),g:sampled.slice(0,options.fixed??[2,3,4][rank])};
   const inv=a.map((_,c)=>a.indexOf(c));
   if(margin){
     const candidates=shuffle(range(w*w).filter(i=>!cells.includes(i)),random);
-    const clues=candidates.slice(0,[5,8,11][rank]+random(3));
+    const clues=candidates.slice(0,options.clues??([5,8,11][rank]+random(3)));
     return {w,c:Object.fromEntries(clues.map(q=>[q,marginGap(q,a[rowOf(q,w)],inv[q%w],w)]))};
   }
   const gaps=v=>v.slice(1).map((x,i)=>Math.abs(x-v[i]));
   const c=[gaps(a),gaps(inv)];
   // Algumas distâncias ficam sem pista, desde que o solucionador prove a unicidade.
-  const omit=shuffle(range(2*(n-1)),random).slice(0,[1,2,3][rank]);
+  const omit=shuffle(range(2*(n-1)),random).slice(0,options.missing??[1,2,3][rank]);
   omit.forEach(i=>{c[Number(i>=n-1)][i%(n-1)]=null;});
-  return {w,c,g:sampled.slice(0,[2,2,1][rank])};
+  return {w,c,g:sampled.slice(0,options.fixed??[2,2,1][rank])};
 }
-export function generatePlacement(id,seed,difficulty){
+export function generatePlacement(id,seed,difficulty,options={}){
   seeded(seed);
   const rank=difficultyIndex(difficulty);
-  const n=(id==='16'?[4,5,6]:[4,5,7])[rank];
+  const n=options.size??(id==='16'?[4,5,6]:[4,5,7])[rank];
   let z=Math.imul(seed^0x6d2b79f5,0x7feb352d);
   z=Math.imul(z^(z>>>16),0x846ca68b);
   const random=seeded((z^(z>>>16))>>>0);
   for(let attempt=0;attempt<120;attempt++) {
-    const level=makeLevel(id,n,rank,random), proof=solvePlacement(id,level);
+    const level=makeLevel(id,n,rank,random,options), proof=solvePlacement(id,level);
     if(proof.exhaustive&&proof.solutions.length===1)
       return {level,evidence:{unique:true,nodes:proof.nodes,attempts:attempt+1}};
   }

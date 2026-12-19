@@ -36,8 +36,8 @@ export function rigidHint(l,dots){
   return l.d.some(n=>n===0)?'rigid-zero':'rigid-gap';
 }
 
-export function generateRigid(seed,difficulty){
-  const rank=difficultyIndex(difficulty),random=seeded(seed),w=[4,6,8][rank],h=[3,5,6][rank];
+export function generateRigid(seed,difficulty,{width,height,stripes}={}){
+  const rank=difficultyIndex(difficulty),random=seeded(seed),w=width??[4,6,8][rank],h=height??[3,5,6][rank];
   for(let trial=0;trial<50;trial++){
     const rows=range(w).map(()=>random(h));
     const witness=rows.map((y,x)=>y*w+x);
@@ -45,7 +45,7 @@ export function generateRigid(seed,difficulty){
     if(count.filter(Boolean).length<Math.min(w-1,h-1)) continue;
     const d=rows.slice(1).map((y,x)=>Math.abs(y-rows[x]));
     const pool=shuffle(range(w*h).filter(i=>!witness.includes(i)),random);
-    const blocks=pool.slice(0,[4,6,9][rank]);
+    const blocks=pool.slice(0,stripes??[4,6,9][rank]);
     const level={w,h,d,count,blocks};
     let proof=solveRigid(level);
     for(const cell of pool.slice(blocks.length)){

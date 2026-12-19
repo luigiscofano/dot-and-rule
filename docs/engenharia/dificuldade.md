@@ -124,3 +124,21 @@ As quinze âncoras permanecem ímpares e intactas. Cada um dos 30 mapas
 continua com solução única, confirmada pelo mesmo verificador de jogadas.
 Os geradores aleatórios mantêm os parâmetros anteriores. As escalas dos
 três jogos não se comparam entre si nem substituem teste com jogadores.
+
+## Terceira calibração: alturas, deslocamentos e dobras
+
+Mantivemos as vinte âncoras e trocamos dezessete candidatos. As três
+fases geradas que já se encaixavam na progressão mantêm sementes e
+identificadores anteriores.
+
+| Jogo | Perfil combinado nas dez fases | Como o esforço varia |
+|---|---|---|
+| Rigid Line | 22 · 28 · 33 · 40 · 46 · 50 · 54 · 58 · 61 · 67 | Colunas, casas livres e desníveis não nulos; é preciso conciliar contagens com alturas nas colunas vizinhas. |
+| Offset | 13 · 16 · 18 · 20 · 23 · 25 · 30 · 32 · 35 · 39 | Largura, pontos dados e pistas ausentes nos dois eixos; pistas faltantes demandam cruzar ambos os eixos. |
+| Fold | 22 · 23 · 24 · 28 · 32 · 36 · 40 · 45 · 49 · 55 | Largura total, peças dadas, distâncias não nulas e diferentes; compara-se a mesma linha após a reflexão. |
+| Margin | 8 · 12 · 16 · 22 · 24 · 33 · 36 · 46 · 49 · 60 | Casas livres e pistas cujo valor é positivo; as pistas zero são mais restritivas e os intervalos positivos exigem conciliar parcelas. |
+
+As combinações são índices de esforço por jogo, não uma escala
+comparável entre jogos. Cada fase mantém solução única provada pelo
+motor. As opções extras de largura, distribuição de pistas ou peças
+fixas só se aplicam aos tabuleiros de campanha selecionados.
