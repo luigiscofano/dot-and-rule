@@ -1,3 +1,7 @@
+**[Play on mobile](https://dot-and-rule.luigiscofano.chatgpt.site)** · **[Play on desktop](https://dot-and-rule.luigiscofano.chatgpt.site)**
+
+Private game preview. Sign in to ChatGPT with the owner account. On iPhone, open in Safari; to install, tap Share → Add to Home Screen.
+
 <p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>
 
 [English](README.md) · [Português brasileiro](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md)

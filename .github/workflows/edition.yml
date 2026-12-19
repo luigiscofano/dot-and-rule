@@ -1,10 +1,19 @@
 name: Edição e galeria
-on: [pull_request]
+on:
+  pull_request:
+    paths:
+      - 'README*.md'
+      - 'docs/README.md'
+      - 'docs/edition/**'
+      - 'docs/engenharia/pwa.md'
+      - 'tools/build-front.py'
+      - 'tools/check-edition.py'
+      - 'tools/build-preview.py'
+      - '.github/workflows/edition.yml'
 permissions:
   contents: read
 jobs:
   edition:
-    if: startsWith(github.head_ref, 'docs/edicao-completa')
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
