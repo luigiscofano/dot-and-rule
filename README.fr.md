@@ -12,7 +12,7 @@ Collection éditoriale de logique visuelle, de déduction et de reconnaissance d
 
 [![Tandem · Captures réelles](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-La référence approuvée contient 145 plateaux. L’application relie 29 moteurs à dix plateaux de campagne par jeu et trois niveaux aléatoires avec graine. Un plateau jouable peut rester candidat pour la difficulté.
+La référence approuvée contient 145 plateaux. L’application relie 29 moteurs à dix plateaux de campagne par jeu et quatre niveaux avec graine (Facile, Moyen, Difficile et Très difficile ; [comment la difficulté est vérifiée](docs/engenharia/dificuldade-muito-dificil.md)). Un plateau jouable peut rester candidat pour la difficulté.
 
 Le dépôt n’est pas déployé publiquement.
 

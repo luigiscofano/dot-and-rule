@@ -15,6 +15,10 @@ motor verifica antes da exportação. Não mostram uma solução da campanha.
 O modo `--capture` renderiza os mesmos estados com os componentes do
 aplicativo, sem carregar a partida de um jogador.
 
+As amostras de semente desta edição impressa preservam as três faixas
+originais. O app também oferece [Muito difícil](../engenharia/dificuldade-muito-dificil.md)
+na geração de novas partidas.
+
 ## Figuras ampliadas e critérios de leitura
 
 Os 29 manuais e os seis volumes incorporam exemplos do renderizador web.

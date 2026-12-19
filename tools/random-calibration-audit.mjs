@@ -1,5 +1,7 @@
 import {games,difficulties,getLevel,newSession,won} from '../src/app/session.mjs';
-import {pickCalibrated,randomCuts,scoreFits} from '../src/logic/random-bands.mjs';
+import {pickCalibrated,randomCuts,profileFits} from '../src/logic/random-bands.mjs';
+import {puzzleProof} from '../src/logic/expert-profile.mjs';
+import {expertCuts} from '../src/logic/expert-cuts.mjs';
 import {quantiles} from './difficulty-bands.mjs';
 
 const seeds=Number(process.argv.find(x=>x.startsWith('--seeds='))?.split('=')[1]??100);
@@ -8,26 +10,30 @@ const offsets=[0,170003];
 const experiments=offsets.map(offset=>{
   const rows=games.map(game=>{
     const tiers=difficulties.map(difficulty=>{
-      let attempts=0, maxAttempts=0, misses=0;
-      const outcomes=[];
+      let attempts=0, maxAttempts=0, misses=0, reserve=0;
+      const outcomes=[],pressures=[];
       const chosen=new Set();
       for(let i=0;i<seeds;i++){
         const initial=Math.imul(i+1+offset,2654435761)>>>0;
         const result=pickCalibrated(game,difficulty,initial,l=>won(game.id,l,newSession(l)));
         if(!result){misses++;continue;}
-        const {seed,level,score,attempts:used}=result;
+        const {seed,level,score,pressure,fromReserve,attempts:used}=result;
         const restored=getLevel(game.id+':'+difficulty+':'+seed);
         if(JSON.stringify(restored)!==JSON.stringify(level))throw new Error('Semente não reabriu o mesmo tabuleiro');
-        if(!scoreFits(game.id,difficulty,score))throw new Error('Fase fora da faixa');
+        if(!profileFits(game.id,difficulty,{score,pressure}))throw new Error('Fase fora da faixa');
+        if(!puzzleProof(game.id,level).unique)throw new Error('Fase sem prova de unicidade: '+game.id);
         chosen.add(JSON.stringify(level));
         attempts+=used;
+        reserve+=Number(fromReserve);
         maxAttempts=Math.max(maxAttempts,used);
         outcomes.push(score);
+        pressures.push(pressure);
       }
-      return {difficulty,misses,unique:chosen.size,maxAttempts,averageAttempts:outcomes.length?attempts/outcomes.length:null,
-        scores:outcomes.length?quantiles(outcomes):null};
+      return {difficulty,misses,reserve,unique:chosen.size,maxAttempts,averageAttempts:outcomes.length?attempts/outcomes.length:null,
+        scores:outcomes.length?quantiles(outcomes):null,
+        pressures:pressures.length?quantiles(pressures):null};
     });
-    return {id:game.id,name:game.title,cuts:randomCuts[game.id],tiers};
+    return {id:game.id,name:game.title,cuts:randomCuts[game.id],expertCut:expertCuts[game.id],tiers};
   });
   return {offset,rows};
 });

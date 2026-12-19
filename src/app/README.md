@@ -65,3 +65,5 @@ A abertura e o cabeçalho usam apenas o contorno do **&** da capa original de *D
 O modo livre é o padrão. A jogada provisória do modo assistido passa pelo motor de dedução antes de entrar no histórico; veja [o funcionamento e os limites](../../docs/engenharia/modo-assistido.md).
 
 A [cor do aplicativo na abertura](../../docs/engenharia/pwa.md#cor-do-aplicativo-na-abertura) usa o mesmo papel do manual da marca desde a primeira pintura, com fallback nos navegadores sem `light-dark()`.
+
+O botão de geração oferece Fácil, Médio, Difícil e Muito difícil. Consulte [a prova de calibração e compatibilidade das sementes](../../docs/engenharia/dificuldade-muito-dificil.md).

@@ -1,5 +1,9 @@
 import {difficultyIndex} from './generate.mjs';
 import {perceptionScore,signals} from './difficulty-signals.mjs';
+import {difficultyPressure,puzzleProof} from './expert-profile.mjs';
+import {generateInflowSeeded,inflowSeedPrefix} from './inflow-seeded.mjs';
+import {expertCuts} from './expert-cuts.mjs';
+import {reserveSeeds} from './random-reserve.mjs';
 
 // Cortes editoriais v1: ponto médio entre as medianas das duas amostras
 // de referência para cada par de faixas adjacentes.
@@ -35,7 +39,7 @@ export const randomCuts=Object.freeze({
   '29':[17,34], // Split Vote
 });
 
-export const randomAttempts=12;
+export const randomAttempts=32;
 
 export function randomScore(id,level){
   return perceptionScore[id](signals(id,level));
@@ -44,26 +48,51 @@ export function randomScore(id,level){
 export function scoreFits(id,difficulty,score){
   if(!Number.isFinite(score)||score<0)return false;
   const [easyMax,mediumMax]=randomCuts[id];
-  const tier=difficultyIndex(difficulty);
+  const tier=difficultyIndex(difficulty==='expert'?'hard':difficulty);
   if(tier===0)return score<=easyMax;
   if(tier===1)return score>easyMax&&score<=mediumMax;
   return score>mediumMax;
 }
 
-// A filtragem vale apenas para partidas novas. O identificador guarda a
-// semente aprovada, não esta semente inicial nem a quantidade de tentativas.
+// O recorte entre os patamares altos é comum: não há sobreposição em
+// partidas novas. Sementes legadas continuam reabrindo sem filtragem.
+export function profileFits(id,difficulty,{score,pressure}){
+  if(!scoreFits(id,difficulty,score))return false;
+  if(difficulty==='expert')return Number.isFinite(pressure)&&pressure>expertCuts[id];
+  if(difficulty==='hard')return Number.isFinite(pressure)&&pressure<=expertCuts[id];
+  return true;
+}
+
+// A reserva também passa pela mesma prova e pelo mesmo corte; ela não
+// contém respostas nem autoriza cair para outra faixa.
+export function evaluateCandidate(game,difficulty,n,isSolved){
+  let level;
+  try {
+    ({level}=game.id==='06'?generateInflowSeeded(n,difficulty):game.generate(n,difficulty));
+  }catch {return null;}
+  if(isSolved(level))return null;
+  const score=randomScore(game.id,level);
+  if(!scoreFits(game.id,difficulty,score))return null;
+  const proof=puzzleProof(game.id,level);
+  if(!proof.unique)return null;
+  const pressure=difficultyPressure(game.id,level,proof);
+  if(!profileFits(game.id,difficulty,{score,pressure}))return null;
+  return {seed:game.id==='06'?inflowSeedPrefix+n:n,level,score,pressure};
+}
+
 export function pickCalibrated(game,difficulty,start,isSolved){
-  if(!Number.isInteger(start)||start<0||start>0xffffffff) throw new RangeError('Semente inicial inválida');
-  difficultyIndex(difficulty);
+  if(!Number.isInteger(start)||start<0||start>0xffffffff)throw new RangeError('Semente inicial inválida');
+  difficultyIndex(difficulty==='expert'?'hard':difficulty);
   if(!Object.hasOwn(randomCuts,game.id))throw new RangeError('Jogo sem faixa calibrada');
+  const reserve=reserveSeeds[game.id]?.[difficulty]??[];
+  const sampleLimit=randomAttempts-reserve.length;
   for(let attempt=0;attempt<randomAttempts;attempt++){
-    const seed=(start+Math.imul(attempt,277803737))>>>0;
-    let level;
-    try { ({level}=game.generate(seed,difficulty)); }
-    catch { continue; }
-    if(isSolved(level))continue;
-    const score=randomScore(game.id,level);
-    if(scoreFits(game.id,difficulty,score))return {seed,level,score,attempts:attempt+1};
+    const fromReserve=attempt>=sampleLimit;
+    const n=fromReserve
+      ? reserve[(start%reserve.length+attempt-sampleLimit)%reserve.length]
+      : (start+Math.imul(attempt,277803737))>>>0;
+    const result=evaluateCandidate(game,difficulty,n,isSolved);
+    if(result)return {...result,attempts:attempt+1,fromReserve};
   }
   return null;
 }

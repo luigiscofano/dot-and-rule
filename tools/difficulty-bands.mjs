@@ -1,5 +1,5 @@
 import {pathToFileURL} from 'node:url';
-import {games,difficulties,newSession,won} from '../src/app/session.mjs';
+import {games,legacyDifficulties,newSession,won} from '../src/app/session.mjs';
 import {perceptionScore,signals} from './difficulty-signals.mjs';
 
 export function quantiles(values){
@@ -12,7 +12,7 @@ export function measureBands(count,selected=games,offset=0){
   if(!Number.isSafeInteger(count)||count<2||count>1000) throw new Error('Use 2 a 1000 sementes por faixa');
   if(!Number.isSafeInteger(offset)||offset<0||offset>4294966295) throw new Error('Use um deslocamento válido para a série de sementes');
   return selected.map(({id,title,generate})=>{
-    const bands=difficulties.map(difficulty=>{
+    const bands=legacyDifficulties.map(difficulty=>{
       const samples=Array.from({length:count},(_,i)=>{
         const seed=Math.imul(i+1+offset,2654435761)>>>0;
         const {level}=generate(seed,difficulty);

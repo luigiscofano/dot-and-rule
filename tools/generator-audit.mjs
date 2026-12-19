@@ -1,5 +1,5 @@
 import {performance} from 'node:perf_hooks';
-import {difficulties,games,newSession,won} from '../src/app/session.mjs';
+import {legacyDifficulties,games,newSession,won} from '../src/app/session.mjs';
 
 const raw=process.argv.find(x=>x.startsWith('--seeds='))?.split('=')[1]??'100';
 const count=Number(raw);
@@ -13,7 +13,7 @@ const serialize=value=>JSON.stringify(value,(_,item)=>{
 const rounded=n=>Number(n.toFixed(3));
 const summary=[];
 for(const game of games) {
-  for(const difficulty of difficulties) {
+  for(const difficulty of legacyDifficulties) {
     const candidates=new Set(), failures=[], times=[];
     for(let i=0;i<count;i++){
       const seed=Math.imul(i+1,2654435761)>>>0, start=performance.now();

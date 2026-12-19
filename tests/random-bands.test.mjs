@@ -1,10 +1,15 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {difficulties,games,gameFor,getLevel,newSession,readSave,won} from '../src/app/session.mjs';
-import {pickCalibrated,randomAttempts,randomCuts,randomScore,scoreFits} from '../src/logic/random-bands.mjs';
+import {pickCalibrated,randomAttempts,randomCuts,randomScore,scoreFits,profileFits} from '../src/logic/random-bands.mjs';
 
-test('as 87 faixas são distintas, selecionáveis e reabrem o mapa pela semente guardada',()=>{
+import {difficultyPressure,puzzleProof} from '../src/logic/expert-profile.mjs';
+import {expertCuts} from '../src/logic/expert-cuts.mjs';
+
+test('as 116 faixas são distintas, selecionáveis e reabrem o mapa pela semente guardada',()=>{
   assert.deepEqual(Object.keys(randomCuts).sort(),games.map(g=>g.id).sort());
+  assert.deepEqual(Object.keys(expertCuts).sort(),games.map(g=>g.id).sort());
+  assert.deepEqual(difficulties,['easy','medium','hard','expert']);
   for(const game of games){
     const [a,b]=randomCuts[game.id];
     assert.ok(a>=0&&b>a);
@@ -18,6 +23,19 @@ test('as 87 faixas são distintas, selecionáveis e reabrem o mapa pela semente 
       assert.deepEqual(pickCalibrated(game,difficulty,4294967295,valid),accepted);
       assert.equal(randomScore(game.id,accepted.level),accepted.score);
       assert.ok(scoreFits(game.id,difficulty,accepted.score));
+      assert.ok(profileFits(game.id,difficulty,accepted));
+      assert.ok(puzzleProof(game.id,accepted.level).unique);
+      assert.equal(accepted.pressure,difficultyPressure(game.id,accepted.level));
+      if(game.id==='06')assert.match(accepted.seed,/^v2-\d+$/);
+      if(difficulty==='hard'||difficulty==='expert'){
+        const other=difficulty==='hard'?'expert':'hard';
+        assert.equal(profileFits(game.id,other,accepted),false);
+        if(game.id!=='06'){
+          const sameDimensions=game.generate(accepted.seed,'hard').level;
+          assert.equal(accepted.level.w,sameDimensions.w);
+          assert.equal(accepted.level.h,sameDimensions.h);
+        }
+      }
       assert.deepEqual(getLevel(game.id+':'+difficulty+':'+accepted.seed),accepted.level);
     }
   }

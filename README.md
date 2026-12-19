@@ -12,7 +12,7 @@ Editorial collection of visual logic, deduction and pattern recognition. **Luigi
 
 [![Tandem · Real screenshots](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-The approved reference contains 145 boards. The current application connects 29 rule engines to ten campaign boards per game and three seeded random settings. A campaign board can be playable and still be a difficulty candidate.
+The approved reference contains 145 boards. The current application connects 29 rule engines to ten campaign boards per game and four seeded settings (Easy, Medium, Hard and Very hard; [how difficulty is verified](docs/engenharia/dificuldade-muito-dificil.md)). A campaign board can be playable and still be a difficulty candidate.
 
 The repository is not publicly deployed.
 

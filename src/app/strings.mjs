@@ -155,6 +155,7 @@ export const copy = {
   easy: ['Easy', 'Fácil', 'Fácil', 'Facile'],
   medium: ['Medium', 'Médio', 'Medio', 'Moyen'],
   hard: ['Hard', 'Difícil', 'Difícil', 'Difficile'],
+  expert: ['Very hard', 'Muito difícil', 'Muy difícil', 'Très difficile'],
   difficulty: ['Difficulty', 'Dificuldade', 'Dificultad', 'Difficulté'],
   seed: ['Seed', 'Semente', 'Semilla', 'Graine'],
   undo: ['Undo', 'Desfazer', 'Deshacer', 'Annuler'],
