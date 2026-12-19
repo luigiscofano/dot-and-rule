@@ -88,3 +88,8 @@ O teste de navegador em Chromium confere a ordem e a pausa entre o & e o ponto e
 `node --test tests/cell-cycles.test.mjs` testa as sete grades com mais de um preenchimento, a volta ao vazio, pistas fixas, atalhos, histórico e tentativas rejeitadas no modo assistido, além de verificar a rotação de Quarter Turn e os canais de Inflow. Os testes de navegador verificam cliques/toques sucessivos, teclado, foco e o caminho assistido que exige rejeitar duas opções antes de aceitar a terceira.
 
 - `node tests/expert-browser.mjs` valida as quatro opções e seus nomes em EN/PT-BR/ES/FR, a partida Inflow Muito difícil e sua reabertura em telas de celular e computador.
+
+`completion.test.mjs` verifica a migração e a prioridade de uma conclusão
+sem modo assistido. `completion-browser.mjs` joga duas fases de Mirror Line
+por toque e teclado, confere os três contornos, alterna o modo assistido,
+recupera o progresso e testa a navegação após a vitória.

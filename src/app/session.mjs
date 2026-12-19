@@ -98,7 +98,8 @@ export function readSave(storage) {
       // Fases de desenvolvimento substituídas não podem carregar jogadas de outra grade.
       if ((s.campaignRevision??1) !== campaignRevision(k)) continue;
       save.sessions[k] = s;
-      if (raw.completed?.[k] === true) save.completed[k] = true;
+      const completion=raw.completed?.[k];
+      if (completion===true||completion==='assisted'||completion==='unassisted') save.completed[k]=completion;
     }
     if (typeof raw.active === 'string' && validKey(raw.active)) save.active = raw.active;
     for (const id of games.map(g => g.id)) {
@@ -111,6 +112,11 @@ export function readSave(storage) {
     }
     return save;
   } catch { return defaults(); }
+}
+export function recordCompletion(save, key, assistanceUsed) {
+  // Uma conclusão sem assistência não é rebaixada por uma nova tentativa assistida.
+  if (save.completed[key] !== 'unassisted')
+    save.completed[key] = assistanceUsed ? 'assisted' : 'unassisted';
 }
 export function writeSave(storage, save) {
   try { storage.setItem(key, JSON.stringify(save)); return true; }
