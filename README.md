@@ -36,7 +36,7 @@ Save data stays in the browser. From localhost or HTTPS, use the browser install
 
 English is the default; Brazilian Portuguese, Spanish and French are available. The wordmark and game names do not change. Light and dark themes use separate palettes. Navigation and labels do not depend on language or colour.
 
-The app opens to the menu, not to a board. Choose a style or browse all games, then select a title. The Menu button returns to the catalogue without losing your progress. The opening respects reduced motion.
+The app opens to the menu, not to a board. Choose a style or browse all games, then select a title. The Menu button returns to the catalogue without losing your progress. The opening respects reduced motion. The finished logo holds briefly before the menu appears.
 
 Free play is the default. Turn on Assisted mode inside any game to reject a move when it proves impossible to finish the puzzle; no solution is shown. If a difficult search cannot decide, the game says it could not verify the move. Hint, Undo and Redo remain separate controls.
 
