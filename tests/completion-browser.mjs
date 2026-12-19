@@ -45,6 +45,8 @@ try {
     assert.equal(await style('l1'),'dotted');
     for(const i of [3,6,11]) await press('c'+i);
     assert.equal(await style('l1'),'solid');
+    await press('l10');
+    await press('l1');
     await page.evaluate(()=>{
       const key='dot-and-rule.save.v1', save=JSON.parse(localStorage.getItem(key));
       save.completed['01:1']=true;
