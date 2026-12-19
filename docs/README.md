@@ -1,6 +1,6 @@
 # Documentation
 
-[Play on mobile](https://dot-and-rule.luigiscofano.chatgpt.site) · [Play on desktop](https://dot-and-rule.luigiscofano.chatgpt.site) · [Installation and offline play](engenharia/pwa.md)
+[Play on mobile](https://luigiscofano.github.io/dot-and-rule/) · [Play on desktop](https://luigiscofano.github.io/dot-and-rule/) · [Installation and offline play](engenharia/pwa.md)
 
 [Project home](../README.md) · [Original reference](referencia/LEIA-ME.md)
 
