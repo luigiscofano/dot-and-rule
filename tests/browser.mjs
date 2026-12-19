@@ -115,6 +115,13 @@ try {
     await press('style-all');
     await press('g28');
     await page.getByRole('heading',{name:'Tandem',exact:true}).waitFor();
+    const menuButton=page.getByRole('button',{name:'Menu',exact:true});
+    assert.equal(await menuButton.count(),1);
+    assert.equal(await menuButton.evaluate(el=>el.nextElementSibling?.querySelector('select')?.id),'language');
+    const menuBox=await menuButton.boundingBox();
+    const langBox=await page.locator('#language').boundingBox();
+    assert.ok(menuBox.x+menuBox.width<=langBox.x,'Menu à esquerda do idioma');
+    assert.ok(menuBox.height>=44&&menuBox.width>=44,'Alvo de toque do Menu');
     const start=await page.locator('.cell:not([disabled])').first().getAttribute('data-action');
     await press('tool-cross');
     await press(start);
