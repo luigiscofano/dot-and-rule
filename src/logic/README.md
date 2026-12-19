@@ -62,3 +62,15 @@ teste de vitória usa as regras, e soluções equivalentes são aceitas quando
 as pistas permitirem. O gerador só distribui candidatos de solução única.
 
 </details>
+
+<details>
+<summary>Rigid Line, Stride e Halfway</summary>
+
+Rigid Line poda colunas pelo desnível, as listras e as cotas restantes.
+Stride percorre os pontos na ordem das distâncias, sem saltar nem mesmo os
+pontos já visitados. Halfway confere posições de meio de célula com
+coordenadas dobradas, sem arredondamentos, e usa cada losango uma só vez.
+Cruzamentos são permitidos. Em Stride e Halfway, atingir um limite de busca
+não é tratado como prova de que uma jogada deixou o mapa sem solução.
+
+</details>

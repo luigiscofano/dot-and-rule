@@ -63,7 +63,7 @@ function render() {
   const [notice,detail] = message ?? (done ? ['verified','success'] : ['turn','guide-'+id()]);
   const note = `<aside class="notice ${notice==='review'?'warning':''}" role="status"><b>${t(notice)}</b>${t(detail)}</aside>`;
   const primary = done ? random ? ['again','randomAgain'] : Number(value)===10 ? ['next','next'] : ['advance','nextLevel'] : ['hint','hint'];
-  const controls = `<footer><div class="actions">${action('undo','↶ '+t('undo'),{off:!s.undo.length && s.selected===null})}${['06','19','21','26'].includes(id())?action('redo','↷ '+t('redo'),{off:!s.redo.length}):''}${action('restart',t('restart'))}</div>${action(primary[0],t(primary[1]),{className:'primary'})}</footer>`;
+  const controls = `<footer><div class="actions">${action('undo','↶ '+t('undo'),{off:!s.undo.length && s.selected===null})}${['04','06','19','21','23','24','26'].includes(id())?action('redo','↷ '+t('redo'),{off:!s.redo.length}):''}${action('restart',t('restart'))}</div>${action(primary[0],t(primary[1]),{className:'primary'})}</footer>`;
   root.innerHTML = mast+tabs+`<main><div class="layout">${intro}<div class="field" role="group" aria-label="${game.title}">${renderBoard(id(),level,s,t,done)}</div>${note}</div>${controls}${!stored?`<p role="status">${t('saveError')}</p>`:''}</main>`;
 }
 root.addEventListener('click',event=>{

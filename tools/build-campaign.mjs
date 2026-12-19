@@ -8,11 +8,15 @@ import { generateDeduction } from '../src/logic/deductions.mjs';
 import {generatePlacement} from '../src/logic/placement.mjs';
 import { generatePattern } from '../src/logic/pattern-grids.mjs';
 
+import {generateRigid} from '../src/logic/rigid-line.mjs';
+import {generateStride,generateHalfway} from '../src/logic/paired-routes.mjs';
+
 const reference = JSON.parse(readFileSync(new URL('../docs/referencia/dados/fases.json', import.meta.url)));
 const configurations = [
   ['01', generateMirror, [4211, 31726, 245106, 944211, 31657]],
   ['02', generateBlackout, [9751, 41352, 870149, 701935, 16157]],
   ['03', (...a) => generateDeduction('03',...a), [147,2952,43851,751935,91657]],
+  ['04', generateRigid, [871, 3827, 19711, 427739, 778541]],
   ['06', generateInflow, [4491, 227585, 710125, 401946, 36157]],
   ['08', (...a) => generateDeduction('08',...a), [731,4163,27659,855823,624037]],
   ['09', (...a) => generatePlacement('09',...a), [1337,8321,279431,660953,731137]],
@@ -20,6 +24,8 @@ const configurations = [
   ['17', (...a) => generatePlacement('17',...a), [4772,9283,19151,662249,458717]],
   ['19', (...a) => generatePattern('19',...a), [4821,73592,11581,792251,2587]],
   ['21', (...a) => generatePattern('21',...a), [1801,58592,54581,119251,92587]],
+  ['23', generateStride, [763, 3928, 25501, 777520, 889541]],
+  ['24', generateHalfway, [921, 8313, 29031, 497120, 999147]],
   ['25', (...a) => generateDeduction('25',...a), [477,9173,92451,672219,208617]],
   ['26', (...a) => generatePattern('26',...a), [481,5352,1581,7251,287]],
   ['27', (...a) => generateDeduction('27',...a), [328,3347,11269,96517,848137]],
@@ -31,7 +37,11 @@ const result = configurations.map(([id, generate, seeds]) => ({
   id,
   levels: reference.find(game => game.id === id).levels.flatMap(({originalLevel, data: value}, i) => {
     const {sol, g, sourceLevel, ...data} = value;
-    const original = ['08','19','21','29'].includes(id)
+    const original = id==='23'
+      ? {...data,start:sol[0],points:[...sol].sort((a,b)=>a-b)}
+      : id==='24'
+      ? {...data,solid:sol.map(p=>p[0]).sort((a,b)=>a-b),hollow:sol.map(p=>p[1]).sort((a,b)=>a-b)}
+      : ['08','19','21','29'].includes(id)
       ? {...data, givens:Object.fromEntries(g.map(cell => [cell, sol[cell]]))}
       : ['03','27'].includes(id) ? {...data,count:sol.length}
       : ['01','09','16','17','26','28'].includes(id) ? {...data, ...(g===undefined?{}:{g})} : data;

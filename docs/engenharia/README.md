@@ -103,3 +103,15 @@ marcar uma seta em nome do jogador. A auditoria automatizada de sementes
 verifica 100 tabuleiros em cada uma das nove combinações de jogo e faixa.
 
 </details>
+
+<details>
+<summary>Rigid Line, Stride e Halfway: percurso e emparelhamento</summary>
+
+As fases mantêm pistas, posições impressas e início das cinco âncoras por
+jogo; o motor não recebe o percurso ou o pareamento de referência.
+O gerador semeado e o verificador independente formam mais 15 tabuleiros,
+totalizando 30 candidatos desta etapa. A dificuldade usa tamanho e número
+de passos ou pares como parâmetros iniciais; a matriz não os trata como
+prova de dificuldade percebida.
+
+</details>
