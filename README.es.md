@@ -12,7 +12,7 @@ Colección editorial de lógica visual, deducción y reconocimiento de patrones.
 
 [![Tandem · Capturas reales](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-La referencia aprobada contiene 145 tableros. La aplicación vincula 29 motores a diez tableros de campaña por juego y tres niveles aleatorios con semilla. Un tablero jugable aún puede estar en evaluación de dificultad.
+La referencia aprobada contiene 145 tableros. La aplicación vincula 29 motores a diez tableros de campaña por juego y cuatro niveles con semilla (Fácil, Medio, Difícil y Muy difícil; [cómo se verifica la dificultad](docs/engenharia/dificuldade-muito-dificil.md)). Un tablero jugable aún puede estar en evaluación de dificultad.
 
 El repositorio no está desplegado públicamente.
 

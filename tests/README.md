@@ -82,3 +82,5 @@ O teste de navegação roda em Chromium, Firefox e WebKit nas larguras móveis d
 O teste de navegador em Chromium confere a ordem e a pausa entre o & e o ponto em dois tamanhos, além de pular a abertura com o teclado.
 
 `tests/assist-browser.mjs` verifica a mesma jogada incorreta nos modos livre e assistido, incluindo desfazer/refazer, persistência e dica explícita, com toque e teclado. Com o servidor local ligado, use `node tests/assist-browser.mjs`.
+
+- `node tests/expert-browser.mjs` valida as quatro opções e seus nomes em EN/PT-BR/ES/FR, a partida Inflow Muito difícil e sua reabertura em telas de celular e computador.

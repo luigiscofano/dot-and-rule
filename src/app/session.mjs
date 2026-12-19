@@ -1,3 +1,4 @@
+import {generateInflowSeeded,inflowSeedPrefix} from '../logic/inflow-seeded.mjs';
 import {inflowJunctionReason,misprintReason,underpassReason} from '../logic/junction-hints.mjs';
 import {dialReason,overprintReason,pulseReason,quarterReason} from '../logic/ring-hints.mjs';
 import {positionHint} from '../logic/position-hints.mjs';
@@ -50,8 +51,12 @@ export const games = [
   { id: '27', title: 'Sight Line', group: 'position', generate: (...args) => generateDeduction('27',...args) },
   { id: '28', title: 'Tandem', group: 'position', generate: generateTandem },
   { id: '29', title: 'Split Vote', group: 'patterns', generate: generateSplitVote },
-];
-export const difficulties = ['easy', 'medium', 'hard'];
+].map(game=>({...game,generate:(seed,difficulty,...args)=>
+  difficulty==='expert'&&game.id==='06'?generateInflowSeeded(seed,difficulty):
+    game.generate(seed,difficulty==='expert'?'hard':difficulty,...args)
+}));
+export const legacyDifficulties = Object.freeze(['easy', 'medium', 'hard']);
+export const difficulties = Object.freeze([...legacyDifficulties,'expert']);
 export const languages = ['en', 'pt-BR', 'es', 'fr'];
 const key = 'dot-and-rule.save.v1';
 export const gameFor = id => games.find(game => game.id === id);
@@ -77,7 +82,15 @@ export function readSave(storage) {
     if (languages.includes(raw.lang)) save.lang = raw.lang;
     save.assisted = raw.assisted === true;
     if (['light', 'dark', 'auto'].includes(raw.theme)) save.theme = raw.theme;
-    const validKey = k => Boolean(gameFor(k.split(':')[0])) && /^\d{2}:([1-9]|10|(?:easy|medium|hard):\d{1,10})$/.test(k);
+    const validKey = k => {
+      const parts=k.split(':'), [id,value,seed]=parts;
+      if(!gameFor(id))return false;
+      if(parts.length===2)return /^(?:[1-9]|10)$/.test(value);
+      if(parts.length!==3||!difficulties.includes(value))return false;
+      const versioned=id==='06'&&seed.startsWith(inflowSeedPrefix);
+      const code=versioned?seed.slice(inflowSeedPrefix.length):seed;
+      return /^\d{1,10}$/.test(code)&&Number(code)<=0xffffffff;
+    };
     for (const [k, s] of Object.entries(raw.sessions ?? {})) {
       if (!validKey(k) || !s?.board || !Array.isArray(s.board.links) ||
           !Array.isArray(s.board.dots) || !Array.isArray(s.board.notes) ||
@@ -106,9 +119,10 @@ export function writeSave(storage, save) {
 
 export function getLevel(k) {
   const [id, value, seed] = k.split(':');
-  return seed === undefined
-    ? campaign.find(item => item.id === id).levels[Number(value) - 1].data
-    : gameFor(id).generate(Number(seed), value).level;
+  if(seed===undefined)return campaign.find(item => item.id === id).levels[Number(value) - 1].data;
+  if(id==='06'&&seed.startsWith(inflowSeedPrefix))
+    return generateInflowSeeded(Number(seed.slice(inflowSeedPrefix.length)),value).level;
+  return gameFor(id).generate(Number(seed),value).level;
 }
 export function newSession(level) {
   return {

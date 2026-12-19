@@ -1,4 +1,4 @@
-import {games,languages,difficulties,newSession} from '../src/app/session.mjs';
+import {games,languages,legacyDifficulties,newSession} from '../src/app/session.mjs';
 import {campaign} from '../src/app/campaign.mjs';
 import {copy} from '../src/app/strings.mjs';
 import {technique,tutorialCopy} from '../src/app/tutorial-copy.mjs';
@@ -27,7 +27,7 @@ const result=games.map(({id,title,group,generate})=>{
     number,anchor:originalLevel!==undefined,...dimensions(id,data),metrics:signals(id,data),
     ...([1,5,10].includes(number)?{markup:renderBoard(id,data,newSession(data),key=>copy[key]?.[0]??key,false)}:{})
   }));
-  const random=difficulties.map(difficulty=>{
+  const random=legacyDifficulties.map(difficulty=>{
     const {level}=generate(2026,difficulty);
     return {difficulty,...dimensions(id,level),metrics:signals(id,level),markup:renderBoard(id,level,newSession(level),key=>copy[key]?.[0]??key,false)};
   });

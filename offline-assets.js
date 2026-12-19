@@ -1,6 +1,6 @@
 // Gerado por tools/build-offline.mjs.
 self.DOT_AND_RULE_ASSETS = {
-  "version": "0c63851f53af4b89",
+  "version": "43144c5a28bca0d7",
   "entries": [
     "./",
     "./assets/ampersand.svg",
@@ -37,7 +37,10 @@ self.DOT_AND_RULE_ASSETS = {
     "./src/logic/covers.mjs",
     "./src/logic/deductions.mjs",
     "./src/logic/difficulty-signals.mjs",
+    "./src/logic/expert-cuts.mjs",
+    "./src/logic/expert-profile.mjs",
     "./src/logic/generate.mjs",
+    "./src/logic/inflow-seeded.mjs",
     "./src/logic/inflow.mjs",
     "./src/logic/junction-hints.mjs",
     "./src/logic/link-difficulty.mjs",
@@ -49,6 +52,7 @@ self.DOT_AND_RULE_ASSETS = {
     "./src/logic/position-hints.mjs",
     "./src/logic/prints.mjs",
     "./src/logic/random-bands.mjs",
+    "./src/logic/random-reserve.mjs",
     "./src/logic/rigid-line.mjs",
     "./src/logic/ring-hints.mjs",
     "./src/logic/rings.mjs",
