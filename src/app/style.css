@@ -133,3 +133,15 @@ header + main > h1 { margin-top:16px; }
 .fold-result { width:min(34%,160px); text-align:center; font-size:12px; color:var(--fade); }
 .fold-result .cell { font-size:clamp(10px,2vw,16px); }
 .fold-result .symbol { width:clamp(5px,1.2vw,12px); }
+
+.pattern-rim { width:min(calc(100% - 52px),505px); margin:36px 0 3px 22px; }
+.track-board { margin:46px 0 48px 30px; }
+.rim-mark,.core-pin { position:absolute; font:600 clamp(10px,3vw,16px)/1 var(--mono); }
+.rim-mark { display:grid; place-items:center; }
+.rim-mark.left { top:var(--at); left:0; transform:translate(calc(-100% - 4px),-50%); }
+.rim-mark.above { left:var(--at); top:0; transform:translate(-50%,calc(-100% - 4px)); }
+.rim-mark.below { left:var(--at); bottom:0; transform:translate(-50%,calc(100% + 4px)); }
+.track-switch { display:grid; place-items:center; font-size:18px; width:clamp(28px,8vw,44px); aspect-ratio:1; border:1px solid var(--fine); }
+.track-switch[aria-pressed="true"] { background:var(--ink); color:var(--paper); }
+.hollow-dot { display:block; width:30%; aspect-ratio:1; border-radius:100%; border:1.5px solid currentColor; }
+.core-pin { display:grid; place-items:center; background:var(--paper); border:1px solid var(--fine); border-radius:50%; min-width:1.55em; aspect-ratio:1; z-index:1; transform:translate(-50%,-50%); pointer-events:none; }

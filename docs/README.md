@@ -10,5 +10,5 @@ The [acceptance matrix](referencia/dados/matriz.csv) is the supplied starting po
 
 ## Development
 
-The independent application currently links twelve games. CPU-side validation, hardware/browser limits and pending delivery criteria are separated in the engineering notes.
+The independent application currently links fifteen games. CPU-side validation, hardware/browser limits and pending delivery criteria are separated in the engineering notes.
 [Board validation, generator report and regression coverage](engenharia/README.md) · [Current 29-game acceptance matrix](engenharia/matriz.csv).

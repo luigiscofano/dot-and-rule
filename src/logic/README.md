@@ -50,3 +50,15 @@ dificuldade percebida. Os testes incluem um Fold ambíguo que aceita ambas as
 soluções válidas, embora esse tipo de tabuleiro não passe pelo gerador.
 
 </details>
+
+<details>
+<summary>Core, Wave e Odd Tracks</summary>
+
+`pattern-grids.mjs` propaga tabelas de opções para linhas, colunas e blocos:
+Core usa permutações e soma as ocorrências únicas nos blocos; Wave filtra
+sequências binárias pela contagem de trocas. Odd Tracks deriva as faixas da
+direção impressa e resolve equações de paridade por eliminação binária. O
+teste de vitória usa as regras, e soluções equivalentes são aceitas quando
+as pistas permitirem. O gerador só distribui candidatos de solução única.
+
+</details>

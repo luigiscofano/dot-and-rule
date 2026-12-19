@@ -63,13 +63,14 @@ function render() {
   const [notice,detail] = message ?? (done ? ['verified','success'] : ['turn','guide-'+id()]);
   const note = `<aside class="notice ${notice==='review'?'warning':''}" role="status"><b>${t(notice)}</b>${t(detail)}</aside>`;
   const primary = done ? random ? ['again','randomAgain'] : Number(value)===10 ? ['next','next'] : ['advance','nextLevel'] : ['hint','hint'];
-  const controls = `<footer><div class="actions">${action('undo','↶ '+t('undo'),{off:!s.undo.length && s.selected===null})}${id()==='06'?action('redo','↷ '+t('redo'),{off:!s.redo.length}):''}${action('restart',t('restart'))}</div>${action(primary[0],t(primary[1]),{className:'primary'})}</footer>`;
+  const controls = `<footer><div class="actions">${action('undo','↶ '+t('undo'),{off:!s.undo.length && s.selected===null})}${['06','19','21','26'].includes(id())?action('redo','↷ '+t('redo'),{off:!s.redo.length}):''}${action('restart',t('restart'))}</div>${action(primary[0],t(primary[1]),{className:'primary'})}</footer>`;
   root.innerHTML = mast+tabs+`<main><div class="layout">${intro}<div class="field" role="group" aria-label="${game.title}">${renderBoard(id(),level,s,t,done)}</div>${note}</div>${controls}${!stored?`<p role="status">${t('saveError')}</p>`:''}</main>`;
 }
 root.addEventListener('click',event=>{
   const pressed = event.target.closest('button[data-action]');
   if (!pressed) return;
   const a = pressed.dataset.action, s = gameState(), game = id();
+  const priorSelection = s.selected;
   const index = games.findIndex(g=>g.id===game);
   message = null;
   if (a==='menu') menu = !menu;
@@ -96,8 +97,8 @@ root.addEventListener('click',event=>{
     if (!report.valid) message=['review',report.reason];
   } else if (a.startsWith('tool-')) {
     const selected=a.slice(5);
-    if (['08','25','29'].includes(game)) {
-      const shape={dot:0,triangle:1,square:2,downward:0,upward:1}[selected]??null;
+    if (['08','19','21','25','29'].includes(game)) {
+      const shape=/^digit-[1-7]$/.test(selected)?Number(selected.at(-1)):({dot:0,triangle:1,square:2,downward:0,upward:1,vertical:0,horizontal:1}[selected]??null);
       const reason=chooseShape(level,s,shape,game);
       if (reason) message=['review',reason];
     } else { s.selected=null; s.tool=selected; }
@@ -107,7 +108,11 @@ root.addEventListener('click',event=>{
   }
   render();
   if (event.detail===0) {
-    const destination = a==='menu' && menu ? root.querySelector('.catalog button') :
+    const destination = ['19','21'].includes(game)&&/^c\d+$/.test(a)&&s.selected!==null
+      ? root.querySelector('.tools button:not(:disabled)')
+      : ['19','21'].includes(game)&&a.startsWith('tool-')&&priorSelection!==null
+      ? root.querySelector(`[data-action="c${priorSelection}"]:not(:disabled)`)
+      : a==='menu' && menu ? root.querySelector('.catalog button') :
       [...root.querySelectorAll('button[data-action]:not(:disabled)')].find(b=>b.dataset.action===a);
     (destination ?? root.querySelector('h1'))?.focus({preventScroll:true});
   }
