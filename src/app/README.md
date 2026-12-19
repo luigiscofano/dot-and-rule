@@ -67,3 +67,5 @@ O modo livre é o padrão. A jogada provisória do modo assistido passa pelo mot
 A [cor do aplicativo na abertura](../../docs/engenharia/pwa.md#cor-do-aplicativo-na-abertura) usa o mesmo papel do manual da marca desde a primeira pintura, com fallback nos navegadores sem `light-dark()`.
 
 O botão de geração oferece Fácil, Médio, Difícil e Muito difícil. Novas partidas Muito difícil usam sementes V3 e o nível 10 como referência; chaves antigas reabrem sem migração. Consulte [a prova de calibração e compatibilidade das sementes](../../docs/engenharia/dificuldade-muito-dificil.md).
+
+A legenda textual de alternância não é exibida sob os tabuleiros. O ciclo de cliques, as marcações com ×, os nomes acessíveis das células e as dicas acionáveis permanecem.

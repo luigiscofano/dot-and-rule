@@ -104,7 +104,6 @@ p { margin:.45em 0; }
 .cell.fixed,.cell.crossed { background:var(--wash); }
 .cell.crossed { color:var(--fade); font-family:var(--mono); }
 .exclusion-mark { color:var(--fade); font-weight:650; }
-.exclusion-guide { margin:.35rem 0; text-align:center; white-space:normal; }
 /* Uma hipótese em Misprint não encobre o desenho já impresso na folha. */
 .rot-copies .cell.crossed { position:relative; }
 .rot-copies .exclusion-mark { position:absolute; top:0; right:3px; font-size:.85em; }

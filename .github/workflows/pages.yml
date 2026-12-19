@@ -26,14 +26,20 @@ jobs:
           python tools/build-preview.py "${RUNNER_TEMP}/jogo.zip"
           unzip -q "${RUNNER_TEMP}/jogo.zip" -d "${RUNNER_TEMP}/pages"
           rm "${RUNNER_TEMP}/pages/dot-and-rule/LEIA-ME.txt"
+          # A cópia em /jogar/ inclui o grafo completo para não carregar módulos do cache anterior.
+          unzip -q "${RUNNER_TEMP}/jogo.zip" -d "${RUNNER_TEMP}/rota-atual"
+          rm "${RUNNER_TEMP}/rota-atual/dot-and-rule/LEIA-ME.txt"
+          mv "${RUNNER_TEMP}/rota-atual/dot-and-rule" "${RUNNER_TEMP}/pages/dot-and-rule/jogar"
       - name: Verificar a publicação no subdiretório do projeto
         run: |
           python -m http.server 8765 --bind 127.0.0.1 --directory "${RUNNER_TEMP}/pages" &
           server=$!
           trap 'kill "$server"' EXIT
-          for asset in index.html sw.js manifest.webmanifest offline-assets.js; do
+          for asset in index.html sw.js manifest.webmanifest offline-assets.js src/app/main.mjs; do
             curl --fail --silent --show-error --retry 4 --retry-connrefused --retry-delay 1 \
-              "http://127.0.0.1:8765/dot-and-rule/$asset" -o /dev/null
+              "http://127.0.0.1:8765/dot-and-rule/$asset" -o "${RUNNER_TEMP}/canon"
+            curl --fail --silent --show-error "http://127.0.0.1:8765/dot-and-rule/jogar/$asset" -o "${RUNNER_TEMP}/alternate"
+            cmp "${RUNNER_TEMP}/canon" "${RUNNER_TEMP}/alternate"
           done
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
