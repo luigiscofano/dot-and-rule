@@ -194,3 +194,11 @@ as 87 combinações e identifica quedas em sinais específicos nas
 
 - [Dicas por estado em rotas e pontos médios](dicas.md): provas e limites.
 - [Dicas por estado em contagens, trios e regiões](dicas-deducao.md).
+
+## Auditoria de teclado e contraste
+
+- Tab e Shift+Tab continuam navegando pelos controles nativos. As setas percorrem controles do tabuleiro pela sua posição visual; Enter ou Espaço ativam o controle focado.
+- Em jogos de escolher peça ou traço, selecionar uma casa leva o foco até as ferramentas; confirmar retorna à casa. Ao vencer ou quando a ação anterior fica indisponível, o foco continua em um controle ativo.
+- A região de status não é recriada a cada jogada. Dicas, contradições e vitória atualizam essa região; o quadro visual continua visível.
+- A análise estática usa os valores reais de ambos os temas. Texto e acentos avaliados atingem 4,5:1 nas superfícies relevantes; o novo tom estrutural mantém 3:1 em canais navegáveis e listras de bloqueio. Os traços decorativos de baixa intensidade continuam separados.
+- O teste de navegador verifica foco, teclas, continuidade da região viva e nomes de controles jogáveis nos quatro idiomas. Teste de anúncio real com leitor de tela, toque em aparelho físico e medições de alvos densos ainda requerem verificação manual. Na grade completa de Fold, use as ampliações de meia grade quando as casas ficarem pequenas.
