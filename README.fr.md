@@ -42,6 +42,8 @@ Le mode libre est le mode par défaut. Activez Mode assisté dans le jeu pour bl
 
 [Mode hors ligne](docs/engenharia/pwa.md)
 
+Utilisez Retour au menu pour changer de jeu. Le niveau aléatoire se trouve à côté du sélecteur de campagne. Une animation discrète confirme la victoire et révèle les flèches du niveau précédent et suivant.
+
 </details>
 
 <a id="games"></a>

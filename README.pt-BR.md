@@ -14,7 +14,7 @@ Coleção editorial de lógica visual, dedução e reconhecimento de padrões. *
 
 A referência aprovada contém 145 tabuleiros. A aplicação conecta 29 motores a dez tabuleiros de campanha por jogo e quatro faixas com semente (Fácil, Médio, Difícil e Muito difícil; [como a dificuldade é verificada](docs/engenharia/dificuldade-muito-dificil.md)). Um tabuleiro pode ser jogável e ainda estar em avaliação de dificuldade.
 
-O repositório não está publicado como site público.
+A edição jogável está publicada no GitHub Pages.
 
 [Jogue localmente](#play) · [Coleção de jogos](#games) · [Livros](#books) · [Guias e verificação](#verification)
 
@@ -41,6 +41,8 @@ O app abre no menu, não em um tabuleiro. Escolha um estilo ou veja todos os jog
 O modo livre é o padrão. Ative Modo assistido dentro de qualquer jogo para bloquear uma jogada que torna o tabuleiro impossível de resolver, sem revelar a solução. Se a verificação não for conclusiva, o jogo informa isso. Dica, Desfazer e Refazer continuam separados.
 
 [Modo offline](docs/engenharia/pwa.md)
+
+Use Voltar ao menu para trocar de jogo. Fase aleatória fica ao lado do seletor da campanha. Ao concluir, uma animação discreta indica a vitória e aparecem as setas de fase anterior e próxima fase.
 
 </details>
 

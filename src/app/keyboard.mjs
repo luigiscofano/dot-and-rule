@@ -38,6 +38,8 @@ export function focusAfterAction(root,{action,menu}){
   const cell=/^c\d+$/.test(action);
   if(action==='menu'&&menu) return root.querySelector('.catalog button');
   if(cell){
+    const victory=root.querySelector('.victory-fresh');
+    if(victory) return byAction('advance')??byAction('back-level')??byAction('again');
     return byAction(action)??root.querySelector('.path-option:not(:disabled)')??
       root.querySelector('.field button[data-action]:not(:disabled)')??root.querySelector('footer .primary');
   }

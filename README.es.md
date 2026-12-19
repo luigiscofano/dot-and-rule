@@ -42,6 +42,8 @@ El modo libre es el predeterminado. Activa Modo asistido dentro del juego para b
 
 [Modo sin conexión](docs/engenharia/pwa.md)
 
+Usa Volver al menú para cambiar de juego. El nivel aleatorio está junto al selector de campaña. Al ganar, una animación breve da paso a las flechas del nivel anterior y siguiente.
+
 </details>
 
 <a id="games"></a>

@@ -14,7 +14,7 @@ Editorial collection of visual logic, deduction and pattern recognition. **Luigi
 
 The approved reference contains 145 boards. The current application connects 29 rule engines to ten campaign boards per game and four seeded settings (Easy, Medium, Hard and Very hard; [how difficulty is verified](docs/engenharia/dificuldade-muito-dificil.md)). A campaign board can be playable and still be a difficulty candidate.
 
-The repository is not publicly deployed.
+The playable edition is published on GitHub Pages.
 
 [Play locally](#play) · [Game collection](#games) · [Books](#books) · [Guides and verification](#verification)
 
@@ -41,6 +41,8 @@ The app opens to the menu, not to a board. Choose a style or browse all games, t
 Free play is the default. Turn on Assisted mode inside any game to reject a move when it proves impossible to finish the puzzle; no solution is shown. If a difficult search cannot decide, the game says it could not verify the move. Hint, Undo and Redo remain separate controls.
 
 [Offline](docs/engenharia/pwa.md)
+
+The Back to menu button switches games. Random levels sit beside the campaign picker. Finish a board to reveal a brief victory animation and navigate between levels of the same game.
 
 </details>
 

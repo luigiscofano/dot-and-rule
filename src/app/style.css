@@ -61,7 +61,7 @@ button,select { font:inherit; color:inherit; touch-action:manipulation; }
 button { border:0; background:none; cursor:pointer; padding:0; }
 button:disabled { cursor:default; }
 button:focus-visible,select:focus-visible,.picker:focus-within,h1[tabindex]:focus-visible { outline:2px solid var(--red); outline-offset:2px; z-index:5; }
-header,.utilities,.tabs,.title,.modes,.tools,footer,.actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+header,.utilities,.modes,.tools,footer,.actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
 header { flex-wrap:nowrap; justify-content:space-between; border-bottom:4px double var(--ink); padding:0 0 6px; }
 .brand { font:700 clamp(22px,5vw,28px)/1.1 var(--serif); letter-spacing:-1.2px; white-space:nowrap; }
 .brand i { font-weight:400; color:var(--red); }
@@ -71,18 +71,13 @@ header { flex-wrap:nowrap; justify-content:space-between; border-bottom:4px doub
 .utilities button:last-child { min-width:40px; font-size:20px; }
 .picker { display:grid; place-items:center; position:relative; min-width:40px; }
 .picker select { opacity:0; position:absolute; inset:0; width:100%; }
-.tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-bottom:1px solid var(--fine); gap:0; }
-.tabs button { min-height:44px; border-bottom:2px solid transparent; }
-.tabs button[aria-pressed=true] { color:var(--red); border-color:var(--red); font-weight:600; }
 .layout { display:grid; grid-template-areas:"intro" "field" "notice"; gap:12px; margin:14px 0; }
 .intro { grid-area:intro; min-width:0; }
 .eyebrow,.notice b,.catalog small { font:500 11px/1.4 var(--mono); color:var(--red); text-transform:uppercase; letter-spacing:.06em; }
 .levels { display:grid; grid-template-columns:repeat(5,40px); gap:5px; margin:.55em 0; }
-.levels button,.title button { border:1px solid var(--fine); width:40px; height:40px; border-radius:50%; }
+.levels button { border:1px solid var(--fine); width:40px; height:40px; border-radius:50%; }
 .levels button { font:500 12px/1 var(--mono); }
 .levels button[aria-pressed=true],.primary { color:var(--paper); background:var(--ink); border-color:var(--ink); }
-.title { justify-content:space-between; gap:6px; }
-.title button { font-size:22px; margin-left:4px; }
 h1,h2 { font-family:var(--serif); }
 h1 { font-size:clamp(30px,6vw,36px); letter-spacing:-.03em; line-height:1.1; margin:0; }
 h2 { font-size:22px; }
@@ -289,41 +284,9 @@ header + main > h1 { margin-top:16px; }
   mask:url("../../assets/ampersand.svg") center / contain no-repeat;
 }
 
-/* Traços curtos percorrem curvas cruzadas com cadências diferentes; o glifo oficial não se deforma. */
+/* As duas cobras são segmentos contínuos do próprio contorno histórico. */
 .opening .heritage-ampersand { position:relative; mask:none; background:none; }
-.opening-strokes,.opening-ink { display:block; position:absolute; inset:0; width:100%; height:100%; }
-.opening-ink {
-  background:var(--red);
-  mask:url("../../assets/ampersand.svg") center / contain no-repeat;
-  animation:opening-ink 2750ms linear both;
-}
-.opening-strokes {
-  overflow:visible;
-  fill:none;
-  stroke:var(--red);
-  stroke-width:1.16;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-  animation:opening-traces 2750ms linear both;
-}
-.opening-strokes path { animation:opening-snake-left 2750ms linear both; }
-.opening-strokes path + path { animation-name:opening-snake-right; }
-@keyframes opening-snake-left {
-  0%,12% { opacity:0; stroke-dasharray:0 100; stroke-dashoffset:0; }
-  19% { opacity:1; stroke-dasharray:19 100; stroke-dashoffset:-4; animation-timing-function:cubic-bezier(.38,.02,.46,1); }
-  34% { opacity:1; stroke-dasharray:30 100; stroke-dashoffset:-42; animation-timing-function:cubic-bezier(.5,.02,.7,1); }
-  44% { opacity:1; stroke-dasharray:35 100; stroke-dashoffset:-50; animation-timing-function:cubic-bezier(.24,.66,.34,1); }
-  53%,100% { opacity:1; stroke-dasharray:34 100; stroke-dashoffset:-66; }
-}
-@keyframes opening-snake-right {
-  0%,17% { opacity:0; stroke-dasharray:0 100; stroke-dashoffset:0; }
-  23% { opacity:1; stroke-dasharray:21 100; stroke-dashoffset:-8; animation-timing-function:cubic-bezier(.26,.65,.4,1); }
-  32% { opacity:1; stroke-dasharray:25 100; stroke-dashoffset:-31; animation-timing-function:cubic-bezier(.42,.01,.6,.98); }
-  42% { opacity:1; stroke-dasharray:29 100; stroke-dashoffset:-45; animation-timing-function:cubic-bezier(.18,.45,.31,1); }
-  53%,100% { opacity:1; stroke-dasharray:38 100; stroke-dashoffset:-62; }
-}
-@keyframes opening-ink { 0%,47% { opacity:0; } 58%,100% { opacity:1; } }
-@keyframes opening-traces { 0%,49% { opacity:1; } 58%,100% { opacity:0; } }
+.opening-strokes { position:absolute; inset:0; width:100%; height:100%; overflow:visible; fill:var(--red); }
 
 /* O ponto cai no lugar da marca estática, sem alterar sua posição final. */
 .opening .brand::after { animation:opening-dot 2750ms linear both; }
@@ -339,3 +302,30 @@ header + main > h1 { margin-top:16px; }
 .modes [data-action=assist] { display:inline-flex; gap:6px; align-items:center; text-decoration:none; }
 .modes [data-action=assist]::before { content:""; width:.8em; height:.8em; border:1px solid currentColor; border-radius:50%; }
 .modes [data-action=assist][aria-pressed=true]::before { background:currentColor; box-shadow:inset 0 0 0 2px var(--paper); }
+
+/* O menu troca o jogo; as setas junto do tabuleiro trocam somente a fase. */
+.game-return { margin-block:10px 0; }
+.menu-back { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 13px; border:1px solid var(--ink); border-radius:4px; background:var(--ink); color:var(--paper); font-weight:700; }
+.menu-back span { font-size:20px; line-height:1; }
+button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(--red); color:var(--paper); }
+.phase-picker { display:grid; grid-template-columns:minmax(0,1fr) minmax(102px,.6fr); align-items:center; gap:9px; margin-block:10px 5px; }
+.phase-picker .levels { grid-template-columns:repeat(5,minmax(0,1fr)); gap:2px; width:min(100%,222px); margin:0; }
+.phase-picker .levels button { width:100%; min-width:0; min-height:44px; padding:0; height:auto; border-radius:5px; white-space:nowrap; }
+.random-toggle { min-height:44px; align-self:stretch; border:1px solid var(--fine); border-radius:5px; padding:4px 6px; color:var(--red); font-weight:700; line-height:1.2; white-space:normal; }
+.random-toggle[aria-expanded=true] { border-color:var(--red); background:var(--rose); }
+.random[hidden] { display:none; }
+.victory { display:grid; gap:10px; width:min(100%,530px); padding:12px; border:1px solid var(--fine); border-radius:5px; background:var(--wash); color:var(--ink); }
+.victory h2 { display:flex; align-items:center; gap:8px; margin:0; font-size:clamp(20px,4.5vw,26px); line-height:1.15; }
+.victory-mark { display:block; flex:none; width:28px; height:28px; color:var(--red); fill:none; stroke:currentColor; stroke-width:1.75; stroke-linejoin:round; stroke-linecap:round; }
+.victory button { min-height:44px; padding:4px 8px; font-weight:650; border:1px solid var(--fine); border-radius:5px; }
+.victory button:not(.primary) { background:var(--paper); }
+.victory button:disabled { opacity:.48; cursor:default; }
+.phase-nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+.phase-nav button { display:flex; align-items:center; justify-content:center; gap:6px; line-height:1.1; font-size:clamp(12px,3vw,15px); }
+.phase-nav span { font-size:20px; }
+@media(prefers-reduced-motion:no-preference) {
+  .victory-fresh { animation:victory-arrive 300ms ease-out both; }
+  .victory-fresh .victory-mark path { stroke-dasharray:1; animation:victory-ink 340ms 80ms ease-out both; }
+}
+@keyframes victory-arrive { from { opacity:.45; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
+@keyframes victory-ink { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
