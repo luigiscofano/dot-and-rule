@@ -44,6 +44,8 @@ Free play is the default. Turn on Assisted mode inside any game to reject a move
 
 The Back to menu button switches games. Random levels sit beside the campaign picker. Finish a board to reveal a brief victory animation and navigate between levels of the same game.
 
+Campaign levels have a solid outline after an unassisted-mode win and a dashed outline if assisted mode was used; older wins without a recorded mode keep a dotted outline.
+
 </details>
 
 <a id="games"></a>

@@ -1,6 +1,6 @@
 import { installation } from './install.mjs';
 import {
-  games, gameFor, campaignKey, campaignRevision, readSave, writeSave, getLevel, newSession,
+  games, gameFor, campaignKey, campaignRevision, readSave, recordCompletion, writeSave, getLevel, newSession,
   undo, hint, won, languages, difficulties,
 } from './session.mjs';
 import { checkInflow } from '../logic/inflow.mjs';
@@ -121,7 +121,10 @@ function newRandom(difficulty,keyboard){
 function applyMove(game,s,kind,value,mark){
   const key=[save.active,kind,value,s.tool].join('/');
   const priorCycle=rejectedCycle?.key===key?rejectedCycle.value:undefined;
+  const before=s.board;
   const {reason,cycle}=playMove(game,level,s,kind,value,{assisted:save.assisted,priorCycle,mark});
+  // Uma jogada bloqueada também deu informação; desligar o modo não apaga esse auxílio.
+  if(save.assisted&&(s.board!==before||reason)) s.assistanceUsed=true;
   rejectedCycle=cycle===undefined?null:{key,value:cycle,cell:value};
   if(reason) message=['review',reason];
 }
@@ -155,14 +158,26 @@ function render() {
   // Comemore a transição real, não uma recarga ou a leitura de uma fase já concluída.
   const celebrate=done&&victoryFrame?.key===save.active&&!victoryFrame.done;
   victoryFrame={key:save.active,done};
-  if(done) save.completed[save.active]=true;
+  if(celebrate) recordCompletion(save,save.active,s.assistanceUsed===true);
+  else if(done&&!save.completed[save.active]) save.completed[save.active]=true;
   const stored=writeSave(storage,save);
   const levels = `<div class="phase-picker"><div class="levels" role="group" aria-label="${t('campaign')}">${Array.from({length:10},(_,idx)=>{
     const n=idx+1, current=!random && Number(value)===n, completed=save.completed[campaignKey(id(),n)];
-    return action('l'+n,completed ? n+' ✓' : n,{label:t('level')+' '+n+(completed?' · '+t('verified'):''),attrs:`aria-pressed="${current}"`});
+    const style=completed===true?'legacy':completed;
+    const status=style?t('completion-'+style):'';
+    return action('l'+n,completed ? n+' <span aria-hidden="true">✓</span>' : n,{
+      label:t('level')+' '+n+(status?' · '+status:''),
+      attrs:`aria-pressed="${current}"${style?` data-completion="${style}" title="${status}"`:''}`,
+    });
   }).join('')}</div>${action('random',t('random'),{className:'random-toggle',attrs:`aria-expanded="${randomOpen}" aria-controls="random-setup"`})}</div>`;
+  const styles=['unassisted','assisted','legacy'].filter(style=>Array.from({length:10},(_,i)=>{
+    const mark=save.completed[campaignKey(id(),i+1)];
+    return style==='legacy'?mark===true:mark===style;
+  }).some(Boolean));
+  const completionLegend=styles.length?`<ul class="completion-legend" aria-label="${t('completion-legend')}">${styles.map(style=>
+    `<li><span data-completion="${style}" aria-hidden="true"></span>${t('completion-'+style)}</li>`).join('')}</ul>`:'';
   const randomForm = `<div id="random-setup" class="random" ${randomOpen?'':'hidden'}>${randomOpen?`<label for="difficulty">${t('difficulty')}</label><select id="difficulty">${difficulties.map(d=>`<option value="${d}" ${d===randomDifficulty?'selected':''}>${t(d)}</option>`).join('')}</select>${action('generate',t('generate'),{off:!!generation})}`:''}</div>`;
-  const intro = `<section class="intro"><div class="eyebrow">${game.id} / 29 · ${random ? `${t(value)} · ${t('seed')} ${seed}` : t('level')+' '+value}</div><h1 tabindex="-1">${game.title}</h1><p>${t('rule-'+id())}</p>${levels}${randomForm}<div class="modes">${action('tutorial',t('tutorial'),{attrs:'aria-haspopup="dialog"'})}${action('assist',t('assisted'),{attrs:`aria-pressed="${save.assisted}"`})}${random?action('campaign',t('campaign')):''}</div></section>`;
+  const intro = `<section class="intro"><div class="eyebrow">${game.id} / 29 · ${random ? `${t(value)} · ${t('seed')} ${seed}` : t('level')+' '+value}</div><h1 tabindex="-1">${game.title}</h1><p>${t('rule-'+id())}</p>${levels}${completionLegend}${randomForm}<div class="modes">${action('tutorial',t('tutorial'),{attrs:'aria-haspopup="dialog"'})}${action('assist',t('assisted'),{attrs:`aria-pressed="${save.assisted}"`})}${random?action('campaign',t('campaign')):''}</div></section>`;
   const [notice,detail] = (generation?['randomWorking','randomBandSearch']:message) ?? (done ? ['levelComplete','success'] : ['turn','guide-'+id()]);
   const note = `<aside class="notice ${notice==='review'?'warning':''}"><b>${t(notice)}</b>${t(detail)}</aside>`;
   const announcement=notice==='turn'?'':t(notice)+': '+t(detail);
@@ -238,7 +253,9 @@ root.addEventListener('click',event=>{
   else if (a==='generate' || a==='again') newRandom(a==='generate' ? randomDifficulty : save.active.split(':')[1],event.detail===0);
   else if (a==='undo') undo(s);
   else if (a==='redo') {
+    const before=s.board;
     const reason=redoMove(game,level,s,save.assisted);
+    if(save.assisted&&(s.board!==before||reason)) s.assistanceUsed=true;
     if(reason) message=['review',reason];
   }
   else if (a==='restart') {

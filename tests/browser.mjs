@@ -333,3 +333,5 @@ try {
 } finally {
   await browser.close();
 }
+
+if(browserName==='chromium') await import('./completion-browser.mjs');
