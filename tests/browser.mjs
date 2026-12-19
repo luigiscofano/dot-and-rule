@@ -351,6 +351,35 @@ try {
       await el('advance').waitFor({state:'visible'});
       await press('l10');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
+      if(id==='24'){
+        await press('l4');
+        const board=page.locator('.halfway-board');
+        const assertShared=async(symbols)=>{
+          assert.equal(await board.locator('.pair-diamond.shared').count(),symbols);
+          const geometry=await board.evaluate(board=>Array.from(board.querySelectorAll('.pair-diamond.shared'),diamond=>{
+            const box=diamond.getBoundingClientRect(), x=box.x+box.width/2, y=box.y+box.height/2;
+            const endpoint=[...board.querySelectorAll('.shared-center')].map(node=>node.querySelector('.symbol.dot,.hollow-dot'))
+              .map(node=>node.getBoundingClientRect()).find(p=>Math.abs(p.x+p.width/2-x)<1&&Math.abs(p.y+p.height/2-y)<1);
+            return endpoint && box.width*.9/(2*Math.SQRT2)-endpoint.width/2>2 &&
+              getComputedStyle(diamond).pointerEvents==='none' && getComputedStyle(diamond).fill==='none';
+          }));
+          assert.deepEqual(geometry,Array(symbols).fill(true),`Halfway: losangos e círculos legíveis em ${width}px`);
+        };
+        await assertShared(2);
+        await press('theme');
+        await assertShared(2);
+        await press('c4');
+        await press('c12');
+        const used=board.locator('.pair-diamond.shared.used');
+        assert.equal(await used.count(),1);
+        assert.notEqual(await used.locator('.diamond-rim').evaluate(node=>getComputedStyle(node).strokeDasharray),'none');
+        await assertShared(2);
+        await press('undo');
+        assert.equal(await used.count(),0);
+        await press('l6');
+        await assertShared(1);
+        await press('theme');
+      }
     }
     for(const [id,name,moves] of [
       ['11','Skip Turn',['c3','c5','c8']],

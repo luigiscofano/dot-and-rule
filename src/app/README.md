@@ -56,6 +56,7 @@ das regras nem no identificador de uma partida aleatória.
 Skip Turn, Stride e Halfway verificam restrições do
 estado atual ao pedir dica. O [guia de engenharia](../../docs/engenharia/dicas.md)
 explica quais contradições são comprovadas e por que nenhum destino é marcado.
+No Halfway, o contorno do losango aumenta quando um ponto médio coincide com uma extremidade, sem cobri-la nem bloquear o toque; o traço descontínuo indica ponto médio usado.
 
 Ripple, Cascade, Slantwise, Sight Line, Tandem e Split Vote também dispõem
 de [dicas baseadas no estado](../../docs/engenharia/dicas-deducao.md).

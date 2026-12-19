@@ -880,7 +880,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 
 **Regras e objetivo:** Ligue cada ponto cheio a um círculo vazio. Cada ligação precisa de um losango no seu ponto médio exato. Use cada losango uma vez. Linhas podem cruzar.
 
-**Símbolos e pistas:** Pontos cheios e círculos vazios são pontas; os losangos são pontos médios obrigatórios, não paradas.
+**Símbolos e pistas:** Pontos cheios e círculos vazios são pontas; os losangos são pontos médios obrigatórios, não paradas. Quando o ponto médio divide a casa com uma extremidade, um losango maior contorna o ponto ou círculo sem cobri-lo. O contorno tracejado indica um ponto médio usado.
 
 **Controles:** Selecione uma ponta e depois uma do outro tipo. A ligação pode ter qualquer inclinação. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 

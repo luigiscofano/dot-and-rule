@@ -880,7 +880,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 
 **Règles et objectif:** Reliez chaque point plein à un cercle vide. Chaque lien doit avoir un losange en son milieu exact. Utilisez chaque losange une fois. Les liens peuvent se croiser.
 
-**Symboles et indices:** Points pleins et cercles vides sont les extrémités ; les losanges sont les milieux obligatoires, pas des étapes.
+**Symboles et indices:** Points pleins et cercles vides sont les extrémités ; les losanges sont les milieux obligatoires, pas des étapes. Si un milieu partage une case avec une extrémité, un losange plus grand entoure le point ou le cercle sans le masquer. Un contour pointillé indique un milieu déjà utilisé.
 
 **Commandes:** Sélectionnez une extrémité, puis une autre du type opposé. Le lien peut avoir n’importe quelle inclinaison. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
