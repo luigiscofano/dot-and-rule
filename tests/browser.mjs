@@ -5,7 +5,36 @@ const browserName=process.env.DAR_BROWSER??'chromium';
 const engine={chromium,firefox,webkit}[browserName];
 if(!engine) throw new Error('Navegador não disponível: '+browserName);
 const browser = await engine.launch({ headless:true });
+async function checkOpening(page) {
+  await page.addInitScript(() => {
+    // Mantém a abertura disponível apenas no teste para inspecionar seus momentos.
+    const nativeTimeout=window.setTimeout;
+    window.setTimeout=(fn,ms,...args)=>nativeTimeout(fn,ms===2880?30000:ms,...args);
+  });
+  await page.goto(process.env.APP_URL ?? 'http://127.0.0.1:8765');
+  await page.locator('.opening').waitFor();
+  const sample=ms=>page.evaluate(ms=>{
+    for(const animation of document.getAnimations()) {
+      animation.pause();
+      animation.currentTime=ms;
+    }
+    const opacity=(selector,pseudo)=>+getComputedStyle(document.querySelector(selector),pseudo).opacity;
+    return [opacity('.opening .brand'),opacity('.opening-ink'),opacity('.opening .brand','::after'),opacity('.home-menu')];
+  },ms);
+  assert.deepEqual(await sample(310),[1,0,0,0]);
+  assert.deepEqual(await sample(1800),[1,1,0,0]);
+  assert.deepEqual(await sample(2300),[1,1,1,0]);
+  await page.keyboard.press('Tab');
+  assert.equal(await page.locator('.opening').count(),0);
+  await page.close();
+}
+
 try {
+  if(browserName==='chromium') {
+    for(const [width,height] of [[390,844],[1440,900]]) {
+      await checkOpening(await browser.newPage({viewport:{width,height}}));
+    }
+  }
   for (const [width,height,touch] of [[320,640,true],[390,844,true],[768,1024,true],[844,390,true],[1440,900,false]]) {
     const context = await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch&&browserName!=='firefox'});
     const page = await context.newPage();

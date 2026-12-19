@@ -17,7 +17,7 @@ os motores deste repositório sem empacotar ou importar as funções de revelaç
 <details>
 <summary>Estado local, eventos e renderização</summary>
 
-O menu é a rota inicial. `entrance.mjs` monta o catálogo por estilo e a abertura de 1,45 s: dois traços desenham o & cursivo antes de o catálogo aparecer; qualquer interação ou foco dispensa a animação, que não é iniciada com movimento reduzido. A rota `#game-NN` restaura o jogo em uma recarga; o botão Menu retorna ao catálogo, sem alterar os dados salvos.
+O menu é a rota inicial. `entrance.mjs` monta o catálogo por estilo e a abertura de 2,75 s: as duas palavras aparecem primeiro, traços com ritmos diferentes se cruzam para formar o & cursivo, há uma pausa de quase meio segundo, e o ponto cai antes de o catálogo aparecer; qualquer interação ou foco dispensa a animação, que não é iniciada com movimento reduzido. A rota `#game-NN` restaura o jogo em uma recarga; o botão Menu retorna ao catálogo, sem alterar os dados salvos.
 
 - `session.mjs` liga as ações ao modelo e ao validador de cada jogo. O histórico e o rascunho de cada posição são isolados por jogo/fase; no aleatório, dificuldade e semente fazem parte do identificador.
 - `boards.mjs` exibe células, nós, conexões e pistas dos motores. Cascade usa a pirâmide e ciclo de três figuras; Slantwise usa números nas interseções; Fold oferece vista inteira, metades e a projeção espelhada das marcas atuais. Ripple e Sight Line mantêm suas pistas e contadores no tabuleiro. As pistas estáticas são identificadas; as setas ficam sobre as arestas. A opção de riscar em Tandem é uma hipótese, não uma regra do solucionador.
@@ -61,6 +61,5 @@ de [dicas baseadas no estado](../../docs/engenharia/dicas-deducao.md).
 Em Tandem, riscar casas representa hipótese, não regra obrigatória de vitória.
 
 A abertura e o cabeçalho usam apenas o contorno do **&** da capa original de *Dot-and-Rule-01.pdf*, composto em [Fraunces Italic](https://github.com/undercasetype/Fraunces) ([SIL OFL 1.1](https://github.com/undercasetype/Fraunces/blob/master/OFL.txt)). As outras letras, a cor de acento e o ponto final permanecem como estavam.
-
 
 O modo livre é o padrão. A jogada provisória do modo assistido passa pelo motor de dedução antes de entrar no histórico; veja [o funcionamento e os limites](../../docs/engenharia/modo-assistido.md).
