@@ -57,7 +57,8 @@ export function playMove(id,level,s,kind,value,{assisted=false,priorCycle}={}){
   if(!assisted) return {reason:attempt(s)};
   const draft={...s,undo:[],redo:[]};
   const reason=attempt(draft);
-  if(reason) return {reason:'assistBlocked'};
+  // A geometria da entrada vem antes da prova de completude.
+  if(reason) return {reason};
   const next=draft.board;
   if(next!==s.board){
     if(!relaxes(s.board,next)){
