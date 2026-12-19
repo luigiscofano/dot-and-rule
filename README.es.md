@@ -12,7 +12,7 @@ Colección editorial de lógica visual, deducción y reconocimiento de patrones.
 
 [![Tandem · Capturas reales](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-La referencia aprobada contiene 145 tableros. La aplicación vincula 24 motores a diez tableros de campaña por juego y cuatro niveles con semilla (Fácil, Medio, Difícil y Muy difícil; [cómo se verifica la dificultad](docs/engenharia/dificuldade-muito-dificil.md)). Un tablero jugable aún puede estar en evaluación de dificultad.
+La referencia aprobada contiene 145 tableros. La aplicación vincula 23 motores a diez tableros de campaña por juego y cuatro niveles con semilla (Fácil, Medio, Difícil y Muy difícil; [cómo se verifica la dificultad](docs/engenharia/dificuldade-muito-dificil.md)). Un tablero jugable aún puede estar en evaluación de dificultad.
 
 Las nuevas partidas Muy difícil se comparan con el nivel 10 de cada juego por tamaño y por complejidad de sus pistas o recorridos.
 
@@ -662,57 +662,6 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 | Difícil | 5 × 5 | 14 |  |
 
 [Manual PDF](docs/edition/14-quarter-turn/manual.pdf) · [README](docs/edition/14-quarter-turn/README.md) · [Código](src/logic/rotation-prints.mjs)
-
-</details>
-
-<details>
-<summary>15 · Overprint</summary>
-
-**Patrones. Invierte una unión visual separando las marcas necesarias de las alternativas.**
-
-**Reglas y objetivo:** Recupera el original con sus totales. La impresión es la unión del original y su copia girada 90° a la derecha.
-
-**Símbolos y pistas:** Los círculos vacíos de la impresión requieren tinta, los puntos llenos ya se cubrieron y los totales pertenecen al original.
-
-**Controles:** Toca varias veces: marca → × (nota) → vacío. Toca la cuadrícula original; ambas marcas aparecen en la impresión. Un círculo vacío aún necesita tinta. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
-
-**Primer enfoque:** Una marca imprime en su posición y en su copia rotada. Dos impresiones pueden superponerse sin borrar la tinta.
-
-**Error común:** Dos marcas en la misma casilla impresa cuentan como un punto, no dos.
-
-**Estrategia avanzada:** Rastrea una marca objetivo hasta sus dos orígenes posibles y resuelve el empate con los totales de fila y columna.
-
-**Progresión:** Las impresiones mayores esconden más coincidencias: no basta con cubrir todos los círculos sin respetar los totales originales.
-
-[![Diagrama independiente de práctica: Overprint](docs/edition/15-overprint/practice.png)](docs/edition/15-overprint/practice.png)
-
-<a href="docs/galeria/jogos/15-desktop-light.webp"><img src="docs/galeria/jogos/15-desktop-light.webp" width="225" alt="Overprint · Capturas reales"></a>
-<a href="docs/galeria/jogos/15-mobile-dark.webp"><img src="docs/galeria/jogos/15-mobile-dark.webp" width="225" alt="Overprint · Capturas reales"></a>
-
-**Diez posiciones de la campaña**
-
-| # | Tamaño | superposiciones posibles | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 3 | Referencia |
-| 02 | 3 × 3 | 4 | Tablero con semilla |
-| 03 | 3 × 3 | 6 | Referencia |
-| 04 | 4 × 4 | 9 | Tablero con semilla |
-| 05 | 4 × 4 | 10 | Referencia |
-| 06 | 5 × 5 | 13 | Tablero con semilla |
-| 07 | 5 × 5 | 15 | Referencia |
-| 08 | 6 × 6 | 19 | Tablero con semilla |
-| 09 | 6 × 6 | 24 | Referencia |
-| 10 | 6 × 6 | 27 | Tablero con semilla |
-
-**Muestra con semilla 2026**
-
-| # | Tamaño | superposiciones posibles | |
-|---|---|---:|---|
-| Fácil | 4 × 4 | 5 |  |
-| Medio | 5 × 5 | 16 |  |
-| Difícil | 6 × 6 | 17 |  |
-
-[Manual PDF](docs/edition/15-overprint/manual.pdf) · [README](docs/edition/15-overprint/README.md) · [Código](src/logic/rotation-prints.mjs)
 
 </details>
 

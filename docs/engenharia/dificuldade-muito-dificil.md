@@ -3,7 +3,7 @@
 A partida aleatória oferece **Fácil, Médio, Difícil e Muito difícil** nos 24
 jogos. Escolha a faixa e gere uma partida. Se a busca não encontrar uma fase
 válida dentro do limite, tente novamente; o jogo não diminui a dificuldade por
-conta própria. As 240 fases da campanha permanecem inalteradas.
+conta própria. As 230 fases da campanha permanecem inalteradas.
 
 ## O que foi medido
 

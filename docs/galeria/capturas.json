@@ -534,43 +534,6 @@
         "width": 1440,
         "height": 1000
       },
-      "id": "15",
-      "title": "Overprint",
-      "screen": "game",
-      "level": 1,
-      "theme": "light",
-      "state": "initial",
-      "file": "jogos/15-desktop-light.webp",
-      "preview": "jogos/15-desktop-light-mini.webp",
-      "width": 1440,
-      "height": 1000
-    },
-    {
-      "device": "desktop",
-      "viewport": {
-        "width": 1440,
-        "height": 1000
-      },
-      "id": "15",
-      "title": "Overprint",
-      "screen": "game",
-      "level": 1,
-      "theme": "dark",
-      "state": "interaction",
-      "actions": [
-        "c2"
-      ],
-      "file": "jogos/15-desktop-dark.webp",
-      "preview": "jogos/15-desktop-dark-mini.webp",
-      "width": 1440,
-      "height": 1000
-    },
-    {
-      "device": "desktop",
-      "viewport": {
-        "width": 1440,
-        "height": 1000
-      },
       "id": "17",
       "title": "Margin",
       "screen": "game",
@@ -991,7 +954,7 @@
       "file": "interface/01-menu-mobile.webp",
       "preview": "interface/01-menu-mobile-mini.webp",
       "width": 390,
-      "height": 1530
+      "height": 1486
     },
     {
       "device": "mobile",
@@ -1504,43 +1467,6 @@
       ],
       "file": "jogos/14-mobile-dark.webp",
       "preview": "jogos/14-mobile-dark-mini.webp",
-      "width": 390,
-      "height": 844
-    },
-    {
-      "device": "mobile",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "id": "15",
-      "title": "Overprint",
-      "screen": "game",
-      "level": 1,
-      "theme": "light",
-      "state": "initial",
-      "file": "jogos/15-mobile-light.webp",
-      "preview": "jogos/15-mobile-light-mini.webp",
-      "width": 390,
-      "height": 844
-    },
-    {
-      "device": "mobile",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "id": "15",
-      "title": "Overprint",
-      "screen": "game",
-      "level": 1,
-      "theme": "dark",
-      "state": "interaction",
-      "actions": [
-        "c2"
-      ],
-      "file": "jogos/15-mobile-dark.webp",
-      "preview": "jogos/15-mobile-dark-mini.webp",
       "width": 390,
       "height": 844
     },

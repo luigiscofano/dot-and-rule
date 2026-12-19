@@ -1,5 +1,7 @@
 # Puzzle logic
 
+> As menções a jogos retirados documentam versões anteriores; consulte a matriz atual para o catálogo vigente.
+
 [Project home](../../README.md)
 
 The initial independent rule modules cover Inflow, Tandem and Split Vote. They receive visible puzzle data and explicit moves. The bundled reference's answer fields are not read by these modules.

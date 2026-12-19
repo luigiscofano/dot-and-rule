@@ -18,7 +18,6 @@ export const expertOptions=Object.freeze({
   '12':{clues:4},
   '13':{width:8,height:8,removalTrials:28},
   '14':{width:6,clues:4},
-  '15':{width:7,marks:29},
   '17':{size:9,clues:14},
   '20':{width:16},
   '21':{width:9,open:58},

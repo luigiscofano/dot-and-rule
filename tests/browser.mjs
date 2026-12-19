@@ -101,13 +101,13 @@ try {
     const el = action=>page.locator(`[data-action="${action}"]`).first();
     const press = async action=>touch ? el(action).tap() : el(action).press('Enter');
     await page.goto(process.env.APP_URL ?? 'http://127.0.0.1:8765');
-    assert.equal(await page.locator('.catalog button').count(),24);
+    assert.equal(await page.locator('.catalog button').count(),23);
     assert.equal(await page.locator('.field').count(),0);
-    for (const removed of ['05','09','16','18','19']){
+    for (const removed of ['05','09','15','16','18','19']){
       assert.equal(await el('g'+removed).count(),0,removed);
       await page.goto(appUrl+'#game-'+removed);
       await page.waitForURL(url=>url.hash==='');
-      assert.equal(await page.locator('.catalog button').count(),24);
+      assert.equal(await page.locator('.catalog button').count(),23);
       assert.equal(await page.locator('.field').count(),0);
     }
     await press('style-position');
@@ -290,7 +290,6 @@ try {
     for(const [id,name,moves] of [
       ['10','Misprint',['align-prints','print-zoom-0','c0','print-zoom-0','c7','c9','c14']],
       ['14','Quarter Turn',['c0','rotate-0','c1','c1','c1','c3']],
-      ['15','Overprint',['c2','c3','c7']],
     ]) {
       await press('menu');
       await press('g'+id);

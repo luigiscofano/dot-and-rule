@@ -17,7 +17,7 @@ As imagens de interação mostram ações parciais, não gabaritos. Os exemplos 
 | Dica de raciocínio durante a partida | [![Dica de raciocínio durante a partida em computador](interface/05-hint-desktop-mini.webp)](interface/05-hint-desktop.webp) | [![Dica de raciocínio durante a partida em celular](interface/05-hint-mobile-mini.webp)](interface/05-hint-mobile.webp) |
 | Segunda etapa do tutorial de Inflow | [![Segunda etapa do tutorial de Inflow em computador](interface/06-tutorial-desktop-mini.webp)](interface/06-tutorial-desktop.webp) | [![Segunda etapa do tutorial de Inflow em celular](interface/06-tutorial-mobile-mini.webp)](interface/06-tutorial-mobile.webp) |
 
-## 24 jogos
+## 23 jogos
 
 <details><summary>01 · Mirror Line</summary>
 
@@ -148,17 +148,6 @@ Uma peça após a rotação em quarto de volta.
 |---|---|---|
 | Início, tema claro | [![Quarter Turn em computador, tema claro antes da primeira ação](jogos/14-desktop-light-mini.webp)](jogos/14-desktop-light.webp) | [![Quarter Turn em celular, tema claro antes da primeira ação](jogos/14-mobile-light-mini.webp)](jogos/14-mobile-light.webp) |
 | Interação, tema escuro | [![Quarter Turn em computador, tema escuro em interação](jogos/14-desktop-dark-mini.webp)](jogos/14-desktop-dark.webp) | [![Quarter Turn em celular, tema escuro em interação](jogos/14-mobile-dark-mini.webp)](jogos/14-mobile-dark.webp) |
-
-</details>
-
-<details><summary>15 · Overprint</summary>
-
-Primeira marca que afeta a composição sobreposta.
-
-| Estado | Computador | Celular |
-|---|---|---|
-| Início, tema claro | [![Overprint em computador, tema claro antes da primeira ação](jogos/15-desktop-light-mini.webp)](jogos/15-desktop-light.webp) | [![Overprint em celular, tema claro antes da primeira ação](jogos/15-mobile-light-mini.webp)](jogos/15-mobile-light.webp) |
-| Interação, tema escuro | [![Overprint em computador, tema escuro em interação](jogos/15-desktop-dark-mini.webp)](jogos/15-desktop-dark.webp) | [![Overprint em celular, tema escuro em interação](jogos/15-mobile-dark-mini.webp)](jogos/15-mobile-dark.webp) |
 
 </details>
 

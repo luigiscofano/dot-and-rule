@@ -7,7 +7,7 @@ import {difficultyPressure,puzzleProof} from '../src/logic/expert-profile.mjs';
 import {boardArea,expertBenchmark} from '../src/logic/expert-levels.mjs';
 import {expertCuts} from '../src/logic/expert-cuts.mjs';
 
-test('as 96 faixas são distintas, selecionáveis e reabrem o mapa pela semente guardada',()=>{
+test('as 92 faixas são distintas, selecionáveis e reabrem o mapa pela semente guardada',()=>{
   assert.deepEqual(Object.keys(randomCuts).sort(),games.map(g=>g.id).sort());
   assert.deepEqual(Object.keys(expertCuts).sort(),games.map(g=>g.id).sort());
   assert.deepEqual(difficulties,['easy','medium','hard','expert']);

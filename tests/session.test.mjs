@@ -91,7 +91,7 @@ test('Dicas estáveis, com cópia nos quatro idiomas e sem coordenadas ou mutaç
 });
 
 test('retirar jogos do catálogo não renumera fases nem descarta progresso dos demais', ()=>{
-  const retired=['05','09','16','18','19'];
+  const retired=['05','09','15','16','18','19'];
   const kept='06:1', random='27:hard:36';
   const sessions=Object.fromEntries(retired.map(id=>[id+':1',newSession(getLevel(kept))]));
   sessions[kept]=newSession(getLevel(kept));

@@ -1,12 +1,14 @@
 # Engenharia: validação da prévia e evolução dos motores
 
+> As menções a jogos retirados documentam versões anteriores; consulte a matriz atual para o catálogo vigente.
+
 [Início](../../README.md) · [Documentação](../README.md) · [Motores](../../src/logic/README.md)
 
 ## Estado da edição em revisão
 
 [A calibração do quarto patamar: Muito difícil](dificuldade-muito-dificil.md).
 
-A [matriz de aceitação atual](matriz.csv) reúne as 24 campanhas de dez níveis, as 96 combinações de jogo e dificuldade no modo aleatório, tutoriais, dicas, traduções, testes e evidências editoriais. Consulte também as [faixas medidas](faixas-aleatorias.md) e a [edição documentada](../edition/README.md).
+A [matriz de aceitação atual](matriz.csv) reúne as 23 campanhas de dez níveis, as 92 combinações de jogo e dificuldade no modo aleatório, tutoriais, dicas, traduções, testes e evidências editoriais. Consulte também as [faixas medidas](faixas-aleatorias.md) e a [edição documentada](../edition/README.md).
 
 As seções a seguir são registros cronológicos de etapas anteriores. Menções a jogos ainda não portados ou verificações que ainda não existiam descrevem aquelas etapas, não a edição atual.
 

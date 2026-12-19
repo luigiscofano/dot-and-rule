@@ -12,7 +12,7 @@ Collection éditoriale de logique visuelle, de déduction et de reconnaissance d
 
 [![Tandem · Captures réelles](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-La référence approuvée contient 145 plateaux. L’application relie 24 moteurs à dix plateaux de campagne par jeu et quatre niveaux avec graine (Facile, Moyen, Difficile et Très difficile ; [comment la difficulté est vérifiée](docs/engenharia/dificuldade-muito-dificil.md)). Un plateau jouable peut rester candidat pour la difficulté.
+La référence approuvée contient 145 plateaux. L’application relie 23 moteurs à dix plateaux de campagne par jeu et quatre niveaux avec graine (Facile, Moyen, Difficile et Très difficile ; [comment la difficulté est vérifiée](docs/engenharia/dificuldade-muito-dificil.md)). Un plateau jouable peut rester candidat pour la difficulté.
 
 Les nouvelles parties Très difficile sont comparées au niveau 10 de chaque jeu selon la taille du plateau et la complexité des indices ou des trajets.
 
@@ -662,57 +662,6 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 | Difficile | 5 × 5 | 14 |  |
 
 [Manuel PDF](docs/edition/14-quarter-turn/manual.pdf) · [README](docs/edition/14-quarter-turn/README.md) · [Code](src/logic/rotation-prints.mjs)
-
-</details>
-
-<details>
-<summary>15 · Overprint</summary>
-
-**Motifs. Inversez une union visuelle en distinguant marques nécessaires et possibilités.**
-
-**Règles et objectif:** Retrouvez l’original à partir des totaux. L’impression réunit l’original et sa copie tournée de 90° vers la droite.
-
-**Symboles et indices:** Les cercles vides de l’impression attendent de l’encre, les points pleins sont des cibles atteintes et les totaux portent sur l’original.
-
-**Commandes:** Touchez plusieurs fois : marque → × (note) → vide. Touchez la grille originale : les deux marques apparaissent dans l’impression. Un cercle vide reste à encrer. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
-
-**Première approche:** Une marque s’imprime à sa place et dans sa copie tournée. Deux marques superposées ne s’effacent pas.
-
-**Erreur courante:** Deux marques sur la même case imprimée comptent pour un seul point.
-
-**Stratégie avancée:** Remontez d’une marque cible aux deux sources possibles et tranchez grâce aux totaux de ligne et de colonne.
-
-**Progression:** Les grandes impressions cachent plus de superpositions : remplir tous les cercles ne suffit pas sans respecter les totaux de l’original.
-
-[![Diagramme indépendant d’entraînement: Overprint](docs/edition/15-overprint/practice.png)](docs/edition/15-overprint/practice.png)
-
-<a href="docs/galeria/jogos/15-desktop-light.webp"><img src="docs/galeria/jogos/15-desktop-light.webp" width="225" alt="Overprint · Captures réelles"></a>
-<a href="docs/galeria/jogos/15-mobile-dark.webp"><img src="docs/galeria/jogos/15-mobile-dark.webp" width="225" alt="Overprint · Captures réelles"></a>
-
-**Dix positions de campagne**
-
-| # | Taille | superpositions possibles | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 3 | Référence |
-| 02 | 3 × 3 | 4 | Plateau avec graine |
-| 03 | 3 × 3 | 6 | Référence |
-| 04 | 4 × 4 | 9 | Plateau avec graine |
-| 05 | 4 × 4 | 10 | Référence |
-| 06 | 5 × 5 | 13 | Plateau avec graine |
-| 07 | 5 × 5 | 15 | Référence |
-| 08 | 6 × 6 | 19 | Plateau avec graine |
-| 09 | 6 × 6 | 24 | Référence |
-| 10 | 6 × 6 | 27 | Plateau avec graine |
-
-**Exemple avec la graine 2026**
-
-| # | Taille | superpositions possibles | |
-|---|---|---:|---|
-| Facile | 4 × 4 | 5 |  |
-| Moyen | 5 × 5 | 16 |  |
-| Difficile | 6 × 6 | 17 |  |
-
-[Manuel PDF](docs/edition/15-overprint/manual.pdf) · [README](docs/edition/15-overprint/README.md) · [Code](src/logic/rotation-prints.mjs)
 
 </details>
 

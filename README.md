@@ -12,7 +12,7 @@ Editorial collection of visual logic, deduction and pattern recognition. **Luigi
 
 [![Tandem · Real screenshots](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-The approved reference contains 145 boards. The current application connects 24 rule engines to ten campaign boards per game and four seeded settings (Easy, Medium, Hard and Very hard; [how difficulty is verified](docs/engenharia/dificuldade-muito-dificil.md)). A campaign board can be playable and still be a difficulty candidate.
+The approved reference contains 145 boards. The current application connects 23 rule engines to ten campaign boards per game and four seeded settings (Easy, Medium, Hard and Very hard; [how difficulty is verified](docs/engenharia/dificuldade-muito-dificil.md)). A campaign board can be playable and still be a difficulty candidate.
 
 New Very hard puzzles are benchmarked against level 10 of each game for both board size and the complexity of its own clues or routes.
 
@@ -662,57 +662,6 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 | Hard | 5 × 5 | 14 |  |
 
 [Manual PDF](docs/edition/14-quarter-turn/manual.pdf) · [README](docs/edition/14-quarter-turn/README.md) · [Code](src/logic/rotation-prints.mjs)
-
-</details>
-
-<details>
-<summary>15 · Overprint</summary>
-
-**Patterns. Invert a visual union by separating necessary marks from alternatives.**
-
-**Rules and goal:** Recover the original using its totals. The print is the union of the original and its 90° clockwise copy.
-
-**Symbols and clues:** Hollow rings in the print need ink, filled print dots are met targets, and the rim counts apply to the original.
-
-**Controls:** Tap repeatedly: mark → × (note) → empty. Tap the original grid; both dots appear in the print. An empty circle still needs ink. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
-
-**First approach:** A mark prints at its own position and at its rotated copy. Two hits can overlap without erasing the ink.
-
-**Common mistake:** Two marks at the same printed cell count as one dot, not two.
-
-**Advanced approach:** Trace a target mark back to both possible source cells and use row and column totals to break a tie.
-
-**Progression:** Bigger prints can hide more collisions, so covering all rings visually is not enough without the original totals.
-
-[![Independent practice diagram: Overprint](docs/edition/15-overprint/practice.png)](docs/edition/15-overprint/practice.png)
-
-<a href="docs/galeria/jogos/15-desktop-light.webp"><img src="docs/galeria/jogos/15-desktop-light.webp" width="225" alt="Overprint · Real screenshots"></a>
-<a href="docs/galeria/jogos/15-mobile-dark.webp"><img src="docs/galeria/jogos/15-mobile-dark.webp" width="225" alt="Overprint · Real screenshots"></a>
-
-**Ten campaign positions**
-
-| # | Size | possible overlaps | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 3 | Reference |
-| 02 | 3 × 3 | 4 | Seeded board |
-| 03 | 3 × 3 | 6 | Reference |
-| 04 | 4 × 4 | 9 | Seeded board |
-| 05 | 4 × 4 | 10 | Reference |
-| 06 | 5 × 5 | 13 | Seeded board |
-| 07 | 5 × 5 | 15 | Reference |
-| 08 | 6 × 6 | 19 | Seeded board |
-| 09 | 6 × 6 | 24 | Reference |
-| 10 | 6 × 6 | 27 | Seeded board |
-
-**Sample seed 2026**
-
-| # | Size | possible overlaps | |
-|---|---|---:|---|
-| Easy | 4 × 4 | 5 |  |
-| Medium | 5 × 5 | 16 |  |
-| Hard | 6 × 6 | 17 |  |
-
-[Manual PDF](docs/edition/15-overprint/manual.pdf) · [README](docs/edition/15-overprint/README.md) · [Code](src/logic/rotation-prints.mjs)
 
 </details>
 

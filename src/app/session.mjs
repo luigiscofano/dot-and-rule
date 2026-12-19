@@ -35,7 +35,6 @@ export const games = [
   { id: '12', title: 'Pulse Ring', group: 'patterns', generate:(...a)=>generateRings('12',...a) },
   { id: '13', title: 'Seams', group: 'lines', generate:(...a)=>generateCovers('13',...a) },
   { id: '14', title: 'Quarter Turn', group: 'patterns', generate:(...a)=>generateRotation('14',...a) },
-  { id: '15', title: 'Overprint', group: 'patterns', generate:(...a)=>generateRotation('15',...a) },
   { id: '17', title: 'Margin', group: 'position', generate: (...args) => generatePlacement('17',...args) },
   { id: '20', title: 'Dial', group: 'patterns', generate:(...a)=>generateRings('20',...a) },
   { id: '21', title: 'Wave', group: 'patterns', generate: (...a) => generatePattern('21',...a) },
@@ -388,7 +387,6 @@ export function chooseShape(level, s, shape, id='29', {free=false}={}) {
 export function hint(id, level, s) {
   if(id==='12') return pulseReason(level,s.board.dots);
   if(id==='14') return quarterReason(level,s.board.shapes);
-  if(id==='15') return overprintReason(level,s.board.dots);
   if(id==='20') return dialReason(level,s.board.shapes,s.selected);
   if(id==='13') return seamsHint(level,s.board.shapes);
   if(id==='22') return perforateHint(level,s.board.shapes);

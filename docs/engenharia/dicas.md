@@ -1,6 +1,6 @@
 # Dicas por estado: rotas e pontos médios
 
-> Parte das análises abaixo registra a edição anterior; consulte a [matriz atual de 24 jogos](matriz.csv) para o catálogo vigente.
+> Parte das análises abaixo registra a edição anterior; consulte a [matriz atual de 23 jogos](matriz.csv) para o catálogo vigente.
 
 [Engenharia](README.md) · [Aplicação](../../src/app/README.md)
 

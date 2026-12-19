@@ -4,7 +4,7 @@ import {campaign} from '../src/app/campaign.mjs';
 import {signals} from '../tools/difficulty-signals.mjs';
 
 test('cada campanha tem dez perfis de dificuldade calculáveis e sem valores inválidos',()=>{
-  assert.equal(campaign.length,24);
+  assert.equal(campaign.length,23);
   for(const {id,levels} of campaign){
     assert.equal(levels.length,10,id);
     for(const {data} of levels){
