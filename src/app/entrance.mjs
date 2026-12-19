@@ -1,3 +1,5 @@
+import {paintOpeningInk} from './opening-ink.mjs';
+
 const shellLabels = {
   menu:['Menu','Menu','Menú','Menu'],
   styles:['Game styles','Estilos de jogo','Estilos de juego','Styles de jeu'],
@@ -8,13 +10,10 @@ const shellLabels = {
 };
 export const entranceCopy=(key,lang)=>shellLabels[key]?.[lang];
 
-const inkStrokes = `<svg class="opening-strokes" viewBox="-0.94 -14.97 15.67 18.93" aria-hidden="true">
-  <path pathLength="100" d="M-6 3C-6-1-2-3 1-1C4.2 1 5.4 1.8 8.4.5C11.9-1.2 12-5.8 8.8-6.3C5.8-6.8 3.2-3.1 1.2-.3C-.9 2.5.2 3.9 2 3.2"/>
-  <path pathLength="100" d="M19-13C17.8-15.5 15.7-15.7 14.6-13.9C13.9-12.6 14.7-11 12.5-9C9.8-6.4 6-3.1 4-3.2C1.1-3.4 2.3-7.8 5.1-9.7C7.1-11.1 9.7-10.7 9.7-8.7C9.7-7.2 7.2-5.4 5.9-4.4"/>
-</svg>`;
+const inkStrokes = `<svg class="opening-strokes" viewBox="-0.94 -14.97 15.67 18.93" aria-hidden="true"><path/><path/></svg>`;
 
 export function wordmark(animated=false) {
-  const glyph=animated?`<span class="opening-ink"></span>${inkStrokes}`:'&amp;';
+  const glyph=animated?inkStrokes:'&amp;';
   return `<span class="brand" role="img" aria-label="Dot and Rule."><span aria-hidden="true">Dot <i class="heritage-ampersand">${glyph}</i> Rule</span></span>`;
 }
 
@@ -46,9 +45,10 @@ export function showOpening(root) {
   opening.className='opening';
   opening.setAttribute('aria-hidden','true');
   opening.innerHTML=wordmark(true);
-  let timer;
+  let timer, frame;
   const finish=()=>{
     clearTimeout(timer);
+    cancelAnimationFrame(frame);
     opening.remove();
     root.classList.remove('arriving');
     for(const type of ['pointerdown','keydown','focusin']) document.removeEventListener(type,finish,true);
@@ -58,5 +58,14 @@ export function showOpening(root) {
   opening.addEventListener('animationend',event=>{if(event.target===opening)finish();});
   root.classList.add('arriving');
   document.body.append(opening);
+  const started=performance.now(), paths=[...opening.querySelectorAll('.opening-strokes path')];
+  const clock=opening.getAnimations?.().find(animation=>animation.animationName==='opening-paper');
+  const redraw=now=>{
+    const elapsed=clock?.currentTime??now-started;
+    paintOpeningInk(paths,elapsed);
+    if(elapsed<1540) frame=requestAnimationFrame(redraw);
+  };
+  paintOpeningInk(paths,0);
+  frame=requestAnimationFrame(redraw);
   timer=setTimeout(finish,2880);
 }

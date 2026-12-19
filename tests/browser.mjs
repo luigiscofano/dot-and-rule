@@ -64,17 +64,22 @@ async function checkOpening(page) {
   });
   await page.goto(process.env.APP_URL ?? 'http://127.0.0.1:8765');
   await page.locator('.opening').waitFor();
-  const sample=ms=>page.evaluate(ms=>{
+  const sample=ms=>page.evaluate(async ms=>{
     for(const animation of document.getAnimations()) {
       animation.pause();
       animation.currentTime=ms;
     }
-    const opacity=(selector,pseudo)=>+getComputedStyle(document.querySelector(selector),pseudo).opacity;
-    return [opacity('.opening .brand'),opacity('.opening-ink'),opacity('.opening .brand','::after'),opacity('.home-menu')];
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    const paths=[...document.querySelectorAll('.opening-strokes path')].map(path=>path.getAttribute('d'));
+    const dot=+getComputedStyle(document.querySelector('.opening .brand'),'::after').opacity;
+    return {paths,dot};
   },ms);
-  assert.deepEqual(await sample(310),[1,0,0,0]);
-  assert.deepEqual(await sample(1800),[1,1,0,0]);
-  assert.deepEqual(await sample(2300),[1,1,1,0]);
+  const start=await sample(310), middle=await sample(800), full=await sample(1800), end=await sample(2300);
+  assert.equal(start.paths.length,2);
+  assert.notDeepEqual(start.paths,middle.paths);
+  assert.notDeepEqual(middle.paths,full.paths);
+  assert.deepEqual(full.paths,end.paths);
+  assert.deepEqual([start.dot,middle.dot,full.dot,end.dot],[0,0,0,1]);
   await page.keyboard.press('Tab');
   assert.equal(await page.locator('.opening').count(),0);
   await page.close();
@@ -125,7 +130,9 @@ try {
     await page.reload();
     assert.equal(await page.locator('.eyebrow').textContent(),seedLabel);
     await press('campaign');
-    await press('tab-patterns');
+    assert.equal(await page.locator('[data-action^=tab-]').count(),0);
+    await press('menu');
+    await press('g29');
     const open=await page.locator('.cell:not([disabled])').first().getAttribute('data-action');
     await press(open);
     assert.equal(await el(open).locator('.symbol.dot').count(),1);
@@ -135,14 +142,15 @@ try {
     assert.equal(await el(open).locator('.symbol').count(),0);
     await press('hint');
     assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
-    await press('tab-lines');
+    await press('menu');
+    await press('g06');
     await press('c0');
     assert.match(await el('c0').getAttribute('aria-label'),/vers la droite/);
     await press('undo');
     assert.match(await el('c0').getAttribute('aria-label'),/sans flèche/);
     await press('redo');
     assert.match(await el('c0').getAttribute('aria-label'),/vers la droite/);
-    for(const a of ['l10','tab-position','l10','tab-patterns','l10','menu']) {
+    for(const a of ['l10','menu','g28','l10','menu','g29','l10','menu']) {
       await press(a);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Horizontal overflow at ${width} on ${a}`);
     }
