@@ -1,0 +1,384 @@
+import {ringIds, pulseTargets, pulses} from '../logic/rings.mjs';
+import {coverIds, rect, seamCount, underpassClue} from '../logic/covers.mjs';
+import {range} from '../logic/generate.mjs';
+import {inkTotals, rotate, tileCounts, unionInk} from '../logic/rotation-prints.mjs';
+import {trailIds,trailNext} from '../logic/trails.mjs';
+import {midpoint} from "../logic/paired-routes.mjs";
+import { patternIds, trackDots } from '../logic/pattern-grids.mjs';
+import { arrowGlyphs, cornerTerms, distance, isRippleBlocked, sightRay } from '../logic/deductions.mjs';
+import { layoutSize, placementIds } from '../logic/placement.mjs';
+import { tandemBlocked, tandemPairs } from './session.mjs';
+
+const lineLayer = (w, h, body) => `<svg class="drawing" viewBox="0 0 ${w} ${h}" aria-hidden="true">${body}</svg>`;
+const point = (i, w) => [i % w + .5, Math.floor(i / w) + .5];
+const pos = ([x, y]) => ({ x, y });
+const coord = (i, w, t) => `${t('row')} ${Math.floor(i / w) + 1}, ${t('col')} ${i % w + 1}`;
+const symbol = n => `<span aria-hidden="true" class="symbol ${['dot','triangle','square'][n]}"></span>`;
+const button = (id, label, inner, opts = {}) => `<button type="button" data-action="${id}" title="${label}" aria-label="${label}" ${opts.off ? 'disabled' : ''} ${opts.pressed === undefined ? '' : `aria-pressed="${opts.pressed}"`} class="${opts.className ?? ''}">${inner}</button>`;
+const cell = (i, w, t, body, label, classes, off, display=i) =>
+  button('c' + i, [coord(display, w, t), ...label].join(', '), body, { className: 'cell ' + classes, off });
+const tool = (k, t, active, off, inner) => button(k, t(k.replace(/^tool-/, '')), inner, { className:'chip', off, pressed:active });
+const tools = (t, content) => `<div class="tools" role="group" aria-label="${t('tools')}">${content}</div>`;
+const segment = (a, b, w, cls) => {
+  const {x, y} = pos(point(a, w)), [x2, y2] = point(b, w);
+  return `<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" class="${cls}"/>`;
+};
+
+function tandem(l, s, t, done) {
+  const blocked = new Set(tandemBlocked(l, s.board.dots));
+  const cells = l.z.map((region, i) => {
+    const printed = l.g.includes(i), marked = s.board.dots.includes(i);
+    const struck = s.board.notes.includes(i), excluded = blocked.has(i);
+    const state = printed ? 'fixed' : marked ? 'played' : (struck || excluded) ? 'crossed' : 'vacant';
+    const dividers = (i % l.w < l.w - 1 && region !== l.z[i+1] ? '<i class="border-east"></i>' : '') +
+      (i + l.w < l.z.length && region !== l.z[i+l.w] ? '<i class="border-south"></i>' : '');
+    return cell(i, l.w, t, dividers + (printed || marked ? symbol(0) : struck || excluded ? '<span aria-hidden="true">×</span>' : ''),
+      [`${t('region')} ${region + 1}`, t(printed || marked ? 'dot' : struck || excluded ? 'blocked' : 'empty'), ...(printed ? [t('fixed')] : [])],
+      state, done || printed);
+  }).join('');
+  return `<div class="board tandem" style="--n:${l.w}">${cells}${lineLayer(l.w, l.w, tandemPairs(l, s.board.dots).map(([a,b]) => segment(a,b,l.w,'pair')).join(''))}</div>` +
+    tools(t, tool('tool-dot',t,s.tool !== 'cross',done,'● ' + t('dot')) + tool('tool-cross',t,s.tool === 'cross',done,'× ' + t('cross')));
+}
+
+function split(l, s, t, done) {
+  const cells = Array.from({length:l.w*l.w}, (_,i) => {
+    const fixed = Object.hasOwn(l.givens,i), selected = s.selected === i;
+    const shape = l.givens[i] ?? s.board.shapes[i];
+    return cell(i,l.w,t,shape === undefined ? '' : symbol(shape),
+      [t(shape === undefined ? 'empty' : shape === 0 ? 'dot' : 'triangle'), ...(fixed ? [t('fixed')] : []), ...(selected ? [t('selected')] : [])],
+      (fixed ? 'fixed' : shape === undefined ? 'vacant' : 'played') + (selected ? ' selected' : ''),done||fixed);
+  }).join('');
+  const clues = Object.entries(l.q).map(([i,n]) => `<span role="img" class="vote" aria-label="${t(['','threeDots','twoEach','threeTriangles'][n])}: ${coord(+i,l.w,t)}" style="left:${100*(i%l.w+1)/l.w}%;top:${100*(Math.floor(i/l.w)+1)/l.w}%">${['','●','=','△'][n]}</span>`).join('');
+  const off = s.selected === null || done;
+  return `<div class="board" style="--n:${l.w}">${cells}${clues}</div>` +
+    tools(t, tool('tool-dot',t,undefined,off,symbol(0)) + tool('tool-triangle',t,undefined,off,symbol(1)) +
+      tool('tool-erase',t,undefined,off,'× ' + t('erase')));
+}
+
+function flow(l, s, t, done) {
+  const links = s.board.links;
+  const arrows = links.flatMap((to,i) => {
+    if (to === -1) return [];
+    const [x,y] = point(i,l.w), [a,b] = point(to,l.w);
+    const dx = a-x, dy = b-y;
+    return [`<path class="arrow" d="M ${x+dx*.22} ${y+dy*.22} L ${x+dx*.73} ${y+dy*.73} M ${x+dx*.57+dy*.115} ${y+dy*.57-dx*.115} L ${x+dx*.73} ${y+dy*.73} L ${x+dx*.57-dy*.115} ${y+dy*.57+dx*.115}"/>`];
+  }).join('');
+  const channels = l.channels.map(([a,b]) => segment(a,b,l.w,'channel')).join('');
+  const nodes = links.map((to,i) => {
+    const d = to === -1 ? 'noArrow' : to - i === -l.w ? 'up' : to - i === l.w ? 'down' : to > i ? 'right' : 'left';
+    const label = [coord(i,l.w,t), i === l.root ? 0 : (l.clues[i] ?? t('empty')),t(d)].join(', ');
+    return `<div class="node-slot">${button('c'+i,label,i === l.root ? '0' : (l.clues[i] ?? '·'), {
+      off:done || (i === l.root && (s.tool !== 'link' || s.selected === null)), className:'node'+(i===l.root?' root':'')+(s.selected===i?' selected':''),
+    })}</div>`;
+  }).join('');
+  return `<div class="graph" style="--n:${l.w}">${lineLayer(l.w,l.h,channels+arrows)}${nodes}</div>` +
+    tools(t,['place','link','erase','check'].map(k=>tool('tool-'+k,t,k==='check'?undefined:s.tool===k,done,t(k))).join(''));
+}
+
+function printGrid(id,l,s,t,done) {
+  const row = (source, interactive) => Array.from({length:l.w*l.w},(_,i)=>{
+    if (!interactive) return `<span class="cell ${source.includes(i)?'fixed':'vacant'}" aria-hidden="true">${source.includes(i)?symbol(0):''}</span>`;
+    const print = l.g?.includes(i), marked = s.board.dots.includes(i);
+    return cell(i,l.w,t,print||marked?symbol(0):'',print?[t('dot'),t('fixed')]:[t(marked?'dot':'empty')],
+      print?'fixed':marked?'played':'vacant',done||Boolean(print));
+  }).join('');
+  const axes = {v:[l.w/2,0,l.w/2,l.w],h:[0,l.w/2,l.w,l.w/2],d:[0,0,l.w,l.w],a:[l.w,0,0,l.w]};
+  const [x1,y1,x2,y2] = axes[l.axis] ?? [];
+  const axis = l.axis ? lineLayer(l.w,l.w,`<line class="axis" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`) : '';
+  // Lista as posições impressas para que as duas grades sejam comparáveis sem depender de visão.
+  const reference = l.v ? `<div class="print-comparison">${l.v.map((source,k)=>`<div class="board print" aria-label="${t('print')} ${k+1}: ${source.map(i=>coord(i,l.w,t)).join('; ')}" role="img" style="--n:${l.w}">${row(source,false)}</div>`).join('<span aria-hidden="true">+</span>')}</div>` : '';
+  return reference + `<div class="board" role="group" ${l.axis?`aria-label="${t('axis-'+l.axis)}"`:''} style="--n:${l.w}">${row([],true)}${axis}</div>`;
+}
+
+function clueGrid(id,l,s,t,done) {
+  const dots = s.board.dots;
+  const cells = Array.from({length:l.w*l.w},(_,i)=>{
+    if(Object.hasOwn(l.c,i)) {
+      const clue=l.c[i];
+      const actual=id==='03' ? Math.min(...dots.map(j=>distance(i,j,l.w))) :
+        sightRay(l.w,i,clue[0],l.c).filter(j=>dots.includes(j)).length;
+      const value=id==='03'?clue:clue[1], match=actual===value;
+      const arrow=id==='03'?'':arrowGlyphs[clue[0]];
+      const direction=id==='27' ? t('ray-'+clue[0])+' ' : '';
+      return '<span class="cell fixed numeric'+(match?' met':'')+'" role="img" aria-label="'+coord(i,l.w,t)+', '+direction+value+(match?', '+t('matched'):'')+'">'+
+        '<span aria-hidden="true">'+arrow+value+(match?' ·':'')+'</span></span>';
+    }
+    const placed=dots.includes(i), excluded=id==='03'&&isRippleBlocked(l,i);
+    return cell(i,l.w,t,placed?symbol(0):excluded?'×':'',[t(placed?'dot':excluded?'blocked':'empty')],placed?'played':excluded?'crossed':'vacant',done||excluded);
+  }).join('');
+  return `<div class="board clue-board" style="--n:${l.w}">${cells}</div><div class="dot-total">${t('dotCount')}: ${dots.length} / ${l.count}</div>`;
+}
+
+function drawChoice(i,w,t,s,done,fixed,value,visual,names,display=i) {
+  const selected=s.selected===i;
+  return cell(i,w,t,value===undefined?'':visual(value),
+    [t(value===undefined?'empty':names[value]),...(fixed?[t('fixed')]:[]),...(selected?[t('selected')]:[])],
+    (fixed?'fixed':value===undefined?'vacant':'played')+(selected?' selected':''),done||fixed,display);
+}
+function shapeRack(names,t,done,s,visual) {
+  const off=done||s.selected===null;
+  return tools(t,names.map((key,i)=>tool('tool-'+key,t,undefined,off,visual(i))).join('')+
+    tool('tool-erase',t,undefined,off,'× '+t('erase')));
+}
+function cascade(l,s,t,done) {
+  const names=['dot','triangle','square'];
+  let index=0;
+  const rows=Array.from({length:l.w},(_,r)=>'<div class="cascade-row">'+Array.from({length:l.w-r},(_,c)=>{
+    const i=index++, fixed=Object.hasOwn(l.givens,i);
+    return drawChoice(i,l.w,t,s,done,fixed,l.givens[i]??s.board.shapes[i],symbol,names,r*l.w+c);
+  }).join('')+'</div>').join('');
+  return `<div class="cycle" aria-label="${t('cycle')}" role="img">${[0,1,2,0].map(symbol).join('<span aria-hidden="true">→</span>')}</div><div class="cascade" style="--n:${l.w}">${rows}</div>`+
+    shapeRack(names,t,done,s,symbol);
+}
+
+const slash = v => '<span aria-hidden="true" class="diagonal '+(v?'ascending':'descending')+'"></span>';
+function slant(l,s,t,done) {
+  const names=['downward','upward'];
+  const cells = Array.from({length:l.w*l.w},(_,i)=>drawChoice(i,l.w,t,s,done,false,s.board.shapes[i],slash,names)).join('');
+  const corners = Object.entries(l.c).map(([sIndex,n])=>{
+    const q=+sIndex, w=l.w+1, terms=cornerTerms(l.w,q);
+    const matched=terms.every(([i])=>Object.hasOwn(s.board.shapes,i))&&terms.filter(([i,v])=>s.board.shapes[i]===v).length===n;
+    return `<span role="img" aria-label="${t('corner')}: ${coord(q,w,t)}, ${n}${matched?', '+t('matched'):''}" class="vote corner${matched?' met':''}" style="left:${100*(q%w)/l.w}%;top:${100*Math.floor(q/w)/l.w}%">${n}</span>`;
+  }).join('');
+  return `<div class="board slant" style="--n:${l.w}">${cells}${corners}</div>`+shapeRack(names,t,done,s,slash);
+}
+
+function placement(id,l,s,t,done) {
+  const inFold=id==='16', [w,h]=layoutSize(id,l);
+  const selected = l.g?.concat(s.board.dots) ?? s.board.dots;
+  const view = inFold&&['left','right'].includes(s.zoom)?s.zoom:'full';
+  const cols = inFold&&view!=='full'?h:w;
+  const offset = view==='right'?h:0;
+  const outer = [];
+  const pin = (n,label,x,y) => `<span class="vote placement-pin" role="img" aria-label="${label}: ${n}" style="left:${x}%;top:${y}%">${n}</span>`;
+  if (id==='09') l.c.forEach((gaps,axis)=>gaps.forEach((n,i)=>{
+    if(n===null) return;
+    const line=i+1, along=100*line/w;
+    const label=t(axis?'col':'row')+' '+line+' ↔ '+(line+1);
+    outer.push(pin(n,label,axis?along:0,axis?0:along));
+  }));
+  if (inFold) l.c.forEach((n,r)=>outer.push(pin(n,t('row')+' '+(r+1),100,100*(r+.5)/h)));
+  const markup=Array.from({length:cols*h},(_,j)=>{
+    const i=Math.floor(j/cols)*w+j%cols+offset, fixed=l.g?.includes(i), marked=s.board.dots.includes(i);
+    if(id==='17'&&Object.hasOwn(l.c,i)) return `<span class="cell fixed numeric" role="img" aria-label="${coord(i,w,t)}: ${l.c[i]}">${l.c[i]}</span>`;
+    return cell(i,w,t,fixed||marked?symbol(0):'',fixed?[t('dot'),t('fixed')]:[t(marked?'dot':'empty')],
+      fixed?'fixed':marked?'played':'vacant',done||Boolean(fixed));
+  }).join('');
+  const settings = inFold ? tools(t,['full','left','right'].map(v=>tool('fold-'+v,t,v===view,false,t('fold-'+v))).join('')) : '';
+  // O tabuleiro da dobra mostra só a projeção das jogadas atuais, não a resposta.
+  let after='';
+  if(inFold) {
+    const lines = Array.from({length:h*h},(_,i)=>{
+      const row=Math.floor(i/h), c=i%h;
+      return Number(selected.includes(row*w+h-1-c))+Number(selected.includes(row*w+h+c));
+    });
+    const a=lines.flatMap((n,i)=>n?[coord(i,h,t)+': '+n+' '+t('dotCount')]:[]).join('; ');
+    after=`<section class="fold-result"><p>${t('folded')}</p><div class="board" role="img" aria-label="${t('folded')}${a?': '+a:''}" style="--n:${h}">${lines.map(n=>'<span aria-hidden="true" class="cell">'+(n===2?'◎':n?symbol(0):'')+'</span>').join('')}</div></section>`;
+  }
+  const axis=inFold&&view==='full'?lineLayer(w,h,`<line class="axis fold-axis" x1="${h}" x2="${h}" y1="0" y2="${h}"/>`):'';
+  return settings+`<div class="board placement p-${id}${view==='full'?'':' zoom'}" style="--n:${cols}">${markup}${outer.join('')}${axis}</div>`+after;
+}
+
+function patternGrid(id,l,s,t,done){
+  const {w}=l, tracks=id==='26', core=id==='19';
+  const measure=(n,w)=>(n+.5)*100/w;
+  if(tracks){
+    const filled=trackDots(l,s.board.dots);
+    const cells=filled.map((v,i)=>`<span class="cell track-circle" role="img" aria-label="${coord(i,w,t)}, ${t(v?'solid-circle':'hollow-circle')}">${v?symbol(0):'<i class="hollow-dot" aria-hidden="true"></i>'}</span>`).join('');
+    const switches=l.g.map((d,i)=>{
+      const [direction, place, axis, n]=d<w
+        ? ['↓','above','col',d] : d<2*w ? ['→','left','row',d-w] : ['↗','below','col',d-2*w];
+      const action=button('c'+i,`${direction} ${t(axis)} ${n+1}`,direction,{className:'track-switch',pressed:s.board.dots.includes(i),off:done});
+      return `<span class="rim-mark ${place}" style="--at:${measure(n,w)}%">${action}</span>`;
+    }).join('');
+    return `<div class="board pattern-rim track-board" style="--n:${w}">${cells}${switches}</div><p class="dot-total" aria-live="polite">${t('solid-circle')}: ${filled.filter(Boolean).length} / ${w*w}</p>`;
+  }
+  const text = value => core ? String(value) : value===0 ? '┃' : '━';
+  const label = v => core ? String(v) : t(v===0?'vertical':'horizontal');
+  const cells=Array.from({length:w*w},(_,i)=>{
+    const printed=Object.hasOwn(l.givens,i), v=l.givens[i]??s.board.shapes[i];
+    return cell(i,w,t,v===undefined?'':text(v),[v===undefined?t('empty'):label(v),...(printed?[t('fixed')]:[]),...(s.selected===i?[t('selected')]:[])],
+      'numeric '+(printed?'fixed':v===undefined?'vacant':'played')+(s.selected===i?' selected':''),done||printed);
+  }).join('');
+  const clues=core?l.c.map(([y,x,n])=>`<span class="core-pin" role="img" aria-label="${t('block-clue')}, ${coord(y*w+x,w,t)}: ${n}" style="left:${(x+1)*100/w}%;top:${(y+1)*100/w}%">${n}</span>`).join('')
+    :l.c.map((n,i)=>`<span class="rim-mark ${i<w?'left':'above'}" style="--at:${measure(i%w,w)}%" role="img" aria-label="${t(i<w?'row':'col')} ${i%w+1}: ${n}">${n}</span>`).join('');
+  const keys=(core?Array.from({length:w},(_,i)=>['digit-'+(i+1),String(i+1)]):[['vertical','┃'],['horizontal','━']]);
+  const rack=keys.map(([key,glyph])=>button('tool-'+key,core?glyph:t(key),glyph,{className:'chip',off:done||s.selected===null})).join('');
+  return `<div class="board clue-board ${core?'core-board':'pattern-rim wave-board'}" style="--n:${w}">${cells}${clues}</div>`+
+    tools(t,rack+tool('tool-erase',t,undefined,done||s.selected===null,t('erase')));
+}
+
+function pathBoard(id,l,s,t,done){
+  const {w,h=w}=l, {dots,shapes}=s.board;
+  const rigid=id==='04', stride=id==='23';
+  const pairs=rigid?dots.flatMap(i=>dots.filter(j=>j%w===i%w+1).map(j=>[i,j])):
+    stride?dots.map((x,i)=>[(i===0?l.start:dots[i-1]),x]):Object.entries(shapes).map(([a,b])=>[+a,b]);
+  const inPath=new Set(pairs.flat()), last=stride?(dots.at(-1)??l.start):-1;
+  const cells=Array.from({length:w*h},(_,i)=>{
+    const marked=rigid?dots.includes(i):stride?l.points.includes(i):l.solid.includes(i);
+    const hollow=(stride&&i===l.start)||(!stride&&!rigid&&l.hollow.includes(i));
+    const blocked=rigid&&l.blocks.includes(i);
+    const classes=(blocked?'striped':marked||hollow?'printed-pin':rigid?'vacant':'')+
+      ((inPath.has(i)||dots.includes(i))?' played':'')+(i===s.selected||i===last?' selected':'');
+    const off=done||blocked||(stride?(!marked||i===l.start||dots.includes(i)):!rigid&&((!marked&&!hollow)||inPath.has(i)));
+    return cell(i,w,t,hollow?'<i class="hollow-dot" aria-hidden="true"></i>':marked?symbol(0):'',
+      [t(blocked?'blocked':hollow?'hollow-circle':marked?'dot':'empty'),...(i===last?[t('selected')]:[])],classes,off);
+  }).join('');
+  const rim=(n,side,loc,label)=>`<span class="rim-mark ${side}" style="--at:${loc}%" role="img" aria-label="${label}: ${n}">${n}</span>`;
+  const clues=rigid?l.count.map((n,i)=>rim(n,'left',(i+.5)*100/h,t('row')+' '+(i+1))).join('')+
+    l.d.map((n,i)=>rim(n,'above',(i+1)*100/w,`${t('col')} ${i+1} ↔ ${i+2}`)).join(''):'';
+  const distances=stride?`<div class="distance-track" role="list" aria-label="${t('steps')}">${l.c.map((n,i)=>`<span role="listitem" ${i===dots.length?'aria-current="step"':''} class="${i<dots.length?'past':''}">${n}</span>`).join('')}</div>`:'';
+  const diamonds=rigid||stride?'':l.c.map(([x,y])=>{
+    const found=pairs.some(pair=>midpoint(...pair,w).every((v,i)=>v===[x,y][i]));
+    // O centro de uma casa fica meia célula depois da sua coordenada.
+    return `<span class="pair-diamond ${found?'used':''}" role="img" aria-label="${t(found?'used-midpoint':'midpoint')}: ${t('row')} ${1+y/2}, ${t('col')} ${1+x/2}" style="left:${(x+1)*50/w}%;top:${(y+1)*50/w}%"></span>`;
+  }).join('');
+  return distances+`<div class="board path-board ${rigid?'pattern-rim rigid-board':''}" style="--n:${w}">${cells}${lineLayer(w,h,pairs.map(([a,b])=>segment(a,b,w,'route')).join(''))}${clues}${diamonds}</div>`;
+}
+
+function trailBoard(id,l,s,t,done){
+  const {w,h=w}=l, start=l.start??0, end=l.end??w*h-1, dots=s.board.dots;
+  const beacon=id==='05',skip=id==='11',path=[start,...dots],tail=path.at(-1);
+  const options=new Set(trailNext(id,l,path));
+  const marks=new Set([...path,end]);
+  const markCount=i=>[i-w,i+w,...(i%w>0?[i-1]:[]),...(i%w<w-1?[i+1]:[])].filter(j=>marks.has(j)).length;
+  const cells=Array.from({length:w*h},(_,i)=>{
+    if(beacon&&Object.hasOwn(l.c,i)) return cell(i,w,t,l.c[i],[t('clue')+' '+l.c[i]],'numeric fixed'+(markCount(i)===l.c[i]?' fulfilled':''),true);
+    const diamond=skip&&l.stars.includes(i), reverse=id==='18', target=i===end,
+      mark=reverse?(l.v[i]?symbol(0):'<i class="hollow-dot" aria-hidden="true"></i>')
+       :diamond?'<i class="trail-diamond" aria-hidden="true"></i>':target?symbol(beacon?2:0)
+       :i===start?'<i class="hollow-dot" aria-hidden="true"></i>':marks.has(i)?symbol(0):'';
+    return cell(i,w,t,mark,[...(i===start?[t('trail-start')]:[]),...(target?[t('trail-finish')]:[]),
+      ...(diamond?[t('diamond')]:[]),...(reverse?[t(l.v[i]?'dot':'hollow-circle')]:[]),...(i===tail?[t('selected')]:[])],
+      (i===tail?' selected':'')+(path.includes(i)?' played':'')+(options.has(i)?' path-option':'')+(target?' finish-cell':''),done||path.includes(i));
+  }).join('');
+  const lines=path.slice(1).map((b,i)=>segment(path[i],b,w,'route')).join('');
+  const cap=skip?`<p class="dot-total">${t('next-distance')}: ${1+dots.length%2} · ◆ ${l.stars.filter(x=>dots.includes(x)).length}/2</p>`:
+    id==='18'?`<p class="dot-total">${t('trail-start')} ↖ · ${t('trail-finish')} ↘</p>`:'';
+  return `<div class="board clue-board path-board trail-board" style="--n:${w}">${cells}${lineLayer(w,h,lines)}</div>`+cap;
+}
+
+const printCell = (body,cls='') => `<span class="cell ${cls}">${body}</span>`;
+const ring = '<i class="hollow-dot" aria-hidden="true"></i>';
+function copiesBoard(l,s,t,done){
+  const {w}=l,n=w*w, zoom=s.printZoom;
+  const cards=l.prints.map((source,j)=>{
+    if(zoom!=null&&zoom!==j) return '';
+    const printed=new Set(source.map(i=>rotate(i,w,s.aligned?-j:0)));
+    const guess=s.board.shapes[j], mark=guess===undefined?-1:rotate(guess,w,s.aligned?0:j);
+    const grid=range(n).map(i=>cell(j*n+i,w,t,printed.has(i)?symbol(0):'',
+      [j*90+'°',t(printed.has(i)?'dot':'empty'),...(mark===i?[t('selected')]:[])],
+      mark===i?'selected played':printed.has(i)?'fixed':'vacant',done,i)).join('');
+    const label=(zoom==null?t('print-enlarge'):t('print-all'))+' · '+j*90+'°';
+    return `<section><div class="board" style="--n:${w}" role="group" aria-label="${j*90}°">${grid}</div>${button('print-zoom-'+j,label,label,{className:'chip'})}</section>`;
+  }).join('');
+  return `<div class="rot-copies ${zoom==null?'':'magnified'}">${cards}</div>`+
+    tools(t,button('align-prints',t(s.aligned?'unaligned':'aligned'),t(s.aligned?'unaligned':'aligned'),{className:'chip',pressed:!!s.aligned}));
+}
+function totalTag(n,live,kind,i,t){
+  if(n===undefined) return '<span></span>';
+  return `<span class="rot-total ${n===live?'matching':''}" aria-label="${t(kind)} ${i+1}: ${live}/${n}">${n}</span>`;
+}
+function rimGrid(w,center,labels,t,live){
+  const line=(a,k)=>labels[a].map((n,i)=>totalTag(n,live[a][i],k,i,t)).join('');
+  return `<div class="rot-rim" style="--m:${w}"><div class="rot-col">${line(1,'col')}</div><div class="rot-row">${line(0,'row')}</div><div class="rot-main">${center}</div></div>`;
+}
+function quarterBoard(l,s,t,done){
+  const {w}=l, angles=range(4).map(j=>s.board.shapes[j]??0), compass=['↖','↗','↙','↘'];
+  const label=j=>[t('rotation-tile')+' '+compass[j],angles[j]*90+'°',l.v[j].map(i=>coord(rotate(i,w,angles[j]),w,t)).join('; ')].join(' · ');
+  const grid=l.v.map((source,j)=>{
+    const printed=new Set(source.map(i=>rotate(i,w,angles[j])));
+    const dots=range(w*w).map(i=>printCell(printed.has(i)?symbol(0):'')).join('');
+    return button('c'+j,label(j),`<span class="board" style="--n:${w}">${dots}</span>`,{className:'rot-piece',off:done});
+  }).join('');
+  const labels=[Array(2*w).fill(undefined),Array(2*w).fill(undefined)];
+  l.c.forEach(([a,i,n])=>{labels[a][i]=n;});
+  return rimGrid(2*w,`<div class="rot-tiles">${grid}</div>`,labels,t,tileCounts(l,angles))+
+    tools(t,angles.map((n,j)=>button('rotate-'+j,label(j),compass[j]+' '+n*90+'°',
+      {className:'chip'+(angles.filter(a=>a===n).length>1?' repeat-angle':''),off:done})).join(''));
+}
+function overprintBoard(l,s,t,done){
+  const {w}=l,dots=s.board.dots, ink=new Set(unionInk(w,dots)), allowed=new Set(l.c);
+  const paper=range(w*w).map(i=>printCell(allowed.has(i)?ink.has(i)?symbol(0):ring:'')).join('');
+  const specs=l.c.map(i=>coord(i,w,t)+' '+t(ink.has(i)?'dot':'hollow-circle')).join('; ');
+  const grid=range(w*w).map(i=>cell(i,w,t,dots.includes(i)?symbol(0):'',
+    [t(dots.includes(i)?'dot':'empty')],dots.includes(i)?'played':'vacant',done)).join('');
+  return `<div class="rot-impression"><span>${t('print')}</span><div class="board print" style="--n:${w}" role="img" aria-label="${t('print')}: ${specs}">${paper}</div></div>`+
+    rimGrid(w,`<div class="board" style="--n:${w}">${grid}</div>`,l.v,t,inkTotals(w,dots));
+}
+
+function coverBoard(id,l,s,t,done){
+  const {w,h=w}=l,{shapes}=s.board,pairs=Object.entries(shapes).map(([a,b])=>[+a,b]),
+    selected=s.selected, used=new Set(pairs.flat());
+  const cells=range(w*h).map(i=>{
+    const select=i===selected?' selected':'';
+    if(id==='07'){
+      if(Object.hasOwn(l.c,i)){
+        const n=l.c[i],{count,open}=underpassClue(l,shapes,i);
+        const label=[coord(i,w,t),t('clue'),count+'/'+n].join(', ');
+        return `<span class="cell fixed numeric ${count===n&&!open?'met':''}" role="img" aria-label="${label}">${n}</span>`;
+      }
+      const n=shapes[i], key=n===0?'horizontal':n===1?'vertical':'empty';
+      return cell(i,w,t,n===undefined?'':`<span class="cover-stroke ${key}" aria-hidden="true"></span>`,[t(key)],(n===undefined?'vacant':'played')+select,done);
+    }
+    const dot=id==='13'||l.solid.includes(i), hollow=id==='22'&&l.hollow.includes(i);
+    return cell(i,w,t,dot?symbol(0):hollow?ring:'',[t(dot?'dot':hollow?'hollow-circle':'empty'),...(used.has(i)?[t('paired')]:[])],
+      (dot||hollow?'printed-pin':'vacant')+select+(used.has(i)?' played':''),done||used.has(i)||!(dot||hollow));
+  }).join('');
+  const overlay=id==='13'
+    ? lineLayer(w,h,pairs.map(([a,b])=>segment(a,b,w,'route')).join(''))+l.c.map(([y,x,n])=>{
+      const count=seamCount(w,pairs,y,x);
+      return `<span role="img" aria-label="${t('block-clue')}, ${coord(y*w+x,w,t)}: ${count}/${n}" class="seam-mark ${count===n?'met':''}" style="left:${(x+1)*100/w}%;top:${(y+1)*100/h}%">${n}</span>`;
+    }).join('')
+    :id==='22'?lineLayer(w,h,pairs.map(([a,b])=>{
+      const r=rect(w,a,b);
+      return `<rect class="covered-area" x="${r.x+.06}" y="${r.y+.06}" width="${r.w-.12}" height="${r.h-.12}"/>`;
+    }).join('')):'';
+  const controls=id==='07'?tools(t,['horizontal','vertical','erase'].map((k,i)=>
+    tool('tool-'+k,t,false,done||selected===null,['━','┃','×'][i])).join('')):'';
+  return `<div class="board cover-board" style="--n:${w};--h:${h}">${cells}${overlay}</div>`+controls;
+}
+
+function circularBoard(id,l,s,t,done){
+  const pulse=id==='12', {dots,shapes}=s.board, pairs=Object.entries(shapes).map(([a,b])=>[+a,b]);
+  const position=i=>[50+41*Math.sin(i*2*Math.PI/l.w),50-41*Math.cos(i*2*Math.PI/l.w)];
+  const paths=pulse?dots.flatMap(i=>pulseTargets(i).map(j=>[i,j])):pairs;
+  const lines=paths.map(([a,b])=>{
+    const [x1,y1]=position(a),[x2,y2]=position(b);
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="ring-link ${pulse?'pulse-link':''}"/>`;
+  }).join('');
+  const matched=pairs.map(([a,b])=>l.v[a]+l.v[b]);
+  const display=pulse?`<div class="ring-count" aria-label="${t('ring-active')}">${dots.length}/4</div>`:'';
+  const pegs=range(l.w).map(i=>{
+    const [x,y]=position(i), value=pulse?i||12:l.v[i], target=pulse?l.c[i]:undefined;
+    const count=pulse&&target!==undefined?pulses(dots,i):null;
+    const met=count!==null&&count===target, used=!pulse&&pairs.some(p=>p.includes(i));
+    const active=pulse?dots.includes(i):i===s.selected;
+    const label=[t('ring-position')+' '+(pulse?value:i+1),...(!pulse?[String(value)]:[]),...(count===null?[]:[count+'/'+target]),...(used?[t('paired')]:[])].join(', ');
+    const inner=String(value)+(count===null?'':`<small>${count}/${target}</small>`);
+    return `<div class="ring-slot" style="left:${x}%;top:${y}%">${button('c'+i,label,inner,
+      {className:'ring-peg '+(met?'matching ':'')+(active?'selected ':'')+(used?'played':''),pressed:active,off:done||used})}</div>`;
+  }).join('');
+  const targets=pulse?'':`<div class="ring-targets" role="list" aria-label="${t('dial-goals')}">${l.c.map((n,i)=>{
+    const completed=l.c.slice(0,i+1).filter(k=>k===n).length<=matched.filter(k=>k===n).length;
+    return `<span role="listitem" aria-label="${n}${completed?', '+t('paired'):''}" class="${completed?'matching':''}">${n}</span>`;
+  }).join('')}</div>`;
+  return `<div class="game-ring">${lineLayer(100,100,lines)}${display}${pegs}</div>`+targets;
+}
+
+export function renderBoard(id, level, session, t, done) {
+  if(ringIds.includes(id)) return circularBoard(id,level,session,t,done);
+  if(coverIds.includes(id)) return coverBoard(id,level,session,t,done);
+  if(id==='10') return copiesBoard(level,session,t,done);
+  if(id==='14') return quarterBoard(level,session,t,done);
+  if(id==='15') return overprintBoard(level,session,t,done);
+  if(trailIds.includes(id)) return trailBoard(id,level,session,t,done);
+  if(['04','23','24'].includes(id)) return pathBoard(id,level,session,t,done);
+  if(patternIds.includes(id)) return patternGrid(id,level,session,t,done);
+  if(placementIds.includes(id)) return placement(id,level,session,t,done);
+  const board = { '01':printGrid, '02':printGrid };
+  if(id==='03'||id==='27') return clueGrid(id,level,session,t,done);
+  if(id==='08'||id==='25') return (id==='08'?cascade:slant)(level,session,t,done);
+  if (board[id]) return board[id](id,level,session,t,done);
+  return (id === '06' ? flow : id === '28' ? tandem : split)(level,session,t,done);
+}

@@ -1,0 +1,62 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node docs/referencia/testes/campanha.cjs
+      - run: node docs/referencia/testes/inflow.cjs
+      - run: node --test tests/*.test.mjs
+      - run: node tools/build-campaign.mjs --check
+      - run: node tools/build-tutorials.mjs --check
+      - run: node tools/campaign-audit.mjs > /tmp/campaign-audit.json
+      - run: node tools/generator-audit.mjs --seeds=3 > /tmp/generator-audit.md
+      - run: node tools/random-calibration-audit.mjs --seeds=10 > /tmp/random-band-audit.json
+      - run: node tools/build-offline.mjs --check
+  browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.55.1
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/dot-and-rule-http.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8765/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node tests/browser.mjs
+          node tests/pwa-browser.mjs
+          node tests/tutorial-browser.mjs
+          node tests/accessibility-browser.mjs
+  cross-browser:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.55.1
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - env:
+          DAR_BROWSER: ${{ matrix.browser }}
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/dot-and-rule-http.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8765/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node tests/browser.mjs

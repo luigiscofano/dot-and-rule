@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Dot and Rule.">
+  <path fill="#FFFDF6" d="M0 0h512v512H0z"/>
+  <path fill="#1D1E1A" fill-rule="evenodd" d="M134 151h97c76 0 128 42 128 104s-52 104-128 104h-97v-11h24V162h-24zm63 13v182h30c55 0 88-29 88-91s-33-91-88-91z"/>
+  <circle cx="367" cy="345" r="16" fill="#A52F1B"/>
+  <path fill="none" stroke="#A52F1B" stroke-width="5" d="M134 382h244m-244 10h244"/>
+</svg>

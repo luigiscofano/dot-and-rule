@@ -1,0 +1,26 @@
+# Ferramentas de compilação e auditoria
+
+[Projeto](../README.md) · [Engenharia](../docs/engenharia/README.md) · [Edição](../docs/edition/README.md)
+
+<details>
+<summary>Motor, campanha e distribuição</summary>
+
+- `node tools/build-campaign.mjs --check` confronta as fases versionadas com as âncoras e as sementes da campanha.
+- `node tools/build-tutorials.mjs --check` valida a reprodução das demonstrações independentes.
+- `node tools/campaign-audit.mjs` emite solvabilidade e métricas das 290 fases.
+- `node tools/generator-audit.mjs --seeds=100` mede diversidade e custo da geração original.
+- `node tools/random-calibration-audit.mjs --seeds=100` valida as 87 faixas na experiência de novos jogos.
+- `node tools/build-offline.mjs --check` verifica a lista e versão do cache.
+- `python3 tools/build-preview.py Dot-and-Rule-Previa.zip` empacota a aplicação sem gabaritos da referência.
+
+</details>
+
+<details>
+<summary>Capturas e documentação</summary>
+
+- `capture-gallery.mjs` registra telas reais em Playwright; `gallery-webp.py` produz imagens otimizadas e o índice; `check-gallery.py` verifica a entrega.
+- `edition-data.mjs` reúne dados canônicos e textos em quatro idiomas.
+- `build-edition.py --diagrams`, `build-books.py` e `build-front.py` geram manuais, livros e READMEs.
+- `check-edition.py` verifica PDFs e destinos locais; veja [a receita completa](../docs/edition/README.md).
+
+</details>

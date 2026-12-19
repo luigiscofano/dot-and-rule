@@ -1,0 +1,78 @@
+# Tests
+
+[Project home](../README.md) · [Engineering evidence](../docs/engenharia/README.md)
+
+Use Node.js 22 or later. Run `node --test tests/logic.test.mjs` for the independent rule checks and the reproducible seeded batches. Reference compatibility tests stay with the archived preview and check its original interactions; they are not substitutes for a solver or browser test.
+
+<details>
+<summary>Fluxos da aplicação</summary>
+
+- `node --test tests/*.test.mjs`: ações, vitória, desfazer/refazer, anotações,
+  retomada, geração por semente e chaves de dicas nos quatro idiomas.
+- `tests/browser.mjs`: navega com Chromium em 320×640, 390×844, 844×390 e
+  1440×900, exercitando toque ou teclado, salvamento e estado da interface, incluindo vitória e retomada nas rodadas de dedução e de posicionamento.
+  Instale `npm install --no-save --package-lock=false playwright@1.55.1` e
+  `npx playwright install chromium`, inicie o servidor do README e execute
+  `node tests/browser.mjs`. Navegador emulado não substitui aparelhos reais
+  nem auditoria de acessibilidade.
+
+</details>
+
+`pattern-grids.test.mjs` confere as 30 fases de Core, Wave e Odd Tracks,
+compara as 15 âncoras com a referência, prova unicidade, testa estados
+incompatíveis e equivalentes e valida 900 amostras de geração. O roteiro
+Chromium também joga as três fases iniciais, recarrega e usa desfazer/refazer.
+
+`paired-routes.test.mjs` valida 30 fases e 900 sementes de Rigid Line,
+Stride e Halfway, compara as âncoras com a prévia, e testa listras,
+intervenções no percurso, meios exatos e o histórico de jogadas.
+
+`trails.test.mjs` resolve as 30 fases de Beacon Run, Skip Turn e Reverse,
+compara as 15 âncoras, exercita as ações públicas e audita 900 sementes.
+A CI também conclui e recarrega cada fase inicial em Chromium.
+
+`rotation-prints.test.mjs` valida as 30 fases de Misprint, Quarter Turn e
+Overprint, a solução das âncoras, a variedade de 900 sementes, a rejeição de
+empates entre cópias e o caso da casa central impressa uma única vez.
+
+`covers.test.mjs` verifica as cinco âncoras e cinco fases novas de cada
+jogo de cobertura, 900 sementes, desfazer/refazer, pares que cruzam a
+borda de pistas e retângulos válidos com apenas uma casa de largura.
+
+`rings.test.mjs` cobre as 20 fases circulares, 600 sementes, o giro modular
+dos pulsos, cruzamentos e multiplicidade de somas no motor de Dial.
+
+`pwa.test.mjs` verifica dimensões, caminho-base e módulos do cache.
+`pwa-browser.mjs` testa recarga offline e atualização explícita, preservando
+a identificação do tabuleiro aleatório e o idioma selecionado.
+
+`tutorial-frames.test.mjs` reproduz 29 exemplos até a primeira vitória,
+confere que nenhum é uma fase oficial candidata e renderiza cada etapa nos
+quatro idiomas. `tutorial-browser.mjs` abre os 29 tutoriais em desktop e
+celular emulado e testa o isolamento do save, retorno de foco e pausa.
+
+`difficulty-signals.test.mjs` garante que os perfis dos 290 tabuleiros
+sejam completos e numéricos. Veja a [metodologia de dificuldade](../docs/engenharia/dificuldade.md)
+para limites de interpretação.
+
+Os perfis combinados da primeira calibração verificam ordem, dez
+tabuleiros distintos, âncoras nas posições aprovadas e preservação
+das partidas que não passaram por revisão.
+
+A regressão de rotas verifica a unicidade de todas as fases de Beacon Run,
+Skip Turn e Reverse, preserva suas quinze âncoras e testa a ordem da
+[progressão calibrada](../docs/engenharia/dificuldade.md#segunda-calibração-beacon-run-skip-turn-e-reverse).
+
+`route-hints.test.mjs` prova que a dica distingue um desvio impossível
+quando outras rotas ainda funcionam de uma posição já bloqueada e que
+repeti-la não muda o estado nem devolve coordenadas.
+
+`deduction-hints.test.mjs` exercises representative states and contradictions
+of Ripple, Cascade, Slantwise, Sight Line, Tandem and Split Vote.
+
+`link-difficulty.test.mjs` verifica a progressão dos quatro jogos de
+ligações e percorre simetrias da grade para evitar variações repetidas.
+
+## Edição em revisão
+
+O teste de navegação roda em Chromium, Firefox e WebKit nas larguras móveis de 320 e 390 px, tablet de 768 px, paisagem de 844 px e computador de 1440 px. O Chromium também verifica uso offline, os 29 tutoriais e foco e rótulos semânticos em quatro idiomas. Emulação não é teste em aparelhos físicos.

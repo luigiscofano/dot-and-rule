@@ -1,0 +1,408 @@
+[
+  {
+    "id": "01",
+    "name": "Mirror Line",
+    "category": {
+      "pt-BR": "Posição",
+      "en": "Position",
+      "es": "Posición"
+    },
+    "rule": {
+      "pt-BR": "Complete o reflexo dos pontos em relação à linha vermelha. Cada par fica à mesma distância do eixo, um de cada lado.",
+      "en": "Reflect every dark dot across the red line. Partners sit the same distance from the line, on opposite sides.",
+      "es": "Refleja cada punto respecto a la línea roja. Cada pareja queda a la misma distancia del eje, en lados opuestos."
+    }
+  },
+  {
+    "id": "02",
+    "name": "Blackout",
+    "category": {
+      "pt-BR": "Posição",
+      "en": "Position",
+      "es": "Posición"
+    },
+    "rule": {
+      "pt-BR": "Sobreponha as duas grades de cima. Dois pontos na mesma casa se apagam. Na grade de baixo, marque só os pontos que sobraram.",
+      "en": "Overlay the two top grids. Two dots in the same cell cancel out. Mark the surviving dots in the bottom grid.",
+      "es": "Superpón las dos cuadrículas superiores. Dos puntos en la misma casilla se anulan. Marca solo los que quedan en la cuadrícula inferior."
+    }
+  },
+  {
+    "id": "03",
+    "name": "Ripple",
+    "category": {
+      "pt-BR": "Posição",
+      "en": "Position",
+      "es": "Posición"
+    },
+    "rule": {
+      "pt-BR": "Encontre os pontos escondidos. Cada número mede a distância até o ponto mais próximo. Conte passos pelos lados, inclusive sobre números. Os × estão perto demais.",
+      "en": "Find the hidden dots. Each number gives the distance to its nearest dot. Count steps along sides, even across clues. A × is too close.",
+      "es": "Encuentra los puntos ocultos. Cada número mide la distancia al punto más cercano. Cuenta pasos por los lados, incluso sobre pistas. Las × están demasiado cerca."
+    }
+  },
+  {
+    "id": "04",
+    "name": "Rigid Line",
+    "category": {
+      "pt-BR": "Posição",
+      "en": "Position",
+      "es": "Posición"
+    },
+    "rule": {
+      "pt-BR": "Marque um ponto por coluna. No alto, o número entre duas colunas mede quantas linhas o caminho sobe ou desce. À esquerda está o total de pontos por linha. Evite as listras.",
+      "en": "Mark one dot per column. Each top clue gives the vertical step between columns. Left clues count dots per row. Avoid striped cells.",
+      "es": "Marca un punto por columna. Arriba se indica cuántas filas sube o baja el camino. A la izquierda está el total por fila. Evita las rayas."
+    }
+  },
+  {
+    "id": "05",
+    "name": "Beacon Run",
+    "category": {
+      "pt-BR": "Traços",
+      "en": "Lines",
+      "es": "Trazos"
+    },
+    "rule": {
+      "pt-BR": "Ligue o círculo ao quadrado, pelos lados, sem repetir casas nem pisar em números. Cada pista conta quantas casas vizinhas por um lado fazem parte da rota, incluindo início e fim.",
+      "en": "Connect the circle to the square along edges. Skip numbered cells and never revisit a cell. Clues count side neighbors on the route, including its endpoints.",
+      "es": "Conecta el círculo al cuadrado por los lados. Evita los números y no repitas casillas. Las pistas cuentan vecinas de la ruta por un lado, incluidos inicio y fin."
+    }
+  },
+  {
+    "id": "06",
+    "name": "Inflow",
+    "category": {
+      "pt-BR": "Traços",
+      "en": "Lines",
+      "es": "Trazos"
+    },
+    "rule": {
+      "pt-BR": "Cada ponto, exceto o 0, precisa de uma seta de saída por um canal. Todas as rotas devem chegar ao 0. Elas podem se unir, mas não formar ciclos. Cada número indica a distância exata até o 0 em trechos.",
+      "en": "Give every point except 0 one outgoing arrow along a channel. Every path must reach 0. Paths may merge but cannot loop. Each number gives the exact number of steps to 0.",
+      "es": "Cada punto, salvo el 0, necesita una flecha de salida por un canal. Todas las rutas deben llegar al 0. Pueden unirse, pero no formar ciclos. Cada número indica la cantidad exacta de tramos hasta el 0."
+    }
+  },
+  {
+    "id": "07",
+    "name": "Underpass",
+    "category": {
+      "pt-BR": "Traços",
+      "en": "Lines",
+      "es": "Trazos"
+    },
+    "rule": {
+      "pt-BR": "Complete as casas vazias com um traço horizontal ou vertical. Cada número conta as pontas de traços que chegam a ele pelos lados.",
+      "en": "Fill the empty cells with horizontal or vertical strokes. A number counts stroke ends pointing at it from neighboring cells.",
+      "es": "Completa las casillas vacías con rayas horizontales o verticales. Cada número cuenta los extremos que le llegan por los lados."
+    }
+  },
+  {
+    "id": "08",
+    "name": "Cascade",
+    "category": {
+      "pt-BR": "Padrões",
+      "en": "Patterns",
+      "es": "Patrones"
+    },
+    "rule": {
+      "pt-BR": "Se os dois símbolos acima forem diferentes, use o terceiro. Se forem iguais, avance uma posição no ciclo. A regra vale para cada trio.",
+      "en": "If the two shapes above differ, use the missing shape. If they match, move one step along the cycle. Every trio follows this rule.",
+      "es": "Si las dos figuras de arriba son distintas, usa la que falta. Si son iguales, avanza un paso en el ciclo. Cada trío sigue esta regla."
+    }
+  },
+  {
+    "id": "09",
+    "name": "Offset",
+    "category": {
+      "pt-BR": "Posição",
+      "en": "Position",
+      "es": "Posición"
+    },
+    "rule": {
+      "pt-BR": "Um ponto por linha e por coluna. Cada pista à esquerda mede quantas colunas separam os pontos de duas linhas vizinhas. No alto, conte a distância em linhas.",
+      "en": "One dot per row and column. Left clues give the column gap between neighboring rows’ dots. Top clues give the row gap between neighboring columns’ dots.",
+      "es": "Un punto por fila y columna. Las pistas de la izquierda miden la diferencia de columnas entre puntos de filas vecinas. Arriba, mide la diferencia de filas."
+    }
+  },
+  {
+    "id": "10",
+    "name": "Misprint",
+    "category": {
+      "pt-BR": "Padrões",
+      "en": "Patterns",
+      "es": "Patrones"
+    },
+    "rule": {
+      "pt-BR": "Uma mesma figura foi impressa em quatro ângulos. Cada cópia perdeu ou ganhou um ponto. Toque no erro de cada uma.",
+      "en": "One pattern was printed at four angles. Each copy gained or lost one dot. Tap each misprint.",
+      "es": "Una figura se imprimió en cuatro ángulos. Cada copia ganó o perdió un punto. Toca el error en cada una."
+    }
+  },
+  {
+    "id": "11",
+    "name": "Skip Turn",
+    "category": {
+      "pt-BR": "Traços",
+      "en": "Lines",
+      "es": "Trazos"
+    },
+    "rule": {
+      "pt-BR": "Ligue o círculo vazio ao ponto preto, parando nos dois losangos. Alterne passos de 1 e 2 casas. Vire 90° após cada passo e não repita pontos.",
+      "en": "Connect the open circle to the dot, landing on both diamonds. Alternate steps of 1 and 2. Turn 90° after each step and never revisit a point.",
+      "es": "Une el círculo vacío con el punto negro, parando en los dos rombos. Alterna pasos de 1 y 2. Gira 90° tras cada paso y no repitas puntos."
+    }
+  },
+  {
+    "id": "12",
+    "name": "Pulse Ring",
+    "category": {
+      "pt-BR": "Padrões",
+      "en": "Patterns",
+      "es": "Patrones"
+    },
+    "rule": {
+      "pt-BR": "Ative quatro posições do relógio. Cada uma envia pulsos às duas seguintes no sentido horário e à oposta. Em cada fração, faça o primeiro número chegar ao segundo.",
+      "en": "Activate four clock positions. Each sends pulses to the next two clockwise and to the opposite one. Match each count to its target.",
+      "es": "Activa cuatro posiciones del reloj. Cada una envía pulsos a las dos siguientes y a la opuesta. Haz coincidir cada cuenta con su meta."
+    }
+  },
+  {
+    "id": "13",
+    "name": "Seams",
+    "category": {
+      "pt-BR": "Traços",
+      "en": "Lines",
+      "es": "Trazos"
+    },
+    "rule": {
+      "pt-BR": "Una os pontos em pares horizontais ou verticais. Cada número conta os pares inteiros dentro das quatro casas que o cercam.",
+      "en": "Pair the dots horizontally or vertically. Each number counts complete pairs inside its four surrounding cells.",
+      "es": "Une los puntos en parejas horizontales o verticales. Cada número cuenta las parejas completas dentro de las cuatro casillas que lo rodean."
+    }
+  },
+  {
+    "id": "14",
+    "name": "Quarter Turn",
+    "category": {
+      "pt-BR": "Padrões",
+      "en": "Patterns",
+      "es": "Patrones"
+    },
+    "rule": {
+      "pt-BR": "Cada toque gira uma peça 90° à direita. Use 0°, 90°, 180° e 270° uma vez cada. As pistas contam os pontos da linha ou coluna inteira.",
+      "en": "Tap a tile for a 90° clockwise turn. Use 0°, 90°, 180° and 270° once each. Clues count dots in a full row or column.",
+      "es": "Cada toque gira una pieza 90° a la derecha. Usa 0°, 90°, 180° y 270° una vez cada uno. Las pistas cuentan los puntos de la fila o columna completa."
+    }
+  },
+  {
+    "id": "15",
+    "name": "Overprint",
+    "category": {
+      "pt-BR": "Padrões",
+      "en": "Patterns",
+      "es": "Patrones"
+    },
+    "rule": {
+      "pt-BR": "Reconstrua o original pelos totais das linhas e colunas. A impressão combina o original e uma cópia girada 90° à direita. Sobreposições viram um só ponto.",
+      "en": "Rebuild the original using its row and column totals. The print combines it with a copy turned 90° clockwise. Overlapping dots count as one.",
+      "es": "Reconstruye el original con los totales de filas y columnas. La impresión lo combina con una copia girada 90° a la derecha. Los puntos superpuestos cuentan como uno."
+    }
+  },
+  {
+    "id": "16",
+    "name": "Fold",
+    "category": {
+      "pt-BR": "Posição",
+      "en": "Position",
+      "es": "Posición"
+    },
+    "rule": {
+      "pt-BR": "Em cada metade, ponha um ponto por linha e coluna. Dobre mentalmente no eixo vermelho. A pista mede a distância entre os dois pontos após a dobra.",
+      "en": "Place one dot per row and column on each side. Fold along the red line. Each clue measures the distance between the two dots after folding.",
+      "es": "Pon un punto por fila y columna en cada mitad. Dobla por el eje rojo. La pista mide la distancia entre los dos puntos tras el pliegue."
+    }
+  },
+  {
+    "id": "17",
+    "name": "Margin",
+    "category": {
+      "pt-BR": "Posição",
+      "en": "Position",
+      "es": "Posición"
+    },
+    "rule": {
+      "pt-BR": "Um ponto por linha e coluna, só nas casas vazias. Cada pista soma as casas entre ela e os dois pontos da sua linha e coluna. Conte também outras pistas no caminho.",
+      "en": "One dot per row and column, on empty cells only. Each clue adds the gaps to its row and column dots. Count other clues in the gaps.",
+      "es": "Un punto por fila y columna, solo en casillas vacías. Cada pista suma los espacios hasta los puntos de su fila y columna. Cuenta otras pistas intermedias."
+    }
+  },
+  {
+    "id": "18",
+    "name": "Reverse",
+    "category": {
+      "pt-BR": "Traços",
+      "en": "Lines",
+      "es": "Trazos"
+    },
+    "rule": {
+      "pt-BR": "Vá do canto superior esquerdo ao inferior direito, uma casa por vez. Círculos iguais pedem que você siga reto. Se o tipo mudar, vire 90°. Sem repetir casas.",
+      "en": "Go from top left to bottom right, one step at a time. Keep going straight if the last two circles match. Otherwise turn 90°. Do not revisit cells.",
+      "es": "Ve de arriba a la izquierda hacia abajo a la derecha. Si los dos últimos círculos son iguales, sigue recto. Si cambian, gira 90°. No repitas casillas."
+    }
+  },
+  {
+    "id": "19",
+    "name": "Core",
+    "category": {
+      "pt-BR": "Padrões",
+      "en": "Patterns",
+      "es": "Patrones"
+    },
+    "rule": {
+      "pt-BR": "Use 1 a {n} uma vez por linha e coluna. Cada círculo soma os valores que aparecem uma única vez nas quatro casas ao redor. Ignore os repetidos.",
+      "en": "Use 1–{n} once in each row and column. Each circle adds values that occur only once in the four surrounding cells. Skip repeated values.",
+      "es": "Usa del 1 al {n} una vez por fila y columna. Cada círculo suma solo los valores que aparecen una vez en las cuatro casillas vecinas. Ignora los repetidos."
+    }
+  },
+  {
+    "id": "20",
+    "name": "Dial",
+    "category": {
+      "pt-BR": "Padrões",
+      "en": "Patterns",
+      "es": "Patrones"
+    },
+    "rule": {
+      "pt-BR": "Ligue os números aos pares para obter cada soma da lista uma única vez. As linhas não podem se cruzar.",
+      "en": "Pair the numbers to make each listed sum once. Lines must never cross.",
+      "es": "Une los números por parejas para obtener cada suma una vez. Las líneas no pueden cruzarse."
+    }
+  },
+  {
+    "id": "21",
+    "name": "Wave",
+    "category": {
+      "pt-BR": "Padrões",
+      "en": "Patterns",
+      "es": "Patrones"
+    },
+    "rule": {
+      "pt-BR": "Complete com traços verticais e horizontais. As pistas contam as mudanças de direção, de uma casa para a próxima, ao longo da linha ou coluna.",
+      "en": "Fill with vertical and horizontal strokes. Each clue counts direction changes between neighbors along a row or column.",
+      "es": "Rellena con rayas verticales y horizontales. Cada pista cuenta los cambios de orientación al recorrer una fila o columna."
+    }
+  },
+  {
+    "id": "22",
+    "name": "Perforate",
+    "category": {
+      "pt-BR": "Traços",
+      "en": "Lines",
+      "es": "Trazos"
+    },
+    "rule": {
+      "pt-BR": "Toque em um ponto preto e em um círculo vazio para marcar os cantos opostos de um retângulo. Cubra a grade sem sobrepor retângulos nem cercar marcas extras.",
+      "en": "Tap a dot and an open circle as opposite corners of a rectangle. Cover the grid without overlaps or extra marks inside.",
+      "es": "Toca un punto y un círculo vacío como esquinas opuestas. Cubre el tablero sin solapamientos ni marcas sobrantes."
+    }
+  },
+  {
+    "id": "23",
+    "name": "Stride",
+    "category": {
+      "pt-BR": "Traços",
+      "en": "Lines",
+      "es": "Trazos"
+    },
+    "rule": {
+      "pt-BR": "Comece no círculo vazio. Visite cada ponto uma vez, seguindo as distâncias da lista em ordem. Vá na horizontal ou vertical. Uma casa vale 1. Não pule pontos, mesmo os já visitados.",
+      "en": "Start at the hollow circle. Visit each dot once, following the listed distances in order. Move horizontally or vertically. One cell is one step. Never jump over a dot, even a visited one.",
+      "es": "Empieza en el círculo vacío. Visita cada punto una vez siguiendo las distancias en orden. Avanza en horizontal o vertical. Cada casilla vale 1. No saltes puntos, ni los ya visitados."
+    }
+  },
+  {
+    "id": "24",
+    "name": "Halfway",
+    "category": {
+      "pt-BR": "Posição",
+      "en": "Position",
+      "es": "Posición"
+    },
+    "rule": {
+      "pt-BR": "Ligue cada ponto cheio a um círculo vazio. A reta pode ter qualquer inclinação, mas o meio exato dela deve cair em um losango. Use cada losango uma vez. Cruzamentos são permitidos.",
+      "en": "Pair each solid dot with a hollow circle. Lines may run at any angle, but each midpoint must land exactly on a diamond. Use every diamond once. Lines may cross.",
+      "es": "Une cada punto lleno con un círculo vacío. La línea puede tener cualquier inclinación, pero su punto medio debe caer en un rombo. Usa cada rombo una vez. Se permiten cruces."
+    }
+  },
+  {
+    "id": "25",
+    "name": "Slantwise",
+    "category": {
+      "pt-BR": "Traços",
+      "en": "Lines",
+      "es": "Trazos"
+    },
+    "rule": {
+      "pt-BR": "Trace uma diagonal em cada casa. Os números nos cantos contam quantas pontas de diagonais se encontram ali. Todos os números precisam bater ao mesmo tempo.",
+      "en": "Draw one diagonal per cell. Each corner number counts how many diagonal ends meet there. Match all the numbers at once.",
+      "es": "Traza una diagonal en cada casilla. Cada número de esquina indica cuántos extremos coinciden allí. Cumple todos los números al mismo tiempo."
+    }
+  },
+  {
+    "id": "26",
+    "name": "Odd Tracks",
+    "category": {
+      "pt-BR": "Padrões",
+      "en": "Patterns",
+      "es": "Patrones"
+    },
+    "rule": {
+      "pt-BR": "Preencha todos os círculos. Cada seta inverte os pontos até a borda, trocando cheio por vazio e vice-versa. Tocar de novo desfaz o efeito. Duas inversões na mesma casa se anulam.",
+      "en": "Fill every circle. An arrow flips every dot in its path to the edge, turning solid into hollow and vice versa. Tap again to reverse it. Two flips on one dot cancel out.",
+      "es": "Llena todos los círculos. Cada flecha invierte los puntos hasta el borde, de llenos a vacíos y viceversa. Tócala de nuevo para deshacerlo. Dos cambios en una casilla se anulan."
+    }
+  },
+  {
+    "id": "27",
+    "name": "Sight Line",
+    "category": {
+      "pt-BR": "Posição",
+      "en": "Position",
+      "es": "Posición"
+    },
+    "rule": {
+      "pt-BR": "Encontre os pontos escondidos. Cada seta conta os pontos em linha reta até a borda, inclusive na diagonal. As setas enxergam através de outras pistas. Um ponto pode ser visto por várias setas.",
+      "en": "Find the hidden dots. Each arrow counts dots along its ray to the edge, including diagonals. Arrows see through other clues. Several arrows can see the same dot.",
+      "es": "Encuentra los puntos ocultos. Cada flecha cuenta los puntos hasta el borde en línea recta, incluso en diagonal. Las otras pistas no tapan la vista. Varias flechas pueden ver un mismo punto."
+    }
+  },
+  {
+    "id": "28",
+    "name": "Tandem",
+    "category": {
+      "pt-BR": "Posição",
+      "en": "Position",
+      "es": "Posición"
+    },
+    "rule": {
+      "pt-BR": "Cada região de borda grossa precisa de dois pontos que se tocam por um lado. Pontos de regiões diferentes só podem se tocar na diagonal. Os pontos pretos já contam.",
+      "en": "Each bold region needs two dots that share a side. Dots in different regions may touch only diagonally. Black dots count toward the pair.",
+      "es": "Cada región de borde grueso necesita dos puntos que compartan un lado. Los puntos de distintas regiones solo pueden tocarse en diagonal. Los puntos negros ya cuentan."
+    }
+  },
+  {
+    "id": "29",
+    "name": "Split Vote",
+    "category": {
+      "pt-BR": "Padrões",
+      "en": "Patterns",
+      "es": "Patrones"
+    },
+    "rule": {
+      "pt-BR": "Complete o tabuleiro com ● e △. Cada pista vale para as quatro casas ao redor. Uma forma na pista exige três iguais a ela e uma diferente. O sinal = pede duas de cada.",
+      "en": "Fill the board with ● and △. Each clue applies to the four cells around it. A shape means three of that shape and one of the other. An = means two of each.",
+      "es": "Completa con ● y △. Cada pista se aplica a las cuatro casillas que la rodean. Una figura exige tres iguales a ella y una distinta. El signo = pide dos de cada."
+    }
+  }
+]

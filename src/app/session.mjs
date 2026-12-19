@@ -1,0 +1,377 @@
+import {inflowJunctionReason,misprintReason,underpassReason} from '../logic/junction-hints.mjs';
+import {dialReason,overprintReason,pulseReason,quarterReason} from '../logic/ring-hints.mjs';
+import {positionHint} from '../logic/position-hints.mjs';
+import {halfwayLinkHint,perforateHint,seamsHint,strideHint} from '../logic/link-hints.mjs';
+import {dialPair, generateRings, ringIds, ringsWon} from '../logic/rings.mjs';
+import {chooseCoverPair, coverIds, coversWon, generateCovers, underpassClue} from '../logic/covers.mjs';
+import {generateRotation, rotate, rotationIds, rotationWon, unionInk} from '../logic/rotation-prints.mjs';
+import { campaign } from './campaign.mjs';
+import { checkInflow, flowChannels } from '../logic/inflow.mjs';
+import { tandemDomains, tandemHint, tandemVictory } from '../logic/tandem.mjs';
+import { splitVoteHint, splitVoteVictory } from '../logic/split-vote.mjs';
+import { generateInflow, generateTandem, generateSplitVote } from '../logic/generate.mjs';
+import { generateMirror, generateBlackout, mirrorStatus, blackoutStatus, mirrorHint, blackoutHint } from '../logic/prints.mjs';
+import { deductionIds, dotGames, deductionStatus, deductionHint, generateDeduction } from '../logic/deductions.mjs';
+import { generatePlacement, layoutSize, placementIds, placementStatus } from '../logic/placement.mjs';
+import { generatePattern, patternIds, patternHint, patternStatus } from '../logic/pattern-grids.mjs';
+import { generateRigid, solveRigid } from '../logic/rigid-line.mjs';
+import { generateStride, generateHalfway, solveStride, strideOptions, solveHalfway } from '../logic/paired-routes.mjs';
+import { generateTrail, solveTrail, trailIds, trailNext } from '../logic/trails.mjs';
+import {routeHint} from '../logic/route-hints.mjs';
+import { orthogonal } from '../logic/search.mjs';
+
+export const games = [
+  { id: '01', title: 'Mirror Line', group: 'position', generate: generateMirror },
+  { id: '02', title: 'Blackout', group: 'position', generate: generateBlackout },
+  { id: '03', title: 'Ripple', group: 'position', generate: (...args) => generateDeduction('03',...args) },
+  { id: '04', title: 'Rigid Line', group: 'position', generate:generateRigid },
+  { id: '05', title: 'Beacon Run', group: 'lines', generate:(...a)=>generateTrail('05',...a) },
+  { id: '06', title: 'Inflow', group: 'lines', generate: generateInflow },
+  { id: '07', title: 'Underpass', group: 'lines', generate:(...a)=>generateCovers('07',...a) },
+  { id: '08', title: 'Cascade', group: 'patterns', generate: (...args) => generateDeduction('08',...args) },
+  { id: '09', title: 'Offset', group: 'position', generate: (...args) => generatePlacement('09',...args) },
+  { id: '10', title: 'Misprint', group: 'patterns', generate:(...a)=>generateRotation('10',...a) },
+  { id: '11', title: 'Skip Turn', group: 'lines', generate:(...a)=>generateTrail('11',...a) },
+  { id: '12', title: 'Pulse Ring', group: 'patterns', generate:(...a)=>generateRings('12',...a) },
+  { id: '13', title: 'Seams', group: 'lines', generate:(...a)=>generateCovers('13',...a) },
+  { id: '14', title: 'Quarter Turn', group: 'patterns', generate:(...a)=>generateRotation('14',...a) },
+  { id: '15', title: 'Overprint', group: 'patterns', generate:(...a)=>generateRotation('15',...a) },
+  { id: '16', title: 'Fold', group: 'position', generate: (...args) => generatePlacement('16',...args) },
+  { id: '17', title: 'Margin', group: 'position', generate: (...args) => generatePlacement('17',...args) },
+  { id: '18', title: 'Reverse', group: 'lines', generate:(...a)=>generateTrail('18',...a) },
+  { id: '19', title: 'Core', group: 'patterns', generate: (...a) => generatePattern('19',...a) },
+  { id: '20', title: 'Dial', group: 'patterns', generate:(...a)=>generateRings('20',...a) },
+  { id: '21', title: 'Wave', group: 'patterns', generate: (...a) => generatePattern('21',...a) },
+  { id: '22', title: 'Perforate', group: 'lines', generate:(...a)=>generateCovers('22',...a) },
+  { id: '23', title: 'Stride', group: 'lines', generate:generateStride },
+  { id: '24', title: 'Halfway', group: 'position', generate:generateHalfway },
+  { id: '25', title: 'Slantwise', group: 'lines', generate: (...args) => generateDeduction('25',...args) },
+  { id: '26', title: 'Odd Tracks', group: 'patterns', generate: (...a) => generatePattern('26',...a) },
+  { id: '27', title: 'Sight Line', group: 'position', generate: (...args) => generateDeduction('27',...args) },
+  { id: '28', title: 'Tandem', group: 'position', generate: generateTandem },
+  { id: '29', title: 'Split Vote', group: 'patterns', generate: generateSplitVote },
+];
+export const difficulties = ['easy', 'medium', 'hard'];
+export const languages = ['en', 'pt-BR', 'es', 'fr'];
+const key = 'dot-and-rule.save.v1';
+export const gameFor = id => games.find(game => game.id === id);
+export const campaignKey = (id, n) => id + ':' + n;
+
+export function campaignRevision(k) {
+  const [id,n,seed]=k.split(':');
+  if(seed!==undefined) return 1;
+  return campaign.find(game=>game.id===id)?.levels[Number(n)-1]?.revision??1;
+}
+
+const defaults = () => ({
+  version: 1,
+  lang: 'en', theme: 'auto', active: '28:1',
+  sessions: {}, completed: {}, lastCampaign: Object.fromEntries(games.map(g=>[g.id,1])),
+  lastGroup: {position:'28',lines:'06',patterns:'29'},
+});
+export function readSave(storage) {
+  try {
+    const raw = JSON.parse(storage.getItem(key));
+    if (raw?.version !== 1) return defaults();
+    const save = defaults();
+    if (languages.includes(raw.lang)) save.lang = raw.lang;
+    if (['light', 'dark', 'auto'].includes(raw.theme)) save.theme = raw.theme;
+    const validKey = k => Boolean(gameFor(k.split(':')[0])) && /^\d{2}:([1-9]|10|(?:easy|medium|hard):\d{1,10})$/.test(k);
+    for (const [k, s] of Object.entries(raw.sessions ?? {})) {
+      if (!validKey(k) || !s?.board || !Array.isArray(s.board.links) ||
+          !Array.isArray(s.board.dots) || !Array.isArray(s.board.notes) ||
+          !s.board.shapes || !Array.isArray(s.undo) || !Array.isArray(s.redo)) continue;
+      // Fases de desenvolvimento substituídas não podem carregar jogadas de outra grade.
+      if ((s.campaignRevision??1) !== campaignRevision(k)) continue;
+      save.sessions[k] = s;
+      if (raw.completed?.[k] === true) save.completed[k] = true;
+    }
+    if (typeof raw.active === 'string' && validKey(raw.active)) save.active = raw.active;
+    for (const id of games.map(g => g.id)) {
+      const n = raw.lastCampaign?.[id];
+      if (Number.isInteger(n) && n >= 1 && n <= 10) save.lastCampaign[id] = n;
+    }
+    for (const g of Object.keys(save.lastGroup)) {
+      const selected = raw.lastGroup?.[g];
+      if (gameFor(selected)?.group === g) save.lastGroup[g] = selected;
+    }
+    return save;
+  } catch { return defaults(); }
+}
+export function writeSave(storage, save) {
+  try { storage.setItem(key, JSON.stringify(save)); return true; }
+  catch { return false; }
+}
+
+export function getLevel(k) {
+  const [id, value, seed] = k.split(':');
+  return seed === undefined
+    ? campaign.find(item => item.id === id).levels[Number(value) - 1].data
+    : gameFor(id).generate(Number(seed), value).level;
+}
+export function newSession(level) {
+  return {
+    board: { links: Array(level.w * (level.h ?? level.w)).fill(-1), dots: [], notes: [], shapes: {} },
+    tool: 'place', selected: null, undo: [], redo: [],
+  };
+}
+
+function commit(s, patch) {
+  if (Object.entries(patch).every(([k, v]) => JSON.stringify(s.board[k]) === JSON.stringify(v))) return;
+  // O histórico armazena só a jogada, sem reverter idioma, fase ou outras partidas.
+  s.undo.push(s.board);
+  s.board = { ...s.board, ...patch };
+  s.redo = [];
+}
+export function undo(s) {
+  if (s.selected !== null) { s.selected = null; return; }
+  if (!s.undo.length) return;
+  s.redo.push(s.board);
+  s.board = s.undo.pop();
+}
+export function redo(s) {
+  if (!s.redo.length) return;
+  s.undo.push(s.board);
+  s.board = s.redo.pop();
+  s.selected = null;
+}
+
+export function tandemPairs(level, dots) {
+  const placed = [...level.g, ...dots];
+  return [...new Set(level.z)].flatMap(region => {
+    const pair = placed.filter(i => level.z[i] === region);
+    return pair.length === 2 && orthogonal(...pair, level.w) ? [pair] : [];
+  });
+}
+export function tandemBlocked(level, dots) {
+  const placed = [...level.g, ...dots];
+  const possible = new Set(tandemDomains(level, dots).flatMap(pairs => pairs.filter(pair =>
+    !pair.some(a => placed.some(b => level.z[a] !== level.z[b] && orthogonal(a, b, level.w)))).flat()));
+  return level.z.map((_, i) => i).filter(i => !placed.includes(i) && !possible.has(i));
+}
+
+export function chooseCell(id, level, s, i) {
+  if(ringIds.includes(id)){
+    if(!Number.isInteger(i)||i<0||i>=level.w) return null;
+    if(id==='12'){
+      const active=s.board.dots.includes(i);
+      if(!active&&s.board.dots.length===4) return 'pulse-four';
+      commit(s,{dots:active?s.board.dots.filter(x=>x!==i):[...s.board.dots,i]});
+      return null;
+    }
+    if(Object.entries(s.board.shapes).some(([x,y])=>+x===i||y===i)) return null;
+    if(s.selected===i) {s.selected=null;return null;}
+    if(s.selected===null) {s.selected=i;return null;}
+    const {next,error}=dialPair(level,s.board.shapes,s.selected,i);
+    if(error) return error;
+    commit(s,{shapes:next});s.selected=null;
+    return null;
+  }
+  if(coverIds.includes(id)){
+    if(!Number.isInteger(i)||i<0||i>=level.w*(level.h??level.w)) return null;
+    if(id==='07'){
+      if(!Object.hasOwn(level.c,i)) s.selected=s.selected===i?null:i;
+      return null;
+    }
+    if(id==='22'&&!level.solid.includes(i)&&!level.hollow.includes(i)) return null;
+    if(Object.entries(s.board.shapes).some(([a,b])=>+a===i||b===i)) return null;
+    if(s.selected===i) {s.selected=null;return null;}
+    if(s.selected===null) {s.selected=i;return null;}
+    const {error,next}=chooseCoverPair(id,level,s.selected,i,s.board.shapes);
+    if(error) return error;
+    commit(s,{shapes:next});
+    s.selected=null;
+    return null;
+  }
+  if(rotationIds.includes(id)){
+    const w=level.w, n=w*w;
+    const size=id==='10'?4*n:id==='14'?4:n;
+    if(!Number.isInteger(i)||i<0||i>=size) return null;
+    if(id==='10'){
+      const j=Math.floor(i/n), index=rotate(i%n,w,s.aligned?0:-j);
+      const shapes={...s.board.shapes};
+      if(shapes[j]===index) delete shapes[j]; else shapes[j]=index;
+      commit(s,{shapes});
+    } else if(id==='14'){
+      commit(s,{shapes:{...s.board.shapes,[i]:((s.board.shapes[i]??0)+1)%4}});
+    } else {
+      const dots=s.board.dots.includes(i)?s.board.dots.filter(j=>j!==i):[...s.board.dots,i];
+      if(unionInk(w,dots).some(j=>!level.c.includes(j))) return 'overprint-conflict';
+      commit(s,{dots});
+    }
+    return null;
+  }
+  if(id==='26'){
+    if(!Number.isInteger(i)||i<0||i>=level.g.length) return null;
+    const dots=s.board.dots.includes(i)?s.board.dots.filter(j=>j!==i):[...s.board.dots,i];
+    commit(s,{dots});
+    return null;
+  }
+  const placement=placementIds.includes(id);
+  const count=id==='08'?level.w*(level.w+1)/2:level.w*(placement?layoutSize(id,level)[1]:level.h??level.w);
+  if (!Number.isInteger(i) || i<0 || i>=count) return null;
+  if(trailIds.includes(id)){
+    const start=level.start??0, path=[start,...s.board.dots];
+    if(!trailNext(id,level,path).includes(i)) return 'trail-move';
+    const dots=[...s.board.dots,i], proof=solveTrail(id,level,dots,{limit:1,budget:30000});
+    if(proof.exhaustive&&!proof.solutions.length) return 'trail-deadend';
+    commit(s,{dots});
+    return null;
+  }
+  if(id==='04'){
+    if(level.blocks.includes(i)) return null;
+    if(s.board.dots.includes(i)){commit(s,{dots:s.board.dots.filter(x=>x!==i)});return null;}
+    if(s.board.dots.some(x=>x%level.w===i%level.w)) return 'rigid-column';
+    const dots=[...s.board.dots,i];
+    if(!solveRigid(level,dots,{limit:1}).solutions.length) return 'rigid-conflict';
+    commit(s,{dots});return null;
+  }
+  if(id==='23'){
+    if(!strideOptions(level,[level.start,...s.board.dots]).includes(i)) return 'stride-distance';
+    const path=[...s.board.dots,i];
+    const proof=solveStride(level,path,{limit:1});
+    if(proof.exhaustive&&!proof.solutions.length) return 'stride-future';
+    commit(s,{dots:path});return null;
+  }
+  if(id==='24'){
+    if(!level.solid.includes(i)&&!level.hollow.includes(i)) return null;
+    const pairs=Object.entries(s.board.shapes).map(([a,b])=>[+a,b]);
+    const occupied=pairs.some(p=>p.includes(i));
+    if(occupied||s.selected===i){s.selected=null;return null;}
+    if(s.selected===null){s.selected=i;return null;}
+    if(level.solid.includes(i)===level.solid.includes(s.selected)){s.selected=i;return null;}
+    const [a,b]=level.solid.includes(i)?[i,s.selected]:[s.selected,i];
+    const proof=solveHalfway(level,[...pairs,[a,b]],{limit:1});
+    if(proof.exhaustive&&!proof.solutions.length) return 'halfway-conflict';
+    commit(s,{shapes:{...s.board.shapes,[a]:b}});
+    s.selected=null;
+    return null;
+  }
+  if (placement) {
+    if(level.g?.includes(i)||(id==='17'&&Object.hasOwn(level.c,i))) return null;
+    const dots=s.board.dots.includes(i)?s.board.dots.filter(j=>j!==i):[...s.board.dots,i];
+    commit(s,{dots});
+    return placementStatus(id,level,dots)==='conflict'?'placement-'+id+'-conflict':null;
+  }
+  if (dotGames.includes(id)) {
+    if (Object.hasOwn(level.c,i)) return null;
+    const dots = s.board.dots.includes(i) ? s.board.dots.filter(x=>x!==i) : [...s.board.dots,i];
+    commit(s,{dots});
+    return deductionStatus(id,level,s.board)==='conflict' ? 'reason-'+id+'-conflict' : null;
+  }
+  if (id === '08' || id === '25') {
+    if (id==='08' && Object.hasOwn(level.givens,i)) return null;
+    s.selected = s.selected === i ? null : i;
+    return null;
+  }
+  if (id === '01' || id === '02') {
+    if (level.g?.includes(i)) return null;
+    const dots = s.board.dots.includes(i) ? s.board.dots.filter(dot=>dot!==i) : [...s.board.dots,i];
+    commit(s,{dots});
+    const result = (id==='01'?mirrorStatus:blackoutStatus)(level,dots);
+    return result==='conflict' ? (id==='01'?'mirror-conflict':'blackout-conflict') : null;
+  }
+  if (id === '06') {
+    if (i === level.root && !(s.tool === 'link' && s.selected !== null)) return null;
+    const graph = flowChannels(level);
+    if (s.tool === 'link') {
+      if (s.selected === i) { s.selected = null; return null; }
+      if (s.selected === null) { s.selected = i; return null; }
+      if (!graph[s.selected].includes(i)) return 'flow-channel-conflict';
+      const links = s.board.links.slice();
+      links[s.selected] = i;
+      s.selected = null;
+      commit(s, { links });
+    } else {
+      const links = s.board.links.slice();
+      const choices = [...graph[i], -1];
+      links[i] = s.tool === 'erase' ? -1 : choices[(choices.indexOf(links[i]) + 1) % choices.length];
+      commit(s, { links });
+      if (s.tool === 'erase') return null;
+    }
+    const reason = checkInflow(level, s.board.links).reason;
+    return reason === 'flow-pending' ? null : reason;
+  }
+  if (id === '28') {
+    const { dots, notes } = s.board;
+    if (level.g.includes(i)) return null;
+    if (s.tool === 'cross') {
+      if (!dots.includes(i)) commit(s, { notes: notes.includes(i) ? notes.filter(x => x !== i) : [...notes, i] });
+      return null;
+    }
+    if (dots.includes(i)) { commit(s, { dots: dots.filter(x => x !== i) }); return null; }
+    if (tandemBlocked(level, dots).includes(i)) return 'tandem-border-conflict';
+    commit(s, { dots: [...dots, i], notes: notes.filter(x => x !== i) });
+    return null;
+  }
+  if (!Object.hasOwn(level.givens, i)) s.selected = s.selected === i ? null : i;
+  return null;
+}
+
+export function chooseShape(level, s, shape, id='29') {
+  const values=id==='19'?Array.from({length:level.w},(_,i)=>i+1):id==='08'?[0,1,2]:[0,1];
+  if (s.selected === null || (shape!==null&&!values.includes(shape))) return null;
+  if (patternIds.includes(id)&&Object.hasOwn(level.givens??{},s.selected)) return null;
+  const shapes = { ...s.board.shapes };
+  if (shape === null) delete shapes[s.selected];
+  else shapes[s.selected] = shape;
+  commit(s, { shapes });
+  s.selected = null;
+  if(id==='07') {
+    const conflict=Object.entries(level.c).some(([i,n])=>{
+      const {count,open}=underpassClue(level,shapes,+i);
+      return count>n||count+open<n;
+    });
+    return conflict?'cover-conflict':null;
+  }
+  if(patternIds.includes(id)) return patternStatus(id,level,s.board)==='conflict'?'pattern-'+id+'-conflict':null;
+  if(deductionIds.includes(id)) return deductionStatus(id,level,s.board)==='conflict' ? 'reason-'+id+'-conflict' : null;
+  const reason = splitVoteHint(level, shapes, {localOnly:true});
+  return reason === 'split-count-conflict' ? reason : null;
+}
+
+export function hint(id, level, s) {
+  if(id==='12') return pulseReason(level,s.board.dots);
+  if(id==='14') return quarterReason(level,s.board.shapes);
+  if(id==='15') return overprintReason(level,s.board.dots);
+  if(id==='20') return dialReason(level,s.board.shapes,s.selected);
+  if(id==='13') return seamsHint(level,s.board.shapes);
+  if(id==='22') return perforateHint(level,s.board.shapes);
+  if(id==='07') return underpassReason(level,s.board.shapes);
+  if(id==='10') return misprintReason(level,s);
+  if(trailIds.includes(id)) return routeHint(id,level,s.board.dots);
+  if(id==='23') return strideHint(level,s.board.dots);
+  if(id==='04'||placementIds.includes(id)) return positionHint(id,level,s.board.dots);
+  if(id==='24') return halfwayLinkHint(level,s.board.shapes);
+  if(patternIds.includes(id)) return patternHint(id,level,s.board);
+
+  if(deductionIds.includes(id)) return deductionHint(id,level,s.board);
+  if (id === '01') return mirrorHint(level,s.board.dots);
+  if (id === '02') return blackoutHint(level,s.board.dots);
+  if (id === '06') return inflowJunctionReason(level,s.board.links);
+  if (id === '28') return tandemHint(level, s.board.dots, s.board.notes);
+  return splitVoteHint(level, s.board.shapes);
+}
+export function won(id, level, s) {
+  if(ringIds.includes(id)) return ringsWon(id,level,s.board);
+  if(coverIds.includes(id)) return coversWon(id,level,s.board.shapes);
+  if(rotationIds.includes(id)) return rotationWon(id,level,s.board);
+  if(trailIds.includes(id)) {
+    const end=level.end??level.w*(level.h??level.w)-1;
+    return s.board.dots.at(-1)===end&&solveTrail(id,level,s.board.dots,{limit:1}).solutions.length===1;
+  }
+  if(id==='04') return s.board.dots.length===level.w&&solveRigid(level,s.board.dots,{limit:1}).solutions.length===1;
+  if(id==='23') return s.board.dots.length===level.c.length&&solveStride(level,s.board.dots,{limit:1}).solutions.length===1;
+  if(id==='24') {
+    const pairs=Object.entries(s.board.shapes).map(([a,b])=>[+a,b]);
+    return pairs.length===level.solid.length&&solveHalfway(level,pairs,{limit:1}).solutions.length===1;
+  }
+  if(patternIds.includes(id)) return patternStatus(id,level,s.board)==='complete';
+  if(placementIds.includes(id)) return placementStatus(id,level,s.board.dots)==='complete';
+  if(deductionIds.includes(id)) return deductionStatus(id,level,s.board)==='complete';
+  if (id === '01') return mirrorStatus(level,s.board.dots)==='complete';
+  if (id === '02') return blackoutStatus(level,s.board.dots)==='complete';
+  if (id === '06') return checkInflow(level, s.board.links).valid;
+  if (id === '28') return tandemVictory(level, s.board.dots);
+  return splitVoteVictory(level, s.board.shapes);
+}

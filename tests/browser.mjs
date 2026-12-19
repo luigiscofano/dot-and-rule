@@ -1,0 +1,222 @@
+import assert from 'node:assert/strict';
+import { chromium, firefox, webkit } from 'playwright';
+
+const browserName=process.env.DAR_BROWSER??'chromium';
+const engine={chromium,firefox,webkit}[browserName];
+if(!engine) throw new Error('Navegador não disponível: '+browserName);
+const browser = await engine.launch({ headless:true });
+try {
+  for (const [width,height,touch] of [[320,640,true],[390,844,true],[768,1024,true],[844,390,true],[1440,900,false]]) {
+    const context = await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch&&browserName!=='firefox'});
+    const page = await context.newPage();
+    await page.addInitScript(()=>window.__errors=[]);
+    const errors=[];
+    page.on('pageerror',error=>errors.push(String(error)));
+    const el = action=>page.locator(`[data-action="${action}"]`).first();
+    const press = async action=>touch ? el(action).tap() : el(action).press('Enter');
+    await page.goto(process.env.APP_URL ?? 'http://127.0.0.1:8765');
+    await page.getByRole('heading',{name:'Tandem',exact:true}).waitFor();
+    const start=await page.locator('.cell:not([disabled])').first().getAttribute('data-action');
+    await press('tool-cross');
+    await press(start);
+    await press('theme');
+    assert.match(await page.locator('html').getAttribute('data-theme'),/dark|light/);
+    await page.locator('#language').selectOption('fr');
+    await page.reload();
+    assert.equal(await page.locator('html').getAttribute('lang'),'fr');
+    assert.ok((await el(start).getAttribute('class')).includes('crossed'));
+    await press('undo');
+    await press('random');
+    await page.locator('#difficulty').selectOption('hard');
+    await press('generate');
+    await el('campaign').waitFor();
+    assert.match(await page.locator('.eyebrow').textContent(),/Difficile.*Graine/);
+    const seedLabel=await page.locator('.eyebrow').textContent();
+    await page.reload();
+    assert.equal(await page.locator('.eyebrow').textContent(),seedLabel);
+    await press('campaign');
+    await press('tab-patterns');
+    const open=await page.locator('.cell:not([disabled])').first().getAttribute('data-action');
+    await press(open);
+    assert.match(await el(open).getAttribute('class'),/selected/);
+    await press('tool-triangle');
+    assert.match(await el(open).getAttribute('class'),/played/);
+    await press('hint');
+    assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
+    await press('tab-lines');
+    await press('c0');
+    assert.match(await el('c0').getAttribute('aria-label'),/vers la droite/);
+    await press('undo');
+    assert.match(await el('c0').getAttribute('aria-label'),/sans flèche/);
+    await press('redo');
+    assert.match(await el('c0').getAttribute('aria-label'),/vers la droite/);
+    for(const a of ['l10','tab-position','l10','tab-patterns','l10','menu']) {
+      await press(a);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Horizontal overflow at ${width} on ${a}`);
+    }
+    await press('g01');
+    await page.getByRole('heading',{name:'Mirror Line',exact:true}).waitFor();
+    const editable=await page.locator('.cell:not([disabled])').first().getAttribute('data-action');
+    await press(editable);
+    assert.match(await el(editable).getAttribute('class'),/played/);
+    await press('menu');
+    await press('g02');
+    await page.getByRole('heading',{name:'Blackout',exact:true}).waitFor();
+    assert.equal(await page.locator('.print-comparison [role=img]').count(),2);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    for (const [id,name,actions] of [
+      ['03','Ripple',['c4','c5']],
+      ['08','Cascade',['c3','tool-square','c4','tool-square','c5','tool-dot']],
+      ['25','Slantwise',Array.from({length:4},(_,i)=>['c'+i,'tool-downward']).flat()],
+      ['27','Sight Line',['c0','c1']],
+    ]) {
+      await press('menu');
+      await press('g'+id);
+      await page.getByRole('heading',{name,exact:true}).waitFor();
+      await press('hint');
+      assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
+      for (const a of actions) await press(a);
+      await el('advance').waitFor({state:'visible'});
+      await page.reload();
+      await el('advance').waitFor({state:'visible'});
+      await press('l10');
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
+    }
+    for(const [id,name,moves] of [['09','Offset',['c2','c7']],['16','Fold',['c3','c7','c12']],['17','Margin',['c0','c4','c8']]]) {
+      await press('menu');
+      await press('g'+id);
+      await page.getByRole('heading',{name,exact:true}).waitFor();
+      if(id==='16'){
+        await press('fold-right');
+        assert.equal(await el('c0').count(),0);
+        assert.equal(await el('fold-right').getAttribute('aria-pressed'),'true');
+        await page.reload();
+        assert.equal(await el('fold-right').getAttribute('aria-pressed'),'true');
+        await press('fold-full');
+        assert.equal(await el('c0').count(),1);
+      }
+      await press('hint');
+      assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
+      for(const move of moves) await press(move);
+      await el('advance').waitFor({state:'visible'});
+      await page.reload();
+      await el('advance').waitFor({state:'visible'});
+      await press('l10');
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
+    }
+    for(const [id,name,moves] of [
+      ['19','Core',['c1','tool-digit-1','c4','tool-digit-2','c7','tool-digit-3','c8','tool-digit-2']],
+      ['21','Wave',['c0','tool-vertical','c3','tool-horizontal','c6','tool-vertical','c7','tool-vertical','c8','tool-horizontal']],
+      ['26','Odd Tracks',['c0']],
+    ]) {
+      await press('menu');
+      await press('g'+id);
+      await page.getByRole('heading',{name,exact:true}).waitFor();
+      await press('hint');
+      assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
+      for(const move of moves) await press(move);
+      await el('advance').waitFor({state:'visible'});
+      await page.reload();
+      await el('advance').waitFor({state:'visible'});
+      await press('undo');
+      assert.equal(await el('advance').count(),0);
+      await press('redo');
+      await el('advance').waitFor({state:'visible'});
+      await press('l10');
+      for(const lang of ['en','pt-BR','es','fr']){
+        await page.locator('#language').selectOption(lang);
+        assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      }
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
+    }
+    for(const [id,name,moves] of [
+      ['04','Rigid Line',['c8','c1','c6','c11']],
+      ['23','Stride',['c6','c8','c5']],
+      ['24','Halfway',['c7','c1','c3','c2']],
+    ]) {
+      await press('menu');
+      await press('g'+id);
+      await page.getByRole('heading',{name,exact:true}).waitFor();
+      await press('hint');
+      assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
+      for(const move of moves) await press(move);
+      await el('advance').waitFor({state:'visible'});
+      await page.reload();
+      await el('advance').waitFor({state:'visible'});
+      await press('l10');
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
+    }
+    for(const [id,name,moves] of [
+      ['05','Beacon Run',['c4','c5','c1','c2','c6','c7','c11']],
+      ['11','Skip Turn',['c3','c5','c8']],
+      ['18','Reverse',['c3','c6','c7','c8']],
+    ]) {
+      await press('menu');
+      await press('g'+id);
+      await page.getByRole('heading',{name,exact:true}).waitFor();
+      await press('hint');
+      assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
+      for(const move of moves) await press(move);
+      await el('advance').waitFor({state:'visible'});
+      await page.reload();
+      await el('advance').waitFor({state:'visible'});
+      await press('l10');
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
+    }
+    for(const [id,name,moves] of [
+      ['10','Misprint',['align-prints','print-zoom-0','c0','print-zoom-0','c7','c9','c14']],
+      ['14','Quarter Turn',['c0','rotate-0','c1','c1','c1','c3']],
+      ['15','Overprint',['c2','c3','c7']],
+    ]) {
+      await press('menu');
+      await press('g'+id);
+      await page.getByRole('heading',{name,exact:true}).waitFor();
+      await press('hint');
+      assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
+      for(const move of moves) await press(move);
+      await el('advance').waitFor({state:'visible'});
+      await page.reload();
+      await el('advance').waitFor({state:'visible'});
+      await press('l10');
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
+    }
+    for(const [id,name,moves] of [
+      ['07','Underpass',['c1','tool-horizontal','c3','tool-horizontal','c5','tool-horizontal','c7','tool-vertical']],
+      ['13','Seams',['c0','c1','c2','c5','c3','c4']],
+      ['22','Perforate',['c6','c0','c7','c1','c2','c8']],
+    ]) {
+      await press('menu');
+      await press('g'+id);
+      await page.getByRole('heading',{name,exact:true}).waitFor();
+      await press('hint');
+      assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
+      for(const move of moves) await press(move);
+      await el('advance').waitFor({state:'visible'});
+      await page.reload();
+      await el('advance').waitFor({state:'visible'});
+      await press('l10');
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
+    }
+    for(const [id,name,moves] of [
+      ['12','Pulse Ring',['c0','c1','c5','c6']],
+      ['20','Dial',['c0','c1','c2','c3']],
+    ]) {
+      await press('menu');
+      await press('g'+id);
+      await page.getByRole('heading',{name,exact:true}).waitFor();
+      await press('hint');
+      assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
+      for(const move of moves) await press(move);
+      await el('advance').waitFor({state:'visible'});
+      await page.reload();
+      await el('advance').waitFor({state:'visible'});
+      await press('l10');
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
+    }
+    assert.deepEqual(errors,[]);
+    console.log(`Browser: ${width}×${height}, ${touch?'touch':'keyboard'}, all routes passed`);
+    await context.close();
+  }
+} finally {
+  await browser.close();
+}
