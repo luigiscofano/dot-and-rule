@@ -38,3 +38,7 @@ Em Misprint, alinhamento e ampliação ficam na sessão, separados dos palpites.
 Underpass permite escolher e editar a orientação de cada casa. Em Seams e Perforate, o primeiro toque seleciona uma ponta, o segundo confirma o par e repetir a primeira ponta cancela.
 
 Pulse Ring atualiza as frações a cada ativação; Dial usa os mesmos controles de seleção de pares num tabuleiro circular.
+
+A entrada `install.mjs` integra o manifesto e o atualizador offline. O
+[painel é independente da partida](../../docs/engenharia/pwa.md): as ações
+de instalação e atualização não resetam sessões nem alteram o tabuleiro.

@@ -1,3 +1,4 @@
+import { installation } from './install.mjs';
 import {
   games, gameFor, campaignKey, readSave, writeSave, getLevel, newSession,
   chooseCell, chooseShape, undo, redo, hint, won, languages, difficulties,
@@ -10,6 +11,23 @@ const storage = { getItem: k => window.localStorage.getItem(k), setItem: (k,v) =
 const save = readSave(storage);
 const root = document.querySelector('#app');
 const t = k => copy[k]?.[languages.indexOf(save.lang)] ?? '';
+const panel=document.querySelector('#install-panel');
+const appInstall=installation(renderInstall);
+function renderInstall(state=appInstall.state){
+  if(!panel) return;
+  panel.setAttribute('aria-label',t('app-install'));
+  const pieces=[];
+  if(state.update) pieces.push('<button type="button" data-pwa="update">'+t('app-update')+'</button>');
+  if(!state.installed&&state.supported) pieces.push('<button type="button" data-pwa="install" aria-expanded="'+state.manual+'">'+t('app-install')+'</button>');
+  if(state.manual) pieces.push('<p>'+t('app-install-manual')+'</p>');
+  panel.dataset.offlineReady=String(state.ready);
+  if(panel.innerHTML!==pieces.join('')) panel.innerHTML=pieces.join('');
+}
+panel?.addEventListener('click',event=>{
+  const action=event.target.closest('button')?.dataset.pwa;
+  if(action==='install') appInstall.install();
+  else if(action==='update') appInstall.update();
+});
 const groups = ['position','lines','patterns'];
 let menu = false, randomOpen = false, randomDifficulty = difficulties[0], message = null;
 let loadedKey, level;
@@ -45,6 +63,7 @@ function render() {
   const random = seed !== undefined;
   if (done) save.completed[save.active] = true;
   document.documentElement.lang = save.lang;
+  renderInstall();
   document.documentElement.dataset.theme = save.theme;
   const stored = writeSave(storage,save);
   const picker = `<label class="picker"><span aria-hidden="true">${['EN','PT','ES','FR'][languages.indexOf(save.lang)]} ﹀</span><select aria-label="${t('language')}" id="language">${['English','Português (Brasil)','Español','Français'].map((x,i)=>`<option value="${languages[i]}"${save.lang === languages[i] ? ' selected' : ''}>${x}</option>`).join('')}</select></label>`;

@@ -10,7 +10,7 @@ From a checkout, run `python3 -m http.server 8765 --bind 127.0.0.1` and open
 `http://127.0.0.1:8765/`. On Windows, use `py -m http.server 8765 --bind 127.0.0.1`.
 The first visit starts in Tandem, level 1.
 
-The application branch currently connects **Mirror Line, Blackout, Ripple, Rigid Line, Beacon Run, Inflow, Underpass, Cascade, Offset, Misprint, Skip Turn, Pulse Ring, Seams, Quarter Turn, Overprint, Fold, Margin, Reverse, Core, Dial, Wave, Perforate, Stride, Halfway, Slantwise, Odd Tracks, Sight Line, Tandem and Split Vote** to the shared layout, local save, ten candidate levels per game, seeded random mode, manual theme and four UI languages. All 29 game engines are playable on this branch; campaign calibration, tutorials, installable application, accessibility audit, screenshots and PDF manuals remain open.
+The application branch currently connects **Mirror Line, Blackout, Ripple, Rigid Line, Beacon Run, Inflow, Underpass, Cascade, Offset, Misprint, Skip Turn, Pulse Ring, Seams, Quarter Turn, Overprint, Fold, Margin, Reverse, Core, Dial, Wave, Perforate, Stride, Halfway, Slantwise, Odd Tracks, Sight Line, Tandem and Split Vote** to the shared layout, local save, ten candidate levels per game, seeded random mode, manual theme and four UI languages. All 29 game engines are playable on this branch; campaign calibration, tutorials, final installation checks, accessibility audit, screenshots and PDF manuals remain open.
 
 ## Run the reference
 
@@ -42,5 +42,18 @@ The first independent engines cover Inflow, Tandem and Split Vote; Mirror Line a
 - [29-game delivery matrix](docs/engenharia/matriz.csv)
 - [Rule modules](src/logic/README.md)
 - [Tests](tests/README.md)
+
+</details>
+
+<details>
+<summary>Install the app and play offline</summary>
+
+Open the game over HTTPS (or on localhost for development). Choose **Install app**
+in supported browsers, or in iOS Safari use **Share → Add to Home Screen**.
+Once the first visit finishes loading and the offline cache is ready, the
+campaign and seeded games are available without a network connection. Progress
+is local to that browser or installed app; there is no account or cloud sync.
+When an update is ready, applying it reloads the app without deleting local saves.
+See the [installation notes](docs/engenharia/pwa.md) for checks and limitations.
 
 </details>

@@ -14,6 +14,7 @@ jobs:
       - run: node docs/referencia/testes/inflow.cjs
       - run: node --test tests/*.test.mjs
       - run: node tools/build-campaign.mjs --check
+      - run: node tools/build-offline.mjs --check
   browser:
     runs-on: ubuntu-24.04
     steps:
@@ -30,3 +31,4 @@ jobs:
             sleep 1
           done
           node tests/browser.mjs
+          node tests/pwa-browser.mjs

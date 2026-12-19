@@ -172,3 +172,8 @@ preservadas e dez fases novas, com unicidade verificada por
 `node --test tests/rings.test.mjs`, além de 600 sementes.
 
 </details>
+
+## Aplicação instalável
+
+Veja o [guia de instalação e cache](pwa.md) para reproduzir a versão offline
+e distinguir um teste de navegador de uma instalação em aparelho físico.
