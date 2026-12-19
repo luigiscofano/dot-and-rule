@@ -1,5 +1,7 @@
 **[Jouer sur mobile](https://luigiscofano.github.io/dot-and-rule/)** · **[Jouer sur ordinateur](https://luigiscofano.github.io/dot-and-rule/)**
 
+Si l’ancien menu s’affiche encore, [ouvrez l’édition actuelle](https://luigiscofano.github.io/dot-and-rule/jogar/) dans le même navigateur. Ne supprimez pas les données du site : elles contiennent votre progression.
+
 Jouez dans le navigateur, sans compte. Sur iPhone, ouvrez Safari ; pour installer, touchez Partager → Sur l’écran d’accueil.
 
 <p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>

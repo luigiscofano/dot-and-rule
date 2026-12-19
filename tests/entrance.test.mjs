@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {catalogNumbers,entranceCopy,gameFromHash,gameMenu,themeIcon,wordmark} from '../src/app/entrance.mjs';
-import {games} from '../src/app/session.mjs';
+import {campaignKey,games,getLevel,newSession} from '../src/app/session.mjs';
+import {renderBoard} from '../src/app/boards.mjs';
 
 test('menu é a rota padrão e só aceita rotas de jogos do catálogo',()=>{
   for(const value of ['', '#play', '#game-00', '#game-30', '#game-01-extra']) assert.equal(gameFromHash(value),null);
@@ -29,5 +30,13 @@ test('sol e lua são vetores decorativos de traço monocromático',()=>{
   for(const kind of ['sun','moon']){
     assert.match(themeIcon(kind),new RegExp('^<svg class="theme-icon theme-icon--'+kind+'"'));
     assert.match(themeIcon(kind),/aria-hidden="true".*stroke="currentColor"/);
+  }
+});
+
+test('os tabuleiros não exibem a legenda redundante de alternância',()=>{
+  for(const {id} of games){
+    const level=getLevel(campaignKey(id,1));
+    const html=renderBoard(id,level,newSession(level),key=>key,false);
+    assert.doesNotMatch(html,/exclusion-guide|exclusion-cycle/,id);
   }
 });

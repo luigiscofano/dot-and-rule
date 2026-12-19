@@ -10,9 +10,11 @@ const server=createServer(async(req,res)=>{
   const prefix='/preview/';
   const address=new URL(req.url,'http://localhost').pathname;
   if(!address.startsWith(prefix)) return res.writeHead(404).end();
-  const file=address.slice(prefix.length)||'index.html';
+  const name=address.slice(prefix.length);
+  const file=(name.startsWith('jogar/')?name.slice(6):name)||'index.html';
   try{
     let bytes=await readFile(new URL(file,root));
+    if(file==='index.html') bytes=String(bytes).replace('<body>',`<body data-release="${revision}">`);
     if(file==='offline-assets.js') bytes=String(bytes).replace(/("version": "[^"]+)/,'$1-'+revision);
     res.writeHead(200,{'content-type':types[file.split('.').at(-1)]??'text/plain','cache-control':'no-store'}).end(bytes);
   }catch {res.writeHead(404).end();}
@@ -54,7 +56,17 @@ try{
   await Promise.all([page.waitForEvent('load'),update.tap()]);
   assert.equal(await page.locator('.eyebrow').textContent(),active);
   assert.equal(await page.locator('html').getAttribute('lang'),'pt-BR');
-  assert.deepEqual(await page.evaluate(async()=>(await caches.keys()).map(key=>key.slice(-2))),['-2']);
+  // Uma aba com o cache anterior não impede a rota alternativa de abrir o pacote novo.
+  revision=3;
+  assert.equal(await page.locator('body').getAttribute('data-release'),'2');
+  const fresh=await context.newPage();
+  await fresh.goto(url+'jogar/#game-28');
+  await fresh.locator('.field').waitFor();
+  assert.equal(await fresh.locator('body').getAttribute('data-release'),'3');
+  assert.equal(await fresh.locator('html').getAttribute('lang'),'pt-BR');
+  assert.equal(await fresh.locator('.eyebrow').textContent(),active);
+  await fresh.close();
+  assert.deepEqual(await page.evaluate(async()=>(await caches.keys()).filter(key=>!key.includes('/jogar/')).map(key=>key.slice(-2))),['-2']);
   await context.close();
   console.log('PWA: subdiretório, partida aleatória offline e atualização explícita sem perder idioma ou progresso.');
 }finally{

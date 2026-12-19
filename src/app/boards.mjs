@@ -21,7 +21,6 @@ const crossed = '<span class="exclusion-mark" aria-hidden="true">×</span>';
 const dotState=(s,i)=>s.board.dots.includes(i)?'dot':s.board.notes.includes(i)?'cross':'empty';
 const dotBody=state=>state==='dot'?symbol(0):state==='cross'?crossed:'';
 const dotClass=state=>state==='dot'?'played':state==='cross'?'crossed':'vacant';
-const noteGuide=(t)=>`<p class="dot-total exclusion-guide">${t('exclusion-cycle')}</p>`;
 const tool = (k, t, active, off, inner) => button(k, t(k.replace(/^tool-/, '')), inner, { className:'chip', off, pressed:active });
 const tools = (t, content) => `<div class="tools" role="group" aria-label="${t('tools')}">${content}</div>`;
 const segment = (a, b, w, cls) => {
@@ -91,7 +90,7 @@ function printGrid(id,l,s,t,done) {
   const axis = l.axis ? lineLayer(l.w,l.w,`<line class="axis" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`) : '';
   // Lista as posições impressas para que as duas grades sejam comparáveis sem depender de visão.
   const reference = l.v ? `<div class="print-comparison">${l.v.map((source,k)=>`<div class="board print" aria-label="${t('print')} ${k+1}: ${source.map(i=>coord(i,l.w,t)).join('; ')}" role="img" style="--n:${l.w}">${row(source,false)}</div>`).join('<span aria-hidden="true">+</span>')}</div>` : '';
-  return reference + `<div class="board" role="group" ${l.axis?`aria-label="${t('axis-'+l.axis)}"`:''} style="--n:${l.w}">${row([],true)}${axis}</div>`+noteGuide(t);
+  return reference + `<div class="board" role="group" ${l.axis?`aria-label="${t('axis-'+l.axis)}"`:''} style="--n:${l.w}">${row([],true)}${axis}</div>`;
 }
 
 function clueGrid(id,l,s,t,done) {
@@ -110,7 +109,7 @@ function clueGrid(id,l,s,t,done) {
     const state=dotState(s,i), excluded=!s.unassisted&&id==='03'&&isRippleBlocked(l,i);
     return cell(i,l.w,t,excluded?'×':dotBody(state),[t(excluded?'blocked':state)],excluded?'crossed':dotClass(state),done||excluded);
   }).join('');
-  return `<div class="board clue-board" style="--n:${l.w}">${cells}</div><div class="dot-total">${t('dotCount')}: ${dots.length} / ${l.count}</div>`+noteGuide(t);
+  return `<div class="board clue-board" style="--n:${l.w}">${cells}</div><div class="dot-total">${t('dotCount')}: ${dots.length} / ${l.count}</div>`;
 }
 
 function drawChoice(i,w,t,s,done,fixed,value,visual,names,display=i) {
@@ -179,7 +178,7 @@ function placement(id,l,s,t,done) {
     after=`<section class="fold-result"><p>${t('folded')}</p><div class="board" role="img" aria-label="${t('folded')}${a?': '+a:''}" style="--n:${h}">${lines.map(n=>'<span aria-hidden="true" class="cell">'+(n===2?'◎':n?symbol(0):'')+'</span>').join('')}</div></section>`;
   }
   const axis=inFold&&view==='full'?lineLayer(w,h,`<line class="axis fold-axis" x1="${h}" x2="${h}" y1="0" y2="${h}"/>`):'';
-  return settings+`<div class="board placement p-${id}${view==='full'?'':' zoom'}" style="--n:${cols}">${markup}${outer.join('')}${axis}</div>`+noteGuide(t)+after;
+  return settings+`<div class="board placement p-${id}${view==='full'?'':' zoom'}" style="--n:${cols}">${markup}${outer.join('')}${axis}</div>`+after;
 }
 
 function patternGrid(id,l,s,t,done){
@@ -236,7 +235,7 @@ function pathBoard(id,l,s,t,done){
     // O centro de uma casa fica meia célula depois da sua coordenada.
     return `<span class="pair-diamond ${found?'used':''}" role="img" aria-label="${t(found?'used-midpoint':'midpoint')}: ${t('row')} ${1+y/2}, ${t('col')} ${1+x/2}" style="left:${(x+1)*50/w}%;top:${(y+1)*50/w}%"></span>`;
   }).join('');
-  return distances+`<div class="board path-board ${rigid?'pattern-rim rigid-board':''}" style="--n:${w}">${cells}${lineLayer(w,h,pairs.map(([a,b])=>segment(a,b,w,'route')).join(''))}${clues}${diamonds}</div>`+(rigid?noteGuide(t):'');
+  return distances+`<div class="board path-board ${rigid?'pattern-rim rigid-board':''}" style="--n:${w}">${cells}${lineLayer(w,h,pairs.map(([a,b])=>segment(a,b,w,'route')).join(''))}${clues}${diamonds}</div>`;
 }
 
 function trailBoard(id,l,s,t,done){
@@ -279,7 +278,7 @@ function copiesBoard(l,s,t,done){
     return `<section><div class="board" style="--n:${w}" role="group" aria-label="${j*90}°">${grid}</div>${button('print-zoom-'+j,label,label,{className:'chip'})}</section>`;
   }).join('');
   return `<div class="rot-copies ${zoom==null?'':'magnified'}">${cards}</div>`+
-    tools(t,button('align-prints',t(s.aligned?'unaligned':'aligned'),t(s.aligned?'unaligned':'aligned'),{className:'chip',pressed:!!s.aligned}))+noteGuide(t);
+    tools(t,button('align-prints',t(s.aligned?'unaligned':'aligned'),t(s.aligned?'unaligned':'aligned'),{className:'chip',pressed:!!s.aligned}));
 }
 function totalTag(n,live,kind,i,t){
   if(n===undefined) return '<span></span>';
@@ -312,7 +311,7 @@ function overprintBoard(l,s,t,done){
     return cell(i,w,t,dotBody(state),[t(state)],dotClass(state),done);
   }).join('');
   return `<div class="rot-impression"><span>${t('print')}</span><div class="board print" style="--n:${w}" role="img" aria-label="${t('print')}: ${specs}">${paper}</div></div>`+
-    rimGrid(w,`<div class="board" style="--n:${w}">${grid}</div>`,l.v,t,inkTotals(w,dots))+noteGuide(t);
+    rimGrid(w,`<div class="board" style="--n:${w}">${grid}</div>`,l.v,t,inkTotals(w,dots));
 }
 
 function coverBoard(id,l,s,t,done){
@@ -371,7 +370,7 @@ function circularBoard(id,l,s,t,done){
     const completed=l.c.slice(0,i+1).filter(k=>k===n).length<=matched.filter(k=>k===n).length;
     return `<span role="listitem" aria-label="${n}${completed?', '+t('paired'):''}" class="${completed?'matching':''}">${n}</span>`;
   }).join('')}</div>`;
-  return `<div class="game-ring">${lineLayer(100,100,lines)}${display}${pegs}</div>`+targets+(pulse?noteGuide(t):'');
+  return `<div class="game-ring">${lineLayer(100,100,lines)}${display}${pegs}</div>`+targets;
 }
 
 export function renderBoard(id, level, session, t, done) {
