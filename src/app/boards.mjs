@@ -1,3 +1,4 @@
+import {trailIds,trailNext} from '../logic/trails.mjs';
 import {midpoint} from "../logic/paired-routes.mjs";
 import { patternIds, trackDots } from '../logic/pattern-grids.mjs';
 import { arrowGlyphs, cornerTerms, distance, isRippleBlocked, sightRay } from '../logic/deductions.mjs';
@@ -231,7 +232,30 @@ function pathBoard(id,l,s,t,done){
   return distances+`<div class="board path-board ${rigid?'pattern-rim rigid-board':''}" style="--n:${w}">${cells}${lineLayer(w,h,pairs.map(([a,b])=>segment(a,b,w,'route')).join(''))}${clues}${diamonds}</div>`;
 }
 
+function trailBoard(id,l,s,t,done){
+  const {w,h=w}=l, start=l.start??0, end=l.end??w*h-1, dots=s.board.dots;
+  const beacon=id==='05',skip=id==='11',path=[start,...dots],tail=path.at(-1);
+  const options=new Set(trailNext(id,l,path));
+  const marks=new Set([...path,end]);
+  const markCount=i=>[i-w,i+w,...(i%w>0?[i-1]:[]),...(i%w<w-1?[i+1]:[])].filter(j=>marks.has(j)).length;
+  const cells=Array.from({length:w*h},(_,i)=>{
+    if(beacon&&Object.hasOwn(l.c,i)) return cell(i,w,t,l.c[i],[t('clue')+' '+l.c[i]],'numeric fixed'+(markCount(i)===l.c[i]?' fulfilled':''),true);
+    const diamond=skip&&l.stars.includes(i), reverse=id==='18', target=i===end,
+      mark=reverse?(l.v[i]?symbol(0):'<i class="hollow-dot" aria-hidden="true"></i>')
+       :diamond?'<i class="trail-diamond" aria-hidden="true"></i>':target?symbol(beacon?2:0)
+       :i===start?'<i class="hollow-dot" aria-hidden="true"></i>':marks.has(i)?symbol(0):'';
+    return cell(i,w,t,mark,[...(i===start?[t('trail-start')]:[]),...(target?[t('trail-finish')]:[]),
+      ...(diamond?[t('diamond')]:[]),...(reverse?[t(l.v[i]?'dot':'hollow-circle')]:[]),...(i===tail?[t('selected')]:[])],
+      (i===tail?' selected':'')+(path.includes(i)?' played':'')+(options.has(i)?' path-option':'')+(target?' finish-cell':''),done||path.includes(i));
+  }).join('');
+  const lines=path.slice(1).map((b,i)=>segment(path[i],b,w,'route')).join('');
+  const cap=skip?`<p class="dot-total">${t('next-distance')}: ${1+dots.length%2} · ◆ ${l.stars.filter(x=>dots.includes(x)).length}/2</p>`:
+    id==='18'?`<p class="dot-total">${t('trail-start')} ↖ · ${t('trail-finish')} ↘</p>`:'';
+  return `<div class="board clue-board path-board trail-board" style="--n:${w}">${cells}${lineLayer(w,h,lines)}</div>`+cap;
+}
+
 export function renderBoard(id, level, session, t, done) {
+  if(trailIds.includes(id)) return trailBoard(id,level,session,t,done);
   if(['04','23','24'].includes(id)) return pathBoard(id,level,session,t,done);
   if(patternIds.includes(id)) return patternGrid(id,level,session,t,done);
   if(placementIds.includes(id)) return placement(id,level,session,t,done);

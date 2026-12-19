@@ -115,3 +115,16 @@ de passos ou pares como parâmetros iniciais; a matriz não os trata como
 prova de dificuldade percebida.
 
 </details>
+
+<details>
+<summary>Beacon Run, Skip Turn e Reverse: decisões ao longo de uma rota</summary>
+
+As cinco âncoras por jogo mantêm o mapa e os marcadores. O gerador de Beacon
+Run produz o trajeto e reconstrói quantas vizinhas laterais passam pelas
+pistas. Para variar Skip Turn sem mexer nas regras, o mapa novo pode ter
+círculo e chegada em outras casas; os dois losangos continuam obrigatórios,
+com passos alternados e viradas de 90°. Reverse usa a sequência de curvas
+para montar as pistas de círculos. O solucionador valida as trinta fases e
+900 amostras dos geradores; os mapas só serão oficiais após calibração.
+
+</details>

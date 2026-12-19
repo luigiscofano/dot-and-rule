@@ -9,6 +9,7 @@ import { generatePlacement, layoutSize, placementIds, placementStatus, placement
 import { generatePattern, patternIds, patternHint, patternStatus } from '../logic/pattern-grids.mjs';
 import { generateRigid, rigidHint, solveRigid } from '../logic/rigid-line.mjs';
 import { generateStride, generateHalfway, solveStride, halfwayOptions, strideOptions, solveHalfway } from '../logic/paired-routes.mjs';
+import { generateTrail, solveTrail, trailHint, trailIds, trailNext } from '../logic/trails.mjs';
 import { orthogonal } from '../logic/search.mjs';
 
 export const games = [
@@ -16,11 +17,14 @@ export const games = [
   { id: '02', title: 'Blackout', group: 'position', generate: generateBlackout },
   { id: '03', title: 'Ripple', group: 'position', generate: (...args) => generateDeduction('03',...args) },
   { id: '04', title: 'Rigid Line', group: 'position', generate:generateRigid },
+  { id: '05', title: 'Beacon Run', group: 'lines', generate:(...a)=>generateTrail('05',...a) },
   { id: '06', title: 'Inflow', group: 'lines', generate: generateInflow },
   { id: '08', title: 'Cascade', group: 'patterns', generate: (...args) => generateDeduction('08',...args) },
   { id: '09', title: 'Offset', group: 'position', generate: (...args) => generatePlacement('09',...args) },
+  { id: '11', title: 'Skip Turn', group: 'lines', generate:(...a)=>generateTrail('11',...a) },
   { id: '16', title: 'Fold', group: 'position', generate: (...args) => generatePlacement('16',...args) },
   { id: '17', title: 'Margin', group: 'position', generate: (...args) => generatePlacement('17',...args) },
+  { id: '18', title: 'Reverse', group: 'lines', generate:(...a)=>generateTrail('18',...a) },
   { id: '19', title: 'Core', group: 'patterns', generate: (...a) => generatePattern('19',...a) },
   { id: '21', title: 'Wave', group: 'patterns', generate: (...a) => generatePattern('21',...a) },
   { id: '23', title: 'Stride', group: 'lines', generate:generateStride },
@@ -132,6 +136,14 @@ export function chooseCell(id, level, s, i) {
   const placement=placementIds.includes(id);
   const count=id==='08'?level.w*(level.w+1)/2:level.w*(placement?layoutSize(id,level)[1]:level.h??level.w);
   if (!Number.isInteger(i) || i<0 || i>=count) return null;
+  if(trailIds.includes(id)){
+    const start=level.start??0, path=[start,...s.board.dots];
+    if(!trailNext(id,level,path).includes(i)) return 'trail-move';
+    const dots=[...s.board.dots,i], proof=solveTrail(id,level,dots,{limit:1,budget:30000});
+    if(proof.exhaustive&&!proof.solutions.length) return 'trail-deadend';
+    commit(s,{dots});
+    return null;
+  }
   if(id==='04'){
     if(level.blocks.includes(i)) return null;
     if(s.board.dots.includes(i)){commit(s,{dots:s.board.dots.filter(x=>x!==i)});return null;}
@@ -238,6 +250,7 @@ export function chooseShape(level, s, shape, id='29') {
 }
 
 export function hint(id, level, s) {
+  if(trailIds.includes(id)) return trailHint(id,level,s.board.dots);
   if(id==='04') return rigidHint(level,s.board.dots);
   if(id==='23') return strideOptions(level,[level.start,...s.board.dots]).length===1?'stride-single':'stride-future';
   if(id==='24') return level.solid.some(a=>!Object.hasOwn(s.board.shapes,a)&&halfwayOptions(level,a).length===1)?'halfway-single':'halfway-center';
@@ -251,6 +264,10 @@ export function hint(id, level, s) {
   return splitVoteHint(level, s.board.shapes);
 }
 export function won(id, level, s) {
+  if(trailIds.includes(id)) {
+    const end=level.end??level.w*(level.h??level.w)-1;
+    return s.board.dots.at(-1)===end&&solveTrail(id,level,s.board.dots,{limit:1}).solutions.length===1;
+  }
   if(id==='04') return s.board.dots.length===level.w&&solveRigid(level,s.board.dots,{limit:1}).solutions.length===1;
   if(id==='23') return s.board.dots.length===level.c.length&&solveStride(level,s.board.dots,{limit:1}).solutions.length===1;
   if(id==='24') {

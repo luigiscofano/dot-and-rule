@@ -26,3 +26,7 @@ Chromium também joga as três fases iniciais, recarrega e usa desfazer/refazer.
 `paired-routes.test.mjs` valida 30 fases e 900 sementes de Rigid Line,
 Stride e Halfway, compara as âncoras com a prévia, e testa listras,
 intervenções no percurso, meios exatos e o histórico de jogadas.
+
+`trails.test.mjs` resolve as 30 fases de Beacon Run, Skip Turn e Reverse,
+compara as 15 âncoras, exercita as ações públicas e audita 900 sementes.
+A CI também conclui e recarrega cada fase inicial em Chromium.
