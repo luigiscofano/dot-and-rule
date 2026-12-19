@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {catalogNumbers,entranceCopy,gameFromHash,gameMenu,themeIcon,wordmark} from '../src/app/entrance.mjs';
 import {campaignKey,games,getLevel,newSession,readSave} from '../src/app/session.mjs';
-import {catalogIcon} from '../src/app/catalog-icons.mjs';
 import {renderBoard} from '../src/app/boards.mjs';
 
 test('menu é a rota padrão e só aceita rotas de jogos do catálogo',()=>{
@@ -42,15 +41,19 @@ test('os tabuleiros não exibem a legenda redundante de alternância',()=>{
   }
 });
 
-test('cada jogo tem seu pictograma decorativo e os ajustes ficam restritos a Inflow e Margin',()=>{
-  const icons=games.map(({id})=>catalogIcon(id));
-  assert.equal(new Set(icons).size,games.length);
-  for(const icon of icons) assert.match(icon,/^<svg class="catalog-icon".*aria-hidden="true".*focusable="false"/);
-  assert.match(catalogIcon('06'),/<ellipse cx="25" cy="15" rx="1.85" ry="0.94"/);
-  assert.doesNotMatch(catalogIcon('17'),/M4 10v8/);
-  assert.match(catalogIcon('17'),/M9 9v10h10/);
-  for(const retired of ['05','14']) assert.equal(catalogIcon(retired),'');
-  assert.ok(games.every(({id})=>id!=='14'));
+test('os cartões exibem nome, progresso e seta, sem ilustrações',()=>{
+  const groups=['position','lines','patterns'];
+  const html=gameMenu({groups,filter:'all',games,numbers:catalogNumbers(groups,games),t:k=>k,
+    action:(id,label,{label:name})=>`<button id="${id}" aria-label="${name??''}">${label}</button>`,completed:()=>3});
+  const cards=[...html.matchAll(/<button id="g(\d+)" aria-label="([^"]+)">(.+?)<\/button>/g)];
+  assert.equal(cards.length,games.length);
+  for(const [,id,name,contents] of cards){
+    const {title}=games.find(game=>game.id===id);
+    assert.equal(name,`${title}: 3/10 progress`);
+    assert.ok(contents.includes(`<span class="catalog-title">${title}<small>3/10</small></span>`));
+    assert.ok(contents.includes('<span class="catalog-arrow" aria-hidden="true">→</span>'));
+    assert.doesNotMatch(contents,/<svg|<img|catalog-icon/);
+  }
 });
 
 test('progresso anterior de outros jogos continua disponível ao retirar Quarter Turn',()=>{
