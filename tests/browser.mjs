@@ -128,8 +128,10 @@ try {
     await press('g10');
     await press('l3');
     const tutorial=el('tutorial'), assist=el('assist');
+    const levelLabels={'pt-BR':'Fase 3',es:'Nivel 3',fr:'Niveau 3',en:'Level 3'};
     for (const language of ['pt-BR','es','fr','en']) {
       await page.locator('#language').selectOption(language);
+      assert.equal(await page.locator('.eyebrow').textContent(),levelLabels[language]);
       for (const button of [tutorial,assist]) {
         const box=await button.boundingBox();
         const insets=await button.evaluate(node=>{
@@ -164,6 +166,14 @@ try {
     // Os fluxos de vitória abaixo usam a primeira fase persistida.
     await press('l1');
     await press('menu');
+    if(width===390 || width===1440) {
+      const activeGames=await page.locator('.catalog button').evaluateAll(cards=>cards.map(card=>card.dataset.action));
+      for(const cardId of activeGames) {
+        await press(cardId);
+        assert.match(await page.locator('.eyebrow').textContent(),/^Level [1-9][0-9]*$/,cardId);
+        await press('menu');
+      }
+    }
     for (const removed of ['05','09','14','15','16','18','19']){
       assert.equal(await el('g'+removed).count(),0,removed);
       await page.goto(appUrl+'#game-'+removed);
@@ -212,7 +222,7 @@ try {
     await page.locator('#difficulty').selectOption('hard');
     await press('generate');
     await el('campaign').waitFor();
-    assert.match(await page.locator('.eyebrow').textContent(),/Difficile.*Graine/);
+    assert.match(await page.locator('.eyebrow').textContent(),/^Difficile · Graine \d+$/);
     const seedLabel=await page.locator('.eyebrow').textContent();
     await page.reload();
     assert.equal(await page.locator('.eyebrow').textContent(),seedLabel);
