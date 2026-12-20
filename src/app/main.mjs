@@ -23,6 +23,7 @@ import {boardKeydown,focusAfterAction} from './keyboard.mjs';
 import {catalogNumbers,entranceCopy,gameFromHash,gameMenu,showOpening,themeIcon,wordmark} from './entrance.mjs';
 import {enableButtonMotion} from './button-motion.mjs';
 import {dailyFromKey,dailyPuzzle} from './daily-menu.mjs';
+import {dailyPage,enableHubSwipe,hubNavigation} from './daily-page.mjs';
 
 enableButtonMotion();
 
@@ -52,6 +53,7 @@ const groups = ['position','lines','patterns'];
 const numbers = catalogNumbers(groups,games);
 let menu = true, randomOpen = false, randomDifficulty = difficulties[0], message = null;
 const wideGame=matchMedia('(min-width: 920px)');
+let dailyHub=false, fromDailyHub=false;
 let loadedKey, level, generation, rejectedCycle, victoryFrame, openPanel, restartDialog, menuSettings, menuDaily;
 function clearPendingMove(){rejectedCycle=null;}
 const id = () => save.active.split(':')[0];
@@ -95,13 +97,27 @@ const go = k => {
   randomOpen=false;
   openPanel=null;
   const hash='#game-'+game.id;
-  if(location.hash!==hash) history[menu?'pushState':'replaceState'](null,'',hash);
+  if(location.hash!==hash) history[menu?'pushState':'replaceState']({dailyHub:menu?dailyHub:fromDailyHub},'',hash);
+  fromDailyHub=menu?dailyHub:fromDailyHub;
   menu=false;
 };
+function switchHub(next){
+  if(!menu||dailyHub===next||menuSettings?.open)return false;
+  const destination=next?'#daily':location.pathname+location.search;
+  history.pushState(null,'',destination);
+  routeFromLocation();
+  renderScreen(true);
+  root.querySelector('main')?.animate([{transform:`translateX(${next?10:-10}px)`,opacity:0.55},{transform:'none',opacity:1}],
+    {duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:160,easing:'ease-out'});
+  return true;
+}
+enableHubSwipe(root,()=>menu&&!menuSettings?.open, switchHub);
 function routeFromLocation(){
+  dailyHub=location.hash==='#daily';
+  fromDailyHub=history.state?.dailyHub===true;
   const selected=gameFor(gameFromHash(location.hash))?.id;
   // Endereços de jogos descontinuados voltam ao catálogo sem abrir um tabuleiro inválido.
-  if (!selected && location.hash) history.replaceState(null,'',location.pathname+location.search);
+  if (!selected && !dailyHub && location.hash) history.replaceState(null,'',location.pathname+location.search);
   menu=!selected;
   clearPendingMove();
   message=null;
@@ -294,8 +310,10 @@ function render() {
     const stored=writeSave(storage,save);
     const daily=dailyPuzzle();
     menuDaily={...daily,title:gameFor(daily.id).title,done:Boolean(save.completed[daily.key])};
-    root.innerHTML=mast+gameMenu({groups,games,numbers,t,action,compact:save.compact,language,daily:menuDaily,
-      completed:id=>Array.from({length:10},(_,i)=>save.completed[campaignKey(id,i+1)]).filter(Boolean).length})+
+    const view=dailyHub?dailyPage({action,t,games:[...games].sort((a,b)=>numbers.get(a.id)-numbers.get(b.id)),completed:save.completed,date:new Date(daily.date+'T00:00:00Z'),lang:save.lang})
+      :gameMenu({groups,games,numbers,t,action,compact:save.compact,language,daily:menuDaily,
+        completed:id=>Array.from({length:10},(_,i)=>save.completed[campaignKey(id,i+1)]).filter(Boolean).length});
+    root.innerHTML=mast+hubNavigation(action,t,dailyHub)+view+
       (!stored?`<p role="status">${t('saveError')}</p>`:'');
     return;
   }
@@ -414,6 +432,12 @@ root.addEventListener('click',event=>{
     if(event.detail===0) root.querySelector('[data-action="theme"]')?.focus();
     return;
   }
+  if(menu&&(a==='view-menu'||a==='view-dailies')){switchHub(a==='view-dailies');return;}
+  if(menu&&dailyHub&&/^open-daily-\d{2}$/.test(a)){
+    const game=gameFor(a.slice(-2));
+    if(game){go(dailyPuzzle(new Date(),game.id).key);renderScreen(event.detail===0);}
+    return;
+  }
   if(menu&&a==='open-daily'){
     const key=menuDaily?.key;
     if(key){go(key);renderScreen(event.detail===0);}
@@ -423,7 +447,8 @@ root.addEventListener('click',event=>{
     cancelGeneration();
     clearPendingMove();
     if(a==='menu'){
-      history.pushState(null,'',location.pathname+location.search);
+      const backToDailies=fromDailyHub&&Boolean(dailyFromKey(save.active));
+      history.pushState(null,'',backToDailies?'#daily':location.pathname+location.search);
       routeFromLocation();
     } else if(a.slice(1)===id()&&!dailyFromKey(save.active)) go(save.active);
     else goGame(a.slice(1));
@@ -554,5 +579,5 @@ function scheduleDailyRefresh(){
 }
 routeFromLocation();
 renderScreen();
-if(menu)showOpening(root);
+if(menu&&!dailyHub)showOpening(root);
 scheduleDailyRefresh();

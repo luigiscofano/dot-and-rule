@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {revealPlayControl,selectPlayLanguage,togglePlayTheme} from './play-controls.mjs';
-import {campaignRevision,chooseCell,gameFor,getLevel,newSession} from '../src/app/session.mjs';
+import {campaignRevision,chooseCell,gameFor,games,getLevel,newSession} from '../src/app/session.mjs';
 import {checkQuickRulesFit} from './quick-rules-browser.mjs';
 import {dailyPuzzle} from '../src/app/daily-menu.mjs';
 import {completeBoard} from '../src/logic/completion.mjs';
@@ -134,6 +134,58 @@ async function checkButtonMotion(){
   }finally{
     await normal.close();
     await touch.close();
+  }
+}
+
+
+async function checkDailyPage(){
+  const now=new Date('2027-01-04T12:00:00Z');
+  const today=dailyPuzzle(now,'28');
+  for(const width of [320,1440]){
+    const touch=width===320;
+    const context=await browser.newContext({viewport:{width,height:844},hasTouch:touch,
+      isMobile:touch&&browserName!=='firefox',reducedMotion:'reduce',serviceWorkers:'block'});
+    const page=await context.newPage();
+    try{
+      await page.clock.setFixedTime(now);
+      const completed={[today.key]:'unassisted','28:daily-v2:2027-01-03':true,'28:daily-v2:2027-01-02':'assisted'};
+      const sessions=Object.fromEntries(Object.keys(completed).map(key=>[key,{
+        ...newSession(getLevel(key)),campaignRevision:campaignRevision(key),
+      }]));
+      await page.addInitScript(initial=>{
+        const storageKey='dot-and-rule.save.v1';
+        if(!localStorage.getItem(storageKey)) localStorage.setItem(storageKey,JSON.stringify(initial));
+      },{version:1,completed,sessions});
+      await page.goto(appUrl);
+      await page.locator('.home-menu').waitFor();
+      if(touch){
+        await page.locator('.home-menu').evaluate(el=>{
+          const begin=new Event('touchstart',{bubbles:true,cancelable:true});
+          Object.defineProperty(begin,'touches',{value:[{clientX:260,clientY:330}]});
+          const end=new Event('touchend',{bubbles:true,cancelable:true});
+          Object.defineProperties(end,{touches:{value:[]},changedTouches:{value:[{clientX:90,clientY:335}]}});
+          el.dispatchEvent(begin);
+          el.dispatchEvent(end);
+        });
+      }else await page.locator('[data-action="view-dailies"]').press('Enter');
+      await page.locator('#daily-page').waitFor();
+      assert.equal(new URL(page.url()).hash,'#daily');
+      assert.equal(await page.locator('.daily-entry').count(),games.length);
+      assert.equal(await page.locator('.daily-medal').count(),1);
+      assert.match(await page.locator('[data-action="open-daily-28"]').textContent(),/3-day streak/);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+      await page.locator('[data-action="open-daily-30"]').click();
+      await page.getByRole('heading',{name:'Backbeat',exact:true}).waitFor();
+      const active=await page.evaluate(()=>JSON.parse(localStorage.getItem('dot-and-rule.save.v1')).active);
+      assert.equal(active,dailyPuzzle(now,'30').key);
+      await page.locator('.play-menu').click();
+      await page.locator('#daily-page').waitFor();
+      await page.reload();
+      await page.locator('#daily-page').waitFor();
+      assert.equal(await page.locator('.daily-medal').count(),1);
+      await page.locator('[data-action="view-menu"]').click();
+      await page.locator('.home-menu').waitFor();
+    }finally{await context.close();}
   }
 }
 
@@ -551,6 +603,7 @@ try {
   await checkStartupPaper();
   await checkMenuPresentation();
   await checkDailyMenu();
+  await checkDailyPage();
   await checkButtonMotion();
   await checkProjectCredits();
   await checkHintCooldown();
