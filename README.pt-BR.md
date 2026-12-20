@@ -2,6 +2,8 @@
 
 Se ainda aparecer um menu antigo, [abra a edição atual](https://luigiscofano.github.io/dot-and-rule/jogar/) no mesmo navegador. Não apague os dados do site: é ali que o progresso fica salvo.
 
+O menu retoma um tabuleiro em andamento, inclusive uma fase aleatória com semente, ou destaca o **Desafio do dia**. O desafio é igual para todos, muda à meia-noite UTC (21h em Brasília) e tem progresso separado da campanha.
+
 Jogue no navegador, sem precisar entrar em uma conta. No iPhone, abra no Safari; para instalar, toque em Compartilhar → Adicionar à Tela de Início.
 
 No computador, o tabuleiro fica à esquerda de Desfazer, Dica e Regras rápidas ilustradas. No celular, esses controles e Como jogar ficam abaixo do tabuleiro. Toque no seletor de fases para trocar de nível e abra ⋯ para gerar uma fase aleatória, ou controlar o modo assistido. A seta circular ao lado de Desfazer e Dica reinicia a partida atual.

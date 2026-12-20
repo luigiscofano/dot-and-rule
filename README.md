@@ -2,6 +2,8 @@
 
 If an older menu is still showing, [open the current build](https://luigiscofano.github.io/dot-and-rule/jogar/) in the same browser. Do not clear site data: it stores your progress.
 
+The menu resumes an unfinished board, including a seeded random puzzle, or highlights the **Daily Puzzle**. The daily board is the same for everyone, changes at midnight UTC, and saves separately from the campaign.
+
 Play in your browser. No sign-in required. On iPhone, open in Safari; to install, tap Share → Add to Home Screen.
 
 On desktop, the board sits to the left of Undo, Hint and illustrated Quick rules. On mobile, these controls and How to play sit below the board. Use the phase button to change levels and the ⋯ menu for random puzzles and assisted play. The circular arrow next to Undo and Hint restarts the current puzzle.

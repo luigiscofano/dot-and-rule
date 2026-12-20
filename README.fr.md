@@ -2,6 +2,8 @@
 
 Si l’ancien menu s’affiche encore, [ouvrez l’édition actuelle](https://luigiscofano.github.io/dot-and-rule/jogar/) dans le même navigateur. Ne supprimez pas les données du site : elles contiennent votre progression.
 
+Le menu reprend une grille en cours, y compris une grille aléatoire à graine, ou met en avant le **Défi du jour**. Le défi est le même pour tout le monde, change à minuit UTC et est enregistré séparément de la campagne.
+
 Jouez dans le navigateur, sans compte. Sur iPhone, ouvrez Safari ; pour installer, touchez Partager → Sur l’écran d’accueil.
 
 Sur ordinateur, le plateau est à gauche d’Annuler, d’Indice et des Règles rapides illustrées. Sur mobile, ces commandes et Comment jouer se trouvent sous le plateau. Ouvrez le sélecteur pour changer de niveau et ⋯ pour générer une grille, ou changer le mode assisté. La flèche circulaire à côté d’Annuler et d’Indice recommence la partie en cours.

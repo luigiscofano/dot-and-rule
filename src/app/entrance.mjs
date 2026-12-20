@@ -5,6 +5,10 @@ import {paintOpeningInk} from './opening-ink.mjs';
 const shellLabels = {
   heading:['Choose a game','Escolha um jogo','Elige un juego','Choisissez un jeu'],
   'menu-overline':['Pencil-and-paper puzzles','Passatempos de lápis e papel','Pasatiempos de lápiz y papel','Jeux de logique sur papier'],
+  'menu-resume':['Continue','Continuar','Continuar','Reprendre'],
+  'menu-daily':['Daily Puzzle','Desafio do dia','Reto del día','Défi du jour'],
+  'menu-daily-done':['Solved','Concluído','Resuelto','Résolu'],
+  'menu-catalog':['Back to menu','Voltar ao menu','Volver al menú','Retour au menu'],
   'menu-settings':['Settings','Configurações','Configuración','Paramètres'],
   'menu-compact':['Compact grid','Grade compacta','Cuadrícula compacta','Grille compacte'],
   'menu-compact-help':['Show more games per row.','Mostra mais jogos por linha.','Muestra más juegos por fila.','Affiche plus de jeux par ligne.'],
@@ -32,7 +36,26 @@ export function catalogNumbers(groups, games) {
   return new Map(ordered.map(({id},index)=>[id,String(index+1).padStart(2,'0')]));
 }
 
-export function gameMenu({groups, games, numbers, t, action, completed, compact=false, language=0}) {
+function featuredPuzzle({resume,daily,t,action}) {
+  if(!daily) return '';
+  const puzzle=resume??daily;
+  const label=resume?t('menu-resume'):t('menu-daily');
+  const detail=resume?.detail??(daily.done?t('menu-daily-done'):'');
+  const subtitle=detail?`<small>${detail}</small>`:'';
+  const dailyShortcut=resume&&resume.key!==daily.key
+    ? action('open-daily',`${t('menu-daily')}<span aria-hidden="true"> ↗</span>`,{className:'catalog-daily-link'})
+    : '';
+  return `<div class="catalog-feature">
+    ${action(resume?'resume-puzzle':'open-daily',
+      `<span class="catalog-feature-icon">${catalogIcon(puzzle.id)}</span>
+      <span class="catalog-feature-copy"><span>${label}</span><strong>${puzzle.title}</strong>${subtitle}</span>
+      <span class="catalog-feature-arrow" aria-hidden="true">→</span>`,
+      {className:'catalog-feature-main'})}
+    ${dailyShortcut}
+  </div>`;
+}
+
+export function gameMenu({groups, games, numbers, t, action, completed, compact=false, language=0, resume, daily}) {
   const sections=groups.map(group=>{
     const entries=games.filter(game=>game.group===group).map(game=>{
       const count=completed(game.id);
@@ -49,8 +72,9 @@ export function gameMenu({groups, games, numbers, t, action, completed, compact=
     return `<section class="guide-shelf"><h2>${t(group)}</h2><div class="guide-entries">${entries}</div></section>`;
   }).join('');
   return `<main class="home-menu">
-    <div class="catalog-intro"><p class="catalog-overline">${t('menu-overline')}</p>
+    <div class="catalog-intro"><div class="catalog-title-block"><p class="catalog-overline">${t('menu-overline')}</p>
       <h1 tabindex="-1">${t('heading')}<span aria-hidden="true">.</span></h1></div>
+      ${featuredPuzzle({resume,daily,t,action})}</div>
     <div class="catalog${compact?' catalog--compact':''}">${sections}</div>
     <section class="project-about" aria-labelledby="project-about-title">
       <h2 id="project-about-title">${t('about-project')}</h2>

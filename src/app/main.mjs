@@ -20,6 +20,7 @@ import {quickRules} from './quick-rules.mjs';
 import {canPrintPhase,printPhase,printPhaseLabel} from './print-phase.mjs';
 import {boardKeydown,focusAfterAction} from './keyboard.mjs';
 import {catalogNumbers,entranceCopy,gameFromHash,gameMenu,showOpening,themeIcon,wordmark} from './entrance.mjs';
+import {dailyFromKey,dailyPuzzle,rememberSession,resumeCandidateKeys} from './daily-menu.mjs';
 
 const storage = { getItem: k => window.localStorage.getItem(k), setItem: (k,v) => window.localStorage.setItem(k,v) };
 const save = readSave(storage);
@@ -47,7 +48,7 @@ const groups = ['position','lines','patterns'];
 const numbers = catalogNumbers(groups,games);
 let menu = true, randomOpen = false, randomDifficulty = difficulties[0], message = null;
 const wideGame=matchMedia('(min-width: 920px)');
-let loadedKey, level, generation, rejectedCycle, victoryFrame, openPanel, restartDialog, menuSettings;
+let loadedKey, level, generation, rejectedCycle, victoryFrame, openPanel, restartDialog, menuSettings, menuFeature;
 function clearPendingMove(){rejectedCycle=null;}
 const id = () => save.active.split(':')[0];
 function gameState() {
@@ -236,6 +237,25 @@ function renderHint(s){
     ? `aria-disabled="true" style="--hint-duration:${hintCooldown}ms;--hint-elapsed:${remaining-hintCooldown}ms"`:'';
   return action('hint',hintIcon+t('hint'),{attrs});
 }
+function buildMenuFeature() {
+  const daily=dailyPuzzle();
+  const feature={daily:{...daily,title:gameFor(daily.id).title,done:Boolean(save.completed[daily.key])}};
+  for(const key of resumeCandidateKeys(save)){
+    const [gameId,value,seed]=key.split(':');
+    const game=gameFor(gameId);
+    if(!game) continue;
+    const dailyRound=dailyFromKey(key);
+    try {
+      const board=key===loadedKey?level:getLevel(key);
+      if(won(gameId,board,save.sessions[key])) continue;
+    } catch {continue;}
+    const detail=dailyRound?t('menu-daily'):seed===undefined?`${t('level')} ${value}`:t(value);
+    feature.resume={key,id:gameId,title:game.title,detail};
+    break;
+  }
+  return feature;
+}
+
 function render() {
   document.documentElement.lang = save.lang;
   document.querySelector("#copyright-link").textContent=t("copyright");
@@ -254,14 +274,17 @@ function render() {
     victoryFrame=null;
     liveStatus.textContent='';
     const stored=writeSave(storage,save);
-    root.innerHTML=mast+gameMenu({groups,games,numbers,t,action,compact:save.compact,language,
+    menuFeature=buildMenuFeature();
+    root.innerHTML=mast+gameMenu({groups,games,numbers,t,action,compact:save.compact,language,...menuFeature,
       completed:id=>Array.from({length:10},(_,i)=>save.completed[campaignKey(id,i+1)]).filter(Boolean).length})+
       (!stored?`<p role="status">${t('saveError')}</p>`:'');
     return;
   }
   const s = gameState(), game = gameFor(id()), done = won(id(),level,s);
   const [,value,seed] = save.active.split(':');
-  const random = seed !== undefined;
+  const daily = value==='daily';
+  const random = seed !== undefined && !daily;
+  if(!done&&s.undo.length) rememberSession(save,save.active);
   // Comemore a transição real, não uma recarga ou a leitura de uma fase já concluída.
   const celebrate=done&&victoryFrame?.key===save.active&&!victoryFrame.done;
   victoryFrame={key:save.active,done};
@@ -282,14 +305,14 @@ function render() {
   const settingsButton=action('options','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>',{
     label:t('game-options'),className:'game-options-toggle',attrs:`aria-expanded="${openPanel==='options'}" aria-controls="game-options"`,
   });
-  const phaseLabel=random?`${t(value)} · ${t('seed')} ${seed}`:t('level')+' '+value;
+  const phaseLabel=daily?t('menu-daily'):random?`${t(value)} · ${t('seed')} ${seed}`:t('level')+' '+value;
   const phaseButton=action('levels',`<span class="eyebrow">${phaseLabel}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>`,{
     className:'phase-toggle',attrs:`aria-expanded="${openPanel==='levels'}" aria-controls="campaign-choices"`,
   });
   const assist=action('assist',assistIcon+`<span>${t('assisted')}</span>`,{className:'notebook-control',attrs:`aria-pressed="${save.assisted}"`});
   const options=`<div id="game-options" class="game-options modes" ${openPanel!=='options'?'hidden':''}>
     ${action('random',t('random'),{className:'random-toggle',attrs:`aria-expanded="${randomOpen}" aria-controls="random-setup"`})}
-    ${random?action('campaign',t('campaign')):''}
+    ${(random||daily)?action('campaign',t('campaign')):''}
     ${assist}
     ${wideGame.matches?'':settings}
   </div>`;
@@ -312,7 +335,7 @@ function render() {
   const check=`<svg class="victory-mark" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><path d="m8 14 4 4 8-8" pathLength="1"/></svg>`;
   const victory=done?`<section class="victory ${celebrate?'victory-fresh':''}" aria-labelledby="victory-heading">
     <h2 id="victory-heading">${check}${t('levelComplete')}</h2>
-    ${random?action('again',t('randomAgain'),{className:'primary',off:!!generation}):
+    ${daily?action('menu',t('menu-catalog'),{className:'primary'}):random?action('again',t('randomAgain'),{className:'primary',off:!!generation}):
       `<nav class="phase-nav" aria-label="${t('campaign')}">${action('back-level','<span aria-hidden="true">←</span> '+t('previousLevel'),{off:Number(value)<=1})}${action('advance',t('nextLevel')+' <span aria-hidden="true">→</span>',{off:Number(value)>=10,className:'primary'})}</nav>`}
   </section>`:'';
   const controls=`<footer class="play-actions">${action('undo','↶ '+t('undo'),{off:!s.undo.length && s.selected===null})}${done?'':renderHint(s)}${action('restart',restartIcon,{label:t('restart'),className:'restart-control',attrs:`title="${t('restart')}" aria-haspopup="dialog"`})}</footer>`;
@@ -346,6 +369,7 @@ root.addEventListener('click',event=>{
     menuSettings.addEventListener('close',()=>{
       menuSettings=null;
       root.querySelector('[data-action="menu-settings"]')?.setAttribute('aria-expanded','false');
+      refreshDailyMenu();
     },{once:true});
     return;
   }
@@ -355,13 +379,18 @@ root.addEventListener('click',event=>{
     if(event.detail===0) root.querySelector('[data-action="theme"]')?.focus();
     return;
   }
+  if(menu&&(a==='open-daily'||a==='resume-puzzle')){
+    const key=a==='open-daily'?menuFeature?.daily.key:menuFeature?.resume?.key;
+    if(key){go(key);renderScreen(event.detail===0);}
+    return;
+  }
   if(a==='menu'||/^g\d+$/.test(a)){
     cancelGeneration();
     clearPendingMove();
     if(a==='menu'){
       history.pushState(null,'',location.pathname+location.search);
       routeFromLocation();
-    } else if(a.slice(1)===id()) go(save.active);
+    } else if(a.slice(1)===id()&&!dailyFromKey(save.active)) go(save.active);
     else goGame(a.slice(1));
     renderScreen(event.detail===0);
     return;
@@ -466,6 +495,18 @@ window.addEventListener('popstate',()=>{
   routeFromLocation();
   renderScreen(true);
 });
+function refreshDailyMenu(){
+  if(menu&&!menuSettings?.open&&menuFeature?.daily.key!==dailyPuzzle().key) render();
+}
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden) refreshDailyMenu();
+});
+function scheduleDailyRefresh(){
+  const nextUtcDay=new Date();
+  nextUtcDay.setUTCHours(24,0,0,100);
+  setTimeout(()=>{refreshDailyMenu();scheduleDailyRefresh();},nextUtcDay.getTime()-Date.now());
+}
 routeFromLocation();
 renderScreen();
 if(menu)showOpening(root);
+scheduleDailyRefresh();
