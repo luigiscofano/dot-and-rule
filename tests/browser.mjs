@@ -153,7 +153,7 @@ async function checkContextualHints(){
       assert.match(await notice.textContent(),/Continue from here:/);
       assert.notEqual(await next.getAttribute('data-action'),first);
       const l=getLevel('01:1'),proof=completeBoard('01',l,newSession(l).board);
-      const bad=Array.from({length:l.w*l.h},(_,i)=>i).find(i=>!l.g.includes(i)&&!proof.solution.dots.includes(i));
+      const bad=Array.from({length:l.w**2},(_,i)=>i).find(i=>!l.g.includes(i)&&!proof.solution.dots.includes(i));
       await act(page.locator('.field [data-action="c'+bad+'"]'));
       await press('hint');
       assert.match(await notice.textContent(),/impossible to finish/);
