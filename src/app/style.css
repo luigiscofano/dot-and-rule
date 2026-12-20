@@ -579,15 +579,34 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
 .quick-example-arrow { color:var(--fade); }
 .quick-example .quick-change { outline:1px dashed var(--red); outline-offset:-2px; }
 .quick-example svg .quick-change { outline:0; stroke:var(--red); stroke-dasharray:2 1; }
-.quick-example .node { font-size:clamp(9px,2vw,13px); }
 .quick-example .rot-copies { gap:4px; }
 .quick-example .rot-copies figcaption { font-size:8px; }
 .notice .hint-jump { display:block; min-height:44px; padding-inline:0; color:var(--ink); text-decoration:underline; text-underline-offset:.2em; }
 .quick-steps { margin:0; padding-inline-start:1.2em; }
 .quick-steps li+li { margin-top:3px; }
-.quick-illustration { display:grid; justify-items:center; min-width:0; max-width:100%; margin:8px 0; overflow:hidden; }
-.quick-illustration > :is(.board,.graph,.game-ring,.rot-copies,.backbeat,.print-comparison) { width:min(100%,196px); }
+/* Cada par se ajusta ao cartão, inclusive pistas fora da borda do tabuleiro. */
+.quick-example > :is(.quick-example-before,.quick-example-after) { min-width:0; }
+.quick-illustration {
+  container-type:inline-size; width:min(100%,196px); min-width:0; display:grid;
+  grid-template-columns:minmax(0,1fr); justify-items:center; gap:6px; margin:8px auto;
+}
+.quick-illustration > :is(.board,.graph,.cascade,.rot-copies,.backbeat,.print-comparison) { width:100%; }
 .quick-illustration :is(.tools,.slant-tip) { display:none; }
+.quick-illustration .symbol { width:min(58%,19px); }
+.quick-illustration .symbol.dot { width:min(44%,16px); }
+.quick-illustration .node { min-width:0; width:70%; font-size:clamp(9px,9cqi,13px); }
+.quick-illustration .numeric { font-size:clamp(9px,9cqi,13px); }
+.quick-illustration :is(.vote,.seam-mark) { width:clamp(12px,12cqi,17px); height:auto; aspect-ratio:1; font-size:clamp(8px,8cqi,11px); }
+.quick-illustration .board.slant { width:calc(100% - 20px); margin:10px; }
+.quick-illustration .placement.p-09 { width:calc(100% - 30px); margin:14px 0 0; }
+.quick-illustration .pattern-rim { width:calc(100% - 32px); margin:20px 0 4px; }
+.quick-illustration .track-board { width:calc(100% - 2 * clamp(20px,17cqi,30px)); margin:clamp(20px,17cqi,30px) 0; }
+.quick-illustration .track-switch { width:clamp(14px,13cqi,23px); font-size:clamp(9px,9cqi,14px); }
+.quick-illustration .game-ring { width:calc(100% - 12px); margin:6px 0 0; }
+.quick-illustration .ring-peg { width:clamp(18px,22cqi,36px); min-height:0; aspect-ratio:1; font-size:clamp(10px,10cqi,14px); }
+.quick-illustration .ring-targets { gap:4px; font-size:clamp(10px,10cqi,13px); }
+.quick-illustration .ring-targets span { padding:.2em .5em; }
+.quick-illustration .dot-total { font-size:.9em; overflow-wrap:anywhere; }
 .quick-illustration svg.quick-rhythm { width:170px; max-width:100%; fill:none; stroke:var(--ink); }
 .quick-rhythm rect { stroke:var(--fine); }
 .quick-rhythm rect.given { fill:var(--wash); }
