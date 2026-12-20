@@ -36,7 +36,7 @@ As dez fases por jogo passaram pela calibração automatizada, que não substitu
 
 </details>
 
-Em Misprint, as quatro cópias aparecem alinhadas nas partidas; o tutorial ainda mostra o giro para explicar a técnica. Inflow percorre os canais válidos e volta à ausência de seta.
+Em Misprint, as quatro cópias aparecem alinhadas em uma grade responsiva de até 15 rem nas partidas; o tutorial ainda mostra o giro para explicar a técnica. Inflow percorre os canais válidos e volta à ausência de seta.
 
 Underpass, Cascade, Wave, Slantwise, Tandem e Split Vote avançam por um estado a cada clique, toque, Enter ou Espaço na mesma casa, até voltar ao vazio. Quando disponível, a paleta opcional prepara um único valor para a próxima casa. Em Slantwise, o ciclo é feito na própria casa, sem paleta. No modo assistido, a jogada recusada não entra no tabuleiro nem no histórico; repetir na mesma casa tenta a próxima opção. Em Seams e Perforate, o primeiro toque seleciona uma ponta, o segundo confirma o par e repetir a primeira ponta cancela.
 
