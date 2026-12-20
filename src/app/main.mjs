@@ -44,7 +44,7 @@ panel?.addEventListener('click',event=>{
 });
 const groups = ['position','lines','patterns'];
 const numbers = catalogNumbers(groups,games);
-let menu = true, menuFilter = 'all', randomOpen = false, randomDifficulty = difficulties[0], message = null;
+let menu = true, randomOpen = false, randomDifficulty = difficulties[0], message = null;
 const wideGame=matchMedia('(min-width: 920px)');
 let loadedKey, level, generation, rejectedCycle, victoryFrame, openPanel, restartDialog, menuSettings;
 function clearPendingMove(){rejectedCycle=null;}
@@ -253,7 +253,7 @@ function render() {
     victoryFrame=null;
     liveStatus.textContent='';
     const stored=writeSave(storage,save);
-    root.innerHTML=mast+gameMenu({groups,filter:menuFilter,games,numbers,t,action,compact:save.compact,language,
+    root.innerHTML=mast+gameMenu({groups,games,numbers,t,action,compact:save.compact,language,
       completed:id=>Array.from({length:10},(_,i)=>save.completed[campaignKey(id,i+1)]).filter(Boolean).length})+
       (!stored?`<p role="status">${t('saveError')}</p>`:'');
     return;
@@ -352,19 +352,15 @@ root.addEventListener('click',event=>{
     if(event.detail===0) root.querySelector('[data-action="theme"]')?.focus();
     return;
   }
-  if(a==='menu'||a.startsWith('style-')||/^g\d+$/.test(a)){
+  if(a==='menu'||/^g\d+$/.test(a)){
     cancelGeneration();
     clearPendingMove();
     if(a==='menu'){
       history.pushState(null,'',location.pathname+location.search);
       routeFromLocation();
-    } else if(a.startsWith('style-')) menuFilter=a.slice(6);
-    else if(a.slice(1)===id()) go(save.active);
+    } else if(a.slice(1)===id()) go(save.active);
     else goGame(a.slice(1));
-    if(a.startsWith('style-')){
-      render();
-      if(event.detail===0) root.querySelector('[data-action="'+a+'"]')?.focus();
-    }else renderScreen(event.detail===0);
+    renderScreen(event.detail===0);
     return;
   }
   if(a==='levels'||a==='options'){

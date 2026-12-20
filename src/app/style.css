@@ -334,11 +334,6 @@ footer button { min-height:44px; padding:5px 9px; }
 .catalog-intro h1 span { color:var(--red); }
 .catalog-overline { margin:0; color:var(--fade); font-size:10px; letter-spacing:.17em; text-transform:uppercase; font-weight:700; }
 .catalog-overline::before { content:""; display:inline-block; width:7px; height:7px; border-radius:50%; margin-inline-end:8px; background:var(--red); }
-.catalog-tagline { margin:0; color:var(--fade); font-size:14px; }
-.home-menu .home-selection { margin:0 0 12px; padding:0; }
-.home-menu .style-filter { display:flex; flex-wrap:wrap; gap:6px; }
-.home-menu .style-filter button { min-height:36px; border-radius:6px; color:var(--ink); border:1px solid var(--fine); padding-inline:12px; font-size:13px; font-weight:600; }
-.home-menu .style-filter button[aria-pressed=true] { color:var(--paper); border-color:var(--ink); background:var(--ink); }
 .catalog { display:grid; gap:18px; }
 .guide-shelf { min-width:0; border-top:1px solid var(--fine); padding-top:11px; }
 .guide-shelf h2 {
@@ -404,7 +399,6 @@ footer button { min-height:44px; padding:5px 9px; }
   .guide-entries { grid-template-columns:minmax(0,1fr); }
   .catalog--compact .guide-entries { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
   .catalog-intro { padding:23px 0 15px; }
-  .home-menu .style-filter button { min-height:36px; font-size:12px; padding-inline:8px; }
   .catalog .catalog-guide-card { min-height:72px; padding:7px; gap:7px; border-radius:9px; }
   .catalog .catalog-title { font-size:20px; }
   .catalog--compact .catalog-title { font-size:clamp(15px,4.3vw,18px); }

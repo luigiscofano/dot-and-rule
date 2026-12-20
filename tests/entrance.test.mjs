@@ -8,21 +8,21 @@ test('menu é a rota padrão e só aceita rotas de jogos do catálogo',()=>{
   for(const value of ['', '#play', '#game-00', '#game-31', '#game-01-extra']) assert.equal(gameFromHash(value),null);
   for(const {id} of games) assert.equal(gameFromHash('#game-'+id),id);
 });
-test('catálogo filtra por estilo sem abrir uma partida ou apagar opções',()=>{
+test('o menu exibe todos os jogos por categoria, sem frase ou botões de filtro',()=>{
   const groups=['position','lines','patterns'];
   const numbers=catalogNumbers(groups,games);
-  assert.deepEqual([...numbers.values()],Array.from({length:23},(_,i)=>String(i+1).padStart(2,'0')));
-  for(const filter of ['all',...groups]){
-    const html=gameMenu({groups,filter,games,numbers,t:k=>k,action:(id,label,options)=>`<button id="${id}" ${options.attrs??''}>${label}</button>`,completed:()=>0});
-    assert.equal((html.match(/id="g\d+"/g)??[]).length, games.filter(g=>filter==='all'||g.group===filter).length);
-    assert.equal((html.match(/id="style-/g)??[]).length,4);
-    for(const game of games.filter(g=>filter==='all'||g.group===filter)){
-      assert.ok(html.includes(`id="g${game.id}" data-category="${game.group}" data-catalog-index="${numbers.get(game.id)}"`));
-    }
+  assert.deepEqual([...numbers.values()],Array.from({length:games.length},(_,i)=>String(i+1).padStart(2,'0')));
+  const html=gameMenu({groups,games,numbers,t:k=>k,
+    action:(id,label,options)=>`<button id="${id}" ${options.attrs??''}>${label}</button>`,completed:()=>0});
+  assert.equal((html.match(/id="g\d+"/g)??[]).length,games.length);
+  assert.doesNotMatch(html,/style-filter|id="style-|catalog-tagline|menu-tagline/);
+  for(const group of groups) assert.ok(html.includes(`<h2>${group}</h2>`));
+  for(const game of games){
+    assert.ok(html.includes(`id="g${game.id}" data-category="${game.group}" data-catalog-index="${numbers.get(game.id)}"`));
   }
 });
 test('textos de entrada são completos nos quatro idiomas e a marca é invariável',()=>{
-  for(let lang=0;lang<4;lang++) for(const key of ['styles','all','gameCount','progress','heading']) assert.ok(entranceCopy(key,lang));
+  for(let lang=0;lang<4;lang++) for(const key of ['menu-overline','menu-settings','progress','heading']) assert.ok(entranceCopy(key,lang));
   assert.ok(wordmark().includes('aria-label="Dot and Rule."'));
 });
 
@@ -44,7 +44,7 @@ test('os tabuleiros não exibem a legenda redundante de alternância',()=>{
 test('ambas as vistas exibem nome e progresso sem mudar seus destinos',()=>{
   const groups=['position','lines','patterns'];
   for(const compact of [false,true]){
-    const html=gameMenu({groups,filter:'all',games,numbers:catalogNumbers(groups,games),t:k=>k,compact,
+    const html=gameMenu({groups,games,numbers:catalogNumbers(groups,games),t:k=>k,compact,
       action:(id,label,{label:name})=>`<button id="${id}" aria-label="${name??''}">${label}</button>`,completed:()=>3});
     const cards=[...html.matchAll(/<button id="g(\d+)" aria-label="([^"]+)">([\s\S]+?)<\/button>/g)];
     assert.equal(cards.length,games.length);
@@ -79,7 +79,7 @@ test('progresso anterior de outros jogos continua disponível ao retirar Quarter
 test('a grade compacta usa um símbolo decorativo e texto nos quatro idiomas',()=>{
   const groups=['position','lines','patterns'];
   for(let language=0;language<4;language++){
-    const html=gameMenu({groups,filter:'all',games,numbers:catalogNumbers(groups,games),t:key=>key,
+    const html=gameMenu({groups,games,numbers:catalogNumbers(groups,games),t:key=>key,
       action:(id,label)=>`<button id="${id}">${label}</button>`,completed:()=>0,compact:true,language});
     const icons=[...html.matchAll(/<span class="guide-emblem">(<svg.*?<\/svg>)<\/span>/g)].map(match=>match[1]);
     assert.equal(icons.length,games.length);
