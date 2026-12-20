@@ -278,7 +278,7 @@ async function checkMenuPresentation(){
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
       await cards.first().click();
       await page.locator('.play-layout').waitFor();
-      assert.equal(await gear.count(),0);
+      assert.equal(await gear.count(),1,'As configurações também ficam acessíveis dentro de um jogo');
       assert.equal(await dialog.count(),0);
     } finally { await context.close(); }
   }
