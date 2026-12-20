@@ -15,6 +15,7 @@ import {tutorials} from './tutorial-data.mjs';
 import {tutorialDetail} from './tutorial-detail.mjs';
 import {makeTutorialFrames} from './tutorial-frames.mjs';
 import {openTutorial} from './tutorial-dialog.mjs';
+import {openMenuSettings,settingsIcon} from './menu-settings.mjs';
 import {quickRules} from './quick-rules.mjs';
 import {boardKeydown,focusAfterAction} from './keyboard.mjs';
 import {catalogNumbers,entranceCopy,gameFromHash,gameMenu,showOpening,themeIcon,wordmark} from './entrance.mjs';
@@ -45,7 +46,7 @@ const groups = ['position','lines','patterns'];
 const numbers = catalogNumbers(groups,games);
 let menu = true, menuFilter = 'all', randomOpen = false, randomDifficulty = difficulties[0], message = null;
 const wideGame=matchMedia('(min-width: 920px)');
-let loadedKey, level, generation, rejectedCycle, victoryFrame, openPanel, restartDialog;
+let loadedKey, level, generation, rejectedCycle, victoryFrame, openPanel, restartDialog, menuSettings;
 function clearPendingMove(){rejectedCycle=null;}
 const id = () => save.active.split(':')[0];
 function gameState() {
@@ -189,6 +190,18 @@ function applyMove(game,s,kind,value){
   rejectedCycle=cycle===undefined?null:{key,value:cycle,cell:value};
   if(reason) message=['review',reason];
 }
+const isDark = () => save.theme==='dark'||save.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches;
+function languageOptions(current) {
+  return ['English','Português (Brasil)','Español','Français'].map((name,i)=>
+    `<option value="${languages[i]}"${current===languages[i]?' selected':''}>${name}</option>`).join('');
+}
+function changeMenuPreference(key,value) {
+  if ((key==='lang' && !languages.includes(value)) ||
+      (key==='theme' && !['light','dark'].includes(value)) ||
+      (key==='compact' && typeof value!=='boolean')) return;
+  save[key]=value;
+  render();
+}
 function syncTheme(mode){
   document.documentElement.dataset.theme=mode;
   const themes=document.querySelectorAll('meta[name="theme-color"][data-color-scheme]');
@@ -227,15 +240,20 @@ function render() {
   document.querySelector("#copyright-link").textContent=t("copyright");
   renderInstall();
   syncTheme(save.theme);
-  const picker = `<label class="picker"><span aria-hidden="true">${['EN','PT','ES','FR'][languages.indexOf(save.lang)]} ﹀</span><select aria-label="${t('language')}" id="language">${['English','Português (Brasil)','Español','Français'].map((x,i)=>`<option value="${languages[i]}"${save.lang === languages[i] ? ' selected' : ''}>${x}</option>`).join('')}</select></label>`;
-  const settings=`<div class="utilities">${picker}${action('theme',themeIcon('sun')+themeIcon('moon'),{label:t('theme'),className:'theme-toggle'})}</div>`;
-  const mast=menu||wideGame.matches?`<header>${wordmark()}${settings}</header>`:'';
+  const language=languages.indexOf(save.lang);
+  const picker = `<label class="picker"><span aria-hidden="true">${['EN','PT','ES','FR'][language]} ﹀</span><select aria-label="${t('language')}" id="language">${languageOptions(save.lang)}</select></label>`;
+  const gear=menu?action('menu-settings',settingsIcon,{
+    label:t('menu-settings'),className:'menu-settings-toggle',attrs:`aria-haspopup="dialog" aria-expanded="${menuSettings?.open??false}"`,
+  }):'';
+  const settings=`<div class="utilities">${picker}${gear}${action('theme',themeIcon('sun')+themeIcon('moon'),{label:t('theme'),className:'theme-toggle'})}</div>`;
+  const mast=menu||wideGame.matches?`<header${menu?' class="menu-mast"':''}>${wordmark()}${settings}</header>`:'';
+
 
   if(menu){
     victoryFrame=null;
     liveStatus.textContent='';
     const stored=writeSave(storage,save);
-    root.innerHTML=mast+gameMenu({groups,filter:menuFilter,games,numbers,t,action,
+    root.innerHTML=mast+gameMenu({groups,filter:menuFilter,games,numbers,t,action,compact:save.compact,language,
       completed:id=>Array.from({length:10},(_,i)=>save.completed[campaignKey(id,i+1)]).filter(Boolean).length})+
       (!stored?`<p role="status">${t('saveError')}</p>`:'');
     return;
@@ -316,9 +334,20 @@ root.addEventListener('click',event=>{
   }
   const a=pressed.dataset.action;
   if(a==='hint'&&(menu||hintRemaining(gameState())>0))return;
+  if(a==='menu-settings'&&menu){
+    menuSettings=openMenuSettings({
+      t,getOptions:languageOptions,getState:()=>save,isDark,onChange:changeMenuPreference,
+      opener:()=>root.querySelector('[data-action="menu-settings"]'),
+    });
+    pressed.setAttribute('aria-expanded','true');
+    menuSettings.addEventListener('close',()=>{
+      menuSettings=null;
+      root.querySelector('[data-action="menu-settings"]')?.setAttribute('aria-expanded','false');
+    },{once:true});
+    return;
+  }
   if(a==='theme'){
-    const dark=save.theme==='auto'?matchMedia('(prefers-color-scheme: dark)').matches:save.theme==='dark';
-    save.theme=dark?'light':'dark';
+    save.theme=isDark()?'light':'dark';
     render();
     if(event.detail===0) root.querySelector('[data-action="theme"]')?.focus();
     return;
@@ -433,6 +462,7 @@ root.addEventListener('change',e=>{
 history.scrollRestoration='manual';
 window.addEventListener('popstate',()=>{
   restartDialog?.close('cancel');
+  menuSettings?.close();
   cancelGeneration();
   routeFromLocation();
   renderScreen(true);

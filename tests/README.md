@@ -15,6 +15,8 @@ O navegador verifica a confirmação de reinício no próprio jogo, com foco ini
 
 O navegador verifica o rodapé de autoria e a seção Sobre nos quatro idiomas, em celular e desktop, sem mostrar Sobre na área de jogo.
 
+O navegador testa a grade compacta em 320, 390 e 1440 px, a vista regular, os filtros, o foco e o fundo do diálogo de configurações, o tema e o idioma sincronizados e a persistência após recarga.
+
 A regressão de navegação abre os 23 jogos por toque, clique e teclado, partindo do catálogo rolado, e verifica o topo e o título visível ao abrir um jogo, retornar ao catálogo e navegar pelo histórico.
 
 - `node --test tests/board-hints.test.mjs`: segue as dicas nas 230 fases oficiais e em amostras aleatórias dos 23 jogos nas quatro dificuldades; verifica correções, traduções, desenhos das peças, escolha de uma dedução local, soluções alternativas e que o histórico não muda.

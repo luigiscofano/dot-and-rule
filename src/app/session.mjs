@@ -68,7 +68,7 @@ export function campaignRevision(k) {
 
 const defaults = () => ({
   version: 1,
-  lang: 'en', theme: 'auto', assisted: false, active: '28:1',
+  lang: 'en', theme: 'auto', compact: true, assisted: false, active: '28:1',
   sessions: {}, completed: {}, lastCampaign: Object.fromEntries(games.map(g=>[g.id,1])),
   lastGroup: {position:'28',lines:'06',patterns:'29'},
 });
@@ -79,6 +79,7 @@ export function readSave(storage) {
     const save = defaults();
     if (languages.includes(raw.lang)) save.lang = raw.lang;
     save.assisted = raw.assisted === true;
+    if (typeof raw.compact === 'boolean') save.compact = raw.compact;
     if (['light', 'dark', 'auto'].includes(raw.theme)) save.theme = raw.theme;
     const validKey = k => {
       const parts=k.split(':'), [id,value,seed]=parts;
