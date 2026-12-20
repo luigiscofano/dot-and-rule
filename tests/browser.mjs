@@ -86,8 +86,48 @@ async function checkOpening(page) {
   await page.close();
 }
 
+async function checkScreenScroll(){
+  for(const [width,height,input] of [[390,480,'touch'],[1440,540,'mouse'],[1440,540,'keyboard']]){
+    const context=await browser.newContext({viewport:{width,height},hasTouch:input==='touch',
+      isMobile:input==='touch'&&browserName!=='firefox',reducedMotion:'reduce',serviceWorkers:'block'});
+    const page=await context.newPage();
+    const activate=button=>input==='touch'?button.tap():input==='keyboard'?button.press('Enter'):button.click();
+    const atTop=async context=>{
+      // Aguarda também a restauração de rolagem do próprio histórico.
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+      assert.equal(await page.evaluate(()=>window.scrollY),0,context);
+      const title=await page.locator('h1').boundingBox();
+      assert.ok(title&&title.y>=0&&title.y+title.height<=height,context+' · título visível');
+    };
+    try{
+      await page.goto(appUrl);
+      const cards=await page.locator('.catalog button').evaluateAll(buttons=>buttons.map(button=>button.dataset.action));
+      assert.equal(cards.length,23);
+      await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+      assert.ok(await page.evaluate(()=>window.scrollY)>0,'Catálogo precisa ter rolagem no teste');
+      for(const action of cards.toReversed()){
+        await activate(page.locator('[data-action="'+action+'"]'));
+        await atTop(input+' · abertura '+action);
+        if(input==='keyboard') assert.equal(await page.evaluate(()=>document.activeElement.tagName),'H1');
+        await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+        // Aciona Menu sem o Playwright rolar o botão para a tela antes do clique.
+        await page.locator('[data-action="menu"]').evaluate(button=>button.click());
+        await atTop(input+' · retorno ao catálogo');
+      }
+      await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+      await page.goBack();
+      await page.locator('.play-layout').waitFor();
+      await atTop(input+' · histórico abre o jogo');
+      await page.goForward();
+      await page.locator('.catalog').waitFor();
+      await atTop(input+' · histórico volta ao catálogo');
+    }finally{await context.close();}
+  }
+}
+
 try {
   await checkStartupPaper();
+  await checkScreenScroll();
   if(browserName==='chromium') {
     for(const [width,height] of [[390,844],[1440,900]]) {
       await checkOpening(await browser.newPage({viewport:{width,height}}));
@@ -340,11 +380,13 @@ try {
     await page.locator('#difficulty').selectOption('hard');
     await press('generate');
     await el('campaign').waitFor({state:'attached'});
+    assert.equal(await page.evaluate(()=>scrollY),0,'A fase aleatória abre no topo');
     assert.match(await page.locator('.eyebrow').textContent(),/^Difficile · Graine \d+$/);
     const seedLabel=await page.locator('.eyebrow').textContent();
     await page.reload();
     assert.equal(await page.locator('.eyebrow').textContent(),seedLabel);
     await press('campaign');
+    assert.equal(await page.evaluate(()=>scrollY),0,'A campanha reabre no topo');
     assert.equal(await page.locator('[data-action^=tab-]').count(),0);
     await press('menu');
     await press('g29');
@@ -367,6 +409,7 @@ try {
     assert.match(await el('c0').getAttribute('aria-label'),/vers la droite/);
     for(const a of ['l10','menu','g28','l10','menu','g29','l10','menu']) {
       await press(a);
+      assert.equal(await page.evaluate(()=>scrollY),0,'A tela de destino abre no topo');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Horizontal overflow at ${width} on ${a}`);
     }
     await press('g01');
