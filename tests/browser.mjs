@@ -167,7 +167,7 @@ try {
     await press('l1');
     await press('menu');
     if(width===390 || width===1440) {
-      const activeGames=await page.locator('.catalog button').evaluateAll(cards=>cards.map(card=>card.id));
+      const activeGames=await page.locator('.catalog button').evaluateAll(cards=>cards.map(card=>card.dataset.action));
       for(const cardId of activeGames) {
         await press(cardId);
         assert.match(await page.locator('.eyebrow').textContent(),/^Level [1-9][0-9]*$/,cardId);
