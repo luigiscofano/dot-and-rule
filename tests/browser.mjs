@@ -100,8 +100,11 @@ async function checkButtonMotion(){
     await desktopTheme.press('Tab'); // Também dispensa a abertura antes de testar o hover.
     await desktopTheme.hover();
     const shadow=()=>desktopTheme.evaluate(el=>getComputedStyle(el).boxShadow);
-    await desktop.waitForFunction(()=>getComputedStyle(document.querySelector('[data-action="theme"]')).boxShadow!=='none');
-    assert.notEqual(await shadow(),'none');
+    // Alguns navegadores sem janela não anunciam um mouse nas media queries.
+    if(await desktop.evaluate(()=>matchMedia('(hover:hover) and (pointer:fine)').matches)){
+      await desktop.waitForFunction(()=>getComputedStyle(document.querySelector('[data-action="theme"]')).boxShadow!=='none');
+      assert.notEqual(await shadow(),'none');
+    } else assert.equal(await shadow(),'none');
 
     const mobile=await touch.newPage();
     await mobile.goto(appUrl);
