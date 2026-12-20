@@ -6,6 +6,8 @@ Jouez dans le navigateur, sans compte. Sur iPhone, ouvrez Safari ; pour installe
 
 Sur ordinateur, le plateau est à gauche d’Annuler, d’Indice et des Règles rapides illustrées. Sur mobile, ces commandes et Comment jouer se trouvent sous le plateau. Ouvrez le sélecteur pour changer de niveau et ⋯ pour générer une grille, ou changer le mode assisté. La flèche circulaire à côté d’Annuler et d’Indice recommence la partie en cours.
 
+Dans Slantwise, Sight Line et Tandem, **Imprimer le niveau** ouvre une fiche en noir et blanc avec les indices et la solution sur une page séparée. Utilisez la boîte de dialogue d’impression du navigateur pour imprimer ou enregistrer un PDF.
+
 <p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>
 
 [English](README.md) · [Português brasileiro](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md)

@@ -542,6 +542,7 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
 @keyframes hint-cooldown { from { transform:scaleX(1); } to { transform:scaleX(0); } }
 .play-actions button:disabled { opacity:.62; }
 .play-sidebar .notice { grid-area:auto; }
+.play-sidebar .print-phase-control { justify-self:start; min-height:44px; padding:0 9px; font-size:.875rem; color:var(--fade); }
 .play-sidebar > .game-help { min-height:44px; justify-self:center; }
 .play-help-slot { grid-area:help; display:flex; justify-content:end; align-items:start; }
 .play-help-slot .game-help { min-height:44px; }
