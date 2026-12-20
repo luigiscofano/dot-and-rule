@@ -4,7 +4,7 @@ Se ainda aparecer um menu antigo, [abra a edição atual](https://luigiscofano.g
 
 Jogue no navegador, sem precisar entrar em uma conta. No iPhone, abra no Safari; para instalar, toque em Compartilhar → Adicionar à Tela de Início.
 
-No computador, o tabuleiro fica à esquerda de Desfazer, Dica e Regras rápidas ilustradas. No celular, esses controles e Como jogar ficam abaixo do tabuleiro. Toque no seletor de fases para trocar de nível e abra ⋯ para gerar uma fase aleatória, controlar o modo assistido, refazer ou reiniciar.
+No computador, o tabuleiro fica à esquerda de Desfazer, Dica e Regras rápidas ilustradas. No celular, esses controles e Como jogar ficam abaixo do tabuleiro. Toque no seletor de fases para trocar de nível e abra ⋯ para gerar uma fase aleatória, ou controlar o modo assistido. A seta circular ao lado de Desfazer e Dica reinicia a partida atual.
 
 <p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>
 
@@ -44,7 +44,7 @@ Inglês é o padrão; também há português brasileiro, espanhol e francês. A 
 
 O app abre no menu, não em um tabuleiro. Escolha um estilo ou veja todos os jogos, depois selecione um título. O botão Menu volta ao catálogo sem perder o progresso. A abertura respeita a preferência por movimento reduzido. A marca completa fica visível por um instante antes de dar lugar ao menu. Os números aparecem só nos cartões do catálogo, sem mudar ao filtrar nem alterar os links. Dentro de cada jogo, o cabeçalho mostra a fase ou a dificuldade e a semente da fase aleatória. No cabeçalho, a lua ativa o modo escuro e o sol ativa o claro, com ícones de traço monocromático. Os cartões dos jogos mostram índice, título e progresso sem ilustrações. A aba “Sua vez” não aparece; selecione Dica para abrir o quadro de raciocínio.
 
-O modo livre é o padrão. Ative Modo assistido dentro de qualquer jogo para bloquear uma jogada que torna o tabuleiro impossível de resolver, sem revelar a solução. Se a verificação não for conclusiva, o jogo informa isso. Dica, Desfazer e Refazer continuam separados.
+O modo livre é o padrão. Ative Modo assistido dentro de qualquer jogo para bloquear uma jogada que torna o tabuleiro impossível de resolver, sem revelar a solução. Se a verificação não for conclusiva, o jogo informa isso. Dica, Desfazer e Reiniciar são controles separados.
 
 Os controles compactos Como jogar e Modo assistido usam ícones desenhados e têm 32 px de altura visual, com área de toque de 44 px. O aviso Sua vez fica em um quadro separado do tabuleiro.
 

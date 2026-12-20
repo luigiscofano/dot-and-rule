@@ -165,11 +165,19 @@ try {
     assert.equal(await counts.first().textContent(),'1/3');
     await press('undo');
     assert.equal(await counts.first().textContent(),'2/3');
-    await press('redo');
+    await beatCell.click();
     assert.equal(await counts.first().textContent(),'1/3');
     await page.reload();
     await beatCell.locator('.exclusion-mark').waitFor();
     assert.equal(await counts.first().textContent(),'1/3');
+    page.once('dialog',d=>d.dismiss());
+    await press('restart');
+    assert.equal(await beatCell.locator('.exclusion-mark').count(),1);
+    page.once('dialog',d=>d.accept());
+    await press('restart');
+    assert.equal(await beatCell.locator('.symbol,.exclusion-mark').count(),0);
+    await beatCell.click();
+    await beatCell.click();
     await beatCell.click();
     assert.equal(await beatCell.locator('.symbol,.exclusion-mark').count(),0);
     await press('l10');
@@ -270,6 +278,13 @@ try {
         await press(cardId);
         assert.match(await page.locator('.eyebrow').textContent(),/^Level [1-9][0-9]*$/,cardId);
         assert.equal(await page.locator('.notice').count(),0,cardId);
+        assert.equal(await page.locator('.field .tools').count(),0,cardId);
+        assert.equal(await page.locator('[data-action="redo"], #game-options [data-action="restart"]').count(),0,cardId);
+        const restart=page.locator('.play-actions [data-action="restart"]');
+        assert.ok(await restart.isVisible(),cardId);
+        assert.equal(await restart.getAttribute('aria-label'),'Restart',cardId);
+        const restartBox=await restart.boundingBox();
+        assert.ok(restartBox.width>=44&&restartBox.height>=44,cardId);
         const card=page.locator('.quick-rules[data-rules-for="'+cardId.slice(1)+'"]');
         assert.equal(await card.count(),1,cardId);
         assert.equal(await card.locator('button,[data-action]').count(),0,cardId);
@@ -304,7 +319,7 @@ try {
     assert.ok(menuBox.x+menuBox.width<=headingBox.x+1,'Menu à esquerda do título');
     assert.ok(menuBox.height>=44&&menuBox.width>=44,'Alvo de toque do Menu');
     const start=await page.locator('.cell:not([disabled])').first().getAttribute('data-action');
-    await press('tool-cross');
+    await press(start);
     await press(start);
     await press('theme');
     const selectedTheme=await page.locator('html').getAttribute('data-theme');
@@ -348,7 +363,7 @@ try {
     assert.match(await el('c0').getAttribute('aria-label'),/vers la droite/);
     await press('undo');
     assert.match(await el('c0').getAttribute('aria-label'),/sans flèche/);
-    await press('redo');
+    await press('c0');
     assert.match(await el('c0').getAttribute('aria-label'),/vers la droite/);
     for(const a of ['l10','menu','g28','l10','menu','g29','l10','menu']) {
       await press(a);
@@ -414,7 +429,7 @@ try {
         assert.equal(await open.locator('.exclusion-mark').count(),1);
         await press('undo');
         assert.equal(await open.locator('.symbol.dot').count(),1);
-        await press('redo');
+        await press('c0');
         assert.equal(await open.locator('.exclusion-mark').count(),1);
         await press('c0');
         assert.equal(await open.locator('.exclusion-mark').count(),0);
@@ -454,7 +469,7 @@ try {
       await el('advance').waitFor({state:'visible'});
       await press('undo');
       assert.equal(await el('advance').count(),0);
-      await press('redo');
+      await press(moves.at(-1));
       await el('advance').waitFor({state:'visible'});
       await press('l10');
       for(const lang of ['en','pt-BR','es','fr']){

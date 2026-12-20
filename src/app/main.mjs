@@ -3,11 +3,10 @@ import {
   games, gameFor, campaignKey, campaignRevision, readSave, recordCompletion, writeSave, getLevel, newSession,
   undo, hint, won, languages, difficulties,
 } from './session.mjs';
-import { checkInflow } from '../logic/inflow.mjs';
 import { renderBoard } from './boards.mjs';
 import { copy } from './strings.mjs';
-import { playMove, redoMove } from './assist.mjs';
-import { shortcutMark, usesCellCycle } from './cell-cycles.mjs';
+import { playMove } from './assist.mjs';
+import { usesCellCycle } from './cell-cycles.mjs';
 import { assistCopy } from './assist-copy.mjs';
 import {technique,tutorialCopy} from './tutorial-copy.mjs';
 import {tutorials} from './tutorial-data.mjs';
@@ -43,8 +42,8 @@ const groups = ['position','lines','patterns'];
 const numbers = catalogNumbers(groups,games);
 let menu = true, menuFilter = 'all', randomOpen = false, randomDifficulty = difficulties[0], message = null;
 const wideGame=matchMedia('(min-width: 920px)');
-let loadedKey, level, generation, rejectedCycle, armedShape, victoryFrame, openPanel;
-function clearPendingMove(){rejectedCycle=null;armedShape=undefined;}
+let loadedKey, level, generation, rejectedCycle, victoryFrame, openPanel;
+function clearPendingMove(){rejectedCycle=null;}
 const id = () => save.active.split(':')[0];
 function gameState() {
   if (loadedKey !== save.active) {
@@ -56,8 +55,9 @@ function gameState() {
     loadedKey = save.active;
   }
   const session=save.sessions[loadedKey] ??= {...newSession(level),campaignRevision:campaignRevision(loadedKey)};
-  // Só havia seleção persistida quando a paleta exigia uma casa armada.
-  if(usesCellCycle(id())) session.selected=null;
+  // Salvos antigos podem ter a paleta de Inflow em modo de ligação ou apagamento.
+  if(id()==='06') session.tool='place';
+  if(id()==='06'||usesCellCycle(id())) session.selected=null;
   // A partida mostra os giros originais; palpites e notas salvos usam coordenadas canônicas.
   if(id()==='10') session.aligned=false;
   return session;
@@ -68,6 +68,7 @@ const action = (id, label, opts = {}) =>
 const bookIcon = '<svg class="book-icon" viewBox="0 0 16 14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.1C5.9 1.4 3.1.8.9 1.9v9.7c2.3-1.2 4.6-.5 7.1 1.1 2.5-1.6 4.8-2.3 7.1-1.1V1.9C12.9.8 10.1 1.4 8 3.1v9.6"/></svg>';
 const assistIcon = '<svg class="assist-icon" viewBox="0 0 23 14" aria-hidden="true" focusable="false"><rect x=".5" y=".5" width="22" height="13" rx="6.5"/><circle cx="7" cy="7" r="3.5"/></svg>';
 const hintIcon = '<svg class="hint-icon" viewBox="0 0 16 14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 10.5V9.3L4.8 7.8a4.1 4.1 0 1 1 6.4 0L9.8 9.3v1.2H6.2Zm.3 2h3M8 5v2m-1-1h2"/></svg>';
+const restartIcon = '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a6.3 6.3 0 1 1 .6 5.7M4 4v4h4"/></svg>';
 const go = k => {
   const game=gameFor(k.split(':')[0]);
   save.lastGroup[game.group]=game.id;
@@ -131,11 +132,11 @@ function newRandom(difficulty,keyboard){
     worker.postMessage({id:game,difficulty,seed});
   }catch{ runLocally(); }
 }
-function applyMove(game,s,kind,value,mark){
+function applyMove(game,s,kind,value){
   const key=[save.active,kind,value,s.tool].join('/');
   const priorCycle=rejectedCycle?.key===key?rejectedCycle.value:undefined;
   const before=s.board;
-  const {reason,cycle}=playMove(game,level,s,kind,value,{assisted:save.assisted,priorCycle,mark});
+  const {reason,cycle}=playMove(game,level,s,kind,value,{assisted:save.assisted,priorCycle});
   // Uma jogada bloqueada também deu informação; desligar o modo não apaga esse auxílio.
   if(save.assisted&&(s.board!==before||reason)) s.assistanceUsed=true;
   rejectedCycle=cycle===undefined?null:{key,value:cycle,cell:value};
@@ -199,8 +200,6 @@ function render() {
     ${action('random',t('random'),{className:'random-toggle',attrs:`aria-expanded="${randomOpen}" aria-controls="random-setup"`})}
     ${random?action('campaign',t('campaign')):''}
     ${assist}
-    ${action('redo','↷ '+t('redo'),{off:!s.redo.length})}
-    ${action('restart',t('restart'))}
     ${wideGame.matches?'':settings}
   </div>`;
   const intro=`<div class="intro">
@@ -219,9 +218,9 @@ function render() {
     ${random?action('again',t('randomAgain'),{className:'primary',off:!!generation}):
       `<nav class="phase-nav" aria-label="${t('campaign')}">${action('back-level','<span aria-hidden="true">←</span> '+t('previousLevel'),{off:Number(value)<=1})}${action('advance',t('nextLevel')+' <span aria-hidden="true">→</span>',{off:Number(value)>=10,className:'primary'})}</nav>`}
   </section>`:'';
-  const controls=`<footer class="play-actions">${action('undo','↶ '+t('undo'),{off:!s.undo.length && s.selected===null})}${done?'':action('hint',hintIcon+t('hint'))}</footer>`;
+  const controls=`<footer class="play-actions">${action('undo','↶ '+t('undo'),{off:!s.undo.length && s.selected===null})}${done?'':action('hint',hintIcon+t('hint'))}${action('restart',restartIcon,{label:t('restart'),className:'restart-control',attrs:`title="${t('restart')}"`})}</footer>`;
   const sidebar=`<div class="play-sidebar">${controls}${note}${wideGame.matches?'':help}${quickRules(game.id,save.lang,t)}</div>`;
-  root.innerHTML=mast+`<main class="play-layout layout${notice?' has-notice':''}">${intro}${wideGame.matches?`<div class="play-help-slot">${help}</div>`:''}<div class="field" role="group" aria-label="${game.title}">${renderBoard(id(),level,{...s,unassisted:!save.assisted,armedShape},t,done)}${victory}</div>${sidebar}${!stored?`<p class="play-save-error" role="status">${t('saveError')}</p>`:''}</main>`;
+  root.innerHTML=mast+`<main class="play-layout layout${notice?' has-notice':''}">${intro}${wideGame.matches?`<div class="play-help-slot">${help}</div>`:''}<div class="field" role="group" aria-label="${game.title}">${renderBoard(id(),level,{...s,unassisted:!save.assisted},t,done)}${victory}</div>${sidebar}${!stored?`<p class="play-save-error" role="status">${t('saveError')}</p>`:''}</main>`;
   if(celebrate){
     const stamp=root.querySelector('.victory-fresh');
     const bounds=stamp.getBoundingClientRect();
@@ -266,9 +265,8 @@ root.addEventListener('click',event=>{
   const s=gameState(), game=id();
   if(generation&&!['theme','generate','again'].includes(a)){cancelGeneration();if(a==='tutorial')render();}
   if(a==='tutorial'){
-    const wasArmed=armedShape!==undefined || panelBeforeAction!==null;
     clearPendingMove();
-    if(wasArmed) render();
+    if(panelBeforeAction!==null) render();
     const {level:example,steps}=tutorials[game];
     const frames=makeTutorialFrames(game,example,steps);
     const captions=[t('tutorial-start'),...steps.map(({moves},i)=>{
@@ -282,7 +280,7 @@ root.addEventListener('click',event=>{
     return;
   }
   message = null;
-  if(!/^(?:c\d+|rotate-[0-3]|tool-\w[\w-]*)$/.test(a)) clearPendingMove();
+  if(!/^(?:c\d+|rotate-[0-3])$/.test(a)) clearPendingMove();
   if (a==='assist') save.assisted=!save.assisted;
   else if (/^l\d+$/.test(a) || a==='advance' || a==='back-level') {
     const n = /^l/.test(a) ? Number(a.slice(1)) : Number(save.active.split(':')[1])+(a==='advance'?1:-1);
@@ -293,34 +291,13 @@ root.addEventListener('click',event=>{
   else if (a==='campaign') goGame(game);
   else if (a==='generate' || a==='again') newRandom(a==='generate' ? randomDifficulty : save.active.split(':')[1],event.detail===0);
   else if (a==='undo') undo(s);
-  else if (a==='redo') {
-    const before=s.board;
-    const reason=redoMove(game,level,s,save.assisted);
-    if(save.assisted&&(s.board!==before||reason)) s.assistanceUsed=true;
-    if(reason) message=['review',reason];
-  }
   else if (a==='restart') {
     if ((!s.undo.length && s.selected===null) || window.confirm(t('resetAsk'))) save.sessions[save.active]={...newSession(level),campaignRevision:campaignRevision(save.active)};
   } else if (a==='hint') message = ['reasoning',hint(game,level,s)];
   else if (game==='14' && /^rotate-[0-3]$/.test(a)) applyMove(game,s,'cell',Number(a.at(-1)));
   else if (game==='16' && /^fold-(full|left|right)$/.test(a)) s.zoom=a.slice(5);
-  else if (a==='tool-check') {
-    const report = checkInflow(level,s.board.links);
-    if (!report.valid) message=['review',report.reason];
-  } else if (a.startsWith('tool-')) {
-    const selected=a.slice(5);
-    rejectedCycle=null;
-    if (usesCellCycle(game)) {
-      const mark=shortcutMark(game,selected);
-      armedShape=armedShape===mark?undefined:mark;
-    } else { s.selected=null; s.tool=selected; }
-  } else if (/^c\d+$/.test(a)) {
-    const cell=Number(a.slice(1));
-    if(usesCellCycle(game)){
-      const mark=armedShape;
-      armedShape=undefined;
-      applyMove(game,s,mark===undefined?'cycle':'direct',cell,mark);
-    }else applyMove(game,s,'cell',cell);
+  else if (/^c\d+$/.test(a)) {
+    applyMove(game,s,usesCellCycle(game)?'cycle':'cell',Number(a.slice(1)));
   }
   render();
   if (event.detail===0) {

@@ -433,8 +433,10 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
 .play-layout .field > .board.slant { width:min(calc(100% - 30px),630px); }
 .play-layout .field > .placement { width:min(calc(100% - 32px),628px); }
 .play-sidebar { grid-area:sidebar; align-self:start; min-width:0; width:min(100%,530px); margin-inline:auto; display:grid; gap:8px; }
-.play-actions { padding:0; border:0; display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:8px; }
-.play-actions button { display:inline-flex; align-items:center; justify-content:center; gap:6px; border:1px solid var(--structure); border-radius:6px; }
+.play-actions { padding:0; border:0; display:flex; gap:8px; }
+.play-actions button { flex:1; min-width:0; display:inline-flex; align-items:center; justify-content:center; gap:6px; border:1px solid var(--structure); border-radius:6px; }
+.play-actions .restart-control { flex:0 0 44px; min-height:44px; }
+.restart-control svg { width:18px; height:18px; }
 .play-actions button[data-action=hint] { background:var(--wash); }
 .play-actions button:disabled { opacity:.62; }
 .play-sidebar .notice { grid-area:auto; }

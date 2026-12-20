@@ -33,7 +33,7 @@ try{
   assert.match(await a(invalid).getAttribute('class'),/played/);
   await enter('undo');
   assert.doesNotMatch(await a(invalid).getAttribute('class'),/played/);
-  await enter('redo');
+  await enter(invalid);
   assert.match(await a(invalid).getAttribute('class'),/played/);
   await enter('hint');
   assert.match(await page.locator('.notice').textContent(),/Raciocínio/);
