@@ -243,6 +243,30 @@ function renderHint(s){
     ? `aria-disabled="true" style="--hint-duration:${hintCooldown}ms;--hint-elapsed:${remaining-hintCooldown}ms"`:'';
   return action('hint',hintIcon+t('hint'),{attrs});
 }
+function closeGameOptions(){
+  openPanel=null;
+  render();
+  root.querySelector('[data-action="options"]')?.focus({preventScroll:true});
+}
+function showGameOptions(){
+  const dialog=root.querySelector('#game-options');
+  const button=root.querySelector('[data-action="options"]');
+  const anchor=button.getBoundingClientRect();
+  // Flutua sobre o tabuleiro como as configurações do catálogo, sem deslocar a partida.
+  const top=Math.max(12,Math.min(anchor.bottom+8,window.innerHeight-220));
+  dialog.style.setProperty('--options-top',top+'px');
+  dialog.style.setProperty('--options-right',Math.max(12,window.innerWidth-anchor.right)+'px');
+  dialog.addEventListener('cancel',event=>{
+    event.preventDefault();
+    closeGameOptions();
+  });
+  dialog.addEventListener('click',event=>{
+    if(event.target!==dialog)return;
+    const {left,right,top,bottom}=dialog.getBoundingClientRect();
+    if(event.clientX<left||event.clientX>right||event.clientY<top||event.clientY>bottom) closeGameOptions();
+  });
+  dialog.showModal();
+}
 function render() {
   document.documentElement.lang = save.lang;
   document.querySelector("#copyright-link").textContent=t("copyright");
@@ -292,19 +316,20 @@ function render() {
   const randomForm = `<div id="random-setup" class="random" ${randomOpen?'':'hidden'}>${randomOpen?`<label for="difficulty">${t('difficulty')}</label><select id="difficulty">${difficulties.map(d=>`<option value="${d}" ${d===randomDifficulty?'selected':''}>${t(d)}</option>`).join('')}</select>${action('generate',t('generate'),{off:!!generation})}`:''}</div>`;
   const help=action('tutorial',bookIcon+`<span>${t('tutorial')}</span>`,{className:'notebook-control game-help',attrs:'aria-haspopup="dialog"'});
   const settingsButton=action('options','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>',{
-    label:t('game-options'),className:'game-options-toggle',attrs:`aria-expanded="${openPanel==='options'}" aria-controls="game-options"`,
+    label:t('game-options'),className:'game-options-toggle',attrs:`aria-expanded="${openPanel==='options'}" aria-controls="game-options" aria-haspopup="dialog"`,
   });
   const phaseLabel=daily?(round.difficulty?t(round.difficulty):t('menu-daily')):random?`${t(value)} · ${t('seed')} ${seed}`:t('level')+' '+value;
   const phaseButton=action('levels',`<span class="eyebrow">${phaseLabel}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>`,{
     className:'phase-toggle',attrs:`aria-expanded="${openPanel==='levels'}" aria-controls="campaign-choices"`,
   });
   const assist=action('assist',assistIcon+`<span>${t('assisted')}</span>`,{className:'notebook-control',attrs:`aria-pressed="${save.assisted}"`});
-  const options=`<div id="game-options" class="game-options modes" ${openPanel!=='options'?'hidden':''}>
+  const options=`<dialog id="game-options" class="game-options modes" aria-labelledby="game-options-title">
+    <h2 id="game-options-title" class="visually-hidden" tabindex="-1" autofocus>${t('game-options')}</h2>
     ${action('random',t('random'),{className:'random-toggle',attrs:`aria-expanded="${randomOpen}" aria-controls="random-setup"`})}
     ${(random||daily)?action('campaign',t('campaign')):''}
     ${assist}
     ${wideGame.matches?'':settings}
-  </div>`;
+  </dialog>`;
   const dailyComplete=Boolean(save.completed[today.key]);
   const dailyLabel=t('menu-daily');
   const dailyControl=action('daily-game',dailyLabel+(dailyComplete?' <span aria-hidden="true">✓</span>':''),{
@@ -312,8 +337,8 @@ function render() {
     attrs:`aria-pressed="${save.active===today.key}"`,
   });
   const intro=`<div class="intro">
-    <div class="play-heading">${action('menu','<span aria-hidden="true">‹</span> Menu',{className:'play-menu'})}<h1 tabindex="-1">${game.title}</h1></div>
-    <div class="play-phase">${phaseButton}${settingsButton}${levels}${options}${dailyControl}</div>${randomForm}
+    <div class="play-heading">${action('menu','<span aria-hidden="true">‹</span> Menu',{className:'play-menu'})}<h1 tabindex="-1">${game.title}</h1>${settingsButton}</div>
+    <div class="play-phase">${phaseButton}${levels}${dailyControl}</div>${randomForm}
   </div>`;
   const notice = (generation?['randomWorking','randomBandSearch']:message) ?? (done ? ['levelComplete','success'] : null);
   const [kind,detail]=notice??[];
@@ -338,6 +363,8 @@ function render() {
   const paper=canPrintPhase(save.active)?action('print-phase',printPhaseLabel(language),{className:'print-phase-control'}):'';
   const sidebar=`<div class="play-sidebar">${controls}${note}${wideGame.matches?'':help}${quickRules(game.id,save.lang,t)}${paper}</div>`;
   root.innerHTML=mast+`<main class="play-layout layout${notice?' has-notice':''}">${intro}${wideGame.matches?`<div class="play-help-slot">${help}</div>`:''}<div class="field" role="group" aria-label="${game.title}">${renderBoard(id(),level,{...s,unassisted:!save.assisted},t,done)}${victory}</div>${sidebar}${!stored?`<p class="play-save-error" role="status">${t('saveError')}</p>`:''}</main>`;
+  root.insertAdjacentHTML('beforeend',options);
+  if(openPanel==='options')showGameOptions();
   for(const cell of guided?.cells??[]) {
     root.querySelector('.field [data-action="c'+cell+'"]')?.setAttribute('data-board-hint',detail.status==='next'?'next':'review');
   }
@@ -350,7 +377,7 @@ function render() {
 root.addEventListener('click',event=>{
   const pressed = event.target.closest('button[data-action]');
   if (!pressed) {
-    if(openPanel&&!event.target.closest('.play-phase')){openPanel=null;render();}
+    if(openPanel==='levels'&&!event.target.closest('.play-phase')){openPanel=null;render();}
     return;
   }
   const a=pressed.dataset.action;
@@ -398,7 +425,7 @@ root.addEventListener('click',event=>{
   if(a==='levels'||a==='options'){
     openPanel=openPanel===a?null:a;
     render();
-    root.querySelector(`[data-action="${a}"]`)?.focus({preventScroll:true});
+    if(openPanel!=='options')root.querySelector(`[data-action="${a}"]`)?.focus({preventScroll:true});
     return;
   }
   if(a==='daily-game'){

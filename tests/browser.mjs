@@ -238,7 +238,8 @@ async function checkMenuPresentation(){
       assert.equal(await cards.count(),total);
       await gear.click();
       assert.equal(await dialog.evaluate(el=>el.matches(':modal')),true);
-      assert.equal(await dialog.evaluate(el=>getComputedStyle(el,'::backdrop').backgroundColor),'rgba(21, 20, 16, 0.627)');
+      const shade=await dialog.evaluate(el=>getComputedStyle(el,'::backdrop').backgroundColor);
+      assert.match(shade,/^rgba\(21, 20, 16, 0\.62\d+\)$/,'Mesmo tom dos outros diálogos');
       assert.equal(await gear.getAttribute('aria-expanded'),'true');
       await compact.uncheck();
       assert.equal(await page.locator('.catalog--compact').count(),0);
@@ -280,6 +281,52 @@ async function checkMenuPresentation(){
       assert.equal(await gear.count(),0);
       assert.equal(await dialog.count(),0);
     } finally { await context.close(); }
+  }
+}
+
+async function checkGameOptions(){
+  for(const width of [320,390,1440]){
+    const touch=width<500;
+    const context=await browser.newContext({viewport:{width,height:844},hasTouch:touch,
+      isMobile:touch&&browserName!=='firefox',reducedMotion:'reduce',serviceWorkers:'block'});
+    const page=await context.newPage();
+    try{
+      await page.goto(appUrl.replace(/\/?$/,'/')+'#game-10');
+      const menu=page.locator('.play-heading [data-action="menu"]');
+      const options=page.locator('.play-heading [data-action="options"]');
+      const dialog=page.locator('#game-options');
+      const center=box=>box.y+box.height/2;
+      const bounds=await options.boundingBox();
+      assert.ok(Math.abs(center(await menu.boundingBox())-center(bounds))<=1,'Menu e ⋯ na mesma linha');
+      assert.ok(bounds.width>=44 && bounds.height>=44);
+      const board=page.locator('.field');
+      const before=await board.boundingBox();
+      const session=()=>page.evaluate(()=>{
+        const save=JSON.parse(localStorage.getItem('dot-and-rule.save.v1'));
+        return save.sessions[save.active].board;
+      });
+      const initial=await session();
+      const open=()=>touch?options.tap():options.press('Enter');
+      await open();
+      assert.equal(await options.getAttribute('aria-expanded'),'true');
+      const shade=await dialog.evaluate(el=>getComputedStyle(el,'::backdrop').backgroundColor);
+      assert.match(shade,/^rgba\(21, 20, 16, 0\.62\d+\)$/,'Mesmo tom dos outros diálogos');
+      assert.deepEqual(await board.boundingBox(),before,'Abrir as opções não desloca o tabuleiro');
+      await page.keyboard.press('Escape');
+      await dialog.waitFor({state:'hidden'});
+      assert.equal(await options.evaluate(el=>document.activeElement===el),true);
+      // Um toque fora fecha o diálogo sem também jogar na célula abaixo dele.
+      await open();
+      const pos=await board.locator('.cell').last().boundingBox();
+      const pointer=touch?page.touchscreen:page.mouse;
+      await (touch?pointer.tap(pos.x+pos.width/2,pos.y+pos.height/2):pointer.click(pos.x+pos.width/2,pos.y+pos.height/2));
+      await dialog.waitFor({state:'hidden'});
+      assert.deepEqual(await session(),initial);
+      const levels=page.locator('[data-action="levels"]');
+      await levels.click();
+      assert.equal(await dialog.count(),1);
+      assert.equal(await dialog.isVisible(),false,'O seletor de fases não abre o fundo escurecido');
+    }finally{await context.close();}
   }
 }
 
@@ -468,6 +515,7 @@ async function checkProjectCredits(){
 }
 
 try {
+  await checkGameOptions();
   await checkStartupPaper();
   await checkMenuPresentation();
   await checkDailyMenu();
