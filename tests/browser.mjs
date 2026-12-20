@@ -129,17 +129,37 @@ try {
     const backbeat=page.locator('.field .backbeat');
     assert.equal(await backbeat.locator('.backbeat-totals span').count(),7);
     assert.equal(await backbeat.locator('button.cell:disabled').count(),4);
+    const counts=backbeat.locator('.backbeat-row-counts span');
+    const checkCountsAligned=async w=>assert.ok(await backbeat.evaluate((board,columns)=>{
+      const cells=board.querySelectorAll('button.cell');
+      return [...board.querySelectorAll('.backbeat-row-counts span')].every((counter,r)=>{
+        const cell=cells[r*columns+columns-1].getBoundingClientRect();
+        const label=counter.getBoundingClientRect();
+        return label.left>=cell.right && Math.abs(label.top+label.height/2-cell.top-cell.height/2)<=1;
+      });
+    },w),'Cada contador fica à direita e no centro da linha');
+    assert.deepEqual(await counts.allTextContents(),['1/3','0/3','1/3','0/3']);
+    await checkCountsAligned(7);
     const beatCell=backbeat.locator('button.cell:not(:disabled)').first();
     await beatCell.click();
     await beatCell.locator('.symbol.dot').waitFor();
+    assert.equal(await counts.first().textContent(),'2/3');
     await beatCell.click();
     await beatCell.locator('.exclusion-mark').waitFor();
+    assert.equal(await counts.first().textContent(),'1/3');
+    await press('undo');
+    assert.equal(await counts.first().textContent(),'2/3');
+    await press('redo');
+    assert.equal(await counts.first().textContent(),'1/3');
     await page.reload();
     await beatCell.locator('.exclusion-mark').waitFor();
+    assert.equal(await counts.first().textContent(),'1/3');
     await beatCell.click();
     assert.equal(await beatCell.locator('.symbol,.exclusion-mark').count(),0);
     await press('l10');
     assert.equal(await backbeat.locator('.backbeat-totals span').count(),9);
+    assert.equal(await counts.count(),6);
+    await checkCountsAligned(9);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Backbeat cabe na largura disponível');
     await press('menu');
     // O exemplo aprovado foi Misprint, na terceira fase, com as duas variantes de assistência.

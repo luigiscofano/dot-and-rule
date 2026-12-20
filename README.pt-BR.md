@@ -1190,7 +1190,7 @@ Quarter Turn foi retirado do site; o [manual histórico](docs/edition/14-quarter
 
 **Símbolos e pistas:** O ponto é batida, a cruz confirma vazio e o branco indica casa indecisa. As pistas fixas não mudam.
 
-**Controles:** Toque para alternar: batida → × (vazia) → indecisa. As casas fixas não mudam. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+**Controles:** Toque para alternar: batida → × (vazia) → indecisa. As casas fixas não mudam. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele. O contador à direita de cada linha mostra quantas das três batidas foram colocadas, incluindo os pontos fixos.
 
 **Primeira abordagem:** Liste os trios igualmente espaçados que cabem numa linha e compare as colunas que ocupam.
 

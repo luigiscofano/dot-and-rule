@@ -1190,7 +1190,7 @@ Quarter Turn is no longer playable on the site; its [historical manual](docs/edi
 
 **Symbols and clues:** A dot is a beat. A cross confirms empty; a blank cell is undecided. Fixed clues cannot be edited.
 
-**Controls:** Tap to cycle: beat → × (empty) → undecided. Fixed cells cannot change. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+**Controls:** Tap to cycle: beat → × (empty) → undecided. Fixed cells cannot change. On a computer, click or focus a control and press Enter; on touchscreens, tap it. The counter to the right of each row shows beats placed out of three, including fixed dots.
 
 **First approach:** List the equally spaced triples that fit a row, then compare the columns they use.
 

@@ -123,8 +123,10 @@ p { margin:.45em 0; }
 .field { grid-area:field; display:grid; gap:10px; place-items:center; min-width:0; align-self:center; }
 .board,.graph { position:relative; isolation:isolate; width:min(100%,530px); display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); }
 .board { border:1.5px solid var(--ink); }
-.backbeat { width:min(100%,530px); min-width:0; }
-.backbeat .board { width:100%; }
+.backbeat { width:min(100%,530px); min-width:0; display:grid; grid-template-columns:minmax(0,1fr) max-content; column-gap:.4rem; }
+.backbeat .board { width:100%; grid-area:2 / 1; }
+.backbeat-row-counts { grid-area:2 / 2; display:grid; grid-template-rows:repeat(var(--h),minmax(0,1fr)); padding-block:1.5px; text-align:center; font-size:.75rem; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.backbeat-row-counts span { align-self:center; }
 .backbeat-totals { display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); padding-inline:1.5px; text-align:center; font-size:.82rem; font-variant-numeric:tabular-nums; }
 .backbeat-totals span { border-bottom:2px solid transparent; padding:.2rem 0; }
 .backbeat-totals .matching { border-bottom-color:currentColor; }

@@ -1190,7 +1190,7 @@ Quarter Turn ya no se puede jugar en el sitio; su [manual histórico](docs/editi
 
 **Símbolos y pistas:** El punto es un pulso; la cruz confirma un vacío; una casilla en blanco aún está sin decidir. Las pistas no se editan.
 
-**Controles:** Toca para alternar: pulso → × (vacía) → indecisa. Las casillas fijas no cambian. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+**Controles:** Toca para alternar: pulso → × (vacía) → indecisa. Las casillas fijas no cambian. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo. El contador a la derecha de cada fila indica cuántos de los tres pulsos se han colocado, incluidos los puntos fijos.
 
 **Primer enfoque:** Enumera los tríos equidistantes de una fila y compara sus columnas.
 
