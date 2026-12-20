@@ -1,10 +1,11 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {makeTutorialFrames} from '../src/app/tutorial-frames.mjs';
-import {gameFor, getLevel} from '../src/app/session.mjs';
+import {generateRings} from '../src/logic/rings.mjs';
+import {getLevel} from '../src/app/session.mjs';
 
 test('quadros usam sessão independente e preservam o efeito da jogada',()=>{
-  const {level}=gameFor('12').generate(347843,'easy');
+  const {level}=generateRings('12',347843,'easy');
   const campaign=JSON.stringify(getLevel('12:1'));
   const actions=[{moves:[['cell',0]],focus:[0,1,2,level.w/2]},{moves:[['cell',0]]}];
   const frames=makeTutorialFrames('12',level,actions);

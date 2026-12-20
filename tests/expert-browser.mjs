@@ -55,4 +55,4 @@ try {
     await page.close();
   }
 }finally{await browser.close();}
-console.log('Quatro idiomas, retomada e tabuleiros Muito difícil dos 23 jogos em 390×844 e 1440×900.');
+console.log('Quatro idiomas, retomada e tabuleiros Muito difícil dos 21 jogos em 390×844 e 1440×900.');

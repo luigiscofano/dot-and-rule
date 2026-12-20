@@ -16,7 +16,7 @@ Collection éditoriale de logique visuelle, de déduction et de reconnaissance d
 
 [![Tandem · Captures réelles](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-La référence approuvée contient 145 plateaux. L’application relie 23 moteurs à dix plateaux de campagne par jeu et quatre niveaux avec graine (Facile, Moyen, Difficile et Très difficile ; [comment la difficulté est vérifiée](docs/engenharia/dificuldade-muito-dificil.md)). Un plateau jouable peut rester candidat pour la difficulté.
+La référence approuvée contient 145 plateaux. L’application relie 21 moteurs à dix plateaux de campagne par jeu et quatre niveaux avec graine (Facile, Moyen, Difficile et Très difficile ; [comment la difficulté est vérifiée](docs/engenharia/dificuldade-muito-dificil.md)). Un plateau jouable peut rester candidat pour la difficulté.
 
 Les nouvelles parties Très difficile sont comparées au niveau 10 de chaque jeu selon la taille du plateau et la complexité des indices ou des trajets.
 
@@ -468,108 +468,6 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 | Difficile | 7 × 7 | 68 |  |
 
 [Manuel PDF](docs/edition/10-misprint/manual.pdf) · [README](docs/edition/10-misprint/README.md) · [Code](src/logic/rotation-prints.mjs)
-
-</details>
-
-<details>
-<summary>11 · Skip Turn</summary>
-
-**Lignes. Planifiez des pas alternés en gardant les deux étapes en vue.**
-
-**Règles et objectif:** Reliez le cercle vide au point plein en vous arrêtant sur les deux losanges. Alternez des pas d’une et de deux cases, en commençant par un. Tournez de 90° après chaque pas sans réutiliser de point.
-
-**Symboles et indices:** Cercle vide : départ ; point plein : arrivée ; losanges : arrêts obligatoires ; contour : bout du trajet.
-
-**Commandes:** Touchez la case d’arrivée du pas. Un pas de deux cases ne peut ni croiser le trajet précédent ni sauter un losange ou l’arrivée. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
-
-**Première approche:** Vérifiez la case intermédiaire à chaque pas de deux cases. Un pas long ne peut sauter ni un losange ni l’arrivée.
-
-**Erreur courante:** Traverser un losange en deux cases ne compte pas comme arrêt ; ce saut est interdit.
-
-**Stratégie avancée:** Raisonnez à rebours depuis chaque losange avec les deux longueurs et comparez les arrivées qui laissent de la place pour tourner.
-
-**Progression:** Les longs trajets rendent plus difficile la conciliation de l’ordre des losanges et de l’alternance des longueurs.
-
-[![Diagramme indépendant d’entraînement: Skip Turn](docs/edition/11-skip-turn/practice.png)](docs/edition/11-skip-turn/practice.png)
-
-<a href="docs/galeria/jogos/11-desktop-light.webp"><img src="docs/galeria/jogos/11-desktop-light.webp" width="225" alt="Skip Turn · Captures réelles"></a>
-<a href="docs/galeria/jogos/11-mobile-dark.webp"><img src="docs/galeria/jogos/11-mobile-dark.webp" width="225" alt="Skip Turn · Captures réelles"></a>
-
-**Dix positions de campagne**
-
-| # | Taille | pas du trajet | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 3 | Référence |
-| 02 | 4 × 4 | 5 | Plateau avec graine |
-| 03 | 5 × 5 | 8 | Référence |
-| 04 | 5 × 5 | 8 | Plateau avec graine |
-| 05 | 5 × 5 | 8 | Référence |
-| 06 | 6 × 6 | 12 | Plateau avec graine |
-| 07 | 7 × 7 | 15 | Référence |
-| 08 | 7 × 7 | 16 | Plateau avec graine |
-| 09 | 7 × 7 | 19 | Référence |
-| 10 | 8 × 8 | 23 | Plateau avec graine |
-
-**Exemple avec la graine 2026**
-
-| # | Taille | pas du trajet | |
-|---|---|---:|---|
-| Facile | 5 × 5 | 5 |  |
-| Moyen | 6 × 6 | 10 |  |
-| Difficile | 7 × 7 | 12 |  |
-
-[Manuel PDF](docs/edition/11-skip-turn/manual.pdf) · [README](docs/edition/11-skip-turn/README.md) · [Code](src/logic/trails.mjs)
-
-</details>
-
-<details>
-<summary>12 · Pulse Ring</summary>
-
-**Motifs. Déduisez les sources d’impulsions à partir des contraintes d’émission et de réception.**
-
-**Règles et objectif:** Activez quatre positions. Chacune envoie une impulsion aux deux suivantes dans le sens horaire et à l’opposée. Atteignez les cibles.
-
-**Symboles et indices:** Les positions allumées émettent ; les fractions indiquent les impulsions reçues sur la cible. Sans nombre, il n’y a pas de cible imprimée.
-
-**Commandes:** Touchez plusieurs fois : marque → × (note) → vide. Choisissez au plus quatre émetteurs. La fraction indique les impulsions reçues sur le total visé. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
-
-**Première approche:** Une cible à zéro exclut tout interrupteur qui lui enverrait une impulsion. Comptez les impulsions reçues, pas les interrupteurs voisins.
-
-**Erreur courante:** Une cible ne compte pas tous les émetteurs proches : seules les deux positions précédentes et l’opposée peuvent lui envoyer une impulsion.
-
-**Stratégie avancée:** Croisez deux cibles partageant un émetteur et comptez combien des quatre activations restent à placer.
-
-**Progression:** La difficulté dépend des cibles visibles et des sources communes, non de la taille de l’anneau.
-
-[![Diagramme indépendant d’entraînement: Pulse Ring](docs/edition/12-pulse-ring/practice.png)](docs/edition/12-pulse-ring/practice.png)
-
-<a href="docs/galeria/jogos/12-desktop-light.webp"><img src="docs/galeria/jogos/12-desktop-light.webp" width="225" alt="Pulse Ring · Captures réelles"></a>
-<a href="docs/galeria/jogos/12-mobile-dark.webp"><img src="docs/galeria/jogos/12-mobile-dark.webp" width="225" alt="Pulse Ring · Captures réelles"></a>
-
-**Dix positions de campagne**
-
-| # | Taille | cibles cachées | |
-|---|---|---:|---|
-| 01 | 12 positions | 0 | Référence |
-| 02 | 12 positions | 1 | Plateau avec graine |
-| 03 | 12 positions | 3 | Référence |
-| 04 | 12 positions | 4 | Plateau avec graine |
-| 05 | 12 positions | 5 | Référence |
-| 06 | 12 positions | 5 | Plateau avec graine |
-| 07 | 12 positions | 6 | Référence |
-| 08 | 12 positions | 6 | Plateau avec graine |
-| 09 | 12 positions | 7 | Référence |
-| 10 | 12 positions | 8 | Plateau avec graine |
-
-**Exemple avec la graine 2026**
-
-| # | Taille | cibles cachées | |
-|---|---|---:|---|
-| Facile | 12 positions | 2 |  |
-| Moyen | 12 positions | 5 |  |
-| Difficile | 12 positions | 6 |  |
-
-[Manuel PDF](docs/edition/12-pulse-ring/manual.pdf) · [README](docs/edition/12-pulse-ring/README.md) · [Code](src/logic/rings.mjs)
 
 </details>
 
@@ -1185,7 +1083,25 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 
 </details>
 
-Quarter Turn n’est plus jouable sur le site ; son [manuel historique](docs/edition/14-quarter-turn/README.md) reste disponible.
+<details>
+<summary>Jeux historiques</summary>
+
+Retirés du catalogue jouable ; règles, stratégies et conception des niveaux sont conservées.
+
+[PDF illustré des jeux historiques](docs/legacy/dot-and-rule-jogos-legados.pdf) · [Índice](docs/legacy/README.md)
+
+- [Beacon Run](docs/legacy/05-beacon-run/README.md)
+- [Offset](docs/legacy/09-offset/README.md)
+- [Skip Turn](docs/legacy/11-skip-turn/README.md)
+- [Pulse Ring](docs/legacy/12-pulse-ring/README.md)
+- [Quarter Turn](docs/legacy/14-quarter-turn/README.md)
+- [Overprint](docs/legacy/15-overprint/README.md)
+- [Fold](docs/legacy/16-fold/README.md)
+- [Reverse](docs/legacy/18-reverse/README.md)
+- [Core](docs/legacy/19-core/README.md)
+
+</details>
+
 
 <details>
 <summary>30 · Backbeat</summary>

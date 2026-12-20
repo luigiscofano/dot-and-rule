@@ -1,13 +1,13 @@
 # Aplicação web e estado da partida
 
-[Voltar à raiz](../../README.md) · [Matriz dos 23 jogos](../../docs/engenharia/matriz.csv) · [Testes](../../tests/README.md)
+[Voltar à raiz](../../README.md) · [Matriz dos 21 jogos](../../docs/engenharia/matriz.csv) · [Testes](../../tests/README.md)
 
 <details>
 <summary>Como executar e o que esta etapa cobre</summary>
 
 Na raiz, execute `python3 -m http.server 8765 --bind 127.0.0.1` e abra
 `http://127.0.0.1:8765/`. O navegador carrega módulos ES sem dependências de produção.
-Quarter Turn foi retirado da interface; sua [ficha histórica](../../docs/edition/14-quarter-turn/README.md) segue no acervo. A interface cobre Mirror Line, Blackout, Ripple, Rigid Line, Inflow, Underpass, Cascade, Misprint, Skip Turn, Pulse Ring, Seams, Margin, Dial, Wave, Perforate, Stride, Halfway, Slantwise, Odd Tracks, Sight Line, Tandem e Split Vote. O catálogo mostra
+Os jogos retirados não aparecem na interface. Veja as fichas no [acervo de jogos legados](../../docs/legacy/README.md).
 jogos disponíveis e preserva a numeração original; o arquivo de referência não é
 carregado por essa aplicação. A fonte continua no formato de módulos ES para reutilizar
 os motores deste repositório sem empacotar ou importar as funções de revelação da prévia.
@@ -26,7 +26,7 @@ O menu é a rota inicial. `entrance.mjs` monta o catálogo por estilo e a abertu
 - `boards.mjs` exibe células, nós, conexões e pistas dos motores. Cascade usa a pirâmide e ciclo de três figuras; Slantwise usa números nas interseções. Ripple e Sight Line mantêm suas pistas e contadores no tabuleiro. As pistas estáticas são identificadas; as setas ficam sobre as arestas. O ciclo peça → × → vazio está disponível onde a posição é opcional: Mirror Line, Blackout, Ripple, Rigid Line, Misprint, Pulse Ring, Margin, Sight Line e Tandem. Riscar é só uma anotação que fica no histórico; o solucionador, a assistência, os contadores e as pistas não usam o ×. Os percursos, os pares e as casas que exigem um valor mantêm os controles próprios.
 - `strings.mjs` mantém os quatro textos de cada chave. Nome, semente, tabuleiro e fase não mudam com o idioma.
 - `tutorial-detail.mjs` reúne 23 explicações em quatro idiomas, e `tutorial-dialog.mjs` mostra o antes e o depois da primeira jogada em figuras estáticas, sem reprodução no final.
-- `quick-rules.mjs` monta um cartão ilustrado para os 23 jogos, com texto traduzido e um exemplo do tutorial separado da partida. No computador, o tabuleiro fica à esquerda das ações e do cartão; no celular, as ações, o tutorial completo e o cartão ficam abaixo do tabuleiro.
+- `quick-rules.mjs` monta um cartão ilustrado para os 21 jogos, com texto traduzido e um exemplo do tutorial separado da partida. No computador, o tabuleiro fica à esquerda das ações e do cartão; no celular, as ações, o tutorial completo e o cartão ficam abaixo do tabuleiro.
 - `main.mjs` orquestra foco, menus, mensagens, regras, seletores de fases e tema. O formato de armazenamento tem versão 1 e usa uma chave exclusiva; não é um formato de exportação ou sincronização.
 - `style.css` usa as cores do prompt mestre e ajusta a área do tabuleiro à largura útil, sem carregar código da prévia.
 - `board-hint-copy.mjs` transforma a orientação do motor em uma ação localizada com coordenadas e um realce no tabuleiro; o cartão reutiliza a figura da peça e mantém o nome para leitores de tela. O painel só aparece por solicitação. O botão mantém o foco durante o intervalo de 5 s; a cobertura cinza recua da direita para a esquerda para revelar o fundo do botão. Com movimento reduzido, a cobertura fica estática até liberar.
@@ -45,7 +45,7 @@ Em Misprint, a grade responsiva de até 15 rem exibe o original e os giros de 90
 
 Underpass, Cascade, Wave, Slantwise, Tandem e Split Vote avançam por um estado a cada clique, toque, Enter ou Espaço na mesma casa, até voltar ao vazio. A seleção é feita diretamente no tabuleiro, sem paleta. No Inflow, o gesto é o mesmo sobre o nó: percorre as setas válidas até apagá-las. No modo assistido, a jogada recusada não entra no tabuleiro nem no histórico; repetir na mesma casa tenta a próxima opção. Em Seams e Perforate, o primeiro toque seleciona uma ponta, o segundo confirma o par e repetir a primeira ponta cancela.
 
-Pulse Ring atualiza as frações a cada ativação; Dial usa os mesmos controles de seleção de pares num tabuleiro circular.
+Dial usa controles de seleção de pares num tabuleiro circular.
 
 A entrada `install.mjs` integra o manifesto e o atualizador offline. O
 [painel é independente da partida](../../docs/engenharia/pwa.md): as ações
@@ -58,7 +58,7 @@ rascunho incompatível da fase revisada; as demais fases continuam
 retomáveis. A revisão está nos metadados da campanha, não na lógica
 das regras nem no identificador de uma partida aleatória.
 
-Skip Turn, Stride e Halfway verificam restrições do
+Stride e Halfway verificam restrições do
 estado atual ao pedir dica. O [guia de engenharia](../../docs/engenharia/dicas.md)
 explica quais contradições são comprovadas e por que nenhum destino é marcado.
 No Halfway, o contorno do losango aumenta quando um ponto médio coincide com uma extremidade, sem cobri-la nem bloquear o toque; o traço descontínuo indica ponto médio usado.

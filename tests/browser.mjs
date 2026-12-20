@@ -194,7 +194,7 @@ async function checkScreenScroll(){
     try{
       await page.goto(appUrl);
       const cards=await page.locator('.catalog button').evaluateAll(buttons=>buttons.map(button=>button.dataset.action));
-      assert.equal(cards.length,23);
+      assert.equal(cards.length,21);
       await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
       assert.ok(await page.evaluate(()=>window.scrollY)>0,'Catálogo precisa ter rolagem no teste');
       for(const action of cards.toReversed()){
@@ -382,9 +382,9 @@ try {
       if(action==='hint') await page.locator('[data-action="hint"]:not([aria-disabled=true])').waitFor();
       return touch?button.tap():button.press('Enter');};
     await page.goto(process.env.APP_URL ?? 'http://127.0.0.1:8765');
-    assert.equal(await page.locator('.catalog button').count(),23);
+    assert.equal(await page.locator('.catalog button').count(),21);
     assert.equal(await page.locator('.field').count(),0);
-    assert.equal(await page.locator('.catalog button svg[aria-hidden="true"]').count(),23);
+    assert.equal(await page.locator('.catalog button svg[aria-hidden="true"]').count(),21);
     assert.equal(await page.locator('.catalog button img').count(),0);
     const catalogFits=()=>page.locator('.catalog button').evaluateAll(cards=>cards.every(card=>{
       const title=card.querySelector('.catalog-title');
@@ -396,7 +396,7 @@ try {
     }));
     assert.ok(await catalogFits(),'Emblema, título e frase cabem em cada cartão');
 
-    assert.deepEqual(await page.locator('.catalog button').evaluateAll(cards=>cards.map(card=>card.dataset.catalogIndex)),Array.from({length:23},(_,i)=>String(i+1).padStart(2,'0')));
+    assert.deepEqual(await page.locator('.catalog button').evaluateAll(cards=>cards.map(card=>card.dataset.catalogIndex)),Array.from({length:21},(_,i)=>String(i+1).padStart(2,'0')));
     assert.equal(await page.locator('.menu-mast').evaluate(el=>getComputedStyle(el).borderBottomStyle),'double');
     assert.equal(await page.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width>760?3:1);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -595,11 +595,11 @@ try {
         await press('menu');
       }
     }
-    for (const removed of ['05','09','14','15','16','18','19']){
+    for (const removed of ['05','09','11','12','14','15','16','18','19']){
       assert.equal(await el('g'+removed).count(),0,removed);
       await page.goto(appUrl+'#game-'+removed);
       await page.waitForURL(url=>url.hash==='');
-      assert.equal(await page.locator('.catalog button').count(),23);
+      assert.equal(await page.locator('.catalog button').count(),21);
       assert.equal(await page.locator('.field').count(),0);
     }
     await page.goto(appUrl+'#game-06');
@@ -828,21 +828,6 @@ try {
       }
     }
     for(const [id,name,moves] of [
-      ['11','Skip Turn',['c3','c5','c8']],
-    ]) {
-      await press('menu');
-      await press('g'+id);
-      await page.getByRole('heading',{name,exact:true}).waitFor();
-      await press('hint');
-      assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
-      for(const move of moves) await press(move);
-      await el('advance').waitFor({state:'visible'});
-      await page.reload();
-      await el('advance').waitFor({state:'visible'});
-      await press('l10');
-      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
-    }
-    for(const [id,name,moves] of [
       ['10','Misprint',['c0','c6','c10','c15']],
     ]) {
       await press('menu');
@@ -894,7 +879,6 @@ try {
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
     }
     for(const [id,name,moves] of [
-      ['12','Pulse Ring',['c0','c1','c5','c6']],
       ['20','Dial',['c0','c1','c2','c3']],
     ]) {
       await press('menu');

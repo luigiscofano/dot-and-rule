@@ -16,7 +16,7 @@ Editorial collection of visual logic, deduction and pattern recognition. **Luigi
 
 [![Tandem · Real screenshots](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-The approved reference contains 145 boards. The current application connects 23 rule engines to ten campaign boards per game and four seeded settings (Easy, Medium, Hard and Very hard; [how difficulty is verified](docs/engenharia/dificuldade-muito-dificil.md)). A campaign board can be playable and still be a difficulty candidate.
+The approved reference contains 145 boards. The current application connects 21 rule engines to ten campaign boards per game and four seeded settings (Easy, Medium, Hard and Very hard; [how difficulty is verified](docs/engenharia/dificuldade-muito-dificil.md)). A campaign board can be playable and still be a difficulty candidate.
 
 New Very hard puzzles are benchmarked against level 10 of each game for both board size and the complexity of its own clues or routes.
 
@@ -468,108 +468,6 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 | Hard | 7 × 7 | 68 |  |
 
 [Manual PDF](docs/edition/10-misprint/manual.pdf) · [README](docs/edition/10-misprint/README.md) · [Code](src/logic/rotation-prints.mjs)
-
-</details>
-
-<details>
-<summary>11 · Skip Turn</summary>
-
-**Lines. Plan alternating lengths while tracking two waypoints.**
-
-**Rules and goal:** Connect the hollow circle to the dot and land on both diamonds. Alternate one-cell and two-cell steps, beginning with one. Turn 90° after each step and never reuse a point.
-
-**Symbols and clues:** Hollow circle: start; filled dot: finish; diamonds: mandatory landings; outline: current tip.
-
-**Controls:** Tap the landing cell. A two-cell move cannot cross the old route or skip a diamond or the finish. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
-
-**First approach:** Check the intermediate cell on every two-cell move. A longer step cannot skip a diamond or the finish.
-
-**Common mistake:** Passing through a diamond on a two-cell move does not count as landing on it; the jump is not allowed.
-
-**Advanced approach:** Work backward from each diamond with both step lengths, then compare which arrival leaves room for the following turn.
-
-**Progression:** Longer paths make the order of the diamonds and the phase of the length alternation harder to satisfy together.
-
-[![Independent practice diagram: Skip Turn](docs/edition/11-skip-turn/practice.png)](docs/edition/11-skip-turn/practice.png)
-
-<a href="docs/galeria/jogos/11-desktop-light.webp"><img src="docs/galeria/jogos/11-desktop-light.webp" width="225" alt="Skip Turn · Real screenshots"></a>
-<a href="docs/galeria/jogos/11-mobile-dark.webp"><img src="docs/galeria/jogos/11-mobile-dark.webp" width="225" alt="Skip Turn · Real screenshots"></a>
-
-**Ten campaign positions**
-
-| # | Size | route steps | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 3 | Reference |
-| 02 | 4 × 4 | 5 | Seeded board |
-| 03 | 5 × 5 | 8 | Reference |
-| 04 | 5 × 5 | 8 | Seeded board |
-| 05 | 5 × 5 | 8 | Reference |
-| 06 | 6 × 6 | 12 | Seeded board |
-| 07 | 7 × 7 | 15 | Reference |
-| 08 | 7 × 7 | 16 | Seeded board |
-| 09 | 7 × 7 | 19 | Reference |
-| 10 | 8 × 8 | 23 | Seeded board |
-
-**Sample seed 2026**
-
-| # | Size | route steps | |
-|---|---|---:|---|
-| Easy | 5 × 5 | 5 |  |
-| Medium | 6 × 6 | 10 |  |
-| Hard | 7 × 7 | 12 |  |
-
-[Manual PDF](docs/edition/11-skip-turn/manual.pdf) · [README](docs/edition/11-skip-turn/README.md) · [Code](src/logic/trails.mjs)
-
-</details>
-
-<details>
-<summary>12 · Pulse Ring</summary>
-
-**Patterns. Infer pulse sources from overlapping outgoing and incoming constraints.**
-
-**Rules and goal:** Activate four positions. Each sends a pulse to the next two clockwise and the opposite position. Match the targets.
-
-**Symbols and clues:** Lit positions are active emitters; the fractions show pulses received over the target. Unlabelled positions have no printed target.
-
-**Controls:** Tap repeatedly: mark → × (note) → empty. Choose up to four emitters. The fraction shows received pulses over the target. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
-
-**First approach:** A zero target rules out every switch that would send it a pulse. Count incoming signals, not switches next to the target.
-
-**Common mistake:** A target is not a count of active positions near it; only the two previous positions and the opposite position can send it a pulse.
-
-**Advanced approach:** Compare two printed targets that share an emitter, then account for how many of the four switches remain unused.
-
-**Progression:** Difficulty changes by which targets are shown and how their sources overlap, not by making the ring larger.
-
-[![Independent practice diagram: Pulse Ring](docs/edition/12-pulse-ring/practice.png)](docs/edition/12-pulse-ring/practice.png)
-
-<a href="docs/galeria/jogos/12-desktop-light.webp"><img src="docs/galeria/jogos/12-desktop-light.webp" width="225" alt="Pulse Ring · Real screenshots"></a>
-<a href="docs/galeria/jogos/12-mobile-dark.webp"><img src="docs/galeria/jogos/12-mobile-dark.webp" width="225" alt="Pulse Ring · Real screenshots"></a>
-
-**Ten campaign positions**
-
-| # | Size | missing targets | |
-|---|---|---:|---|
-| 01 | 12 positions | 0 | Reference |
-| 02 | 12 positions | 1 | Seeded board |
-| 03 | 12 positions | 3 | Reference |
-| 04 | 12 positions | 4 | Seeded board |
-| 05 | 12 positions | 5 | Reference |
-| 06 | 12 positions | 5 | Seeded board |
-| 07 | 12 positions | 6 | Reference |
-| 08 | 12 positions | 6 | Seeded board |
-| 09 | 12 positions | 7 | Reference |
-| 10 | 12 positions | 8 | Seeded board |
-
-**Sample seed 2026**
-
-| # | Size | missing targets | |
-|---|---|---:|---|
-| Easy | 12 positions | 2 |  |
-| Medium | 12 positions | 5 |  |
-| Hard | 12 positions | 6 |  |
-
-[Manual PDF](docs/edition/12-pulse-ring/manual.pdf) · [README](docs/edition/12-pulse-ring/README.md) · [Code](src/logic/rings.mjs)
 
 </details>
 
@@ -1185,7 +1083,25 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 
 </details>
 
-Quarter Turn is no longer playable on the site; its [historical manual](docs/edition/14-quarter-turn/README.md) remains available.
+<details>
+<summary>Legacy games</summary>
+
+Retired from the live catalogue; preserved with rules, strategy and level design.
+
+[Illustrated legacy PDF](docs/legacy/dot-and-rule-jogos-legados.pdf) · [Índice](docs/legacy/README.md)
+
+- [Beacon Run](docs/legacy/05-beacon-run/README.md)
+- [Offset](docs/legacy/09-offset/README.md)
+- [Skip Turn](docs/legacy/11-skip-turn/README.md)
+- [Pulse Ring](docs/legacy/12-pulse-ring/README.md)
+- [Quarter Turn](docs/legacy/14-quarter-turn/README.md)
+- [Overprint](docs/legacy/15-overprint/README.md)
+- [Fold](docs/legacy/16-fold/README.md)
+- [Reverse](docs/legacy/18-reverse/README.md)
+- [Core](docs/legacy/19-core/README.md)
+
+</details>
+
 
 <details>
 <summary>30 · Backbeat</summary>

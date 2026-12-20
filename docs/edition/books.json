@@ -148,10 +148,10 @@
   ],
   "sections": [
    [
-    "Reproduce a random board with the game, difficulty and integer seed. The generation audit samples all 92 combinations and checks for errors, solved start states and duplicate board representations; generation time only describes the audit machine.",
-    "Reproduza um tabuleiro com jogo, dificuldade e semente inteira. A auditoria amostra as 92 combinações e verifica erros, estados iniciais resolvidos e repetições de tabuleiro; o tempo de geração só descreve a máquina da auditoria.",
-    "Reproduce un tablero con juego, dificultad y semilla entera. La auditoría muestrea las 92 combinaciones y comprueba errores, estados iniciales resueltos y tableros repetidos; el tiempo de generación solo describe la máquina de auditoría.",
-    "Reproduisez un plateau par jeu, difficulté et graine entière. L’audit échantillonne les 92 combinaisons et vérifie erreurs, départs résolus et plateaux répétés ; le temps mesuré ne décrit que la machine d’audit."
+    "Reproduce a random board with the game, difficulty and integer seed. The generation audit samples all 84 combinations and checks for errors, solved start states and duplicate board representations; generation time only describes the audit machine.",
+    "Reproduza um tabuleiro com jogo, dificuldade e semente inteira. A auditoria amostra as 84 combinações e verifica erros, estados iniciais resolvidos e repetições de tabuleiro; o tempo de geração só descreve a máquina da auditoria.",
+    "Reproduce un tablero con juego, dificultad y semilla entera. La auditoría muestrea las 84 combinaciones y comprueba errores, estados iniciales resueltos y tableros repetidos; el tiempo de generación solo describe la máquina de auditoría.",
+    "Reproduisez un plateau par jeu, difficulté et graine entière. L’audit échantillonne les 84 combinaisons et vérifie erreurs, départs résolus et plateaux répétés ; le temps mesuré ne décrit que la machine d’audit."
    ],
    [
     "A candidate constructed from a witness must still pass the rule validator. If uniqueness is required, test for a second solution. Inflow instead accepts any legal connected orientation that reaches zero at the required distances.",

@@ -4,8 +4,8 @@ import {games,languages} from '../src/app/session.mjs';
 import {copy} from '../src/app/strings.mjs';
 import {quickRules} from '../src/app/quick-rules.mjs';
 
-test('os 23 jogos têm regras com figuras sem controles nos quatro idiomas',()=>{
-  assert.equal(games.length,23);
+test('os 21 jogos têm regras com figuras sem controles nos quatro idiomas',()=>{
+  assert.equal(games.length,21);
   for(const [i,language] of languages.entries()){
     const t=key=>{
       const label=copy[key]?.[i];
