@@ -617,3 +617,19 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
 @media (min-width:920px) {
   .play-phase .phase-daily { grid-row:1; grid-column:3; justify-self:start; }
 }
+
+/* A transição fica nos controles; não muda células, alvos, foco ou cooldown. */
+@media (prefers-reduced-motion:no-preference) {
+  button:not(.field button) {
+    transition:background-color 150ms ease-out,color 150ms ease-out,
+      border-color 150ms ease-out,box-shadow 150ms ease-out;
+  }
+}
+@media (hover:hover) and (pointer:fine) {
+  button:not(:disabled,[aria-disabled=true],.field button):hover {
+    box-shadow:0 2px 6px color-mix(in srgb,var(--ink) 17%,transparent);
+  }
+}
+button.button-held:not(:disabled,[aria-disabled=true]) {
+  box-shadow:0 2px 6px color-mix(in srgb,var(--ink) 17%,transparent);
+}

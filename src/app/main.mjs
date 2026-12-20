@@ -21,7 +21,10 @@ import {canPrintPhase,printPhase,printPhaseLabel} from './print-phase.mjs';
 import {revealHintMark,revealHintNotice} from './hint-viewport.mjs';
 import {boardKeydown,focusAfterAction} from './keyboard.mjs';
 import {catalogNumbers,entranceCopy,gameFromHash,gameMenu,showOpening,themeIcon,wordmark} from './entrance.mjs';
+import {enableButtonMotion} from './button-motion.mjs';
 import {dailyFromKey,dailyPuzzle,rememberSession,resumeCandidateKeys} from './daily-menu.mjs';
+
+enableButtonMotion();
 
 const storage = { getItem: k => window.localStorage.getItem(k), setItem: (k,v) => window.localStorage.setItem(k,v) };
 const save = readSave(storage);
