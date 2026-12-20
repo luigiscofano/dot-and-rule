@@ -8,6 +8,14 @@ import {deductionHintCopy} from './deduction-hint-copy.mjs';
 
 // Use chaves iguais em todos os idiomas; nomes de jogos são dados invariáveis.
 export const copy = {
+  'about-project':['About the project','Sobre o projeto','Sobre el proyecto','À propos du projet'],
+  'about-project-text':[
+    'Dot and Rule. is a collection of games about logic, deduction and pattern recognition, created by Luigi Scofano de Araujo.',
+    'Dot and Rule. é um site de jogos de lógica, dedução e reconhecimento de padrões, criado por Luigi Scofano de Araujo.',
+    'Dot and Rule. es una colección de juegos de lógica, deducción y reconocimiento de patrones, creada por Luigi Scofano de Araujo.',
+    'Dot and Rule. est une collection de jeux de logique, de déduction et de reconnaissance de motifs, créée par Luigi Scofano de Araujo.',
+  ],
+  'copyright':['Copyright','Direitos autorais','Derechos de autor','Droits d’auteur'],
   ...boardHintCopy,
   ...junctionHintCopy,
   ...positionHintCopy,
