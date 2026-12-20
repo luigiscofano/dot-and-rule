@@ -83,10 +83,10 @@ test('o destaque do menu leva ao desafio diário nos quatro idiomas',()=>{
 test('sequência diária é independente por jogo, tolera hoje pendente e para no primeiro intervalo',()=>{
   const date=new Date('2027-01-04T15:00:00Z');
   const current=dailyPuzzle(date,'28');
-  const completed={'28:daily-v2:2027-01-03':'assisted','28:daily-v2:2027-01-02':'solo','28:daily-v2:2026-12-31':true,
+  const completed={'28:daily-v2:2027-01-03':'assisted','28:daily-v2:2027-01-02':'unassisted','28:daily-v2:2026-12-31':true,
     '25:daily-v2:2027-01-04':true,'28:1':true};
   assert.deepEqual(dailyStreak(completed,current),{solved:false,streak:2});
-  completed[current.key]='solo';
+  completed[current.key]='unassisted';
   assert.deepEqual(dailyStreak(completed,current),{solved:true,streak:3});
   assert.deepEqual(dailyStreak(completed,dailyPuzzle(date,'25')),{solved:true,streak:1});
   assert.deepEqual(dailyStreak(completed,dailyPuzzle(date,'30')),{solved:false,streak:0});

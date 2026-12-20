@@ -148,8 +148,11 @@ async function checkDailyPage(){
     const page=await context.newPage();
     try{
       await page.clock.setFixedTime(now);
-      await page.addInitScript(({key})=>localStorage.setItem('dot-and-rule.save.v1',
-        JSON.stringify({version:1,completed:{[key]:'solo','28:daily-v2:2027-01-03':true,'28:daily-v2:2027-01-02':'assisted'}})),{key:today.key});
+      await page.addInitScript(({key})=>{
+        const storageKey='dot-and-rule.save.v1';
+        if(!localStorage.getItem(storageKey)) localStorage.setItem(storageKey,
+          JSON.stringify({version:1,completed:{[key]:'unassisted','28:daily-v2:2027-01-03':true,'28:daily-v2:2027-01-02':'assisted'}}));
+      },{key:today.key});
       await page.goto(appUrl);
       await page.locator('.home-menu').waitFor();
       if(touch){
@@ -175,6 +178,7 @@ async function checkDailyPage(){
       await page.locator('.play-menu').click();
       await page.locator('#daily-page').waitFor();
       await page.reload();
+      await page.locator('#daily-page').waitFor();
       assert.equal(await page.locator('.daily-medal').count(),1);
       await page.locator('[data-action="view-menu"]').click();
       await page.locator('.home-menu').waitFor();
