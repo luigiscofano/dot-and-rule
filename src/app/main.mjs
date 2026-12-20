@@ -198,7 +198,7 @@ function syncTheme(mode){
     if(meta.getAttribute('media')!==media) meta.setAttribute('media',media);
   }
 }
-const hintCooldown=3500;
+const hintCooldown=5000;
 const hintDeadlines=new WeakMap();
 const hintRemaining=s=>Math.max(0,(hintDeadlines.get(s)??0)-performance.now());
 function startHintCooldown(s){

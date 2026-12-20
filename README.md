@@ -1264,7 +1264,7 @@ Source files in `src/app` handle rendering, accessibility labels and progress; `
 - [Offline](docs/engenharia/pwa.md)
 - [Difficulty review](docs/engenharia/dificuldade.md)
 - [Tutorials](docs/engenharia/tutoriais.md)
-- [Hints](docs/engenharia/dicas.md) — After each hint, the same puzzle’s Hint button becomes available again in 3.5 seconds.
+- [Hints](docs/engenharia/dicas.md) — After each hint, the same puzzle’s Hint button becomes available again in 5 seconds; a gray fill recedes from right to left.
 - [Original package](docs/referencia/Dot-and-Rule-Prompt.md)
 - [Tests](tests/README.md)
 
