@@ -35,6 +35,8 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 [http://127.0.0.1:8765/](http://127.0.0.1:8765/)
 
+Créé par Luigi Scofano de Araujo. Consultez la [mention des droits d’auteur](COPYRIGHT.md).
+
 <details>
 <summary>Interface, langues, installation et thèmes</summary>
 

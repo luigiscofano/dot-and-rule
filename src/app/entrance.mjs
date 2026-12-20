@@ -42,6 +42,10 @@ export function gameMenu({groups, filter, games, numbers, t, action, completed})
       <div class="style-filter" role="group" aria-label="${t('styles')}">${filters}</div>
     </div>
     <div class="catalog">${sections}</div>
+    <section class="project-about" aria-labelledby="project-about-title">
+      <h2 id="project-about-title">${t('about-project')}</h2>
+      <p>${t('about-project-text')}</p>
+    </section>
   </main>`;
 }
 

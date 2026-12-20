@@ -166,8 +166,40 @@ async function checkContextualHints(){
   }
 }
 
+async function checkProjectCredits(){
+  const names={
+    'en':['About the project','Copyright'],
+    'pt-BR':['Sobre o projeto','Direitos autorais'],
+    'es':['Sobre el proyecto','Derechos de autor'],
+    'fr':['À propos du projet','Droits d’auteur'],
+  };
+  for(const [width,height,touch] of [[390,844,true],[1440,900,false]]){
+    const context=await browser.newContext({viewport:{width,height},hasTouch:touch,
+      isMobile:touch&&browserName!=='firefox',reducedMotion:'reduce',serviceWorkers:'block'});
+    const page=await context.newPage();
+    try{
+      await page.goto(appUrl);
+      const footer=page.locator('footer.site-credits');
+      for(const [lang,[heading,label]] of Object.entries(names)){
+        await selectPlayLanguage(page,lang);
+        assert.equal(await page.locator('.project-about h2').textContent(),heading);
+        assert.match(await page.locator('.project-about p').textContent(),/Luigi Scofano de Araujo/);
+        assert.equal(await footer.locator('a').textContent(),label);
+        assert.match(await footer.locator('a').getAttribute('href'),/COPYRIGHT\.md$/);
+      }
+      const card=page.locator('.catalog button').first();
+      await (touch?card.tap():card.click());
+      assert.equal(await page.locator('.project-about').count(),0);
+      assert.match(await footer.textContent(),/© 2026 Luigi Scofano de Araujo/);
+      assert.ok(await footer.evaluate(el=>el.getBoundingClientRect().top>=document.querySelector('main').getBoundingClientRect().bottom));
+      assert.notEqual(await footer.evaluate(el=>getComputedStyle(el).position),'fixed');
+    }finally{await context.close();}
+  }
+}
+
 try {
   await checkStartupPaper();
+  await checkProjectCredits();
   await checkContextualHints();
   await checkScreenScroll();
   if(browserName==='chromium') {

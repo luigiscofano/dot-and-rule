@@ -164,6 +164,7 @@ function syncTheme(mode){
 }
 function render() {
   document.documentElement.lang = save.lang;
+  document.querySelector("#copyright-link").textContent=t("copyright");
   renderInstall();
   syncTheme(save.theme);
   const picker = `<label class="picker"><span aria-hidden="true">${['EN','PT','ES','FR'][languages.indexOf(save.lang)]} ﹀</span><select aria-label="${t('language')}" id="language">${['English','Português (Brasil)','Español','Français'].map((x,i)=>`<option value="${languages[i]}"${save.lang === languages[i] ? ' selected' : ''}>${x}</option>`).join('')}</select></label>`;
