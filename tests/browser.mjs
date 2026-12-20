@@ -89,6 +89,53 @@ async function checkOpening(page) {
   await page.close();
 }
 
+async function checkButtonMotion(){
+  const normal=await browser.newContext({serviceWorkers:'block',reducedMotion:'no-preference'});
+  const touch=await browser.newContext({serviceWorkers:'block',hasTouch:true,reducedMotion:'reduce',
+    viewport:{width:390,height:844}});
+  try{
+    const desktop=await normal.newPage();
+    await desktop.goto(appUrl);
+    const desktopTheme=desktop.locator('[data-action="theme"]');
+    await desktopTheme.press('Tab'); // Também dispensa a abertura antes de testar o hover.
+    await desktopTheme.hover();
+    const shadow=()=>desktopTheme.evaluate(el=>getComputedStyle(el).boxShadow);
+    // Alguns navegadores sem janela não anunciam um mouse nas media queries.
+    if(await desktop.evaluate(()=>matchMedia('(hover:hover) and (pointer:fine)').matches)){
+      await desktop.waitForFunction(()=>getComputedStyle(document.querySelector('[data-action="theme"]')).boxShadow!=='none');
+      assert.notEqual(await shadow(),'none');
+    } else assert.equal(await shadow(),'none');
+
+    const mobile=await touch.newPage();
+    await mobile.goto(appUrl);
+    const theme=mobile.locator('[data-action="theme"]');
+    await theme.press('Tab');
+    await mobile.clock.install();
+    const gesture={pointerType:'touch',pointerId:1,isPrimary:true,clientX:5,clientY:5};
+    const held=()=>theme.evaluate(el=>el.classList.contains('button-held'));
+    await theme.dispatchEvent('pointerdown',gesture);
+    await mobile.clock.runFor(100);
+    await theme.dispatchEvent('pointerup',gesture);
+    await mobile.clock.runFor(400);
+    assert.equal(await held(),false,'Toque rápido sem realce persistente');
+
+    await theme.dispatchEvent('pointerdown',gesture);
+    await mobile.clock.runFor(400);
+    assert.equal(await held(),true);
+    assert.equal(await theme.evaluate(el=>getComputedStyle(el).transitionDuration),'0s');
+    await theme.dispatchEvent('pointermove',{...gesture,clientX:30});
+    assert.equal(await held(),false,'Arrastar cancela o realce');
+
+    await theme.dispatchEvent('pointerdown',gesture);
+    await mobile.clock.runFor(400);
+    await theme.dispatchEvent('pointercancel',gesture);
+    assert.equal(await held(),false);
+  }finally{
+    await normal.close();
+    await touch.close();
+  }
+}
+
 async function checkDailyMenu(){
   const instant=new Date('2027-01-01T12:00:00Z');
   const daily=dailyPuzzle(instant);
@@ -422,6 +469,7 @@ try {
   await checkStartupPaper();
   await checkMenuPresentation();
   await checkDailyMenu();
+  await checkButtonMotion();
   await checkProjectCredits();
   await checkHintCooldown();
   await checkContextualHints();
