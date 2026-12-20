@@ -88,3 +88,13 @@ test('a grade compacta usa um símbolo decorativo e texto nos quatro idiomas',()
     assert.equal((html.match(/class="guide-description">[^<]+</g)??[]).length,games.length);
   }
 });
+
+test('rótulo de lápis e papel aparece no menu nos quatro idiomas',()=>{
+  const groups=['position','lines','patterns'];
+  const expected=['Pencil-and-paper puzzles','Passatempos de lápis e papel','Pasatiempos de lápiz y papel','Jeux de logique sur papier'];
+  for(const [language,label] of expected.entries()){
+    const html=gameMenu({groups,games,numbers:catalogNumbers(groups,games),
+      t:key=>entranceCopy(key,language)??key,action:()=>'',completed:()=>0,language});
+    assert.ok(html.includes(`<p class="catalog-overline">${label}</p>`));
+  }
+});

@@ -12,7 +12,7 @@ No computador, o tabuleiro fica à esquerda de Desfazer, Dica e Regras rápidas 
 
 # Dot & Rule.
 
-Coleção editorial de lógica visual, dedução e reconhecimento de padrões. **Luigi Scofano de Araujo.**
+Coleção editorial de passatempos de lápis e papel, com jogos de lógica visual, dedução e reconhecimento de padrões. **Luigi Scofano de Araujo.**
 
 [![Tandem · Capturas reais](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 

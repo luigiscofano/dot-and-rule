@@ -12,7 +12,7 @@ On desktop, the board sits to the left of Undo, Hint and illustrated Quick rules
 
 # Dot & Rule.
 
-Editorial collection of visual logic, deduction and pattern recognition. **Luigi Scofano de Araujo.**
+An editorial collection of visual logic puzzles in the pencil-and-paper tradition, with deduction and pattern recognition. **Luigi Scofano de Araujo.**
 
 [![Tandem · Real screenshots](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
