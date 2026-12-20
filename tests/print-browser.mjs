@@ -9,7 +9,7 @@ try{
     // Exercita a ação real e mantém a folha montada para testar o PDF sem abrir o seletor do sistema.
     await page.addInitScript(()=>{window.print=()=>{window.printRequests=(window.printRequests??0)+1;};});
     for(const id of ['25','27','28']){
-      await page.goto(origin+'/#game-'+id);
+      await page.goto(origin+'/?paper='+id+'#game-'+id);
       const button=page.getByRole('button',{name:'Print level',exact:true});
       await button.waitFor();
       const before=await page.locator('.field').innerHTML();
