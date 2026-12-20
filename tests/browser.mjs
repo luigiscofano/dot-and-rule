@@ -128,6 +128,12 @@ try {
     await press('g10');
     await press('l3');
     const tutorial=el('tutorial'), assist=el('assist');
+    const captionsByLanguage={
+      'pt-BR':['Original','Giro de 90°','Giro de 180°','Giro de 270°'],
+      es:['Original','Giro de 90°','Giro de 180°','Giro de 270°'],
+      fr:['Original','Rotation de 90°','Rotation de 180°','Rotation de 270°'],
+      en:['Original','90° turn','180° turn','270° turn'],
+    };
     const levelLabels={'pt-BR':'Fase 3',es:'Nivel 3',fr:'Niveau 3',en:'Level 3'};
     const assertPrintsVisible=async()=>{
       assert.deepEqual(await page.locator('.rot-copies [role="group"]').evaluateAll(
@@ -149,10 +155,17 @@ try {
     assert.equal(await page.evaluate(()=>{
       const save=JSON.parse(localStorage.getItem('dot-and-rule.save.v1'));
       return save.sessions[save.active].aligned;
-    }),true);
+    }),false);
     for (const language of ['pt-BR','es','fr','en']) {
       await page.locator('#language').selectOption(language);
       assert.equal(await page.locator('.eyebrow').textContent(),levelLabels[language]);
+      const captions=page.locator('.rot-copies figcaption');
+      assert.deepEqual(await captions.allTextContents(),captionsByLanguage[language]);
+      assert.ok(await captions.evaluateAll(nodes=>nodes.every(caption=>{
+        const board=caption.previousElementSibling.getBoundingClientRect();
+        const label=caption.getBoundingClientRect();
+        return label.width>0&&label.top>=board.bottom;
+      })));
       for (const button of [tutorial,assist]) {
         const box=await button.boundingBox();
         const insets=await button.evaluate(node=>{
@@ -452,15 +465,24 @@ try {
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
     }
     for(const [id,name,moves] of [
-      ['10','Misprint',['c0','c7','c9','c14']],
+      ['10','Misprint',['c0','c6','c10','c15']],
     ]) {
       await press('menu');
       await press('g'+id);
       await page.getByRole('heading',{name,exact:true}).waitFor();
       if(id==='10'){
+        assert.deepEqual(await page.locator('.rot-copies [role="group"]').evaluateAll(groups=>
+          groups.map(group=>[...group.querySelectorAll('.cell')].flatMap((cell,i)=>
+            cell.querySelector('.symbol.dot')?[i]:[]))),[[2],[0,1,2],[1,2,3],[2]]);
         await press('c7');
         await press('c7');
         assert.equal(await el('c7').locator('.exclusion-mark').count(),1);
+        // Uma sessão salva antes da correção volta a exibir a rotação sem perder a anotação.
+        await page.evaluate(()=>{
+          const key='dot-and-rule.save.v1', save=JSON.parse(localStorage.getItem(key));
+          save.sessions[save.active].aligned=true;
+          localStorage.setItem(key,JSON.stringify(save));
+        });
         await page.reload();
         await el('c7').locator('.exclusion-mark').waitFor({state:'visible'});
         assert.equal(await el('align-prints').count(),0);

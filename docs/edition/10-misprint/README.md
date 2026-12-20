@@ -11,7 +11,7 @@
 Each rotated print gained or lost one dot. Mark the error in each.
 
 ### Controls
-Tap repeatedly: mark → × (note) → empty. The prints are already aligned. Tap the extra dot or its blank position. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+Tap repeatedly: mark → × (note) → empty. Use the angle below each print to compare corresponding cells. Tap the extra dot or its blank position. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 ### First approach
 Compare matching positions across all four prints. Prefer the common motif to an isolated mark made by one impression.
@@ -74,7 +74,7 @@ A fixed seed makes the example reproducible. Difficulty is selected by the engin
 Cada cópia girada ganhou ou perdeu um ponto. Marque o erro em cada uma.
 
 ### Controles
-Toque na mesma casa para alternar: marca → × (anotação) → vazio. As cópias já vêm alinhadas. Toque no ponto excedente ou na casa vazia. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+Toque na mesma casa para alternar: marca → × (anotação) → vazio. Use o ângulo abaixo de cada cópia para comparar as casas correspondentes. Toque no ponto excedente ou na casa vazia. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 ### Primeira abordagem
 Compare as mesmas posições nas quatro impressões. Distinga o motivo comum de uma marca isolada de uma só impressão.
@@ -137,7 +137,7 @@ Uma semente fixa torna a amostra reproduzível. O motor seleciona a faixa; a mé
 Cada copia girada ganó o perdió un punto. Marca el error en cada una.
 
 ### Controles
-Toca varias veces: marca → × (nota) → vacío. Las copias ya están alineadas. Toca el punto sobrante o la casilla vacía. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+Toca varias veces: marca → × (nota) → vacío. Usa el ángulo debajo de cada copia para comparar las casillas correspondientes. Toca el punto sobrante o la casilla vacía. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 ### Primer enfoque
 Compara las mismas posiciones en las cuatro impresiones. Distingue el motivo común de una marca aislada de una impresión.
@@ -200,7 +200,7 @@ Una semilla fija hace reproducible la muestra. El motor elige la franja; el indi
 Chaque tirage tourné a gagné ou perdu un point. Marquez l’erreur de chacun.
 
 ### Commandes
-Touchez plusieurs fois : marque → × (note) → vide. Les tirages sont déjà alignés. Touchez le point en trop ou la case vide. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+Touchez plusieurs fois : marque → × (note) → vide. Utilisez l’angle sous chaque tirage pour comparer les cases correspondantes. Touchez le point en trop ou la case vide. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 ### Première approche
 Comparez les mêmes positions dans les quatre impressions. Distinguez le motif commun d’une marque isolée d’une impression.

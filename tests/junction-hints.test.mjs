@@ -40,6 +40,7 @@ test('Misprint compara apenas casas marcadas e orienta pelo alinhamento',()=>{
   s.board.shapes={0:1};
   check('10',l,s,'misprint-mark-majority');
   s.board.shapes={0:0};
+  s.aligned=false;
   check('10',l,s,'misprint-unchecked-copy');
 });
 
