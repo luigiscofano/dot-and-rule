@@ -470,6 +470,18 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
 .play-actions button { flex:1; min-width:0; display:inline-flex; align-items:center; justify-content:center; gap:6px; border:1px solid var(--structure); border-radius:6px; }
 .play-actions .restart-control { flex:0 0 44px; min-height:44px; }
 .restart-control svg { width:18px; height:18px; }
+.restart-dialog {
+  color:var(--ink); background:var(--paper); border:1px solid var(--fine); border-radius:8px;
+  box-sizing:border-box; width:min(420px,calc(100% - 32px)); padding:clamp(16px,4vw,24px);
+}
+.restart-dialog::backdrop { background:#151410a0; }
+.restart-dialog h2 { display:flex; align-items:center; gap:8px; margin:0; font-size:clamp(20px,5vw,24px); }
+.restart-dialog h2 svg { flex:0 0 20px; width:20px; height:20px; color:var(--red); }
+.restart-dialog p { margin:10px 0 18px; }
+.restart-options { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; }
+.restart-options button { min-height:44px; padding-inline:12px; border:1px solid var(--fine); border-radius:4px; }
+.restart-options [value="restart"] { border-color:var(--red); background:var(--rose); }
+
 .play-actions button[data-action=hint] { background:var(--wash); }
 .play-actions button:disabled { opacity:.62; }
 .play-sidebar .notice { grid-area:auto; }

@@ -45,7 +45,7 @@ const groups = ['position','lines','patterns'];
 const numbers = catalogNumbers(groups,games);
 let menu = true, menuFilter = 'all', randomOpen = false, randomDifficulty = difficulties[0], message = null;
 const wideGame=matchMedia('(min-width: 920px)');
-let loadedKey, level, generation, rejectedCycle, victoryFrame, openPanel;
+let loadedKey, level, generation, rejectedCycle, victoryFrame, openPanel, restartDialog;
 function clearPendingMove(){rejectedCycle=null;}
 const id = () => save.active.split(':')[0];
 function gameState() {
@@ -79,6 +79,7 @@ function renderScreen(focusHeading=false) {
   if(focusHeading) root.querySelector('h1')?.focus({preventScroll:true});
 }
 const go = k => {
+  restartDialog?.close('cancel');
   const game=gameFor(k.split(':')[0]);
   save.lastGroup[game.group]=game.id;
   save.active=k;
@@ -103,6 +104,40 @@ function routeFromLocation(){
 }
 
 function goGame(otherId) { go(campaignKey(otherId,save.lastCampaign[otherId])); }
+// A confirmação protege a sessão atual, inclusive quando ainda não há jogadas.
+function askRestart() {
+  if(restartDialog?.open) return;
+  const key=save.active;
+  const dialog=document.createElement('dialog');
+  restartDialog=dialog;
+  dialog.className='restart-dialog';
+  dialog.setAttribute('aria-labelledby','restart-title');
+  dialog.setAttribute('aria-describedby','restart-description');
+  dialog.innerHTML=`<form method="dialog">
+    <h2 id="restart-title">${restartIcon}${t('resetAsk')}</h2>
+    <p id="restart-description">${t('resetDetail')}</p>
+    <div class="restart-options">
+      <button type="submit" value="cancel" autofocus>${t('resetCancel')}</button>
+      <button type="submit" value="restart">${t('restart')}</button>
+    </div>
+  </form>`;
+  document.body.append(dialog);
+  dialog.addEventListener('close',()=>{
+    dialog.remove();
+    if(restartDialog===dialog) restartDialog=null;
+    if(menu||save.active!==key) return;
+    if(dialog.returnValue==='restart'){
+      cancelGeneration();
+      clearPendingMove();
+      openPanel=null;
+      message=null;
+      save.sessions[key]={...newSession(level),campaignRevision:campaignRevision(key)};
+      render();
+    }
+    root.querySelector('[data-action="restart"]')?.focus({preventScroll:true});
+  },{once:true});
+  dialog.showModal();
+}
 function cancelGeneration(){
   generation?.worker?.terminate();
   generation=null;
@@ -237,7 +272,7 @@ function render() {
     ${random?action('again',t('randomAgain'),{className:'primary',off:!!generation}):
       `<nav class="phase-nav" aria-label="${t('campaign')}">${action('back-level','<span aria-hidden="true">←</span> '+t('previousLevel'),{off:Number(value)<=1})}${action('advance',t('nextLevel')+' <span aria-hidden="true">→</span>',{off:Number(value)>=10,className:'primary'})}</nav>`}
   </section>`:'';
-  const controls=`<footer class="play-actions">${action('undo','↶ '+t('undo'),{off:!s.undo.length && s.selected===null})}${done?'':action('hint',hintIcon+t('hint'))}${action('restart',restartIcon,{label:t('restart'),className:'restart-control',attrs:`title="${t('restart')}"`})}</footer>`;
+  const controls=`<footer class="play-actions">${action('undo','↶ '+t('undo'),{off:!s.undo.length && s.selected===null})}${done?'':action('hint',hintIcon+t('hint'))}${action('restart',restartIcon,{label:t('restart'),className:'restart-control',attrs:`title="${t('restart')}" aria-haspopup="dialog"`})}</footer>`;
   const sidebar=`<div class="play-sidebar">${controls}${note}${wideGame.matches?'':help}${quickRules(game.id,save.lang,t)}</div>`;
   root.innerHTML=mast+`<main class="play-layout layout${notice?' has-notice':''}">${intro}${wideGame.matches?`<div class="play-help-slot">${help}</div>`:''}<div class="field" role="group" aria-label="${game.title}">${renderBoard(id(),level,{...s,unassisted:!save.assisted},t,done)}${victory}</div>${sidebar}${!stored?`<p class="play-save-error" role="status">${t('saveError')}</p>`:''}</main>`;
   for(const cell of guided?.cells??[]) {
@@ -284,6 +319,7 @@ root.addEventListener('click',event=>{
     root.querySelector(`[data-action="${a}"]`)?.focus({preventScroll:true});
     return;
   }
+  if(a==='restart'){askRestart();return;}
   const panelBeforeAction=openPanel;
   openPanel=null;
   const s=gameState(), game=id();
@@ -318,9 +354,7 @@ root.addEventListener('click',event=>{
   else if (a==='campaign') goGame(game);
   else if (a==='generate' || a==='again') newRandom(a==='generate' ? randomDifficulty : save.active.split(':')[1],event.detail===0);
   else if (a==='undo') undo(s);
-  else if (a==='restart') {
-    if ((!s.undo.length && s.selected===null) || window.confirm(t('resetAsk'))) save.sessions[save.active]={...newSession(level),campaignRevision:campaignRevision(save.active)};
-  } else if (a==='hint'&&!won(game,level,s)) message = ['reasoning',boardHint(game,level,s)];
+  else if (a==='hint'&&!won(game,level,s)) message = ['reasoning',boardHint(game,level,s)];
   else if (game==='14' && /^rotate-[0-3]$/.test(a)) applyMove(game,s,'cell',Number(a.at(-1)));
   else if (game==='16' && /^fold-(full|left|right)$/.test(a)) s.zoom=a.slice(5);
   else if (/^c\d+$/.test(a)) {
@@ -370,6 +404,7 @@ root.addEventListener('change',e=>{
 // O histórico do navegador também deve abrir o destino no topo.
 history.scrollRestoration='manual';
 window.addEventListener('popstate',()=>{
+  restartDialog?.close('cancel');
   cancelGeneration();
   routeFromLocation();
   renderScreen(true);
