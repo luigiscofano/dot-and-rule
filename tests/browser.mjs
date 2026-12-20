@@ -281,6 +281,15 @@ async function checkContextualHints(){
       await press('hint');
       assert.match(await notice.textContent(),/First move:.*row.*col/i);
       assert.equal(await next.count(),1);
+      if(width<920){
+        const overlapsViewport=el=>{
+          const {top,bottom}=el.getBoundingClientRect();
+          return top>=0&&bottom<=window.innerHeight+1;
+        };
+        assert.ok(await notice.evaluate(overlapsViewport),'Pedir dica torna a explicação visível');
+        await act(notice.getByRole('button',{name:'Show on board'}));
+        assert.ok(await next.evaluate(overlapsViewport),'O atalho mostra a casa realçada');
+      }
       const art=notice.locator('.hint-piece');
       assert.match(await art.getAttribute('aria-label'),/dot/i);
       assert.equal(await art.locator('.symbol.dot').count(),1);
@@ -657,6 +666,9 @@ try {
         const card=page.locator('.quick-rules[data-rules-for="'+cardId.slice(1)+'"]');
         assert.equal(await card.count(),1,cardId);
         assert.equal(await card.locator('button,[data-action]').count(),0,cardId);
+        assert.equal(await card.locator('.quick-example .quick-illustration').count(),2,cardId);
+        assert.ok(await card.locator('.quick-example-before .quick-change').count()>0,cardId);
+        assert.ok(await card.locator('.quick-example-after .quick-change').count()>0,cardId);
         assert.ok(await card.locator('.quick-illustration > *').first().isVisible(),cardId);
         await press('menu');
       }

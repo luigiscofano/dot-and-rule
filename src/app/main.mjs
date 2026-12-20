@@ -18,6 +18,7 @@ import {openTutorial} from './tutorial-dialog.mjs';
 import {openMenuSettings,settingsIcon} from './menu-settings.mjs';
 import {quickRules} from './quick-rules.mjs';
 import {canPrintPhase,printPhase,printPhaseLabel} from './print-phase.mjs';
+import {revealHintMark,revealHintNotice} from './hint-viewport.mjs';
 import {boardKeydown,focusAfterAction} from './keyboard.mjs';
 import {catalogNumbers,entranceCopy,gameFromHash,gameMenu,showOpening,themeIcon,wordmark} from './entrance.mjs';
 import {dailyFromKey,dailyPuzzle,rememberSession,resumeCandidateKeys} from './daily-menu.mjs';
@@ -328,7 +329,8 @@ function render() {
   const hintMarkup=art
     ? `${art.before}<span class="hint-piece" role="img" aria-label="${art.label}"><span aria-hidden="true">${renderHintPiece(art.name,game.id)}</span></span>${art.after}`
     : detailText;
-  const note = notice?`<aside class="notice${kind==='review'?' warning':''}"><b>${kind==='reasoning'?hintIcon:''}${t(kind)}</b>${hintMarkup}</aside>`:'';
+  const jumpToHint=!wideGame.matches&&guided?.cells?.length?action('peek-hint',t('hint-show-board'),{className:'hint-jump'}):'';
+  const note = notice?`<aside class="notice${kind==='review'?' warning':''}"${guided?' data-active-hint':''}><b>${kind==='reasoning'?hintIcon:''}${t(kind)}</b>${hintMarkup}${jumpToHint}</aside>`:'';
   const announcement=notice?t(kind)+': '+detailText:'';
   // Mantenha a região viva fora da área re-renderizada para que sua alteração seja anunciável.
   if(liveStatus.textContent!==announcement) liveStatus.textContent=announcement;
@@ -360,6 +362,10 @@ root.addEventListener('click',event=>{
   const a=pressed.dataset.action;
   if(a==='print-phase'&&!menu){printPhase(save.active,level,languages.indexOf(save.lang)); return;}
   if(a==='hint'&&(menu||hintRemaining(gameState())>0))return;
+  if(a==='peek-hint'&&!menu){
+    revealHintMark(root,event.detail===0);
+    return;
+  }
   if(a==='menu-settings'&&menu){
     menuSettings=openMenuSettings({
       t,getOptions:languageOptions,getState:()=>save,isDark,onChange:changeMenuPreference,
@@ -453,7 +459,13 @@ root.addEventListener('click',event=>{
       a==='random'?root.querySelector(randomOpen?'#difficulty':'[data-action="options"]'):
       panelBeforeAction==='options'?root.querySelector('[data-action="options"]'):
       focusAfterAction(root,{action:a,menu});
-    (destination??root.querySelector('h1'))?.focus({preventScroll:changesScreen});
+    (destination??root.querySelector('h1'))?.focus({preventScroll:changesScreen||a==='hint'});
+  }
+  if(a==='hint'&&!wideGame.matches){
+    // Só traga a explicação para a tela quando o jogador pedir uma dica.
+    const viewport=window.visualViewport;
+    const top=viewport?.offsetTop??0;
+    revealHintNotice(root,{top,bottom:top+(viewport?.height??window.innerHeight)});
   }
 });
 root.addEventListener('keydown',event=>{

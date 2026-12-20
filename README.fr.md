@@ -10,6 +10,8 @@ Sur ordinateur, le plateau est à gauche d’Annuler, d’Indice et des Règles 
 
 Dans Slantwise, Sight Line et Tandem, **Imprimer le niveau** ouvre une fiche en noir et blanc avec les indices et la solution sur une page séparée. Utilisez la boîte de dialogue d’impression du navigateur pour imprimer ou enregistrer un PDF.
 
+Sur mobile, l’indice s’affiche à l’écran. Lorsqu’une position est signalée, **Voir sur le plateau** y mène.
+
 <p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>
 
 [English](README.md) · [Português brasileiro](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md)
