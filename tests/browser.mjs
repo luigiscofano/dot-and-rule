@@ -455,10 +455,28 @@ try {
     const restartCancel=restartDialog.getByRole('button',{name:'Keep playing'});
     const restartConfirm=restartDialog.getByRole('button',{name:'Restart',exact:true});
     const waitForRestartFocus=()=>page.waitForFunction(()=>document.activeElement?.dataset.action==='restart');
+    const checkNeutralRestartFocus=async()=>{
+      if(touch) return;
+      await restartConfirm.press('Shift+Tab');
+      assert.ok(await restartCancel.evaluate(button=>document.activeElement===button));
+      const focus=await restartCancel.evaluate(button=>{
+        const probe=document.createElement('span');
+        probe.style.color='var(--fade)';
+        button.append(probe);
+        const color=getComputedStyle(probe).color;
+        const {outlineColor,outlineStyle,outlineWidth}=getComputedStyle(button);
+        probe.remove();
+        return {color,outlineColor,outlineStyle,outlineWidth};
+      });
+      assert.equal(focus.outlineColor,focus.color);
+      assert.equal(focus.outlineStyle,'solid');
+      assert.equal(focus.outlineWidth,'2px');
+    };
     await press('restart');
     await restartDialog.waitFor();
     assert.ok(await restartCancel.evaluate(button=>document.activeElement===button));
     assert.equal(await restartDialog.evaluate(el=>getComputedStyle(el).backgroundColor),paper.light);
+    await checkNeutralRestartFocus();
     assert.equal(await beatCell.locator('.exclusion-mark').count(),1,'Abrir não reinicia');
     if(touch) await restartCancel.tap();
     else await page.keyboard.press('Escape');
@@ -469,6 +487,7 @@ try {
     await press('restart');
     await restartDialog.waitFor();
     assert.equal(await restartDialog.evaluate(el=>getComputedStyle(el).backgroundColor),paper.dark);
+    await checkNeutralRestartFocus();
     if(touch) await restartConfirm.tap();
     else await restartConfirm.press('Enter');
     await page.locator('.restart-dialog').waitFor({state:'detached'});
