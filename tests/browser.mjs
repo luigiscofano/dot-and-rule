@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {revealPlayControl,selectPlayLanguage} from './play-controls.mjs';
-import {getLevel,newSession} from '../src/app/session.mjs';
+import {campaignRevision,chooseCell,gameFor,getLevel,newSession} from '../src/app/session.mjs';
+import {dailyPuzzle} from '../src/app/daily-menu.mjs';
 import {completeBoard} from '../src/logic/completion.mjs';
 import { chromium, firefox, webkit } from 'playwright';
 
@@ -86,6 +87,51 @@ async function checkOpening(page) {
   await page.keyboard.press('Tab');
   assert.equal(await page.locator('.opening').count(),0);
   await page.close();
+}
+
+async function checkDailyMenu(){
+  const instant=new Date('2027-01-01T12:00:00Z');
+  const daily=dailyPuzzle(instant);
+  const seed='28:easy:17';
+  const seededLevel=getLevel(seed);
+  const session={...newSession(seededLevel),campaignRevision:campaignRevision(seed)};
+  for(let cell=0;cell<seededLevel.w*(seededLevel.h??seededLevel.w)&&!session.undo.length;cell++){
+    chooseCell('28',seededLevel,session,cell,{free:true});
+  }
+  assert.ok(session.undo.length);
+  for(const width of [320,1440]){
+    const context=await browser.newContext({viewport:{width,height:800},
+      hasTouch:width===320,isMobile:width===320&&browserName!=='firefox',
+      reducedMotion:'reduce',serviceWorkers:'block'});
+    const page=await context.newPage();
+    const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('dot-and-rule.save.v1')));
+    const control=name=>page.locator(`[data-action="${name}"]`);
+    const activate=name=>width===320?control(name).tap():control(name).click();
+    try {
+      await page.clock.setFixedTime(instant);
+      await page.goto(appUrl);
+      await page.locator('.catalog-feature-main').waitFor();
+      assert.match(await page.locator('.catalog-feature-main').textContent(),/Daily Puzzle/);
+      assert.equal(await control('resume-puzzle').count(),0);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+      await activate('open-daily');
+      await page.getByRole('heading',{name:gameFor(daily.id).title,exact:true}).waitFor();
+      assert.equal((await saved()).active,daily.key);
+      assert.match(await control('levels').textContent(),/Daily Puzzle/i);
+      await activate('menu');
+      await activate('g'+daily.id);
+      assert.notEqual((await saved()).active,daily.key);
+      await activate('menu');
+      await page.evaluate(({seed,session})=>localStorage.setItem('dot-and-rule.save.v1',
+        JSON.stringify({version:1,active:seed,sessions:{[seed]:session}})),{seed,session});
+      await page.reload();
+      await control('resume-puzzle').waitFor();
+      assert.equal(await control('open-daily').count(),1);
+      await activate('resume-puzzle');
+      assert.equal((await saved()).active,seed);
+      assert.deepEqual((await saved()).sessions[seed].board,session.board);
+    } finally {await context.close();}
+  }
 }
 
 async function checkMenuPresentation(){
@@ -356,6 +402,7 @@ async function checkProjectCredits(){
 try {
   await checkStartupPaper();
   await checkMenuPresentation();
+  await checkDailyMenu();
   await checkProjectCredits();
   await checkHintCooldown();
   await checkContextualHints();

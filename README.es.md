@@ -2,6 +2,8 @@
 
 Si aún aparece el menú antiguo, [abre la edición actual](https://luigiscofano.github.io/dot-and-rule/jogar/) en el mismo navegador. No borres los datos del sitio: allí se guarda tu progreso.
 
+El menú permite retomar un tablero pendiente, incluso uno aleatorio con semilla, o destaca el **Reto del día**. El reto es igual para todos, cambia a medianoche UTC y guarda su progreso por separado.
+
 Juega en el navegador sin iniciar sesión. En iPhone, abre Safari; para instalar, pulsa Compartir → Añadir a pantalla de inicio.
 
 En el ordenador, el tablero queda a la izquierda de Deshacer, Pista y Reglas rápidas ilustradas. En el móvil, estos controles y Cómo jugar quedan debajo del tablero. Abre el selector para cambiar de nivel y ⋯ para generar un nivel aleatorio, o cambiar el modo asistido. La flecha circular junto a Deshacer y Pista reinicia la partida actual.

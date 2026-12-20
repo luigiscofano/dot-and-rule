@@ -9,6 +9,7 @@ import {dialPair, generateRings, ringIds, ringsWon} from '../logic/rings.mjs';
 import {chooseCoverPair, coverIds, coversWon, generateCovers, underpassClue} from '../logic/covers.mjs';
 import {generateRotation, rotate, rotationIds, rotationWon, unionInk} from '../logic/rotation-prints.mjs';
 import { campaign } from './campaign.mjs';
+import {dailyFromKey} from './daily-menu.mjs';
 import { checkInflow, flowChannels } from '../logic/inflow.mjs';
 import { tandemDomains, tandemHint, tandemVictory } from '../logic/tandem.mjs';
 import { splitVoteHint, splitVoteVictory } from '../logic/split-vote.mjs';
@@ -65,6 +66,8 @@ export const campaignKey = (id, n) => id + ':' + n;
 
 export function campaignRevision(k) {
   const [id,n,seed]=k.split(':');
+  const daily=dailyFromKey(k);
+  if(daily) return campaignRevision(campaignKey(daily.id,daily.phase));
   if(seed!==undefined) return 1;
   return campaign.find(game=>game.id===id)?.levels[Number(n)-1]?.revision??1;
 }
@@ -72,7 +75,7 @@ export function campaignRevision(k) {
 const defaults = () => ({
   version: 1,
   lang: 'en', theme: 'auto', compact: true, assisted: false, active: '28:1',
-  sessions: {}, completed: {}, lastCampaign: Object.fromEntries(games.map(g=>[g.id,1])),
+  sessions: {}, completed: {}, recentSessions: [], lastCampaign: Object.fromEntries(games.map(g=>[g.id,1])),
   lastGroup: {position:'28',lines:'06',patterns:'29'},
 });
 export function readSave(storage) {
@@ -88,6 +91,7 @@ export function readSave(storage) {
       const parts=k.split(':'), [id,value,seed]=parts;
       if (!gameDefinitions.some(game => game.id === id)) return false;
       if(parts.length===2)return /^(?:[1-9]|10)$/.test(value);
+      if(value==='daily')return Boolean(dailyFromKey(k) && gameFor(id));
       if(parts.length!==3||!difficulties.includes(value))return false;
       const prefix=value==='expert'&&seed.startsWith(expertSeedPrefix)?expertSeedPrefix:
         id==='06'&&seed.startsWith(inflowSeedPrefix)?inflowSeedPrefix:'';
@@ -103,6 +107,10 @@ export function readSave(storage) {
       save.sessions[k] = s;
       const completion=raw.completed?.[k];
       if (completion===true||completion==='assisted'||completion==='unassisted') save.completed[k]=completion;
+    }
+    if(Array.isArray(raw.recentSessions)) {
+      save.recentSessions=[...new Set(raw.recentSessions)]
+        .filter(k=>typeof k==='string'&&Object.hasOwn(save.sessions,k)).slice(0,24);
     }
     if (typeof raw.active === 'string' && validKey(raw.active) && gameFor(raw.active.split(':')[0])) {
       save.active = raw.active;
@@ -130,6 +138,11 @@ export function writeSave(storage, save) {
 
 export function getLevel(k) {
   const [id, value, seed] = k.split(':');
+  if(value==='daily'){
+    const daily=dailyFromKey(k);
+    if(!daily||!gameFor(id)) throw new Error('Invalid daily puzzle');
+    return getLevel(campaignKey(daily.id,daily.phase));
+  }
   if(seed===undefined)return campaign.find(item => item.id === id).levels[Number(value) - 1].data;
   if(value==='expert'&&seed.startsWith(expertSeedPrefix))
     return gameFor(id).generateExpert(Number(seed.slice(expertSeedPrefix.length))).level;
