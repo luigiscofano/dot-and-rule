@@ -10,6 +10,8 @@ On desktop, the board sits to the left of Undo, Hint and illustrated Quick rules
 
 For Slantwise, Sight Line and Tandem, **Print level** opens a black-and-white worksheet with the clues and a solution on a separate page. Use the browser print dialog to print or save a PDF.
 
+[Experimental paper puzzle booklet · 9 printable levels](docs/caderno-de-papel/README.md) (Portuguese; separate from the main catalogue).
+
 On mobile, the hint is brought into view. When it marks a position, **Show on board** takes you to it.
 
 <p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>

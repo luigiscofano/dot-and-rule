@@ -10,6 +10,8 @@ No computador, o tabuleiro fica à esquerda de Desfazer, Dica e Regras rápidas 
 
 Em Slantwise, Sight Line e Tandem, **Imprimir fase** abre uma folha em preto e branco com as pistas e a solução em outra página. Use a impressão do navegador para imprimir ou salvar em PDF.
 
+[Caderno de papel experimental · 9 fases para imprimir](docs/caderno-de-papel/README.md), à parte do catálogo principal.
+
 No celular, a dica entra em vista. Quando há uma posição marcada, **Ver no tabuleiro** leva até ela.
 
 <p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>

@@ -20,6 +20,7 @@ A edição atual não inclui Beacon Run, Offset, Overprint, Fold, Core ou Revers
 ## Edição completa
 
 - [21 fichas, manuais e seis volumes editoriais](edition/README.md)
+- [Caderno de papel experimental · prévia, regras, nove fases e gabaritos](caderno-de-papel/README.md)
 - [Galeria de capturas reais](galeria/README.md)
 - [README histórico de implementação](engenharia/historico/README-etapas.md)
 
