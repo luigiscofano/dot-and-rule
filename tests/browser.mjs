@@ -136,9 +136,11 @@ try {
       assert.equal(await page.locator('.rot-copies button:not(.cell)').count(),0);
     };
     await assertPrintsVisible();
-    await press('align-prints');
-    await assertPrintsVisible();
-    await press('align-prints');
+    assert.equal(await el('align-prints').count(),0);
+    assert.equal(await page.evaluate(()=>{
+      const save=JSON.parse(localStorage.getItem('dot-and-rule.save.v1'));
+      return save.sessions[save.active].aligned;
+    }),true);
     for (const language of ['pt-BR','es','fr','en']) {
       await page.locator('#language').selectOption(language);
       assert.equal(await page.locator('.eyebrow').textContent(),levelLabels[language]);
@@ -441,7 +443,7 @@ try {
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
     }
     for(const [id,name,moves] of [
-      ['10','Misprint',['align-prints','c0','c7','c9','c14']],
+      ['10','Misprint',['c0','c7','c9','c14']],
     ]) {
       await press('menu');
       await press('g'+id);
@@ -450,9 +452,9 @@ try {
         await press('c7');
         await press('c7');
         assert.equal(await el('c7').locator('.exclusion-mark').count(),1);
-        await press('align-prints');
-        assert.equal(await page.locator('.rot-copies .exclusion-mark').count(),1);
-        await press('align-prints');
+        await page.reload();
+        await el('c7').locator('.exclusion-mark').waitFor({state:'visible'});
+        assert.equal(await el('align-prints').count(),0);
         await press('c7');
         assert.equal(await page.locator('.rot-copies .exclusion-mark').count(),0);
       }

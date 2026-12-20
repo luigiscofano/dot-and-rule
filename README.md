@@ -423,9 +423,9 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 
 **Symbols and clues:** Four rotated prints; rotation labels identify the copies; contour marks an error.
 
-**Controls:** Tap repeatedly: mark → × (note) → empty. Align the prints. Tap the extra dot or its blank position. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+**Controls:** Tap repeatedly: mark → × (note) → empty. The prints are already aligned. Tap the extra dot or its blank position. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
-**First approach:** Align the four impressions before comparing positions. Prefer the common motif to an isolated mark made by one impression.
+**First approach:** Compare matching positions across all four prints. Prefer the common motif to an isolated mark made by one impression.
 
 **Common mistake:** The minority position may be empty; do not limit the search to printed dots.
 

@@ -281,8 +281,7 @@ function copiesBoard(l,s,t,done){
     }).join('');
     return `<section><div class="board" style="--n:${w}" role="group" aria-label="${j*90}°">${grid}</div></section>`;
   }).join('');
-  return `<div class="rot-copies">${cards}</div>`+
-    tools(t,button('align-prints',t(s.aligned?'unaligned':'aligned'),t(s.aligned?'unaligned':'aligned'),{className:'chip',pressed:!!s.aligned}));
+  return `<div class="rot-copies">${cards}</div>`;
 }
 function totalTag(n,live,kind,i,t){
   if(n===undefined) return '<span></span>';
