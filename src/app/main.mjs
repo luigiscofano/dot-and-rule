@@ -198,6 +198,30 @@ function syncTheme(mode){
     if(meta.getAttribute('media')!==media) meta.setAttribute('media',media);
   }
 }
+const hintCooldown=3500;
+const hintDeadlines=new WeakMap();
+const hintRemaining=s=>Math.max(0,(hintDeadlines.get(s)??0)-performance.now());
+function startHintCooldown(s){
+  const deadline=performance.now()+hintCooldown;
+  hintDeadlines.set(s,deadline);
+  function unlock(){
+    if(hintDeadlines.get(s)!==deadline)return;
+    const remaining=hintRemaining(s);
+    if(remaining>0){setTimeout(unlock,remaining);return;}
+    // Atualiza só o botão para preservar o foco, a dica e o destaque no tabuleiro.
+    if(menu||save.sessions[save.active]!==s)return;
+    const button=root.querySelector('[data-action="hint"]');
+    button?.removeAttribute('aria-disabled');
+    button?.removeAttribute('style');
+  }
+  setTimeout(unlock,hintCooldown);
+}
+function renderHint(s){
+  const remaining=hintRemaining(s);
+  const attrs=remaining>0
+    ? `aria-disabled="true" style="--hint-duration:${hintCooldown}ms;--hint-elapsed:${remaining-hintCooldown}ms"`:'';
+  return action('hint',hintIcon+t('hint'),{attrs});
+}
 function render() {
   document.documentElement.lang = save.lang;
   document.querySelector("#copyright-link").textContent=t("copyright");
@@ -272,7 +296,7 @@ function render() {
     ${random?action('again',t('randomAgain'),{className:'primary',off:!!generation}):
       `<nav class="phase-nav" aria-label="${t('campaign')}">${action('back-level','<span aria-hidden="true">←</span> '+t('previousLevel'),{off:Number(value)<=1})}${action('advance',t('nextLevel')+' <span aria-hidden="true">→</span>',{off:Number(value)>=10,className:'primary'})}</nav>`}
   </section>`:'';
-  const controls=`<footer class="play-actions">${action('undo','↶ '+t('undo'),{off:!s.undo.length && s.selected===null})}${done?'':action('hint',hintIcon+t('hint'))}${action('restart',restartIcon,{label:t('restart'),className:'restart-control',attrs:`title="${t('restart')}" aria-haspopup="dialog"`})}</footer>`;
+  const controls=`<footer class="play-actions">${action('undo','↶ '+t('undo'),{off:!s.undo.length && s.selected===null})}${done?'':renderHint(s)}${action('restart',restartIcon,{label:t('restart'),className:'restart-control',attrs:`title="${t('restart')}" aria-haspopup="dialog"`})}</footer>`;
   const sidebar=`<div class="play-sidebar">${controls}${note}${wideGame.matches?'':help}${quickRules(game.id,save.lang,t)}</div>`;
   root.innerHTML=mast+`<main class="play-layout layout${notice?' has-notice':''}">${intro}${wideGame.matches?`<div class="play-help-slot">${help}</div>`:''}<div class="field" role="group" aria-label="${game.title}">${renderBoard(id(),level,{...s,unassisted:!save.assisted},t,done)}${victory}</div>${sidebar}${!stored?`<p class="play-save-error" role="status">${t('saveError')}</p>`:''}</main>`;
   for(const cell of guided?.cells??[]) {
@@ -291,6 +315,7 @@ root.addEventListener('click',event=>{
     return;
   }
   const a=pressed.dataset.action;
+  if(a==='hint'&&(menu||hintRemaining(gameState())>0))return;
   if(a==='theme'){
     const dark=save.theme==='auto'?matchMedia('(prefers-color-scheme: dark)').matches:save.theme==='dark';
     save.theme=dark?'light':'dark';
@@ -354,7 +379,10 @@ root.addEventListener('click',event=>{
   else if (a==='campaign') goGame(game);
   else if (a==='generate' || a==='again') newRandom(a==='generate' ? randomDifficulty : save.active.split(':')[1],event.detail===0);
   else if (a==='undo') undo(s);
-  else if (a==='hint'&&!won(game,level,s)) message = ['reasoning',boardHint(game,level,s)];
+  else if (a==='hint'&&!won(game,level,s)) {
+    message = ['reasoning',boardHint(game,level,s)];
+    startHintCooldown(s);
+  }
   else if (game==='14' && /^rotate-[0-3]$/.test(a)) applyMove(game,s,'cell',Number(a.at(-1)));
   else if (game==='16' && /^fold-(full|left|right)$/.test(a)) s.zoom=a.slice(5);
   else if (/^c\d+$/.test(a)) {

@@ -18,6 +18,8 @@ O botão Dica consulta o motor do jogo com as jogadas atuais, sem recorrer ao ga
 
 A dica mostra apenas uma ação, não muda a partida nem o histórico, e desaparece ao modificar o tabuleiro. Há mensagens, símbolos com nomes acessíveis e realces nos quatro idiomas. Em jogos com mais de uma solução, a orientação respeita as jogadas válidas já feitas sem exigir o caminho de um gabarito fixo.
 
+Depois de pedir uma dica, o botão fica indisponível por 3,5 s na mesma partida. O prazo usa um relógio monotônico, não entra no progresso salvo e continua contando ao redesenhar ou trocar de tela. A liberação não redesenha nem apaga a dica.
+
 ## Linha de base: primeira rodada de motores
 
 - Inflow, Tandem e Split Vote têm regras independentes do DOM e do gabarito usado pela prévia.

@@ -170,6 +170,45 @@ async function checkContextualHints(){
   }
 }
 
+async function checkHintCooldown(){
+  for(const reducedMotion of ['no-preference','reduce']){
+    const context=await browser.newContext({
+      reducedMotion, viewport:reducedMotion==='reduce'?{width:390,height:844}:{width:1440,height:900},
+      serviceWorkers:'block',
+    });
+    const page=await context.newPage();
+    const hint=page.locator('[data-action="hint"]');
+    const notice=page.locator('.notice');
+    try{
+      await page.goto(appUrl.replace(/\/?$/,'/')+'#game-01');
+      await hint.waitFor();
+      await page.clock.install({time:new Date('2026-01-01')});
+      await page.clock.pauseAt(new Date('2026-01-02'));
+      const click=button=>button.evaluate(element=>element.click());
+      await hint.press('Enter');
+      assert.equal(await hint.getAttribute('aria-disabled'),'true');
+      assert.equal(await hint.evaluate(button=>getComputedStyle(button,'::after').animationName),
+        reducedMotion==='reduce'?'none':'hint-cooldown');
+      assert.equal(await hint.evaluate(button=>button===document.activeElement),true);
+      assert.match(await notice.textContent(),/First move:/);
+      assert.equal(await page.locator('[data-board-hint="next"]').count(),1);
+      await page.clock.runFor(1700);
+      await click(page.locator('[data-board-hint="next"]'));
+      assert.equal(await notice.count(),0);
+      assert.equal(await hint.getAttribute('aria-disabled'),'true','redesenhar não libera nova dica');
+      await click(hint);
+      assert.equal(await notice.count(),0,'o bloqueio também vale para ativação por código');
+      await page.clock.runFor(1799);
+      assert.equal(await hint.getAttribute('aria-disabled'),'true');
+      await page.clock.runFor(1);
+      assert.equal(await hint.getAttribute('aria-disabled'),null);
+      await click(hint);
+      assert.match(await notice.textContent(),/Continue from here:/);
+      assert.equal(await hint.getAttribute('aria-disabled'),'true');
+    }finally{await context.close();}
+  }
+}
+
 async function checkProjectCredits(){
   const names={
     'en':['About the project','Copyright'],
@@ -204,6 +243,7 @@ async function checkProjectCredits(){
 try {
   await checkStartupPaper();
   await checkProjectCredits();
+  await checkHintCooldown();
   await checkContextualHints();
   await checkScreenScroll();
   if(browserName==='chromium') {
@@ -219,7 +259,9 @@ try {
     page.on('dialog',async dialog=>{errors.push('Diálogo do navegador: '+dialog.type());await dialog.dismiss();});
     page.on('pageerror',error=>errors.push(String(error)));
     const el = action=>page.locator(`[data-action="${action}"]`).first();
-    const press = async action=>{const button=await revealPlayControl(page,action);return touch?button.tap():button.press('Enter');};
+    const press = async action=>{const button=await revealPlayControl(page,action);
+      if(action==='hint') await page.locator('[data-action="hint"]:not([aria-disabled=true])').waitFor();
+      return touch?button.tap():button.press('Enter');};
     await page.goto(process.env.APP_URL ?? 'http://127.0.0.1:8765');
     assert.equal(await page.locator('.catalog button').count(),23);
     assert.equal(await page.locator('.field').count(),0);

@@ -109,3 +109,5 @@ recupera o progresso e testa a navegação após a vitória.
 ## Área de jogo e regras rápidas
 
 `node --test tests/quick-rules.test.mjs` verifica os 23 cartões nos quatro idiomas e garante que as figuras não contenham controles de jogo. `node tests/browser.mjs` verifica as posições do tabuleiro e das ações, a ordem no celular e as interações com os painéis de fase e opções.
+
+A suíte de navegador usa um relógio simulado para verificar o intervalo de 3,5 s entre dicas, bloqueio durante o redesenho, liberação automática e modo sem animação.
