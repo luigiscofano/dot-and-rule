@@ -17,7 +17,7 @@ O navegador verifica o rodapé de autoria e a seção Sobre nos quatro idiomas, 
 
 A regressão de navegação abre os 23 jogos por toque, clique e teclado, partindo do catálogo rolado, e verifica o topo e o título visível ao abrir um jogo, retornar ao catálogo e navegar pelo histórico.
 
-- `node --test tests/board-hints.test.mjs`: segue as dicas nas 230 fases oficiais e em amostras aleatórias dos 23 jogos nas quatro dificuldades; verifica correções, traduções e que o histórico não muda.
+- `node --test tests/board-hints.test.mjs`: segue as dicas nas 230 fases oficiais e em amostras aleatórias dos 23 jogos nas quatro dificuldades; verifica correções, traduções, desenhos das peças e que o histórico não muda.
 - `node --test tests/*.test.mjs`: ações, vitória, desfazer/refazer, anotações,
   retomada, geração por semente e chaves de dicas nos quatro idiomas.
 - `tests/browser.mjs`: navega com Chromium em 320×640, 390×844, 844×390 e
@@ -57,9 +57,9 @@ dos pulsos, cruzamentos e multiplicidade de somas no motor de Dial.
 `pwa-browser.mjs` testa recarga offline e atualização explícita, preservando
 a identificação do tabuleiro aleatório e o idioma selecionado.
 
-`tutorial-frames.test.mjs` reproduz 29 exemplos até a primeira vitória,
+`tutorial-frames.test.mjs` reproduz 23 exemplos até a primeira vitória,
 confere que nenhum é uma fase oficial candidata e renderiza cada etapa nos
-quatro idiomas. `tutorial-browser.mjs` abre os 29 tutoriais em desktop e
+quatro idiomas e verifica o texto detalhado de todos os jogos. `tutorial-browser.mjs` abre os 23 tutoriais em desktop e
 celular emulado e testa o isolamento do save, retorno de foco e pausa.
 
 `difficulty-signals.test.mjs` garante que os perfis dos 240 tabuleiros mantidos nos dados (incluindo as 10 fases arquivadas de Quarter Turn)

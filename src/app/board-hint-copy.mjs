@@ -39,15 +39,22 @@ const pieceKeys={
   '21':['vertical','horizontal'],
   '25':['downward','upward'],
   '29':['dot','triangle'],
-  '30':['dot'],
+  '30':['dot','cross'],
 };
 const facing=(a,b,w)=>b-a===-w?'up':b-a===w?'down':b>a?'right':'left';
 const location=(i,w,t)=>`${t('row')} ${Math.floor(i/w)+1}, ${t('col')} ${i%w+1}`;
 const position=(i,t)=>`${t('ring-position')} ${i}`;
-const piece=(id,v,t)=>id==='30'&&v===1?'×':t(pieceKeys[id]?.[v]??'dot');
+const piece=(id,v)=>pieceKeys[id]?.[v]??'dot';
 
 export function describeBoardHint(id,l,s,hint,t){
-  const words=(key,values={})=>t('bh-'+key).replace(/\{(\w+)\}/g,(_,p)=>values[p]);
+  let token;
+  // O mesmo modelo monta o texto acessível e a dica com a peça desenhada.
+  const words=(key,values={})=>t('bh-'+key).replace(/\{(\w+)\}/g,(_,p)=>{
+    if(p!=='piece'&&p!=='direction') return values[p];
+    const name=values[p];
+    token={name,label:t(name)};
+    return '\uE000';
+  });
   if(!hint.move) return {
     text:words(hint.status==='complete'?'complete':s.undo?.length?'unverified':'unverified-start'),cells:[],
   };
@@ -64,8 +71,8 @@ export function describeBoardHint(id,l,s,hint,t){
     id==='08'?triangleLocation(cell,w,t):coord(a);
   const to=pair||kind==='links'?coord(b):'';
   const cells=id==='10'?[cell*area+printIndex]:pair?[a,b]:[a];
-  const direction=kind==='links'?t(facing(a,b,w)):'';
-  const info={at,to,direction,n:hint.step,piece:piece(id,value,t)};
+  const direction=kind==='links'?facing(a,b,w):'';
+  const info={at,to,direction,n:hint.step,piece:piece(id,value)};
 
   let text;
   if(hint.status==='next'){
@@ -93,13 +100,15 @@ export function describeBoardHint(id,l,s,hint,t){
   }else if(hint.status==='wrong'){
     const {replacement}=hint;
     const fix=pair?words('undo'):id==='10'?words('change-print'):
-      kind==='links'&&replacement>=0?words('arrow',{at,to:coord(replacement),direction:t(facing(cell,replacement,w))}):
-      kind==='shapes'&&replacement!==undefined?words('change',{piece:piece(id,replacement,t)}):words('erase');
+      kind==='links'&&replacement>=0?words('arrow',{at,to:coord(replacement),direction:facing(cell,replacement,w)}):
+      kind==='shapes'&&replacement!==undefined?words('change',{piece:piece(id,replacement)}):words('erase');
     text=words(pair?'wrong-pair':'wrong',info)+' '+fix;
   }else if(hint.status==='conflict'){
     text=words(pair?'conflict-pair':'conflict',info);
   }else text=words('unverified');
-  return {text,cells};
+  if(!token) return {text,cells};
+  const [before,after]=text.split('\uE000');
+  return {text:before+token.label+after,cells,illustration:{...token,before,after}};
 }
 
 function triangleLocation(i,w,t){

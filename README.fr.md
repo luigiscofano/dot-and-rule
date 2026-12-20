@@ -46,7 +46,7 @@ L’anglais est la langue initiale ; le portugais brésilien, l’espagnol et le
 
 L’application s’ouvre sur le menu, pas sur un plateau. Choisissez un style ou parcourez tous les jeux, puis sélectionnez un titre. Le bouton Menu revient au catalogue sans effacer la progression. Ouvrir un jeu, changer de niveau ou revenir au catalogue ramène en haut de l’écran. L’ouverture respecte la préférence de réduction des animations. Le logo complet reste visible un instant avant de laisser place au menu. Les numéros figurent uniquement sur les cartes du catalogue et restent stables lors du filtrage, sans modifier les liens. Dans chaque jeu, l’en-tête indique le niveau ou la difficulté et la graine du niveau aléatoire. Dans l’en-tête, la lune active le mode sombre et le soleil active le mode clair, avec des icônes monochromes. Les cartes affichent le numéro, le titre et la progression sans illustration. Aucun panneau de tour n’apparaît par défaut ; sélectionnez Aide pour afficher le panneau de raisonnement.
 
-Le mode libre est le mode par défaut. Activez Mode assisté dans le jeu pour bloquer un coup qui rend le plateau impossible à résoudre, sans révéler la solution. Si la vérification ne permet pas de conclure, le jeu le signale. Indice, Annuler et Recommencer restent des commandes distinctes. Recommencer demande une confirmation dans le jeu sans effacer les niveaux terminés. L’Indice analyse la grille actuelle : il propose le premier coup, montre un coup qui permet de continuer ou signale un coup incompatible à revoir. Il ne joue pas à votre place et ne montre pas la solution complète. Le × est une annotation, pas une contrainte.
+Le mode libre est le mode par défaut. Activez Mode assisté dans le jeu pour bloquer un coup qui rend le plateau impossible à résoudre, sans révéler la solution. Si la vérification ne permet pas de conclure, le jeu le signale. Indice, Annuler et Recommencer restent des commandes distinctes. Recommencer demande une confirmation dans le jeu sans effacer les niveaux terminés. L’Indice analyse la grille actuelle : il propose le premier coup, montre un coup qui permet de continuer ou signale un coup incompatible à revoir. Il ne joue pas à votre place et ne montre pas la solution complète. L’indice affiche la même figure que sur la grille pour indiquer la pièce, avec un nom accessible. Le × est une annotation, pas une contrainte.
 
 Les commandes compactes Comment jouer et Mode assisté ont des pictogrammes, une hauteur visible de 32 px et une zone tactile de 44 px. Le message À vous de jouer reste dans un encadré distinct du plateau.
 
@@ -1267,6 +1267,8 @@ Dans `src/app` figurent le rendu, les libellés accessibles et la progression ; 
 - [Indices](docs/engenharia/dicas.md)
 - [Paquet original](docs/referencia/Dot-and-Rule-Prompt.md)
 - [Tests](tests/README.md)
+
+**Comment jouer** ouvre un guide détaillé par jeu, avec des exemples illustrés et une démonstration animée indépendante.
 
 ```sh
 node docs/referencia/testes/campanha.cjs

@@ -5,13 +5,14 @@ import {
   games, gameFor, campaignKey, campaignRevision, readSave, recordCompletion, writeSave, getLevel, newSession,
   undo, won, languages, difficulties,
 } from './session.mjs';
-import { renderBoard } from './boards.mjs';
+import { renderBoard, renderHintPiece } from './boards.mjs';
 import { copy } from './strings.mjs';
 import { playMove } from './assist.mjs';
 import { usesCellCycle } from './cell-cycles.mjs';
 import { assistCopy } from './assist-copy.mjs';
 import {technique,tutorialCopy} from './tutorial-copy.mjs';
 import {tutorials} from './tutorial-data.mjs';
+import {tutorialDetail} from './tutorial-detail.mjs';
 import {makeTutorialFrames} from './tutorial-frames.mjs';
 import {openTutorial} from './tutorial-dialog.mjs';
 import {quickRules} from './quick-rules.mjs';
@@ -257,7 +258,11 @@ function render() {
   const [kind,detail]=notice??[];
   const guided=kind==='reasoning'?describeBoardHint(game.id,level,s,detail,t):null;
   const detailText=guided?.text??t(detail);
-  const note = notice?`<aside class="notice${kind==='review'?' warning':''}"><b>${kind==='reasoning'?hintIcon:''}${t(kind)}</b>${detailText}</aside>`:'';
+  const art=guided?.illustration;
+  const hintMarkup=art
+    ? `${art.before}<span class="hint-piece" role="img" aria-label="${art.label}"><span aria-hidden="true">${renderHintPiece(art.name,game.id)}</span></span>${art.after}`
+    : detailText;
+  const note = notice?`<aside class="notice${kind==='review'?' warning':''}"><b>${kind==='reasoning'?hintIcon:''}${t(kind)}</b>${hintMarkup}</aside>`:'';
   const announcement=notice?t(kind)+': '+detailText:'';
   // Mantenha a região viva fora da área re-renderizada para que sua alteração seja anunciável.
   if(liveStatus.textContent!==announcement) liveStatus.textContent=announcement;
@@ -331,7 +336,8 @@ root.addEventListener('click',event=>{
       return t('tutorial-'+motion)+(frames[i+1].complete?' '+t('tutorial-done'):'');
     })];
     openTutorial({id:game,title:gameFor(game).title,level:example,frames,captions,
-      notes:[t('rule-'+game),t('guide-'+game),technique[game][languages.indexOf(save.lang)]],t,opener:root.querySelector('[data-action="tutorial"]')});
+      content:{goal:t('rule-'+game), gesture:t('guide-'+game), detail:tutorialDetail[game][languages.indexOf(save.lang)],
+        strategy:technique[game][languages.indexOf(save.lang)]},t,opener:root.querySelector('[data-action="tutorial"]')});
     return;
   }
   message = null;
