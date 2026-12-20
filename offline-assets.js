@@ -1,6 +1,6 @@
 // Gerado por tools/build-offline.mjs.
 self.DOT_AND_RULE_ASSETS = {
-  "version": "8d30523b369c80d3",
+  "version": "c0155089f1e3ecf2",
   "entries": [
     "./",
     "./assets/ampersand.svg",
@@ -20,6 +20,7 @@ self.DOT_AND_RULE_ASSETS = {
     "./src/app/cell-cycles.mjs",
     "./src/app/deduction-hint-copy.mjs",
     "./src/app/entrance.mjs",
+    "./src/app/hint-evidence-copy.mjs",
     "./src/app/install.mjs",
     "./src/app/junction-hint-copy.mjs",
     "./src/app/keyboard.mjs",
@@ -49,6 +50,7 @@ self.DOT_AND_RULE_ASSETS = {
     "./src/logic/expert-levels.mjs",
     "./src/logic/expert-profile.mjs",
     "./src/logic/generate.mjs",
+    "./src/logic/hint-evidence.mjs",
     "./src/logic/inflow-seeded.mjs",
     "./src/logic/inflow.mjs",
     "./src/logic/junction-hints.mjs",

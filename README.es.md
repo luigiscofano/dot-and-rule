@@ -1264,7 +1264,7 @@ En `src/app` están el renderizado, las etiquetas accesibles y el progreso; `src
 - [Modo sin conexión](docs/engenharia/pwa.md)
 - [Revisión de dificultad](docs/engenharia/dificuldade.md)
 - [Tutoriales](docs/engenharia/tutoriais.md)
-- [Pistas](docs/engenharia/dicas.md) — Después de cada pista, el botón vuelve a estar disponible en la misma partida tras 5 segundos; la capa gris retrocede de derecha a izquierda.
+- [Pistas](docs/engenharia/dicas.md) — Después de cada pista, el botón vuelve a estar disponible en la misma partida tras 5 segundos; la capa gris retrocede de derecha a izquierda. La pista explica la jugada y prioriza las deducciones que puedes comprobar en el tablero actual.
 - [Paquete original](docs/referencia/Dot-and-Rule-Prompt.md)
 - [Pruebas](tests/README.md)
 

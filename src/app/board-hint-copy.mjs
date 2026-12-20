@@ -1,9 +1,11 @@
 import {orderedGame,pairGame} from '../logic/completion.mjs';
 import {reflect} from '../logic/prints.mjs';
 import {rotate} from '../logic/rotation-prints.mjs';
+import {hintEvidenceCopy} from './hint-evidence-copy.mjs';
 
 // As instruções usam as mesmas coordenadas e nomes de peças do tabuleiro.
 export const boardHintCopy={
+  ...Object.fromEntries(Object.entries(hintEvidenceCopy).map(([key,value])=>['bh-why-'+key,value])),
   'bh-first':['First move:', 'Primeiro movimento:', 'Primer movimiento:', 'Premier coup :'],
   'bh-next':['Continue from here:', 'Continue daqui:', 'Continúa desde aquí:', 'Continuez ainsi :'],
   'bh-place':['Place this mark at {at}: {piece}.', 'Coloque esta marca em {at}: {piece}.', 'Pon esta marca en {at}: {piece}.', 'Placez cette marque en {at} : {piece}.'],
@@ -15,8 +17,6 @@ export const boardHintCopy={
   'bh-print':['Mark the difference at {at}.', 'Marque a diferença em {at}.', 'Marca la diferencia en {at}.', 'Marquez la différence en {at}.'],
   'bh-mirror-why':['It mirrors the printed dot at {from}.', 'É o reflexo do ponto impresso em {from}.', 'Es el reflejo del punto impreso en {from}.', 'C’est le reflet du point imprimé en {from}.'],
   'bh-blackout-why':['That dot appears only on print {n}.', 'Esse ponto aparece só na impressão {n}.', 'Ese punto solo aparece en la impresión {n}.', 'Ce point n’apparaît que sur l’impression {n}.'],
-  'bh-dial-why':['The two numbers add up to {n}.', 'Os dois números somam {n}.', 'Los dos números suman {n}.', 'Les deux nombres donnent une somme de {n}.'],
-  'bh-stride-why':['This uses the next distance: {n}.', 'Assim você usa a próxima distância: {n}.', 'Así usas la siguiente distancia: {n}.', 'Vous utilisez ainsi la distance suivante : {n}.'],
   'bh-cross-why':['Replace the × you left there.', 'Troque o × que você marcou ali.', 'Sustituye la × que dejaste ahí.', 'Remplacez le × que vous y avez laissé.'],
   'bh-wrong':['With the other moves in place, your move at {at} makes the puzzle impossible to finish.', 'Mantidas as outras jogadas, sua marcação em {at} impede a conclusão da fase.', 'Con las demás jugadas en su sitio, tu jugada en {at} impide terminar la fase.', 'Avec les autres coups en place, votre choix en {at} empêche de terminer le niveau.'],
   'bh-wrong-pair':['With the other moves in place, the connection between {at} and {to} makes the puzzle impossible to finish.', 'Mantidas as outras jogadas, a ligação entre {at} e {to} impede a conclusão da fase.', 'Con las demás jugadas en su sitio, la conexión entre {at} y {to} impide terminar la fase.', 'Avec les autres coups en place, le lien entre {at} et {to} empêche de terminer le niveau.'],
@@ -79,20 +79,26 @@ export function describeBoardHint(id,l,s,hint,t){
     let action, why='';
     if(pair){
       action=s.selected===a?'pair-selected':'pair';
-      if(id==='20') why=words('dial-why',{n:l.v[a]+l.v[b]});
     }else if(kind==='links') action='arrow';
     else if(id==='10') action='print';
     else if(id==='12'||id==='26') action='activate';
     else if(orderedGame(id)){
       action='move';
-      if(id==='23') why=words('stride-why',{n:l.c[s.board.dots.length]});
     }else{
       action='place';
       if(id==='01') why=words('mirror-why',{from:coord(reflect(cell,w,l.axis))});
       if(id==='02') why=words('blackout-why',{n:l.v[0].includes(cell)?1:2});
-      if(kind==='dots'&&s.board.notes.includes(cell)) why=[why,words('cross-why')].filter(Boolean).join(' ');
     }
-    text=[words(hint.first?'first':'next'),words(action,info),why].filter(Boolean).join(' ');
+    if(hint.evidence){
+      const {key,at:clue,...data}=hint.evidence;
+      why=words('why-'+key,{...data,at:clue!==undefined?coord(clue):''});
+    }else if(!why){
+      const n=id==='20'?l.v[a]+l.v[b]:
+        id==='23'?l.c[s.board.dots.length]:id==='11'?1+s.board.dots.length%2:undefined;
+      why=[words('why-'+id,{n}),words('why-'+(hint.unique?(hint.first?'only-start':'only-current'):'option'))].join(' ');
+    }
+    const note=kind==='dots'&&s.board.notes.includes(cell)?words('cross-why'):'';
+    text=[words(hint.first?'first':'next'),words(action,info),why,note].filter(Boolean).join(' ');
   }else if(hint.status==='wrong'&&hint.step){
     text=words('wrong-step',info);
   }else if(hint.status==='blocked-path'){

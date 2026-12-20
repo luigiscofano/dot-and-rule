@@ -154,3 +154,28 @@ test('as peças das dicas usam o desenho do jogo e têm nome nos quatro idiomas'
   const {illustration}=describeBoardHint('06',l,s,h,k=>copy[k]?.[0]??'');
   assert.match(renderHintPiece(illustration.name,'06'),/[←↑→↓]/);
 });
+
+test('prefere uma dedução curta ligada à cota que o jogador já preencheu',()=>{
+  const level={w:7,h:3,givens:{},quotas:[1,1,2,1,2,1,1]};
+  const s=newSession(level);
+  s.board.shapes={0:0};
+  const h=boardHint('30',level,s);
+  assert.equal(h.first,false);
+  assert.deepEqual(h.move,{kind:'shapes',cell:7,value:1});
+  assert.deepEqual(h.evidence,{key:'backbeat-column',col:1,n:1});
+  const view=describeBoardHint('30',level,s,h,k=>copy[k]?.[1]??'');
+  assert.match(view.text,/coluna 1 já tem o total de batidas \(1\)/);
+  assert.equal(view.illustration.name,'cross');
+  assert.deepEqual(view.cells,[7]);
+});
+
+test('uma alternativa válida não é anunciada como jogada obrigatória',()=>{
+  const level={w:3,h:3,root:0,channels:[
+    [0,1],[0,3],[1,2],[1,4],[2,5],[3,4],[3,6],[4,5],[4,7],[5,8],[6,7],[7,8],
+  ],clues:{}};
+  const s=newSession(level);
+  const h=boardHint('06',level,s);
+  assert.equal(h.status,'next');
+  assert.notEqual(h.unique,true);
+  assert.match(describeBoardHint('06',level,s,h,k=>copy[k]?.[1]??'').text,/opção verificada, não necessariamente a única/);
+});
