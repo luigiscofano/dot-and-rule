@@ -48,6 +48,8 @@ Créé par Luigi Scofano de Araujo. Consultez la [mention des droits d’auteur]
 
 La progression reste dans le navigateur. Sur localhost ou HTTPS, utilisez l’installation si elle est disponible ; dans Safari sur iPhone, Partager → Sur l’écran d’accueil. Une première visite complète est requise avant le jeu hors ligne.
 
+L’icône de l’application reprend le & cursif d’origine et le point final en rouge sur un fond papier.
+
 L’anglais est la langue initiale ; le portugais brésilien, l’espagnol et le français sont disponibles. La marque et les noms des jeux ne changent pas. Les thèmes clair et sombre ont leurs palettes. Navigation et libellés ne dépendent ni de la langue ni de la couleur.
 
 L’application s’ouvre sur le menu, pas sur un plateau. Sélectionnez un titre dans le catalogue, qui affiche tous les jeux regroupés par style. Le bouton Menu revient au catalogue sans effacer la progression. Ouvrir un jeu, changer de niveau ou revenir au catalogue ramène en haut de l’écran. L’ouverture respecte la préférence de réduction des animations. Le logo complet reste visible un instant avant de laisser place au menu. Dans chaque jeu, l’en-tête indique le niveau ou la difficulté et la graine du niveau aléatoire. Dans l’en-tête, la lune active le mode sombre et le soleil active le mode clair, avec des icônes monochromes. Aucun panneau de tour n’apparaît par défaut ; sélectionnez Aide pour afficher le panneau de raisonnement.
