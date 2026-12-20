@@ -355,7 +355,8 @@ async function checkGameOptions(){
             parent:sidebar.parentElement.className,grid:getComputedStyle(layout).gridTemplateAreas,
             sidebarGrid:getComputedStyle(sidebar).gridArea};
         });
-        assert.ok(geometry.right<=geometry.left+1,JSON.stringify(geometry));
+        assert.equal(geometry.parent,'play-layout layout','O painel lateral é filho direto da grade');
+        assert.ok(geometry.right<=geometry.left,JSON.stringify(geometry));
       }
     }finally{await context.close();}
   }
@@ -617,7 +618,7 @@ try {
     assert.ok(boardBox.width>=Math.min(width-36,585),'Backbeat usa a largura do tabuleiro');
     assert.ok(rulesBox.y>=actionBox.y+actionBox.height,'As regras ficam abaixo das ações');
     if(width>=920){
-      assert.ok(boardBox.x+boardBox.width<=actionBox.x+1,
+      assert.ok(boardBox.x+boardBox.width<=actionBox.x,
         'O tabuleiro fica à esquerda das ações: '+JSON.stringify({boardBox,actionBox}));
       assert.ok(helpBox.y+helpBox.height<=actionBox.y,'O tutorial completo fica acima da coluna direita');
     }else{

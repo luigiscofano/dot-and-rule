@@ -345,7 +345,7 @@ function render() {
     attrs:`aria-pressed="${save.active===today.key}"`,
   });
   const intro=`<div class="intro">
-    <div class="play-heading">${action('menu','<span aria-hidden="true">‹</span> Menu',{className:'play-menu'})}<h1 tabindex="-1">${game.title}</h1><div class="play-heading-controls">${settingsButton}${gear}</div>
+    <div class="play-heading">${action('menu','<span aria-hidden="true">‹</span> Menu',{className:'play-menu'})}<h1 tabindex="-1">${game.title}</h1><div class="play-heading-controls">${settingsButton}${gear}</div></div>
     <div class="play-phase">${phaseButton}${levels}${dailyControl}</div>${randomForm}
   </div>`;
   const notice = (generation?['randomWorking','randomBandSearch']:message) ?? (done ? ['levelComplete','success'] : null);

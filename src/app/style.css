@@ -622,9 +622,7 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
 .quick-rhythm circle.given { fill:var(--red); }
 @media(min-width:920px) {
   .play-layout { grid-template-columns:minmax(0,2fr) minmax(265px,1fr); grid-template-areas:"intro help" "field sidebar" "save save"; gap:14px 30px; margin-block:20px 36px; }
-  /* O tabuleiro mede sua coluna, sem empurrar ou encobrir o painel lateral. */
-  .play-layout > .field { grid-area:2 / 1; grid-template-columns:minmax(0,1fr); justify-items:start; }
-  .play-layout > .play-sidebar { grid-area:2 / 2; }
+  .play-layout .field { justify-items:start; }
   .play-heading { grid-template-columns:auto minmax(0,1fr) auto; gap:12px; }
   .play-heading h1 { text-align:start; }
   .play-phase { max-width:none; margin:3px 0 0; grid-template-columns:auto minmax(0,1fr); gap:8px; }
