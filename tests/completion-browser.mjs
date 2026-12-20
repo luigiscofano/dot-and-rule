@@ -40,8 +40,12 @@ try {
     await press('back-level');
     assert.equal(await el('l1').getAttribute('aria-pressed'),'true');
     await press('assist');
-    page.once('dialog',dialog=>dialog.accept());
     await press('restart');
+    const confirmation=page.getByRole('dialog',{name:'Reiniciar esta fase?'});
+    await confirmation.getByRole('button',{name:'Reiniciar',exact:true}).click();
+    await page.locator('.restart-dialog').waitFor({state:'detached'});
+    await page.waitForFunction(()=>document.activeElement?.dataset.action==='restart');
+    assert.equal(await page.locator('.victory').count(),0);
     assert.equal(await style('l1'),'dotted');
     for(const i of [3,6,11]) await press('c'+i);
     assert.equal(await style('l1'),'solid');
