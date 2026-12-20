@@ -526,10 +526,10 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
   overflow:auto; padding:8px; border:1px solid var(--structure); border-radius:7px;
   color:var(--ink); background:var(--paper); box-shadow:0 6px 20px #0002;
 }
+.game-options { display:none; }
 .game-options[open] { display:grid; }
 .play-phase .phase-picker[hidden] { display:none; }
 .game-options > button { justify-content:flex-start; text-align:start; padding-inline:8px; }
-.game-options .utilities { justify-content:start; }
 .play-layout .random { margin:6px auto 0; max-width:530px; }
 .play-layout .field { align-self:start; }
 .play-layout .field > :is(.board,.graph,.backbeat) { width:min(100%,660px); }
