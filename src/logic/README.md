@@ -150,3 +150,5 @@ ligações plausíveis, cruzamentos de restrições e profundidade de percurso.
 ### Geração Muito difícil
 
 `expert-levels.mjs` usa parâmetros por mecânica, tamanho mínimo e a pressão da fase 10 como referência. O validador rejeita candidatas sem prova de solução única. Consulte a [metodologia](../../docs/engenharia/dificuldade-muito-dificil.md).
+
+[Backbeat](../../docs/edition/30-backbeat/README.md) cruza trios igualmente espaçados com os limites das cotas. O modo assistido verifica se as escolhas deixam alguma conclusão viável sem importar um gabarito.

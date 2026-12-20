@@ -46,7 +46,7 @@ EXTRA = [
  ('Razonamiento','Símbolos y pistas','Error común','Progresión'),
  ('Raisonnement','Symboles et indices','Erreur courante','Progression'),
 ]
-MOTOR = ['prints','prints','deductions','rigid-line','trails','inflow','covers','deductions','placement','rotation-prints','trails','rings','covers','rotation-prints','rotation-prints','placement','placement','trails','pattern-grids','rings','pattern-grids','covers','paired-routes','paired-routes','deductions','pattern-grids','deductions','tandem','split-vote']
+MOTOR = ['prints','prints','deductions','rigid-line','trails','inflow','covers','deductions','placement','rotation-prints','trails','rings','covers','rotation-prints','rotation-prints','placement','placement','trails','pattern-grids','rings','pattern-grids','covers','paired-routes','paired-routes','deductions','pattern-grids','deductions','tandem','split-vote','backbeat']
 FORMAT = {
  # Um sinal interpretável de cada tabuleiro, acompanhado pelo nome nos quatro idiomas.
  '01': ('reflections','source dots','pontos originais','puntos originales','points d’origine'),
@@ -77,6 +77,7 @@ FORMAT = {
  '26': ('intersections','intersections','cruzamentos','cruces','intersections'),
  '27': ('directions','directions','direções','direcciones','directions'),
  '28': ('undecided','undecided regions','regiões em aberto','regiones pendientes','régions indécises'),
+ '30': ('open','unfilled cells','casas a preencher','casillas por rellenar','cases à remplir'),
  '29': ('open','empty cells','casas vazias','casillas vacías','cases vides'),
 }
 
@@ -233,8 +234,14 @@ def build(ids, screenshots, diagrams, refresh_plates):
     if screenshots:
         from playwright.sync_api import sync_playwright
     records = [g for g in read_records() if not ids or g['id'] in ids]
-    if refresh_plates or any(not plates.output(g['id'],'step',0).exists() for g in records):
-        plates.capture(records)
+    # Backbeat oferece diagramas dos estados canônicos sem navegador.
+    diagrams_only = [g for g in records if diagrams and g['id']=='30']
+    for game in diagrams_only:
+        from edition_diagram_last import backbeat_plates
+        backbeat_plates(game,plates.output)
+    browser_records = [g for g in records if g not in diagrams_only]
+    if browser_records and (refresh_plates or any(not plates.output(g['id'],'step',0).exists() for g in browser_records)):
+        plates.capture(browser_records)
     def each(page=None):
         for game in records:
             if ids and game['id'] not in ids: continue

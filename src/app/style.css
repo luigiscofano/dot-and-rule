@@ -123,6 +123,11 @@ p { margin:.45em 0; }
 .field { grid-area:field; display:grid; gap:10px; place-items:center; min-width:0; align-self:center; }
 .board,.graph { position:relative; isolation:isolate; width:min(100%,530px); display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); }
 .board { border:1.5px solid var(--ink); }
+.backbeat { width:min(100%,530px); min-width:0; }
+.backbeat .board { width:100%; }
+.backbeat-totals { display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); padding-inline:1.5px; text-align:center; font-size:.82rem; font-variant-numeric:tabular-nums; }
+.backbeat-totals span { border-bottom:2px solid transparent; padding:.2rem 0; }
+.backbeat-totals .matching { border-bottom-color:currentColor; }
 .board.tandem { border-width:2px; }
 .cell,.node-slot { aspect-ratio:1; }
 .cell { display:grid; place-items:center; position:relative; box-shadow:inset 0 0 0 .5px var(--fine); }

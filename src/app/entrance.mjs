@@ -17,7 +17,7 @@ export function wordmark(animated=false) {
 }
 
 export function gameFromHash(hash) {
-  return /^#game-(0[1-9]|1\d|2\d)$/.exec(hash)?.[1]??null;
+  return /^#game-(0[1-9]|1\d|2\d|30)$/.exec(hash)?.[1]??null;
 }
 
 export function catalogNumbers(groups, games) {

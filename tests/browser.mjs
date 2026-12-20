@@ -101,7 +101,7 @@ try {
     const el = action=>page.locator(`[data-action="${action}"]`).first();
     const press = async action=>touch ? el(action).tap() : el(action).press('Enter');
     await page.goto(process.env.APP_URL ?? 'http://127.0.0.1:8765');
-    assert.equal(await page.locator('.catalog button').count(),22);
+    assert.equal(await page.locator('.catalog button').count(),23);
     assert.equal(await page.locator('.field').count(),0);
     assert.equal(await page.locator('.catalog button svg, .catalog button img').count(),0);
     const catalogFits=()=>page.locator('.catalog button').evaluateAll(cards=>cards.every(card=>{
@@ -114,7 +114,7 @@ try {
     }));
     assert.ok(await catalogFits(),'Índice, título e seta cabem em cada cartão');
 
-    assert.deepEqual(await page.locator('.catalog-index').allTextContents(),Array.from({length:22},(_,i)=>String(i+1).padStart(2,'0')));
+    assert.deepEqual(await page.locator('.catalog-index').allTextContents(),Array.from({length:23},(_,i)=>String(i+1).padStart(2,'0')));
     assert.equal(await page.locator('.home-brand').evaluate(el=>getComputedStyle(el,'::after').borderTopStyle),'double');
     assert.equal(await page.locator('.catalog-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width>760?3:2);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -124,6 +124,24 @@ try {
     assert.ok(await catalogFits(),'O tema escuro mantém os índices e títulos alinhados');
     await press('theme');
     await page.locator('.theme-icon--moon').waitFor({state:'visible'});
+    await press('g30');
+    await page.getByRole('heading',{name:'Backbeat',exact:true}).waitFor();
+    const backbeat=page.locator('.field .backbeat');
+    assert.equal(await backbeat.locator('.backbeat-totals span').count(),7);
+    assert.equal(await backbeat.locator('button.cell:disabled').count(),4);
+    const beatCell=backbeat.locator('button.cell:not(:disabled)').first();
+    await beatCell.click();
+    await beatCell.locator('.symbol.dot').waitFor();
+    await beatCell.click();
+    await beatCell.locator('.exclusion-mark').waitFor();
+    await page.reload();
+    await beatCell.locator('.exclusion-mark').waitFor();
+    await beatCell.click();
+    assert.equal(await beatCell.locator('.symbol,.exclusion-mark').count(),0);
+    await press('l10');
+    assert.equal(await backbeat.locator('.backbeat-totals span').count(),9);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Backbeat cabe na largura disponível');
+    await press('menu');
     // O exemplo aprovado foi Misprint, na terceira fase, com as duas variantes de assistência.
     await press('g10');
     await press('l3');
@@ -221,7 +239,7 @@ try {
       assert.equal(await el('g'+removed).count(),0,removed);
       await page.goto(appUrl+'#game-'+removed);
       await page.waitForURL(url=>url.hash==='');
-      assert.equal(await page.locator('.catalog button').count(),22);
+      assert.equal(await page.locator('.catalog button').count(),23);
       assert.equal(await page.locator('.field').count(),0);
     }
     await page.goto(appUrl+'#game-06');

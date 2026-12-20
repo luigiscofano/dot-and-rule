@@ -5,13 +5,13 @@ import {campaignKey,games,getLevel,newSession,readSave} from '../src/app/session
 import {renderBoard} from '../src/app/boards.mjs';
 
 test('menu é a rota padrão e só aceita rotas de jogos do catálogo',()=>{
-  for(const value of ['', '#play', '#game-00', '#game-30', '#game-01-extra']) assert.equal(gameFromHash(value),null);
+  for(const value of ['', '#play', '#game-00', '#game-31', '#game-01-extra']) assert.equal(gameFromHash(value),null);
   for(const {id} of games) assert.equal(gameFromHash('#game-'+id),id);
 });
 test('catálogo filtra por estilo sem abrir uma partida ou apagar opções',()=>{
   const groups=['position','lines','patterns'];
   const numbers=catalogNumbers(groups,games);
-  assert.deepEqual([...numbers.values()],Array.from({length:22},(_,i)=>String(i+1).padStart(2,'0')));
+  assert.deepEqual([...numbers.values()],Array.from({length:23},(_,i)=>String(i+1).padStart(2,'0')));
   for(const filter of ['all',...groups]){
     const html=gameMenu({groups,filter,games,numbers,t:k=>k,action:(id,label)=>`<button id="${id}">${label}</button>`,completed:()=>0});
     assert.equal((html.match(/id="g\d+"/g)??[]).length, games.filter(g=>filter==='all'||g.group===filter).length);

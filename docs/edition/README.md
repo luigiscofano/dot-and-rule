@@ -82,6 +82,8 @@ redação, atualize as fontes, reexporte e confira links, exemplos e páginas.
 | 28 | [Tandem](28-tandem/README.md) | [PDF](28-tandem/manual.pdf) |
 | 29 | [Split Vote](29-split-vote/README.md) | [PDF](29-split-vote/manual.pdf) |
 
+| 30 | [Backbeat](30-backbeat/README.md) | [PDF](30-backbeat/manual.pdf) |
+
 ## Arquivo histórico
 
 - [Quarter Turn, retirado do site](14-quarter-turn/README.md) · [PDF](14-quarter-turn/manual.pdf)

@@ -190,6 +190,8 @@ const result = configurations.map(([id, generate, seeds]) => ({
     ].map(({level, ...entry}) => entry);
   }),
 }));
+const backbeat = JSON.parse(readFileSync(new URL('../docs/edition/30-backbeat/campaign-source.json', import.meta.url)));
+result.push({id:'30',levels:backbeat});
 const output = new URL('../src/app/campaign.mjs', import.meta.url);
 const content = 'export const campaign = ' + JSON.stringify(result, null, 2) + ';\n';
 if (process.argv.includes('--check')) {

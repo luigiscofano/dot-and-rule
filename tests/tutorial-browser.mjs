@@ -17,7 +17,7 @@ try {
     if(mobile) await page.locator('#language').selectOption('pt-BR');
     for(const {id,title} of games){
       if(await el('menu').count()) await el('menu').click();
-      assert.equal(await page.locator('.catalog button').count(),22,title);
+      assert.equal(await page.locator('.catalog button').count(),23,title);
       await el('g'+id).click();
       const saveBefore=await page.evaluate(()=>localStorage.getItem('dot-and-rule.save.v1'));
       await tap(el('tutorial'));
@@ -50,5 +50,5 @@ try {
     assert.deepEqual(errors,[]);
     await page.close();
   }
-  console.log('22 tutoriais: desktop e celular, isolamento do progresso, foco e movimento reduzido.');
+  console.log('23 tutoriais: desktop e celular, isolamento do progresso, foco e movimento reduzido.');
 }finally{await browser.close();}

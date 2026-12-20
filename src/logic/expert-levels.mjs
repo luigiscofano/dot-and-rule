@@ -29,6 +29,7 @@ export const expertOptions=Object.freeze({
   '27':{width:7,minClues:11,dotsCount:9},
   '28':{width:9,regions:16,minimumOpen:24,targetOpen:30},
   '29':{width:8,minimumOpen:46,targetOpen:50},
+  '30':{expert:true},
 });
 
 export function boardArea(id,{w,h}){
