@@ -3,12 +3,8 @@ import {catalogDescription} from './catalog-description.mjs';
 import {paintOpeningInk} from './opening-ink.mjs';
 
 const shellLabels = {
-  styles:['Game styles','Estilos de jogo','Estilos de juego','Styles de jeu'],
-  all:['All','Todos','Todos','Tous'],
   heading:['Choose a game','Escolha um jogo','Elige un juego','Choisissez un jeu'],
-  gameCount:['games','jogos','juegos','jeux'],
   'menu-overline':['Logic games','Jogos de lógica','Juegos de lógica','Jeux de logique'],
-  'menu-tagline':['Short rules. Puzzles that make you think.','Regras curtas. Problemas que fazem pensar.','Reglas breves. Retos que te hacen pensar.','Des règles courtes. Des énigmes qui font réfléchir.'],
   'menu-settings':['Settings','Configurações','Configuración','Paramètres'],
   'menu-compact':['Compact grid','Grade compacta','Cuadrícula compacta','Grille compacte'],
   'menu-compact-help':['Show more games per row.','Mostra mais jogos por linha.','Muestra más juegos por fila.','Affiche plus de jeux par ligne.'],
@@ -36,9 +32,8 @@ export function catalogNumbers(groups, games) {
   return new Map(ordered.map(({id},index)=>[id,String(index+1).padStart(2,'0')]));
 }
 
-export function gameMenu({groups, filter, games, numbers, t, action, completed, compact=false, language=0}) {
-  const filters=['all',...groups].map(g=>action('style-'+g,t(g),{attrs:`aria-pressed="${filter===g}"`})).join('');
-  const sections=groups.filter(g=>filter==='all'||filter===g).map(group=>{
+export function gameMenu({groups, games, numbers, t, action, completed, compact=false, language=0}) {
+  const sections=groups.map(group=>{
     const entries=games.filter(game=>game.group===group).map(game=>{
       const count=completed(game.id);
       const progress=count?`<small class="guide-progress">${count}/10</small>`:'';
@@ -55,10 +50,7 @@ export function gameMenu({groups, filter, games, numbers, t, action, completed, 
   }).join('');
   return `<main class="home-menu">
     <div class="catalog-intro"><p class="catalog-overline">${t('menu-overline')}</p>
-      <h1 tabindex="-1">${t('heading')}<span aria-hidden="true">.</span></h1><p class="catalog-tagline">${t('menu-tagline')}</p></div>
-    <div class="home-selection">
-      <div class="style-filter" role="group" aria-label="${t('styles')}">${filters}</div>
-    </div>
+      <h1 tabindex="-1">${t('heading')}<span aria-hidden="true">.</span></h1></div>
     <div class="catalog${compact?' catalog--compact':''}">${sections}</div>
     <section class="project-about" aria-labelledby="project-about-title">
       <h2 id="project-about-title">${t('about-project')}</h2>
