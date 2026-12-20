@@ -283,7 +283,9 @@ function render() {
   }
   const s = gameState(), game = gameFor(id()), done = won(id(),level,s);
   const [,value,seed] = save.active.split(':');
-  const daily = value==='daily';
+  const round=dailyFromKey(save.active);
+  const daily=Boolean(round);
+  const today=dailyPuzzle(new Date(),game.id);
   const random = seed !== undefined && !daily;
   if(!done&&s.undo.length) rememberSession(save,save.active);
   // Comemore a transição real, não uma recarga ou a leitura de uma fase já concluída.
@@ -306,7 +308,7 @@ function render() {
   const settingsButton=action('options','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>',{
     label:t('game-options'),className:'game-options-toggle',attrs:`aria-expanded="${openPanel==='options'}" aria-controls="game-options"`,
   });
-  const phaseLabel=daily?t('menu-daily'):random?`${t(value)} · ${t('seed')} ${seed}`:t('level')+' '+value;
+  const phaseLabel=daily?(round.difficulty?t(round.difficulty):t('menu-daily')):random?`${t(value)} · ${t('seed')} ${seed}`:t('level')+' '+value;
   const phaseButton=action('levels',`<span class="eyebrow">${phaseLabel}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>`,{
     className:'phase-toggle',attrs:`aria-expanded="${openPanel==='levels'}" aria-controls="campaign-choices"`,
   });
@@ -317,9 +319,15 @@ function render() {
     ${assist}
     ${wideGame.matches?'':settings}
   </div>`;
+  const dailyComplete=Boolean(save.completed[today.key]);
+  const dailyLabel=t('menu-daily');
+  const dailyControl=action('daily-game',dailyLabel+(dailyComplete?' <span aria-hidden="true">✓</span>':''),{
+    className:'phase-daily',label:dailyComplete?dailyLabel+' · '+t('menu-daily-done'):dailyLabel,
+    attrs:`aria-pressed="${save.active===today.key}"`,
+  });
   const intro=`<div class="intro">
     <div class="play-heading">${action('menu','<span aria-hidden="true">‹</span> Menu',{className:'play-menu'})}<h1 tabindex="-1">${game.title}</h1></div>
-    <div class="play-phase">${phaseButton}${settingsButton}${levels}${options}</div>${randomForm}
+    <div class="play-phase">${phaseButton}${settingsButton}${levels}${options}${dailyControl}</div>${randomForm}
   </div>`;
   const notice = (generation?['randomWorking','randomBandSearch']:message) ?? (done ? ['levelComplete','success'] : null);
   const [kind,detail]=notice??[];
@@ -405,6 +413,11 @@ root.addEventListener('click',event=>{
     openPanel=openPanel===a?null:a;
     render();
     root.querySelector(`[data-action="${a}"]`)?.focus({preventScroll:true});
+    return;
+  }
+  if(a==='daily-game'){
+    const today=dailyPuzzle(new Date(),id());
+    if(save.active!==today.key){cancelGeneration();go(today.key);renderScreen(event.detail===0);}
     return;
   }
   if(a==='restart'){askRestart();return;}
@@ -508,7 +521,7 @@ window.addEventListener('popstate',()=>{
   renderScreen(true);
 });
 function refreshDailyMenu(){
-  if(menu&&!menuSettings?.open&&menuFeature?.daily.key!==dailyPuzzle().key) render();
+  if(!menu||(!menuSettings?.open&&menuFeature?.daily.key!==dailyPuzzle().key)) render();
 }
 document.addEventListener('visibilitychange',()=>{
   if(!document.hidden) refreshDailyMenu();

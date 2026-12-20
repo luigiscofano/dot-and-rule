@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {dailyFromKey,dailyPuzzle,rememberSession,resumeCandidateKeys} from '../src/app/daily-menu.mjs';
+import {dailyDifficulties,dailyFromKey,dailyPuzzle,rememberSession,resumeCandidateKeys} from '../src/app/daily-menu.mjs';
 import {catalogNumbers,entranceCopy,gameMenu} from '../src/app/entrance.mjs';
-import {campaignKey,campaignRevision,games,getLevel,newSession,readSave,writeSave} from '../src/app/session.mjs';
+import {campaignKey,campaignRevision,games,getLevel,newSession,readSave,won,writeSave} from '../src/app/session.mjs';
 
 test('a virada do desafio diário é compartilhada em UTC, não no horário local',()=>{
   const after=dailyPuzzle(new Date('2027-01-01T00:00:00.000Z'));
@@ -11,25 +11,43 @@ test('a virada do desafio diário é compartilhada em UTC, não no horário loca
   assert.notEqual(dailyPuzzle(new Date('2026-12-31T23:59:59.999Z')).id,after.id);
   assert.deepEqual(dailyFromKey(after.key),after);
   assert.equal(dailyFromKey('11:daily:'+after.date),null);
+  assert.equal(dailyFromKey('28:daily-v2:2027-02-30'),null);
   assert.equal(dailyFromKey('28:daily:2027-02-30'),null);
 });
 
-test('a rotação visita todos os jogos ativos e só usa tabuleiros da campanha',()=>{
-  const start=Date.parse('2027-01-01T00:00:00Z'), seen=new Set();
-  for(let index=0;index<6*games.length;index++){
-    const daily=dailyPuzzle(new Date(start+index*86_400_000));
-    const campaign=campaignKey(daily.id,daily.phase);
-    assert.ok(games.some(({id})=>id===daily.id));
-    assert.equal(getLevel(daily.key),getLevel(campaign));
-    assert.equal(campaignRevision(daily.key),campaignRevision(campaign));
-    seen.add(campaign);
+test('todos os jogos têm um tabuleiro diário, com as quatro dificuldades distribuídas por data',()=>{
+  const date=new Date('2027-01-01T00:00:00Z');
+  const tiersByGame=new Map(games.map(({id})=>[id,new Set()]));
+  for(let offset=0;offset<28;offset++){
+    const next=new Date(date.getTime()+offset*86_400_000);
+    const day=games.map(({id})=>dailyPuzzle(next,id));
+    assert.equal(new Set(day.map(round=>round.key)).size,games.length);
+    assert.ok(day.some(round=>round.key===dailyPuzzle(next).key));
+    for(const round of day){
+      assert.deepEqual(dailyFromKey(round.key),round);
+      const tiers=tiersByGame.get(round.id);
+      if(tiers.has(round.difficulty)) continue;
+      const level=getLevel(round.key);
+      assert.ok(level.w>0);
+      assert.equal(won(round.id,level,newSession(level)),false);
+      assert.deepEqual(getLevel(round.key),level);
+      tiers.add(round.difficulty);
+    }
   }
-  assert.equal(seen.size,games.length*6);
+  for(const tiers of tiersByGame.values()) assert.deepEqual([...tiers].sort(),[...dailyDifficulties].sort());
+});
+
+test('a partida diária antiga mantém o tabuleiro da edição original',()=>{
+  const date=new Date('2027-01-01T00:00:00Z');
+  const {id}=dailyPuzzle(date);
+  const key=id+':daily:2027-01-01';
+  const {phase}=dailyFromKey(key);
+  assert.equal(getLevel(key),getLevel(campaignKey(id,phase)));
 });
 
 test('retomada preserva a fase aleatória exata e não mistura sessão diária com campanha',()=>{
   const daily=dailyPuzzle(new Date('2027-01-01T12:00:00Z'));
-  const campaign=campaignKey(daily.id,daily.phase);
+  const campaign=campaignKey(daily.id,1);
   const seeded='28:easy:17';
   let data;
   const storage={getItem:()=>data,setItem:(_,value)=>{data=value;}};

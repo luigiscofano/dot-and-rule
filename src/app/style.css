@@ -608,3 +608,11 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
   .play-phase .phase-picker,.play-phase .game-options { justify-self:start; width:250px; }
   .play-layout .random { margin-inline:0; }
 }
+
+/* Atalho diário separado do seletor de fases, sem ocupar espaço do tabuleiro. */
+.play-phase .phase-daily { grid-row:3; grid-column:1 / -1; justify-self:center; min-height:44px;
+  padding:0 10px; color:var(--red); font-size:.85rem; }
+.play-phase .phase-daily[aria-pressed=true] { text-decoration:underline; text-underline-offset:3px; }
+@media (min-width:920px) {
+  .play-phase .phase-daily { grid-row:1; grid-column:3; justify-self:start; }
+}
