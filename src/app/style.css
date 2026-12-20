@@ -522,6 +522,7 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
 .restart-dialog p { margin:10px 0 18px; }
 .restart-options { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; }
 .restart-options button { min-height:44px; padding-inline:12px; border:1px solid var(--fine); border-radius:4px; }
+.restart-options [value="cancel"]:focus-visible { outline-color:var(--fade); }
 .restart-options [value="restart"] { border-color:var(--red); background:var(--rose); }
 
 .play-actions button[data-action=hint] {
