@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {revealPlayControl,selectPlayLanguage} from './play-controls.mjs';
 import { chromium, firefox, webkit } from 'playwright';
 
 const browserName=process.env.DAR_BROWSER??'chromium';
@@ -99,7 +100,7 @@ try {
     const errors=[];
     page.on('pageerror',error=>errors.push(String(error)));
     const el = action=>page.locator(`[data-action="${action}"]`).first();
-    const press = async action=>touch ? el(action).tap() : el(action).press('Enter');
+    const press = async action=>{const button=await revealPlayControl(page,action);return touch?button.tap():button.press('Enter');};
     await page.goto(process.env.APP_URL ?? 'http://127.0.0.1:8765');
     assert.equal(await page.locator('.catalog button').count(),23);
     assert.equal(await page.locator('.field').count(),0);
@@ -128,6 +129,21 @@ try {
     await page.getByRole('heading',{name:'Backbeat',exact:true}).waitFor();
     const backbeat=page.locator('.field .backbeat');
     assert.equal(await backbeat.locator('.backbeat-totals span').count(),7);
+    const boardBox=await backbeat.boundingBox();
+    const actionBox=await page.locator('.play-actions').boundingBox();
+    const rulesBox=await page.locator('.quick-rules').boundingBox();
+    const helpBox=await el('tutorial').boundingBox();
+    assert.equal(await page.locator('.quick-rules h2').evaluate(el=>getComputedStyle(el).fontSize),'15px');
+    assert.ok(boardBox.width>=Math.min(width-36,585),'Backbeat usa a largura do tabuleiro');
+    assert.ok(rulesBox.y>=actionBox.y+actionBox.height,'As regras ficam abaixo das ações');
+    if(width>=920){
+      assert.ok(boardBox.x+boardBox.width<=actionBox.x,'O tabuleiro fica à esquerda das ações');
+      assert.ok(helpBox.y+helpBox.height<=actionBox.y,'O tutorial completo fica acima da coluna direita');
+    }else{
+      assert.ok(actionBox.y>=boardBox.y+boardBox.height,'As ações ficam abaixo do tabuleiro');
+      assert.ok(helpBox.y>=actionBox.y+actionBox.height && rulesBox.y>=helpBox.y+helpBox.height,
+        'Ordem no celular: ações, tutorial completo, regras');
+    }
     assert.equal(await backbeat.locator('button.cell:disabled').count(),4);
     const counts=backbeat.locator('.backbeat-row-counts span');
     const checkCountsAligned=async w=>assert.ok(await backbeat.evaluate((board,columns)=>{
@@ -174,14 +190,14 @@ try {
     };
     const levelLabels={'pt-BR':'Fase 3',es:'Nivel 3',fr:'Niveau 3',en:'Level 3'};
     const assertPrintsVisible=async()=>{
-      assert.deepEqual(await page.locator('.rot-copies [role="group"]').evaluateAll(
+      assert.deepEqual(await page.locator('.field .rot-copies [role="group"]').evaluateAll(
         copies=>copies.filter(copy=>copy.getBoundingClientRect().width>0)
           .map(copy=>copy.getAttribute('aria-label'))),['0°','90°','180°','270°']);
-      assert.equal(await page.locator('.rot-copies button:not(.cell)').count(),0);
+      assert.equal(await page.locator('.field .rot-copies button:not(.cell)').count(),0);
     };
     await assertPrintsVisible();
     assert.equal(await el('align-prints').count(),0);
-    const printGrid=await page.locator('.rot-copies').first().evaluate(grid=>{
+    const printGrid=await page.locator('.field .rot-copies').first().evaluate(grid=>{
       const width=grid.getBoundingClientRect().width;
       const maxWidth=15*parseFloat(getComputedStyle(document.documentElement).fontSize);
       const fieldWidth=grid.closest('.field').clientWidth;
@@ -195,15 +211,16 @@ try {
       return save.sessions[save.active].aligned;
     }),false);
     for (const language of ['pt-BR','es','fr','en']) {
-      await page.locator('#language').selectOption(language);
+      await selectPlayLanguage(page,language);
       assert.equal(await page.locator('.eyebrow').textContent(),levelLabels[language]);
-      const captions=page.locator('.rot-copies figcaption');
+      const captions=page.locator('.field .rot-copies figcaption');
       assert.deepEqual(await captions.allTextContents(),captionsByLanguage[language]);
       assert.ok(await captions.evaluateAll(nodes=>nodes.every(caption=>{
         const board=caption.previousElementSibling.getBoundingClientRect();
         const label=caption.getBoundingClientRect();
         return label.width>0&&label.top>=board.bottom;
       })));
+      await revealPlayControl(page,'assist');
       for (const button of [tutorial,assist]) {
         const box=await button.boundingBox();
         const insets=await button.evaluate(node=>{
@@ -228,7 +245,7 @@ try {
     const hintPanel=page.locator('.notice');
     assert.match(await hintPanel.textContent(),/^Reasoning.+/s);
     await hintPanel.locator('.hint-icon[aria-hidden="true"]').waitFor({state:'visible'});
-    assert.equal(await hintPanel.evaluate(panel=>getComputedStyle(panel).gridArea),'notice');
+    assert.equal(await hintPanel.evaluate(panel=>getComputedStyle(panel).gridArea),'auto');
     await press('l3');
     assert.equal(await hintPanel.count(),0);
     assert.equal(await tutorial.getAttribute('aria-haspopup'),'dialog');
@@ -239,6 +256,7 @@ try {
     await press('theme');
     await press('assist');
     assert.equal(await assist.getAttribute('aria-pressed'),'true');
+    await revealPlayControl(page,'assist');
     assert.notEqual(await assist.locator('circle').evaluate(node=>getComputedStyle(node).transform),'none');
     await press('assist');
     assert.equal(await assist.getAttribute('aria-pressed'),'false');
@@ -252,6 +270,10 @@ try {
         await press(cardId);
         assert.match(await page.locator('.eyebrow').textContent(),/^Level [1-9][0-9]*$/,cardId);
         assert.equal(await page.locator('.notice').count(),0,cardId);
+        const card=page.locator('.quick-rules[data-rules-for="'+cardId.slice(1)+'"]');
+        assert.equal(await card.count(),1,cardId);
+        assert.equal(await card.locator('button,[data-action]').count(),0,cardId);
+        assert.ok(await card.locator('.quick-illustration > *').first().isVisible(),cardId);
         await press('menu');
       }
     }
@@ -276,10 +298,10 @@ try {
     await page.getByRole('heading',{name:'Tandem',exact:true}).waitFor();
     const menuButton=page.getByRole('button',{name:'Menu',exact:true});
     assert.equal(await menuButton.count(),1);
-    assert.equal(await menuButton.evaluate(el=>el.nextElementSibling?.querySelector('select')?.id),'language');
+    assert.equal(await menuButton.evaluate(el=>el.nextElementSibling?.tagName),'H1');
     const menuBox=await menuButton.boundingBox();
-    const langBox=await page.locator('#language').boundingBox();
-    assert.ok(menuBox.x+menuBox.width<=langBox.x,'Menu à esquerda do idioma');
+    const headingBox=await page.locator('.play-heading h1').boundingBox();
+    assert.ok(menuBox.x+menuBox.width<=headingBox.x+1,'Menu à esquerda do título');
     assert.ok(menuBox.height>=44&&menuBox.width>=44,'Alvo de toque do Menu');
     const start=await page.locator('.cell:not([disabled])').first().getAttribute('data-action');
     await press('tool-cross');
@@ -294,7 +316,7 @@ try {
     }
     await page.locator(selectedTheme==='dark'?'.theme-icon--sun':'.theme-icon--moon').waitFor({state:'visible'});
     assert.equal(await meta(page,selectedTheme).getAttribute('media'),'all');
-    await page.locator('#language').selectOption('fr');
+    await selectPlayLanguage(page,'fr');
     await page.reload();
     assert.equal(await page.locator('html').getAttribute('lang'),'fr');
     assert.ok((await el(start).getAttribute('class')).includes('crossed'));
@@ -302,7 +324,7 @@ try {
     await press('random');
     await page.locator('#difficulty').selectOption('hard');
     await press('generate');
-    await el('campaign').waitFor();
+    await el('campaign').waitFor({state:'attached'});
     assert.match(await page.locator('.eyebrow').textContent(),/^Difficile · Graine \d+$/);
     const seedLabel=await page.locator('.eyebrow').textContent();
     await page.reload();
@@ -340,7 +362,7 @@ try {
     await press('menu');
     await press('g02');
     await page.getByRole('heading',{name:'Blackout',exact:true}).waitFor();
-    assert.equal(await page.locator('.print-comparison [role=img]').count(),2);
+    assert.equal(await page.locator('.field .print-comparison [role=img]').count(),2);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     for (const [id,name,actions] of [
       ['03','Ripple',['c4','c5']],
@@ -368,11 +390,11 @@ try {
       }
       if(id==='25'){
         assert.equal(await page.locator('.field .tools').count(),0);
-        const tip=page.locator('.slant-tip');
+        const tip=page.locator('.field .slant-tip');
         const cell=el('c0');
-        await page.locator('#language').selectOption('pt-BR');
+        await selectPlayLanguage(page,'pt-BR');
         assert.match(await tip.textContent(),/Clique ou toque na casa/);
-        await page.locator('#language').selectOption('fr');
+        await selectPlayLanguage(page,'fr');
         assert.match(await tip.textContent(),/Cliquez ou touchez la case/);
         await press('c0');
         assert.equal(await cell.locator('.diagonal.descending').count(),1);
@@ -436,7 +458,7 @@ try {
       await el('advance').waitFor({state:'visible'});
       await press('l10');
       for(const lang of ['en','pt-BR','es','fr']){
-        await page.locator('#language').selectOption(lang);
+        await selectPlayLanguage(page,lang);
         assert.equal(await page.locator('html').getAttribute('lang'),lang);
       }
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
@@ -459,7 +481,7 @@ try {
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
       if(id==='24'){
         await press('l4');
-        const board=page.locator('.halfway-board');
+        const board=page.locator('.field .halfway-board');
         const assertShared=async(symbols)=>{
           assert.equal(await board.locator('.pair-diamond.shared').count(),symbols);
           const geometry=await board.evaluate(board=>Array.from(board.querySelectorAll('.pair-diamond.shared'),diamond=>{
@@ -509,7 +531,7 @@ try {
       await press('g'+id);
       await page.getByRole('heading',{name,exact:true}).waitFor();
       if(id==='10'){
-        assert.deepEqual(await page.locator('.rot-copies [role="group"]').evaluateAll(groups=>
+        assert.deepEqual(await page.locator('.field .rot-copies [role="group"]').evaluateAll(groups=>
           groups.map(group=>[...group.querySelectorAll('.cell')].flatMap((cell,i)=>
             cell.querySelector('.symbol.dot')?[i]:[]))),[[2],[0,1,2],[1,2,3],[2]]);
         await press('c7');
@@ -525,7 +547,7 @@ try {
         await el('c7').locator('.exclusion-mark').waitFor({state:'visible'});
         assert.equal(await el('align-prints').count(),0);
         await press('c7');
-        assert.equal(await page.locator('.rot-copies .exclusion-mark').count(),0);
+        assert.equal(await page.locator('.field .rot-copies .exclusion-mark').count(),0);
       }
       await press('hint');
       assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
