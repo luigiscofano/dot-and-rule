@@ -117,11 +117,21 @@ async function checkDailyMenu(){
       await activate('open-daily');
       await page.getByRole('heading',{name:gameFor(daily.id).title,exact:true}).waitFor();
       assert.equal((await saved()).active,daily.key);
-      assert.match(await control('levels').textContent(),/Daily Puzzle/i);
+      assert.equal(await control('daily-game').getAttribute('aria-pressed'),'true');
       await activate('menu');
-      await activate('g'+daily.id);
-      assert.notEqual((await saved()).active,daily.key);
-      await activate('menu');
+      for (const gameId of ['06','25','30']){
+        await activate('g'+gameId);
+        const round=dailyPuzzle(instant,gameId);
+        assert.notEqual((await saved()).active,round.key);
+        await activate('daily-game');
+        assert.equal((await saved()).active,round.key);
+        const board=(await saved()).sessions[round.key].board;
+        await page.reload();
+        assert.equal((await saved()).active,round.key);
+        assert.deepEqual((await saved()).sessions[round.key].board,board);
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+        await activate('menu');
+      }
       await page.evaluate(({seed,session})=>localStorage.setItem('dot-and-rule.save.v1',
         JSON.stringify({version:1,active:seed,sessions:{[seed]:session}})),{seed,session});
       await page.reload();

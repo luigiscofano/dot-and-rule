@@ -9,7 +9,7 @@ import {dialPair, generateRings, ringIds, ringsWon} from '../logic/rings.mjs';
 import {chooseCoverPair, coverIds, coversWon, generateCovers, underpassClue} from '../logic/covers.mjs';
 import {generateRotation, rotate, rotationIds, rotationWon, unionInk} from '../logic/rotation-prints.mjs';
 import { campaign } from './campaign.mjs';
-import {dailyFromKey} from './daily-menu.mjs';
+import {dailyDifficulties,dailyFromKey} from './daily-menu.mjs';
 import { checkInflow, flowChannels } from '../logic/inflow.mjs';
 import { tandemDomains, tandemHint, tandemVictory } from '../logic/tandem.mjs';
 import { splitVoteHint, splitVoteVictory } from '../logic/split-vote.mjs';
@@ -22,6 +22,7 @@ import { generateRigid, solveRigid } from '../logic/rigid-line.mjs';
 import { generateStride, generateHalfway, solveStride, strideOptions, solveHalfway } from '../logic/paired-routes.mjs';
 import { generateTrail, solveTrail, trailIds, trailNext } from '../logic/trails.mjs';
 import {routeHint} from '../logic/route-hints.mjs';
+import {pickCalibrated} from '../logic/random-bands.mjs';
 import { orthogonal } from '../logic/search.mjs';
 
 const gameDefinitions = [
@@ -58,7 +59,7 @@ const gameDefinitions = [
 const archivedIds = new Set(['11', '12']);
 export const games = gameDefinitions.filter(game => !archivedIds.has(game.id));
 export const legacyDifficulties = Object.freeze(['easy', 'medium', 'hard']);
-export const difficulties = Object.freeze([...legacyDifficulties,'expert']);
+export const difficulties = dailyDifficulties;
 export const languages = ['en', 'pt-BR', 'es', 'fr'];
 const key = 'dot-and-rule.save.v1';
 export const gameFor = id => games.find(game => game.id === id);
@@ -67,7 +68,7 @@ export const campaignKey = (id, n) => id + ':' + n;
 export function campaignRevision(k) {
   const [id,n,seed]=k.split(':');
   const daily=dailyFromKey(k);
-  if(daily) return campaignRevision(campaignKey(daily.id,daily.phase));
+  if(daily) return daily.phase ? campaignRevision(campaignKey(daily.id,daily.phase)) : 1;
   if(seed!==undefined) return 1;
   return campaign.find(game=>game.id===id)?.levels[Number(n)-1]?.revision??1;
 }
@@ -91,7 +92,7 @@ export function readSave(storage) {
       const parts=k.split(':'), [id,value,seed]=parts;
       if (!gameDefinitions.some(game => game.id === id)) return false;
       if(parts.length===2)return /^(?:[1-9]|10)$/.test(value);
-      if(value==='daily')return Boolean(dailyFromKey(k) && gameFor(id));
+      if(value==='daily'||value==='daily-v2')return Boolean(dailyFromKey(k) && gameFor(id));
       if(parts.length!==3||!difficulties.includes(value))return false;
       const prefix=value==='expert'&&seed.startsWith(expertSeedPrefix)?expertSeedPrefix:
         id==='06'&&seed.startsWith(inflowSeedPrefix)?inflowSeedPrefix:'';
@@ -136,12 +137,21 @@ export function writeSave(storage, save) {
   catch { return false; }
 }
 
+const dailyLevels=new Map();
 export function getLevel(k) {
   const [id, value, seed] = k.split(':');
-  if(value==='daily'){
+  if(value==='daily'||value==='daily-v2'){
     const daily=dailyFromKey(k);
-    if(!daily||!gameFor(id)) throw new Error('Invalid daily puzzle');
-    return getLevel(campaignKey(daily.id,daily.phase));
+    const game=gameFor(id);
+    if(!daily||!game) throw new Error('Invalid daily puzzle');
+    if(daily.phase) return getLevel(campaignKey(daily.id,daily.phase));
+    if(dailyLevels.has(k)) return dailyLevels.get(k);
+    const result=pickCalibrated(game,daily.difficulty,daily.seed,l=>won(id,l,newSession(l)));
+    if(!result) throw new Error('Could not generate the daily puzzle');
+    // Cache pequeno: abrir o catálogo não gera os tabuleiros de todos os jogos.
+    if(dailyLevels.size>=32) dailyLevels.delete(dailyLevels.keys().next().value);
+    dailyLevels.set(k,result.level);
+    return result.level;
   }
   if(seed===undefined)return campaign.find(item => item.id === id).levels[Number(value) - 1].data;
   if(value==='expert'&&seed.startsWith(expertSeedPrefix))

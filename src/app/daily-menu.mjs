@@ -1,28 +1,45 @@
 const dayLength=86_400_000;
-// A ordem alterna famílias de jogos; cada rodada usa uma fase intermediária já testada.
+// Ordem do destaque editorial e referência histórica dos desafios da primeira edição.
 const rotation=Object.freeze([
   '28','25','21','27','06','29','01','07','20','03','13',
   '08','02','22','10','17','23','26','04','30','24',
 ]);
 const phaseCycle=Object.freeze([2,4,3,6,5,7]);
 
-export function dailyPuzzle(date=new Date()) {
+export const dailyDifficulties=Object.freeze(['easy','medium','hard','expert']);
+
+function utcDay(date) {
+  return Math.floor(date.getTime()/dayLength);
+}
+
+// Mistura a data e o jogo, sem usar o idioma, o dispositivo ou a hora local.
+function mix32(value) {
+  value=Math.imul(value^(value>>>16),0x21f0aaad);
+  value=Math.imul(value^(value>>>15),0x735a2d97);
+  return (value^(value>>>15))>>>0;
+}
+
+export function dailyPuzzle(date=new Date(),id) {
+  const day=utcDay(date);
+  const game=id??rotation[((day%rotation.length)+rotation.length)%rotation.length];
   const stamp=date.toISOString().slice(0,10);
-  const day=Math.floor(date.getTime()/dayLength);
-  const modulus=rotation.length*phaseCycle.length;
-  const index=((day%modulus)+modulus)%modulus;
-  const id=rotation[index%rotation.length];
-  return {id,phase:phaseCycle[Math.floor(index/rotation.length)],date:stamp,key:`${id}:daily:${stamp}`};
+  const entropy=(day+Math.imul(Number(game),0x9e3779b9))>>>0;
+  return {id:game,date:stamp,difficulty:dailyDifficulties[mix32(entropy)%dailyDifficulties.length],
+    seed:mix32(entropy^0xa5e3d497),key:`${game}:daily-v2:${stamp}`};
 }
 
 export function dailyFromKey(key) {
-  const match=/^\d{2}:daily:(\d{4}-\d{2}-\d{2})$/.exec(key);
+  const match=/^(\d{2}):(daily|daily-v2):(\d{4}-\d{2}-\d{2})$/.exec(key);
   if(!match) return null;
-  const date=new Date(match[1]+'T00:00:00Z');
-  if(!Number.isFinite(date.getTime())) return null;
-  const daily=dailyPuzzle(date);
-  // Rejeita datas normalizadas pelo Date e IDs que não correspondem àquele dia.
-  return daily.key===key?daily:null;
+  const [,id,mode,stamp]=match;
+  const date=new Date(stamp+'T00:00:00Z');
+  if(!Number.isFinite(date.getTime())||date.toISOString().slice(0,10)!==stamp) return null;
+  if(mode==='daily-v2') return dailyPuzzle(date,id);
+  // Mantém o desafio antigo jogável para quem já tinha uma partida salva.
+  const modulus=rotation.length*phaseCycle.length;
+  const index=((utcDay(date)%modulus)+modulus)%modulus;
+  return rotation[index%rotation.length]===id
+    ? {id,phase:phaseCycle[Math.floor(index/rotation.length)],date:stamp,key} : null;
 }
 
 export function resumeCandidateKeys(save) {
