@@ -12,6 +12,7 @@ import { usesCellCycle } from './cell-cycles.mjs';
 import { assistCopy } from './assist-copy.mjs';
 import {technique,tutorialCopy} from './tutorial-copy.mjs';
 import {tutorials} from './tutorial-data.mjs';
+import {tutorialDetail} from './tutorial-detail.mjs';
 import {makeTutorialFrames} from './tutorial-frames.mjs';
 import {openTutorial} from './tutorial-dialog.mjs';
 import {quickRules} from './quick-rules.mjs';
@@ -295,7 +296,8 @@ root.addEventListener('click',event=>{
       return t('tutorial-'+motion)+(frames[i+1].complete?' '+t('tutorial-done'):'');
     })];
     openTutorial({id:game,title:gameFor(game).title,level:example,frames,captions,
-      notes:[t('rule-'+game),t('guide-'+game),technique[game][languages.indexOf(save.lang)]],t,opener:root.querySelector('[data-action="tutorial"]')});
+      content:{goal:t('rule-'+game), gesture:t('guide-'+game), detail:tutorialDetail[game][languages.indexOf(save.lang)],
+        strategy:technique[game][languages.indexOf(save.lang)]},t,opener:root.querySelector('[data-action="tutorial"]')});
     return;
   }
   message = null;

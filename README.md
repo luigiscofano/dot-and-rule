@@ -1268,6 +1268,8 @@ Source files in `src/app` handle rendering, accessibility labels and progress; `
 - [Original package](docs/referencia/Dot-and-Rule-Prompt.md)
 - [Tests](tests/README.md)
 
+**How to play** opens a detailed guide for every game, with illustrated examples and a separate, animated walkthrough.
+
 ```sh
 node docs/referencia/testes/campanha.cjs
 node docs/referencia/testes/inflow.cjs

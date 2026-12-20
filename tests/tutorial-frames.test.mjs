@@ -17,6 +17,7 @@ test('quadros usam sessão independente e preservam o efeito da jogada',()=>{
 
 import {games,languages} from '../src/app/session.mjs';
 import {tutorials} from '../src/app/tutorial-data.mjs';
+import {tutorialDetail} from '../src/app/tutorial-detail.mjs';
 import {technique,tutorialCopy} from '../src/app/tutorial-copy.mjs';
 import {copy} from '../src/app/strings.mjs';
 import {renderBoard} from '../src/app/boards.mjs';
@@ -28,10 +29,13 @@ for(const {id,title,generate} of games) test(`tutorial de ${title} termina em vi
   const frames=makeTutorialFrames(id,level,steps);
   assert.ok(frames.length>=3);
   assert.equal(frames.at(-1).complete,true);
+  assert.ok(frames.some(frame=>frame.focus.length),'Precisa mostrar uma jogada destacada');
   assert.ok(frames.slice(0,-1).every(f=>!f.complete));
   for(const [i,lang] of languages.entries()){
     const t=key=>(copy[key]??tutorialCopy[key])?.[i]??'';
     assert.ok(technique[id][i]&&t('rule-'+id)&&t('guide-'+id),lang);
+    assert.ok(tutorialDetail[id]?.[i]?.length>80,`Exemplo detalhado ausente: ${id}/${lang}`);
+    for(const key of ['goal','actions','example','before','after','demo','demo-intro','jump']) assert.ok(t('tutorial-'+key),lang);
     for(const frame of frames){
       const html=renderBoard(id,level,frame.session,t,frame.complete);
       for(const j of frame.focus) assert.ok(html.includes(`data-action="c${j}"`),`${id}:${j}`);
