@@ -345,6 +345,18 @@ async function checkGameOptions(){
       await gear.evaluate(el=>{if(el!==document.activeElement)throw Error('A engrenagem deve recuperar o foco');});
       await menu.click();
       assert.equal(await page.locator('.catalog--compact').count(),want?1:0);
+      if(!touch){
+        await page.locator('[data-action="g30"]').click();
+        const geometry=await page.locator('.play-layout').evaluate(layout=>{
+          const field=layout.querySelector('.field');
+          const sidebar=layout.querySelector('.play-sidebar');
+          const board=field.querySelector('.backbeat').getBoundingClientRect();
+          return {right:board.right,left:sidebar.getBoundingClientRect().left,
+            parent:sidebar.parentElement.className,grid:getComputedStyle(layout).gridTemplateAreas,
+            sidebarGrid:getComputedStyle(sidebar).gridArea};
+        });
+        assert.ok(geometry.right<=geometry.left+1,JSON.stringify(geometry));
+      }
     }finally{await context.close();}
   }
 }
