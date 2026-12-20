@@ -1268,7 +1268,7 @@ En `src/app` están el renderizado, las etiquetas accesibles y el progreso; `src
 - [Paquete original](docs/referencia/Dot-and-Rule-Prompt.md)
 - [Pruebas](tests/README.md)
 
-**Cómo jugar** abre una guía detallada de cada juego, con ejemplos ilustrados y una demostración animada independiente.
+**Cómo jugar** abre una guía detallada de cada juego, con explicaciones paso a paso e ilustraciones estáticas.
 
 ```sh
 node docs/referencia/testes/campanha.cjs
