@@ -118,10 +118,10 @@ function askRestart() {
   dialog.setAttribute('aria-labelledby','restart-title');
   dialog.setAttribute('aria-describedby','restart-description');
   dialog.innerHTML=`<form method="dialog">
-    <h2 id="restart-title">${restartIcon}${t('resetAsk')}</h2>
+    <h2 id="restart-title" tabindex="-1" autofocus>${restartIcon}${t('resetAsk')}</h2>
     <p id="restart-description">${t('resetDetail')}</p>
     <div class="restart-options">
-      <button type="submit" value="cancel" autofocus>${t('resetCancel')}</button>
+      <button type="submit" value="cancel">${t('resetCancel')}</button>
       <button type="submit" value="restart">${t('restart')}</button>
     </div>
   </form>`;
@@ -141,6 +141,8 @@ function askRestart() {
     root.querySelector('[data-action="restart"]')?.focus({preventScroll:true});
   },{once:true});
   dialog.showModal();
+  // Começa pelo título; os botões só ganham contorno ao receber foco.
+  dialog.querySelector('#restart-title').focus({preventScroll:true});
 }
 function cancelGeneration(){
   generation?.worker?.terminate();

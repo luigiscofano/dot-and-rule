@@ -522,8 +522,10 @@ try {
     const restartConfirm=restartDialog.getByRole('button',{name:'Restart',exact:true});
     const waitForRestartFocus=()=>page.waitForFunction(()=>document.activeElement?.dataset.action==='restart');
     const checkNeutralRestartFocus=async()=>{
+      assert.ok(await restartDialog.getByRole('heading').evaluate(el=>document.activeElement===el));
+      assert.equal(await restartCancel.evaluate(button=>getComputedStyle(button).outlineStyle),'none');
       if(touch) return;
-      await restartConfirm.press('Shift+Tab');
+      await page.keyboard.press('Tab');
       assert.ok(await restartCancel.evaluate(button=>document.activeElement===button));
       const focus=await restartCancel.evaluate(button=>{
         const probe=document.createElement('span');
@@ -540,7 +542,6 @@ try {
     };
     await press('restart');
     await restartDialog.waitFor();
-    assert.ok(await restartCancel.evaluate(button=>document.activeElement===button));
     assert.equal(await restartDialog.evaluate(el=>getComputedStyle(el).backgroundColor),paper.light);
     await checkNeutralRestartFocus();
     assert.equal(await beatCell.locator('.exclusion-mark').count(),1,'Abrir não reinicia');
