@@ -12,6 +12,7 @@ import { solveRigid } from '../logic/rigid-line.mjs';
 import { solveStride, solveHalfway } from '../logic/paired-routes.mjs';
 import { solveInflow } from '../logic/inflow.mjs';
 import { solveTandem } from '../logic/tandem.mjs';
+import {solveBackbeat} from '../logic/backbeat.mjs';
 import { solveSplitVote } from '../logic/split-vote.mjs';
 
 const one={limit:1,budget:60000};
@@ -30,6 +31,7 @@ export function completionStatus(id,level,{dots,shapes,links}){
   }
   if(id==='26') return exists(solveTracks(level,dots).consistent);
   if(id==='28') return result(solveTandem(level,dots,one));
+  if(id==='30') return result(solveBackbeat(level,shapes,one));
   if(id==='29') return result(solveSplitVote(level,shapes,one));
   if(id==='04') return result(solveRigid(level,dots,one));
   if(id==='23') return result(solveStride(level,dots,one));

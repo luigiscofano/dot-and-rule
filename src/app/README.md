@@ -1,6 +1,6 @@
 # Aplicação web e estado da partida
 
-[Voltar à raiz](../../README.md) · [Matriz dos 22 jogos](../../docs/engenharia/matriz.csv) · [Testes](../../tests/README.md)
+[Voltar à raiz](../../README.md) · [Matriz dos 23 jogos](../../docs/engenharia/matriz.csv) · [Testes](../../tests/README.md)
 
 <details>
 <summary>Como executar e o que esta etapa cobre</summary>
@@ -32,7 +32,7 @@ O menu é a rota inicial. `entrance.mjs` monta o catálogo por estilo e a abertu
 <details>
 <summary>Limites e evidência</summary>
 
-As dez fases por jogo passaram pela calibração automatizada, que não substitui testes com jogadores. A interface, as dicas e os 22 tutoriais estão presentes nos quatro idiomas. Consulte as [fichas e os manuais](../../docs/edition/README.md), a [matriz de aceitação](../../docs/engenharia/matriz.csv) e os [testes](../../tests/README.md) para distinguir verificações automatizadas de validação manual.
+As dez fases por jogo passaram pela calibração automatizada, que não substitui testes com jogadores. A interface, as dicas e os 23 tutoriais estão presentes nos quatro idiomas. Consulte as [fichas e os manuais](../../docs/edition/README.md), a [matriz de aceitação](../../docs/engenharia/matriz.csv) e os [testes](../../tests/README.md) para distinguir verificações automatizadas de validação manual.
 
 </details>
 
@@ -73,3 +73,5 @@ A [cor do aplicativo na abertura](../../docs/engenharia/pwa.md#cor-do-aplicativo
 O botão de geração oferece Fácil, Médio, Difícil e Muito difícil. Novas partidas Muito difícil usam sementes V3 e o nível 10 como referência; chaves antigas reabrem sem migração. Consulte [a prova de calibração e compatibilidade das sementes](../../docs/engenharia/dificuldade-muito-dificil.md).
 
 A legenda textual de alternância não é exibida sob os tabuleiros. O ciclo de cliques, as marcações com ×, os nomes acessíveis das células e as dicas acionáveis permanecem.
+
+Em [Backbeat](../../docs/edition/30-backbeat/README.md), cada toque percorre batida → × (vazia confirmada) → indecisa. A fase só termina quando todas as casas estão decididas e as cotas conferem.

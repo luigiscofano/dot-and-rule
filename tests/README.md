@@ -55,7 +55,7 @@ confere que nenhum é uma fase oficial candidata e renderiza cada etapa nos
 quatro idiomas. `tutorial-browser.mjs` abre os 29 tutoriais em desktop e
 celular emulado e testa o isolamento do save, retorno de foco e pausa.
 
-`difficulty-signals.test.mjs` garante que os perfis dos 230 tabuleiros mantidos nos dados (incluindo as 10 fases arquivadas de Quarter Turn)
+`difficulty-signals.test.mjs` garante que os perfis dos 240 tabuleiros mantidos nos dados (incluindo as 10 fases arquivadas de Quarter Turn)
 sejam completos e numéricos. Veja a [metodologia de dificuldade](../docs/engenharia/dificuldade.md)
 para limites de interpretação.
 
@@ -96,3 +96,5 @@ sem modo assistido. `completion-browser.mjs` joga duas fases de Mirror Line
 por toque e teclado, confere os dois contornos e o ✓ sem contorno de vitórias antigas,
 mede a folga do número e do ✓ na fase 10, alterna o modo assistido,
 recupera o progresso e testa a navegação após a vitória.
+
+`node --test tests/backbeat.test.mjs` verifica a paridade com o Pulso original, a campanha, a geração, os modos livre/assistido e a retomada.

@@ -14,7 +14,7 @@ Colección editorial de lógica visual, deducción y reconocimiento de patrones.
 
 [![Tandem · Capturas reales](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-La referencia aprobada contiene 145 tableros. La aplicación vincula 22 motores a diez tableros de campaña por juego y cuatro niveles con semilla (Fácil, Medio, Difícil y Muy difícil; [cómo se verifica la dificultad](docs/engenharia/dificuldade-muito-dificil.md)). Un tablero jugable aún puede estar en evaluación de dificultad.
+La referencia aprobada contiene 145 tableros. La aplicación vincula 23 motores a diez tableros de campaña por juego y cuatro niveles con semilla (Fácil, Medio, Difícil y Muy difícil; [cómo se verifica la dificultad](docs/engenharia/dificuldade-muito-dificil.md)). Un tablero jugable aún puede estar en evaluación de dificultad.
 
 Las nuevas partidas Muy difícil se comparan con el nivel 10 de cada juego por tamaño y por complejidad de sus pistas o recorridos.
 
@@ -1180,6 +1180,55 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 </details>
 
 Quarter Turn ya no se puede jugar en el sitio; su [manual histórico](docs/edition/14-quarter-turn/README.md) sigue disponible.
+
+<details>
+<summary>30 · Backbeat</summary>
+
+**Patrones. Cruza los intervalos de cada fila con los totales exactos de columna.**
+
+**Reglas y objetivo:** Coloca exactamente tres pulsos equidistantes en cada fila. Cada columna debe cumplir el total indicado arriba. Marca las demás casillas con ×.
+
+**Símbolos y pistas:** El punto es un pulso; la cruz confirma un vacío; una casilla en blanco aún está sin decidir. Las pistas no se editan.
+
+**Controles:** Toca para alternar: pulso → × (vacía) → indecisa. Las casillas fijas no cambian. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+
+**Primer enfoque:** Enumera los tríos equidistantes de una fila y compara sus columnas.
+
+**Error común:** Tres pulsos no bastan si los intervalos difieren, aunque los totales de columna sean correctos.
+
+**Estrategia avanzada:** Compara la capacidad conjunta de dos o tres columnas antes de elegir un intervalo en la fila.
+
+**Progresión:** Los tableros de Pulso pasan de cuotas sencillas a combinar varias columnas.
+
+[![Diagrama independiente de práctica: Backbeat](docs/edition/30-backbeat/practice.png)](docs/edition/30-backbeat/practice.png)
+
+
+**Diez posiciones de la campaña**
+
+| # | Tamaño | casillas por rellenar | |
+|---|---|---:|---|
+| 01 | 7 × 4 | 24 | Tablero con semilla |
+| 02 | 6 × 5 | 25 | Tablero con semilla |
+| 03 | 8 × 5 | 34 | Tablero con semilla |
+| 04 | 8 × 6 | 42 | Tablero con semilla |
+| 05 | 9 × 6 | 47 | Tablero con semilla |
+| 06 | 7 × 4 | 24 | Tablero con semilla |
+| 07 | 8 × 5 | 33 | Tablero con semilla |
+| 08 | 9 × 6 | 47 | Tablero con semilla |
+| 09 | 9 × 6 | 47 | Tablero con semilla |
+| 10 | 9 × 6 | 47 | Tablero con semilla |
+
+**Muestra con semilla 2026**
+
+| # | Tamaño | casillas por rellenar | |
+|---|---|---:|---|
+| Fácil | 5 × 3 | 8 |  |
+| Medio | 6 × 4 | 16 |  |
+| Difícil | 8 × 5 | 32 |  |
+
+[Manual PDF](docs/edition/30-backbeat/manual.pdf) · [README](docs/edition/30-backbeat/README.md) · [Código](src/logic/backbeat.mjs)
+
+</details>
 
 <a id="books"></a>
 ## Libros

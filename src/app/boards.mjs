@@ -377,7 +377,24 @@ function circularBoard(id,l,s,t,done){
   return `<div class="game-ring">${lineLayer(100,100,lines)}${display}${pegs}</div>`+targets;
 }
 
+function backbeatBoard({w,h,givens,quotas},s,t,done){
+  const value=i=>givens[i]??s.board.shapes[i];
+  const totals=quotas.map((quota,c)=>{
+    const column=range(h).map(r=>value(r*w+c));
+    const count=column.filter(v=>v===0).length;
+    const complete=count===quota&&column.every(v=>v!==undefined);
+    return `<span class="${complete?'matching':''}" aria-label="${t('col')} ${c+1}: ${count}/${quota}">${quota}</span>`;
+  }).join('');
+  const cells=range(w*h).map(i=>{
+    const fixed=Object.hasOwn(givens,i),v=value(i);
+    const state=v===0?'dot':v===1?'cross':'empty';
+    return cell(i,w,t,dotBody(state),[t(state),...(fixed?[t('fixed')]:[])],
+      fixed?'fixed':dotClass(state),done||fixed);
+  }).join('');
+  return `<div class="backbeat" style="--n:${w}"><div class="backbeat-totals">${totals}</div><div class="board">${cells}</div></div>`;
+}
 export function renderBoard(id, level, session, t, done) {
+  if(id==='30') return backbeatBoard(level,session,t,done);
   if(ringIds.includes(id)) return circularBoard(id,level,session,t,done);
   if(coverIds.includes(id)) return coverBoard(id,level,session,t,done);
   if(id==='10') return copiesBoard(level,session,t,done);

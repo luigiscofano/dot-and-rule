@@ -1,3 +1,4 @@
+import {backbeatHint,backbeatWon,generateBackbeat} from '../logic/backbeat.mjs';
 import {expertOptions,expertSeedPrefix} from '../logic/expert-levels.mjs';
 import {generateInflowSeeded,inflowSeedPrefix} from '../logic/inflow-seeded.mjs';
 import {inflowJunctionReason,misprintReason,underpassReason} from '../logic/junction-hints.mjs';
@@ -45,6 +46,7 @@ export const games = [
   { id: '27', title: 'Sight Line', group: 'position', generate: (...args) => generateDeduction('27',...args) },
   { id: '28', title: 'Tandem', group: 'position', generate: generateTandem },
   { id: '29', title: 'Split Vote', group: 'patterns', generate: generateSplitVote },
+  { id: '30', title: 'Backbeat', group: 'patterns', generate: generateBackbeat },
 ].map(game=>({...game,
   finalLevel:campaign.find(entry=>entry.id===game.id).levels[9].data,
   generate:(seed,difficulty,...args)=>game.generate(seed,difficulty==='expert'?'hard':difficulty,...args),
@@ -363,7 +365,7 @@ export function chooseCell(id, level, s, i, {free=false, priorCycle}={}) {
 export function chooseShape(level, s, shape, id='29', {free=false}={}) {
   const values=id==='19'?Array.from({length:level.w},(_,i)=>i+1):id==='08'?[0,1,2]:[0,1];
   if (s.selected === null || (shape!==null&&!values.includes(shape))) return null;
-  if (patternIds.includes(id)&&Object.hasOwn(level.givens??{},s.selected)) return null;
+  if ((id==='30'||patternIds.includes(id))&&Object.hasOwn(level.givens??{},s.selected)) return null;
   const shapes = { ...s.board.shapes };
   if (shape === null) delete shapes[s.selected];
   else shapes[s.selected] = shape;
@@ -379,11 +381,13 @@ export function chooseShape(level, s, shape, id='29', {free=false}={}) {
   }
   if(patternIds.includes(id)) return patternStatus(id,level,s.board)==='conflict'?'pattern-'+id+'-conflict':null;
   if(deductionIds.includes(id)) return deductionStatus(id,level,s.board)==='conflict' ? 'reason-'+id+'-conflict' : null;
+  if(id==='30') return null;
   const reason = splitVoteHint(level, shapes, {localOnly:true});
   return reason === 'split-count-conflict' ? reason : null;
 }
 
 export function hint(id, level, s) {
+  if(id==='30') return backbeatHint(level,s.board.shapes);
   if(id==='12') return pulseReason(level,s.board.dots);
   if(id==='14') return quarterReason(level,s.board.shapes);
   if(id==='20') return dialReason(level,s.board.shapes,s.selected);
@@ -405,6 +409,7 @@ export function hint(id, level, s) {
   return splitVoteHint(level, s.board.shapes);
 }
 export function won(id, level, s) {
+  if(id==='30') return backbeatWon(level,s.board.shapes);
   if(ringIds.includes(id)) return ringsWon(id,level,s.board);
   if(coverIds.includes(id)) return coversWon(id,level,s.board.shapes);
   if(rotationIds.includes(id)) return rotationWon(id,level,s.board);

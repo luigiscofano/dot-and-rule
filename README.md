@@ -14,7 +14,7 @@ Editorial collection of visual logic, deduction and pattern recognition. **Luigi
 
 [![Tandem · Real screenshots](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-The approved reference contains 145 boards. The current application connects 22 rule engines to ten campaign boards per game and four seeded settings (Easy, Medium, Hard and Very hard; [how difficulty is verified](docs/engenharia/dificuldade-muito-dificil.md)). A campaign board can be playable and still be a difficulty candidate.
+The approved reference contains 145 boards. The current application connects 23 rule engines to ten campaign boards per game and four seeded settings (Easy, Medium, Hard and Very hard; [how difficulty is verified](docs/engenharia/dificuldade-muito-dificil.md)). A campaign board can be playable and still be a difficulty candidate.
 
 New Very hard puzzles are benchmarked against level 10 of each game for both board size and the complexity of its own clues or routes.
 
@@ -1180,6 +1180,55 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 </details>
 
 Quarter Turn is no longer playable on the site; its [historical manual](docs/edition/14-quarter-turn/README.md) remains available.
+
+<details>
+<summary>30 · Backbeat</summary>
+
+**Patterns. Cross-check equal intervals in the rows against exact column totals.**
+
+**Rules and goal:** Place exactly three equally spaced beats in every row. Each column must match the number above it. Mark all other cells ×.
+
+**Symbols and clues:** A dot is a beat. A cross confirms empty; a blank cell is undecided. Fixed clues cannot be edited.
+
+**Controls:** Tap to cycle: beat → × (empty) → undecided. Fixed cells cannot change. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+
+**First approach:** List the equally spaced triples that fit a row, then compare the columns they use.
+
+**Common mistake:** Three beats in a row are not enough if the two gaps differ, even when the column totals match.
+
+**Advanced approach:** Compare the capacity of two or three columns together before choosing the row’s interval.
+
+**Progression:** The original Pulso puzzles progress from simple column quotas to the combined capacity of several columns.
+
+[![Independent practice diagram: Backbeat](docs/edition/30-backbeat/practice.png)](docs/edition/30-backbeat/practice.png)
+
+
+**Ten campaign positions**
+
+| # | Size | unfilled cells | |
+|---|---|---:|---|
+| 01 | 7 × 4 | 24 | Seeded board |
+| 02 | 6 × 5 | 25 | Seeded board |
+| 03 | 8 × 5 | 34 | Seeded board |
+| 04 | 8 × 6 | 42 | Seeded board |
+| 05 | 9 × 6 | 47 | Seeded board |
+| 06 | 7 × 4 | 24 | Seeded board |
+| 07 | 8 × 5 | 33 | Seeded board |
+| 08 | 9 × 6 | 47 | Seeded board |
+| 09 | 9 × 6 | 47 | Seeded board |
+| 10 | 9 × 6 | 47 | Seeded board |
+
+**Sample seed 2026**
+
+| # | Size | unfilled cells | |
+|---|---|---:|---|
+| Easy | 5 × 3 | 8 |  |
+| Medium | 6 × 4 | 16 |  |
+| Hard | 8 × 5 | 32 |  |
+
+[Manual PDF](docs/edition/30-backbeat/manual.pdf) · [README](docs/edition/30-backbeat/README.md) · [Code](src/logic/backbeat.mjs)
+
+</details>
 
 <a id="books"></a>
 ## Books

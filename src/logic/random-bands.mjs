@@ -31,6 +31,7 @@ export const randomCuts=Object.freeze({
   '27':[97,144], // Sight Line
   '28':[17,30], // Tandem
   '29':[17,34], // Split Vote
+  '30':[29,42], // Backbeat
 });
 
 export const randomAttempts=32;

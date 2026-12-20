@@ -19,7 +19,9 @@ As imagens de interação mostram ações parciais, não gabaritos. Os exemplos 
 | Dica de raciocínio durante a partida | [![Dica de raciocínio durante a partida em computador](interface/05-hint-desktop-mini.webp)](interface/05-hint-desktop.webp) | [![Dica de raciocínio durante a partida em celular](interface/05-hint-mobile-mini.webp)](interface/05-hint-mobile.webp) |
 | Segunda etapa do tutorial de Inflow | [![Segunda etapa do tutorial de Inflow em computador](interface/06-tutorial-desktop-mini.webp)](interface/06-tutorial-desktop.webp) | [![Segunda etapa do tutorial de Inflow em celular](interface/06-tutorial-mobile-mini.webp)](interface/06-tutorial-mobile.webp) |
 
-## 22 jogos
+## 22 jogos na galeria histórica
+
+Consulte os [diagramas de Backbeat](../edition/30-backbeat/README.md) e as capturas novas geradas na CI.
 
 <details><summary>01 · Mirror Line</summary>
 

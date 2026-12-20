@@ -14,7 +14,7 @@ Coleção editorial de lógica visual, dedução e reconhecimento de padrões. *
 
 [![Tandem · Capturas reais](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-A referência aprovada contém 145 tabuleiros. A aplicação conecta 22 motores a dez tabuleiros de campanha por jogo e quatro faixas com semente (Fácil, Médio, Difícil e Muito difícil; [como a dificuldade é verificada](docs/engenharia/dificuldade-muito-dificil.md)). Um tabuleiro pode ser jogável e ainda estar em avaliação de dificuldade.
+A referência aprovada contém 145 tabuleiros. A aplicação conecta 23 motores a dez tabuleiros de campanha por jogo e quatro faixas com semente (Fácil, Médio, Difícil e Muito difícil; [como a dificuldade é verificada](docs/engenharia/dificuldade-muito-dificil.md)). Um tabuleiro pode ser jogável e ainda estar em avaliação de dificuldade.
 
 As novas partidas Muito difícil usam a fase 10 de cada jogo como referência de tamanho e de complexidade das pistas ou rotas.
 
@@ -1180,6 +1180,55 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 </details>
 
 Quarter Turn foi retirado do site; o [manual histórico](docs/edition/14-quarter-turn/README.md) continua disponível.
+
+<details>
+<summary>30 · Backbeat</summary>
+
+**Padrões. Cruze intervalos iguais por linha com cotas exatas por coluna.**
+
+**Regras e objetivo:** Marque exatamente três batidas igualmente espaçadas por linha. Cada coluna deve ter o total indicado acima dela. Marque as demais casas com ×.
+
+**Símbolos e pistas:** O ponto é batida, a cruz confirma vazio e o branco indica casa indecisa. As pistas fixas não mudam.
+
+**Controles:** Toque para alternar: batida → × (vazia) → indecisa. As casas fixas não mudam. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+
+**Primeira abordagem:** Liste os trios igualmente espaçados que cabem numa linha e compare as colunas que ocupam.
+
+**Erro comum:** Ter três batidas não basta se os dois intervalos forem diferentes, mesmo com as cotas certas.
+
+**Estratégia avançada:** Compare a capacidade de duas ou três colunas juntas antes de escolher o intervalo da linha.
+
+**Progressão:** As fases de Pulso progridem de cotas simples à capacidade combinada de várias colunas.
+
+[![Diagrama independente de prática: Backbeat](docs/edition/30-backbeat/practice.png)](docs/edition/30-backbeat/practice.png)
+
+
+**Dez posições da campanha**
+
+| # | Tamanho | casas a preencher | |
+|---|---|---:|---|
+| 01 | 7 × 4 | 24 | Tabuleiro semeado |
+| 02 | 6 × 5 | 25 | Tabuleiro semeado |
+| 03 | 8 × 5 | 34 | Tabuleiro semeado |
+| 04 | 8 × 6 | 42 | Tabuleiro semeado |
+| 05 | 9 × 6 | 47 | Tabuleiro semeado |
+| 06 | 7 × 4 | 24 | Tabuleiro semeado |
+| 07 | 8 × 5 | 33 | Tabuleiro semeado |
+| 08 | 9 × 6 | 47 | Tabuleiro semeado |
+| 09 | 9 × 6 | 47 | Tabuleiro semeado |
+| 10 | 9 × 6 | 47 | Tabuleiro semeado |
+
+**Amostra com semente 2026**
+
+| # | Tamanho | casas a preencher | |
+|---|---|---:|---|
+| Fácil | 5 × 3 | 8 |  |
+| Médio | 6 × 4 | 16 |  |
+| Difícil | 8 × 5 | 32 |  |
+
+[Manual PDF](docs/edition/30-backbeat/manual.pdf) · [README](docs/edition/30-backbeat/README.md) · [Código](src/logic/backbeat.mjs)
+
+</details>
 
 <a id="books"></a>
 ## Livros

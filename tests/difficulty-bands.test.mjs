@@ -8,9 +8,9 @@ test('percentis discretos não arredondam nem inventam medidas',()=>{
   assert.throws(()=>quantiles([1,NaN]));
 });
 
-test('distribuições reproduzíveis, com três faixas para cada um dos 22 jogos',()=>{
+test('distribuições reproduzíveis, com três faixas para cada um dos 23 jogos',()=>{
   const result=measureBands(3,games,1000);
-  assert.equal(result.length,22);
+  assert.equal(result.length,23);
   assert.deepEqual(result,measureBands(3,games,1000));
   for(const entry of result){
     assert.equal(entry.adjacent.length,2);

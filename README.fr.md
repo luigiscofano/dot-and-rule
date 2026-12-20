@@ -14,7 +14,7 @@ Collection éditoriale de logique visuelle, de déduction et de reconnaissance d
 
 [![Tandem · Captures réelles](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-La référence approuvée contient 145 plateaux. L’application relie 22 moteurs à dix plateaux de campagne par jeu et quatre niveaux avec graine (Facile, Moyen, Difficile et Très difficile ; [comment la difficulté est vérifiée](docs/engenharia/dificuldade-muito-dificil.md)). Un plateau jouable peut rester candidat pour la difficulté.
+La référence approuvée contient 145 plateaux. L’application relie 23 moteurs à dix plateaux de campagne par jeu et quatre niveaux avec graine (Facile, Moyen, Difficile et Très difficile ; [comment la difficulté est vérifiée](docs/engenharia/dificuldade-muito-dificil.md)). Un plateau jouable peut rester candidat pour la difficulté.
 
 Les nouvelles parties Très difficile sont comparées au niveau 10 de chaque jeu selon la taille du plateau et la complexité des indices ou des trajets.
 
@@ -1180,6 +1180,55 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 </details>
 
 Quarter Turn n’est plus jouable sur le site ; son [manuel historique](docs/edition/14-quarter-turn/README.md) reste disponible.
+
+<details>
+<summary>30 · Backbeat</summary>
+
+**Motifs. Croisez les écarts réguliers dans les lignes avec les totaux exacts des colonnes.**
+
+**Règles et objectif:** Placez exactement trois points régulièrement espacés par ligne. Chaque colonne doit respecter le total inscrit au-dessus. Marquez les autres cases d’une ×.
+
+**Symboles et indices:** Un point marque un temps ; une croix confirme le vide ; le blanc reste indécis. Les indices ne changent pas.
+
+**Commandes:** Touchez pour alterner : point → × (vide) → indécise. Les cases fixes ne changent pas. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+
+**Première approche:** Listez les triplets régulièrement espacés d’une ligne et comparez leurs colonnes.
+
+**Erreur courante:** Trois points ne suffisent pas si les écarts diffèrent, même avec des totaux justes.
+
+**Stratégie avancée:** Comparez la capacité de deux ou trois colonnes avant de choisir l’écart dans la ligne.
+
+**Progression:** Les plateaux de Pulso vont des totaux simples à la capacité combinée de plusieurs colonnes.
+
+[![Diagramme indépendant d’entraînement: Backbeat](docs/edition/30-backbeat/practice.png)](docs/edition/30-backbeat/practice.png)
+
+
+**Dix positions de campagne**
+
+| # | Taille | cases à remplir | |
+|---|---|---:|---|
+| 01 | 7 × 4 | 24 | Plateau avec graine |
+| 02 | 6 × 5 | 25 | Plateau avec graine |
+| 03 | 8 × 5 | 34 | Plateau avec graine |
+| 04 | 8 × 6 | 42 | Plateau avec graine |
+| 05 | 9 × 6 | 47 | Plateau avec graine |
+| 06 | 7 × 4 | 24 | Plateau avec graine |
+| 07 | 8 × 5 | 33 | Plateau avec graine |
+| 08 | 9 × 6 | 47 | Plateau avec graine |
+| 09 | 9 × 6 | 47 | Plateau avec graine |
+| 10 | 9 × 6 | 47 | Plateau avec graine |
+
+**Exemple avec la graine 2026**
+
+| # | Taille | cases à remplir | |
+|---|---|---:|---|
+| Facile | 5 × 3 | 8 |  |
+| Moyen | 6 × 4 | 16 |  |
+| Difficile | 8 × 5 | 32 |  |
+
+[Manuel PDF](docs/edition/30-backbeat/manual.pdf) · [README](docs/edition/30-backbeat/README.md) · [Code](src/logic/backbeat.mjs)
+
+</details>
 
 <a id="books"></a>
 ## Livres

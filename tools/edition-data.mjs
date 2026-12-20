@@ -11,6 +11,7 @@ import {layoutSize} from '../src/logic/placement.mjs';
 import {games01to10} from '../docs/edition/game-notes-first.mjs';
 import {games11to20} from '../docs/edition/games-11-20.mjs';
 import {games21to29} from '../docs/edition/game-notes-last.mjs';
+import {backbeatNotes} from '../docs/edition/backbeat-notes.mjs';
 import {tactics} from '../docs/edition/tactics.mjs';
 
 // As fichas leem campanhas, geradores e tutoriais canônicos; não copiam respostas.
@@ -26,13 +27,14 @@ const result=games.map(({id,title,group,generate})=>{
   if(!frames.at(-1).complete) throw new Error('Exemplo editorial não termina: '+title);
   const levels=campaign.find(g=>g.id===id).levels.map(({number,data,originalLevel})=>({
     number,anchor:originalLevel!==undefined,...dimensions(id,data),metrics:signals(id,data),
+    ...(id==='30'?{model:data}:{}),
     ...([1,5,10].includes(number)?{markup:renderBoard(id,data,newSession(data),key=>copy[key]?.[0]??key,false)}:{})
   }));
   const random=legacyDifficulties.map(difficulty=>{
     const {level}=generate(2026,difficulty);
-    return {difficulty,...dimensions(id,level),metrics:signals(id,level),markup:renderBoard(id,level,newSession(level),key=>copy[key]?.[0]??key,false)};
+    return {difficulty,...dimensions(id,level),...(id==='30'?{model:level}:{}),metrics:signals(id,level),markup:renderBoard(id,level,newSession(level),key=>copy[key]?.[0]??key,false)};
   });
-  const notes={...games01to10,...games11to20,...games21to29}[id];
+  const notes={...games01to10,...games11to20,...games21to29,'30':backbeatNotes}[id];
   const translations=languages.map((language,i)=>{
     const t=key=>copy[key]?.[i];
     const rule=t('rule-'+id), guide=t('guide-'+id), initial=technique[id]?.[i];
@@ -62,6 +64,7 @@ const result=games.map(({id,title,group,generate})=>{
     return {
       caption:tutorialCopy[key],
       markup:renderBoard(id,level,frame.session,t,frame.complete),
+      ...(id==='30'?{shapes:frame.session.board.shapes}:{}),
       focus:frame.focus
     };
   });
