@@ -43,6 +43,8 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 Créé par Luigi Scofano de Araujo. Consultez la [mention des droits d’auteur](COPYRIGHT.md).
 
+**Page des défis du jour :** Ouvrez-la avec le bouton en haut ou balayez vers la gauche depuis le Menu sur mobile. Chaque jeu affiche une coche lorsque le défi du jour est résolu et sa propre série de jours consécutifs en UTC. Les séries restent sur cet appareil.
+
 <details>
 <summary>Interface, langues, installation et thèmes</summary>
 

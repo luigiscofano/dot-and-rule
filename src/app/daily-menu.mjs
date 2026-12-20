@@ -41,3 +41,18 @@ export function dailyFromKey(key) {
   return rotation[index%rotation.length]===id
     ? {id,phase:phaseCycle[Math.floor(index/rotation.length)],date:stamp,key} : null;
 }
+
+/** A sequência tolera o desafio de hoje pendente, mas não pula dias anteriores. */
+export function dailyStreak(completed,round) {
+  let date=Date.parse(round.date+'T00:00:00Z');
+  const solved=Boolean(completed[round.key]);
+  let streak=0;
+  if(!solved) date-=dayLength;
+  while(Number.isFinite(date)){
+    const key=dailyPuzzle(new Date(date),round.id).key;
+    if(!completed[key]) break;
+    streak++;
+    date-=dayLength;
+  }
+  return {solved,streak};
+}

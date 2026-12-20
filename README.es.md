@@ -43,6 +43,8 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 Creado por Luigi Scofano de Araujo. Consulta el [aviso de derechos de autor](COPYRIGHT.md).
 
+**Página de retos diarios:** Ábrela con el botón superior o desliza a la izquierda desde el Menú en el móvil. Cada juego muestra una marca al resolver el reto de hoy y su propia racha de días consecutivos en UTC. Las rachas se guardan en este dispositivo.
+
 <details>
 <summary>Interfaz, idiomas, instalación y temas</summary>
 
