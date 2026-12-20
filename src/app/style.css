@@ -347,8 +347,8 @@ footer button { min-height:44px; padding:5px 9px; }
   background:var(--paper); color:var(--ink);
 }
 .catalog-guide-card[data-category=position] { --emblem:#a52f1b; --emblem-ink:#fffdf6; }
-.catalog-guide-card[data-category=lines] { --emblem:#4a90e2; --emblem-ink:#111b29; }
-.catalog-guide-card[data-category=patterns] { --emblem:#f5a623; --emblem-ink:#302408; }
+.catalog-guide-card[data-category=lines] { --emblem:#346bac; --emblem-ink:#fffdf6; }
+.catalog-guide-card[data-category=patterns] { --emblem:#ebbd43; --emblem-ink:#302408; }
 .catalog .catalog-guide-card:not(:disabled):hover { color:var(--ink); background:var(--wash); border-color:var(--structure); }
 .guide-emblem {
   display:grid; place-items:center; width:42px; height:42px; border-radius:8px;

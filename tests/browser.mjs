@@ -107,7 +107,21 @@ async function checkMenuPresentation(){
       assert.ok(total>=20);
       assert.equal(await catalog.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),columns);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
-      assert.equal(await cards.first().locator('.guide-emblem').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(165, 47, 27)');
+      const expectedEmblems={
+        position:['rgb(165, 47, 27)',paper.light],
+        lines:['rgb(52, 107, 172)',paper.light],
+        patterns:['rgb(235, 189, 67)','rgb(48, 36, 8)'],
+      };
+      const checkEmblems=async()=>{
+        for(const [category,colors] of Object.entries(expectedEmblems)){
+          const emblem=catalog.locator(`[data-category="${category}"] .guide-emblem`).first();
+          assert.deepEqual(await emblem.evaluate(el=>{
+            const style=getComputedStyle(el);
+            return [style.backgroundColor,style.color];
+          }),colors,category);
+        }
+      };
+      await checkEmblems();
       assert.equal(await cards.locator('svg[aria-hidden="true"]').count(),total);
       assert.equal(await cards.locator('img').count(),0);
       assert.equal(await cards.first().evaluate(el=>getComputedStyle(el).backgroundColor),paper.light);
@@ -117,8 +131,6 @@ async function checkMenuPresentation(){
       assert.equal(await page.locator('.catalog-tagline, .style-filter, [data-action^="style-"]').count(),0);
       assert.equal(await page.locator('.guide-shelf').count(),3);
       assert.equal(await cards.count(),total);
-      assert.equal(await catalog.locator('[data-category="patterns"] .guide-emblem').first()
-        .evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(245, 166, 35)');
       await gear.click();
       assert.equal(await dialog.evaluate(el=>el.matches(':modal')),true);
       assert.equal(await dialog.evaluate(el=>getComputedStyle(el,'::backdrop').backgroundColor),'rgba(21, 20, 16, 0.627)');
@@ -135,6 +147,7 @@ async function checkMenuPresentation(){
       assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
       await compact.check();
       assert.equal(await catalog.count(),1);
+      await checkEmblems();
       await page.keyboard.press('Escape');
       await dialog.waitFor({state:'detached'});
       assert.equal(await gear.evaluate(el=>el===document.activeElement),true);
