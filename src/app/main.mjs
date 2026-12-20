@@ -1,7 +1,9 @@
+import {boardHint} from '../logic/board-hints.mjs';
+import {describeBoardHint} from './board-hint-copy.mjs';
 import { installation } from './install.mjs';
 import {
   games, gameFor, campaignKey, campaignRevision, readSave, recordCompletion, writeSave, getLevel, newSession,
-  undo, hint, won, languages, difficulties,
+  undo, won, languages, difficulties,
 } from './session.mjs';
 import { renderBoard } from './boards.mjs';
 import { copy } from './strings.mjs';
@@ -217,8 +219,10 @@ function render() {
   </div>`;
   const notice = (generation?['randomWorking','randomBandSearch']:message) ?? (done ? ['levelComplete','success'] : null);
   const [kind,detail]=notice??[];
-  const note = notice?`<aside class="notice${kind==='review'?' warning':''}"><b>${kind==='reasoning'?hintIcon:''}${t(kind)}</b>${t(detail)}</aside>`:'';
-  const announcement=notice?t(kind)+': '+t(detail):'';
+  const guided=kind==='reasoning'?describeBoardHint(game.id,level,s,detail,t):null;
+  const detailText=guided?.text??t(detail);
+  const note = notice?`<aside class="notice${kind==='review'?' warning':''}"><b>${kind==='reasoning'?hintIcon:''}${t(kind)}</b>${detailText}</aside>`:'';
+  const announcement=notice?t(kind)+': '+detailText:'';
   // Mantenha a região viva fora da área re-renderizada para que sua alteração seja anunciável.
   if(liveStatus.textContent!==announcement) liveStatus.textContent=announcement;
   const check=`<svg class="victory-mark" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><path d="m8 14 4 4 8-8" pathLength="1"/></svg>`;
@@ -230,6 +234,9 @@ function render() {
   const controls=`<footer class="play-actions">${action('undo','↶ '+t('undo'),{off:!s.undo.length && s.selected===null})}${done?'':action('hint',hintIcon+t('hint'))}${action('restart',restartIcon,{label:t('restart'),className:'restart-control',attrs:`title="${t('restart')}"`})}</footer>`;
   const sidebar=`<div class="play-sidebar">${controls}${note}${wideGame.matches?'':help}${quickRules(game.id,save.lang,t)}</div>`;
   root.innerHTML=mast+`<main class="play-layout layout${notice?' has-notice':''}">${intro}${wideGame.matches?`<div class="play-help-slot">${help}</div>`:''}<div class="field" role="group" aria-label="${game.title}">${renderBoard(id(),level,{...s,unassisted:!save.assisted},t,done)}${victory}</div>${sidebar}${!stored?`<p class="play-save-error" role="status">${t('saveError')}</p>`:''}</main>`;
+  for(const cell of guided?.cells??[]) {
+    root.querySelector('.field [data-action="c'+cell+'"]')?.setAttribute('data-board-hint',detail.status==='next'?'next':'review');
+  }
   if(celebrate){
     const stamp=root.querySelector('.victory-fresh');
     const bounds=stamp.getBoundingClientRect();
@@ -306,7 +313,7 @@ root.addEventListener('click',event=>{
   else if (a==='undo') undo(s);
   else if (a==='restart') {
     if ((!s.undo.length && s.selected===null) || window.confirm(t('resetAsk'))) save.sessions[save.active]={...newSession(level),campaignRevision:campaignRevision(save.active)};
-  } else if (a==='hint') message = ['reasoning',hint(game,level,s)];
+  } else if (a==='hint'&&!won(game,level,s)) message = ['reasoning',boardHint(game,level,s)];
   else if (game==='14' && /^rotate-[0-3]$/.test(a)) applyMove(game,s,'cell',Number(a.at(-1)));
   else if (game==='16' && /^fold-(full|left|right)$/.test(a)) s.zoom=a.slice(5);
   else if (/^c\d+$/.test(a)) {

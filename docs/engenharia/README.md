@@ -12,6 +12,12 @@ A [matriz de aceitação atual](matriz.csv) reúne as 23 campanhas de dez nívei
 
 As seções a seguir são registros cronológicos de etapas anteriores. Menções a jogos ainda não portados ou verificações que ainda não existiam descrevem aquelas etapas, não a edição atual.
 
+## Dicas contextuais
+
+O botão Dica consulta o motor do jogo com as jogadas atuais, sem recorrer ao gabarito da campanha. No início oferece um primeiro movimento; depois mostra uma jogada que mantém pelo menos uma solução válida. Se houver contradição comprovada, marca uma peça, ligação ou passo para revisar, sem atribuir erro a uma jogada só por ela ser recente. Quando possível, informa também como corrigir. O limite de busca dos motores é preservado: resultado inconclusivo não é prova de erro. Anotações com × não restringem a busca.
+
+A dica mostra apenas uma ação, não muda a partida nem o histórico, e desaparece ao modificar o tabuleiro. Há mensagens e realces nos quatro idiomas. Em jogos com mais de uma solução, a orientação respeita as jogadas válidas já feitas sem exigir o caminho de um gabarito fixo.
+
 ## Linha de base: primeira rodada de motores
 
 - Inflow, Tandem e Split Vote têm regras independentes do DOM e do gabarito usado pela prévia.

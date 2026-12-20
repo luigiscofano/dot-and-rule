@@ -162,6 +162,10 @@ p { margin:.45em 0; }
 .chip:disabled,.actions button:disabled { opacity:.5; }
 .notice { grid-area:notice; align-self:start; min-width:0; padding:10px 12px; border:1px solid var(--fine); border-radius:5px; background:var(--paper); min-height:76px; }
 .notice.warning { background:var(--rose); }
+/* A marca também se distingue pelo traço, sem depender da cor ou alterar o tamanho da casa. */
+.field [data-board-hint] { outline:2px dashed currentColor; outline-offset:-4px; }
+.field [data-board-hint=review] { outline-style:double; outline-width:3px; outline-color:var(--red); }
+.field [data-board-hint]:focus-visible { outline-offset:2px; }
 .notice b { display:flex; align-items:center; gap:6px; margin-bottom:7px; }
 footer { border-top:1px solid var(--fine); padding-top:8px; justify-content:space-between; }
 footer button { min-height:44px; padding:5px 9px; }

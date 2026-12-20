@@ -1,5 +1,7 @@
 # Dicas por estado: contagens, trios e regiões
 
+> Registro histórico das pistas pedagógicas. O botão Dica da edição atual usa a [orientação contextual](README.md#dicas-contextuais).
+
 [Engenharia](README.md) · [Aplicação](../../src/app/README.md)
 
 | Jogo | O que é calculado a partir da partida | O que a pista pede |

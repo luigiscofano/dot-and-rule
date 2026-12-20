@@ -1,3 +1,4 @@
+import {boardHintCopy} from './board-hint-copy.mjs';
 import {junctionHintCopy} from './junction-hint-copy.mjs';
 import {positionHintCopy} from './position-hint-copy.mjs';
 import {linkHintCopy} from './link-hint-copy.mjs';
@@ -7,6 +8,7 @@ import {deductionHintCopy} from './deduction-hint-copy.mjs';
 
 // Use chaves iguais em todos os idiomas; nomes de jogos são dados invariáveis.
 export const copy = {
+  ...boardHintCopy,
   ...junctionHintCopy,
   ...positionHintCopy,
   ...linkHintCopy,

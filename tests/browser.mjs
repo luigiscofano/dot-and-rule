@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import {revealPlayControl,selectPlayLanguage} from './play-controls.mjs';
+import {getLevel,newSession} from '../src/app/session.mjs';
+import {completeBoard} from '../src/logic/completion.mjs';
 import { chromium, firefox, webkit } from 'playwright';
 
 const browserName=process.env.DAR_BROWSER??'chromium';
@@ -125,8 +127,48 @@ async function checkScreenScroll(){
   }
 }
 
+async function checkContextualHints(){
+  for(const [width,height,touch] of [[390,844,true],[1440,900,false]]){
+    const context=await browser.newContext({viewport:{width,height},hasTouch:touch,
+      isMobile:touch&&browserName!=='firefox',reducedMotion:'reduce',serviceWorkers:'block'});
+    const page=await context.newPage();
+    const act=button=>touch?button.tap():button.click();
+    const press=action=>revealPlayControl(page,action).then(act);
+    const next=page.locator('[data-board-hint="next"]');
+    const wrong=page.locator('[data-board-hint="review"]');
+    const notice=page.locator('.notice');
+    const save=()=>page.evaluate(()=>localStorage.getItem('dot-and-rule.save.v1'));
+    try{
+      await page.goto(appUrl.replace(/\/?$/,'/')+'#game-01');
+      await page.locator('.field').waitFor();
+      const initial=await save();
+      await press('hint');
+      assert.match(await notice.textContent(),/First move:.*row.*col/i);
+      assert.equal(await next.count(),1);
+      const first=await next.getAttribute('data-action');
+      assert.deepEqual(JSON.parse(await save()).sessions,JSON.parse(initial??'{}').sessions??{});
+      await act(next);
+      assert.equal(await notice.count(),0);
+      await press('hint');
+      assert.match(await notice.textContent(),/Continue from here:/);
+      assert.notEqual(await next.getAttribute('data-action'),first);
+      const l=getLevel('01:1'),proof=completeBoard('01',l,newSession(l).board);
+      const bad=Array.from({length:l.w*l.h},(_,i)=>i).find(i=>!l.g.includes(i)&&!proof.solution.dots.includes(i));
+      await act(page.locator('.field [data-action="c'+bad+'"]'));
+      await press('hint');
+      assert.match(await notice.textContent(),/impossible to finish/);
+      assert.equal(await wrong.getAttribute('data-action'),'c'+bad);
+      await press('undo');
+      await press('hint');
+      assert.match(await notice.textContent(),/Continue from here:/);
+      assert.equal(await wrong.count(),0);
+    }finally{await context.close();}
+  }
+}
+
 try {
   await checkStartupPaper();
+  await checkContextualHints();
   await checkScreenScroll();
   if(browserName==='chromium') {
     for(const [width,height] of [[390,844],[1440,900]]) {
