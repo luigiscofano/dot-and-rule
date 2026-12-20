@@ -148,11 +148,14 @@ async function checkDailyPage(){
     const page=await context.newPage();
     try{
       await page.clock.setFixedTime(now);
-      await page.addInitScript(({key})=>{
+      const completed={[today.key]:'unassisted','28:daily-v2:2027-01-03':true,'28:daily-v2:2027-01-02':'assisted'};
+      const sessions=Object.fromEntries(Object.keys(completed).map(key=>[key,{
+        ...newSession(getLevel(key)),campaignRevision:campaignRevision(key),
+      }]));
+      await page.addInitScript(initial=>{
         const storageKey='dot-and-rule.save.v1';
-        if(!localStorage.getItem(storageKey)) localStorage.setItem(storageKey,
-          JSON.stringify({version:1,completed:{[key]:'unassisted','28:daily-v2:2027-01-03':true,'28:daily-v2:2027-01-02':'assisted'}}));
-      },{key:today.key});
+        if(!localStorage.getItem(storageKey)) localStorage.setItem(storageKey,JSON.stringify(initial));
+      },{version:1,completed,sessions});
       await page.goto(appUrl);
       await page.locator('.home-menu').waitFor();
       if(touch){
