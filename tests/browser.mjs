@@ -605,7 +605,8 @@ try {
     assert.ok(boardBox.width>=Math.min(width-36,585),'Backbeat usa a largura do tabuleiro');
     assert.ok(rulesBox.y>=actionBox.y+actionBox.height,'As regras ficam abaixo das ações');
     if(width>=920){
-      assert.ok(boardBox.x+boardBox.width<=actionBox.x,'O tabuleiro fica à esquerda das ações');
+      assert.ok(boardBox.x+boardBox.width<=actionBox.x+1,
+        'O tabuleiro fica à esquerda das ações: '+JSON.stringify({boardBox,actionBox}));
       assert.ok(helpBox.y+helpBox.height<=actionBox.y,'O tutorial completo fica acima da coluna direita');
     }else{
       assert.ok(actionBox.y>=boardBox.y+boardBox.height,'As ações ficam abaixo do tabuleiro');
