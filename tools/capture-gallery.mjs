@@ -14,8 +14,7 @@ const python=process.env.PYTHON??'python3';
 const interactions={
   '01':['c3'], '02':['c0'], '03':['c4'], '04':['c8'],
   '06':['c0'], '07':['c1','tool-horizontal'], '08':['c3','tool-square'],
-  // Misprint já abre alinhado; a captura não precisa de uma ação.
-  '10':[], '11':['c3','c5'], '12':['c0'],
+  '10':['c0'], '11':['c3','c5'], '12':['c0'],
   '13':['c0','c1'],
   '17':['c0'], '20':['c0','c1'],
   '21':['c0','tool-vertical'], '22':['c6','c0'], '23':['c6'], '24':['c7','c1'],
@@ -46,7 +45,7 @@ const moment={
   '07':'Primeiro traço horizontal em uma casa editável.',
   '08':'Primeira peça da composição triangular.',
   '09':'Primeiro ponto em uma grade de deslocamentos.',
-  '10':'Estampas alinhadas para facilitar a comparação.',
+  '10':'Primeira marca em uma das estampas já alinhadas.',
   '11':'Passo curto e salto longo, sem passar por um losango.',
   '12':'Ativação de uma posição do anel de pulsos.',
   '13':'Primeira união entre duas casas adjacentes.',
