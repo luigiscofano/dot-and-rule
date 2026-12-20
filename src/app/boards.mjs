@@ -269,9 +269,8 @@ function trailBoard(id,l,s,t,done){
 const printCell = (body,cls='') => `<span class="cell ${cls}">${body}</span>`;
 const ring = '<i class="hollow-dot" aria-hidden="true"></i>';
 function copiesBoard(l,s,t,done){
-  const {w}=l,n=w*w, zoom=s.printZoom;
+  const {w}=l,n=w*w;
   const cards=l.prints.map((source,j)=>{
-    if(zoom!=null&&zoom!==j) return '';
     const printed=new Set(source.map(i=>rotate(i,w,s.aligned?-j:0)));
     const guess=s.board.shapes[j], mark=guess===undefined?-1:rotate(guess,w,s.aligned?0:j);
     const grid=range(n).map(i=>{
@@ -280,10 +279,9 @@ function copiesBoard(l,s,t,done){
         [j*90+'°',t(printed.has(i)?'dot':'empty'),...(mark===i?[t('selected')]:[]),...(discarded?[t('cross')]:[])],
         mark===i?'selected played':discarded?'crossed':printed.has(i)?'fixed':'vacant',done,i);
     }).join('');
-    const label=(zoom==null?t('print-enlarge'):t('print-all'))+' · '+j*90+'°';
-    return `<section><div class="board" style="--n:${w}" role="group" aria-label="${j*90}°">${grid}</div>${button('print-zoom-'+j,label,label,{className:'chip'})}</section>`;
+    return `<section><div class="board" style="--n:${w}" role="group" aria-label="${j*90}°">${grid}</div></section>`;
   }).join('');
-  return `<div class="rot-copies ${zoom==null?'':'magnified'}">${cards}</div>`+
+  return `<div class="rot-copies">${cards}</div>`+
     tools(t,button('align-prints',t(s.aligned?'unaligned':'aligned'),t(s.aligned?'unaligned':'aligned'),{className:'chip',pressed:!!s.aligned}));
 }
 function totalTag(n,live,kind,i,t){

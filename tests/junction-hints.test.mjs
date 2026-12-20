@@ -30,14 +30,11 @@ test('Underpass distingue contagens locais, conflito de vizinhas e estratégia s
   check('07',separate,single,'underpass-all');
 });
 
-test('Misprint compara apenas casas marcadas e orienta pela vista ativa',()=>{
+test('Misprint compara apenas casas marcadas e orienta pelo alinhamento',()=>{
   const l=misprintLevel({w:3,v:[4,5],c:[0,1,2,3]}),s=newSession(l);
   check('10',l,s,'misprint-align-first');
   s.aligned=true;
   check('10',l,s,'misprint-majority');
-  s.printZoom=0;
-  check('10',l,s,'misprint-compare-all');
-  s.printZoom=null;
   s.board.shapes={0:8};
   check('10',l,s,'misprint-mark-unanimous');
   s.board.shapes={0:1};

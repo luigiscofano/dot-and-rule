@@ -129,6 +129,16 @@ try {
     await press('l3');
     const tutorial=el('tutorial'), assist=el('assist');
     const levelLabels={'pt-BR':'Fase 3',es:'Nivel 3',fr:'Niveau 3',en:'Level 3'};
+    const assertPrintsVisible=async()=>{
+      assert.deepEqual(await page.locator('.rot-copies [role="group"]').evaluateAll(
+        copies=>copies.filter(copy=>copy.getBoundingClientRect().width>0)
+          .map(copy=>copy.getAttribute('aria-label'))),['0°','90°','180°','270°']);
+      assert.equal(await page.locator('.rot-copies button:not(.cell)').count(),0);
+    };
+    await assertPrintsVisible();
+    await press('align-prints');
+    await assertPrintsVisible();
+    await press('align-prints');
     for (const language of ['pt-BR','es','fr','en']) {
       await page.locator('#language').selectOption(language);
       assert.equal(await page.locator('.eyebrow').textContent(),levelLabels[language]);
@@ -431,7 +441,7 @@ try {
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
     }
     for(const [id,name,moves] of [
-      ['10','Misprint',['align-prints','print-zoom-0','c0','print-zoom-0','c7','c9','c14']],
+      ['10','Misprint',['align-prints','c0','c7','c9','c14']],
     ]) {
       await press('menu');
       await press('g'+id);

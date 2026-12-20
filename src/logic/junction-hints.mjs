@@ -61,7 +61,6 @@ export function misprintReason(level,session){
     if(agreements!==1)return 'misprint-mark-majority';
   }
   if(!session.aligned)return 'misprint-align-first';
-  if(session.printZoom!=null)return 'misprint-compare-all';
   if(chosen.length>0&&chosen.length<prints.length)return 'misprint-unchecked-copy';
   return 'misprint-majority';
 }
