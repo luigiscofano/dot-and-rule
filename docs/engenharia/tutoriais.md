@@ -2,8 +2,10 @@
 
 [Engenharia](README.md) · [Aplicação](../../src/app/README.md) · [Testes](../../tests/README.md)
 
-Cada jogo tem uma explicação opcional aberta por **Como jogar**, com regra,
-gesto, uma forma de raciocinar e uma demonstração que termina em vitória.
+Cada jogo tem uma explicação opcional aberta por **Como jogar**, com quatro partes: objetivo, como fazer as jogadas, leitura das pistas e
+demonstração completa. As duas figuras com legendas mostram o antes e o depois
+da primeira jogada a partir do tabuleiro didático. Regras rápidas mantém o
+cartão curto junto à partida.
 As explicações e os controles têm texto em inglês, português brasileiro,
 espanhol e francês. Os nomes dos jogos não mudam.
 
@@ -18,7 +20,8 @@ espanhol e francês. Os nomes dos jogos não mudam.
   A seleção, a posição atual, as preferências e o progresso não mudam.
 - A reprodução só começa a pedido. É possível pausar, voltar ao início,
   retroceder e avançar; o destaque e os rótulos descrevem o efeito da ação.
-  Com movimento reduzido, a navegação fica apenas por quadros estáticos.
+  Ao chegar à solução, um contorno sinaliza a conclusão do exemplo. Com
+  movimento reduzido, tanto o contorno quanto os quadros ficam estáticos.
 - O diálogo usa o foco nativo: Escape fecha e o foco retorna ao botão
   que abriu a ajuda. Ainda falta uma avaliação manual com leitor de tela.
 

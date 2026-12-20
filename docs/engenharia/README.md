@@ -16,7 +16,7 @@ As seções a seguir são registros cronológicos de etapas anteriores. Mençõe
 
 O botão Dica consulta o motor do jogo com as jogadas atuais, sem recorrer ao gabarito da campanha. No início oferece um primeiro movimento; depois mostra uma jogada que mantém pelo menos uma solução válida. Se houver contradição comprovada, marca uma peça, ligação ou passo para revisar, sem atribuir erro a uma jogada só por ela ser recente. Quando possível, informa também como corrigir. O limite de busca dos motores é preservado: resultado inconclusivo não é prova de erro. Anotações com × não restringem a busca.
 
-A dica mostra apenas uma ação, não muda a partida nem o histórico, e desaparece ao modificar o tabuleiro. Há mensagens e realces nos quatro idiomas. Em jogos com mais de uma solução, a orientação respeita as jogadas válidas já feitas sem exigir o caminho de um gabarito fixo.
+A dica mostra apenas uma ação, não muda a partida nem o histórico, e desaparece ao modificar o tabuleiro. Há mensagens, símbolos com nomes acessíveis e realces nos quatro idiomas. Em jogos com mais de uma solução, a orientação respeita as jogadas válidas já feitas sem exigir o caminho de um gabarito fixo.
 
 Depois de pedir uma dica, o botão fica indisponível por 3,5 s na mesma partida. O prazo usa um relógio monotônico, não entra no progresso salvo e continua contando ao redesenhar ou trocar de tela. A liberação não redesenha nem apaga a dica.
 
