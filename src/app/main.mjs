@@ -69,6 +69,12 @@ const bookIcon = '<svg class="book-icon" viewBox="0 0 16 14" aria-hidden="true" 
 const assistIcon = '<svg class="assist-icon" viewBox="0 0 23 14" aria-hidden="true" focusable="false"><rect x=".5" y=".5" width="22" height="13" rx="6.5"/><circle cx="7" cy="7" r="3.5"/></svg>';
 const hintIcon = '<svg class="hint-icon" viewBox="0 0 16 14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 10.5V9.3L4.8 7.8a4.1 4.1 0 1 1 6.4 0L9.8 9.3v1.2H6.2Zm.3 2h3M8 5v2m-1-1h2"/></svg>';
 const restartIcon = '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a6.3 6.3 0 1 1 .6 5.7M4 4v4h4"/></svg>';
+// A tela nova começa no topo; redesenhar uma jogada não muda a rolagem.
+function renderScreen(focusHeading=false) {
+  render();
+  window.scrollTo({top:0,left:0,behavior:'instant'});
+  if(focusHeading) root.querySelector('h1')?.focus({preventScroll:true});
+}
 const go = k => {
   const game=gameFor(k.split(':')[0]);
   save.lastGroup[game.group]=game.id;
@@ -113,9 +119,12 @@ function newRandom(difficulty,keyboard){
       go(k);
       level=result.level;
       loadedKey=k;
-    }else message=['review','cannotGenerate'];
+      renderScreen(keyboard);
+      return;
+    }
+    message=['review','cannotGenerate'];
     render();
-    if(keyboard)(root.querySelector(result?'h1':'[data-action="generate"]:not(:disabled),[data-action="again"]:not(:disabled)')??root.querySelector('h1'))?.focus();
+    if(keyboard)(root.querySelector('[data-action="generate"]:not(:disabled),[data-action="again"]:not(:disabled)')??root.querySelector('h1'))?.focus();
   }
   async function runLocally(){
     try{
@@ -250,8 +259,10 @@ root.addEventListener('click',event=>{
     } else if(a.startsWith('style-')) menuFilter=a.slice(6);
     else if(a.slice(1)===id()) go(save.active);
     else goGame(a.slice(1));
-    render();
-    if(event.detail===0) (a.startsWith('style-')?root.querySelector('[data-action="'+a+'"]'):root.querySelector('h1'))?.focus();
+    if(a.startsWith('style-')){
+      render();
+      if(event.detail===0) root.querySelector('[data-action="'+a+'"]')?.focus();
+    }else renderScreen(event.detail===0);
     return;
   }
   if(a==='levels'||a==='options'){
@@ -281,8 +292,10 @@ root.addEventListener('click',event=>{
   }
   message = null;
   if(!/^(?:c\d+|rotate-[0-3])$/.test(a)) clearPendingMove();
+  const changesLevel=/^l\d+$/.test(a) || a==='advance' || a==='back-level';
+  const changesScreen=changesLevel || a==='campaign';
   if (a==='assist') save.assisted=!save.assisted;
-  else if (/^l\d+$/.test(a) || a==='advance' || a==='back-level') {
+  else if (changesLevel) {
     const n = /^l/.test(a) ? Number(a.slice(1)) : Number(save.active.split(':')[1])+(a==='advance'?1:-1);
     if(!Number.isInteger(n)||n<1||n>10)return;
     save.lastCampaign[game] = n;
@@ -299,13 +312,15 @@ root.addEventListener('click',event=>{
   else if (/^c\d+$/.test(a)) {
     applyMove(game,s,usesCellCycle(game)?'cycle':'cell',Number(a.slice(1)));
   }
-  render();
+  if(changesScreen) renderScreen();
+  else render();
   if (event.detail===0) {
     const destination=/^l\d+$/.test(a)?root.querySelector('[data-action="levels"]'):
+      changesScreen?root.querySelector('h1'):
       a==='random'?root.querySelector(randomOpen?'#difficulty':'[data-action="options"]'):
       panelBeforeAction==='options'?root.querySelector('[data-action="options"]'):
       focusAfterAction(root,{action:a,menu});
-    (destination??root.querySelector('h1'))?.focus();
+    (destination??root.querySelector('h1'))?.focus({preventScroll:changesScreen});
   }
 });
 root.addEventListener('keydown',event=>{
@@ -338,12 +353,13 @@ root.addEventListener('change',e=>{
     if(generation){cancelGeneration();render();root.querySelector('#difficulty')?.focus();}
   }
 });
+// O histórico do navegador também deve abrir o destino no topo.
+history.scrollRestoration='manual';
 window.addEventListener('popstate',()=>{
   cancelGeneration();
   routeFromLocation();
-  render();
-  root.querySelector('h1')?.focus();
+  renderScreen(true);
 });
 routeFromLocation();
-render();
+renderScreen();
 if(menu)showOpening(root);
