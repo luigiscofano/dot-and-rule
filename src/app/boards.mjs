@@ -17,6 +17,8 @@ const symbol = n => `<span aria-hidden="true" class="symbol ${['dot','triangle',
 const button = (id, label, inner, opts = {}) => `<button type="button" data-action="${id}" title="${label}" aria-label="${label}" ${opts.off ? 'disabled' : ''} ${opts.pressed === undefined ? '' : `aria-pressed="${opts.pressed}"`} class="${opts.className ?? ''}">${inner}</button>`;
 const cell = (i, w, t, body, label, classes, off, display=i) =>
   button('c' + i, [coord(display, w, t), ...label].join(', '), body, { className: 'cell ' + classes, off });
+const stroke = orientation => `<span class="cover-stroke ${orientation}" aria-hidden="true"></span>`;
+const arrowsByDirection={up:'↑',right:'→',down:'↓',left:'←'};
 const crossed = '<span class="exclusion-mark" aria-hidden="true">×</span>';
 const dotState=(s,i)=>s.board.dots.includes(i)?'dot':s.board.notes.includes(i)?'cross':'empty';
 const dotBody=state=>state==='dot'?symbol(0):state==='cross'?crossed:'';
@@ -125,6 +127,16 @@ function cascade(l,s,t,done) {
 }
 
 const slash = v => '<span aria-hidden="true" class="diagonal '+(v?'ascending':'descending')+'"></span>';
+// O cartão reutiliza o desenho da peça, mas não acrescenta controles ao tabuleiro.
+export function renderHintPiece(name,id){
+  const index=['dot','triangle','square'].indexOf(name);
+  if(index>=0) return symbol(index);
+  if(name==='cross') return crossed;
+  if(name==='horizontal'||name==='vertical') return id==='21'?(name==='vertical'?'┃':'━'):stroke(name);
+  if(name==='downward'||name==='upward') return slash(name==='upward');
+  return arrowsByDirection[name]??'';
+}
+
 function slant(l,s,t,done) {
   const names=['downward','upward'];
   const cells = Array.from({length:l.w*l.w},(_,i)=>drawChoice(i,l.w,t,s,done,false,s.board.shapes[i],slash,names)).join('');
@@ -318,7 +330,7 @@ function coverBoard(id,l,s,t,done){
         return `<span class="cell fixed numeric ${count===n&&!open?'met':''}" role="img" aria-label="${label}">${n}</span>`;
       }
       const n=shapes[i], key=n===0?'horizontal':n===1?'vertical':'empty';
-      return cell(i,w,t,n===undefined?'':`<span class="cover-stroke ${key}" aria-hidden="true"></span>`,[t(key)],(n===undefined?'vacant':'played')+select,done);
+      return cell(i,w,t,n===undefined?'':stroke(key),[t(key)],(n===undefined?'vacant':'played')+select,done);
     }
     const dot=id==='13'||l.solid.includes(i), hollow=id==='22'&&l.hollow.includes(i);
     return cell(i,w,t,dot?symbol(0):hollow?ring:'',[t(dot?'dot':hollow?'hollow-circle':'empty'),...(used.has(i)?[t('paired')]:[])],

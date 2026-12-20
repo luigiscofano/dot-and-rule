@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {playMove} from '../src/app/assist.mjs';
 import {usesCellCycle} from '../src/app/cell-cycles.mjs';
+import {renderHintPiece} from '../src/app/boards.mjs';
 import {describeBoardHint} from '../src/app/board-hint-copy.mjs';
 import {games,getLevel,newSession,undo,won} from '../src/app/session.mjs';
 import {copy} from '../src/app/strings.mjs';
@@ -130,4 +131,26 @@ test('num trajeto aponta o primeiro passo que realmente eliminou todas as contin
   assert.equal(h.status,'wrong');
   assert.equal(h.step,4);
   assert.equal(h.move.cell,7);
+});
+
+test('as peças das dicas usam o desenho do jogo e têm nome nos quatro idiomas',()=>{
+  for(const [id,value,name,match] of [
+    ['29',0,'dot',/symbol dot/],['29',1,'triangle',/symbol triangle/],
+    ['08',2,'square',/symbol square/],['30',1,'cross',/exclusion-mark/],
+    ['07',1,'vertical',/cover-stroke vertical/],['21',1,'horizontal',/━/],['25',0,'downward',/diagonal descending/],
+  ]){
+    const l=getLevel(id+':1'),s=newSession(l);
+    for(let language=0;language<4;language++){
+      const t=k=>copy[k]?.[language]??'';
+      const {text,cells,illustration}=describeBoardHint(id,l,s,{status:'next',first:true,move:{kind:'shapes',cell:0,value}},t);
+      assert.equal(illustration.name,name);
+      assert.equal(illustration.label,t(name));
+      assert.equal(text,illustration.before+illustration.label+illustration.after);
+      assert.deepEqual(cells,[0]);
+      assert.match(renderHintPiece(name,id),match);
+    }
+  }
+  const l=getLevel('06:1'),s=newSession(l),h=boardHint('06',l,s);
+  const {illustration}=describeBoardHint('06',l,s,h,k=>copy[k]?.[0]??'');
+  assert.match(renderHintPiece(illustration.name,'06'),/[←↑→↓]/);
 });
