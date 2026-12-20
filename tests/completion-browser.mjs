@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {revealPlayControl,selectPlayLanguage} from './play-controls.mjs';
+import {revealPlayControl,selectPlayLanguage,togglePlayTheme} from './play-controls.mjs';
 import {chromium} from 'playwright';
 
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH});
@@ -9,7 +9,8 @@ try {
     const page=await browser.newPage({viewport:phone?{width:320,height:640}:{width:1440,height:900},
       hasTouch:phone,isMobile:phone,reducedMotion:phone?'reduce':'no-preference'});
     const el=id=>page.locator(`[data-action="${id}"]`).first();
-    const press=async id=>{const button=await revealPlayControl(page,id);return phone?button.tap():button.press('Enter');};
+    const activate=button=>phone?button.tap():button.press('Enter');
+    const press=async id=>id==='theme'?togglePlayTheme(page,activate):activate(await revealPlayControl(page,id));
     const style=async id=>(await revealPlayControl(page,id)).evaluate(node=>getComputedStyle(node,'::after').borderTopStyle);
     await page.goto(url+'#game-01');
     await selectPlayLanguage(page,'pt-BR');

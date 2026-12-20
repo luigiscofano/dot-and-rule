@@ -390,9 +390,9 @@ footer button { min-height:44px; padding:5px 9px; }
   color:var(--ink); background:var(--paper); border:1px solid var(--fine); border-radius:10px;
   padding:14px; box-shadow:0 8px 24px #211b1820;
 }
-.menu-settings header { border:0; padding:0 0 6px; }
-.menu-settings h2 { margin:0; font:700 19px/1.2 var(--serif); }
-.menu-settings header button { min-width:34px; min-height:34px; font-size:20px; border-radius:5px; }
+.menu-settings header,.game-options header { border:0; padding:0 0 6px; }
+.menu-settings h2,.game-options h2 { margin:0; font:700 19px/1.2 var(--serif); }
+.menu-settings header button,.game-options header button { min-width:34px; min-height:34px; font-size:20px; border-radius:5px; }
 .settings-row {
   display:flex; justify-content:space-between; align-items:center; gap:10px; padding-block:9px 4px;
   border-top:1px solid var(--fine); font-size:13px; font-weight:700;
@@ -504,7 +504,7 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
 /* O tabuleiro ocupa a coluna principal; ações e leitura ficam fora da área de jogo. */
 .play-layout { display:grid; grid-template-columns:minmax(0,1fr); grid-template-areas:"intro" "field" "sidebar" "save"; gap:12px; margin:14px 0 32px; }
 .play-layout [hidden] { display:none; }
-.play-heading { display:grid; grid-template-columns:minmax(66px,1fr) minmax(0,auto) minmax(66px,1fr); align-items:center; gap:6px; }
+.play-heading { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:6px; }
 .play-heading h1 { text-align:center; overflow-wrap:anywhere; font-size:clamp(26px,7vw,34px); }
 .play-menu { justify-self:start; min-width:44px; min-height:44px; padding-inline:8px; border:1px solid var(--structure); border-radius:6px; font-weight:700; white-space:nowrap; }
 .play-phase { position:relative; display:grid; grid-template-columns:minmax(0,1fr); align-items:center; max-width:530px; margin-inline:auto; }
@@ -512,7 +512,9 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
 .phase-toggle { grid-column:1; justify-self:center; max-width:100%; padding-inline:8px; }
 .phase-toggle .eyebrow { overflow-wrap:anywhere; }
 .phase-toggle svg { width:16px; fill:none; stroke:currentColor; stroke-width:1.5; flex:none; }
-.game-options-toggle { grid-column:3; justify-self:end; border:1px solid var(--fine); }
+.play-heading-controls { grid-column:3; justify-self:end; display:flex; gap:5px; }
+.play-heading-controls .menu-settings-toggle { display:grid; place-items:center; }
+.play-heading-controls :is(.game-options-toggle,.menu-settings-toggle) { min-width:44px; min-height:44px; border:1px solid var(--fine); border-radius:5px; }
 .game-options-toggle svg { width:20px; height:20px; fill:currentColor; }
 .phase-toggle[aria-expanded=true],.game-options-toggle[aria-expanded=true] { background:var(--wash); }
 .play-phase .phase-picker { grid-row:2; grid-column:1 / -1; justify-self:center; margin-top:4px; padding:8px; border:1px solid var(--structure); border-radius:7px; background:var(--paper); box-shadow:0 6px 20px #0002; }
@@ -580,7 +582,7 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
 .quick-rules h2 { font-size:15px; line-height:1.35; margin:0 0 7px; }
 .quick-rules p { margin:0; }
 .quick-rules .quick-gesture { color:var(--fade); margin:8px 0 0; }
-.quick-example { display:grid; grid-template-columns:minmax(66px,1fr) minmax(0,auto) minmax(66px,1fr); align-items:center; gap:6px; margin-top:8px; text-align:center; }
+.quick-example { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:6px; margin-top:8px; text-align:center; }
 .quick-example-label { color:var(--fade); font:600 .82em/1.4 var(--mono); }
 .quick-example-arrow { color:var(--fade); }
 .quick-example .quick-change { outline:1px dashed var(--red); outline-offset:-2px; }

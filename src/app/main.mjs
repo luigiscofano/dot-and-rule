@@ -261,11 +261,18 @@ function showGameOptions(){
     closeGameOptions();
   });
   dialog.addEventListener('click',event=>{
+    if(event.target.closest('[data-game-options-close]')){closeGameOptions();return;}
     if(event.target!==dialog)return;
     const {left,right,top,bottom}=dialog.getBoundingClientRect();
     if(event.clientX<left||event.clientX>right||event.clientY<top||event.clientY>bottom) closeGameOptions();
   });
+  dialog.addEventListener('keydown',event=>{
+    if(event.key!=='Escape')return;
+    event.preventDefault();
+    closeGameOptions();
+  });
   dialog.showModal();
+  dialog.querySelector('[data-game-options-close]').focus({preventScroll:true});
 }
 function render() {
   document.documentElement.lang = save.lang;
@@ -274,10 +281,10 @@ function render() {
   syncTheme(save.theme);
   const language=languages.indexOf(save.lang);
   const picker = `<label class="picker"><span aria-hidden="true">${['EN','PT','ES','FR'][language]} ﹀</span><select aria-label="${t('language')}" id="language">${languageOptions(save.lang)}</select></label>`;
-  const gear=menu?action('menu-settings',settingsIcon,{
+  const gear=action('menu-settings',settingsIcon,{
     label:t('menu-settings'),className:'menu-settings-toggle',attrs:`aria-haspopup="dialog" aria-expanded="${menuSettings?.open??false}"`,
-  }):'';
-  const settings=`<div class="utilities">${picker}${gear}${action('theme',themeIcon('sun')+themeIcon('moon'),{label:t('theme'),className:'theme-toggle'})}</div>`;
+  });
+  const settings=`<div class="utilities">${picker}${menu?gear:''}${action('theme',themeIcon('sun')+themeIcon('moon'),{label:t('theme'),className:'theme-toggle'})}</div>`;
   const mast=menu||wideGame.matches?`<header${menu?' class="menu-mast"':''}>${wordmark()}${settings}</header>`:'';
 
 
@@ -324,11 +331,12 @@ function render() {
   });
   const assist=action('assist',assistIcon+`<span>${t('assisted')}</span>`,{className:'notebook-control',attrs:`aria-pressed="${save.assisted}"`});
   const options=`<dialog id="game-options" class="game-options modes" aria-labelledby="game-options-title">
-    <h2 id="game-options-title" class="visually-hidden" tabindex="-1" autofocus>${t('game-options')}</h2>
+    <header><h2 id="game-options-title">${t('game-options')}</h2>
+      <button type="button" data-game-options-close aria-label="${t('close')}" autofocus><span aria-hidden="true">×</span></button>
+    </header>
     ${action('random',t('random'),{className:'random-toggle',attrs:`aria-expanded="${randomOpen}" aria-controls="random-setup"`})}
     ${(random||daily)?action('campaign',t('campaign')):''}
     ${assist}
-    ${wideGame.matches?'':settings}
   </dialog>`;
   const dailyComplete=Boolean(save.completed[today.key]);
   const dailyLabel=t('menu-daily');
@@ -337,7 +345,7 @@ function render() {
     attrs:`aria-pressed="${save.active===today.key}"`,
   });
   const intro=`<div class="intro">
-    <div class="play-heading">${action('menu','<span aria-hidden="true">‹</span> Menu',{className:'play-menu'})}<h1 tabindex="-1">${game.title}</h1>${settingsButton}</div>
+    <div class="play-heading">${action('menu','<span aria-hidden="true">‹</span> Menu',{className:'play-menu'})}<h1 tabindex="-1">${game.title}</h1><div class="play-heading-controls">${settingsButton}${gear}</div>
     <div class="play-phase">${phaseButton}${levels}${dailyControl}</div>${randomForm}
   </div>`;
   const notice = (generation?['randomWorking','randomBandSearch']:message) ?? (done ? ['levelComplete','success'] : null);
@@ -387,7 +395,7 @@ root.addEventListener('click',event=>{
     revealHintMark(root,event.detail===0);
     return;
   }
-  if(a==='menu-settings'&&menu){
+  if(a==='menu-settings'){
     menuSettings=openMenuSettings({
       t,getOptions:languageOptions,getState:()=>save,isDark,onChange:changeMenuPreference,
       opener:()=>root.querySelector('[data-action="menu-settings"]'),
@@ -396,7 +404,7 @@ root.addEventListener('click',event=>{
     menuSettings.addEventListener('close',()=>{
       menuSettings=null;
       root.querySelector('[data-action="menu-settings"]')?.setAttribute('aria-expanded','false');
-      refreshDailyMenu();
+      if(menu)refreshDailyMenu();
     },{once:true});
     return;
   }

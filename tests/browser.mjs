@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {revealPlayControl,selectPlayLanguage} from './play-controls.mjs';
+import {revealPlayControl,selectPlayLanguage,togglePlayTheme} from './play-controls.mjs';
 import {campaignRevision,chooseCell,gameFor,getLevel,newSession} from '../src/app/session.mjs';
 import {checkQuickRulesFit} from './quick-rules-browser.mjs';
 import {dailyPuzzle} from '../src/app/daily-menu.mjs';
@@ -295,10 +295,13 @@ async function checkGameOptions(){
       const menu=page.locator('.play-heading [data-action="menu"]');
       const options=page.locator('.play-heading [data-action="options"]');
       const dialog=page.locator('#game-options');
+      const gear=page.locator('.play-heading [data-action="menu-settings"]');
       const center=box=>box.y+box.height/2;
       const bounds=await options.boundingBox();
       assert.ok(Math.abs(center(await menu.boundingBox())-center(bounds))<=1,'Menu e ⋯ na mesma linha');
       assert.ok(bounds.width>=44 && bounds.height>=44);
+      const gearBounds=await gear.boundingBox();
+      assert.ok(Math.abs(center(gearBounds)-center(bounds))<=1 && gearBounds.x>bounds.x);
       const board=page.locator('.field');
       const before=await board.boundingBox();
       const session=()=>page.evaluate(()=>{
@@ -309,6 +312,7 @@ async function checkGameOptions(){
       const open=()=>touch?options.tap():options.press('Enter');
       await open();
       assert.equal(await options.getAttribute('aria-expanded'),'true');
+      assert.equal(await dialog.locator('select,[data-action="theme"]').count(),0);
       const shade=await dialog.evaluate(el=>getComputedStyle(el,'::backdrop').backgroundColor);
       assert.match(shade,/^rgba\(21, 20, 16, 0\.62\d+\)$/,'Mesmo tom dos outros diálogos');
       assert.deepEqual(await board.boundingBox(),before,'Abrir as opções não desloca o tabuleiro');
@@ -326,6 +330,20 @@ async function checkGameOptions(){
       await levels.click();
       assert.equal(await dialog.count(),1);
       assert.equal(await dialog.isVisible(),false,'O seletor de fases não abre o fundo escurecido');
+      await (touch?gear.tap():gear.click());
+      const preferences=page.locator('#menu-settings[open]');
+      const compact=preferences.locator('#menu-compact');
+      await compact.click();
+      const want=await compact.isChecked();
+      await preferences.locator('#menu-language').selectOption('pt-BR');
+      await preferences.locator('[data-settings-theme="dark"]').click();
+      assert.equal(await page.locator('html').getAttribute('lang'),'pt-BR');
+      assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+      await preferences.locator('[data-settings-close]').click();
+      await preferences.waitFor({state:'hidden'});
+      assert.equal(await gear.evaluate(el=>document.activeElement===el),true);
+      await menu.click();
+      assert.equal(await page.locator('.catalog--compact').count(),want?1:0);
     }finally{await context.close();}
   }
 }
@@ -543,9 +561,12 @@ try {
     page.on('dialog',async dialog=>{errors.push('Diálogo do navegador: '+dialog.type());await dialog.dismiss();});
     page.on('pageerror',error=>errors.push(String(error)));
     const el = action=>page.locator(`[data-action="${action}"]`).first();
-    const press = async action=>{const button=await revealPlayControl(page,action);
+    const activate=button=>touch?button.tap():button.press('Enter');
+    const press = async action=>{
+      if(action==='theme')return togglePlayTheme(page,activate);
+      const button=await revealPlayControl(page,action);
       if(action==='hint') await page.locator('[data-action="hint"]:not([aria-disabled=true])').waitFor();
-      return touch?button.tap():button.press('Enter');};
+      return activate(button);};
     await page.goto(process.env.APP_URL ?? 'http://127.0.0.1:8765');
     assert.equal(await page.locator('.catalog button').count(),21);
     assert.equal(await page.locator('.field').count(),0);
@@ -817,7 +838,7 @@ try {
       await el('theme').hover();
       assert.equal(await el('theme').evaluate(el=>getComputedStyle(el).color),ink[selectedTheme]);
     }
-    await page.locator(selectedTheme==='dark'?'.theme-icon--sun':'.theme-icon--moon').waitFor({state:'visible'});
+    if(!touch) await page.locator(selectedTheme==='dark'?'.theme-icon--sun':'.theme-icon--moon').waitFor({state:'visible'});
     assert.equal(await meta(page,selectedTheme).getAttribute('media'),'all');
     await selectPlayLanguage(page,'fr');
     await page.reload();

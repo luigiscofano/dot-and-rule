@@ -60,7 +60,7 @@ Os controles compactos Como jogar e Modo assistido usam ícones desenhados e tê
 
 [Modo offline](docs/engenharia/pwa.md)
 
-Use **Menu** para voltar ao catálogo. O botão **⋯**, na mesma linha, abre as opções do jogo, incluindo a fase aleatória, e escurece o fundo. Ao concluir, uma animação discreta indica a vitória e aparecem as setas de fase anterior e próxima fase.
+Use **Menu** para voltar ao catálogo. O botão **⋯**, na mesma linha, abre as opções do jogo, incluindo a fase aleatória, e escurece o fundo. A engrenagem ao lado reúne idioma, tema e visualização do catálogo. Ao concluir, uma animação discreta indica a vitória e aparecem as setas de fase anterior e próxima fase.
 
 As fases da campanha ganham contorno contínuo quando concluídas sem usar o modo assistido, pontilhado quando houve assistência; vitórias antigas sem modo registrado exibem apenas o ✓. O estado de conclusão fica no botão da fase, sem uma legenda separada no jogo.
 
