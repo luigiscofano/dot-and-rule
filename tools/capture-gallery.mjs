@@ -14,7 +14,8 @@ const python=process.env.PYTHON??'python3';
 const interactions={
   '01':['c3'], '02':['c0'], '03':['c4'], '04':['c8'],
   '06':['c0'], '07':['c1','tool-horizontal'], '08':['c3','tool-square'],
-  '11':['c3','c5'], '12':['c0'],
+  // Misprint já abre alinhado; a captura não precisa de uma ação.
+  '10':[], '11':['c3','c5'], '12':['c0'],
   '13':['c0','c1'],
   '17':['c0'], '20':['c0','c1'],
   '21':['c0','tool-vertical'], '22':['c6','c0'], '23':['c6'], '24':['c7','c1'],
