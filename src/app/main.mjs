@@ -56,6 +56,8 @@ function gameState() {
   const session=save.sessions[loadedKey] ??= {...newSession(level),campaignRevision:campaignRevision(loadedKey)};
   // Só havia seleção persistida quando a paleta exigia uma casa armada.
   if(usesCellCycle(id())) session.selected=null;
+  // Alinhar a vista não altera as coordenadas dos palpites já salvos.
+  if(id()==='10') session.aligned=true;
   return session;
 }
 const action = (id, label, opts = {}) =>
@@ -263,7 +265,6 @@ root.addEventListener('click',event=>{
   else if (a==='restart') {
     if ((!s.undo.length && s.selected===null) || window.confirm(t('resetAsk'))) save.sessions[save.active]={...newSession(level),campaignRevision:campaignRevision(save.active)};
   } else if (a==='hint') message = ['reasoning',hint(game,level,s)];
-  else if (game==='10' && a==='align-prints') s.aligned=!s.aligned;
   else if (game==='14' && /^rotate-[0-3]$/.test(a)) applyMove(game,s,'cell',Number(a.at(-1)));
   else if (game==='16' && /^fold-(full|left|right)$/.test(a)) s.zoom=a.slice(5);
   else if (a==='tool-check') {
