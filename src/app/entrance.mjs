@@ -4,7 +4,7 @@ import {paintOpeningInk} from './opening-ink.mjs';
 
 const shellLabels = {
   heading:['Choose a game','Escolha um jogo','Elige un juego','Choisissez un jeu'],
-  'menu-overline':['Logic games','Jogos de lógica','Juegos de lógica','Jeux de logique'],
+  'menu-overline':['Pencil-and-paper puzzles','Passatempos de lápis e papel','Pasatiempos de lápiz y papel','Jeux de logique sur papier'],
   'menu-settings':['Settings','Configurações','Configuración','Paramètres'],
   'menu-compact':['Compact grid','Grade compacta','Cuadrícula compacta','Grille compacte'],
   'menu-compact-help':['Show more games per row.','Mostra mais jogos por linha.','Muestra más juegos por fila.','Affiche plus de jeux par ligne.'],

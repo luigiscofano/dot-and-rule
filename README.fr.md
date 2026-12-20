@@ -12,7 +12,7 @@ Sur ordinateur, le plateau est à gauche d’Annuler, d’Indice et des Règles 
 
 # Dot & Rule.
 
-Collection éditoriale de logique visuelle, de déduction et de reconnaissance de motifs. **Luigi Scofano de Araujo.**
+Collection éditoriale de jeux de logique sur papier, axés sur la déduction visuelle et la reconnaissance de motifs. **Luigi Scofano de Araujo.**
 
 [![Tandem · Captures réelles](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 

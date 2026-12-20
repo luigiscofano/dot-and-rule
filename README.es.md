@@ -12,7 +12,7 @@ En el ordenador, el tablero queda a la izquierda de Deshacer, Pista y Reglas rá
 
 # Dot & Rule.
 
-Colección editorial de lógica visual, deducción y reconocimiento de patrones. **Luigi Scofano de Araujo.**
+Colección editorial de pasatiempos de lápiz y papel, con juegos de lógica visual, deducción y reconocimiento de patrones. **Luigi Scofano de Araujo.**
 
 [![Tandem · Capturas reales](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
