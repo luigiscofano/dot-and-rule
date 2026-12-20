@@ -47,12 +47,6 @@ export const junctionHintCopy={
     'Alinea las copias antes de compararlas. Así verás la misma casilla en la misma posición en las cuatro.',
     'Alignez les copies avant de les comparer. La même case apparaît alors au même endroit dans les quatre copies.',
   ],
-  'misprint-compare-all':[
-    'Return to all four copies for the comparison. Zoom is best for checking a detail afterwards.',
-    'Volte à vista com as quatro cópias para comparar. Use a ampliação depois para conferir um detalhe.',
-    'Vuelve a la vista con las cuatro copias para comparar. Usa la ampliación después para revisar un detalle.',
-    'Revenez à la vue des quatre copies pour les comparer. Agrandissez ensuite pour vérifier un détail.',
-  ],
   'misprint-unchecked-copy':[
     'Compare a copy you have not marked yet with the other three. Check empty spots as well as ink.',
     'Compare uma cópia que você ainda não marcou com as outras três. Confira as casas vazias além das que têm tinta.',

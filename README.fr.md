@@ -423,7 +423,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 
 **Symboles et indices:** Quatre impressions tournées ; les angles distinguent les copies ; un contour marque une erreur.
 
-**Commandes:** Touchez plusieurs fois : marque → × (note) → vide. Alignez les tirages ou agrandissez une copie. Touchez le point en trop ou la case vide. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+**Commandes:** Touchez plusieurs fois : marque → × (note) → vide. Alignez les tirages. Touchez le point en trop ou la case vide. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 **Première approche:** Alignez les quatre impressions avant de comparer les positions. Distinguez le motif commun d’une marque isolée d’une impression.
 
