@@ -79,7 +79,8 @@ header { flex-wrap:nowrap; justify-content:space-between; border-bottom:4px doub
 }
 .picker { display:grid; place-items:center; position:relative; min-width:40px; }
 .picker select { opacity:0; position:absolute; inset:0; width:100%; }
-.layout { display:grid; grid-template-columns:minmax(0,1fr); grid-template-areas:"intro" "field" "notice"; gap:12px; margin:14px 0; }
+.layout { display:grid; grid-template-columns:minmax(0,1fr); grid-template-areas:"intro" "field"; gap:12px; margin:14px 0; }
+.layout.has-notice { grid-template-areas:"intro" "field" "notice"; }
 .intro { grid-area:intro; min-width:0; }
 .eyebrow,.notice b,.catalog small { font:500 11px/1.4 var(--mono); color:var(--red); text-transform:uppercase; letter-spacing:.06em; }
 .levels { display:grid; grid-template-columns:repeat(5,40px); gap:5px; margin:.55em 0; }
@@ -107,10 +108,10 @@ p { margin:.45em 0; }
   .notebook-control:hover::before { background:var(--wash); }
 }
 .notebook-control[aria-pressed=true]::before { background:var(--rose); border-color:var(--red); }
-.notebook-control svg,.turn-icon { flex:none; display:block; }
+.notebook-control svg,.hint-icon { flex:none; display:block; }
 .notebook-control[data-action=tutorial] { min-width:min(97px,100%); }
 .notebook-control[data-action=assist] { min-width:min(124px,100%); }
-.book-icon,.turn-icon { width:16px; height:14px; }
+.book-icon,.hint-icon { width:16px; height:14px; }
 .assist-icon { width:23px; height:14px; }
 .assist-icon rect { fill:var(--paper); stroke:var(--fade); }
 .assist-icon circle { fill:var(--fade); }
@@ -162,7 +163,8 @@ footer button { min-height:44px; padding:5px 9px; }
 .primary { border-radius:5px; padding-inline:16px; }
 @media(min-width:700px) {
   #app { padding-inline:24px; }
-  .layout { grid-template-columns:minmax(0,1.8fr) minmax(0,1fr); grid-template-areas:"field intro" "field notice"; gap:16px 28px; align-items:end; margin:22px 0; }
+  .layout { grid-template-columns:minmax(0,1.8fr) minmax(0,1fr); grid-template-areas:"field intro"; gap:16px 28px; align-items:center; margin:22px 0; }
+  .layout.has-notice { grid-template-areas:"field intro" "field notice"; align-items:end; }
 }
 @media(hover:hover) {
   button:not(:disabled):hover { color:var(--red); background-color:var(--wash); }

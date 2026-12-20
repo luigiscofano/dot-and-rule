@@ -66,7 +66,7 @@ A abertura e o cabeçalho usam apenas o contorno do **&** da capa original de *D
 
 O modo livre é o padrão. A jogada provisória do modo assistido passa pelo motor de dedução antes de entrar no histórico; veja [o funcionamento e os limites](../../docs/engenharia/modo-assistido.md).
 
-Os botões compartilhados de tutorial e assistência exibem ícones SVG decorativos e um contorno visual de 32 px, sem reduzir o alvo de 44 px. O aviso Sua vez tem quadro e pictograma próprios; o anúncio de dica e de avisos da partida mantém o comportamento anterior.
+Os botões compartilhados de tutorial e assistência exibem ícones SVG decorativos e um contorno visual de 32 px, sem reduzir o alvo de 44 px. O quadro abaixo do tabuleiro no celular (ao lado no computador) só aparece quando há dica ou aviso da partida. A dica usa o mesmo quadro editorial, com ícone de lâmpada e anúncio para leitores de tela.
 
 A [cor do aplicativo na abertura](../../docs/engenharia/pwa.md#cor-do-aplicativo-na-abertura) usa o mesmo papel do manual da marca desde a primeira pintura, com fallback nos navegadores sem `light-dark()`.
 

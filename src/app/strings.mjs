@@ -166,7 +166,6 @@ export const copy = {
   randomBandSearch: ['Finding a board in your chosen difficulty.', 'Buscando uma fase na dificuldade escolhida.', 'Buscando un tablero de la dificultad elegida.', 'Recherche d’un plateau dans la difficulté choisie.'],
   cannotGenerate: ['No puzzle in this difficulty was found. Try again.', 'Não encontrei uma fase nessa dificuldade. Tente de novo.', 'No se encontró un tablero de esta dificultad. Inténtalo de nuevo.', 'Aucun plateau de cette difficulté trouvé. Réessayez.'],
   saveError: ['This browser could not save your progress.', 'Este navegador não conseguiu salvar o progresso.', 'El navegador no pudo guardar tu progreso.', 'Ce navigateur n’a pas pu sauvegarder votre progression.'],
-  turn: ['Your turn', 'Sua vez', 'Tu turno', 'À vous de jouer'],
   reasoning: ['Reasoning', 'Raciocínio', 'Razonamiento', 'Raisonnement'],
   review: ['Check the clue', 'Confira a pista', 'Revisa la pista', 'Vérifiez l’indice'],
   verified: ['Solved', 'Resolvido', 'Resuelto', 'Résolu'],
