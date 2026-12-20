@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {revealPlayControl,selectPlayLanguage} from './play-controls.mjs';
 import {readFile} from 'node:fs/promises';
 import {createServer} from 'node:http';
 import {chromium} from 'playwright';
@@ -21,15 +22,15 @@ const server=createServer(async(req,res)=>{
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const url='http://127.0.0.1:'+server.address().port+'/preview/';
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH});
 try{
   const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   const page=await context.newPage();
   await page.goto(url);
   await page.locator('#install-panel[data-offline-ready="true"]').waitFor({state:'attached'});
-  await page.locator('#language').selectOption('pt-BR');
+  await selectPlayLanguage(page,'pt-BR');
   await page.locator('[data-action="g28"]').tap();
-  await page.locator('[data-action="random"]').tap();
+  await (await revealPlayControl(page,'random')).tap();
   await page.locator('[data-action="generate"]').tap();
   await page.getByText(/Semente/).waitFor();
   let active=await page.locator('.eyebrow').textContent();
@@ -39,7 +40,7 @@ try{
   await page.locator('[data-action="hint"]').tap();
   assert.match(await page.locator('.notice').textContent(),/Raciocínio/);
   // O trabalhador e seus módulos precisam estar no cache, não só o mapa anterior.
-  await page.locator('[data-action="random"]').tap();
+  await (await revealPlayControl(page,'random')).tap();
   await page.locator('#difficulty').selectOption('hard');
   await page.locator('[data-action="generate"]').tap();
   await page.waitForFunction(previous=>{

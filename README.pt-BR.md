@@ -4,6 +4,8 @@ Se ainda aparecer um menu antigo, [abra a edição atual](https://luigiscofano.g
 
 Jogue no navegador, sem precisar entrar em uma conta. No iPhone, abra no Safari; para instalar, toque em Compartilhar → Adicionar à Tela de Início.
 
+No computador, o tabuleiro fica à esquerda de Desfazer, Dica e Regras rápidas ilustradas. No celular, esses controles e Como jogar ficam abaixo do tabuleiro. Toque no seletor de fases para trocar de nível e abra ⋯ para gerar uma fase aleatória, controlar o modo assistido, refazer ou reiniciar.
+
 <p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>
 
 [English](README.md) · [Português brasileiro](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md)

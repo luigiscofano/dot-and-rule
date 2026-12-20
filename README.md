@@ -4,6 +4,8 @@ If an older menu is still showing, [open the current build](https://luigiscofano
 
 Play in your browser. No sign-in required. On iPhone, open in Safari; to install, tap Share → Add to Home Screen.
 
+On desktop, the board sits to the left of Undo, Hint and illustrated Quick rules. On mobile, these controls and How to play sit below the board. Use the phase button to change levels and the ⋯ menu for random puzzles, assisted play, redo and restart.
+
 <p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>
 
 [English](README.md) · [Português brasileiro](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md)

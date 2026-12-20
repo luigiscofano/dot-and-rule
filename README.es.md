@@ -4,6 +4,8 @@ Si aún aparece el menú antiguo, [abre la edición actual](https://luigiscofano
 
 Juega en el navegador sin iniciar sesión. En iPhone, abre Safari; para instalar, pulsa Compartir → Añadir a pantalla de inicio.
 
+En el ordenador, el tablero queda a la izquierda de Deshacer, Pista y Reglas rápidas ilustradas. En el móvil, estos controles y Cómo jugar quedan debajo del tablero. Abre el selector para cambiar de nivel y ⋯ para generar un nivel aleatorio, cambiar el modo asistido, rehacer o reiniciar.
+
 <p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>
 
 [English](README.md) · [Português brasileiro](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md)

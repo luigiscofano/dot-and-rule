@@ -98,3 +98,7 @@ mede a folga do número e do ✓ na fase 10, alterna o modo assistido,
 recupera o progresso e testa a navegação após a vitória.
 
 `node --test tests/backbeat.test.mjs` verifica a paridade com o Pulso original, a campanha, a geração, os modos livre/assistido e a retomada.
+
+## Área de jogo e regras rápidas
+
+`node --test tests/quick-rules.test.mjs` verifica os 23 cartões nos quatro idiomas e garante que as figuras não contenham controles de jogo. `node tests/browser.mjs` verifica as posições do tabuleiro e das ações, a ordem no celular e as interações com os painéis de fase e opções.
