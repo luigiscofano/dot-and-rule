@@ -279,7 +279,8 @@ function copiesBoard(l,s,t,done){
         [j*90+'°',t(printed.has(i)?'dot':'empty'),...(mark===i?[t('selected')]:[]),...(discarded?[t('cross')]:[])],
         mark===i?'selected played':discarded?'crossed':printed.has(i)?'fixed':'vacant',done,i);
     }).join('');
-    return `<section><div class="board" style="--n:${w}" role="group" aria-label="${j*90}°">${grid}</div></section>`;
+    const caption=j===0?t('misprint-original'):t(s.aligned?'misprint-aligned-caption':'misprint-rotation').replace('{angle}',j*90);
+    return `<figure><div class="board" style="--n:${w}" role="group" aria-label="${j*90}°">${grid}</div><figcaption>${caption}</figcaption></figure>`;
   }).join('');
   return `<div class="rot-copies">${cards}</div>`;
 }

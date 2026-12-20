@@ -238,7 +238,8 @@ footer button { min-height:44px; padding:5px 9px; }
 
 /* Mantém a largura das quatro impressões sem depender dos antigos botões. */
 .rot-copies { display:grid; width:min(100%,15rem); grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
-.rot-copies section { min-width:0; }
+.rot-copies figure { min-width:0; margin:0; }
+.rot-copies figcaption { margin:.35rem 0 0; text-align:center; font-size:.75rem; line-height:1.3; }
 .rot-copies .board { width:100%; }
 .rot-tiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px; }
 .rot-piece { padding:0; min-width:0; }

@@ -60,8 +60,8 @@ export function misprintReason(level,session){
     if(agreements===prints.length)return 'misprint-mark-unanimous';
     if(agreements!==1)return 'misprint-mark-majority';
   }
-  if(!session.aligned)return 'misprint-align-first';
   if(chosen.length>0&&chosen.length<prints.length)return 'misprint-unchecked-copy';
+  if(!session.aligned&&chosen.length===0)return 'misprint-align-first';
   return 'misprint-majority';
 }
 

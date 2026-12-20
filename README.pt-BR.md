@@ -423,7 +423,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 
 **Símbolos e pistas:** Quatro estampas giradas; rótulos de rotação distinguem as cópias; contorno marca um erro.
 
-**Controles:** Toque na mesma casa para alternar: marca → × (anotação) → vazio. As cópias já vêm alinhadas. Toque no ponto excedente ou na casa vazia. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+**Controles:** Toque na mesma casa para alternar: marca → × (anotação) → vazio. Use o ângulo abaixo de cada cópia para comparar as casas correspondentes. Toque no ponto excedente ou na casa vazia. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 **Primeira abordagem:** Compare as mesmas posições nas quatro impressões. Distinga o motivo comum de uma marca isolada de uma só impressão.
 

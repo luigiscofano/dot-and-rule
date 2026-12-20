@@ -423,7 +423,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 
 **Símbolos y pistas:** Cuatro impresiones giradas; las etiquetas de rotación distinguen las copias; el contorno marca un error.
 
-**Controles:** Toca varias veces: marca → × (nota) → vacío. Las copias ya están alineadas. Toca el punto sobrante o la casilla vacía. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+**Controles:** Toca varias veces: marca → × (nota) → vacío. Usa el ángulo debajo de cada copia para comparar las casillas correspondientes. Toca el punto sobrante o la casilla vacía. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 **Primer enfoque:** Compara las mismas posiciones en las cuatro impresiones. Distingue el motivo común de una marca aislada de una impresión.
 

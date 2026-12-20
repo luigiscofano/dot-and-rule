@@ -40,7 +40,7 @@ export const tutorialCopy = {
  'tutorial-play':['Play','Reproduzir','Reproducir','Lire'],
  'tutorial-pause':['Pause','Pausar','Pausar','Pause'],
  'tutorial-start':['Study the clues on this separate practice board.','Observe as pistas neste tabuleiro separado de demonstração.','Observa las pistas en este tablero de práctica separado.','Observez les indices sur ce plateau d’entraînement séparé.'],
- 'tutorial-align':['The four impressions are aligned before marking.','As quatro impressões são alinhadas antes da marcação.','Las cuatro impresiones se alinean antes de marcar.','Les quatre impressions sont alignées avant le marquage.'],
+ 'tutorial-align':['Here the tutorial aligns the prints to show which cells match. In a game, use the angles below the prints.','Aqui o tutorial alinha as cópias para mostrar quais casas correspondem. Na partida, use os ângulos nas legendas.','Aquí el tutorial alinea las copias para mostrar qué casillas se corresponden. En la partida, usa los ángulos indicados.','Ici, le tutoriel aligne les tirages pour montrer les cases correspondantes. En partie, utilisez les angles indiqués.'],
  'tutorial-mark':['Mark the highlighted position.','Marque a posição destacada.','Marca la posición resaltada.','Marquez la position mise en évidence.'],
  'tutorial-place':['Select a cell and add the indicated symbol.','Selecione a casa e coloque o símbolo indicado.','Selecciona la casilla y añade el símbolo indicado.','Sélectionnez la case et placez le symbole indiqué.'],
  'tutorial-move':['Move the route to the highlighted destination.','Prolongue a rota até o destino destacado.','Prolonga la ruta hasta el destino resaltado.','Prolongez le trajet jusqu’à la destination mise en évidence.'],

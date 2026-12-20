@@ -56,8 +56,8 @@ function gameState() {
   const session=save.sessions[loadedKey] ??= {...newSession(level),campaignRevision:campaignRevision(loadedKey)};
   // Só havia seleção persistida quando a paleta exigia uma casa armada.
   if(usesCellCycle(id())) session.selected=null;
-  // Alinhar a vista não altera as coordenadas dos palpites já salvos.
-  if(id()==='10') session.aligned=true;
+  // A partida mostra os giros originais; palpites e notas salvos usam coordenadas canônicas.
+  if(id()==='10') session.aligned=false;
   return session;
 }
 const action = (id, label, opts = {}) =>
