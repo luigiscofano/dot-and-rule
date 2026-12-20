@@ -1264,7 +1264,7 @@ Dans `src/app` figurent le rendu, les libellés accessibles et la progression ; 
 - [Mode hors ligne](docs/engenharia/pwa.md)
 - [Révision de difficulté](docs/engenharia/dificuldade.md)
 - [Tutoriels](docs/engenharia/tutoriais.md)
-- [Indices](docs/engenharia/dicas.md)
+- [Indices](docs/engenharia/dicas.md) — Après chaque indice, le bouton redevient disponible dans la même partie au bout de 3,5 secondes.
 - [Paquet original](docs/referencia/Dot-and-Rule-Prompt.md)
 - [Tests](tests/README.md)
 

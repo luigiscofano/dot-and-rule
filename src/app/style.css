@@ -450,7 +450,18 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
 .play-actions button { flex:1; min-width:0; display:inline-flex; align-items:center; justify-content:center; gap:6px; border:1px solid var(--structure); border-radius:6px; }
 .play-actions .restart-control { flex:0 0 44px; min-height:44px; }
 .restart-control svg { width:18px; height:18px; }
-.play-actions button[data-action=hint] { background:var(--wash); }
+.play-actions button[data-action=hint] { position:relative; background:var(--wash); }
+.play-actions button[data-action=hint][aria-disabled=true] { opacity:.62; cursor:not-allowed; }
+.play-actions button[data-action=hint][aria-disabled=true]::after {
+  content:""; position:absolute; inset:auto 6px 3px; height:2px; border-radius:2px;
+  background:currentColor; transform-origin:left; pointer-events:none;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .play-actions button[data-action=hint][aria-disabled=true]::after {
+    animation:hint-cooldown var(--hint-duration) linear var(--hint-elapsed,0ms) both;
+  }
+}
+@keyframes hint-cooldown { from { transform:scaleX(1); } to { transform:scaleX(0); } }
 .play-actions button:disabled { opacity:.62; }
 .play-sidebar .notice { grid-area:auto; }
 .play-sidebar > .game-help { min-height:44px; justify-self:center; }

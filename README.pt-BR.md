@@ -1264,7 +1264,7 @@ Em `src/app` ficam renderização, rótulos acessíveis e progresso; `src/logic`
 - [Modo offline](docs/engenharia/pwa.md)
 - [Revisão de dificuldade](docs/engenharia/dificuldade.md)
 - [Tutoriais](docs/engenharia/tutoriais.md)
-- [Dicas](docs/engenharia/dicas.md)
+- [Dicas](docs/engenharia/dicas.md) — Após cada dica, o botão Dica libera uma nova solicitação na mesma partida após 3,5 segundos.
 - [Pacote original](docs/referencia/Dot-and-Rule-Prompt.md)
 - [Testes](tests/README.md)
 
