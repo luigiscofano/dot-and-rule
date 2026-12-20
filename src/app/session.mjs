@@ -23,7 +23,7 @@ import { generateTrail, solveTrail, trailIds, trailNext } from '../logic/trails.
 import {routeHint} from '../logic/route-hints.mjs';
 import { orthogonal } from '../logic/search.mjs';
 
-export const games = [
+const gameDefinitions = [
   { id: '01', title: 'Mirror Line', group: 'position', generate: generateMirror },
   { id: '02', title: 'Blackout', group: 'position', generate: generateBlackout },
   { id: '03', title: 'Ripple', group: 'position', generate: (...args) => generateDeduction('03',...args) },
@@ -53,6 +53,9 @@ export const games = [
   generateExpert:seed=>game.id==='06'?generateInflowSeeded(seed,'expert',expertOptions[game.id]):
     game.generate(seed,'hard',expertOptions[game.id]),
 }));
+// Preserva IDs e partidas antigas sem expor jogos arquivados no catálogo.
+const archivedIds = new Set(['11', '12']);
+export const games = gameDefinitions.filter(game => !archivedIds.has(game.id));
 export const legacyDifficulties = Object.freeze(['easy', 'medium', 'hard']);
 export const difficulties = Object.freeze([...legacyDifficulties,'expert']);
 export const languages = ['en', 'pt-BR', 'es', 'fr'];
@@ -82,7 +85,7 @@ export function readSave(storage) {
     if (['light', 'dark', 'auto'].includes(raw.theme)) save.theme = raw.theme;
     const validKey = k => {
       const parts=k.split(':'), [id,value,seed]=parts;
-      if(!gameFor(id))return false;
+      if (!gameDefinitions.some(game => game.id === id)) return false;
       if(parts.length===2)return /^(?:[1-9]|10)$/.test(value);
       if(parts.length!==3||!difficulties.includes(value))return false;
       const prefix=value==='expert'&&seed.startsWith(expertSeedPrefix)?expertSeedPrefix:
@@ -100,8 +103,10 @@ export function readSave(storage) {
       const completion=raw.completed?.[k];
       if (completion===true||completion==='assisted'||completion==='unassisted') save.completed[k]=completion;
     }
-    if (typeof raw.active === 'string' && validKey(raw.active)) save.active = raw.active;
-    for (const id of games.map(g => g.id)) {
+    if (typeof raw.active === 'string' && validKey(raw.active) && gameFor(raw.active.split(':')[0])) {
+      save.active = raw.active;
+    }
+    for (const {id} of gameDefinitions) {
       const n = raw.lastCampaign?.[id];
       if (Number.isInteger(n) && n >= 1 && n <= 10) save.lastCampaign[id] = n;
     }

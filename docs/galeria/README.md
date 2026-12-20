@@ -19,7 +19,7 @@ As imagens de interação mostram ações parciais, não gabaritos. Os exemplos 
 | Dica de raciocínio durante a partida | [![Dica de raciocínio durante a partida em computador](interface/05-hint-desktop-mini.webp)](interface/05-hint-desktop.webp) | [![Dica de raciocínio durante a partida em celular](interface/05-hint-mobile-mini.webp)](interface/05-hint-mobile.webp) |
 | Segunda etapa do tutorial de Inflow | [![Segunda etapa do tutorial de Inflow em computador](interface/06-tutorial-desktop-mini.webp)](interface/06-tutorial-desktop.webp) | [![Segunda etapa do tutorial de Inflow em celular](interface/06-tutorial-mobile-mini.webp)](interface/06-tutorial-mobile.webp) |
 
-## 22 jogos na galeria histórica
+## Jogos ativos com capturas nesta galeria
 
 Consulte os [diagramas de Backbeat](../edition/30-backbeat/README.md) e as capturas novas geradas na CI.
 
@@ -108,28 +108,6 @@ Estampas alinhadas para facilitar a comparação.
 |---|---|---|
 | Início, tema claro | [![Misprint em computador, tema claro antes da primeira ação](jogos/10-desktop-light-mini.webp)](jogos/10-desktop-light.webp) | [![Misprint em celular, tema claro antes da primeira ação](jogos/10-mobile-light-mini.webp)](jogos/10-mobile-light.webp) |
 | Interação, tema escuro | [![Misprint em computador, tema escuro em interação](jogos/10-desktop-dark-mini.webp)](jogos/10-desktop-dark.webp) | [![Misprint em celular, tema escuro em interação](jogos/10-mobile-dark-mini.webp)](jogos/10-mobile-dark.webp) |
-
-</details>
-
-<details><summary>11 · Skip Turn</summary>
-
-Passo curto e salto longo, sem passar por um losango.
-
-| Estado | Computador | Celular |
-|---|---|---|
-| Início, tema claro | [![Skip Turn em computador, tema claro antes da primeira ação](jogos/11-desktop-light-mini.webp)](jogos/11-desktop-light.webp) | [![Skip Turn em celular, tema claro antes da primeira ação](jogos/11-mobile-light-mini.webp)](jogos/11-mobile-light.webp) |
-| Interação, tema escuro | [![Skip Turn em computador, tema escuro em interação](jogos/11-desktop-dark-mini.webp)](jogos/11-desktop-dark.webp) | [![Skip Turn em celular, tema escuro em interação](jogos/11-mobile-dark-mini.webp)](jogos/11-mobile-dark.webp) |
-
-</details>
-
-<details><summary>12 · Pulse Ring</summary>
-
-Ativação de uma posição do anel de pulsos.
-
-| Estado | Computador | Celular |
-|---|---|---|
-| Início, tema claro | [![Pulse Ring em computador, tema claro antes da primeira ação](jogos/12-desktop-light-mini.webp)](jogos/12-desktop-light.webp) | [![Pulse Ring em celular, tema claro antes da primeira ação](jogos/12-mobile-light-mini.webp)](jogos/12-mobile-light.webp) |
-| Interação, tema escuro | [![Pulse Ring em computador, tema escuro em interação](jogos/12-desktop-dark-mini.webp)](jogos/12-desktop-dark.webp) | [![Pulse Ring em celular, tema escuro em interação](jogos/12-mobile-dark-mini.webp)](jogos/12-mobile-dark.webp) |
 
 </details>
 
@@ -262,6 +240,32 @@ Primeiro símbolo numa grade de pistas compartilhadas.
 |---|---|---|
 | Início, tema claro | [![Split Vote em computador, tema claro antes da primeira ação](jogos/29-desktop-light-mini.webp)](jogos/29-desktop-light.webp) | [![Split Vote em celular, tema claro antes da primeira ação](jogos/29-mobile-light-mini.webp)](jogos/29-mobile-light.webp) |
 | Interação, tema escuro | [![Split Vote em computador, tema escuro em interação](jogos/29-desktop-dark-mini.webp)](jogos/29-desktop-dark.webp) | [![Split Vote em celular, tema escuro em interação](jogos/29-mobile-dark-mini.webp)](jogos/29-mobile-dark.webp) |
+
+</details>
+
+## Capturas de jogos legados
+
+[Voltar ao acervo de jogos legados](../legacy/README.md)
+
+<details><summary>11 · Skip Turn</summary>
+
+Passo curto e salto longo, sem passar por um losango.
+
+| Estado | Computador | Celular |
+|---|---|---|
+| Início, tema claro | [![Skip Turn em computador, tema claro antes da primeira ação](jogos/11-desktop-light-mini.webp)](jogos/11-desktop-light.webp) | [![Skip Turn em celular, tema claro antes da primeira ação](jogos/11-mobile-light-mini.webp)](jogos/11-mobile-light.webp) |
+| Interação, tema escuro | [![Skip Turn em computador, tema escuro em interação](jogos/11-desktop-dark-mini.webp)](jogos/11-desktop-dark.webp) | [![Skip Turn em celular, tema escuro em interação](jogos/11-mobile-dark-mini.webp)](jogos/11-mobile-dark.webp) |
+
+</details>
+
+<details><summary>12 · Pulse Ring</summary>
+
+Ativação de uma posição do anel de pulsos.
+
+| Estado | Computador | Celular |
+|---|---|---|
+| Início, tema claro | [![Pulse Ring em computador, tema claro antes da primeira ação](jogos/12-desktop-light-mini.webp)](jogos/12-desktop-light.webp) | [![Pulse Ring em celular, tema claro antes da primeira ação](jogos/12-mobile-light-mini.webp)](jogos/12-mobile-light.webp) |
+| Interação, tema escuro | [![Pulse Ring em computador, tema escuro em interação](jogos/12-desktop-dark-mini.webp)](jogos/12-desktop-dark.webp) | [![Pulse Ring em celular, tema escuro em interação](jogos/12-mobile-dark-mini.webp)](jogos/12-mobile-dark.webp) |
 
 </details>
 

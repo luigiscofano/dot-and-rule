@@ -32,6 +32,6 @@ registrar a opção rejeitada. Não há salto automático para um gabarito.
 Ao mudar de casa ou comando, a sequência retoma a posição visível.
 Toda rejeição preserva o tabuleiro, a seleção e o histórico.
 
-Testes: `node --test tests/assist.test.mjs`. Cobrem 230 fases no estado
+Testes: `node --test tests/assist.test.mjs`. Cobrem as fases ativas no estado
 inicial, 23 tutoriais resolvidos, alternativas do Inflow, giros cíclicos,
 histórico, persistência e localização.

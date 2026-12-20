@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "05-beacon-run",
+    "title": "Beacon Run"
+  },
+  {
+    "slug": "09-offset",
+    "title": "Offset"
+  },
+  {
+    "slug": "11-skip-turn",
+    "title": "Skip Turn"
+  },
+  {
+    "slug": "12-pulse-ring",
+    "title": "Pulse Ring"
+  },
+  {
+    "slug": "14-quarter-turn",
+    "title": "Quarter Turn"
+  },
+  {
+    "slug": "15-overprint",
+    "title": "Overprint"
+  },
+  {
+    "slug": "16-fold",
+    "title": "Fold"
+  },
+  {
+    "slug": "18-reverse",
+    "title": "Reverse"
+  },
+  {
+    "slug": "19-core",
+    "title": "Core"
+  }
+]

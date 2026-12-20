@@ -53,7 +53,7 @@ function walk(id,level,max=250){
   assert.equal(boardHint(id,level,s).status,'complete');
 }
 
-test('dicas executáveis do primeiro ao último movimento nas 230 fases da campanha',()=>{
+test('dicas executáveis do primeiro ao último movimento nas 210 fases da campanha',()=>{
   for(const {id} of games) for(let n=1;n<=10;n++) walk(id,getLevel(id+':'+n));
 });
 

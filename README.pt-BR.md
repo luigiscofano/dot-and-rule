@@ -16,7 +16,7 @@ Coleção editorial de lógica visual, dedução e reconhecimento de padrões. *
 
 [![Tandem · Capturas reais](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-A referência aprovada contém 145 tabuleiros. A aplicação conecta 23 motores a dez tabuleiros de campanha por jogo e quatro faixas com semente (Fácil, Médio, Difícil e Muito difícil; [como a dificuldade é verificada](docs/engenharia/dificuldade-muito-dificil.md)). Um tabuleiro pode ser jogável e ainda estar em avaliação de dificuldade.
+A referência aprovada contém 145 tabuleiros. A aplicação conecta 21 motores a dez tabuleiros de campanha por jogo e quatro faixas com semente (Fácil, Médio, Difícil e Muito difícil; [como a dificuldade é verificada](docs/engenharia/dificuldade-muito-dificil.md)). Um tabuleiro pode ser jogável e ainda estar em avaliação de dificuldade.
 
 As novas partidas Muito difícil usam a fase 10 de cada jogo como referência de tamanho e de complexidade das pistas ou rotas.
 
@@ -466,108 +466,6 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 | Difícil | 7 × 7 | 68 |  |
 
 [Manual PDF](docs/edition/10-misprint/manual.pdf) · [README](docs/edition/10-misprint/README.md) · [Código](src/logic/rotation-prints.mjs)
-
-</details>
-
-<details>
-<summary>11 · Skip Turn</summary>
-
-**Linhas. Planeje passos alternados de olho nas duas paradas.**
-
-**Regras e objetivo:** Ligue o círculo vazio ao ponto cheio e pare nos dois losangos. Alterne passos de uma e duas casas, começando por uma. Vire 90° após cada passo e não reutilize pontos.
-
-**Símbolos e pistas:** Círculo vazio: início; ponto cheio: chegada; losangos: pousos obrigatórios; contorno: ponta da rota.
-
-**Controles:** Toque na casa de destino. Um passo de duas casas não pode cruzar a rota anterior nem saltar um losango ou a chegada. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
-
-**Primeira abordagem:** Confira a casa intermediária a cada passo de duas casas. O passo longo não pode pular losango nem chegada.
-
-**Erro comum:** Passar por um losango num passo de duas casas não conta como pouso; o salto não é permitido.
-
-**Estratégia avançada:** Parta de cada losango nos dois comprimentos e compare qual chegada deixa espaço para a curva seguinte.
-
-**Progressão:** Em rotas longas, fica mais difícil conciliar a ordem dos losangos com a alternância dos comprimentos.
-
-[![Diagrama independente de prática: Skip Turn](docs/edition/11-skip-turn/practice.png)](docs/edition/11-skip-turn/practice.png)
-
-<a href="docs/galeria/jogos/11-desktop-light.webp"><img src="docs/galeria/jogos/11-desktop-light.webp" width="225" alt="Skip Turn · Capturas reais"></a>
-<a href="docs/galeria/jogos/11-mobile-dark.webp"><img src="docs/galeria/jogos/11-mobile-dark.webp" width="225" alt="Skip Turn · Capturas reais"></a>
-
-**Dez posições da campanha**
-
-| # | Tamanho | passos da rota | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 3 | Referência |
-| 02 | 4 × 4 | 5 | Tabuleiro semeado |
-| 03 | 5 × 5 | 8 | Referência |
-| 04 | 5 × 5 | 8 | Tabuleiro semeado |
-| 05 | 5 × 5 | 8 | Referência |
-| 06 | 6 × 6 | 12 | Tabuleiro semeado |
-| 07 | 7 × 7 | 15 | Referência |
-| 08 | 7 × 7 | 16 | Tabuleiro semeado |
-| 09 | 7 × 7 | 19 | Referência |
-| 10 | 8 × 8 | 23 | Tabuleiro semeado |
-
-**Amostra com semente 2026**
-
-| # | Tamanho | passos da rota | |
-|---|---|---:|---|
-| Fácil | 5 × 5 | 5 |  |
-| Médio | 6 × 6 | 10 |  |
-| Difícil | 7 × 7 | 12 |  |
-
-[Manual PDF](docs/edition/11-skip-turn/manual.pdf) · [README](docs/edition/11-skip-turn/README.md) · [Código](src/logic/trails.mjs)
-
-</details>
-
-<details>
-<summary>12 · Pulse Ring</summary>
-
-**Padrões. Deduza emissores a partir das restrições de envio e recebimento.**
-
-**Regras e objetivo:** Ative quatro posições. Cada uma envia um pulso às duas seguintes no sentido horário e à posição oposta. Alcance as metas.
-
-**Símbolos e pistas:** Posições acesas emitem pulsos; as frações mostram o recebido sobre a meta. Casas sem número não têm meta impressa.
-
-**Controles:** Toque na mesma casa para alternar: marca → × (anotação) → vazio. Escolha até quatro emissores. A fração mostra os pulsos recebidos sobre a meta. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
-
-**Primeira abordagem:** Uma meta zero elimina todos os interruptores que enviariam pulso a ela. Conte os sinais recebidos, não os interruptores vizinhos.
-
-**Erro comum:** A meta não conta emissores vizinhos quaisquer; só as duas posições anteriores e a oposta podem enviar pulso.
-
-**Estratégia avançada:** Cruze duas metas que compartilham um emissor e conte quantas das quatro ativações ainda faltam.
-
-**Progressão:** A dificuldade muda pelas metas mostradas e pela sobreposição de fontes, não pelo tamanho do anel.
-
-[![Diagrama independente de prática: Pulse Ring](docs/edition/12-pulse-ring/practice.png)](docs/edition/12-pulse-ring/practice.png)
-
-<a href="docs/galeria/jogos/12-desktop-light.webp"><img src="docs/galeria/jogos/12-desktop-light.webp" width="225" alt="Pulse Ring · Capturas reais"></a>
-<a href="docs/galeria/jogos/12-mobile-dark.webp"><img src="docs/galeria/jogos/12-mobile-dark.webp" width="225" alt="Pulse Ring · Capturas reais"></a>
-
-**Dez posições da campanha**
-
-| # | Tamanho | metas ocultas | |
-|---|---|---:|---|
-| 01 | 12 posições | 0 | Referência |
-| 02 | 12 posições | 1 | Tabuleiro semeado |
-| 03 | 12 posições | 3 | Referência |
-| 04 | 12 posições | 4 | Tabuleiro semeado |
-| 05 | 12 posições | 5 | Referência |
-| 06 | 12 posições | 5 | Tabuleiro semeado |
-| 07 | 12 posições | 6 | Referência |
-| 08 | 12 posições | 6 | Tabuleiro semeado |
-| 09 | 12 posições | 7 | Referência |
-| 10 | 12 posições | 8 | Tabuleiro semeado |
-
-**Amostra com semente 2026**
-
-| # | Tamanho | metas ocultas | |
-|---|---|---:|---|
-| Fácil | 12 posições | 2 |  |
-| Médio | 12 posições | 5 |  |
-| Difícil | 12 posições | 6 |  |
-
-[Manual PDF](docs/edition/12-pulse-ring/manual.pdf) · [README](docs/edition/12-pulse-ring/README.md) · [Código](src/logic/rings.mjs)
 
 </details>
 
@@ -1183,7 +1081,25 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 
 </details>
 
-Quarter Turn foi retirado do site; o [manual histórico](docs/edition/14-quarter-turn/README.md) continua disponível.
+<details>
+<summary>Jogos legados</summary>
+
+Retirados do catálogo jogável; preservados com regras, estratégias e design de fases.
+
+[PDF ilustrado dos jogos legados](docs/legacy/dot-and-rule-jogos-legados.pdf) · [Índice](docs/legacy/README.md)
+
+- [Beacon Run](docs/legacy/05-beacon-run/README.md)
+- [Offset](docs/legacy/09-offset/README.md)
+- [Skip Turn](docs/legacy/11-skip-turn/README.md)
+- [Pulse Ring](docs/legacy/12-pulse-ring/README.md)
+- [Quarter Turn](docs/legacy/14-quarter-turn/README.md)
+- [Overprint](docs/legacy/15-overprint/README.md)
+- [Fold](docs/legacy/16-fold/README.md)
+- [Reverse](docs/legacy/18-reverse/README.md)
+- [Core](docs/legacy/19-core/README.md)
+
+</details>
+
 
 <details>
 <summary>30 · Backbeat</summary>

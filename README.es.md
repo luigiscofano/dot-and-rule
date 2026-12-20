@@ -16,7 +16,7 @@ Colección editorial de lógica visual, deducción y reconocimiento de patrones.
 
 [![Tandem · Capturas reales](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-La referencia aprobada contiene 145 tableros. La aplicación vincula 23 motores a diez tableros de campaña por juego y cuatro niveles con semilla (Fácil, Medio, Difícil y Muy difícil; [cómo se verifica la dificultad](docs/engenharia/dificuldade-muito-dificil.md)). Un tablero jugable aún puede estar en evaluación de dificultad.
+La referencia aprobada contiene 145 tableros. La aplicación vincula 21 motores a diez tableros de campaña por juego y cuatro niveles con semilla (Fácil, Medio, Difícil y Muy difícil; [cómo se verifica la dificultad](docs/engenharia/dificuldade-muito-dificil.md)). Un tablero jugable aún puede estar en evaluación de dificultad.
 
 Las nuevas partidas Muy difícil se comparan con el nivel 10 de cada juego por tamaño y por complejidad de sus pistas o recorridos.
 
@@ -466,108 +466,6 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 | Difícil | 7 × 7 | 68 |  |
 
 [Manual PDF](docs/edition/10-misprint/manual.pdf) · [README](docs/edition/10-misprint/README.md) · [Código](src/logic/rotation-prints.mjs)
-
-</details>
-
-<details>
-<summary>11 · Skip Turn</summary>
-
-**Líneas. Planifica longitudes alternas sin perder de vista las dos paradas.**
-
-**Reglas y objetivo:** Une el círculo vacío al punto lleno y detente en los dos rombos. Alterna pasos de una y dos casillas, empezando por una. Gira 90° después de cada paso y no reutilices puntos.
-
-**Símbolos y pistas:** Círculo vacío: inicio; punto lleno: llegada; rombos: paradas obligatorias; contorno: extremo actual.
-
-**Controles:** Toca la casilla de destino. Un paso de dos casillas no puede cruzar la ruta anterior ni saltar un rombo o la llegada. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
-
-**Primer enfoque:** Comprueba la casilla intermedia en cada paso de dos casillas. El paso largo no puede saltar un rombo ni la meta.
-
-**Error común:** Pasar por un rombo en un paso de dos casillas no cuenta como parada; ese salto no se permite.
-
-**Estrategia avanzada:** Retrocede desde cada rombo con ambas longitudes y compara qué llegada deja espacio para el giro siguiente.
-
-**Progresión:** En rutas largas cuesta más conciliar el orden de los rombos con la alternancia de longitudes.
-
-[![Diagrama independiente de práctica: Skip Turn](docs/edition/11-skip-turn/practice.png)](docs/edition/11-skip-turn/practice.png)
-
-<a href="docs/galeria/jogos/11-desktop-light.webp"><img src="docs/galeria/jogos/11-desktop-light.webp" width="225" alt="Skip Turn · Capturas reales"></a>
-<a href="docs/galeria/jogos/11-mobile-dark.webp"><img src="docs/galeria/jogos/11-mobile-dark.webp" width="225" alt="Skip Turn · Capturas reales"></a>
-
-**Diez posiciones de la campaña**
-
-| # | Tamaño | pasos de ruta | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 3 | Referencia |
-| 02 | 4 × 4 | 5 | Tablero con semilla |
-| 03 | 5 × 5 | 8 | Referencia |
-| 04 | 5 × 5 | 8 | Tablero con semilla |
-| 05 | 5 × 5 | 8 | Referencia |
-| 06 | 6 × 6 | 12 | Tablero con semilla |
-| 07 | 7 × 7 | 15 | Referencia |
-| 08 | 7 × 7 | 16 | Tablero con semilla |
-| 09 | 7 × 7 | 19 | Referencia |
-| 10 | 8 × 8 | 23 | Tablero con semilla |
-
-**Muestra con semilla 2026**
-
-| # | Tamaño | pasos de ruta | |
-|---|---|---:|---|
-| Fácil | 5 × 5 | 5 |  |
-| Medio | 6 × 6 | 10 |  |
-| Difícil | 7 × 7 | 12 |  |
-
-[Manual PDF](docs/edition/11-skip-turn/manual.pdf) · [README](docs/edition/11-skip-turn/README.md) · [Código](src/logic/trails.mjs)
-
-</details>
-
-<details>
-<summary>12 · Pulse Ring</summary>
-
-**Patrones. Deduce los emisores a partir de las restricciones de envío y recepción.**
-
-**Reglas y objetivo:** Activa cuatro posiciones. Cada una envía un pulso a las dos siguientes en sentido horario y a la opuesta. Alcanza las metas.
-
-**Símbolos y pistas:** Las posiciones encendidas emiten pulsos; las fracciones indican los recibidos respecto a la meta. Las posiciones sin número no tienen meta impresa.
-
-**Controles:** Toca varias veces: marca → × (nota) → vacío. Elige hasta cuatro emisores. La fracción muestra los pulsos recibidos respecto al objetivo. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
-
-**Primer enfoque:** Un objetivo cero descarta todo interruptor que le envíe un pulso. Cuenta las señales recibidas, no los interruptores vecinos.
-
-**Error común:** La meta no cuenta cualquier emisor cercano; solo las dos posiciones anteriores y la opuesta pueden enviarle pulsos.
-
-**Estrategia avanzada:** Cruza dos metas que comparten un emisor y cuenta cuántas de las cuatro activaciones quedan.
-
-**Progresión:** La dificultad cambia con las metas visibles y el solapamiento de fuentes, no con el tamaño del anillo.
-
-[![Diagrama independiente de práctica: Pulse Ring](docs/edition/12-pulse-ring/practice.png)](docs/edition/12-pulse-ring/practice.png)
-
-<a href="docs/galeria/jogos/12-desktop-light.webp"><img src="docs/galeria/jogos/12-desktop-light.webp" width="225" alt="Pulse Ring · Capturas reales"></a>
-<a href="docs/galeria/jogos/12-mobile-dark.webp"><img src="docs/galeria/jogos/12-mobile-dark.webp" width="225" alt="Pulse Ring · Capturas reales"></a>
-
-**Diez posiciones de la campaña**
-
-| # | Tamaño | metas ocultas | |
-|---|---|---:|---|
-| 01 | 12 posiciones | 0 | Referencia |
-| 02 | 12 posiciones | 1 | Tablero con semilla |
-| 03 | 12 posiciones | 3 | Referencia |
-| 04 | 12 posiciones | 4 | Tablero con semilla |
-| 05 | 12 posiciones | 5 | Referencia |
-| 06 | 12 posiciones | 5 | Tablero con semilla |
-| 07 | 12 posiciones | 6 | Referencia |
-| 08 | 12 posiciones | 6 | Tablero con semilla |
-| 09 | 12 posiciones | 7 | Referencia |
-| 10 | 12 posiciones | 8 | Tablero con semilla |
-
-**Muestra con semilla 2026**
-
-| # | Tamaño | metas ocultas | |
-|---|---|---:|---|
-| Fácil | 12 posiciones | 2 |  |
-| Medio | 12 posiciones | 5 |  |
-| Difícil | 12 posiciones | 6 |  |
-
-[Manual PDF](docs/edition/12-pulse-ring/manual.pdf) · [README](docs/edition/12-pulse-ring/README.md) · [Código](src/logic/rings.mjs)
 
 </details>
 
@@ -1183,7 +1081,25 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 
 </details>
 
-Quarter Turn ya no se puede jugar en el sitio; su [manual histórico](docs/edition/14-quarter-turn/README.md) sigue disponible.
+<details>
+<summary>Juegos legados</summary>
+
+Retirados del catálogo jugable; conservados con reglas, estrategias y diseño de niveles.
+
+[PDF ilustrado de los juegos legados](docs/legacy/dot-and-rule-jogos-legados.pdf) · [Índice](docs/legacy/README.md)
+
+- [Beacon Run](docs/legacy/05-beacon-run/README.md)
+- [Offset](docs/legacy/09-offset/README.md)
+- [Skip Turn](docs/legacy/11-skip-turn/README.md)
+- [Pulse Ring](docs/legacy/12-pulse-ring/README.md)
+- [Quarter Turn](docs/legacy/14-quarter-turn/README.md)
+- [Overprint](docs/legacy/15-overprint/README.md)
+- [Fold](docs/legacy/16-fold/README.md)
+- [Reverse](docs/legacy/18-reverse/README.md)
+- [Core](docs/legacy/19-core/README.md)
+
+</details>
+
 
 <details>
 <summary>30 · Backbeat</summary>
