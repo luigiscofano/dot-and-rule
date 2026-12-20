@@ -27,7 +27,7 @@ O menu é a rota inicial. `entrance.mjs` monta o catálogo por estilo e a abertu
 - `quick-rules.mjs` monta um cartão ilustrado para os 23 jogos, com texto traduzido e um exemplo do tutorial separado da partida. No computador, o tabuleiro fica à esquerda das ações e do cartão; no celular, as ações, o tutorial completo e o cartão ficam abaixo do tabuleiro.
 - `main.mjs` orquestra foco, menus, mensagens, regras, seletores de fases e tema. O formato de armazenamento tem versão 1 e usa uma chave exclusiva; não é um formato de exportação ou sincronização.
 - `style.css` usa as cores do prompt mestre e ajusta a área do tabuleiro à largura útil, sem carregar código da prévia.
-- `board-hint-copy.mjs` transforma a orientação do motor em uma ação localizada com coordenadas e um realce no tabuleiro; o painel só aparece por solicitação.
+- `board-hint-copy.mjs` transforma a orientação do motor em uma ação localizada com coordenadas e um realce no tabuleiro; o cartão reutiliza a figura da peça e mantém o nome para leitores de tela. O painel só aparece por solicitação.
 - Nenhuma dica lê um gabarito e mudar de tela não modifica o tabuleiro. Reiniciar limpa apenas a partida aberta, sem apagar conclusões anteriores. O contorno de uma fase é contínuo sem modo assistido, pontilhado se houve uma jogada ou bloqueio assistido; uma vitória antiga sem modo registrado mostra apenas o ✓. Uma vitória sem modo assistido prevalece mesmo se a fase for repetida com ajuda.
 
 </details>

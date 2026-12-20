@@ -145,6 +145,10 @@ async function checkContextualHints(){
       await press('hint');
       assert.match(await notice.textContent(),/First move:.*row.*col/i);
       assert.equal(await next.count(),1);
+      const art=notice.locator('.hint-piece');
+      assert.match(await art.getAttribute('aria-label'),/dot/i);
+      assert.equal(await art.locator('.symbol.dot').count(),1);
+      assert.ok(await art.evaluate(el=>el.getBoundingClientRect().width>0));
       const first=await next.getAttribute('data-action');
       assert.deepEqual(JSON.parse(await save()).sessions,JSON.parse(initial??'{}').sessions??{});
       await act(next);
