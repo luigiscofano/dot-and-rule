@@ -62,7 +62,7 @@ Les commandes compactes Comment jouer et Mode assisté ont des pictogrammes, une
 
 [Mode hors ligne](docs/engenharia/pwa.md)
 
-Utilisez **Menu**, à gauche du sélecteur de langue, pour changer de jeu. Le niveau aléatoire se trouve à côté du sélecteur de campagne. Une animation discrète confirme la victoire et révèle les flèches du niveau précédent et suivant.
+Utilisez **Menu** pour revenir au catalogue. Le bouton **⋯**, sur la même ligne, ouvre les options du jeu, dont le niveau aléatoire, et assombrit l’arrière-plan. L’engrenage à côté permet de changer la langue, le thème et la vue du catalogue. Une animation discrète confirme la victoire et révèle les flèches du niveau précédent et suivant.
 
 Dans la campagne, un contour plein signale une victoire sans mode assisté, un contour pointillé son utilisation, et une simple coche une victoire ancienne dont le mode est inconnu. L’état de réussite figure sur le bouton du niveau, sans légende séparée dans le jeu.
 

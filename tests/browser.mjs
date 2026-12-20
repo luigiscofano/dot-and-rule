@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {revealPlayControl,selectPlayLanguage} from './play-controls.mjs';
+import {revealPlayControl,selectPlayLanguage,togglePlayTheme} from './play-controls.mjs';
 import {campaignRevision,chooseCell,gameFor,getLevel,newSession} from '../src/app/session.mjs';
 import {checkQuickRulesFit} from './quick-rules-browser.mjs';
 import {dailyPuzzle} from '../src/app/daily-menu.mjs';
@@ -238,7 +238,8 @@ async function checkMenuPresentation(){
       assert.equal(await cards.count(),total);
       await gear.click();
       assert.equal(await dialog.evaluate(el=>el.matches(':modal')),true);
-      assert.equal(await dialog.evaluate(el=>getComputedStyle(el,'::backdrop').backgroundColor),'rgba(21, 20, 16, 0.627)');
+      const shade=await dialog.evaluate(el=>getComputedStyle(el,'::backdrop').backgroundColor);
+      assert.match(shade,/^rgba\(21, 20, 16, 0\.62\d+\)$/,'Mesmo tom dos outros diálogos');
       assert.equal(await gear.getAttribute('aria-expanded'),'true');
       await compact.uncheck();
       assert.equal(await page.locator('.catalog--compact').count(),0);
@@ -277,9 +278,87 @@ async function checkMenuPresentation(){
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
       await cards.first().click();
       await page.locator('.play-layout').waitFor();
-      assert.equal(await gear.count(),0);
+      assert.equal(await gear.count(),1,'As configurações também ficam acessíveis dentro de um jogo');
       assert.equal(await dialog.count(),0);
     } finally { await context.close(); }
+  }
+}
+
+async function checkGameOptions(){
+  for(const width of [320,390,1440]){
+    const touch=width<500;
+    const context=await browser.newContext({viewport:{width,height:844},hasTouch:touch,
+      isMobile:touch&&browserName!=='firefox',reducedMotion:'reduce',serviceWorkers:'block'});
+    const page=await context.newPage();
+    try{
+      await page.goto(appUrl.replace(/\/?$/,'/')+'#game-10');
+      const menu=page.locator('.play-heading [data-action="menu"]');
+      const options=page.locator('.play-heading [data-action="options"]');
+      const dialog=page.locator('#game-options');
+      const gear=page.locator('.play-heading [data-action="menu-settings"]');
+      const center=box=>box.y+box.height/2;
+      const bounds=await options.boundingBox();
+      assert.ok(Math.abs(center(await menu.boundingBox())-center(bounds))<=1,'Menu e ⋯ na mesma linha');
+      assert.ok(bounds.width>=44 && bounds.height>=44);
+      const gearBounds=await gear.boundingBox();
+      assert.ok(Math.abs(center(gearBounds)-center(bounds))<=1 && gearBounds.x>bounds.x);
+      const board=page.locator('.field');
+      const before=await board.boundingBox();
+      const session=()=>page.evaluate(()=>{
+        const save=JSON.parse(localStorage.getItem('dot-and-rule.save.v1'));
+        return save.sessions[save.active].board;
+      });
+      const initial=await session();
+      const open=()=>touch?options.tap():options.press('Enter');
+      await open();
+      assert.equal(await options.getAttribute('aria-expanded'),'true');
+      assert.equal(await dialog.locator('select,[data-action="theme"]').count(),0);
+      const shade=await dialog.evaluate(el=>getComputedStyle(el,'::backdrop').backgroundColor);
+      assert.match(shade,/^rgba\(21, 20, 16, 0\.62\d+\)$/,'Mesmo tom dos outros diálogos');
+      assert.deepEqual(await board.boundingBox(),before,'Abrir as opções não desloca o tabuleiro');
+      await page.keyboard.press('Escape');
+      await dialog.waitFor({state:'hidden'});
+      assert.equal(await options.evaluate(el=>document.activeElement===el),true);
+      // Um toque fora fecha o diálogo sem também jogar na célula abaixo dele.
+      await open();
+      const pos=await board.locator('.cell').last().boundingBox();
+      const pointer=touch?page.touchscreen:page.mouse;
+      await (touch?pointer.tap(pos.x+pos.width/2,pos.y+pos.height/2):pointer.click(pos.x+pos.width/2,pos.y+pos.height/2));
+      await dialog.waitFor({state:'hidden'});
+      assert.deepEqual(await session(),initial);
+      const levels=page.locator('[data-action="levels"]');
+      await levels.click();
+      assert.equal(await dialog.count(),1);
+      assert.equal(await dialog.isVisible(),false,'O seletor de fases não abre o fundo escurecido');
+      await (touch?gear.tap():gear.click());
+      const preferences=page.locator('#menu-settings[open]');
+      const compact=preferences.locator('#menu-compact');
+      await compact.click();
+      const want=await compact.isChecked();
+      await preferences.locator('#menu-language').selectOption('pt-BR');
+      await preferences.locator('[data-settings-theme="dark"]').click();
+      assert.equal(await page.locator('html').getAttribute('lang'),'pt-BR');
+      assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+      await preferences.locator('[data-settings-close]').click();
+      // O evento nativo de fechamento é assíncrono, inclusive depois de tirar o atributo open.
+      await page.locator('#menu-settings').waitFor({state:'detached'});
+      await gear.evaluate(el=>{if(el!==document.activeElement)throw Error('A engrenagem deve recuperar o foco');});
+      await menu.click();
+      assert.equal(await page.locator('.catalog--compact').count(),want?1:0);
+      if(!touch){
+        await page.locator('[data-action="g30"]').click();
+        const geometry=await page.locator('.play-layout').evaluate(layout=>{
+          const field=layout.querySelector('.field');
+          const sidebar=layout.querySelector('.play-sidebar');
+          const board=field.querySelector('.backbeat').getBoundingClientRect();
+          return {right:board.right,left:sidebar.getBoundingClientRect().left,
+            parent:sidebar.parentElement.className,grid:getComputedStyle(layout).gridTemplateAreas,
+            sidebarGrid:getComputedStyle(sidebar).gridArea};
+        });
+        assert.equal(geometry.parent,'play-layout layout','O painel lateral é filho direto da grade');
+        assert.ok(geometry.right<=geometry.left,JSON.stringify(geometry));
+      }
+    }finally{await context.close();}
   }
 }
 
@@ -468,6 +547,7 @@ async function checkProjectCredits(){
 }
 
 try {
+  await checkGameOptions();
   await checkStartupPaper();
   await checkMenuPresentation();
   await checkDailyMenu();
@@ -495,9 +575,12 @@ try {
     page.on('dialog',async dialog=>{errors.push('Diálogo do navegador: '+dialog.type());await dialog.dismiss();});
     page.on('pageerror',error=>errors.push(String(error)));
     const el = action=>page.locator(`[data-action="${action}"]`).first();
-    const press = async action=>{const button=await revealPlayControl(page,action);
+    const activate=button=>touch?button.tap():button.press('Enter');
+    const press = async action=>{
+      if(action==='theme')return togglePlayTheme(page,activate);
+      const button=await revealPlayControl(page,action);
       if(action==='hint') await page.locator('[data-action="hint"]:not([aria-disabled=true])').waitFor();
-      return touch?button.tap():button.press('Enter');};
+      return activate(button);};
     await page.goto(process.env.APP_URL ?? 'http://127.0.0.1:8765');
     assert.equal(await page.locator('.catalog button').count(),21);
     assert.equal(await page.locator('.field').count(),0);
@@ -535,7 +618,8 @@ try {
     assert.ok(boardBox.width>=Math.min(width-36,585),'Backbeat usa a largura do tabuleiro');
     assert.ok(rulesBox.y>=actionBox.y+actionBox.height,'As regras ficam abaixo das ações');
     if(width>=920){
-      assert.ok(boardBox.x+boardBox.width<=actionBox.x,'O tabuleiro fica à esquerda das ações');
+      assert.ok(boardBox.x+boardBox.width<=actionBox.x,
+        'O tabuleiro fica à esquerda das ações: '+JSON.stringify({boardBox,actionBox}));
       assert.ok(helpBox.y+helpBox.height<=actionBox.y,'O tutorial completo fica acima da coluna direita');
     }else{
       assert.ok(actionBox.y>=boardBox.y+boardBox.height,'As ações ficam abaixo do tabuleiro');
@@ -769,7 +853,7 @@ try {
       await el('theme').hover();
       assert.equal(await el('theme').evaluate(el=>getComputedStyle(el).color),ink[selectedTheme]);
     }
-    await page.locator(selectedTheme==='dark'?'.theme-icon--sun':'.theme-icon--moon').waitFor({state:'visible'});
+    if(!touch) await page.locator(selectedTheme==='dark'?'.theme-icon--sun':'.theme-icon--moon').waitFor({state:'visible'});
     assert.equal(await meta(page,selectedTheme).getAttribute('media'),'all');
     await selectPlayLanguage(page,'fr');
     await page.reload();

@@ -308,7 +308,7 @@ footer button { min-height:44px; padding:5px 9px; }
 
 /* A ajuda mantém o tabuleiro jogável intacto e usa a mesma linguagem editorial. */
 .tutorial { color:var(--ink); background:var(--paper); width:min(670px,calc(100% - 24px)); max-height:calc(100% - 24px); border:1px solid var(--fine); padding:clamp(12px,4vw,22px); overflow:auto; }
-.tutorial::backdrop,.menu-settings::backdrop { background:#151410a0; }
+.tutorial::backdrop,.menu-settings::backdrop,.game-options::backdrop { background:#151410a0; }
 .tutorial h2 { margin:0; font-size:clamp(18px,4vw,26px); }
 .tutorial header button { min-height:44px; padding:0 9px; border:1px solid var(--fine); }
 .tutorial-section { margin-block:16px; }
@@ -390,9 +390,9 @@ footer button { min-height:44px; padding:5px 9px; }
   color:var(--ink); background:var(--paper); border:1px solid var(--fine); border-radius:10px;
   padding:14px; box-shadow:0 8px 24px #211b1820;
 }
-.menu-settings header { border:0; padding:0 0 6px; }
-.menu-settings h2 { margin:0; font:700 19px/1.2 var(--serif); }
-.menu-settings header button { min-width:34px; min-height:34px; font-size:20px; border-radius:5px; }
+.menu-settings header,.game-options header { border:0; padding:0 0 6px; }
+.menu-settings h2,.game-options h2 { margin:0; font:700 19px/1.2 var(--serif); }
+.menu-settings header button,.game-options header button { min-width:34px; min-height:34px; font-size:20px; border-radius:5px; }
 .settings-row {
   display:flex; justify-content:space-between; align-items:center; gap:10px; padding-block:9px 4px;
   border-top:1px solid var(--fine); font-size:13px; font-weight:700;
@@ -504,24 +504,32 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
 /* O tabuleiro ocupa a coluna principal; ações e leitura ficam fora da área de jogo. */
 .play-layout { display:grid; grid-template-columns:minmax(0,1fr); grid-template-areas:"intro" "field" "sidebar" "save"; gap:12px; margin:14px 0 32px; }
 .play-layout [hidden] { display:none; }
-.play-heading { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:6px; }
-.play-heading h1 { text-align:center; font-size:clamp(26px,7vw,34px); }
+.play-heading { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:6px; }
+.play-heading h1 { text-align:center; overflow-wrap:anywhere; font-size:clamp(26px,7vw,34px); }
 .play-menu { justify-self:start; min-width:44px; min-height:44px; padding-inline:8px; border:1px solid var(--structure); border-radius:6px; font-weight:700; white-space:nowrap; }
-.play-phase { position:relative; display:grid; grid-template-columns:44px minmax(0,1fr) 44px; align-items:center; max-width:530px; margin-inline:auto; }
+.play-phase { position:relative; display:grid; grid-template-columns:minmax(0,1fr); align-items:center; max-width:530px; margin-inline:auto; }
 .phase-toggle,.game-options-toggle { display:inline-flex; justify-content:center; align-items:center; gap:6px; min-height:44px; min-width:44px; border-radius:5px; }
-.phase-toggle { grid-column:2; justify-self:center; max-width:100%; padding-inline:8px; }
+.phase-toggle { grid-column:1; justify-self:center; max-width:100%; padding-inline:8px; }
 .phase-toggle .eyebrow { overflow-wrap:anywhere; }
 .phase-toggle svg { width:16px; fill:none; stroke:currentColor; stroke-width:1.5; flex:none; }
-.game-options-toggle { grid-column:3; border:1px solid var(--fine); }
+.play-heading-controls { grid-column:3; justify-self:end; display:flex; gap:5px; }
+.play-heading-controls .menu-settings-toggle { display:grid; place-items:center; }
+.play-heading-controls :is(.game-options-toggle,.menu-settings-toggle) { min-width:44px; min-height:44px; border:1px solid var(--fine); border-radius:5px; }
 .game-options-toggle svg { width:20px; height:20px; fill:currentColor; }
 .phase-toggle[aria-expanded=true],.game-options-toggle[aria-expanded=true] { background:var(--wash); }
-.play-phase :is(.phase-picker,.game-options) { grid-row:2; grid-column:1 / -1; justify-self:center; margin-top:4px; padding:8px; border:1px solid var(--structure); border-radius:7px; background:var(--paper); box-shadow:0 6px 20px #0002; }
+.play-phase .phase-picker { grid-row:2; grid-column:1 / -1; justify-self:center; margin-top:4px; padding:8px; border:1px solid var(--structure); border-radius:7px; background:var(--paper); box-shadow:0 6px 20px #0002; }
 .play-phase .phase-picker { display:block; width:min(100%,255px); }
 .play-phase .phase-picker .levels { width:100%; }
-.play-phase .game-options { display:grid; width:min(100%,250px); padding:8px; }
-.play-phase :is(.phase-picker,.game-options)[hidden] { display:none; }
+.game-options {
+  position:fixed; inset:var(--options-top,62px) var(--options-right,12px) auto auto; margin:0;
+  width:min(250px,calc(100% - 24px)); max-height:calc(100dvh - var(--options-top,62px) - 12px);
+  overflow:auto; padding:8px; border:1px solid var(--structure); border-radius:7px;
+  color:var(--ink); background:var(--paper); box-shadow:0 6px 20px #0002;
+}
+.game-options { display:none; }
+.game-options[open] { display:grid; }
+.play-phase .phase-picker[hidden] { display:none; }
 .game-options > button { justify-content:flex-start; text-align:start; padding-inline:8px; }
-.game-options .utilities { justify-content:start; }
 .play-layout .random { margin:6px auto 0; max-width:530px; }
 .play-layout .field { align-self:start; }
 .play-layout .field > :is(.board,.graph,.backbeat) { width:min(100%,660px); }
@@ -615,12 +623,11 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
 @media(min-width:920px) {
   .play-layout { grid-template-columns:minmax(0,2fr) minmax(265px,1fr); grid-template-areas:"intro help" "field sidebar" "save save"; gap:14px 30px; margin-block:20px 36px; }
   .play-layout .field { justify-items:start; }
-  .play-heading { grid-template-columns:auto minmax(0,1fr); gap:12px; }
+  .play-heading { grid-template-columns:auto minmax(0,1fr) auto; gap:12px; }
   .play-heading h1 { text-align:start; }
-  .play-phase { max-width:none; margin:3px 0 0; grid-template-columns:auto 44px minmax(0,1fr); gap:8px; }
+  .play-phase { max-width:none; margin:3px 0 0; grid-template-columns:auto minmax(0,1fr); gap:8px; }
   .phase-toggle { grid-column:1; justify-self:start; }
-  .game-options-toggle { grid-column:2; }
-  .play-phase .phase-picker,.play-phase .game-options { justify-self:start; width:250px; }
+  .play-phase .phase-picker { justify-self:start; width:250px; }
   .play-layout .random { margin-inline:0; }
 }
 
@@ -629,7 +636,7 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
   padding:0 10px; color:var(--red); font-size:.85rem; }
 .play-phase .phase-daily[aria-pressed=true] { text-decoration:underline; text-underline-offset:3px; }
 @media (min-width:920px) {
-  .play-phase .phase-daily { grid-row:1; grid-column:3; justify-self:start; }
+  .play-phase .phase-daily { grid-row:1; grid-column:2; justify-self:start; }
 }
 
 /* A transição fica nos controles; não muda células, alvos, foco ou cooldown. */
