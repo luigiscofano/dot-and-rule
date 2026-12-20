@@ -10,6 +10,8 @@ En el ordenador, el tablero queda a la izquierda de Deshacer, Pista y Reglas rá
 
 En Slantwise, Sight Line y Tandem, **Imprimir nivel** abre una hoja en blanco y negro con las pistas y la solución en otra página. Usa el diálogo de impresión del navegador para imprimir o guardar un PDF.
 
+En el móvil, la pista aparece a la vista. Si hay una posición marcada, **Ver en el tablero** lleva hasta ella.
+
 <p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>
 
 [English](README.md) · [Português brasileiro](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md)

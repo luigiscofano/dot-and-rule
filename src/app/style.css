@@ -578,6 +578,15 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
 .quick-rules h2 { font-size:15px; line-height:1.35; margin:0 0 7px; }
 .quick-rules p { margin:0; }
 .quick-rules .quick-gesture { color:var(--fade); margin:8px 0 0; }
+.quick-example { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:6px; margin-top:8px; text-align:center; }
+.quick-example-label { color:var(--fade); font:600 .82em/1.4 var(--mono); }
+.quick-example-arrow { color:var(--fade); }
+.quick-example .quick-change { outline:1px dashed var(--red); outline-offset:-2px; }
+.quick-example svg .quick-change { outline:0; stroke:var(--red); stroke-dasharray:2 1; }
+.quick-example .node { font-size:clamp(9px,2vw,13px); }
+.quick-example .rot-copies { gap:4px; }
+.quick-example .rot-copies figcaption { font-size:8px; }
+.notice .hint-jump { display:block; min-height:44px; padding-inline:0; color:var(--ink); text-decoration:underline; text-underline-offset:.2em; }
 .quick-steps { margin:0; padding-inline-start:1.2em; }
 .quick-steps li+li { margin-top:3px; }
 .quick-illustration { display:grid; justify-items:center; min-width:0; max-width:100%; margin:8px 0; overflow:hidden; }
