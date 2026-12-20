@@ -582,7 +582,7 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
 .quick-rules h2 { font-size:15px; line-height:1.35; margin:0 0 7px; }
 .quick-rules p { margin:0; }
 .quick-rules .quick-gesture { color:var(--fade); margin:8px 0 0; }
-.quick-example { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:6px; margin-top:8px; text-align:center; }
+.quick-example { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:6px; margin-top:8px; text-align:center; }
 .quick-example-label { color:var(--fade); font:600 .82em/1.4 var(--mono); }
 .quick-example-arrow { color:var(--fade); }
 .quick-example .quick-change { outline:1px dashed var(--red); outline-offset:-2px; }
