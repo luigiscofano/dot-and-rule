@@ -2,7 +2,7 @@
 
 If an older menu is still showing, [open the current build](https://luigiscofano.github.io/dot-and-rule/jogar/) in the same browser. Do not clear site data: it stores your progress.
 
-**Daily Puzzle** offers a separate board for every game, every day. Open it from any game or use the featured shortcut on the menu. The difficulty is drawn from Easy, Medium, Hard and Very Hard, and the board is the same for everyone until midnight UTC. Daily progress is saved separately from the campaign; the menu still offers to resume an unfinished board.
+**Daily Puzzle** offers a separate board for every game, every day. Open it from any game or use the featured shortcut on the menu. The difficulty is drawn from Easy, Medium, Hard and Very Hard, and the board is the same for everyone until midnight UTC. Daily progress is saved separately from the campaign; unfinished boards remain saved in their games.
 
 Play in your browser. No sign-in required. On iPhone, open in Safari; to install, tap Share → Add to Home Screen.
 

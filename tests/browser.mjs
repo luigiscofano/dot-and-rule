@@ -182,9 +182,10 @@ async function checkDailyMenu(){
       await page.evaluate(({seed,session})=>localStorage.setItem('dot-and-rule.save.v1',
         JSON.stringify({version:1,active:seed,sessions:{[seed]:session}})),{seed,session});
       await page.reload();
-      await control('resume-puzzle').waitFor();
+      await control('open-daily').waitFor();
+      assert.equal(await control('resume-puzzle').count(),0);
       assert.equal(await control('open-daily').count(),1);
-      await activate('resume-puzzle');
+      await activate('g28');
       assert.equal((await saved()).active,seed);
       assert.deepEqual((await saved()).sessions[seed].board,session.board);
     } finally {await context.close();}

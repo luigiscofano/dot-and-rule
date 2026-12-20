@@ -2,7 +2,7 @@
 
 Si l’ancien menu s’affiche encore, [ouvrez l’édition actuelle](https://luigiscofano.github.io/dot-and-rule/jogar/) dans le même navigateur. Ne supprimez pas les données du site : elles contiennent votre progression.
 
-Le **Défi du jour** propose une grille distincte par jeu, chaque jour. Ouvrez-le depuis le jeu ou depuis le raccourci du menu. La difficulté est tirée parmi Facile, Moyen, Difficile et Très difficile, et la grille reste la même pour tout le monde jusqu’à minuit UTC. La progression est séparée de la campagne et le menu propose toujours de reprendre une partie en cours.
+Le **Défi du jour** propose une grille distincte par jeu, chaque jour. Ouvrez-le depuis le jeu ou depuis le raccourci du menu. La difficulté est tirée parmi Facile, Moyen, Difficile et Très difficile, et la grille reste la même pour tout le monde jusqu’à minuit UTC. La progression est séparée de la campagne et les parties en cours restent enregistrées dans leur jeu.
 
 Jouez dans le navigateur, sans compte. Sur iPhone, ouvrez Safari ; pour installer, touchez Partager → Sur l’écran d’accueil.
 

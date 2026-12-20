@@ -22,7 +22,7 @@ import {revealHintMark,revealHintNotice} from './hint-viewport.mjs';
 import {boardKeydown,focusAfterAction} from './keyboard.mjs';
 import {catalogNumbers,entranceCopy,gameFromHash,gameMenu,showOpening,themeIcon,wordmark} from './entrance.mjs';
 import {enableButtonMotion} from './button-motion.mjs';
-import {dailyFromKey,dailyPuzzle,rememberSession,resumeCandidateKeys} from './daily-menu.mjs';
+import {dailyFromKey,dailyPuzzle} from './daily-menu.mjs';
 
 enableButtonMotion();
 
@@ -52,7 +52,7 @@ const groups = ['position','lines','patterns'];
 const numbers = catalogNumbers(groups,games);
 let menu = true, randomOpen = false, randomDifficulty = difficulties[0], message = null;
 const wideGame=matchMedia('(min-width: 920px)');
-let loadedKey, level, generation, rejectedCycle, victoryFrame, openPanel, restartDialog, menuSettings, menuFeature;
+let loadedKey, level, generation, rejectedCycle, victoryFrame, openPanel, restartDialog, menuSettings, menuDaily;
 function clearPendingMove(){rejectedCycle=null;}
 const id = () => save.active.split(':')[0];
 function gameState() {
@@ -243,25 +243,6 @@ function renderHint(s){
     ? `aria-disabled="true" style="--hint-duration:${hintCooldown}ms;--hint-elapsed:${remaining-hintCooldown}ms"`:'';
   return action('hint',hintIcon+t('hint'),{attrs});
 }
-function buildMenuFeature() {
-  const daily=dailyPuzzle();
-  const feature={daily:{...daily,title:gameFor(daily.id).title,done:Boolean(save.completed[daily.key])}};
-  for(const key of resumeCandidateKeys(save)){
-    const [gameId,value,seed]=key.split(':');
-    const game=gameFor(gameId);
-    if(!game) continue;
-    const dailyRound=dailyFromKey(key);
-    try {
-      const board=key===loadedKey?level:getLevel(key);
-      if(won(gameId,board,save.sessions[key])) continue;
-    } catch {continue;}
-    const detail=dailyRound?t('menu-daily'):seed===undefined?`${t('level')} ${value}`:t(value);
-    feature.resume={key,id:gameId,title:game.title,detail};
-    break;
-  }
-  return feature;
-}
-
 function render() {
   document.documentElement.lang = save.lang;
   document.querySelector("#copyright-link").textContent=t("copyright");
@@ -280,8 +261,9 @@ function render() {
     victoryFrame=null;
     liveStatus.textContent='';
     const stored=writeSave(storage,save);
-    menuFeature=buildMenuFeature();
-    root.innerHTML=mast+gameMenu({groups,games,numbers,t,action,compact:save.compact,language,...menuFeature,
+    const daily=dailyPuzzle();
+    menuDaily={...daily,title:gameFor(daily.id).title,done:Boolean(save.completed[daily.key])};
+    root.innerHTML=mast+gameMenu({groups,games,numbers,t,action,compact:save.compact,language,daily:menuDaily,
       completed:id=>Array.from({length:10},(_,i)=>save.completed[campaignKey(id,i+1)]).filter(Boolean).length})+
       (!stored?`<p role="status">${t('saveError')}</p>`:'');
     return;
@@ -292,7 +274,6 @@ function render() {
   const daily=Boolean(round);
   const today=dailyPuzzle(new Date(),game.id);
   const random = seed !== undefined && !daily;
-  if(!done&&s.undo.length) rememberSession(save,save.active);
   // Comemore a transição real, não uma recarga ou a leitura de uma fase já concluída.
   const celebrate=done&&victoryFrame?.key===save.active&&!victoryFrame.done;
   victoryFrame={key:save.active,done};
@@ -398,8 +379,8 @@ root.addEventListener('click',event=>{
     if(event.detail===0) root.querySelector('[data-action="theme"]')?.focus();
     return;
   }
-  if(menu&&(a==='open-daily'||a==='resume-puzzle')){
-    const key=a==='open-daily'?menuFeature?.daily.key:menuFeature?.resume?.key;
+  if(menu&&a==='open-daily'){
+    const key=menuDaily?.key;
     if(key){go(key);renderScreen(event.detail===0);}
     return;
   }
@@ -526,7 +507,7 @@ window.addEventListener('popstate',()=>{
   renderScreen(true);
 });
 function refreshDailyMenu(){
-  if(!menu||(!menuSettings?.open&&menuFeature?.daily.key!==dailyPuzzle().key)) render();
+  if(!menu||(!menuSettings?.open&&menuDaily?.key!==dailyPuzzle().key)) render();
 }
 document.addEventListener('visibilitychange',()=>{
   if(!document.hidden) refreshDailyMenu();
