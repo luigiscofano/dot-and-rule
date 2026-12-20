@@ -545,6 +545,7 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
 }
 .restart-dialog::backdrop { background:#151410a0; }
 .restart-dialog h2 { display:flex; align-items:center; gap:8px; margin:0; font-size:clamp(20px,5vw,24px); }
+.restart-dialog h2:focus { outline:none; }
 .restart-dialog h2 svg { flex:0 0 20px; width:20px; height:20px; color:var(--red); }
 .restart-dialog p { margin:10px 0 18px; }
 .restart-options { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; }
