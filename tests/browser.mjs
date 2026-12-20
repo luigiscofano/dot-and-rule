@@ -340,8 +340,9 @@ async function checkGameOptions(){
       assert.equal(await page.locator('html').getAttribute('lang'),'pt-BR');
       assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
       await preferences.locator('[data-settings-close]').click();
-      await preferences.waitFor({state:'hidden'});
-      assert.equal(await gear.evaluate(el=>document.activeElement===el),true);
+      // O evento nativo de fechamento é assíncrono, inclusive depois de tirar o atributo open.
+      await page.locator('#menu-settings').waitFor({state:'detached'});
+      await gear.evaluate(el=>{if(el!==document.activeElement)throw Error('A engrenagem deve recuperar o foco');});
       await menu.click();
       assert.equal(await page.locator('.catalog--compact').count(),want?1:0);
     }finally{await context.close();}
