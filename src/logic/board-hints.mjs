@@ -1,0 +1,98 @@
+import {completeBoard,orderedGame,pairGame} from './completion.mjs';
+
+import {hintEvidence} from './hint-evidence.mjs';
+
+const marks=board=>[
+  ...board.dots.map(cell=>({kind:'dots',cell})),
+  ...Object.entries(board.shapes).map(([cell,value])=>({kind:'shapes',cell:+cell,value})),
+  ...board.links.flatMap((value,cell)=>value<0?[]:[{kind:'links',cell,value}]),
+];
+const isOn=(board,{kind,cell,value})=>kind==='dots'?board.dots.includes(cell):board[kind][cell]===value;
+function without(board,{kind,cell}){
+  if(kind==='dots') return {...board,dots:board.dots.filter(i=>i!==cell)};
+  if(kind==='links') return {...board,links:board.links.map((v,i)=>i===cell?-1:v)};
+  const shapes={...board.shapes};
+  delete shapes[cell];
+  return {...board,shapes};
+}
+
+function nextMove(id,level,s,solution,evidence){
+  const {board,selected}=s;
+  if(solution.dots){
+    const open=solution.dots.filter(i=>!board.dots.includes(i)).map(cell=>({kind:'dots',cell}));
+    if(orderedGame(id)) return open[0]??null;
+    const unmarked=open.filter(({cell})=>!board.notes.includes(cell));
+    return unmarked.find(evidence)??open.find(evidence)??unmarked[0]??open[0]??null;
+  }
+  if(solution.links){
+    const open=solution.links.flatMap((value,cell)=>value>=0&&board.links[cell]!==value?[{kind:'links',cell,value}]:[]);
+    // Comece com o canal mais claro ou uma seta que já se liga à rota existente.
+    return open.find(evidence)??open.find(({value})=>value===level.root||board.links[value]>=0)??open[0]??null;
+  }
+  const open=Object.entries(solution.shapes).flatMap(([key,value])=>{
+    const cell=+key;
+    return board.shapes[cell]===value?[]:[{kind:'shapes',cell,value}];
+  });
+  if(pairGame(id)&&selected!==null)
+    return open.find(({cell,value})=>cell===selected||value===selected)??open[0]??null;
+  return open.find(move=>evidence(move)?.key==='backbeat-column')??open.find(evidence)??open[0]??null;
+}
+
+function impossibleStep(board,prove){
+  // Em caminhos, só um prefixo pode ser desfeito sem trocar a ordem das jogadas.
+  // A impossibilidade é monotônica conforme acrescentamos passos.
+  let lo=0, hi=board.dots.length;
+  while(hi-lo>1){
+    const mid=(lo+hi)>>1;
+    const status=prove({...board,dots:board.dots.slice(0,mid)}).status;
+    if(status==='possible') lo=mid;
+    else if(status==='impossible') hi=mid;
+    else return {status:'blocked-path',step:lo+1,move:{kind:'dots',cell:board.dots[lo]}};
+  }
+  return {status:'wrong',step:hi,move:{kind:'dots',cell:board.dots[hi-1]}};
+}
+
+function conflictHint(id,s,prove){
+  const {board}=s;
+  if(orderedGame(id)&&board.dots.length) return impossibleStep(board,prove);
+  const active=marks(board);
+  const latest=s.undo?.at(-1);
+  active.reverse();
+  // Dê preferência à última ação se ela ainda estiver no tabuleiro.
+  if(latest) active.sort((a,b)=>Number(isOn(latest,a))-Number(isOn(latest,b)));
+  // Se remover uma só marca restaura uma solução, a dica pode ser direta.
+  for(const move of active.slice(0,16)){
+    const proof=prove(without(board,move));
+    if(proof.status==='possible'){
+      const replacement=proof.solution[move.kind]?.[move.cell];
+      return {status:'wrong',move,replacement:move.kind!=='dots'&&
+        !pairGame(id)&&replacement!==undefined&&replacement!==move.value?replacement:undefined};
+    }
+  }
+  // Com vários erros, localize uma combinação comprovadamente incompatível.
+  // Não atribua o erro a uma marca só porque o solver excedeu seu orçamento.
+  let subset=board;
+  for(const move of active.slice().reverse().slice(0,32)){
+    const smaller=without(subset,move);
+    if(active.filter(m=>isOn(smaller,m)).length&&prove(smaller).status==='impossible') subset=smaller;
+  }
+  const move=active.find(m=>isOn(subset,m));
+  return move?{status:'conflict',move}:{status:'unknown'};
+}
+
+export function boardHint(id,level,s){
+  const {board}=s;
+  const prove=b=>completeBoard(id,level,b,{budget:60000});
+  let proof=completeBoard(id,level,board,{budget:60000,compare:true});
+  if(proof.status==='unknown') proof=completeBoard(id,level,board,{budget:240000});
+  if(proof.status==='impossible') return conflictHint(id,s,prove);
+  if(proof.status==='unknown'){
+    const latest=s.undo?.at(-1);
+    const move=latest?marks(board).find(m=>!isOn(latest,m)):null;
+    return {status:'unknown',move};
+  }
+  const evidence=hintEvidence(id,level,board);
+  const move=nextMove(id,level,s,proof.solution,evidence);
+  return move?{status:'next',move,first:marks(board).length===0,unique:proof.unique,
+    evidence:evidence(move)}:{status:'complete'};
+}

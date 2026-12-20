@@ -8,9 +8,19 @@
 
 [A calibração do quarto patamar: Muito difícil](dificuldade-muito-dificil.md).
 
-A [matriz de aceitação atual](matriz.csv) reúne as 23 campanhas de dez níveis, as 92 combinações de jogo e dificuldade no modo aleatório, tutoriais, dicas, traduções, testes e evidências editoriais. Consulte também as [faixas medidas](faixas-aleatorias.md) e a [edição documentada](../edition/README.md).
+A [matriz de aceitação atual](matriz.csv) reúne as 21 campanhas de dez níveis, as 84 combinações de jogo e dificuldade no modo aleatório, tutoriais, dicas, traduções, testes e evidências editoriais. Consulte também as [faixas medidas](faixas-aleatorias.md) e a [edição documentada](../edition/README.md).
 
 As seções a seguir são registros cronológicos de etapas anteriores. Menções a jogos ainda não portados ou verificações que ainda não existiam descrevem aquelas etapas, não a edição atual.
+
+## Dicas contextuais
+
+O botão Dica consulta o motor do jogo com as jogadas atuais, sem recorrer ao gabarito da campanha. No início oferece um primeiro movimento; depois mostra uma jogada que mantém pelo menos uma solução válida. Se houver contradição comprovada, marca uma peça, ligação ou passo para revisar, sem atribuir erro a uma jogada só por ela ser recente. Quando possível, informa também como corrigir. O limite de busca dos motores é preservado: resultado inconclusivo não é prova de erro. Anotações com × não restringem a busca.
+
+A dica mostra apenas uma ação, não muda a partida nem o histórico, e desaparece ao modificar o tabuleiro. Há mensagens, símbolos com nomes acessíveis e realces nos quatro idiomas. Em jogos com mais de uma solução, a orientação respeita as jogadas válidas já feitas sem exigir o caminho de um gabarito fixo.
+
+Cada próxima jogada vem com um motivo curto. O motor procura primeiro uma dedução local ligada à casa sugerida, como uma coluna do Backbeat que já atingiu sua cota. Sem uma dedução local, mostra a regra relevante e só chama a jogada de necessária quando verifica que não há outra conclusão possível. Com alternativas ou busca não exaustiva, chama o movimento confirmado de opção.
+
+Depois de pedir uma dica, o botão fica indisponível por 5 s na mesma partida. A máscara cinza revela o fundo do botão da direita para a esquerda; com movimento reduzido, fica estática até liberar. O prazo usa um relógio monotônico, não entra no progresso salvo e continua contando ao redesenhar ou trocar de tela. A liberação não redesenha nem apaga a dica.
 
 ## Linha de base: primeira rodada de motores
 

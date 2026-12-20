@@ -25,6 +25,17 @@ export function installation(onChange){
       });
       check();
     }).catch(()=>{state.supported=false;emit();});
+    let lastCheck=-Infinity;
+    function refresh(){
+      if(!worker || !platform.onLine || document.visibilityState!=='visible') return;
+      const now=Date.now();
+      if(now-lastCheck<30_000) return;
+      lastCheck=now;
+      // Ao voltar ao app, peça a atualização sem interromper a partida atual.
+      worker.update().then(check).catch(()=>{});
+    }
+    document.addEventListener('visibilitychange',refresh);
+    window.addEventListener('online',refresh);
     platform.serviceWorker.addEventListener('controllerchange',()=>{
       if(requestedUpdate) window.location.reload();
       else check();

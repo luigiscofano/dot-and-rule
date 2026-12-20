@@ -1,3 +1,4 @@
+import {backbeatMetrics,backbeatScore} from './backbeat.mjs';
 import {pulseMetrics,dialMetrics,quarterMetrics,overprintMetrics,roundProfile} from './round-difficulty.mjs';
 import {solveRigid} from './rigid-line.mjs';
 import {solveTrail,trailNext} from './trails.mjs';
@@ -78,6 +79,7 @@ export function signals(id,l){
     case '27': return {grid:n,...deduce(id,l,n-entries(l.c)),directions:new Set(Object.values(l.c).map(c=>c[0])).size};
     case '28': return tandemMetrics(l);
     case '29': return splitMetrics(l);
+    case '30': return backbeatMetrics(l);
     default: throw new Error('Jogo ausente: '+id);
   }
 }
@@ -85,6 +87,7 @@ export function signals(id,l){
 // Combina volume e interferência. Usar apenas dentro do mesmo jogo.
 export const perceptionScore={
   ...roundProfile,
+  '30':backbeatScore,
   ...patternProfile,
   ...voteProfile,
   ...linkProfile,

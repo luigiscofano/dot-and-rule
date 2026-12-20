@@ -9,7 +9,7 @@ The initial independent rule modules cover Inflow, Tandem and Split Vote. They r
 - Inflow checks legal channels, cycles and exact distances; it accepts any valid routing.
 - Tandem enumerates adjacent pairs per region and checks support across region boundaries.
 - Split Vote propagates the minimum and maximum triangle count for each 2×2 block.
-- Hint functions return rule identifiers, not coordinates, values, or actions; the shared UI shows a localized explanation without applying a move.
+- The original reasoning-only hints remain for reference tests. The active button uses `board-hints.mjs` and `completion.mjs` to suggest one concrete action or highlight a verified conflict, without changing the board.
 - Bounded search differentiates an exhausted budget from proof of uniqueness. Solver effort is not a human difficulty rating.
 
 Run `node --test tests/logic.test.mjs` from the repository root. These tests cover source data, not the shipping catalog.
@@ -150,3 +150,5 @@ ligações plausíveis, cruzamentos de restrições e profundidade de percurso.
 ### Geração Muito difícil
 
 `expert-levels.mjs` usa parâmetros por mecânica, tamanho mínimo e a pressão da fase 10 como referência. O validador rejeita candidatas sem prova de solução única. Consulte a [metodologia](../../docs/engenharia/dificuldade-muito-dificil.md).
+
+[Backbeat](../../docs/edition/30-backbeat/README.md) cruza trios igualmente espaçados com os limites das cotas. O modo assistido verifica se as escolhas deixam alguma conclusão viável sem importar um gabarito.

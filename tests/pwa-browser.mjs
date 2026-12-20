@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {revealPlayControl,selectPlayLanguage} from './play-controls.mjs';
 import {readFile} from 'node:fs/promises';
 import {createServer} from 'node:http';
 import {chromium} from 'playwright';
@@ -10,24 +11,26 @@ const server=createServer(async(req,res)=>{
   const prefix='/preview/';
   const address=new URL(req.url,'http://localhost').pathname;
   if(!address.startsWith(prefix)) return res.writeHead(404).end();
-  const file=address.slice(prefix.length)||'index.html';
+  const name=address.slice(prefix.length);
+  const file=(name.startsWith('jogar/')?name.slice(6):name)||'index.html';
   try{
     let bytes=await readFile(new URL(file,root));
+    if(file==='index.html') bytes=String(bytes).replace('<body>',`<body data-release="${revision}">`);
     if(file==='offline-assets.js') bytes=String(bytes).replace(/("version": "[^"]+)/,'$1-'+revision);
     res.writeHead(200,{'content-type':types[file.split('.').at(-1)]??'text/plain','cache-control':'no-store'}).end(bytes);
   }catch {res.writeHead(404).end();}
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const url='http://127.0.0.1:'+server.address().port+'/preview/';
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH});
 try{
   const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   const page=await context.newPage();
   await page.goto(url);
   await page.locator('#install-panel[data-offline-ready="true"]').waitFor({state:'attached'});
-  await page.locator('#language').selectOption('pt-BR');
+  await selectPlayLanguage(page,'pt-BR');
   await page.locator('[data-action="g28"]').tap();
-  await page.locator('[data-action="random"]').tap();
+  await (await revealPlayControl(page,'random')).tap();
   await page.locator('[data-action="generate"]').tap();
   await page.getByText(/Semente/).waitFor();
   let active=await page.locator('.eyebrow').textContent();
@@ -37,7 +40,7 @@ try{
   await page.locator('[data-action="hint"]').tap();
   assert.match(await page.locator('.notice').textContent(),/Raciocínio/);
   // O trabalhador e seus módulos precisam estar no cache, não só o mapa anterior.
-  await page.locator('[data-action="random"]').tap();
+  await (await revealPlayControl(page,'random')).tap();
   await page.locator('#difficulty').selectOption('hard');
   await page.locator('[data-action="generate"]').tap();
   await page.waitForFunction(previous=>{
@@ -54,7 +57,17 @@ try{
   await Promise.all([page.waitForEvent('load'),update.tap()]);
   assert.equal(await page.locator('.eyebrow').textContent(),active);
   assert.equal(await page.locator('html').getAttribute('lang'),'pt-BR');
-  assert.deepEqual(await page.evaluate(async()=>(await caches.keys()).map(key=>key.slice(-2))),['-2']);
+  // Uma aba com o cache anterior não impede a rota alternativa de abrir o pacote novo.
+  revision=3;
+  assert.equal(await page.locator('body').getAttribute('data-release'),'2');
+  const fresh=await context.newPage();
+  await fresh.goto(url+'jogar/#game-28');
+  await fresh.locator('.field').waitFor();
+  assert.equal(await fresh.locator('body').getAttribute('data-release'),'3');
+  assert.equal(await fresh.locator('html').getAttribute('lang'),'pt-BR');
+  assert.equal(await fresh.locator('.eyebrow').textContent(),active);
+  await fresh.close();
+  assert.deepEqual(await page.evaluate(async()=>(await caches.keys()).filter(key=>!key.includes('/jogar/')).map(key=>key.slice(-2))),['-2']);
   await context.close();
   console.log('PWA: subdiretório, partida aleatória offline e atualização explícita sem perder idioma ou progresso.');
 }finally{

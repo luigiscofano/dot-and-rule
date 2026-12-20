@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {revealPlayControl,selectPlayLanguage,togglePlayTheme} from './play-controls.mjs';
 import {chromium} from 'playwright';
 
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH});
@@ -8,26 +9,26 @@ try {
     const page=await browser.newPage({viewport:phone?{width:320,height:640}:{width:1440,height:900},
       hasTouch:phone,isMobile:phone,reducedMotion:phone?'reduce':'no-preference'});
     const el=id=>page.locator(`[data-action="${id}"]`).first();
-    const press=id=>phone?el(id).tap():el(id).press('Enter');
-    const style=id=>el(id).evaluate(node=>getComputedStyle(node,'::after').borderTopStyle);
+    const activate=button=>phone?button.tap():button.press('Enter');
+    const press=async id=>id==='theme'?togglePlayTheme(page,activate):activate(await revealPlayControl(page,id));
+    const style=async id=>(await revealPlayControl(page,id)).evaluate(node=>getComputedStyle(node,'::after').borderTopStyle);
     await page.goto(url+'#game-01');
-    await page.locator('#language').selectOption('pt-BR');
-    const phases=await page.locator('.levels').boundingBox();
-    const random=await el('random').boundingBox();
-    assert.ok(random.x>=phases.x+phases.width-1);
+    await selectPlayLanguage(page,'pt-BR');
+    await revealPlayControl(page,'random');
+    assert.ok(await el('random').isVisible());
     assert.equal(await page.locator('[data-action^=tab-]').count(),0);
-    assert.equal(await el('menu').getAttribute('class'),'menu-back');
+    assert.equal(await el('menu').getAttribute('class'),'play-menu');
     await press('assist');
     await press('c1');
     assert.match(await page.locator('.notice').textContent(),/impediria a resolução/i);
     await press('assist');
     for(const i of [3,6,11]) await press('c'+i);
+    assert.equal(await page.locator('.victory-fresh').evaluate(node=>getComputedStyle(node).animationName),phone?'none':'victory-arrive');
     assert.equal(await el('l1').getAttribute('data-completion'),'assisted');
     assert.equal(await style('l1'),'dotted');
     assert.equal(await el('back-level').isDisabled(),true);
     assert.equal(await el('advance').isEnabled(),true);
     assert.match(await el('l1').getAttribute('aria-label'),/modo assistido/);
-    assert.equal(await page.locator('.victory-fresh').evaluate(node=>getComputedStyle(node).animationName),phone?'none':'victory-arrive');
     await press('advance');
     assert.equal(await el('l2').getAttribute('aria-pressed'),'true');
     for(const i of [1,6,7,14]) await press('c'+i);
@@ -40,8 +41,12 @@ try {
     await press('back-level');
     assert.equal(await el('l1').getAttribute('aria-pressed'),'true');
     await press('assist');
-    page.once('dialog',dialog=>dialog.accept());
     await press('restart');
+    const confirmation=page.getByRole('dialog',{name:'Reiniciar esta fase?'});
+    await confirmation.getByRole('button',{name:'Reiniciar',exact:true}).click();
+    await page.locator('.restart-dialog').waitFor({state:'detached'});
+    await page.waitForFunction(()=>document.activeElement?.dataset.action==='restart');
+    assert.equal(await page.locator('.victory').count(),0);
     assert.equal(await style('l1'),'dotted');
     for(const i of [3,6,11]) await press('c'+i);
     assert.equal(await style('l1'),'solid');
@@ -60,7 +65,7 @@ try {
     assert.equal(await page.locator('.completion-legend').count(),0);
     assert.equal(await page.getByText('Concluída no modo assistido',{exact:true}).count(),0);
     const spacing=async()=>{
-      const {left,right,vertical,offset,numberWidth}=await el('l10').evaluate(node=>{
+      const {left,right,vertical,offset,numberWidth}=await (await revealPlayControl(page,'l10')).evaluate(node=>{
         const rect=node.getBoundingClientRect(), frame=getComputedStyle(node,'::after');
         const border=parseFloat(getComputedStyle(node).borderLeftWidth);
         const inset=border+parseFloat(frame.left)+parseFloat(frame.borderLeftWidth);

@@ -2,7 +2,8 @@ import {campaign} from '../src/app/campaign.mjs';
 import {gameFor,newSession,won} from '../src/app/session.mjs';
 import {signals} from './difficulty-signals.mjs';
 
-const result=campaign.map(({id,levels})=>{
+// A auditoria da edição jogável ignora as fases mantidas apenas no acervo.
+const result=campaign.filter(({id})=>gameFor(id)).map(({id,levels})=>{
   const records=levels.map(({number,originalLevel,seed,data})=>({
     number,anchor:originalLevel??null,seed:seed??null,signals:signals(id,data),
     completeAtStart:won(id,data,newSession(data)),

@@ -129,6 +129,19 @@ def draw_games_21_29(d, id, l, state, off):
                     seg(i,i+w)
         for i in marked:
             dot(*centre(i),fill=INK if i in l['g'] else RED)
+    elif id == '30':
+        for c, quota in enumerate(l['quotas']):
+            clue(x+(c+.5)*s,y-12,str(quota))
+        for i in range(w*h):
+            k=str(i)
+            v=l['givens'].get(k,shapes.get(k))
+            a,b=centre(i)
+            ink=INK if k in l['givens'] else RED
+            if v==0: dot(a,b,fill=ink)
+            if v==1:
+                r=min(s*.2,8)
+                d.line((a-r,b-r,a+r,b+r),fill=ink,width=2)
+                d.line((a+r,b-r,a-r,b+r),fill=ink,width=2)
     elif id == '29':
         for i in range(w*h):
             k=str(i)
@@ -145,3 +158,44 @@ def draw_games_21_29(d, id, l, state, off):
             clue(x+(q%w+1)*s,y+(q//w+1)*s,('', '●', '=', '△')[n])
     else:
         raise ValueError('Jogo não suportado por este renderizador: '+id)
+
+
+def backbeat_plates(game, output):
+    """Diagramas dos estados canônicos de campanha, prática e geração."""
+    from PIL import Image, ImageDraw, ImageFont
+    paper, ink, border, accent = '#FFFDF6', '#1D1E1A', '#C9C5BA', '#A52F1B'
+    font = ImageFont.truetype('DejaVuSans.ttf', 17)
+    def draw(level, shapes, focus, path):
+        pic = Image.new('RGB', (345, 345), paper)
+        d = ImageDraw.Draw(pic)
+        w,h = level['w'],level['h']
+        size = min(300//w, 250//h)
+        x,y = (345-w*size)//2,(345-h*size)//2+12
+        for c, quota in enumerate(level['quotas']):
+            d.text((x+(c+.5)*size,y-13),str(quota),font=font,fill=ink,anchor='mm')
+        for i in range(w*h):
+            c,r = i%w,i//w
+            left,top = x+c*size,y+r*size
+            u,v = left+size/2,top+size/2
+            key = str(i)
+            fixed = key in level['givens']
+            value = level['givens'].get(key, shapes.get(key))
+            tone = ink if fixed else accent
+            d.rectangle((left,top,left+size,top+size),outline=border,fill='#EFEDE4' if fixed else paper)
+            if i in focus:
+                d.rectangle((left+3,top+3,left+size-3,top+size-3),outline=accent,width=2)
+            radius = max(size*.15,3)
+            if value==0:
+                d.ellipse((u-radius,v-radius,u+radius,v+radius),fill=tone)
+            if value==1:
+                d.line((u-radius,v-radius,u+radius,v+radius),fill=tone,width=2)
+                d.line((u+radius,v-radius,u-radius,v+radius),fill=tone,width=2)
+        path.parent.mkdir(parents=True,exist_ok=True)
+        pic.save(path)
+    for index,frame in enumerate(game['tutorial']['frames']):
+        draw(game['tutorial']['level'],frame['shapes'],frame['focus'],output('30','step',index))
+    for level in game['levels']:
+        if 'markup' in level:
+            draw(level['model'],{},[],output('30','level',level['number']))
+    for level in game['random']:
+        draw(level['model'],{},[],output('30','random',level['difficulty']))

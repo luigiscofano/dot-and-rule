@@ -4,6 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
 import { games } from '../src/app/session.mjs';
+import { revealPlayControl } from '../tests/play-controls.mjs';
 
 const output=resolve(process.env.GALLERY_DIR??'docs/galeria');
 const appUrl=process.env.APP_URL??'http://127.0.0.1:8765';
@@ -13,13 +14,13 @@ const python=process.env.PYTHON??'python3';
 // seleção ou vista própria, sem resolver o mapa na imagem editorial.
 const interactions={
   '01':['c3'], '02':['c0'], '03':['c4'], '04':['c8'],
-  '06':['c0'], '07':['c1','tool-horizontal'], '08':['c3','tool-square'],
-  '10':['align-prints'], '11':['c3','c5'], '12':['c0'],
-  '13':['c0','c1'], '14':['rotate-0'],
+  '06':['c0'], '07':['c1'], '08':['c3','c3','c3'],
+  '10':['c0'], '11':['c3','c5'], '12':['c0'],
+  '13':['c0','c1'],
   '17':['c0'], '20':['c0','c1'],
-  '21':['c0','tool-vertical'], '22':['c6','c0'], '23':['c6'], '24':['c7','c1'],
-  '25':['c0','tool-downward'], '26':['l3','c0'], '27':['c0'],
-  '28':['tool-cross','first-cell'], '29':['first-cell','tool-triangle'],
+  '21':['c0'], '22':['c6','c0'], '23':['c6'], '24':['c7','c1'],
+  '25':['c0'], '26':['l3','c0'], '27':['c0'],
+  '28':['first-cell','first-cell'], '29':['first-cell','first-cell'], '30':['first-cell'],
 };
 const layout=[
   {device:'desktop',viewport:{width:1440,height:1000},hasTouch:false,isMobile:false},
@@ -45,11 +46,10 @@ const moment={
   '07':'Primeiro traço horizontal em uma casa editável.',
   '08':'Primeira peça da composição triangular.',
   '09':'Primeiro ponto em uma grade de deslocamentos.',
-  '10':'Estampas alinhadas para facilitar a comparação.',
+  '10':'Primeira marca; os ângulos das quatro estampas ficam visíveis.',
   '11':'Passo curto e salto longo, sem passar por um losango.',
   '12':'Ativação de uma posição do anel de pulsos.',
   '13':'Primeira união entre duas casas adjacentes.',
-  '14':'Uma peça após a rotação em quarto de volta.',
   '16':'Vista de uma metade depois da primeira marcação.',
   '17':'Primeiro ponto ao calcular os intervalos das pistas.',
   '18':'Trecho da rota que distingue curvas de retas.',
@@ -64,6 +64,7 @@ const moment={
   '27':'Primeiro ponto colocado em relação às linhas de visão.',
   '28':'Hipótese marcada sem confirmar uma ligação.',
   '29':'Primeiro símbolo numa grade de pistas compartilhadas.',
+  '30':'Primeira batida na grade de intervalos e cotas por coluna.',
 };
 const thumbnail=(record,label)=>`[![${label}](${record.preview})](${record.file})`;
 function galleryMarkdown(){
@@ -134,9 +135,10 @@ try{
     },seed);
     const el=action=>page.locator(`#app [data-action="${action}"]`).first();
     const press=async action=>{
-      const locator=action==='first-cell'?page.locator('#app .cell:not([disabled])').first():el(action);
+      const locator=action==='first-cell'?page.locator('#app .field .cell:not([disabled])').first():await revealPlayControl(page,action);
       assert.equal(await locator.getAttribute('disabled'),null,`Ação desabilitada: ${action}`);
       if(hasTouch) await locator.tap(); else await locator.click();
+      if(action==='theme'&&await el('options').count()&&await el('options').getAttribute('aria-expanded')==='true') await el('options').tap();
     };
     await page.goto(appUrl);
     const go=async id=>{await press('menu');await press('g'+id);};
@@ -149,11 +151,12 @@ try{
     await press('g06');
     await press('l5');
     assert.equal(await el('l5').getAttribute('aria-pressed'),'true');
+    await press('levels');
     await record(page,'interface','02-levels-'+device,{screen:'levels',theme:'light'});
     await press('random');
     await page.locator('#difficulty').selectOption('medium');
     await press('generate');
-    await page.locator('[data-action=campaign]').waitFor();
+    await el('campaign').waitFor({state:'attached'});
     assert.match(await page.locator('.eyebrow').innerText(),new RegExp(String(seed)));
     await record(page,'interface','03-random-'+device,{screen:'random',theme:'light',seed});
     await press('campaign');

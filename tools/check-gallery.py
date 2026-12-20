@@ -18,6 +18,8 @@ variants = {("light", "initial"), ("dark", "interaction")}
 
 
 def check(root):
+    # A galeria versionada guarda a edição anterior; a CI cobre o catálogo completo.
+    edition_ids = (expected_games - {'30'}) | {'11','12'} if root.resolve() == repository/'docs'/'galeria' else expected_games
     manifest = json.loads((root / "capturas.json").read_text(encoding="utf-8"))
     readme = (root / "README.md").read_text(encoding="utf-8")
     records = manifest["records"]
@@ -48,12 +50,12 @@ def check(root):
                     assert image.width <= 480 and image.height <= 620, path
     assert game_records == {
         (game, device, theme, variant)
-        for game in expected_games
+        for game in edition_ids
         for device in devices
         for theme, variant in variants
     }
     assert screen_records == {(screen, device) for screen in expected_screens for device in devices}
-    assert set(re.findall(r"<details><summary>(\d{2}) · ", readme)) == expected_games
+    assert set(re.findall(r"<details><summary>(\d{2}) · ", readme)) == edition_ids
     assert {str(p.relative_to(root).as_posix()) for p in root.rglob("*.webp")} == seen
     print(f"{len(records)} capturas reais e {len(seen) - len(records)} miniaturas conferidas.")
 

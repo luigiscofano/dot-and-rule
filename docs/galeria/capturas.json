@@ -497,43 +497,6 @@
         "width": 1440,
         "height": 1000
       },
-      "id": "14",
-      "title": "Quarter Turn",
-      "screen": "game",
-      "level": 1,
-      "theme": "light",
-      "state": "initial",
-      "file": "jogos/14-desktop-light.webp",
-      "preview": "jogos/14-desktop-light-mini.webp",
-      "width": 1440,
-      "height": 1000
-    },
-    {
-      "device": "desktop",
-      "viewport": {
-        "width": 1440,
-        "height": 1000
-      },
-      "id": "14",
-      "title": "Quarter Turn",
-      "screen": "game",
-      "level": 1,
-      "theme": "dark",
-      "state": "interaction",
-      "actions": [
-        "rotate-0"
-      ],
-      "file": "jogos/14-desktop-dark.webp",
-      "preview": "jogos/14-desktop-dark-mini.webp",
-      "width": 1440,
-      "height": 1000
-    },
-    {
-      "device": "desktop",
-      "viewport": {
-        "width": 1440,
-        "height": 1000
-      },
       "id": "17",
       "title": "Margin",
       "screen": "game",
@@ -1430,43 +1393,6 @@
       ],
       "file": "jogos/13-mobile-dark.webp",
       "preview": "jogos/13-mobile-dark-mini.webp",
-      "width": 390,
-      "height": 844
-    },
-    {
-      "device": "mobile",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "id": "14",
-      "title": "Quarter Turn",
-      "screen": "game",
-      "level": 1,
-      "theme": "light",
-      "state": "initial",
-      "file": "jogos/14-mobile-light.webp",
-      "preview": "jogos/14-mobile-light-mini.webp",
-      "width": 390,
-      "height": 844
-    },
-    {
-      "device": "mobile",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "id": "14",
-      "title": "Quarter Turn",
-      "screen": "game",
-      "level": 1,
-      "theme": "dark",
-      "state": "interaction",
-      "actions": [
-        "rotate-0"
-      ],
-      "file": "jogos/14-mobile-dark.webp",
-      "preview": "jogos/14-mobile-dark-mini.webp",
       "width": 390,
       "height": 844
     },

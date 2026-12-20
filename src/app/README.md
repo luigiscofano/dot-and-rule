@@ -1,13 +1,13 @@
 # Aplicação web e estado da partida
 
-[Voltar à raiz](../../README.md) · [Matriz dos 23 jogos](../../docs/engenharia/matriz.csv) · [Testes](../../tests/README.md)
+[Voltar à raiz](../../README.md) · [Matriz dos 21 jogos](../../docs/engenharia/matriz.csv) · [Testes](../../tests/README.md)
 
 <details>
 <summary>Como executar e o que esta etapa cobre</summary>
 
 Na raiz, execute `python3 -m http.server 8765 --bind 127.0.0.1` e abra
 `http://127.0.0.1:8765/`. O navegador carrega módulos ES sem dependências de produção.
-A interface cobre Mirror Line, Blackout, Ripple, Rigid Line, Inflow, Underpass, Cascade, Misprint, Skip Turn, Pulse Ring, Seams, Quarter Turn, Margin, Dial, Wave, Perforate, Stride, Halfway, Slantwise, Odd Tracks, Sight Line, Tandem e Split Vote. O catálogo mostra
+Os jogos retirados não aparecem na interface. Veja as fichas no [acervo de jogos legados](../../docs/legacy/README.md).
 jogos disponíveis e preserva a numeração original; o arquivo de referência não é
 carregado por essa aplicação. A fonte continua no formato de módulos ES para reutilizar
 os motores deste repositório sem empacotar ou importar as funções de revelação da prévia.
@@ -17,29 +17,40 @@ os motores deste repositório sem empacotar ou importar as funções de revelaç
 <details>
 <summary>Estado local, eventos e renderização</summary>
 
-O menu é a rota inicial. `entrance.mjs` monta o catálogo por estilo e a abertura de 3,5 s: as duas palavras aparecem primeiro, dois traços contínuos se alongam e se cruzam até formar o & cursivo, sem troca de símbolo, há uma pausa de quase meio segundo, e o ponto cai; a marca completa permanece visível por 750 ms antes da transição para o catálogo; qualquer interação ou foco dispensa a animação, que não é iniciada com movimento reduzido. A rota `#game-NN` restaura o jogo em uma recarga; o botão Voltar ao menu retorna ao catálogo, sem alterar os dados salvos. A seleção aleatória fica ao lado da campanha. O quadro de vitória aparece abaixo do tabuleiro e oferece fase anterior e próxima fase no mesmo jogo.
+O menu é a rota inicial. `entrance.mjs` monta o catálogo por estilo e a abertura de 3,5 s: as duas palavras aparecem primeiro, dois traços contínuos se alongam e se cruzam até formar o & cursivo, sem troca de símbolo, há uma pausa de quase meio segundo, e o ponto cai; a marca completa permanece visível por 750 ms antes da transição para o catálogo; qualquer interação ou foco dispensa a animação, que não é iniciada com movimento reduzido. A rota `#game-NN` restaura o jogo em uma recarga; o botão **Menu**, à esquerda do título na área de jogo, retorna ao catálogo, sem alterar os dados salvos. A seleção de fases abre seu próprio painel; o botão ⋯ fica na mesma linha do Menu e abre um diálogo com o mesmo fundo escurecido das configurações do catálogo. Clique fora ou use Esc para fechar sem alterar o jogo. Ali ficam a geração aleatória e o modo assistido; o idioma, o tema e a grade ficam na engrenagem ao lado do ⋯. Reiniciar tem um ícone próprio na barra de ações. O quadro de vitória aparece abaixo do tabuleiro e oferece fase anterior e próxima fase no mesmo jogo. As categorias são seções visíveis do catálogo, não filtros; IDs, links e progresso são preservados. Os selos dos cartões usam vermelho #A52F1B para Posição, azul #346BAC para Linhas e amarelo #EBBD43 para Padrões, com os mesmos desenhos nos dois temas. No cabeçalho do jogo, o indicador mostra a fase ou a dificuldade e a semente da fase aleatória. O seletor de tema usa SVGs de traço monocromático: lua para ativar o escuro e sol para ativar o claro.
 
+- O rótulo acima do título do menu apresenta o catálogo como passatempos de lápis e papel nos quatro idiomas.
+- Cada jogo tem um Desafio do dia determinado pela data UTC e pelo ID do jogo. `daily-menu.mjs` determina uma das quatro faixas e a semente inicial; `session.mjs` usa o gerador calibrado ao abrir o tabuleiro. As chaves diárias são separadas da campanha e as partidas da primeira edição continuam válidas. O Menu mantém o destaque editorial. A página `#daily`, montada por `daily-page.mjs`, lista todos os desafios com check e sequência por jogo. O navegador abre a página pelos botões; no celular, também por gesto horizontal, sem capturar a rolagem vertical. `dailyStreak` lê o histórico existente, não conta fases da campanha e mantém a sequência de ontem enquanto o desafio de hoje estiver pendente.
+- O catálogo termina com a seção Sobre o projeto; o rodapé de créditos está presente tanto no menu quanto dentro dos jogos e acompanha o idioma da interface.
+- A grade compacta é a vista inicial. Mostra duas colunas em telas estreitas e quatro em telas largas, com cartões de papel, símbolo editorial original, cor por estilo e uma frase curta traduzida por jogo. Não altera os IDs ou destinos dos cartões. A vista regular, disponível nas configurações, usa os mesmos cartões, em uma coluna no celular e três em telas largas.
+- Os símbolos editoriais são independentes das regras e usam a mesma geometria nas grades compacta e regular. Inflow usa uma torneira; Underpass, um sinal de passagem; Tandem, cerejas; Halfway, um laço; Wave, uma sanfona; e Odd Tracks, uma gangorra.
+- A engrenagem aparece no menu e na tela de todos os jogos. `menu-settings.mjs` abre o mesmo diálogo nativo com fundo escurecido, retorno de foco e controles sincronizados com idioma e tema do cabeçalho. A preferência de grade é salva junto das demais opções.
 - `session.mjs` liga as ações ao modelo e ao validador de cada jogo. O histórico e o rascunho de cada posição são isolados por jogo/fase; no aleatório, dificuldade e semente fazem parte do identificador.
 - `boards.mjs` exibe células, nós, conexões e pistas dos motores. Cascade usa a pirâmide e ciclo de três figuras; Slantwise usa números nas interseções. Ripple e Sight Line mantêm suas pistas e contadores no tabuleiro. As pistas estáticas são identificadas; as setas ficam sobre as arestas. O ciclo peça → × → vazio está disponível onde a posição é opcional: Mirror Line, Blackout, Ripple, Rigid Line, Misprint, Pulse Ring, Margin, Sight Line e Tandem. Riscar é só uma anotação que fica no histórico; o solucionador, a assistência, os contadores e as pistas não usam o ×. Os percursos, os pares e as casas que exigem um valor mantêm os controles próprios.
 - `strings.mjs` mantém os quatro textos de cada chave. Nome, semente, tabuleiro e fase não mudam com o idioma.
+- `tutorial-detail.mjs` reúne 23 explicações em quatro idiomas, e `tutorial-dialog.mjs` mostra o antes e o depois da primeira jogada em figuras estáticas, sem reprodução no final.
+- `quick-rules.mjs` monta um cartão ilustrado para os 21 jogos, com texto traduzido e duas figuras do mesmo exemplo: antes e depois da primeira jogada destacada no tutorial, sem mexer na partida. As miniaturas reservam espaço para pistas nas bordas e redimensionam os símbolos de acordo com a largura do cartão, sem recortar as figuras. No computador, o tabuleiro fica à esquerda das ações e do cartão; no celular, as ações, o tutorial completo e o cartão ficam abaixo do tabuleiro.
 - `main.mjs` orquestra foco, menus, mensagens, regras, seletores de fases e tema. O formato de armazenamento tem versão 1 e usa uma chave exclusiva; não é um formato de exportação ou sincronização.
+- Os controles de interface têm transições discretas no hover do mouse. No toque, o realce só entra após 360 ms e termina ao soltar ou arrastar. Isso não muda a ativação, não anima as casas do tabuleiro e respeita a preferência por movimento reduzido.
 - `style.css` usa as cores do prompt mestre e ajusta a área do tabuleiro à largura útil, sem carregar código da prévia.
-- Nenhuma dica lê um gabarito e mudar de tela não modifica o tabuleiro. Reiniciar limpa apenas a partida aberta, sem apagar conclusões anteriores. O contorno de uma fase é contínuo sem modo assistido, pontilhado se houve uma jogada ou bloqueio assistido; uma vitória antiga sem modo registrado mostra apenas o ✓. Uma vitória sem modo assistido prevalece mesmo se a fase for repetida com ajuda.
+- `board-hint-copy.mjs` transforma a orientação do motor em uma ação localizada com coordenadas e um realce no tabuleiro; o cartão reutiliza a figura da peça e mantém o nome para leitores de tela. O painel só aparece por solicitação. No celular, pedir uma dica coloca o texto em vista se ele estiver fora da tela; “Ver no tabuleiro” leva à marcação quando há uma posição específica. O botão mantém o foco durante o intervalo de 5 s; a cobertura cinza recua da direita para a esquerda para revelar o fundo do botão. Com movimento reduzido, a cobertura fica estática até liberar.
+- Slantwise, Sight Line e Tandem oferecem uma folha imprimível nas fases da campanha. O desenho vetorial em preto e branco usa o tabuleiro inicial, não a partida em curso; a solução vem do motor e ocupa uma segunda página. A impressão não altera a sessão.
+- Nenhuma dica lê um gabarito e mudar de tela não modifica o tabuleiro. Reiniciar abre uma confirmação no próprio jogo. Ao abrir, o título recebe o foco sem destacar “Continuar jogando”; o primeiro Tab leva a esse botão e mostra o contorno neutro do foco de teclado. Cancelar ou pressionar Escape preserva a partida; confirmar limpa somente a partida aberta, sem apagar conclusões anteriores. O contorno de uma fase é contínuo sem modo assistido, pontilhado se houve uma jogada ou bloqueio assistido; uma vitória antiga sem modo registrado mostra apenas o ✓. Uma vitória sem modo assistido prevalece mesmo se a fase for repetida com ajuda.
 
 </details>
 
 <details>
 <summary>Limites e evidência</summary>
 
-As dez fases por jogo passaram pela calibração automatizada, que não substitui testes com jogadores. A interface, as dicas e os 29 tutoriais estão presentes nos quatro idiomas. Consulte as [fichas e os manuais](../../docs/edition/README.md), a [matriz de aceitação](../../docs/engenharia/matriz.csv) e os [testes](../../tests/README.md) para distinguir verificações automatizadas de validação manual.
+As dez fases por jogo passaram pela calibração automatizada, que não substitui testes com jogadores. A interface, as dicas e os 23 tutoriais estão presentes nos quatro idiomas. Consulte as [fichas e os manuais](../../docs/edition/README.md), a [matriz de aceitação](../../docs/engenharia/matriz.csv) e os [testes](../../tests/README.md) para distinguir verificações automatizadas de validação manual.
 
 </details>
 
-Em Misprint, alinhamento e ampliação ficam na sessão, separados dos palpites. Quarter Turn gira a peça pelos dois controles e volta à orientação de origem; Inflow percorre os canais válidos e volta à ausência de seta.
+Em Misprint, a grade responsiva de até 15 rem exibe o original e os giros de 90°, 180° e 270°, com legendas abaixo. Só o tutorial usa alinhamento, para ilustrar a comparação entre as casas correspondentes. Inflow percorre os canais válidos e volta à ausência de seta.
 
-Underpass, Cascade, Wave, Slantwise, Tandem e Split Vote avançam por um estado a cada clique, toque, Enter ou Espaço na mesma casa, até voltar ao vazio. A paleta opcional prepara um único valor para a próxima casa. No modo assistido, a jogada recusada não entra no tabuleiro nem no histórico; repetir na mesma casa tenta a próxima opção. Em Seams e Perforate, o primeiro toque seleciona uma ponta, o segundo confirma o par e repetir a primeira ponta cancela.
+Underpass, Cascade, Wave, Slantwise, Tandem e Split Vote avançam por um estado a cada clique, toque, Enter ou Espaço na mesma casa, até voltar ao vazio. A seleção é feita diretamente no tabuleiro, sem paleta. No Inflow, o gesto é o mesmo sobre o nó: percorre as setas válidas até apagá-las. No modo assistido, a jogada recusada não entra no tabuleiro nem no histórico; repetir na mesma casa tenta a próxima opção. Em Seams e Perforate, o primeiro toque seleciona uma ponta, o segundo confirma o par e repetir a primeira ponta cancela.
 
-Pulse Ring atualiza as frações a cada ativação; Dial usa os mesmos controles de seleção de pares num tabuleiro circular.
+Dial usa controles de seleção de pares num tabuleiro circular.
 
 A entrada `install.mjs` integra o manifesto e o atualizador offline. O
 [painel é independente da partida](../../docs/engenharia/pwa.md): as ações
@@ -52,9 +63,10 @@ rascunho incompatível da fase revisada; as demais fases continuam
 retomáveis. A revisão está nos metadados da campanha, não na lógica
 das regras nem no identificador de uma partida aleatória.
 
-Skip Turn, Stride e Halfway verificam restrições do
+Stride e Halfway verificam restrições do
 estado atual ao pedir dica. O [guia de engenharia](../../docs/engenharia/dicas.md)
 explica quais contradições são comprovadas e por que nenhum destino é marcado.
+No Halfway, o contorno do losango aumenta quando um ponto médio coincide com uma extremidade, sem cobri-la nem bloquear o toque; o traço descontínuo indica ponto médio usado.
 
 Ripple, Cascade, Slantwise, Sight Line, Tandem e Split Vote também dispõem
 de [dicas baseadas no estado](../../docs/engenharia/dicas-deducao.md).
@@ -64,6 +76,12 @@ A abertura e o cabeçalho usam apenas o contorno do **&** da capa original de *D
 
 O modo livre é o padrão. A jogada provisória do modo assistido passa pelo motor de dedução antes de entrar no histórico; veja [o funcionamento e os limites](../../docs/engenharia/modo-assistido.md).
 
+Os botões compartilhados de tutorial e assistência exibem ícones SVG decorativos e um contorno visual de 32 px, sem reduzir o alvo de 44 px. O quadro abaixo do tabuleiro no celular (ao lado no computador) só aparece quando há dica ou aviso da partida. A dica usa o mesmo quadro editorial, com ícone de lâmpada e anúncio para leitores de tela.
+
 A [cor do aplicativo na abertura](../../docs/engenharia/pwa.md#cor-do-aplicativo-na-abertura) usa o mesmo papel do manual da marca desde a primeira pintura, com fallback nos navegadores sem `light-dark()`.
 
 O botão de geração oferece Fácil, Médio, Difícil e Muito difícil. Novas partidas Muito difícil usam sementes V3 e o nível 10 como referência; chaves antigas reabrem sem migração. Consulte [a prova de calibração e compatibilidade das sementes](../../docs/engenharia/dificuldade-muito-dificil.md).
+
+A legenda textual de alternância não é exibida sob os tabuleiros. O ciclo de cliques, as marcações com ×, os nomes acessíveis das células e as dicas acionáveis permanecem.
+
+Em [Backbeat](../../docs/edition/30-backbeat/README.md), cada toque percorre batida → × (vazia confirmada) → indecisa. A fase só termina quando todas as casas estão decididas e as cotas conferem. O contador à direita de cada linha inclui os pontos fixos e não conta os ×.

@@ -9,8 +9,17 @@ Use Node.js 22 or later. Run `node --test tests/logic.test.mjs` for the independ
 <details>
 <summary>Fluxos da aplicação</summary>
 
-`entrance.test.mjs` cobre a rota inicial, os filtros e os quatro idiomas. O roteiro de navegador confirma o catálogo antes do primeiro tabuleiro, filtra por estilo e só então inicia uma partida; no Chromium também verifica a evolução dos dois traços, a pausa antes do ponto e a saída da abertura pelo teclado.
+`entrance.test.mjs` cobre a rota inicial, o catálogo completo sem a frase e os filtros, e os quatro idiomas. O roteiro de navegador confirma o catálogo antes do primeiro tabuleiro, mostra as três categorias e só então inicia uma partida; no Chromium também verifica a evolução dos dois traços, a pausa antes do ponto e a saída da abertura pelo teclado.
 
+O navegador verifica a confirmação de reinício no próprio jogo, com foco inicial na opção segura, cancelamento, Escape, confirmação e temas claro/escuro. O controle é exercitado nos 21 jogos.
+
+O navegador verifica o rodapé de autoria e a seção Sobre nos quatro idiomas, em celular e desktop, sem mostrar Sobre na área de jogo.
+
+O navegador testa a grade compacta em 320, 390 e 1440 px, a vista regular, a ausência dos filtros, o foco e o fundo do diálogo de configurações, o tema e o idioma sincronizados e a persistência após recarga.
+
+A regressão de navegação abre os 21 jogos por toque, clique e teclado, partindo do catálogo rolado, e verifica o topo e o título visível ao abrir um jogo, retornar ao catálogo e navegar pelo histórico. Os endereços dos nove legados voltam ao catálogo sem abrir um tabuleiro.
+
+- `node --test tests/board-hints.test.mjs`: segue as dicas nas 210 fases oficiais e em amostras aleatórias dos 21 jogos nas quatro dificuldades; verifica correções, traduções, desenhos das peças, escolha de uma dedução local, soluções alternativas e que o histórico não muda.
 - `node --test tests/*.test.mjs`: ações, vitória, desfazer/refazer, anotações,
   retomada, geração por semente e chaves de dicas nos quatro idiomas.
 - `tests/browser.mjs`: navega com Chromium em 320×640, 390×844, 844×390 e
@@ -25,7 +34,7 @@ Use Node.js 22 or later. Run `node --test tests/logic.test.mjs` for the independ
 `pattern-grids.test.mjs` confere as 30 fases de Core, Wave e Odd Tracks,
 compara as 15 âncoras com a referência, prova unicidade, testa estados
 incompatíveis e equivalentes e valida 900 amostras de geração. O roteiro
-Chromium também joga as três fases iniciais, recarrega e usa desfazer/refazer.
+Chromium também joga as três fases iniciais, recarrega, desfaz jogadas e verifica reinício com confirmação.
 
 `paired-routes.test.mjs` valida 30 fases e 900 sementes de Rigid Line,
 Stride e Halfway, compara as âncoras com a prévia, e testa listras,
@@ -50,12 +59,12 @@ dos pulsos, cruzamentos e multiplicidade de somas no motor de Dial.
 `pwa-browser.mjs` testa recarga offline e atualização explícita, preservando
 a identificação do tabuleiro aleatório e o idioma selecionado.
 
-`tutorial-frames.test.mjs` reproduz 29 exemplos até a primeira vitória,
+`tutorial-frames.test.mjs` reproduz 23 exemplos até a primeira vitória,
 confere que nenhum é uma fase oficial candidata e renderiza cada etapa nos
-quatro idiomas. `tutorial-browser.mjs` abre os 29 tutoriais em desktop e
-celular emulado e testa o isolamento do save, retorno de foco e pausa.
+quatro idiomas e verifica o texto detalhado de todos os jogos. `tutorial-browser.mjs` abre os 23 tutoriais em desktop e
+celular emulado e confere as figuras, a ausência da reprodução final, o progresso intacto e o retorno de foco.
 
-`difficulty-signals.test.mjs` garante que os perfis dos 230 tabuleiros
+`difficulty-signals.test.mjs` garante que os perfis dos 240 tabuleiros mantidos nos dados (incluindo 30 fases arquivadas de Skip Turn, Pulse Ring e Quarter Turn)
 sejam completos e numéricos. Veja a [metodologia de dificuldade](../docs/engenharia/dificuldade.md)
 para limites de interpretação.
 
@@ -83,7 +92,7 @@ O teste de navegação roda em Chromium, Firefox e WebKit nas larguras móveis d
 
 O teste de navegador em Chromium confere a ordem e a pausa entre o & e o ponto em dois tamanhos, além de pular a abertura com o teclado.
 
-`tests/assist-browser.mjs` verifica a mesma jogada incorreta nos modos livre e assistido, incluindo desfazer/refazer, persistência e dica explícita, com toque e teclado. Com o servidor local ligado, use `node tests/assist-browser.mjs`.
+`tests/assist-browser.mjs` verifica a mesma jogada incorreta nos modos livre e assistido, incluindo desfazer, persistência e dica explícita, com toque e teclado. Com o servidor local ligado, use `node tests/assist-browser.mjs`.
 
 ## Ciclo de peças e símbolos
 
@@ -96,3 +105,13 @@ sem modo assistido. `completion-browser.mjs` joga duas fases de Mirror Line
 por toque e teclado, confere os dois contornos e o ✓ sem contorno de vitórias antigas,
 mede a folga do número e do ✓ na fase 10, alterna o modo assistido,
 recupera o progresso e testa a navegação após a vitória.
+
+`node --test tests/backbeat.test.mjs` verifica a paridade com o Pulso original, a campanha, a geração, os modos livre/assistido e a retomada.
+
+## Área de jogo e regras rápidas
+
+`node --test tests/quick-rules.test.mjs` verifica os 23 cartões nos quatro idiomas e garante que as figuras não contenham controles de jogo. `node tests/browser.mjs` verifica as posições do tabuleiro e das ações, a ordem no celular e as interações com os painéis de fase e opções.
+
+A suíte de navegador usa um relógio simulado para verificar o intervalo de 5 s entre dicas, bloqueio durante o redesenho, cobertura cinza que recua da direita para a esquerda, liberação automática e modo sem animação.
+
+- `node --test tests/legacy-catalog.test.mjs`: garante que retirar jogos não apaga campanhas nem partidas antigas e não os torna selecionáveis.

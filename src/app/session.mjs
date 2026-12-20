@@ -1,3 +1,4 @@
+import {backbeatHint,backbeatWon,generateBackbeat} from '../logic/backbeat.mjs';
 import {expertOptions,expertSeedPrefix} from '../logic/expert-levels.mjs';
 import {generateInflowSeeded,inflowSeedPrefix} from '../logic/inflow-seeded.mjs';
 import {inflowJunctionReason,misprintReason,underpassReason} from '../logic/junction-hints.mjs';
@@ -8,6 +9,7 @@ import {dialPair, generateRings, ringIds, ringsWon} from '../logic/rings.mjs';
 import {chooseCoverPair, coverIds, coversWon, generateCovers, underpassClue} from '../logic/covers.mjs';
 import {generateRotation, rotate, rotationIds, rotationWon, unionInk} from '../logic/rotation-prints.mjs';
 import { campaign } from './campaign.mjs';
+import {dailyDifficulties,dailyFromKey} from './daily-menu.mjs';
 import { checkInflow, flowChannels } from '../logic/inflow.mjs';
 import { tandemDomains, tandemHint, tandemVictory } from '../logic/tandem.mjs';
 import { splitVoteHint, splitVoteVictory } from '../logic/split-vote.mjs';
@@ -20,9 +22,10 @@ import { generateRigid, solveRigid } from '../logic/rigid-line.mjs';
 import { generateStride, generateHalfway, solveStride, strideOptions, solveHalfway } from '../logic/paired-routes.mjs';
 import { generateTrail, solveTrail, trailIds, trailNext } from '../logic/trails.mjs';
 import {routeHint} from '../logic/route-hints.mjs';
+import {pickCalibrated} from '../logic/random-bands.mjs';
 import { orthogonal } from '../logic/search.mjs';
 
-export const games = [
+const gameDefinitions = [
   { id: '01', title: 'Mirror Line', group: 'position', generate: generateMirror },
   { id: '02', title: 'Blackout', group: 'position', generate: generateBlackout },
   { id: '03', title: 'Ripple', group: 'position', generate: (...args) => generateDeduction('03',...args) },
@@ -34,7 +37,6 @@ export const games = [
   { id: '11', title: 'Skip Turn', group: 'lines', generate:(...a)=>generateTrail('11',...a) },
   { id: '12', title: 'Pulse Ring', group: 'patterns', generate:(...a)=>generateRings('12',...a) },
   { id: '13', title: 'Seams', group: 'lines', generate:(...a)=>generateCovers('13',...a) },
-  { id: '14', title: 'Quarter Turn', group: 'patterns', generate:(...a)=>generateRotation('14',...a) },
   { id: '17', title: 'Margin', group: 'position', generate: (...args) => generatePlacement('17',...args) },
   { id: '20', title: 'Dial', group: 'patterns', generate:(...a)=>generateRings('20',...a) },
   { id: '21', title: 'Wave', group: 'patterns', generate: (...a) => generatePattern('21',...a) },
@@ -46,14 +48,18 @@ export const games = [
   { id: '27', title: 'Sight Line', group: 'position', generate: (...args) => generateDeduction('27',...args) },
   { id: '28', title: 'Tandem', group: 'position', generate: generateTandem },
   { id: '29', title: 'Split Vote', group: 'patterns', generate: generateSplitVote },
+  { id: '30', title: 'Backbeat', group: 'patterns', generate: generateBackbeat },
 ].map(game=>({...game,
   finalLevel:campaign.find(entry=>entry.id===game.id).levels[9].data,
   generate:(seed,difficulty,...args)=>game.generate(seed,difficulty==='expert'?'hard':difficulty,...args),
   generateExpert:seed=>game.id==='06'?generateInflowSeeded(seed,'expert',expertOptions[game.id]):
     game.generate(seed,'hard',expertOptions[game.id]),
 }));
+// Preserva IDs e partidas antigas sem expor jogos arquivados no catálogo.
+const archivedIds = new Set(['11', '12']);
+export const games = gameDefinitions.filter(game => !archivedIds.has(game.id));
 export const legacyDifficulties = Object.freeze(['easy', 'medium', 'hard']);
-export const difficulties = Object.freeze([...legacyDifficulties,'expert']);
+export const difficulties = dailyDifficulties;
 export const languages = ['en', 'pt-BR', 'es', 'fr'];
 const key = 'dot-and-rule.save.v1';
 export const gameFor = id => games.find(game => game.id === id);
@@ -61,13 +67,15 @@ export const campaignKey = (id, n) => id + ':' + n;
 
 export function campaignRevision(k) {
   const [id,n,seed]=k.split(':');
+  const daily=dailyFromKey(k);
+  if(daily) return daily.phase ? campaignRevision(campaignKey(daily.id,daily.phase)) : 1;
   if(seed!==undefined) return 1;
   return campaign.find(game=>game.id===id)?.levels[Number(n)-1]?.revision??1;
 }
 
 const defaults = () => ({
   version: 1,
-  lang: 'en', theme: 'auto', assisted: false, active: '28:1',
+  lang: 'en', theme: 'auto', compact: true, assisted: false, active: '28:1',
   sessions: {}, completed: {}, lastCampaign: Object.fromEntries(games.map(g=>[g.id,1])),
   lastGroup: {position:'28',lines:'06',patterns:'29'},
 });
@@ -78,11 +86,13 @@ export function readSave(storage) {
     const save = defaults();
     if (languages.includes(raw.lang)) save.lang = raw.lang;
     save.assisted = raw.assisted === true;
+    if (typeof raw.compact === 'boolean') save.compact = raw.compact;
     if (['light', 'dark', 'auto'].includes(raw.theme)) save.theme = raw.theme;
     const validKey = k => {
       const parts=k.split(':'), [id,value,seed]=parts;
-      if(!gameFor(id))return false;
+      if (!gameDefinitions.some(game => game.id === id)) return false;
       if(parts.length===2)return /^(?:[1-9]|10)$/.test(value);
+      if(value==='daily'||value==='daily-v2')return Boolean(dailyFromKey(k) && gameFor(id));
       if(parts.length!==3||!difficulties.includes(value))return false;
       const prefix=value==='expert'&&seed.startsWith(expertSeedPrefix)?expertSeedPrefix:
         id==='06'&&seed.startsWith(inflowSeedPrefix)?inflowSeedPrefix:'';
@@ -99,8 +109,10 @@ export function readSave(storage) {
       const completion=raw.completed?.[k];
       if (completion===true||completion==='assisted'||completion==='unassisted') save.completed[k]=completion;
     }
-    if (typeof raw.active === 'string' && validKey(raw.active)) save.active = raw.active;
-    for (const id of games.map(g => g.id)) {
+    if (typeof raw.active === 'string' && validKey(raw.active) && gameFor(raw.active.split(':')[0])) {
+      save.active = raw.active;
+    }
+    for (const {id} of gameDefinitions) {
       const n = raw.lastCampaign?.[id];
       if (Number.isInteger(n) && n >= 1 && n <= 10) save.lastCampaign[id] = n;
     }
@@ -121,8 +133,22 @@ export function writeSave(storage, save) {
   catch { return false; }
 }
 
+const dailyLevels=new Map();
 export function getLevel(k) {
   const [id, value, seed] = k.split(':');
+  if(value==='daily'||value==='daily-v2'){
+    const daily=dailyFromKey(k);
+    const game=gameFor(id);
+    if(!daily||!game) throw new Error('Invalid daily puzzle');
+    if(daily.phase) return getLevel(campaignKey(daily.id,daily.phase));
+    if(dailyLevels.has(k)) return dailyLevels.get(k);
+    const result=pickCalibrated(game,daily.difficulty,daily.seed,l=>won(id,l,newSession(l)));
+    if(!result) throw new Error('Could not generate the daily puzzle');
+    // Cache pequeno: abrir o catálogo não gera os tabuleiros de todos os jogos.
+    if(dailyLevels.size>=32) dailyLevels.delete(dailyLevels.keys().next().value);
+    dailyLevels.set(k,result.level);
+    return result.level;
+  }
   if(seed===undefined)return campaign.find(item => item.id === id).levels[Number(value) - 1].data;
   if(value==='expert'&&seed.startsWith(expertSeedPrefix))
     return gameFor(id).generateExpert(Number(seed.slice(expertSeedPrefix.length))).level;
@@ -364,7 +390,7 @@ export function chooseCell(id, level, s, i, {free=false, priorCycle}={}) {
 export function chooseShape(level, s, shape, id='29', {free=false}={}) {
   const values=id==='19'?Array.from({length:level.w},(_,i)=>i+1):id==='08'?[0,1,2]:[0,1];
   if (s.selected === null || (shape!==null&&!values.includes(shape))) return null;
-  if (patternIds.includes(id)&&Object.hasOwn(level.givens??{},s.selected)) return null;
+  if ((id==='30'||patternIds.includes(id))&&Object.hasOwn(level.givens??{},s.selected)) return null;
   const shapes = { ...s.board.shapes };
   if (shape === null) delete shapes[s.selected];
   else shapes[s.selected] = shape;
@@ -380,11 +406,13 @@ export function chooseShape(level, s, shape, id='29', {free=false}={}) {
   }
   if(patternIds.includes(id)) return patternStatus(id,level,s.board)==='conflict'?'pattern-'+id+'-conflict':null;
   if(deductionIds.includes(id)) return deductionStatus(id,level,s.board)==='conflict' ? 'reason-'+id+'-conflict' : null;
+  if(id==='30') return null;
   const reason = splitVoteHint(level, shapes, {localOnly:true});
   return reason === 'split-count-conflict' ? reason : null;
 }
 
 export function hint(id, level, s) {
+  if(id==='30') return backbeatHint(level,s.board.shapes);
   if(id==='12') return pulseReason(level,s.board.dots);
   if(id==='14') return quarterReason(level,s.board.shapes);
   if(id==='20') return dialReason(level,s.board.shapes,s.selected);
@@ -406,6 +434,7 @@ export function hint(id, level, s) {
   return splitVoteHint(level, s.board.shapes);
 }
 export function won(id, level, s) {
+  if(id==='30') return backbeatWon(level,s.board.shapes);
   if(ringIds.includes(id)) return ringsWon(id,level,s.board);
   if(coverIds.includes(id)) return coversWon(id,level,s.board.shapes);
   if(rotationIds.includes(id)) return rotationWon(id,level,s.board);

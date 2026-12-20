@@ -1,3 +1,4 @@
+import {backbeatPressure,backbeatMetrics,solveBackbeat} from './backbeat.mjs';
 import {signals} from './difficulty-signals.mjs';
 import {solveInflow} from './inflow.mjs';
 import {solveMirror,solveBlackout} from './prints.mjs';
@@ -92,6 +93,7 @@ export function puzzleProof(id,l){
   else if(id==='23')result=solveStride(l,[],options);
   else if(id==='24')result=solveHalfway(l,[],options);
   else if(id==='28')result=solveTandem(l,[],options);
+  else if(id==='30')result=solveBackbeat(l,{},options);
   else if(id==='29')result=solveSplitVote(l,{},options);
   else throw new RangeError('Jogo sem perfil: '+id);
   return {unique:result.solutions.length===1&&result.exhaustive!==false,
@@ -125,6 +127,7 @@ const scores={
 };
 
 export function difficultyPressure(id,l,proof){
+  if(id==='30')return backbeatPressure(backbeatMetrics(l));
   if(id==='01')return mirrorPressure(l);
   if(id==='02')return printPressure(l.w,l.v);
   if(id==='10')return printPressure(l.w,l.prints);

@@ -15,9 +15,28 @@ ids=set(json.loads(subprocess.check_output(
     ['node','--input-type=module','-e',
      'import {games} from "./src/app/session.mjs"; console.log(JSON.stringify(games.map(g=>g.id)))'],
     cwd=ROOT,text=True)))
+legacy_dir=ROOT/'docs'/'legacy'
+legacy=json.loads((legacy_dir/'index.json').read_text())
+archived_ids={entry['slug'][:2] for entry in legacy}
+archived_titles={entry['title'] for entry in legacy}
+assert len(archived_ids)==len(archived_titles)==9
+assert ids.isdisjoint(archived_ids)
 assert {p.parent.name[:2] for p in manuals}==ids and len(books)==6
+with fitz.open(legacy_dir/'dot-and-rule-jogos-legados.pdf') as archive:
+    toc=archive.get_toc()
+    assert {name for depth,name,_ in toc if depth==1}==archived_titles
+    languages=[name for depth,name,_ in toc if depth==2]
+    assert languages==['English','Português brasileiro','Español','Français']*9
+    assert len(archive[0].get_links())==9
+    for depth,name,page in toc:
+        if depth==1:
+            assert name in archive[page-1].get_text(), (name,page)
 for file in manuals+books:
     pdf=fitz.open(file)
+    if file in books:
+        print_text=' '.join(' '.join(page.get_text().split()) for page in pdf)
+        assert not any(re.search(r'(?<!\w)'+re.escape(name)+r'(?!\w)', print_text) for name in archived_titles-{'Core','Fold','Reverse','Offset'}), file
+        assert all(not re.search(r'(?m)^'+re.escape(title)+r'\s*$',page.get_text()) for title in ('Core','Fold','Reverse','Offset') for page in pdf), file
     assert len(pdf[0].get_links())==len(pdf.get_toc())==4, file
     assert all(int(item['page'])>0 for item in pdf[0].get_links()), file
     assert len(pdf)>=5, file
@@ -39,7 +58,7 @@ for md in front:
     text=md.read_text()
     assert set(re.findall(r'<summary>(\d\d) · ',text))==ids, md
     for alt in front: assert alt.name in text, (md,alt)
-for md in [*folder.rglob('README.md'),*front]:
+for md in [*folder.rglob('README.md'),*legacy_dir.rglob('README.md'),*front]:
     for item in re.findall(r'\]\(([^)]+)\)',md.read_text())+re.findall(r'(?:href|src)="([^"]+)"',md.read_text()):
         if item.startswith(('https://','http://','#')): continue
         file=unquote(item.split('#')[0])

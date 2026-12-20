@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {revealPlayControl,selectPlayLanguage} from './play-controls.mjs';
 import {chromium} from 'playwright';
 import {games,getLevel,newSession} from '../src/app/session.mjs';
 import {reserveSeeds} from '../src/logic/random-reserve.mjs';
@@ -11,8 +12,8 @@ try {
     const page=await browser.newPage({viewport,reducedMotion:'reduce',hasTouch:mobile,isMobile:mobile});
     const errors=[];
     page.on('pageerror',err=>errors.push(String(err)));
-    const action=k=>page.locator('[data-action="'+k+'"]').first();
-    const select=async k=>mobile?action(k).tap():action(k).press('Enter');
+
+    const select=async k=>{const button=await revealPlayControl(page,k);return mobile?button.tap():button.press('Enter');};
     await page.goto(process.env.APP_URL??'http://127.0.0.1:8765/');
     await select('g06');
     await select('random');
@@ -20,20 +21,20 @@ try {
       ['easy','medium','hard','expert']);
     for(const [locale,label] of [['en','Very hard'],['pt-BR','Muito difícil'],
       ['es','Muy difícil'],['fr','Très difficile']]){
-      await page.locator('#language').selectOption(locale);
+      await selectPlayLanguage(page,locale);
       assert.equal(await page.locator('#difficulty option[value="expert"]').textContent(),label);
     }
-    await page.locator('#language').selectOption('pt-BR');
+    await selectPlayLanguage(page,'pt-BR');
     await page.locator('#difficulty').selectOption('expert');
     await select('generate');
     await page.getByText(/Muito difícil .*v3-\d+/).waitFor();
     const current=await page.locator('.eyebrow').textContent();
-    const board=await page.locator('.graph').innerHTML();
+    const board=await page.locator('.field .graph').innerHTML();
     assert.ok(board.includes('root'));
     await page.reload();
     await page.getByText(/Muito difícil .*v3-\d+/).waitFor();
     assert.equal(await page.locator('.eyebrow').textContent(),current);
-    assert.equal(await page.locator('.graph').innerHTML(),board);
+    assert.equal(await page.locator('.field .graph').innerHTML(),board);
     // Abre um mapa real de cada gerador, além do fluxo pelo Worker acima.
     for(const game of games){
       const key=game.id+':expert:v3-'+reserveSeeds[game.id].expert[0];
@@ -54,4 +55,4 @@ try {
     await page.close();
   }
 }finally{await browser.close();}
-console.log('Quatro idiomas, retomada e tabuleiros Muito difícil dos 23 jogos em 390×844 e 1440×900.');
+console.log('Quatro idiomas, retomada e tabuleiros Muito difícil dos 21 jogos em 390×844 e 1440×900.');

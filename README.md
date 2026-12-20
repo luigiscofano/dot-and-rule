@@ -1,8 +1,21 @@
+Warning: truncated output (original token count: 14643)
+Total output lines: 1212
+
 **[Play on mobile](https://luigiscofano.github.io/dot-and-rule/)** · **[Play on desktop](https://luigiscofano.github.io/dot-and-rule/)**
 
-[Paper puzzle booklet · 9 printable levels](docs/caderno-de-papel/README.md)
+If an older menu is still showing, [open the current build](https://luigiscofano.github.io/dot-and-rule/jogar/) in the same browser. Do not clear site data: it stores your progress.
+
+**Daily Puzzle** offers a separate board for every game, every day. Open it from any game or use the featured shortcut on the menu. The difficulty is drawn from Easy, Medium, Hard and Very Hard, and the board is the same for everyone until midnight UTC. Daily progress is saved separately from the campaign; unfinished boards remain saved in their games.
 
 Play in your browser. No sign-in required. On iPhone, open in Safari; to install, tap Share → Add to Home Screen.
+
+On desktop, the board sits to the left of Undo, Hint and illustrated Quick rules. On mobile, these controls and How to play sit below the board. Use the phase button to change levels and the ⋯ menu for random puzzles and assisted play. The circular arrow next to Undo and Hint restarts the current puzzle.
+
+For Slantwise, Sight Line and Tandem, **Print level** opens a black-and-white worksheet with the clues and a solution on a separate page. Use the browser print dialog to print or save a PDF.
+
+[Experimental paper puzzle booklet · 9 printable levels](docs/caderno-de-papel/README.md) (Portuguese; separate from the main catalogue).
+
+On mobile, the hint is brought into view. When it marks a position, **Show on board** takes you to it.
 
 <p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>
 
@@ -10,11 +23,11 @@ Play in your browser. No sign-in required. On iPhone, open in Safari; to install
 
 # Dot & Rule.
 
-Editorial collection of visual logic, deduction and pattern recognition. **Luigi Scofano de Araujo.**
+An editorial collection of visual logic puzzles in the pencil-and-paper tradition, with deduction and pattern recognition. **Luigi Scofano de Araujo.**
 
 [![Tandem · Real screenshots](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-The approved reference contains 145 boards. The current application connects 23 rule engines to ten campaign boards per game and four seeded settings (Easy, Medium, Hard and Very hard; [how difficulty is verified](docs/engenharia/dificuldade-muito-dificil.md)). A campaign board can be playable and still be a difficulty candidate.
+The approved reference contains 145 boards. The current application connects 21 rule engines to ten campaign boards per game and four seeded settings (Easy, Medium, Hard and Very hard; [how difficulty is verified](docs/engenharia/dificuldade-muito-dificil.md)). A campaign board can be playable and still be a difficulty candidate.
 
 New Very hard puzzles are benchmarked against level 10 of each game for both board size and the complexity of its own clues or routes.
 
@@ -33,20 +46,30 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 [http://127.0.0.1:8765/](http://127.0.0.1:8765/)
 
+Created by Luigi Scofano de Araujo. See the [copyright notice](COPYRIGHT.md).
+
+**Daily Puzzles page:** Open it with the top button or swipe left from Menu on a phone. Each game shows a check when today’s puzzle is solved and its own streak of consecutive UTC days. Streaks are stored on this device.
+
 <details>
 <summary>Layout, languages, installation and themes</summary>
 
 Save data stays in the browser. From localhost or HTTPS, use the browser installation command where available; in iOS Safari use Share → Add to Home Screen. The first complete visit is required before offline use.
 
+The app icon uses the original red cursive ampersand and final dot on a paper background.
+
 English is the default; Brazilian Portuguese, Spanish and French are available. The wordmark and game names do not change. Light and dark themes use separate palettes. Navigation and labels do not depend on language or colour.
 
-The app opens to the menu, not to a board. Choose a style or browse all games, then select a title. The Menu button returns to the catalogue without losing your progress. The opening respects reduced motion. The finished logo holds briefly before the menu appears.
+The app opens to the menu, not to a board. Select a title from the catalogue, which displays all games grouped by style. The Menu button returns to the catalogue without losing your progress. Opening a game, switching levels and returning to the catalogue always start at the top. The opening respects reduced motion. The finished logo holds briefly before the menu appears. In a game, the header shows the level or the random difficulty and seed. The header uses line-drawn moon and sun icons to switch to dark and light mode. The game does not show a turn panel by default; select Hint to open the reasoning panel.
 
-Free play is the default. Turn on Assisted mode inside any game to reject a move when it proves impossible to finish the puzzle; no solution is shown. If a difficult search cannot decide, the game says it could not verify the move. Hint, Undo and Redo remain separate controls.
+The menu opens in a compact grid with paper cards and original coloured game emblems. Open the gear next to the language selector to switch to the roomier view or change the language or appearance. The browser remembers your choice.
+
+Free play is the default. Turn on Assisted mode inside any game to reject a move when it proves impossible to finish the puzzle; no solution is shown. If a difficult search cannot decide, the game says it could not verify the move. Hint, Undo and Restart are separate controls. Restart asks for confirmation inside the game and leaves completed levels intact. Hint uses the current board: it shows an opening move, highlights one valid continuation after you play, or points to a conflicting move you can review. It never makes the move for you or displays the full solution. The hint card shows the piece to place using the same shape as the board, with accessible text. Pencil-mark × entries are notes, not constraints.
+
+The compact, illustrated How to play and Assisted mode controls stay easy to tap: their visible faces are 32 px tall, with 44 px touch targets. The framed Your turn note stays separate from the board.
 
 [Offline](docs/engenharia/pwa.md)
 
-The Back to menu button switches games. Random levels sit beside the campaign picker. Finish a board to reveal a brief victory animation and navigate between levels of the same game.
+Use **Menu** to return to the catalogue. The **⋯** button on the same row opens game options, including random levels, and dims the background. Use the gear beside it to change the language, theme or catalogue layout. Finish a board to reveal a brief victory animation and navigate between levels of the same game.
 
 Campaign levels have a solid outline after an unassisted-mode win and a dotted outline if assisted mode was used; older wins without a recorded mode show a checkmark only. The completion status is on the level button, without a separate in-game legend.
 
@@ -421,9 +444,9 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 
 **Symbols and clues:** Four rotated prints; rotation labels identify the copies; contour marks an error.
 
-**Controls:** Tap repeatedly: mark → × (note) → empty. Align the prints or enlarge a copy. Tap the extra dot or its blank position. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+**Controls:** Tap repeatedly: mark → × (note) → empty. Use the angle below each print to compare corresponding cells. Tap the extra dot or its blank position. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
-**First approach:** Align the four impressions before comparing positions. Prefer the common motif to an isolated mark made by one impression.
+**First approach:** Compare matching positions across all four prints. Prefer the common motif to an isolated mark made by one impression.
 
 **Common mistake:** The minority position may be empty; do not limit the search to printed dots.
 
@@ -464,384 +487,10 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 </details>
 
 <details>
-<summary>11 · Skip Turn</summary>
-
-**Lines. Plan alternating lengths while tracking two waypoints.**
-
-**Rules and goal:** Connect the hollow circle to the dot and land on both diamonds. Alternate one-cell and two-cell steps, beginning with one. Turn 90° after each step and never reuse a point.
-
-**Symbols and clues:** Hollow circle: start; filled dot: finish; diamonds: mandatory landings; outline: current tip.
-
-**Controls:** Tap the landing cell. A two-cell move cannot cross the old route or skip a diamond or the finish. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
-
-**First approach:** Check the intermediate cell on every two-cell move. A longer step cannot skip a diamond or the finish.
-
-**Common mistake:** Passing through a diamond on a two-cell move does not count as landing on it; the jump is not allowed.
-
-**Advanced approach:** Work backward from each diamond with both step lengths, then compare which arrival leaves room for the following turn.
-
-**Progression:** Longer paths make the order of the diamonds and the phase of the length alternation harder to satisfy together.
-
-[![Independent practice diagram: Skip Turn](docs/edition/11-skip-turn/practice.png)](docs/edition/11-skip-turn/practice.png)
-
-<a href="docs/galeria/jogos/11-desktop-light.webp"><img src="docs/galeria/jogos/11-desktop-light.webp" width="225" alt="Skip Turn · Real screenshots"></a>
-<a href="docs/galeria/jogos/11-mobile-dark.webp"><img src="docs/galeria/jogos/11-mobile-dark.webp" width="225" alt="Skip Turn · Real screenshots"></a>
-
-**Ten campaign positions**
-
-| # | Size | route steps | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 3 | Reference |
-| 02 | 4 × 4 | 5 | Seeded board |
-| 03 | 5 × 5 | 8 | Reference |
-| 04 | 5 × 5 | 8 | Seeded board |
-| 05 | 5 × 5 | 8 | Reference |
-| 06 | 6 × 6 | 12 | Seeded board |
-| 07 | 7 × 7 | 15 | Reference |
-| 08 | 7 × 7 | 16 | Seeded board |
-| 09 | 7 × 7 | 19 | Reference |
-| 10 | 8 × 8 | 23 | Seeded board |
-
-**Sample seed 2026**
-
-| # | Size | route steps | |
-|---|---|---:|---|
-| Easy | 5 × 5 | 5 |  |
-| Medium | 6 × 6 | 10 |  |
-| Hard | 7 × 7 | 12 |  |
-
-[Manual PDF](docs/edition/11-skip-turn/manual.pdf) · [README](docs/edition/11-skip-turn/README.md) · [Code](src/logic/trails.mjs)
-
-</details>
-
-<details>
-<summary>12 · Pulse Ring</summary>
-
-**Patterns. Infer pulse sources from overlapping outgoing and incoming constraints.**
-
-**Rules and goal:** Activate four positions. Each sends a pulse to the next two clockwise and the opposite position. Match the targets.
-
-**Symbols and clues:** Lit positions are active emitters; the fractions show pulses received over the target. Unlabelled positions have no printed target.
-
-**Controls:** Tap repeatedly: mark → × (note) → empty. Choose up to four emitters. The fraction shows received pulses over the target. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
-
-**First approach:** A zero target rules out every switch that would send it a pulse. Count incoming signals, not switches next to the target.
-
-**Common mistake:** A target is not a count of active positions near it; only the two previous positions and the opposite position can send it a pulse.
-
-**Advanced approach:** Compare two printed targets that share an emitter, then account for how many of the four switches remain unused.
-
-**Progression:** Difficulty changes by which targets are shown and how their sources overlap, not by making the ring larger.
-
-[![Independent practice diagram: Pulse Ring](docs/edition/12-pulse-ring/practice.png)](docs/edition/12-pulse-ring/practice.png)
-
-<a href="docs/galeria/jogos/12-desktop-light.webp"><img src="docs/galeria/jogos/12-desktop-light.webp" width="225" alt="Pulse Ring · Real screenshots"></a>
-<a href="docs/galeria/jogos/12-mobile-dark.webp"><img src="docs/galeria/jogos/12-mobile-dark.webp" width="225" alt="Pulse Ring · Real screenshots"></a>
-
-**Ten campaign positions**
-
-| # | Size | missing targets | |
-|---|---|---:|---|
-| 01 | 12 positions | 0 | Reference |
-| 02 | 12 positions | 1 | Seeded board |
-| 03 | 12 positions | 3 | Reference |
-| 04 | 12 positions | 4 | Seeded board |
-| 05 | 12 positions | 5 | Reference |
-| 06 | 12 positions | 5 | Seeded board |
-| 07 | 12 positions | 6 | Reference |
-| 08 | 12 positions | 6 | Seeded board |
-| 09 | 12 positions | 7 | Reference |
-| 10 | 12 positions | 8 | Seeded board |
-
-**Sample seed 2026**
-
-| # | Size | missing targets | |
-|---|---|---:|---|
-| Easy | 12 positions | 2 |  |
-| Medium | 12 positions | 5 |  |
-| Hard | 12 positions | 6 |  |
-
-[Manual PDF](docs/edition/12-pulse-ring/manual.pdf) · [README](docs/edition/12-pulse-ring/README.md) · [Code](src/logic/rings.mjs)
-
-</details>
-
-<details>
 <summary>13 · Seams</summary>
 
 **Lines. Match neighbours under overlapping local counts.**
-
-**Rules and goal:** Pair every dot with a side neighbour. Each clue counts complete pairs in the four surrounding cells.
-
-**Symbols and clues:** Dots are endpoints; a line is a pair; each number at an intersection belongs to its four surrounding cells.
-
-**Controls:** Tap two side neighbours to connect them. Tap the first one again to cancel. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
-
-**First approach:** A clue counts whole pairs inside its four cells, not single endpoints. Check that your pair does not take away space needed by another seam.
-
-**Common mistake:** A pair counts only when both endpoints are in the four-cell window, not when just one is inside.
-
-**Advanced approach:** An internal pair shared by overlapping windows consumes one unit in both clues and occupies both endpoints.
-
-**Progression:** More endpoints and overlapping windows make seemingly legal local matches compete for neighbours.
-
-[![Independent practice diagram: Seams](docs/edition/13-seams/practice.png)](docs/edition/13-seams/practice.png)
-
-<a href="docs/galeria/jogos/13-desktop-light.webp"><img src="docs/galeria/jogos/13-desktop-light.webp" width="225" alt="Seams · Real screenshots"></a>
-<a href="docs/galeria/jogos/13-mobile-dark.webp"><img src="docs/galeria/jogos/13-mobile-dark.webp" width="225" alt="Seams · Real screenshots"></a>
-
-**Ten campaign positions**
-
-| # | Size | intersection clues | |
-|---|---|---:|---|
-| 01 | 3 × 2 | 1 | Reference |
-| 02 | 6 × 2 | 3 | Seeded board |
-| 03 | 4 × 3 | 3 | Reference |
-| 04 | 4 × 4 | 5 | Seeded board |
-| 05 | 4 × 4 | 4 | Reference |
-| 06 | 6 × 4 | 8 | Seeded board |
-| 07 | 5 × 6 | 6 | Reference |
-| 08 | 6 × 6 | 15 | Seeded board |
-| 09 | 6 × 6 | 8 | Reference |
-| 10 | 6 × 6 | 10 | Seeded board |
-
-**Sample seed 2026**
-
-| # | Size | intersection clues | |
-|---|---|---:|---|
-| Easy | 4 × 4 | 6 |  |
-| Medium | 6 × 4 | 7 |  |
-| Hard | 8 × 6 | 14 |  |
-
-[Manual PDF](docs/edition/13-seams/manual.pdf) · [README](docs/edition/13-seams/README.md) · [Code](src/logic/covers.mjs)
-
-</details>
-
-<details>
-<summary>14 · Quarter Turn</summary>
-
-**Patterns. Transform four pieces and reconcile constraints spanning the entire mosaic.**
-
-**Rules and goal:** Rotate the tiles. Use each quarter turn once and match the full row and column totals.
-
-**Symbols and clues:** Dots move with their tile, angle badges show orientation, and underlined rim counts already match.
-
-**Controls:** Tap a tile or its angle to turn it 90° clockwise. A matching total is underlined. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
-
-**First approach:** Track where the marks move when a tile turns. A half-turn is two quarter-turns; a rotation is not a reflection.
-
-**Common mistake:** Do not count each tile in isolation: an annotated row or column runs across two tiles.
-
-**Advanced approach:** If two angles fit one count, use an intersecting clue or reserve the angle forced by a different tile.
-
-**Progression:** Fewer printed rim counts and larger tiles press you to use the four-angle constraint jointly with the totals.
-
-[![Independent practice diagram: Quarter Turn](docs/edition/14-quarter-turn/practice.png)](docs/edition/14-quarter-turn/practice.png)
-
-<a href="docs/galeria/jogos/14-desktop-light.webp"><img src="docs/galeria/jogos/14-desktop-light.webp" width="225" alt="Quarter Turn · Real screenshots"></a>
-<a href="docs/galeria/jogos/14-mobile-dark.webp"><img src="docs/galeria/jogos/14-mobile-dark.webp" width="225" alt="Quarter Turn · Real screenshots"></a>
-
-**Ten campaign positions**
-
-| # | Size | missing totals | |
-|---|---|---:|---|
-| 01 | 2 × 2 | 0 | Reference |
-| 02 | 3 × 3 | 2 | Seeded board |
-| 03 | 3 × 3 | 4 | Reference |
-| 04 | 3 × 3 | 6 | Seeded board |
-| 05 | 3 × 3 | 7 | Reference |
-| 06 | 4 × 4 | 4 | Seeded board |
-| 07 | 4 × 4 | 12 | Reference |
-| 08 | 5 × 5 | 9 | Seeded board |
-| 09 | 5 × 5 | 17 | Reference |
-| 10 | 5 × 5 | 17 | Seeded board |
-
-**Sample seed 2026**
-
-| # | Size | missing totals | |
-|---|---|---:|---|
-| Easy | 3 × 3 | 3 |  |
-| Medium | 4 × 4 | 9 |  |
-| Hard | 5 × 5 | 14 |  |
-
-[Manual PDF](docs/edition/14-quarter-turn/manual.pdf) · [README](docs/edition/14-quarter-turn/README.md) · [Code](src/logic/rotation-prints.mjs)
-
-</details>
-
-<details>
-<summary>17 · Margin</summary>
-
-**Position. Split a total between two perpendicular intervals and respect independent line placements.**
-
-**Rules and goal:** Place one dot per row and column, avoiding clue cells. A clue adds the cells strictly between it and its row dot, and between it and its column dot.
-
-**Symbols and clues:** Numbered cells are clues and cannot hold dots; the empty cells are playable.
-
-**Controls:** Tap repeatedly: mark → × (note) → empty. A clue cell cannot hold a dot, but another clue can count as a cell in a gap. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
-
-**First approach:** Find the scope of each clue before counting. A zero can rule out several spots at once.
-
-**Common mistake:** Exclude the endpoints of an interval, not the clue cells that happen to lie between them.
-
-**Advanced approach:** Reserve both possible splits of a small positive clue and compare them against rows and columns already occupied.
-
-**Progression:** As grids widen, totals have more competing decompositions and overlap indirectly through the one-dot rule.
-
-[![Independent practice diagram: Margin](docs/edition/17-margin/practice.png)](docs/edition/17-margin/practice.png)
-
-<a href="docs/galeria/jogos/17-desktop-light.webp"><img src="docs/galeria/jogos/17-desktop-light.webp" width="225" alt="Margin · Real screenshots"></a>
-<a href="docs/galeria/jogos/17-mobile-dark.webp"><img src="docs/galeria/jogos/17-mobile-dark.webp" width="225" alt="Margin · Real screenshots"></a>
-
-**Ten campaign positions**
-
-| # | Size | numbered clues | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 2 | Reference |
-| 02 | 4 × 4 | 5 | Seeded board |
-| 03 | 4 × 4 | 2 | Reference |
-| 04 | 5 × 5 | 6 | Seeded board |
-| 05 | 5 × 5 | 3 | Reference |
-| 06 | 6 × 6 | 6 | Seeded board |
-| 07 | 6 × 6 | 3 | Reference |
-| 08 | 7 × 7 | 10 | Seeded board |
-| 09 | 7 × 7 | 5 | Reference |
-| 10 | 8 × 8 | 12 | Seeded board |
-
-**Sample seed 2026**
-
-| # | Size | numbered clues | |
-|---|---|---:|---|
-| Easy | 4 × 4 | 7 |  |
-| Medium | 5 × 5 | 9 |  |
-| Hard | 7 × 7 | 13 |  |
-
-[Manual PDF](docs/edition/17-margin/manual.pdf) · [README](docs/edition/17-margin/README.md) · [Code](src/logic/placement.mjs)
-
-</details>
-
-<details>
-<summary>20 · Dial</summary>
-
-**Patterns. Combine arithmetic matching with a non-crossing circular arrangement.**
-
-**Rules and goal:** Pair the numbers to make the listed sums without crossing any lines.
-
-**Symbols and clues:** Circle numbers are endpoints, lines are pairs, and the separate totals list supplies the sums to match.
-
-**Controls:** Tap two positions to join them. Tap your first choice again to cancel. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
-
-**First approach:** Subtract a chosen end value from a pending target to find its partner. Check whether that chord would cross another.
-
-**Common mistake:** A correct sum is not enough if the chord crosses a placed link or divides the free endpoints into odd groups.
-
-**Advanced approach:** For each candidate chord, count the free endpoints in the two arcs it separates; both must be even before checking sums inside them.
-
-**Progression:** More endpoints mean more candidate sums share a number or create chords that compete for the same arc.
-
-[![Independent practice diagram: Dial](docs/edition/20-dial/practice.png)](docs/edition/20-dial/practice.png)
-
-<a href="docs/galeria/jogos/20-desktop-light.webp"><img src="docs/galeria/jogos/20-desktop-light.webp" width="225" alt="Dial · Real screenshots"></a>
-<a href="docs/galeria/jogos/20-mobile-dark.webp"><img src="docs/galeria/jogos/20-mobile-dark.webp" width="225" alt="Dial · Real screenshots"></a>
-
-**Ten campaign positions**
-
-| # | Size | pairs matching a total | |
-|---|---|---:|---|
-| 01 | 4 positions | 2 | Reference |
-| 02 | 6 positions | 5 | Seeded board |
-| 03 | 6 positions | 7 | Reference |
-| 04 | 6 positions | 7 | Seeded board |
-| 05 | 8 positions | 12 | Reference |
-| 06 | 10 positions | 13 | Seeded board |
-| 07 | 10 positions | 21 | Reference |
-| 08 | 12 positions | 26 | Seeded board |
-| 09 | 12 positions | 29 | Reference |
-| 10 | 12 positions | 27 | Seeded board |
-
-**Sample seed 2026**
-
-| # | Size | pairs matching a total | |
-|---|---|---:|---|
-| Easy | 6 positions | 4 |  |
-| Medium | 8 positions | 8 |  |
-| Hard | 12 positions | 21 |  |
-
-[Manual PDF](docs/edition/20-dial/manual.pdf) · [README](docs/edition/20-dial/README.md) · [Code](src/logic/rings.mjs)
-
-</details>
-
-<details>
-<summary>21 · Wave</summary>
-
-**Patterns. Track transitions across two axes.**
-
-**Rules and goal:** Fill with vertical and horizontal strokes. Each side clue counts changes between neighbours in its row or column.
-
-**Symbols and clues:** Vertical and horizontal strokes; edge numbers count transitions in the corresponding row or column.
-
-**Controls:** Press the same cell to cycle: vertical, horizontal, then blank. Choose a symbol first only to place it directly in the next cell. Count transitions, not the strokes themselves. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
-
-**First approach:** Count changes between consecutive strokes, not the number pointing in one direction. A zero forces the whole line to match.
-
-**Common mistake:** Two neighbouring horizontal strokes add no transition; a horizontal next to a vertical adds one.
-
-**Advanced approach:** Use parity at the ends: a line with an even clue starts and finishes with the same orientation, while an odd clue gives different ends. Cross this fact with a perpendicular clue. In a long run of equal strokes, only the boundaries of that run contribute changes.
-
-**Progression:** Move from uniform lines to interacting rows and columns whose totals permit several runs. Keep track of where runs begin and end, not just how many cells have been filled.
-
-[![Independent practice diagram: Wave](docs/edition/21-wave/practice.png)](docs/edition/21-wave/practice.png)
-
-<a href="docs/galeria/jogos/21-desktop-light.webp"><img src="docs/galeria/jogos/21-desktop-light.webp" width="225" alt="Wave · Real screenshots"></a>
-<a href="docs/galeria/jogos/21-mobile-dark.webp"><img src="docs/galeria/jogos/21-mobile-dark.webp" width="225" alt="Wave · Real screenshots"></a>
-
-**Ten campaign positions**
-
-| # | Size | empty cells | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 5 | Reference |
-| 02 | 4 × 4 | 8 | Seeded board |
-| 03 | 4 × 4 | 11 | Reference |
-| 04 | 5 × 5 | 14 | Seeded board |
-| 05 | 5 × 5 | 18 | Reference |
-| 06 | 5 × 5 | 21 | Seeded board |
-| 07 | 6 × 6 | 27 | Reference |
-| 08 | 7 × 7 | 32 | Seeded board |
-| 09 | 7 × 7 | 37 | Reference |
-| 10 | 8 × 8 | 44 | Seeded board |
-
-**Sample seed 2026**
-
-| # | Size | empty cells | |
-|---|---|---:|---|
-| Easy | 3 × 3 | 4 |  |
-| Medium | 5 × 5 | 12 |  |
-| Hard | 7 × 7 | 23 |  |
-
-[Manual PDF](docs/edition/21-wave/manual.pdf) · [README](docs/edition/21-wave/README.md) · [Code](src/logic/pattern-grids.mjs)
-
-</details>
-
-<details>
-<summary>22 · Perforate</summary>
-
-**Lines. Tile a space without leaving gaps.**
-
-**Rules and goal:** Use a solid dot and a hollow circle as opposite corners. Cover the board with rectangles that do not overlap or contain extra marks.
-
-**Symbols and clues:** Filled dot and hollow circle mark opposite corners; shaded rectangles show occupied cells.
-
-**Controls:** Tap the two opposite marks in either order. A rectangle may be one cell wide or high. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
-
-**First approach:** Read each proposed pair as part of a rectangle. Check the space it reserves before choosing another pair.
-
-**Common mistake:** A one-cell-wide strip is a valid rectangle. Covering all the marks is not enough: every square must be covered exactly once.
-
-**Advanced approach:** Check the board corners and narrow uncovered strips before filling the middle. List opposite-corner pairs whose rectangles reach each such area without enclosing another mark. If only one rectangle reaches a square, test that rectangle against neighbouring gaps before committing.
-
-**Progression:** Begin by matching obvious corners; later rectangles compete for awkward strips, and consequences may only become visible in the remaining uncovered space.
-
-[![Independent practice diagram: Perforate](docs/edition/22-perforate/practice.png)](docs/edition/22-perforate/practice.png)
-
-<a href="docs/galeria/jogos/22-desktop-light.webp"><img src="docs/galeria/jogos/22-desktop-light.webp" width="225" alt="Perforate · Real screenshots"></a>
+…2643 tokens truncated…"docs/galeria/jogos/22-desktop-light.webp" width="225" alt="Perforate · Real screenshots"></a>
 <a href="docs/galeria/jogos/22-mobile-dark.webp"><img src="docs/galeria/jogos/22-mobile-dark.webp" width="225" alt="Perforate · Real screenshots"></a>
 
 **Ten campaign positions**
@@ -929,7 +578,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 
 **Rules and goal:** Pair each filled dot with an open circle. Each link must have a diamond at its exact midpoint. Use each diamond once. Links may cross.
 
-**Symbols and clues:** Filled dots and hollow circles are endpoints; diamonds are required midpoints, not waypoints.
+**Symbols and clues:** Filled dots and hollow circles are endpoints; diamonds are required midpoints, not waypoints. When a midpoint shares a square with an endpoint, a larger outlined diamond surrounds the dot or circle without covering it. A dashed outline marks a used midpoint.
 
 **Controls:** Select either endpoint and then one of the opposite kind. The link can run at any angle. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
@@ -982,7 +631,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 
 **Symbols and clues:** The two slash directions are the cell choices; vertex numbers count ends touching them.
 
-**Controls:** Press the same cell to cycle: descending, ascending, then blank. Choose a symbol first only to place it directly in the next cell. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+**Controls:** Press the same cell to cycle: descending, ascending, then blank. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 **First approach:** A zero corner excludes every diagonal that would touch it. Check each new slash against both endpoints.
 
@@ -1228,6 +877,75 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 
 </details>
 
+<details>
+<summary>Legacy games</summary>
+
+Retired from the live catalogue; preserved with rules, strategy and level design.
+
+[Illustrated legacy PDF](docs/legacy/dot-and-rule-jogos-legados.pdf) · [Índice](docs/legacy/README.md)
+
+- [Beacon Run](docs/legacy/05-beacon-run/README.md)
+- [Offset](docs/legacy/09-offset/README.md)
+- [Skip Turn](docs/legacy/11-skip-turn/README.md)
+- [Pulse Ring](docs/legacy/12-pulse-ring/README.md)
+- [Quarter Turn](docs/legacy/14-quarter-turn/README.md)
+- [Overprint](docs/legacy/15-overprint/README.md)
+- [Fold](docs/legacy/16-fold/README.md)
+- [Reverse](docs/legacy/18-reverse/README.md)
+- [Core](docs/legacy/19-core/README.md)
+
+</details>
+
+
+<details>
+<summary>30 · Backbeat</summary>
+
+**Patterns. Cross-check equal intervals in the rows against exact column totals.**
+
+**Rules and goal:** Place exactly three equally spaced beats in every row. Each column must match the number above it. Mark all other cells ×.
+
+**Symbols and clues:** A dot is a beat. A cross confirms empty; a blank cell is undecided. Fixed clues cannot be edited.
+
+**Controls:** Tap to cycle: beat → × (empty) → undecided. Fixed cells cannot change. On a computer, click or focus a control and press Enter; on touchscreens, tap it. The counter to the right of each row shows beats placed out of three, including fixed dots.
+
+**First approach:** List the equally spaced triples that fit a row, then compare the columns they use.
+
+**Common mistake:** Three beats in a row are not enough if the two gaps differ, even when the column totals match.
+
+**Advanced approach:** Compare the capacity of two or three columns together before choosing the row’s interval.
+
+**Progression:** The original Pulso puzzles progress from simple column quotas to the combined capacity of several columns.
+
+[![Independent practice diagram: Backbeat](docs/edition/30-backbeat/practice.png)](docs/edition/30-backbeat/practice.png)
+
+
+**Ten campaign positions**
+
+| # | Size | unfilled cells | |
+|---|---|---:|---|
+| 01 | 7 × 4 | 24 | Seeded board |
+| 02 | 6 × 5 | 25 | Seeded board |
+| 03 | 8 × 5 | 34 | Seeded board |
+| 04 | 8 × 6 | 42 | Seeded board |
+| 05 | 9 × 6 | 47 | Seeded board |
+| 06 | 7 × 4 | 24 | Seeded board |
+| 07 | 8 × 5 | 33 | Seeded board |
+| 08 | 9 × 6 | 47 | Seeded board |
+| 09 | 9 × 6 | 47 | Seeded board |
+| 10 | 9 × 6 | 47 | Seeded board |
+
+**Sample seed 2026**
+
+| # | Size | unfilled cells | |
+|---|---|---:|---|
+| Easy | 5 × 3 | 8 |  |
+| Medium | 6 × 4 | 16 |  |
+| Hard | 8 × 5 | 32 |  |
+
+[Manual PDF](docs/edition/30-backbeat/manual.pdf) · [README](docs/edition/30-backbeat/README.md) · [Code](src/logic/backbeat.mjs)
+
+</details>
+
 <a id="books"></a>
 ## Books
 
@@ -1258,9 +976,11 @@ Source files in `src/app` handle rendering, accessibility labels and progress; `
 - [Offline](docs/engenharia/pwa.md)
 - [Difficulty review](docs/engenharia/dificuldade.md)
 - [Tutorials](docs/engenharia/tutoriais.md)
-- [Hints](docs/engenharia/dicas.md)
+- [Hints](docs/engenharia/dicas.md) — After each hint, the same puzzle’s Hint button becomes available again in 5 seconds; a gray fill recedes from right to left. The hint explains the move and prioritizes deductions that you can check on the current board.
 - [Original package](docs/referencia/Dot-and-Rule-Prompt.md)
 - [Tests](tests/README.md)
+
+**How to play** opens a detailed guide for every game, with step-by-step explanations and still illustrations.
 
 ```sh
 node docs/referencia/testes/campanha.cjs

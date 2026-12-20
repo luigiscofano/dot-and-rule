@@ -1,20 +1,31 @@
+import {boardHint} from '../logic/board-hints.mjs';
+import {describeBoardHint} from './board-hint-copy.mjs';
 import { installation } from './install.mjs';
 import {
   games, gameFor, campaignKey, campaignRevision, readSave, recordCompletion, writeSave, getLevel, newSession,
-  undo, hint, won, languages, difficulties,
+  undo, won, languages, difficulties,
 } from './session.mjs';
-import { checkInflow } from '../logic/inflow.mjs';
-import { renderBoard } from './boards.mjs';
+import { renderBoard, renderHintPiece } from './boards.mjs';
 import { copy } from './strings.mjs';
-import { playMove, redoMove } from './assist.mjs';
-import { shortcutMark, usesCellCycle } from './cell-cycles.mjs';
+import { playMove } from './assist.mjs';
+import { usesCellCycle } from './cell-cycles.mjs';
 import { assistCopy } from './assist-copy.mjs';
 import {technique,tutorialCopy} from './tutorial-copy.mjs';
 import {tutorials} from './tutorial-data.mjs';
+import {tutorialDetail} from './tutorial-detail.mjs';
 import {makeTutorialFrames} from './tutorial-frames.mjs';
 import {openTutorial} from './tutorial-dialog.mjs';
+import {openMenuSettings,settingsIcon} from './menu-settings.mjs';
+import {quickRules} from './quick-rules.mjs';
+import {canPrintPhase,printPhase,printPhaseLabel} from './print-phase.mjs';
+import {revealHintMark,revealHintNotice} from './hint-viewport.mjs';
 import {boardKeydown,focusAfterAction} from './keyboard.mjs';
-import {entranceCopy,gameFromHash,gameMenu,showOpening,wordmark} from './entrance.mjs';
+import {catalogNumbers,entranceCopy,gameFromHash,gameMenu,showOpening,themeIcon,wordmark} from './entrance.mjs';
+import {enableButtonMotion} from './button-motion.mjs';
+import {dailyFromKey,dailyPuzzle} from './daily-menu.mjs';
+import {dailyPage,enableHubSwipe,hubNavigation} from './daily-page.mjs';
+
+enableButtonMotion();
 
 const storage = { getItem: k => window.localStorage.getItem(k), setItem: (k,v) => window.localStorage.setItem(k,v) };
 const save = readSave(storage);
@@ -39,9 +50,12 @@ panel?.addEventListener('click',event=>{
   else if(action==='update') appInstall.update();
 });
 const groups = ['position','lines','patterns'];
-let menu = true, menuFilter = 'all', randomOpen = false, randomDifficulty = difficulties[0], message = null;
-let loadedKey, level, generation, rejectedCycle, armedShape, victoryFrame;
-function clearPendingMove(){rejectedCycle=null;armedShape=undefined;}
+const numbers = catalogNumbers(groups,games);
+let menu = true, randomOpen = false, randomDifficulty = difficulties[0], message = null;
+const wideGame=matchMedia('(min-width: 920px)');
+let dailyHub=false, fromDailyHub=false;
+let loadedKey, level, generation, rejectedCycle, victoryFrame, openPanel, restartDialog, menuSettings, menuDaily;
+function clearPendingMove(){rejectedCycle=null;}
 const id = () => save.active.split(':')[0];
 function gameState() {
   if (loadedKey !== save.active) {
@@ -53,35 +67,102 @@ function gameState() {
     loadedKey = save.active;
   }
   const session=save.sessions[loadedKey] ??= {...newSession(level),campaignRevision:campaignRevision(loadedKey)};
-  // Só havia seleção persistida quando a paleta exigia uma casa armada.
-  if(usesCellCycle(id())) session.selected=null;
+  // Salvos antigos podem ter a paleta de Inflow em modo de ligação ou apagamento.
+  if(id()==='06') session.tool='place';
+  if(id()==='06'||usesCellCycle(id())) session.selected=null;
+  // A partida mostra os giros originais; palpites e notas salvos usam coordenadas canônicas.
+  if(id()==='10') session.aligned=false;
   return session;
 }
 const action = (id, label, opts = {}) =>
   `<button type="button" data-action="${id}" ${opts.className ? `class="${opts.className}"` : ''} ${opts.label ? `aria-label="${opts.label}"` : ''} ${opts.off ? 'disabled' : ''} ${opts.attrs ?? ''}>${label}</button>`;
+// Ícones decorativos: o texto e os atributos do botão continuam nomeando cada ação.
+const bookIcon = '<svg class="book-icon" viewBox="0 0 16 14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.1C5.9 1.4 3.1.8.9 1.9v9.7c2.3-1.2 4.6-.5 7.1 1.1 2.5-1.6 4.8-2.3 7.1-1.1V1.9C12.9.8 10.1 1.4 8 3.1v9.6"/></svg>';
+const assistIcon = '<svg class="assist-icon" viewBox="0 0 23 14" aria-hidden="true" focusable="false"><rect x=".5" y=".5" width="22" height="13" rx="6.5"/><circle cx="7" cy="7" r="3.5"/></svg>';
+const hintIcon = '<svg class="hint-icon" viewBox="0 0 16 14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 10.5V9.3L4.8 7.8a4.1 4.1 0 1 1 6.4 0L9.8 9.3v1.2H6.2Zm.3 2h3M8 5v2m-1-1h2"/></svg>';
+const restartIcon = '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a6.3 6.3 0 1 1 .6 5.7M4 4v4h4"/></svg>';
+// A tela nova começa no topo; redesenhar uma jogada não muda a rolagem.
+function renderScreen(focusHeading=false) {
+  render();
+  window.scrollTo({top:0,left:0,behavior:'instant'});
+  if(focusHeading) root.querySelector('h1')?.focus({preventScroll:true});
+}
 const go = k => {
+  restartDialog?.close('cancel');
   const game=gameFor(k.split(':')[0]);
   save.lastGroup[game.group]=game.id;
   save.active=k;
   clearPendingMove();
   message=null;
   randomOpen=false;
+  openPanel=null;
   const hash='#game-'+game.id;
-  if(location.hash!==hash) history[menu?'pushState':'replaceState'](null,'',hash);
+  if(location.hash!==hash) history[menu?'pushState':'replaceState']({dailyHub:menu?dailyHub:fromDailyHub},'',hash);
+  fromDailyHub=menu?dailyHub:fromDailyHub;
   menu=false;
 };
+function switchHub(next){
+  if(!menu||dailyHub===next||menuSettings?.open)return false;
+  const destination=next?'#daily':location.pathname+location.search;
+  history.pushState(null,'',destination);
+  routeFromLocation();
+  renderScreen(true);
+  root.querySelector('main')?.animate([{transform:`translateX(${next?10:-10}px)`,opacity:0.55},{transform:'none',opacity:1}],
+    {duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:160,easing:'ease-out'});
+  return true;
+}
+enableHubSwipe(root,()=>menu&&!menuSettings?.open, switchHub);
 function routeFromLocation(){
+  dailyHub=location.hash==='#daily';
+  fromDailyHub=history.state?.dailyHub===true;
   const selected=gameFor(gameFromHash(location.hash))?.id;
   // Endereços de jogos descontinuados voltam ao catálogo sem abrir um tabuleiro inválido.
-  if (!selected && location.hash) history.replaceState(null,'',location.pathname+location.search);
+  if (!selected && !dailyHub && location.hash) history.replaceState(null,'',location.pathname+location.search);
   menu=!selected;
   clearPendingMove();
   message=null;
   randomOpen=false;
+  openPanel=null;
   if(selected&&selected!==id()) save.active=campaignKey(selected,save.lastCampaign[selected]);
 }
 
 function goGame(otherId) { go(campaignKey(otherId,save.lastCampaign[otherId])); }
+// A confirmação protege a sessão atual, inclusive quando ainda não há jogadas.
+function askRestart() {
+  if(restartDialog?.open) return;
+  const key=save.active;
+  const dialog=document.createElement('dialog');
+  restartDialog=dialog;
+  dialog.className='restart-dialog';
+  dialog.setAttribute('aria-labelledby','restart-title');
+  dialog.setAttribute('aria-describedby','restart-description');
+  dialog.innerHTML=`<form method="dialog">
+    <h2 id="restart-title" tabindex="-1" autofocus>${restartIcon}${t('resetAsk')}</h2>
+    <p id="restart-description">${t('resetDetail')}</p>
+    <div class="restart-options">
+      <button type="submit" value="cancel">${t('resetCancel')}</button>
+      <button type="submit" value="restart">${t('restart')}</button>
+    </div>
+  </form>`;
+  document.body.append(dialog);
+  dialog.addEventListener('close',()=>{
+    dialog.remove();
+    if(restartDialog===dialog) restartDialog=null;
+    if(menu||save.active!==key) return;
+    if(dialog.returnValue==='restart'){
+      cancelGeneration();
+      clearPendingMove();
+      openPanel=null;
+      message=null;
+      save.sessions[key]={...newSession(level),campaignRevision:campaignRevision(key)};
+      render();
+    }
+    root.querySelector('[data-action="restart"]')?.focus({preventScroll:true});
+  },{once:true});
+  dialog.showModal();
+  // Começa pelo título; os botões só ganham contorno ao receber foco.
+  dialog.querySelector('#restart-title').focus({preventScroll:true});
+}
 function cancelGeneration(){
   generation?.worker?.terminate();
   generation=null;
@@ -101,9 +182,12 @@ function newRandom(difficulty,keyboard){
       go(k);
       level=result.level;
       loadedKey=k;
-    }else message=['review','cannotGenerate'];
+      renderScreen(keyboard);
+      return;
+    }
+    message=['review','cannotGenerate'];
     render();
-    if(keyboard)(root.querySelector(result?'h1':'[data-action="generate"]:not(:disabled),[data-action="again"]:not(:disabled)')??root.querySelector('h1'))?.focus();
+    if(keyboard)(root.querySelector('[data-action="generate"]:not(:disabled),[data-action="again"]:not(:disabled)')??root.querySelector('h1'))?.focus();
   }
   async function runLocally(){
     try{
@@ -120,15 +204,27 @@ function newRandom(difficulty,keyboard){
     worker.postMessage({id:game,difficulty,seed});
   }catch{ runLocally(); }
 }
-function applyMove(game,s,kind,value,mark){
+function applyMove(game,s,kind,value){
   const key=[save.active,kind,value,s.tool].join('/');
   const priorCycle=rejectedCycle?.key===key?rejectedCycle.value:undefined;
   const before=s.board;
-  const {reason,cycle}=playMove(game,level,s,kind,value,{assisted:save.assisted,priorCycle,mark});
+  const {reason,cycle}=playMove(game,level,s,kind,value,{assisted:save.assisted,priorCycle});
   // Uma jogada bloqueada também deu informação; desligar o modo não apaga esse auxílio.
   if(save.assisted&&(s.board!==before||reason)) s.assistanceUsed=true;
   rejectedCycle=cycle===undefined?null:{key,value:cycle,cell:value};
   if(reason) message=['review',reason];
+}
+const isDark = () => save.theme==='dark'||save.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches;
+function languageOptions(current) {
+  return ['English','Português (Brasil)','Español','Français'].map((name,i)=>
+    `<option value="${languages[i]}"${current===languages[i]?' selected':''}>${name}</option>`).join('');
+}
+function changeMenuPreference(key,value) {
+  if ((key==='lang' && !languages.includes(value)) ||
+      (key==='theme' && !['light','dark'].includes(value)) ||
+      (key==='compact' && typeof value!=='boolean')) return;
+  save[key]=value;
+  render();
 }
 function syncTheme(mode){
   document.documentElement.dataset.theme=mode;
@@ -139,31 +235,101 @@ function syncTheme(mode){
     if(meta.getAttribute('media')!==media) meta.setAttribute('media',media);
   }
 }
+const hintCooldown=5000;
+const hintDeadlines=new WeakMap();
+const hintRemaining=s=>Math.max(0,(hintDeadlines.get(s)??0)-performance.now());
+function startHintCooldown(s){
+  const deadline=performance.now()+hintCooldown;
+  hintDeadlines.set(s,deadline);
+  function unlock(){
+    if(hintDeadlines.get(s)!==deadline)return;
+    const remaining=hintRemaining(s);
+    if(remaining>0){setTimeout(unlock,remaining);return;}
+    // Atualiza só o botão para preservar o foco, a dica e o destaque no tabuleiro.
+    if(menu||save.sessions[save.active]!==s)return;
+    const button=root.querySelector('[data-action="hint"]');
+    button?.removeAttribute('aria-disabled');
+    button?.removeAttribute('style');
+  }
+  setTimeout(unlock,hintCooldown);
+}
+function renderHint(s){
+  const remaining=hintRemaining(s);
+  const attrs=remaining>0
+    ? `aria-disabled="true" style="--hint-duration:${hintCooldown}ms;--hint-elapsed:${remaining-hintCooldown}ms"`:'';
+  return action('hint',hintIcon+t('hint'),{attrs});
+}
+function closeGameOptions(){
+  openPanel=null;
+  render();
+  root.querySelector('[data-action="options"]')?.focus({preventScroll:true});
+}
+function showGameOptions(){
+  const dialog=root.querySelector('#game-options');
+  const button=root.querySelector('[data-action="options"]');
+  const anchor=button.getBoundingClientRect();
+  // Flutua sobre o tabuleiro como as configurações do catálogo, sem deslocar a partida.
+  const top=Math.max(12,Math.min(anchor.bottom+8,window.innerHeight-220));
+  dialog.style.setProperty('--options-top',top+'px');
+  dialog.style.setProperty('--options-right',Math.max(12,window.innerWidth-anchor.right)+'px');
+  dialog.addEventListener('cancel',event=>{
+    event.preventDefault();
+    closeGameOptions();
+  });
+  dialog.addEventListener('click',event=>{
+    if(event.target.closest('[data-game-options-close]')){closeGameOptions();return;}
+    if(event.target!==dialog)return;
+    const {left,right,top,bottom}=dialog.getBoundingClientRect();
+    if(event.clientX<left||event.clientX>right||event.clientY<top||event.clientY>bottom) closeGameOptions();
+  });
+  dialog.addEventListener('keydown',event=>{
+    if(event.key!=='Escape')return;
+    event.preventDefault();
+    closeGameOptions();
+  });
+  dialog.showModal();
+  dialog.querySelector('[data-game-options-close]').focus({preventScroll:true});
+}
 function render() {
   document.documentElement.lang = save.lang;
+  document.querySelector("#copyright-link").textContent=t("copyright");
   renderInstall();
   syncTheme(save.theme);
-  const picker = `<label class="picker"><span aria-hidden="true">${['EN','PT','ES','FR'][languages.indexOf(save.lang)]} ﹀</span><select aria-label="${t('language')}" id="language">${['English','Português (Brasil)','Español','Français'].map((x,i)=>`<option value="${languages[i]}"${save.lang === languages[i] ? ' selected' : ''}>${x}</option>`).join('')}</select></label>`;
-  const mast = `<header>${wordmark()}<div class="utilities">${picker}${action('theme',(save.theme==='dark'||(save.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))?'☀':'☾',{label:t('theme')})}</div></header>`;
+  const language=languages.indexOf(save.lang);
+  const picker = `<label class="picker"><span aria-hidden="true">${['EN','PT','ES','FR'][language]} ﹀</span><select aria-label="${t('language')}" id="language">${languageOptions(save.lang)}</select></label>`;
+  const gear=action('menu-settings',settingsIcon,{
+    label:t('menu-settings'),className:'menu-settings-toggle',attrs:`aria-haspopup="dialog" aria-expanded="${menuSettings?.open??false}"`,
+  });
+  const settings=`<div class="utilities">${picker}${menu?gear:''}${action('theme',themeIcon('sun')+themeIcon('moon'),{label:t('theme'),className:'theme-toggle'})}</div>`;
+  const mast=menu||wideGame.matches?`<header${menu?' class="menu-mast"':''}>${wordmark()}${settings}</header>`:'';
+
+
   if(menu){
     victoryFrame=null;
     liveStatus.textContent='';
     const stored=writeSave(storage,save);
-    root.innerHTML=mast+gameMenu({groups,filter:menuFilter,games,t,action,
-      completed:id=>Array.from({length:10},(_,i)=>save.completed[campaignKey(id,i+1)]).filter(Boolean).length})+
+    const daily=dailyPuzzle();
+    menuDaily={...daily,title:gameFor(daily.id).title,done:Boolean(save.completed[daily.key])};
+    const view=dailyHub?dailyPage({action,t,games:[...games].sort((a,b)=>numbers.get(a.id)-numbers.get(b.id)),completed:save.completed,date:new Date(daily.date+'T00:00:00Z'),lang:save.lang})
+      :gameMenu({groups,games,numbers,t,action,compact:save.compact,language,daily:menuDaily,
+        completed:id=>Array.from({length:10},(_,i)=>save.completed[campaignKey(id,i+1)]).filter(Boolean).length});
+    root.innerHTML=mast+hubNavigation(action,t,dailyHub)+view+
       (!stored?`<p role="status">${t('saveError')}</p>`:'');
     return;
   }
   const s = gameState(), game = gameFor(id()), done = won(id(),level,s);
   const [,value,seed] = save.active.split(':');
-  const random = seed !== undefined;
+  const round=dailyFromKey(save.active);
+  const daily=Boolean(round);
+  const today=dailyPuzzle(new Date(),game.id);
+  const random = seed !== undefined && !daily;
   // Comemore a transição real, não uma recarga ou a leitura de uma fase já concluída.
   const celebrate=done&&victoryFrame?.key===save.active&&!victoryFrame.done;
   victoryFrame={key:save.active,done};
   if(celebrate) recordCompletion(save,save.active,s.assistanceUsed===true);
   else if(done&&!save.completed[save.active]) save.completed[save.active]=true;
   const stored=writeSave(storage,save);
-  const levels = `<div class="phase-picker"><div class="levels" role="group" aria-label="${t('campaign')}">${Array.from({length:10},(_,idx)=>{
+  const levels = `<div class="phase-picker" id="campaign-choices" ${openPanel!=='levels'?'hidden':''}><div class="levels" role="group" aria-label="${t('campaign')}">${Array.from({length:10},(_,idx)=>{
     const n=idx+1, current=!random && Number(value)===n, completed=save.completed[campaignKey(id(),n)];
     const style=completed===true?'legacy':completed;
     const status=style?t('completion-'+style):'';
@@ -171,23 +337,63 @@ function render() {
       label:t('level')+' '+n+(status?' · '+status:''),
       attrs:`aria-pressed="${current}"${style?` data-completion="${style}" title="${status}"`:''}`,
     });
-  }).join('')}</div>${action('random',t('random'),{className:'random-toggle',attrs:`aria-expanded="${randomOpen}" aria-controls="random-setup"`})}</div>`;
+  }).join('')}</div></div>`;
   const randomForm = `<div id="random-setup" class="random" ${randomOpen?'':'hidden'}>${randomOpen?`<label for="difficulty">${t('difficulty')}</label><select id="difficulty">${difficulties.map(d=>`<option value="${d}" ${d===randomDifficulty?'selected':''}>${t(d)}</option>`).join('')}</select>${action('generate',t('generate'),{off:!!generation})}`:''}</div>`;
-  const intro = `<section class="intro"><div class="eyebrow">${game.id} / 29 · ${random ? `${t(value)} · ${t('seed')} ${seed}` : t('level')+' '+value}</div><h1 tabindex="-1">${game.title}</h1><p>${t('rule-'+id())}</p>${levels}${randomForm}<div class="modes">${action('tutorial',t('tutorial'),{attrs:'aria-haspopup="dialog"'})}${action('assist',t('assisted'),{attrs:`aria-pressed="${save.assisted}"`})}${random?action('campaign',t('campaign')):''}</div></section>`;
-  const [notice,detail] = (generation?['randomWorking','randomBandSearch']:message) ?? (done ? ['levelComplete','success'] : ['turn','guide-'+id()]);
-  const note = `<aside class="notice ${notice==='review'?'warning':''}"><b>${t(notice)}</b>${t(detail)}</aside>`;
-  const announcement=notice==='turn'?'':t(notice)+': '+t(detail);
+  const help=action('tutorial',bookIcon+`<span>${t('tutorial')}</span>`,{className:'notebook-control game-help',attrs:'aria-haspopup="dialog"'});
+  const settingsButton=action('options','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>',{
+    label:t('game-options'),className:'game-options-toggle',attrs:`aria-expanded="${openPanel==='options'}" aria-controls="game-options" aria-haspopup="dialog"`,
+  });
+  const phaseLabel=daily?(round.difficulty?t(round.difficulty):t('menu-daily')):random?`${t(value)} · ${t('seed')} ${seed}`:t('level')+' '+value;
+  const phaseButton=action('levels',`<span class="eyebrow">${phaseLabel}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>`,{
+    className:'phase-toggle',attrs:`aria-expanded="${openPanel==='levels'}" aria-controls="campaign-choices"`,
+  });
+  const assist=action('assist',assistIcon+`<span>${t('assisted')}</span>`,{className:'notebook-control',attrs:`aria-pressed="${save.assisted}"`});
+  const options=`<dialog id="game-options" class="game-options modes" aria-labelledby="game-options-title">
+    <header><h2 id="game-options-title">${t('game-options')}</h2>
+      <button type="button" data-game-options-close aria-label="${t('close')}" autofocus><span aria-hidden="true">×</span></button>
+    </header>
+    ${action('random',t('random'),{className:'random-toggle',attrs:`aria-expanded="${randomOpen}" aria-controls="random-setup"`})}
+    ${(random||daily)?action('campaign',t('campaign')):''}
+    ${assist}
+  </dialog>`;
+  const dailyComplete=Boolean(save.completed[today.key]);
+  const dailyLabel=t('menu-daily');
+  const dailyControl=action('daily-game',dailyLabel+(dailyComplete?' <span aria-hidden="true">✓</span>':''),{
+    className:'phase-daily',label:dailyComplete?dailyLabel+' · '+t('menu-daily-done'):dailyLabel,
+    attrs:`aria-pressed="${save.active===today.key}"`,
+  });
+  const intro=`<div class="intro">
+    <div class="play-heading">${action('menu','<span aria-hidden="true">‹</span> Menu',{className:'play-menu'})}<h1 tabindex="-1">${game.title}</h1><div class="play-heading-controls">${settingsButton}${gear}</div></div>
+    <div class="play-phase">${phaseButton}${levels}${dailyControl}</div>${randomForm}
+  </div>`;
+  const notice = (generation?['randomWorking','randomBandSearch']:message) ?? (done ? ['levelComplete','success'] : null);
+  const [kind,detail]=notice??[];
+  const guided=kind==='reasoning'?describeBoardHint(game.id,level,s,detail,t):null;
+  const detailText=guided?.text??t(detail);
+  const art=guided?.illustration;
+  const hintMarkup=art
+    ? `${art.before}<span class="hint-piece" role="img" aria-label="${art.label}"><span aria-hidden="true">${renderHintPiece(art.name,game.id)}</span></span>${art.after}`
+    : detailText;
+  const jumpToHint=!wideGame.matches&&guided?.cells?.length?action('peek-hint',t('hint-show-board'),{className:'hint-jump'}):'';
+  const note = notice?`<aside class="notice${kind==='review'?' warning':''}"${guided?' data-active-hint':''}><b>${kind==='reasoning'?hintIcon:''}${t(kind)}</b>${hintMarkup}${jumpToHint}</aside>`:'';
+  const announcement=notice?t(kind)+': '+detailText:'';
   // Mantenha a região viva fora da área re-renderizada para que sua alteração seja anunciável.
   if(liveStatus.textContent!==announcement) liveStatus.textContent=announcement;
   const check=`<svg class="victory-mark" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><path d="m8 14 4 4 8-8" pathLength="1"/></svg>`;
   const victory=done?`<section class="victory ${celebrate?'victory-fresh':''}" aria-labelledby="victory-heading">
     <h2 id="victory-heading">${check}${t('levelComplete')}</h2>
-    ${random?action('again',t('randomAgain'),{className:'primary',off:!!generation}):
+    ${daily?action('menu',t('menu-catalog'),{className:'primary'}):random?action('again',t('randomAgain'),{className:'primary',off:!!generation}):
       `<nav class="phase-nav" aria-label="${t('campaign')}">${action('back-level','<span aria-hidden="true">←</span> '+t('previousLevel'),{off:Number(value)<=1})}${action('advance',t('nextLevel')+' <span aria-hidden="true">→</span>',{off:Number(value)>=10,className:'primary'})}</nav>`}
   </section>`:'';
-  const controls = `<footer><div class="actions">${action('undo','↶ '+t('undo'),{off:!s.undo.length && s.selected===null})}${action('redo','↷ '+t('redo'),{off:!s.redo.length})}${action('restart',t('restart'))}</div>${done?'':action('hint',t('hint'),{className:'primary'})}</footer>`;
-  const back = `<nav class="game-return" aria-label="${t('menu')}">${action('menu','<span aria-hidden="true">←</span> '+t('backToMenu'),{className:'menu-back'})}</nav>`;
-  root.innerHTML = mast+back+`<main><div class="layout">${intro}<div class="field" role="group" aria-label="${game.title}">${renderBoard(id(),level,{...s,unassisted:!save.assisted,armedShape},t,done)}${victory}</div>${note}</div>${controls}${!stored?`<p role="status">${t('saveError')}</p>`:''}</main>`;
+  const controls=`<footer class="play-actions">${action('undo','↶ '+t('undo'),{off:!s.undo.length && s.selected===null})}${done?'':renderHint(s)}${action('restart',restartIcon,{label:t('restart'),className:'restart-control',attrs:`title="${t('restart')}" aria-haspopup="dialog"`})}</footer>`;
+  const paper=canPrintPhase(save.active)?action('print-phase',printPhaseLabel(language),{className:'print-phase-control'}):'';
+  const sidebar=`<div class="play-sidebar">${controls}${note}${wideGame.matches?'':help}${quickRules(game.id,save.lang,t)}${paper}</div>`;
+  root.innerHTML=mast+`<main class="play-layout layout${notice?' has-notice':''}">${intro}${wideGame.matches?`<div class="play-help-slot">${help}</div>`:''}<div class="field" role="group" aria-label="${game.title}">${renderBoard(id(),level,{...s,unassisted:!save.assisted},t,done)}${victory}</div>${sidebar}${!stored?`<p class="play-save-error" role="status">${t('saveError')}</p>`:''}</main>`;
+  root.insertAdjacentHTML('beforeend',options);
+  if(openPanel==='options')showGameOptions();
+  for(const cell of guided?.cells??[]) {
+    root.querySelector('.field [data-action="c'+cell+'"]')?.setAttribute('data-board-hint',detail.status==='next'?'next':'review');
+  }
   if(celebrate){
     const stamp=root.querySelector('.victory-fresh');
     const bounds=stamp.getBoundingClientRect();
@@ -196,34 +402,78 @@ function render() {
 }
 root.addEventListener('click',event=>{
   const pressed = event.target.closest('button[data-action]');
-  if (!pressed) return;
+  if (!pressed) {
+    if(openPanel==='levels'&&!event.target.closest('.play-phase')){openPanel=null;render();}
+    return;
+  }
   const a=pressed.dataset.action;
+  if(a==='print-phase'&&!menu){printPhase(save.active,level,languages.indexOf(save.lang)); return;}
+  if(a==='hint'&&(menu||hintRemaining(gameState())>0))return;
+  if(a==='peek-hint'&&!menu){
+    revealHintMark(root,event.detail===0);
+    return;
+  }
+  if(a==='menu-settings'){
+    menuSettings=openMenuSettings({
+      t,getOptions:languageOptions,getState:()=>save,isDark,onChange:changeMenuPreference,
+      opener:()=>root.querySelector('[data-action="menu-settings"]'),
+    });
+    pressed.setAttribute('aria-expanded','true');
+    menuSettings.addEventListener('close',()=>{
+      menuSettings=null;
+      root.querySelector('[data-action="menu-settings"]')?.setAttribute('aria-expanded','false');
+      if(menu)refreshDailyMenu();
+    },{once:true});
+    return;
+  }
   if(a==='theme'){
-    const dark=save.theme==='auto'?matchMedia('(prefers-color-scheme: dark)').matches:save.theme==='dark';
-    save.theme=dark?'light':'dark';
+    save.theme=isDark()?'light':'dark';
     render();
     if(event.detail===0) root.querySelector('[data-action="theme"]')?.focus();
     return;
   }
-  if(a==='menu'||a.startsWith('style-')||/^g\d+$/.test(a)){
+  if(menu&&(a==='view-menu'||a==='view-dailies')){switchHub(a==='view-dailies');return;}
+  if(menu&&dailyHub&&/^open-daily-\d{2}$/.test(a)){
+    const game=gameFor(a.slice(-2));
+    if(game){go(dailyPuzzle(new Date(),game.id).key);renderScreen(event.detail===0);}
+    return;
+  }
+  if(menu&&a==='open-daily'){
+    const key=menuDaily?.key;
+    if(key){go(key);renderScreen(event.detail===0);}
+    return;
+  }
+  if(a==='menu'||/^g\d+$/.test(a)){
     cancelGeneration();
     clearPendingMove();
     if(a==='menu'){
-      history.pushState(null,'',location.pathname+location.search);
+      const backToDailies=fromDailyHub&&Boolean(dailyFromKey(save.active));
+      history.pushState(null,'',backToDailies?'#daily':location.pathname+location.search);
       routeFromLocation();
-    } else if(a.startsWith('style-')) menuFilter=a.slice(6);
-    else if(a.slice(1)===id()) go(save.active);
+    } else if(a.slice(1)===id()&&!dailyFromKey(save.active)) go(save.active);
     else goGame(a.slice(1));
-    render();
-    if(event.detail===0) (a.startsWith('style-')?root.querySelector('[data-action="'+a+'"]'):root.querySelector('h1'))?.focus();
+    renderScreen(event.detail===0);
     return;
   }
+  if(a==='levels'||a==='options'){
+    openPanel=openPanel===a?null:a;
+    render();
+    if(openPanel!=='options')root.querySelector(`[data-action="${a}"]`)?.focus({preventScroll:true});
+    return;
+  }
+  if(a==='daily-game'){
+    const today=dailyPuzzle(new Date(),id());
+    if(save.active!==today.key){cancelGeneration();go(today.key);renderScreen(event.detail===0);}
+    return;
+  }
+  if(a==='restart'){askRestart();return;}
+  const panelBeforeAction=openPanel;
+  openPanel=null;
   const s=gameState(), game=id();
   if(generation&&!['theme','generate','again'].includes(a)){cancelGeneration();if(a==='tutorial')render();}
   if(a==='tutorial'){
-    const wasArmed=armedShape!==undefined;
     clearPendingMove();
-    if(wasArmed) render();
+    if(panelBeforeAction!==null) render();
     const {level:example,steps}=tutorials[game];
     const frames=makeTutorialFrames(game,example,steps);
     const captions=[t('tutorial-start'),...steps.map(({moves},i)=>{
@@ -233,59 +483,62 @@ root.addEventListener('click',event=>{
       return t('tutorial-'+motion)+(frames[i+1].complete?' '+t('tutorial-done'):'');
     })];
     openTutorial({id:game,title:gameFor(game).title,level:example,frames,captions,
-      notes:[t('rule-'+game),t('guide-'+game),technique[game][languages.indexOf(save.lang)]],t,opener:root.querySelector('[data-action="tutorial"]')});
+      content:{goal:t('rule-'+game), gesture:t('guide-'+game), detail:tutorialDetail[game][languages.indexOf(save.lang)],
+        strategy:technique[game][languages.indexOf(save.lang)]},t,opener:root.querySelector('[data-action="tutorial"]')});
     return;
   }
   message = null;
-  if(!/^(?:c\d+|rotate-[0-3]|tool-\w[\w-]*)$/.test(a)) clearPendingMove();
+  if(!/^(?:c\d+|rotate-[0-3])$/.test(a)) clearPendingMove();
+  const changesLevel=/^l\d+$/.test(a) || a==='advance' || a==='back-level';
+  const changesScreen=changesLevel || a==='campaign';
   if (a==='assist') save.assisted=!save.assisted;
-  else if (/^l\d+$/.test(a) || a==='advance' || a==='back-level') {
+  else if (changesLevel) {
     const n = /^l/.test(a) ? Number(a.slice(1)) : Number(save.active.split(':')[1])+(a==='advance'?1:-1);
     if(!Number.isInteger(n)||n<1||n>10)return;
     save.lastCampaign[game] = n;
     go(campaignKey(game,n));
-  } else if (a==='random') randomOpen = !randomOpen;
+  } else if (a==='random') { randomOpen = !randomOpen; openPanel=null; }
   else if (a==='campaign') goGame(game);
   else if (a==='generate' || a==='again') newRandom(a==='generate' ? randomDifficulty : save.active.split(':')[1],event.detail===0);
   else if (a==='undo') undo(s);
-  else if (a==='redo') {
-    const before=s.board;
-    const reason=redoMove(game,level,s,save.assisted);
-    if(save.assisted&&(s.board!==before||reason)) s.assistanceUsed=true;
-    if(reason) message=['review',reason];
+  else if (a==='hint'&&!won(game,level,s)) {
+    message = ['reasoning',boardHint(game,level,s)];
+    startHintCooldown(s);
   }
-  else if (a==='restart') {
-    if ((!s.undo.length && s.selected===null) || window.confirm(t('resetAsk'))) save.sessions[save.active]={...newSession(level),campaignRevision:campaignRevision(save.active)};
-  } else if (a==='hint') message = ['reasoning',hint(game,level,s)];
-  else if (game==='10' && a==='align-prints') s.aligned=!s.aligned;
-  else if (game==='10' && /^print-zoom-[0-3]$/.test(a)) { const j=Number(a.at(-1));s.printZoom=s.printZoom===j?null:j; }
   else if (game==='14' && /^rotate-[0-3]$/.test(a)) applyMove(game,s,'cell',Number(a.at(-1)));
   else if (game==='16' && /^fold-(full|left|right)$/.test(a)) s.zoom=a.slice(5);
-  else if (a==='tool-check') {
-    const report = checkInflow(level,s.board.links);
-    if (!report.valid) message=['review',report.reason];
-  } else if (a.startsWith('tool-')) {
-    const selected=a.slice(5);
-    rejectedCycle=null;
-    if (usesCellCycle(game)) {
-      const mark=shortcutMark(game,selected);
-      armedShape=armedShape===mark?undefined:mark;
-    } else { s.selected=null; s.tool=selected; }
-  } else if (/^c\d+$/.test(a)) {
-    const cell=Number(a.slice(1));
-    if(usesCellCycle(game)){
-      const mark=armedShape;
-      armedShape=undefined;
-      applyMove(game,s,mark===undefined?'cycle':'direct',cell,mark);
-    }else applyMove(game,s,'cell',cell);
+  else if (/^c\d+$/.test(a)) {
+    applyMove(game,s,usesCellCycle(game)?'cycle':'cell',Number(a.slice(1)));
   }
-  render();
+  if(changesScreen) renderScreen();
+  else render();
   if (event.detail===0) {
-    const destination=focusAfterAction(root,{action:a,menu});
-    (destination??root.querySelector('h1'))?.focus();
+    const destination=/^l\d+$/.test(a)?root.querySelector('[data-action="levels"]'):
+      changesScreen?root.querySelector('h1'):
+      a==='random'?root.querySelector(randomOpen?'#difficulty':'[data-action="options"]'):
+      panelBeforeAction==='options'?root.querySelector('[data-action="options"]'):
+      focusAfterAction(root,{action:a,menu});
+    (destination??root.querySelector('h1'))?.focus({preventScroll:changesScreen||a==='hint'});
+  }
+  if(a==='hint'&&!wideGame.matches){
+    // Só traga a explicação para a tela quando o jogador pedir uma dica.
+    const viewport=window.visualViewport;
+    const top=viewport?.offsetTop??0;
+    revealHintNotice(root,{top,bottom:top+(viewport?.height??window.innerHeight)});
   }
 });
-root.addEventListener('keydown',event=>boardKeydown(event,root));
+root.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&(openPanel||randomOpen)&&event.target.closest('.intro')){
+    const control=openPanel??'options';
+    openPanel=null;
+    randomOpen=false;
+    render();
+    root.querySelector(`[data-action="${control}"]`)?.focus();
+    return;
+  }
+  boardKeydown(event,root);
+});
+wideGame.addEventListener('change',()=>{if(!menu)render();});
 root.addEventListener('focusin',event=>{
   const action=event.target.dataset.action;
   if(rejectedCycle&&/^c\d+$/.test(action??'')&&Number(action.slice(1))!==rejectedCycle.cell) rejectedCycle=null;
@@ -293,9 +546,10 @@ root.addEventListener('focusin',event=>{
 root.addEventListener('change',e=>{
   if (e.target.id==='language' && languages.includes(e.target.value)) {
     save.lang=e.target.value;
+    if(randomOpen)openPanel=null;
     clearPendingMove();
     render();
-    root.querySelector('#language').focus({preventScroll:true});
+    root.querySelector(randomOpen&&!wideGame.matches?'#difficulty':'#language')?.focus({preventScroll:true});
   }
   if (e.target.id==='difficulty' && difficulties.includes(e.target.value)) {
     randomDifficulty=e.target.value;
@@ -303,12 +557,27 @@ root.addEventListener('change',e=>{
     if(generation){cancelGeneration();render();root.querySelector('#difficulty')?.focus();}
   }
 });
+// O histórico do navegador também deve abrir o destino no topo.
+history.scrollRestoration='manual';
 window.addEventListener('popstate',()=>{
+  restartDialog?.close('cancel');
+  menuSettings?.close();
   cancelGeneration();
   routeFromLocation();
-  render();
-  root.querySelector('h1')?.focus();
+  renderScreen(true);
 });
+function refreshDailyMenu(){
+  if(!menu||(!menuSettings?.open&&menuDaily?.key!==dailyPuzzle().key)) render();
+}
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden) refreshDailyMenu();
+});
+function scheduleDailyRefresh(){
+  const nextUtcDay=new Date();
+  nextUtcDay.setUTCHours(24,0,0,100);
+  setTimeout(()=>{refreshDailyMenu();scheduleDailyRefresh();},nextUtcDay.getTime()-Date.now());
+}
 routeFromLocation();
-render();
-if(menu)showOpening(root);
+renderScreen();
+if(menu&&!dailyHub)showOpening(root);
+scheduleDailyRefresh();

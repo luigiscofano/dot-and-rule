@@ -21,7 +21,7 @@ na geração de novas partidas.
 
 ## Figuras ampliadas e critérios de leitura
 
-Os 23 manuais e os seis volumes incorporam exemplos do renderizador web.
+Os 21 manuais ativos incorporam exemplos do renderizador web. Os seis volumes descrevem o catálogo ativo; os jogos retirados estão em um acervo separado.
 O ID de cada jogo vem da edição original e continua o mesmo; por isso a sequência tem lacunas.
 Cada manual mostra as etapas do tutorial, com contorno tracejado indicando
 o gesto e um estado final verificado pelo motor; compara os tabuleiros
@@ -67,10 +67,7 @@ redação, atualize as fontes, reexporte e confira links, exemplos e páginas.
 | 07 | [Underpass](07-underpass/README.md) | [PDF](07-underpass/manual.pdf) |
 | 08 | [Cascade](08-cascade/README.md) | [PDF](08-cascade/manual.pdf) |
 | 10 | [Misprint](10-misprint/README.md) | [PDF](10-misprint/manual.pdf) |
-| 11 | [Skip Turn](11-skip-turn/README.md) | [PDF](11-skip-turn/manual.pdf) |
-| 12 | [Pulse Ring](12-pulse-ring/README.md) | [PDF](12-pulse-ring/manual.pdf) |
 | 13 | [Seams](13-seams/README.md) | [PDF](13-seams/manual.pdf) |
-| 14 | [Quarter Turn](14-quarter-turn/README.md) | [PDF](14-quarter-turn/manual.pdf) |
 | 17 | [Margin](17-margin/README.md) | [PDF](17-margin/manual.pdf) |
 | 20 | [Dial](20-dial/README.md) | [PDF](20-dial/manual.pdf) |
 | 21 | [Wave](21-wave/README.md) | [PDF](21-wave/manual.pdf) |
@@ -82,6 +79,12 @@ redação, atualize as fontes, reexporte e confira links, exemplos e páginas.
 | 27 | [Sight Line](27-sight-line/README.md) | [PDF](27-sight-line/manual.pdf) |
 | 28 | [Tandem](28-tandem/README.md) | [PDF](28-tandem/manual.pdf) |
 | 29 | [Split Vote](29-split-vote/README.md) | [PDF](29-split-vote/manual.pdf) |
+
+| 30 | [Backbeat](30-backbeat/README.md) | [PDF](30-backbeat/manual.pdf) |
+
+## Jogos legados
+
+- [Acervo histórico](../legacy/README.md) · [PDF ilustrado](../legacy/dot-and-rule-jogos-legados.pdf)
 
 ## Volumes gerais
 

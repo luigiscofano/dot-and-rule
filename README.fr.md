@@ -1,8 +1,21 @@
+Warning: truncated output (original token count: 16329)
+Total output lines: 1212
+
 **[Jouer sur mobile](https://luigiscofano.github.io/dot-and-rule/)** · **[Jouer sur ordinateur](https://luigiscofano.github.io/dot-and-rule/)**
 
-[Carnet papier · 9 niveaux à imprimer](docs/caderno-de-papel/README.md)
+Si l’ancien menu s’affiche encore, [ouvrez l’édition actuelle](https://luigiscofano.github.io/dot-and-rule/jogar/) dans le même navigateur. Ne supprimez pas les données du site : elles contiennent votre progression.
+
+Le **Défi du jour** propose une grille distincte par jeu, chaque jour. Ouvrez-le depuis le jeu ou depuis le raccourci du menu. La difficulté est tirée parmi Facile, Moyen, Difficile et Très difficile, et la grille reste la même pour tout le monde jusqu’à minuit UTC. La progression est séparée de la campagne et les parties en cours restent enregistrées dans leur jeu.
 
 Jouez dans le navigateur, sans compte. Sur iPhone, ouvrez Safari ; pour installer, touchez Partager → Sur l’écran d’accueil.
+
+Sur ordinateur, le plateau est à gauche d’Annuler, d’Indice et des Règles rapides illustrées. Sur mobile, ces commandes et Comment jouer se trouvent sous le plateau. Ouvrez le sélecteur pour changer de niveau et ⋯ pour générer une grille, ou changer le mode assisté. La flèche circulaire à côté d’Annuler et d’Indice recommence la partie en cours.
+
+Dans Slantwise, Sight Line et Tandem, **Imprimer le niveau** ouvre une fiche en noir et blanc avec les indices et la solution sur une page séparée. Utilisez la boîte de dialogue d’impression du navigateur pour imprimer ou enregistrer un PDF.
+
+[Carnet papier expérimental · 9 niveaux à imprimer](docs/caderno-de-papel/README.md) (en portugais, hors du catalogue principal).
+
+Sur mobile, l’indice s’affiche à l’écran. Lorsqu’une position est signalée, **Voir sur le plateau** y mène.
 
 <p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>
 
@@ -10,11 +23,11 @@ Jouez dans le navigateur, sans compte. Sur iPhone, ouvrez Safari ; pour installe
 
 # Dot & Rule.
 
-Collection éditoriale de logique visuelle, de déduction et de reconnaissance de motifs. **Luigi Scofano de Araujo.**
+Collection éditoriale de jeux de logique sur papier, axés sur la déduction visuelle et la reconnaissance de motifs. **Luigi Scofano de Araujo.**
 
 [![Tandem · Captures réelles](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-La référence approuvée contient 145 plateaux. L’application relie 23 moteurs à dix plateaux de campagne par jeu et quatre niveaux avec graine (Facile, Moyen, Difficile et Très difficile ; [comment la difficulté est vérifiée](docs/engenharia/dificuldade-muito-dificil.md)). Un plateau jouable peut rester candidat pour la difficulté.
+La référence approuvée contient 145 plateaux. L’application relie 21 moteurs à dix plateaux de campagne par jeu et quatre niveaux avec graine (Facile, Moyen, Difficile et Très difficile ; [comment la difficulté est vérifiée](docs/engenharia/dificuldade-muito-dificil.md)). Un plateau jouable peut rester candidat pour la difficulté.
 
 Les nouvelles parties Très difficile sont comparées au niveau 10 de chaque jeu selon la taille du plateau et la complexité des indices ou des trajets.
 
@@ -33,20 +46,30 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 [http://127.0.0.1:8765/](http://127.0.0.1:8765/)
 
+Créé par Luigi Scofano de Araujo. Consultez la [mention des droits d’auteur](COPYRIGHT.md).
+
+**Page des défis du jour :** Ouvrez-la avec le bouton en haut ou balayez vers la gauche depuis le Menu sur mobile. Chaque jeu affiche une coche lorsque le défi du jour est résolu et sa propre série de jours consécutifs en UTC. Les séries restent sur cet appareil.
+
 <details>
 <summary>Interface, langues, installation et thèmes</summary>
 
 La progression reste dans le navigateur. Sur localhost ou HTTPS, utilisez l’installation si elle est disponible ; dans Safari sur iPhone, Partager → Sur l’écran d’accueil. Une première visite complète est requise avant le jeu hors ligne.
 
+L’icône de l’application reprend le & cursif d’origine et le point final en rouge sur un fond papier.
+
 L’anglais est la langue initiale ; le portugais brésilien, l’espagnol et le français sont disponibles. La marque et les noms des jeux ne changent pas. Les thèmes clair et sombre ont leurs palettes. Navigation et libellés ne dépendent ni de la langue ni de la couleur.
 
-L’application s’ouvre sur le menu, pas sur un plateau. Choisissez un style ou parcourez tous les jeux, puis sélectionnez un titre. Le bouton Menu revient au catalogue sans effacer la progression. L’ouverture respecte la préférence de réduction des animations. Le logo complet reste visible un instant avant de laisser place au menu.
+L’application s’ouvre sur le menu, pas sur un plateau. Sélectionnez un titre dans le catalogue, qui affiche tous les jeux regroupés par style. Le bouton Menu revient au catalogue sans effacer la progression. Ouvrir un jeu, changer de niveau ou revenir au catalogue ramène en haut de l’écran. L’ouverture respecte la préférence de réduction des animations. Le logo complet reste visible un instant avant de laisser place au menu. Dans chaque jeu, l’en-tête indique le niveau ou la difficulté et la graine du niveau aléatoire. Dans l’en-tête, la lune active le mode sombre et le soleil active le mode clair, avec des icônes monochromes. Aucun panneau de tour n’apparaît par défaut ; sélectionnez Aide pour afficher le panneau de raisonnement.
 
-Le mode libre est le mode par défaut. Activez Mode assisté dans le jeu pour bloquer un coup qui rend le plateau impossible à résoudre, sans révéler la solution. Si la vérification ne permet pas de conclure, le jeu le signale. Indice, Annuler et Rétablir restent des commandes distinctes.
+Le menu s’ouvre sur une grille compacte avec des cartes de papier et des emblèmes originaux en couleur. La roue dentée à côté du sélecteur permet de choisir une vue plus aérée et de régler la langue ou l’apparence. Le navigateur retient votre choix.
+
+Le mode libre est le mode par défaut. Activez Mode assisté dans le jeu pour bloquer un coup qui rend le plateau impossible à résoudre, sans révéler la solution. Si la vérification ne permet pas de conclure, le jeu le signale. Indice, Annuler et Recommencer restent des commandes distinctes. Recommencer demande une confirmation dans le jeu sans effacer les niveaux terminés. L’Indice analyse la grille actuelle : il propose le premier coup, montre un coup qui permet de continuer ou signale un coup incompatible à revoir. Il ne joue pas à votre place et ne montre pas la solution complète. L’indice affiche la même figure que sur la grille pour indiquer la pièce, avec un nom accessible. Le × est une annotation, pas une contrainte.
+
+Les commandes compactes Comment jouer et Mode assisté ont des pictogrammes, une hauteur visible de 32 px et une zone tactile de 44 px. Le message À vous de jouer reste dans un encadré distinct du plateau.
 
 [Mode hors ligne](docs/engenharia/pwa.md)
 
-Utilisez Retour au menu pour changer de jeu. Le niveau aléatoire se trouve à côté du sélecteur de campagne. Une animation discrète confirme la victoire et révèle les flèches du niveau précédent et suivant.
+Utilisez **Menu** pour revenir au catalogue. Le bouton **⋯**, sur la même ligne, ouvre les options du jeu, dont le niveau aléatoire, et assombrit l’arrière-plan. L’engrenage à côté permet de changer la langue, le thème et la vue du catalogue. Une animation discrète confirme la victoire et révèle les flèches du niveau précédent et suivant.
 
 Dans la campagne, un contour plein signale une victoire sans mode assisté, un contour pointillé son utilisation, et une simple coche une victoire ancienne dont le mode est inconnu. L’état de réussite figure sur le bouton du niveau, sans légende séparée dans le jeu.
 
@@ -402,495 +425,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 
 **Exemple avec la graine 2026**
 
-| # | Taille | cases vides | |
-|---|---|---:|---|
-| Facile | 4 rangées | 5 |  |
-| Moyen | 5 rangées | 9 |  |
-| Difficile | 7 rangées | 20 |  |
-
-[Manuel PDF](docs/edition/08-cascade/manual.pdf) · [README](docs/edition/08-cascade/README.md) · [Code](src/logic/deductions.mjs)
-
-</details>
-
-<details>
-<summary>10 · Misprint</summary>
-
-**Motifs. Identifiez une exception après rotation**
-
-**Règles et objectif:** Chaque tirage tourné a gagné ou perdu un point. Marquez l’erreur de chacun.
-
-**Symboles et indices:** Quatre impressions tournées ; les angles distinguent les copies ; un contour marque une erreur.
-
-**Commandes:** Touchez plusieurs fois : marque → × (note) → vide. Alignez les tirages ou agrandissez une copie. Touchez le point en trop ou la case vide. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
-
-**Première approche:** Alignez les quatre impressions avant de comparer les positions. Distinguez le motif commun d’une marque isolée d’une impression.
-
-**Erreur courante:** La position divergente peut être vide ; ne cherchez pas seulement parmi les points imprimés.
-
-**Stratégie avancée:** Alignez les impressions avant de juger un dessin presque symétrique. Une marque manquante est aussi une erreur : sélectionnez sa case vide sur cette copie, pas un point voisin.
-
-**Progression:** Davantage d’encre et de quasi-symétries compliquent la comparaison avant l’alignement.
-
-[![Diagramme indépendant d’entraînement: Misprint](docs/edition/10-misprint/practice.png)](docs/edition/10-misprint/practice.png)
-
-<a href="docs/galeria/jogos/10-desktop-light.webp"><img src="docs/galeria/jogos/10-desktop-light.webp" width="225" alt="Misprint · Captures réelles"></a>
-<a href="docs/galeria/jogos/10-mobile-dark.webp"><img src="docs/galeria/jogos/10-mobile-dark.webp" width="225" alt="Misprint · Captures réelles"></a>
-
-**Dix positions de campagne**
-
-| # | Taille | marques visibles | |
-|---|---|---:|---|
-| 01 | 2 × 2 | 8 | Référence |
-| 02 | 3 × 3 | 10 | Plateau avec graine |
-| 03 | 3 × 3 | 16 | Référence |
-| 04 | 3 × 3 | 20 | Plateau avec graine |
-| 05 | 4 × 4 | 28 | Référence |
-| 06 | 5 × 5 | 34 | Plateau avec graine |
-| 07 | 5 × 5 | 52 | Référence |
-| 08 | 6 × 6 | 54 | Plateau avec graine |
-| 09 | 6 × 6 | 72 | Référence |
-| 10 | 7 × 7 | 64 | Plateau avec graine |
-
-**Exemple avec la graine 2026**
-
-| # | Taille | marques visibles | |
-|---|---|---:|---|
-| Facile | 3 × 3 | 14 |  |
-| Moyen | 5 × 5 | 38 |  |
-| Difficile | 7 × 7 | 68 |  |
-
-[Manuel PDF](docs/edition/10-misprint/manual.pdf) · [README](docs/edition/10-misprint/README.md) · [Code](src/logic/rotation-prints.mjs)
-
-</details>
-
-<details>
-<summary>11 · Skip Turn</summary>
-
-**Lignes. Planifiez des pas alternés en gardant les deux étapes en vue.**
-
-**Règles et objectif:** Reliez le cercle vide au point plein en vous arrêtant sur les deux losanges. Alternez des pas d’une et de deux cases, en commençant par un. Tournez de 90° après chaque pas sans réutiliser de point.
-
-**Symboles et indices:** Cercle vide : départ ; point plein : arrivée ; losanges : arrêts obligatoires ; contour : bout du trajet.
-
-**Commandes:** Touchez la case d’arrivée du pas. Un pas de deux cases ne peut ni croiser le trajet précédent ni sauter un losange ou l’arrivée. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
-
-**Première approche:** Vérifiez la case intermédiaire à chaque pas de deux cases. Un pas long ne peut sauter ni un losange ni l’arrivée.
-
-**Erreur courante:** Traverser un losange en deux cases ne compte pas comme arrêt ; ce saut est interdit.
-
-**Stratégie avancée:** Raisonnez à rebours depuis chaque losange avec les deux longueurs et comparez les arrivées qui laissent de la place pour tourner.
-
-**Progression:** Les longs trajets rendent plus difficile la conciliation de l’ordre des losanges et de l’alternance des longueurs.
-
-[![Diagramme indépendant d’entraînement: Skip Turn](docs/edition/11-skip-turn/practice.png)](docs/edition/11-skip-turn/practice.png)
-
-<a href="docs/galeria/jogos/11-desktop-light.webp"><img src="docs/galeria/jogos/11-desktop-light.webp" width="225" alt="Skip Turn · Captures réelles"></a>
-<a href="docs/galeria/jogos/11-mobile-dark.webp"><img src="docs/galeria/jogos/11-mobile-dark.webp" width="225" alt="Skip Turn · Captures réelles"></a>
-
-**Dix positions de campagne**
-
-| # | Taille | pas du trajet | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 3 | Référence |
-| 02 | 4 × 4 | 5 | Plateau avec graine |
-| 03 | 5 × 5 | 8 | Référence |
-| 04 | 5 × 5 | 8 | Plateau avec graine |
-| 05 | 5 × 5 | 8 | Référence |
-| 06 | 6 × 6 | 12 | Plateau avec graine |
-| 07 | 7 × 7 | 15 | Référence |
-| 08 | 7 × 7 | 16 | Plateau avec graine |
-| 09 | 7 × 7 | 19 | Référence |
-| 10 | 8 × 8 | 23 | Plateau avec graine |
-
-**Exemple avec la graine 2026**
-
-| # | Taille | pas du trajet | |
-|---|---|---:|---|
-| Facile | 5 × 5 | 5 |  |
-| Moyen | 6 × 6 | 10 |  |
-| Difficile | 7 × 7 | 12 |  |
-
-[Manuel PDF](docs/edition/11-skip-turn/manual.pdf) · [README](docs/edition/11-skip-turn/README.md) · [Code](src/logic/trails.mjs)
-
-</details>
-
-<details>
-<summary>12 · Pulse Ring</summary>
-
-**Motifs. Déduisez les sources d’impulsions à partir des contraintes d’émission et de réception.**
-
-**Règles et objectif:** Activez quatre positions. Chacune envoie une impulsion aux deux suivantes dans le sens horaire et à l’opposée. Atteignez les cibles.
-
-**Symboles et indices:** Les positions allumées émettent ; les fractions indiquent les impulsions reçues sur la cible. Sans nombre, il n’y a pas de cible imprimée.
-
-**Commandes:** Touchez plusieurs fois : marque → × (note) → vide. Choisissez au plus quatre émetteurs. La fraction indique les impulsions reçues sur le total visé. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
-
-**Première approche:** Une cible à zéro exclut tout interrupteur qui lui enverrait une impulsion. Comptez les impulsions reçues, pas les interrupteurs voisins.
-
-**Erreur courante:** Une cible ne compte pas tous les émetteurs proches : seules les deux positions précédentes et l’opposée peuvent lui envoyer une impulsion.
-
-**Stratégie avancée:** Croisez deux cibles partageant un émetteur et comptez combien des quatre activations restent à placer.
-
-**Progression:** La difficulté dépend des cibles visibles et des sources communes, non de la taille de l’anneau.
-
-[![Diagramme indépendant d’entraînement: Pulse Ring](docs/edition/12-pulse-ring/practice.png)](docs/edition/12-pulse-ring/practice.png)
-
-<a href="docs/galeria/jogos/12-desktop-light.webp"><img src="docs/galeria/jogos/12-desktop-light.webp" width="225" alt="Pulse Ring · Captures réelles"></a>
-<a href="docs/galeria/jogos/12-mobile-dark.webp"><img src="docs/galeria/jogos/12-mobile-dark.webp" width="225" alt="Pulse Ring · Captures réelles"></a>
-
-**Dix positions de campagne**
-
-| # | Taille | cibles cachées | |
-|---|---|---:|---|
-| 01 | 12 positions | 0 | Référence |
-| 02 | 12 positions | 1 | Plateau avec graine |
-| 03 | 12 positions | 3 | Référence |
-| 04 | 12 positions | 4 | Plateau avec graine |
-| 05 | 12 positions | 5 | Référence |
-| 06 | 12 positions | 5 | Plateau avec graine |
-| 07 | 12 positions | 6 | Référence |
-| 08 | 12 positions | 6 | Plateau avec graine |
-| 09 | 12 positions | 7 | Référence |
-| 10 | 12 positions | 8 | Plateau avec graine |
-
-**Exemple avec la graine 2026**
-
-| # | Taille | cibles cachées | |
-|---|---|---:|---|
-| Facile | 12 positions | 2 |  |
-| Moyen | 12 positions | 5 |  |
-| Difficile | 12 positions | 6 |  |
-
-[Manuel PDF](docs/edition/12-pulse-ring/manual.pdf) · [README](docs/edition/12-pulse-ring/README.md) · [Code](src/logic/rings.mjs)
-
-</details>
-
-<details>
-<summary>13 · Seams</summary>
-
-**Lignes. Associez les voisins en conciliant des comptages locaux superposés.**
-
-**Règles et objectif:** Reliez chaque point à un voisin par un côté. Chaque indice compte les paires entières dans les quatre cases voisines.
-
-**Symboles et indices:** Les points sont des extrémités ; un trait forme une paire ; chaque nombre au croisement concerne les quatre cases autour.
-
-**Commandes:** Touchez deux voisins par un côté pour les relier. Touchez le premier à nouveau pour annuler. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
-
-**Première approche:** L’indice compte les paires entières dans ses quatre cases, pas les extrémités seules. Vérifiez que votre paire ne bloque pas une autre jointure nécessaire.
-
-**Erreur courante:** Une paire ne compte que si ses deux extrémités sont dans les quatre cases, pas si une seule y figure.
-
-**Stratégie avancée:** Une paire interne commune à deux fenêtres consomme une unité dans les deux indices et occupe ses deux extrémités.
-
-**Progression:** Avec plus d’extrémités et de fenêtres superposées, des paires localement possibles se disputent les voisins.
-
-[![Diagramme indépendant d’entraînement: Seams](docs/edition/13-seams/practice.png)](docs/edition/13-seams/practice.png)
-
-<a href="docs/galeria/jogos/13-desktop-light.webp"><img src="docs/galeria/jogos/13-desktop-light.webp" width="225" alt="Seams · Captures réelles"></a>
-<a href="docs/galeria/jogos/13-mobile-dark.webp"><img src="docs/galeria/jogos/13-mobile-dark.webp" width="225" alt="Seams · Captures réelles"></a>
-
-**Dix positions de campagne**
-
-| # | Taille | indices d’intersection | |
-|---|---|---:|---|
-| 01 | 3 × 2 | 1 | Référence |
-| 02 | 6 × 2 | 3 | Plateau avec graine |
-| 03 | 4 × 3 | 3 | Référence |
-| 04 | 4 × 4 | 5 | Plateau avec graine |
-| 05 | 4 × 4 | 4 | Référence |
-| 06 | 6 × 4 | 8 | Plateau avec graine |
-| 07 | 5 × 6 | 6 | Référence |
-| 08 | 6 × 6 | 15 | Plateau avec graine |
-| 09 | 6 × 6 | 8 | Référence |
-| 10 | 6 × 6 | 10 | Plateau avec graine |
-
-**Exemple avec la graine 2026**
-
-| # | Taille | indices d’intersection | |
-|---|---|---:|---|
-| Facile | 4 × 4 | 6 |  |
-| Moyen | 6 × 4 | 7 |  |
-| Difficile | 8 × 6 | 14 |  |
-
-[Manuel PDF](docs/edition/13-seams/manual.pdf) · [README](docs/edition/13-seams/README.md) · [Code](src/logic/covers.mjs)
-
-</details>
-
-<details>
-<summary>14 · Quarter Turn</summary>
-
-**Motifs. Transformez quatre pièces et conciliez les contraintes de toute la mosaïque.**
-
-**Règles et objectif:** Tournez les pièces. Utilisez chaque angle une fois et respectez les totaux des lignes et colonnes entières.
-
-**Symboles et indices:** Les points tournent avec la pièce, les boutons indiquent l’angle et les totaux soulignés correspondent déjà.
-
-**Commandes:** Touchez une pièce ou son angle pour la tourner de 90° vers la droite. Un total atteint est souligné. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
-
-**Première approche:** Suivez les marques quand la tuile tourne. Un demi-tour vaut deux quarts de tour ; tourner n’est pas réfléchir.
-
-**Erreur courante:** Ne comptez pas la pièce isolément : une ligne ou colonne annotée traverse deux pièces.
-
-**Stratégie avancée:** Si deux angles conviennent à un total, croisez un autre indice ou réservez l’angle imposé par une autre pièce.
-
-**Progression:** Des totaux moins nombreux et de plus grandes pièces obligent à croiser les totaux et l’utilisation unique de chaque angle.
-
-[![Diagramme indépendant d’entraînement: Quarter Turn](docs/edition/14-quarter-turn/practice.png)](docs/edition/14-quarter-turn/practice.png)
-
-<a href="docs/galeria/jogos/14-desktop-light.webp"><img src="docs/galeria/jogos/14-desktop-light.webp" width="225" alt="Quarter Turn · Captures réelles"></a>
-<a href="docs/galeria/jogos/14-mobile-dark.webp"><img src="docs/galeria/jogos/14-mobile-dark.webp" width="225" alt="Quarter Turn · Captures réelles"></a>
-
-**Dix positions de campagne**
-
-| # | Taille | totaux cachés | |
-|---|---|---:|---|
-| 01 | 2 × 2 | 0 | Référence |
-| 02 | 3 × 3 | 2 | Plateau avec graine |
-| 03 | 3 × 3 | 4 | Référence |
-| 04 | 3 × 3 | 6 | Plateau avec graine |
-| 05 | 3 × 3 | 7 | Référence |
-| 06 | 4 × 4 | 4 | Plateau avec graine |
-| 07 | 4 × 4 | 12 | Référence |
-| 08 | 5 × 5 | 9 | Plateau avec graine |
-| 09 | 5 × 5 | 17 | Référence |
-| 10 | 5 × 5 | 17 | Plateau avec graine |
-
-**Exemple avec la graine 2026**
-
-| # | Taille | totaux cachés | |
-|---|---|---:|---|
-| Facile | 3 × 3 | 3 |  |
-| Moyen | 4 × 4 | 9 |  |
-| Difficile | 5 × 5 | 14 |  |
-
-[Manuel PDF](docs/edition/14-quarter-turn/manual.pdf) · [README](docs/edition/14-quarter-turn/README.md) · [Code](src/logic/rotation-prints.mjs)
-
-</details>
-
-<details>
-<summary>17 · Margin</summary>
-
-**Position. Partagez un total entre deux intervalles perpendiculaires sans répéter les points sur une ligne ou colonne.**
-
-**Règles et objectif:** Placez un point par ligne et par colonne sans couvrir les indices. Un indice additionne les cases strictement entre lui et le point de sa ligne, puis entre lui et le point de sa colonne.
-
-**Symboles et indices:** Les cases numérotées sont des indices et ne reçoivent pas de point ; les cases vides sont jouables.
-
-**Commandes:** Touchez plusieurs fois : marque → × (note) → vide. Un indice ne peut pas porter de point, mais les autres indices peuvent compter comme cases intermédiaires. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
-
-**Première approche:** Repérez la zone de chaque indice avant de compter. Un zéro peut exclure plusieurs cases à la fois.
-
-**Erreur courante:** Excluez les extrémités de l’intervalle, pas les autres indices qui se trouvent entre elles.
-
-**Stratégie avancée:** Envisagez les décompositions d’un petit indice positif et comparez-les aux lignes et colonnes occupées.
-
-**Progression:** Sur de grandes grilles, les totaux admettent plus de décompositions et se croisent via la règle du point unique.
-
-[![Diagramme indépendant d’entraînement: Margin](docs/edition/17-margin/practice.png)](docs/edition/17-margin/practice.png)
-
-<a href="docs/galeria/jogos/17-desktop-light.webp"><img src="docs/galeria/jogos/17-desktop-light.webp" width="225" alt="Margin · Captures réelles"></a>
-<a href="docs/galeria/jogos/17-mobile-dark.webp"><img src="docs/galeria/jogos/17-mobile-dark.webp" width="225" alt="Margin · Captures réelles"></a>
-
-**Dix positions de campagne**
-
-| # | Taille | indices chiffrés | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 2 | Référence |
-| 02 | 4 × 4 | 5 | Plateau avec graine |
-| 03 | 4 × 4 | 2 | Référence |
-| 04 | 5 × 5 | 6 | Plateau avec graine |
-| 05 | 5 × 5 | 3 | Référence |
-| 06 | 6 × 6 | 6 | Plateau avec graine |
-| 07 | 6 × 6 | 3 | Référence |
-| 08 | 7 × 7 | 10 | Plateau avec graine |
-| 09 | 7 × 7 | 5 | Référence |
-| 10 | 8 × 8 | 12 | Plateau avec graine |
-
-**Exemple avec la graine 2026**
-
-| # | Taille | indices chiffrés | |
-|---|---|---:|---|
-| Facile | 4 × 4 | 7 |  |
-| Moyen | 5 × 5 | 9 |  |
-| Difficile | 7 × 7 | 13 |  |
-
-[Manuel PDF](docs/edition/17-margin/manual.pdf) · [README](docs/edition/17-margin/README.md) · [Code](src/logic/placement.mjs)
-
-</details>
-
-<details>
-<summary>20 · Dial</summary>
-
-**Motifs. Combinez des paires arithmétiques et la géométrie des segments sans croisement.**
-
-**Règles et objectif:** Reliez les nombres par paires pour obtenir les sommes de la liste sans croiser de lignes.
-
-**Symboles et indices:** Les nombres du cercle sont des extrémités, les traits sont des paires et la liste séparée donne les sommes à atteindre.
-
-**Commandes:** Touchez deux positions pour les relier. Touchez à nouveau la première pour annuler. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
-
-**Première approche:** Soustrayez la valeur d’une extrémité de la cible pour trouver l’autre. Vérifiez si la corde en croiserait une autre.
-
-**Erreur courante:** Une somme correcte ne suffit pas si le segment croise un lien ou laisse des groupes impairs d’extrémités libres.
-
-**Stratégie avancée:** Pour chaque segment candidat, comptez les extrémités libres sur les deux arcs : les deux comptes doivent être pairs avant de vérifier les sommes.
-
-**Progression:** Avec davantage d’extrémités, plus de sommes partagent un nombre ou créent des segments concurrents dans un même arc.
-
-[![Diagramme indépendant d’entraînement: Dial](docs/edition/20-dial/practice.png)](docs/edition/20-dial/practice.png)
-
-<a href="docs/galeria/jogos/20-desktop-light.webp"><img src="docs/galeria/jogos/20-desktop-light.webp" width="225" alt="Dial · Captures réelles"></a>
-<a href="docs/galeria/jogos/20-mobile-dark.webp"><img src="docs/galeria/jogos/20-mobile-dark.webp" width="225" alt="Dial · Captures réelles"></a>
-
-**Dix positions de campagne**
-
-| # | Taille | paires atteignant un total | |
-|---|---|---:|---|
-| 01 | 4 positions | 2 | Référence |
-| 02 | 6 positions | 5 | Plateau avec graine |
-| 03 | 6 positions | 7 | Référence |
-| 04 | 6 positions | 7 | Plateau avec graine |
-| 05 | 8 positions | 12 | Référence |
-| 06 | 10 positions | 13 | Plateau avec graine |
-| 07 | 10 positions | 21 | Référence |
-| 08 | 12 positions | 26 | Plateau avec graine |
-| 09 | 12 positions | 29 | Référence |
-| 10 | 12 positions | 27 | Plateau avec graine |
-
-**Exemple avec la graine 2026**
-
-| # | Taille | paires atteignant un total | |
-|---|---|---:|---|
-| Facile | 6 positions | 4 |  |
-| Moyen | 8 positions | 8 |  |
-| Difficile | 12 positions | 21 |  |
-
-[Manuel PDF](docs/edition/20-dial/manual.pdf) · [README](docs/edition/20-dial/README.md) · [Code](src/logic/rings.mjs)
-
-</details>
-
-<details>
-<summary>21 · Wave</summary>
-
-**Motifs. Croisez les changements d’orientation sur deux axes.**
-
-**Règles et objectif:** Remplissez avec des traits verticaux ou horizontaux. Chaque indice du bord compte les changements entre voisins dans sa ligne ou sa colonne.
-
-**Symboles et indices:** Traits verticaux et horizontaux ; les nombres au bord comptent les changements de leur ligne ou colonne.
-
-**Commandes:** Actionnez la même case pour alterner : vertical, horizontal, puis vide. Choisissez d’abord un symbole seulement pour le placer directement dans la prochaine case. Comptez les changements, pas les traits. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
-
-**Première approche:** Comptez les changements entre traits consécutifs, pas les traits d’un seul sens. Un zéro impose une ligne uniforme.
-
-**Erreur courante:** Deux traits horizontaux voisins n’ajoutent aucun changement ; un horizontal à côté d’un vertical en ajoute un.
-
-**Stratégie avancée:** Servez-vous de la parité aux extrémités : si l’indice est pair, les premier et dernier traits ont la même orientation ; s’il est impair, ils diffèrent. Croisez ce constat avec un indice perpendiculaire. Dans une suite de traits identiques, seules les limites de cette suite apportent des changements.
-
-**Progression:** Passez des lignes uniformes aux croisements dont les totaux admettent plusieurs suites. Repérez le début et la fin des suites, pas seulement le nombre de cases remplies.
-
-[![Diagramme indépendant d’entraînement: Wave](docs/edition/21-wave/practice.png)](docs/edition/21-wave/practice.png)
-
-<a href="docs/galeria/jogos/21-desktop-light.webp"><img src="docs/galeria/jogos/21-desktop-light.webp" width="225" alt="Wave · Captures réelles"></a>
-<a href="docs/galeria/jogos/21-mobile-dark.webp"><img src="docs/galeria/jogos/21-mobile-dark.webp" width="225" alt="Wave · Captures réelles"></a>
-
-**Dix positions de campagne**
-
-| # | Taille | cases vides | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 5 | Référence |
-| 02 | 4 × 4 | 8 | Plateau avec graine |
-| 03 | 4 × 4 | 11 | Référence |
-| 04 | 5 × 5 | 14 | Plateau avec graine |
-| 05 | 5 × 5 | 18 | Référence |
-| 06 | 5 × 5 | 21 | Plateau avec graine |
-| 07 | 6 × 6 | 27 | Référence |
-| 08 | 7 × 7 | 32 | Plateau avec graine |
-| 09 | 7 × 7 | 37 | Référence |
-| 10 | 8 × 8 | 44 | Plateau avec graine |
-
-**Exemple avec la graine 2026**
-
-| # | Taille | cases vides | |
-|---|---|---:|---|
-| Facile | 3 × 3 | 4 |  |
-| Moyen | 5 × 5 | 12 |  |
-| Difficile | 7 × 7 | 23 |  |
-
-[Manuel PDF](docs/edition/21-wave/manual.pdf) · [README](docs/edition/21-wave/README.md) · [Code](src/logic/pattern-grids.mjs)
-
-</details>
-
-<details>
-<summary>22 · Perforate</summary>
-
-**Lignes. Recouvrez un espace sans laisser de trous.**
-
-**Règles et objectif:** Utilisez un point plein et un cercle vide comme coins opposés. Couvrez la grille de rectangles sans chevauchement ni marque supplémentaire.
-
-**Symboles et indices:** Point plein et cercle vide forment des coins opposés ; les rectangles ombrés indiquent les cases occupées.
-
-**Commandes:** Touchez les marques opposées dans n’importe quel ordre. Un rectangle peut faire une seule case de large ou de haut. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
-
-**Première approche:** Lisez chaque paire proposée comme partie d’un rectangle. Vérifiez l’espace qu’il réserve avant de choisir une autre paire.
-
-**Erreur courante:** Une bande large d’une seule case est un rectangle valable. Couvrir les marques ne suffit pas : chaque case doit être couverte exactement une fois.
-
-**Stratégie avancée:** Examinez les coins du plateau et les bandes étroites encore libres avant le centre. Relevez les paires de coins opposés dont les rectangles atteignent chacune de ces zones sans enfermer une autre marque. Si un seul rectangle atteint une case, vérifiez les espaces qu’il laisserait avant de valider.
-
-**Progression:** Commencez par les coins à associer sans ambiguïté ; plus tard, les rectangles se disputent les bandes étroites et les conséquences apparaissent dans l’espace restant.
-
-[![Diagramme indépendant d’entraînement: Perforate](docs/edition/22-perforate/practice.png)](docs/edition/22-perforate/practice.png)
-
-<a href="docs/galeria/jogos/22-desktop-light.webp"><img src="docs/galeria/jogos/22-desktop-light.webp" width="225" alt="Perforate · Captures réelles"></a>
-<a href="docs/galeria/jogos/22-mobile-dark.webp"><img src="docs/galeria/jogos/22-mobile-dark.webp" width="225" alt="Perforate · Captures réelles"></a>
-
-**Dix positions de campagne**
-
-| # | Taille | rectangles | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 3 | Référence |
-| 02 | 4 × 4 | 5 | Plateau avec graine |
-| 03 | 4 × 4 | 5 | Référence |
-| 04 | 5 × 5 | 5 | Plateau avec graine |
-| 05 | 5 × 5 | 6 | Référence |
-| 06 | 6 × 6 | 8 | Plateau avec graine |
-| 07 | 6 × 6 | 8 | Référence |
-| 08 | 7 × 7 | 10 | Plateau avec graine |
-| 09 | 7 × 7 | 11 | Référence |
-| 10 | 8 × 8 | 14 | Plateau avec graine |
-
-**Exemple avec la graine 2026**
-
-| # | Taille | rectangles | |
-|---|---|---:|---|
-| Facile | 4 × 4 | 6 |  |
-| Moyen | 6 × 6 | 8 |  |
-| Difficile | 8 × 8 | 10 |  |
-
-[Manuel PDF](docs/edition/22-perforate/manual.pdf) · [README](docs/edition/22-perforate/README.md) · [Code](src/logic/covers.mjs)
-
-</details>
-
-<details>
-<summary>23 · Stride</summary>
-
-**Lignes. Suivez une suite ordonnée en anticipant les issues.**
-
-**Règles et objectif:** Partez du cercle vide. Visitez chaque point une fois en suivant les distances indiquées. Avancez en ligne ou en colonne sans sauter de point.
-
-**Symboles et indices:** Le cercle vide est le départ ; les points pleins sont les arrêts ; la liste imprimée fixe l’ordre des distances.
-
-**Commandes:** Touchez le prochain point et comptez les écarts entre centres de cases. Les points déjà visités bloquent aussi le passage. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
-
-**Première approche:** Comptez les intervalles de centre à centre, dans l’ordre. Un point déjà visité bloque encore le saut.
-
-**Erreur courante:** Comptez la distance entre centres, pas les cases vides intermédiaires. Les points déjà visités bloquent encore un segment.
-
-**Stratégie avancée:** Comparez deux distances successives avant de choisir entre plusieurs arrivées autorisées. Examinez aussi les dernières distances à rebours : un point avec peu de voisins accessibles devra parfois être visité tôt ou gardé pour la fin. Il est interdit de franchir un point intermédiaire, même déjà visité.
-
-**Progression:** Les parcours courts enseignent la distance et le passage libre. Les listes plus longues répètent des distances et rendent plusieurs arrivées plausibles jusqu’à l’examen des pas suivants.
-
-[![Diagramme indépendant d’entraînement: Stride](docs/edition/23-stride/practice.png)](docs/edition/23-stride/practice.png)
+| # | Taille…4329 tokens truncated…tion/23-stride/practice.png)](docs/edition/23-stride/practice.png)
 
 <a href="docs/galeria/jogos/23-desktop-light.webp"><img src="docs/galeria/jogos/23-desktop-light.webp" width="225" alt="Stride · Captures réelles"></a>
 <a href="docs/galeria/jogos/23-mobile-dark.webp"><img src="docs/galeria/jogos/23-mobile-dark.webp" width="225" alt="Stride · Captures réelles"></a>
@@ -929,7 +464,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 
 **Règles et objectif:** Reliez chaque point plein à un cercle vide. Chaque lien doit avoir un losange en son milieu exact. Utilisez chaque losange une fois. Les liens peuvent se croiser.
 
-**Symboles et indices:** Points pleins et cercles vides sont les extrémités ; les losanges sont les milieux obligatoires, pas des étapes.
+**Symboles et indices:** Points pleins et cercles vides sont les extrémités ; les losanges sont les milieux obligatoires, pas des étapes. Si un milieu partage une case avec une extrémité, un losange plus grand entoure le point ou le cercle sans le masquer. Un contour pointillé indique un milieu déjà utilisé.
 
 **Commandes:** Sélectionnez une extrémité, puis une autre du type opposé. Le lien peut avoir n’importe quelle inclinaison. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
@@ -982,7 +517,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 
 **Symboles et indices:** Les deux inclinaisons sont les choix de la case ; les nombres aux sommets comptent les extrémités qui les touchent.
 
-**Commandes:** Actionnez la même case pour alterner : descendante, montante, puis vide. Choisissez d’abord un symbole seulement pour le placer directement dans la prochaine case. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+**Commandes:** Actionnez la même case pour alterner : descendante, montante, puis vide. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 **Première approche:** Un sommet à zéro exclut toute diagonale qui le toucherait. Vérifiez les deux extrémités de chaque nouveau trait.
 
@@ -1228,6 +763,75 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 
 </details>
 
+<details>
+<summary>Jeux historiques</summary>
+
+Retirés du catalogue jouable ; règles, stratégies et conception des niveaux sont conservées.
+
+[PDF illustré des jeux historiques](docs/legacy/dot-and-rule-jogos-legados.pdf) · [Índice](docs/legacy/README.md)
+
+- [Beacon Run](docs/legacy/05-beacon-run/README.md)
+- [Offset](docs/legacy/09-offset/README.md)
+- [Skip Turn](docs/legacy/11-skip-turn/README.md)
+- [Pulse Ring](docs/legacy/12-pulse-ring/README.md)
+- [Quarter Turn](docs/legacy/14-quarter-turn/README.md)
+- [Overprint](docs/legacy/15-overprint/README.md)
+- [Fold](docs/legacy/16-fold/README.md)
+- [Reverse](docs/legacy/18-reverse/README.md)
+- [Core](docs/legacy/19-core/README.md)
+
+</details>
+
+
+<details>
+<summary>30 · Backbeat</summary>
+
+**Motifs. Croisez les écarts réguliers dans les lignes avec les totaux exacts des colonnes.**
+
+**Règles et objectif:** Placez exactement trois points régulièrement espacés par ligne. Chaque colonne doit respecter le total inscrit au-dessus. Marquez les autres cases d’une ×.
+
+**Symboles et indices:** Un point marque un temps ; une croix confirme le vide ; le blanc reste indécis. Les indices ne changent pas.
+
+**Commandes:** Touchez pour alterner : point → × (vide) → indécise. Les cases fixes ne changent pas. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande. Le compteur à droite de chaque ligne indique le nombre de points placés sur trois, points fixes compris.
+
+**Première approche:** Listez les triplets régulièrement espacés d’une ligne et comparez leurs colonnes.
+
+**Erreur courante:** Trois points ne suffisent pas si les écarts diffèrent, même avec des totaux justes.
+
+**Stratégie avancée:** Comparez la capacité de deux ou trois colonnes avant de choisir l’écart dans la ligne.
+
+**Progression:** Les plateaux de Pulso vont des totaux simples à la capacité combinée de plusieurs colonnes.
+
+[![Diagramme indépendant d’entraînement: Backbeat](docs/edition/30-backbeat/practice.png)](docs/edition/30-backbeat/practice.png)
+
+
+**Dix positions de campagne**
+
+| # | Taille | cases à remplir | |
+|---|---|---:|---|
+| 01 | 7 × 4 | 24 | Plateau avec graine |
+| 02 | 6 × 5 | 25 | Plateau avec graine |
+| 03 | 8 × 5 | 34 | Plateau avec graine |
+| 04 | 8 × 6 | 42 | Plateau avec graine |
+| 05 | 9 × 6 | 47 | Plateau avec graine |
+| 06 | 7 × 4 | 24 | Plateau avec graine |
+| 07 | 8 × 5 | 33 | Plateau avec graine |
+| 08 | 9 × 6 | 47 | Plateau avec graine |
+| 09 | 9 × 6 | 47 | Plateau avec graine |
+| 10 | 9 × 6 | 47 | Plateau avec graine |
+
+**Exemple avec la graine 2026**
+
+| # | Taille | cases à remplir | |
+|---|---|---:|---|
+| Facile | 5 × 3 | 8 |  |
+| Moyen | 6 × 4 | 16 |  |
+| Difficile | 8 × 5 | 32 |  |
+
+[Manuel PDF](docs/edition/30-backbeat/manual.pdf) · [README](docs/edition/30-backbeat/README.md) · [Code](src/logic/backbeat.mjs)
+
+</details>
+
 <a id="books"></a>
 ## Livres
 
@@ -1258,9 +862,11 @@ Dans `src/app` figurent le rendu, les libellés accessibles et la progression ; 
 - [Mode hors ligne](docs/engenharia/pwa.md)
 - [Révision de difficulté](docs/engenharia/dificuldade.md)
 - [Tutoriels](docs/engenharia/tutoriais.md)
-- [Indices](docs/engenharia/dicas.md)
+- [Indices](docs/engenharia/dicas.md) — Après chaque indice, le bouton redevient disponible dans la même partie au bout de 5 secondes ; la couche grise recule de droite à gauche. L’indice explique le coup et privilégie les déductions vérifiables sur la grille actuelle.
 - [Paquet original](docs/referencia/Dot-and-Rule-Prompt.md)
 - [Tests](tests/README.md)
+
+**Comment jouer** ouvre un guide détaillé par jeu, avec des explications pas à pas et des illustrations statiques.
 
 ```sh
 node docs/referencia/testes/campanha.cjs

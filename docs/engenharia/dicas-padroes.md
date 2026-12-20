@@ -1,6 +1,8 @@
 # Dicas por estado: reflexão, impressão, números, traços e inversões
 
-> Parte das análises abaixo registra a edição anterior; consulte a [matriz atual de 23 jogos](matriz.csv) para o catálogo vigente.
+> Registro histórico das pistas pedagógicas. O botão Dica da edição atual usa a [orientação contextual](README.md#dicas-contextuais).
+
+> Parte das análises abaixo registra a edição anterior; consulte a [matriz atual de 21 jogos](matriz.csv) para o catálogo vigente.
 
 [Engenharia](README.md) · [Aplicação](../../src/app/README.md)
 

@@ -1,4 +1,9 @@
 import assert from 'node:assert/strict';
+import {revealPlayControl,selectPlayLanguage,togglePlayTheme} from './play-controls.mjs';
+import {campaignRevision,chooseCell,gameFor,games,getLevel,newSession} from '../src/app/session.mjs';
+import {checkQuickRulesFit} from './quick-rules-browser.mjs';
+import {dailyPuzzle} from '../src/app/daily-menu.mjs';
+import {completeBoard} from '../src/logic/completion.mjs';
 import { chromium, firefox, webkit } from 'playwright';
 
 const browserName=process.env.DAR_BROWSER??'chromium';
@@ -85,8 +90,526 @@ async function checkOpening(page) {
   await page.close();
 }
 
+async function checkButtonMotion(){
+  const normal=await browser.newContext({serviceWorkers:'block',reducedMotion:'no-preference'});
+  const touch=await browser.newContext({serviceWorkers:'block',hasTouch:true,reducedMotion:'reduce',
+    viewport:{width:390,height:844}});
+  try{
+    const desktop=await normal.newPage();
+    await desktop.goto(appUrl);
+    const desktopTheme=desktop.locator('[data-action="theme"]');
+    await desktopTheme.press('Tab'); // Também dispensa a abertura antes de testar o hover.
+    await desktopTheme.hover();
+    const shadow=()=>desktopTheme.evaluate(el=>getComputedStyle(el).boxShadow);
+    // Alguns navegadores sem janela não anunciam um mouse nas media queries.
+    if(await desktop.evaluate(()=>matchMedia('(hover:hover) and (pointer:fine)').matches)){
+      await desktop.waitForFunction(()=>getComputedStyle(document.querySelector('[data-action="theme"]')).boxShadow!=='none');
+      assert.notEqual(await shadow(),'none');
+    } else assert.equal(await shadow(),'none');
+
+    const mobile=await touch.newPage();
+    await mobile.goto(appUrl);
+    const theme=mobile.locator('[data-action="theme"]');
+    await theme.press('Tab');
+    await mobile.clock.install();
+    const gesture={pointerType:'touch',pointerId:1,isPrimary:true,clientX:5,clientY:5};
+    const held=()=>theme.evaluate(el=>el.classList.contains('button-held'));
+    await theme.dispatchEvent('pointerdown',gesture);
+    await mobile.clock.runFor(100);
+    await theme.dispatchEvent('pointerup',gesture);
+    await mobile.clock.runFor(400);
+    assert.equal(await held(),false,'Toque rápido sem realce persistente');
+
+    await theme.dispatchEvent('pointerdown',gesture);
+    await mobile.clock.runFor(400);
+    assert.equal(await held(),true);
+    assert.equal(await theme.evaluate(el=>getComputedStyle(el).transitionDuration),'0s');
+    await theme.dispatchEvent('pointermove',{...gesture,clientX:30});
+    assert.equal(await held(),false,'Arrastar cancela o realce');
+
+    await theme.dispatchEvent('pointerdown',gesture);
+    await mobile.clock.runFor(400);
+    await theme.dispatchEvent('pointercancel',gesture);
+    assert.equal(await held(),false);
+  }finally{
+    await normal.close();
+    await touch.close();
+  }
+}
+
+
+async function checkDailyPage(){
+  const now=new Date('2027-01-04T12:00:00Z');
+  const today=dailyPuzzle(now,'28');
+  for(const width of [320,1440]){
+    const touch=width===320;
+    const context=await browser.newContext({viewport:{width,height:844},hasTouch:touch,
+      isMobile:touch&&browserName!=='firefox',reducedMotion:'reduce',serviceWorkers:'block'});
+    const page=await context.newPage();
+    try{
+      await page.clock.setFixedTime(now);
+      const completed={[today.key]:'unassisted','28:daily-v2:2027-01-03':true,'28:daily-v2:2027-01-02':'assisted'};
+      const sessions=Object.fromEntries(Object.keys(completed).map(key=>[key,{
+        ...newSession(getLevel(key)),campaignRevision:campaignRevision(key),
+      }]));
+      await page.addInitScript(initial=>{
+        const storageKey='dot-and-rule.save.v1';
+        if(!localStorage.getItem(storageKey)) localStorage.setItem(storageKey,JSON.stringify(initial));
+      },{version:1,completed,sessions});
+      await page.goto(appUrl);
+      await page.locator('.home-menu').waitFor();
+      if(touch){
+        await page.locator('.home-menu').evaluate(el=>{
+          const begin=new Event('touchstart',{bubbles:true,cancelable:true});
+          Object.defineProperty(begin,'touches',{value:[{clientX:260,clientY:330}]});
+          const end=new Event('touchend',{bubbles:true,cancelable:true});
+          Object.defineProperties(end,{touches:{value:[]},changedTouches:{value:[{clientX:90,clientY:335}]}});
+          el.dispatchEvent(begin);
+          el.dispatchEvent(end);
+        });
+      }else await page.locator('[data-action="view-dailies"]').press('Enter');
+      await page.locator('#daily-page').waitFor();
+      assert.equal(new URL(page.url()).hash,'#daily');
+      assert.equal(await page.locator('.daily-entry').count(),games.length);
+      assert.equal(await page.locator('.daily-medal').count(),1);
+      assert.match(await page.locator('[data-action="open-daily-28"]').textContent(),/3-day streak/);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+      await page.locator('[data-action="open-daily-30"]').click();
+      await page.getByRole('heading',{name:'Backbeat',exact:true}).waitFor();
+      const active=await page.evaluate(()=>JSON.parse(localStorage.getItem('dot-and-rule.save.v1')).active);
+      assert.equal(active,dailyPuzzle(now,'30').key);
+      await page.locator('.play-menu').click();
+      await page.locator('#daily-page').waitFor();
+      await page.reload();
+      await page.locator('#daily-page').waitFor();
+      assert.equal(await page.locator('.daily-medal').count(),1);
+      await page.locator('[data-action="view-menu"]').click();
+      await page.locator('.home-menu').waitFor();
+    }finally{await context.close();}
+  }
+}
+
+async function checkDailyMenu(){
+  const instant=new Date('2027-01-01T12:00:00Z');
+  const daily=dailyPuzzle(instant);
+  const seed='28:easy:17';
+  const seededLevel=getLevel(seed);
+  const session={...newSession(seededLevel),campaignRevision:campaignRevision(seed)};
+  for(let cell=0;cell<seededLevel.w*(seededLevel.h??seededLevel.w)&&!session.undo.length;cell++){
+    chooseCell('28',seededLevel,session,cell,{free:true});
+  }
+  assert.ok(session.undo.length);
+  for(const width of [320,1440]){
+    const context=await browser.newContext({viewport:{width,height:800},
+      hasTouch:width===320,isMobile:width===320&&browserName!=='firefox',
+      reducedMotion:'reduce',serviceWorkers:'block'});
+    const page=await context.newPage();
+    const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('dot-and-rule.save.v1')));
+    const control=name=>page.locator(`[data-action="${name}"]`);
+    const activate=name=>width===320?control(name).tap():control(name).click();
+    try {
+      await page.clock.setFixedTime(instant);
+      await page.goto(appUrl);
+      await page.locator('.catalog-feature-main').waitFor();
+      assert.match(await page.locator('.catalog-feature-main').textContent(),/Daily Puzzle/);
+      assert.equal(await control('resume-puzzle').count(),0);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+      await activate('open-daily');
+      await page.getByRole('heading',{name:gameFor(daily.id).title,exact:true}).waitFor();
+      assert.equal((await saved()).active,daily.key);
+      assert.equal(await control('daily-game').getAttribute('aria-pressed'),'true');
+      await activate('menu');
+      for (const gameId of ['06','25','30']){
+        await activate('g'+gameId);
+        const round=dailyPuzzle(instant,gameId);
+        assert.notEqual((await saved()).active,round.key);
+        await activate('daily-game');
+        assert.equal((await saved()).active,round.key);
+        const board=(await saved()).sessions[round.key].board;
+        await page.reload();
+        assert.equal((await saved()).active,round.key);
+        assert.deepEqual((await saved()).sessions[round.key].board,board);
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+        await activate('menu');
+      }
+      await page.evaluate(({seed,session})=>localStorage.setItem('dot-and-rule.save.v1',
+        JSON.stringify({version:1,active:seed,sessions:{[seed]:session}})),{seed,session});
+      await page.reload();
+      await control('open-daily').waitFor();
+      assert.equal(await control('resume-puzzle').count(),0);
+      assert.equal(await control('open-daily').count(),1);
+      await activate('g28');
+      assert.equal((await saved()).active,seed);
+      assert.deepEqual((await saved()).sessions[seed].board,session.board);
+    } finally {await context.close();}
+  }
+}
+
+async function checkMenuPresentation(){
+  for(const [width,height,columns] of [[320,640,2],[390,844,2],[1440,900,4]]){
+    const context=await browser.newContext({viewport:{width,height},hasTouch:width<500,
+      isMobile:width<500&&browserName!=='firefox',reducedMotion:'reduce',serviceWorkers:'block',colorScheme:'light'});
+    const page=await context.newPage();
+    const gear=page.locator('[data-action="menu-settings"]');
+    const dialog=page.locator('#menu-settings');
+    const compact=page.locator('#menu-compact');
+    const mainLang=page.locator('#language');
+    const panelLang=page.locator('#menu-language');
+    try {
+      await page.goto(appUrl);
+      const catalog=page.locator('.catalog--compact');
+      await catalog.waitFor();
+      const cards=page.locator('.catalog button');
+      const total=await cards.count();
+      assert.ok(total>=20);
+      assert.equal(await catalog.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),columns);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+      const expectedEmblems={
+        position:['rgb(165, 47, 27)',paper.light],
+        lines:['rgb(52, 107, 172)',paper.light],
+        patterns:['rgb(235, 189, 67)','rgb(48, 36, 8)'],
+      };
+      const checkEmblems=async()=>{
+        for(const [category,colors] of Object.entries(expectedEmblems)){
+          const emblem=catalog.locator(`[data-category="${category}"] .guide-emblem`).first();
+          assert.deepEqual(await emblem.evaluate(el=>{
+            const style=getComputedStyle(el);
+            return [style.backgroundColor,style.color];
+          }),colors,category);
+        }
+      };
+      await checkEmblems();
+      assert.equal(await cards.locator('svg[aria-hidden="true"]').count(),total);
+      assert.equal(await cards.locator('img').count(),0);
+      assert.equal(await cards.first().evaluate(el=>getComputedStyle(el).backgroundColor),paper.light);
+      for(const badge of await cards.locator('.guide-emblem').all()){
+        assert.equal(await badge.evaluate(el=>el.getBoundingClientRect().width),42);
+      }
+      assert.equal(await page.locator('.catalog-tagline, .style-filter, [data-action^="style-"]').count(),0);
+      assert.equal(await page.locator('.guide-shelf').count(),3);
+      assert.equal(await cards.count(),total);
+      await gear.click();
+      assert.equal(await dialog.evaluate(el=>el.matches(':modal')),true);
+      const shade=await dialog.evaluate(el=>getComputedStyle(el,'::backdrop').backgroundColor);
+      assert.match(shade,/^rgba\(21, 20, 16, 0\.62\d+\)$/,'Mesmo tom dos outros diálogos');
+      assert.equal(await gear.getAttribute('aria-expanded'),'true');
+      await compact.uncheck();
+      assert.equal(await page.locator('.catalog--compact').count(),0);
+      assert.equal(await page.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width<=760?1:3);
+      assert.equal(await cards.locator('svg[aria-hidden="true"]').count(),total);
+      assert.equal(await gear.getAttribute('aria-expanded'),'true');
+      await panelLang.selectOption('pt-BR');
+      assert.equal(await mainLang.inputValue(),'pt-BR');
+      assert.equal(await dialog.locator('h2').textContent(),'Configurações');
+      await dialog.getByRole('button',{name:'Modo escuro'}).click();
+      assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+      await compact.check();
+      assert.equal(await catalog.count(),1);
+      await checkEmblems();
+      await page.keyboard.press('Escape');
+      await dialog.waitFor({state:'detached'});
+      assert.equal(await gear.evaluate(el=>el===document.activeElement),true);
+      assert.equal(await gear.getAttribute('aria-expanded'),'false');
+      await mainLang.selectOption('fr');
+      await page.locator('[data-action="theme"]').click();
+      await gear.click();
+      assert.equal(await panelLang.inputValue(),'fr');
+      assert.equal(await dialog.getByRole('button',{name:'Mode clair'}).getAttribute('aria-pressed'),'true');
+      await compact.uncheck();
+      await page.mouse.click(3,height-3);
+      await dialog.waitFor({state:'detached'});
+      await page.reload();
+      assert.equal(await page.locator('.catalog--compact').count(),0);
+      await gear.click();
+      assert.equal(await compact.isChecked(),false);
+      await compact.check();
+      await page.keyboard.press('Escape');
+      await dialog.waitFor({state:'detached'});
+      await page.reload();
+      assert.equal(await catalog.count(),1);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+      await cards.first().click();
+      await page.locator('.play-layout').waitFor();
+      assert.equal(await gear.count(),1,'As configurações também ficam acessíveis dentro de um jogo');
+      assert.equal(await dialog.count(),0);
+    } finally { await context.close(); }
+  }
+}
+
+async function checkGameOptions(){
+  for(const width of [320,390,1440]){
+    const touch=width<500;
+    const context=await browser.newContext({viewport:{width,height:844},hasTouch:touch,
+      isMobile:touch&&browserName!=='firefox',reducedMotion:'reduce',serviceWorkers:'block'});
+    const page=await context.newPage();
+    try{
+      await page.goto(appUrl.replace(/\/?$/,'/')+'#game-10');
+      const menu=page.locator('.play-heading [data-action="menu"]');
+      const options=page.locator('.play-heading [data-action="options"]');
+      const dialog=page.locator('#game-options');
+      const gear=page.locator('.play-heading [data-action="menu-settings"]');
+      const center=box=>box.y+box.height/2;
+      const bounds=await options.boundingBox();
+      assert.ok(Math.abs(center(await menu.boundingBox())-center(bounds))<=1,'Menu e ⋯ na mesma linha');
+      assert.ok(bounds.width>=44 && bounds.height>=44);
+      const gearBounds=await gear.boundingBox();
+      assert.ok(Math.abs(center(gearBounds)-center(bounds))<=1 && gearBounds.x>bounds.x);
+      const board=page.locator('.field');
+      const before=await board.boundingBox();
+      const session=()=>page.evaluate(()=>{
+        const save=JSON.parse(localStorage.getItem('dot-and-rule.save.v1'));
+        return save.sessions[save.active].board;
+      });
+      const initial=await session();
+      const open=()=>touch?options.tap():options.press('Enter');
+      await open();
+      assert.equal(await options.getAttribute('aria-expanded'),'true');
+      assert.equal(await dialog.locator('select,[data-action="theme"]').count(),0);
+      const shade=await dialog.evaluate(el=>getComputedStyle(el,'::backdrop').backgroundColor);
+      assert.match(shade,/^rgba\(21, 20, 16, 0\.62\d+\)$/,'Mesmo tom dos outros diálogos');
+      assert.deepEqual(await board.boundingBox(),before,'Abrir as opções não desloca o tabuleiro');
+      await page.keyboard.press('Escape');
+      await dialog.waitFor({state:'hidden'});
+      assert.equal(await options.evaluate(el=>document.activeElement===el),true);
+      // Um toque fora fecha o diálogo sem também jogar na célula abaixo dele.
+      await open();
+      const pos=await board.locator('.cell').last().boundingBox();
+      const pointer=touch?page.touchscreen:page.mouse;
+      await (touch?pointer.tap(pos.x+pos.width/2,pos.y+pos.height/2):pointer.click(pos.x+pos.width/2,pos.y+pos.height/2));
+      await dialog.waitFor({state:'hidden'});
+      assert.deepEqual(await session(),initial);
+      const levels=page.locator('[data-action="levels"]');
+      await levels.click();
+      assert.equal(await dialog.count(),1);
+      assert.equal(await dialog.isVisible(),false,'O seletor de fases não abre o fundo escurecido');
+      await (touch?gear.tap():gear.click());
+      const preferences=page.locator('#menu-settings[open]');
+      const compact=preferences.locator('#menu-compact');
+      await compact.click();
+      const want=await compact.isChecked();
+      await preferences.locator('#menu-language').selectOption('pt-BR');
+      await preferences.locator('[data-settings-theme="dark"]').click();
+      assert.equal(await page.locator('html').getAttribute('lang'),'pt-BR');
+      assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+      await preferences.locator('[data-settings-close]').click();
+      // O evento nativo de fechamento é assíncrono, inclusive depois de tirar o atributo open.
+      await page.locator('#menu-settings').waitFor({state:'detached'});
+      await gear.evaluate(el=>{if(el!==document.activeElement)throw Error('A engrenagem deve recuperar o foco');});
+      await menu.click();
+      assert.equal(await page.locator('.catalog--compact').count(),want?1:0);
+      if(!touch){
+        await page.locator('[data-action="g30"]').click();
+        const geometry=await page.locator('.play-layout').evaluate(layout=>{
+          const field=layout.querySelector('.field');
+          const sidebar=layout.querySelector('.play-sidebar');
+          const board=field.querySelector('.backbeat').getBoundingClientRect();
+          return {right:board.right,left:sidebar.getBoundingClientRect().left,
+            parent:sidebar.parentElement.className,grid:getComputedStyle(layout).gridTemplateAreas,
+            sidebarGrid:getComputedStyle(sidebar).gridArea};
+        });
+        assert.equal(geometry.parent,'play-layout layout','O painel lateral é filho direto da grade');
+        assert.ok(geometry.right<=geometry.left,JSON.stringify(geometry));
+      }
+    }finally{await context.close();}
+  }
+}
+
+async function checkScreenScroll(){
+  for(const [width,height,input] of [[390,480,'touch'],[1440,540,'mouse'],[1440,540,'keyboard']]){
+    const context=await browser.newContext({viewport:{width,height},hasTouch:input==='touch',
+      isMobile:input==='touch'&&browserName!=='firefox',reducedMotion:'reduce',serviceWorkers:'block'});
+    const page=await context.newPage();
+    const activate=button=>input==='touch'?button.tap():input==='keyboard'?button.press('Enter'):button.click();
+    const atTop=async context=>{
+      // Aguarda também a restauração de rolagem do próprio histórico.
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+      assert.equal(await page.evaluate(()=>window.scrollY),0,context);
+      const title=await page.locator('h1').boundingBox();
+      assert.ok(title&&title.y>=0&&title.y+title.height<=height,context+' · título visível');
+    };
+    try{
+      await page.goto(appUrl);
+      const cards=await page.locator('.catalog button').evaluateAll(buttons=>buttons.map(button=>button.dataset.action));
+      assert.equal(cards.length,21);
+      await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+      assert.ok(await page.evaluate(()=>window.scrollY)>0,'Catálogo precisa ter rolagem no teste');
+      for(const action of cards.toReversed()){
+        await activate(page.locator('[data-action="'+action+'"]'));
+        await atTop(input+' · abertura '+action);
+        if(input==='keyboard') assert.equal(await page.evaluate(()=>document.activeElement.tagName),'H1');
+        await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+        // Aciona Menu sem o Playwright rolar o botão para a tela antes do clique.
+        await page.locator('[data-action="menu"]').evaluate(button=>button.click());
+        await atTop(input+' · retorno ao catálogo');
+      }
+      await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+      await page.goBack();
+      await page.locator('.play-layout').waitFor();
+      await atTop(input+' · histórico abre o jogo');
+      await page.goForward();
+      await page.locator('.catalog').waitFor();
+      await atTop(input+' · histórico volta ao catálogo');
+    }finally{await context.close();}
+  }
+}
+
+async function checkContextualHints(){
+  for(const [width,height,touch] of [[390,844,true],[1440,900,false]]){
+    const context=await browser.newContext({viewport:{width,height},hasTouch:touch,
+      isMobile:touch&&browserName!=='firefox',reducedMotion:'reduce',serviceWorkers:'block'});
+    const page=await context.newPage();
+    const act=button=>touch?button.tap():button.click();
+    const press=action=>revealPlayControl(page,action).then(act);
+    const next=page.locator('[data-board-hint="next"]');
+    const wrong=page.locator('[data-board-hint="review"]');
+    const notice=page.locator('.notice');
+    const save=()=>page.evaluate(()=>localStorage.getItem('dot-and-rule.save.v1'));
+    try{
+      await page.goto(appUrl.replace(/\/?$/,'/')+'#game-01');
+      await page.locator('.field').waitFor();
+      const initial=await save();
+      await press('hint');
+      assert.match(await notice.textContent(),/First move:.*row.*col/i);
+      assert.equal(await next.count(),1);
+      if(width<920){
+        const overlapsViewport=el=>{
+          const {top,bottom}=el.getBoundingClientRect();
+          return top>=0&&bottom<=window.innerHeight+1;
+        };
+        assert.ok(await notice.evaluate(overlapsViewport),'Pedir dica torna a explicação visível');
+        await act(notice.getByRole('button',{name:'Show on board'}));
+        assert.ok(await next.evaluate(overlapsViewport),'O atalho mostra a casa realçada');
+      }
+      const art=notice.locator('.hint-piece');
+      assert.match(await art.getAttribute('aria-label'),/dot/i);
+      assert.equal(await art.locator('.symbol.dot').count(),1);
+      assert.ok(await art.evaluate(el=>el.getBoundingClientRect().width>0));
+      const first=await next.getAttribute('data-action');
+      assert.deepEqual(JSON.parse(await save()).sessions,JSON.parse(initial??'{}').sessions??{});
+      await act(next);
+      assert.equal(await notice.count(),0);
+      await press('hint');
+      assert.match(await notice.textContent(),/Continue from here:/);
+      assert.notEqual(await next.getAttribute('data-action'),first);
+      const l=getLevel('01:1'),proof=completeBoard('01',l,newSession(l).board);
+      const bad=Array.from({length:l.w**2},(_,i)=>i).find(i=>!l.g.includes(i)&&!proof.solution.dots.includes(i));
+      await act(page.locator('.field [data-action="c'+bad+'"]'));
+      await press('hint');
+      assert.match(await notice.textContent(),/impossible to finish/);
+      assert.equal(await wrong.getAttribute('data-action'),'c'+bad);
+      await press('undo');
+      await press('hint');
+      assert.match(await notice.textContent(),/Continue from here:/);
+      assert.equal(await wrong.count(),0);
+    }finally{await context.close();}
+  }
+}
+
+async function checkHintCooldown(){
+  for(const [reducedMotion,colorScheme] of [['no-preference','light'],['no-preference','dark'],['reduce','light']]){
+    const context=await browser.newContext({
+      reducedMotion, colorScheme, viewport:reducedMotion==='reduce'?{width:390,height:844}:{width:1440,height:900},
+      serviceWorkers:'block',
+    });
+    const page=await context.newPage();
+    const hint=page.locator('[data-action="hint"]');
+    const notice=page.locator('.notice');
+    try{
+      await page.goto(appUrl.replace(/\/?$/,'/')+'#game-01');
+      await hint.waitFor();
+      await page.clock.install({time:new Date('2026-01-01')});
+      await page.clock.pauseAt(new Date('2026-01-02'));
+      const click=button=>button.evaluate(element=>element.click());
+      const ready=await hint.evaluate(button=>getComputedStyle(button).backgroundColor);
+      await hint.press('Enter');
+      assert.equal(await hint.getAttribute('aria-disabled'),'true');
+      const overlay=await hint.evaluate(button=>{
+        const style=getComputedStyle(button,'::after');
+        return {name:style.animationName,duration:style.animationDuration,origin:style.transformOrigin,
+          fill:style.backgroundColor,inset:[style.top,style.right,style.bottom,style.left],opacity:getComputedStyle(button).opacity,
+          buttonFill:getComputedStyle(button).backgroundColor,transform:style.transform};
+      });
+      assert.equal(overlay.fill,'rgba(128, 128, 128, 0.24)');
+      assert.deepEqual(overlay.inset,['0px','0px','0px','0px']);
+      assert.equal(overlay.opacity,'1','texto e lâmpada mantêm o contraste');
+      assert.equal(overlay.buttonFill,ready);
+      assert.equal(overlay.name,reducedMotion==='reduce'?'none':'hint-cooldown');
+      if(reducedMotion==='reduce'){
+        assert.equal(overlay.transform,'none');
+      }else{
+        assert.equal(overlay.duration,'5s');
+        assert.match(overlay.origin,/^0px /,'a borda esquerda fica parada');
+        const half=await hint.evaluate(button=>{
+          const animation=button.getAnimations({subtree:true}).find(a=>a.animationName==='hint-cooldown');
+          animation.pause();animation.currentTime=2500;
+          return new DOMMatrix(getComputedStyle(button,'::after').transform).a;
+        });
+        assert.ok(Math.abs(half-.5)<.002,'aos 2,5 s, a máscara tem metade da largura');
+      }
+      assert.equal(await hint.evaluate(button=>button===document.activeElement),true);
+      assert.match(await notice.textContent(),/First move:/);
+      assert.equal(await page.locator('[data-board-hint="next"]').count(),1);
+      await page.clock.runFor(2500);
+      await click(page.locator('[data-board-hint="next"]'));
+      assert.equal(await notice.count(),0);
+      assert.equal(await hint.getAttribute('aria-disabled'),'true','redesenhar não libera nova dica');
+      await click(hint);
+      assert.equal(await notice.count(),0,'o bloqueio também vale para ativação por código');
+      await page.clock.runFor(2499);
+      assert.equal(await hint.getAttribute('aria-disabled'),'true');
+      await page.clock.runFor(1);
+      assert.equal(await hint.getAttribute('aria-disabled'),null);
+      assert.equal(await hint.evaluate(button=>getComputedStyle(button,'::after').content),'none');
+      await click(hint);
+      assert.match(await notice.textContent(),/Continue from here:/);
+      assert.equal(await hint.getAttribute('aria-disabled'),'true');
+    }finally{await context.close();}
+  }
+}
+
+async function checkProjectCredits(){
+  const names={
+    'en':['About the project','Copyright'],
+    'pt-BR':['Sobre o projeto','Direitos autorais'],
+    'es':['Sobre el proyecto','Derechos de autor'],
+    'fr':['À propos du projet','Droits d’auteur'],
+  };
+  for(const [width,height,touch] of [[390,844,true],[1440,900,false]]){
+    const context=await browser.newContext({viewport:{width,height},hasTouch:touch,
+      isMobile:touch&&browserName!=='firefox',reducedMotion:'reduce',serviceWorkers:'block'});
+    const page=await context.newPage();
+    try{
+      await page.goto(appUrl);
+      const footer=page.locator('footer.site-credits');
+      for(const [lang,[heading,label]] of Object.entries(names)){
+        await selectPlayLanguage(page,lang);
+        assert.equal(await page.locator('.project-about h2').textContent(),heading);
+        assert.match(await page.locator('.project-about p').textContent(),/Luigi Scofano de Araujo/);
+        assert.equal(await footer.locator('a').textContent(),label);
+        assert.match(await footer.locator('a').getAttribute('href'),/COPYRIGHT\.md$/);
+      }
+      const card=page.locator('.catalog button').first();
+      await (touch?card.tap():card.click());
+      assert.equal(await page.locator('.project-about').count(),0);
+      assert.match(await footer.textContent(),/© 2026 Luigi Scofano de Araujo/);
+      assert.ok(await footer.evaluate(el=>el.getBoundingClientRect().top>=document.querySelector('main').getBoundingClientRect().bottom));
+      assert.notEqual(await footer.evaluate(el=>getComputedStyle(el).position),'fixed');
+    }finally{await context.close();}
+  }
+}
+
 try {
+  await checkGameOptions();
   await checkStartupPaper();
+  await checkMenuPresentation();
+  await checkDailyMenu();
+  await checkDailyPage();
+  await checkButtonMotion();
+  await checkProjectCredits();
+  await checkHintCooldown();
+  await checkQuickRulesFit(browser,appUrl,browserName);
+  await checkContextualHints();
+  await checkScreenScroll();
   if(browserName==='chromium') {
     for(const [width,height] of [[390,844],[1440,900]]) {
       await checkOpening(await browser.newPage({viewport:{width,height}}));
@@ -95,35 +618,297 @@ try {
   for (const [width,height,touch] of [[320,640,true],[390,844,true],[768,1024,true],[844,390,true],[1440,900,false]]) {
     const context = await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch&&browserName!=='firefox',reducedMotion:'reduce'});
     const page = await context.newPage();
-    await page.addInitScript(()=>window.__errors=[]);
+    // A regressão longa também cobre a vista regular; a compacta é testada acima.
+    await page.addInitScript(()=>{
+      window.__errors=[];
+      const key='dot-and-rule.save.v1';
+      if(!localStorage.getItem(key)) localStorage.setItem(key,JSON.stringify({version:1,compact:false}));
+    });
     const errors=[];
+    page.on('dialog',async dialog=>{errors.push('Diálogo do navegador: '+dialog.type());await dialog.dismiss();});
     page.on('pageerror',error=>errors.push(String(error)));
     const el = action=>page.locator(`[data-action="${action}"]`).first();
-    const press = async action=>touch ? el(action).tap() : el(action).press('Enter');
+    const activate=button=>touch?button.tap():button.press('Enter');
+    const press = async action=>{
+      if(action==='theme')return togglePlayTheme(page,activate);
+      const button=await revealPlayControl(page,action);
+      if(action==='hint') await page.locator('[data-action="hint"]:not([aria-disabled=true])').waitFor();
+      return activate(button);};
     await page.goto(process.env.APP_URL ?? 'http://127.0.0.1:8765');
-    assert.equal(await page.locator('.catalog button').count(),23);
+    assert.equal(await page.locator('.catalog button').count(),21);
     assert.equal(await page.locator('.field').count(),0);
-    for (const removed of ['05','09','15','16','18','19']){
+    assert.equal(await page.locator('.catalog button svg[aria-hidden="true"]').count(),21);
+    assert.equal(await page.locator('.catalog button img').count(),0);
+    const catalogFits=()=>page.locator('.catalog button').evaluateAll(cards=>cards.every(card=>{
+      const title=card.querySelector('.catalog-title');
+      const emblem=card.querySelector('.guide-emblem');
+      const description=card.querySelector('.guide-description');
+      return emblem.getBoundingClientRect().right<=title.getBoundingClientRect().left
+        && title.scrollWidth<=title.clientWidth+1
+        && description.scrollWidth<=description.clientWidth+1;
+    }));
+    assert.ok(await catalogFits(),'Emblema, título e frase cabem em cada cartão');
+
+    assert.deepEqual(await page.locator('.catalog button').evaluateAll(cards=>cards.map(card=>card.dataset.catalogIndex)),Array.from({length:21},(_,i)=>String(i+1).padStart(2,'0')));
+    assert.equal(await page.locator('.menu-mast').evaluate(el=>getComputedStyle(el).borderBottomStyle),'double');
+    assert.equal(await page.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width>760?3:1);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.locator('.theme-icon--moon').waitFor({state:'visible'});
+    await press('theme');
+    await page.locator('.theme-icon--sun').waitFor({state:'visible'});
+    assert.ok(await catalogFits(),'O tema escuro mantém os índices e títulos alinhados');
+    await press('theme');
+    await page.locator('.theme-icon--moon').waitFor({state:'visible'});
+    await press('g30');
+    await page.getByRole('heading',{name:'Backbeat',exact:true}).waitFor();
+    const backbeat=page.locator('.field .backbeat');
+    assert.equal(await backbeat.locator('.backbeat-totals span').count(),7);
+    const boardBox=await backbeat.boundingBox();
+    const actionBox=await page.locator('.play-actions').boundingBox();
+    const rulesBox=await page.locator('.quick-rules').boundingBox();
+    const helpBox=await el('tutorial').boundingBox();
+    assert.equal(await page.locator('.quick-rules h2').evaluate(el=>getComputedStyle(el).fontSize),'15px');
+    assert.ok(boardBox.width>=Math.min(width-36,585),'Backbeat usa a largura do tabuleiro');
+    assert.ok(rulesBox.y>=actionBox.y+actionBox.height,'As regras ficam abaixo das ações');
+    if(width>=920){
+      assert.ok(boardBox.x+boardBox.width<=actionBox.x,
+        'O tabuleiro fica à esquerda das ações: '+JSON.stringify({boardBox,actionBox}));
+      assert.ok(helpBox.y+helpBox.height<=actionBox.y,'O tutorial completo fica acima da coluna direita');
+    }else{
+      assert.ok(actionBox.y>=boardBox.y+boardBox.height,'As ações ficam abaixo do tabuleiro');
+      assert.ok(helpBox.y>=actionBox.y+actionBox.height && rulesBox.y>=helpBox.y+helpBox.height,
+        'Ordem no celular: ações, tutorial completo, regras');
+    }
+    assert.equal(await backbeat.locator('button.cell:disabled').count(),4);
+    const counts=backbeat.locator('.backbeat-row-counts span');
+    const checkCountsAligned=async w=>assert.ok(await backbeat.evaluate((board,columns)=>{
+      const cells=board.querySelectorAll('button.cell');
+      return [...board.querySelectorAll('.backbeat-row-counts span')].every((counter,r)=>{
+        const cell=cells[r*columns+columns-1].getBoundingClientRect();
+        const label=counter.getBoundingClientRect();
+        return label.left>=cell.right && Math.abs(label.top+label.height/2-cell.top-cell.height/2)<=1;
+      });
+    },w),'Cada contador fica à direita e no centro da linha');
+    assert.deepEqual(await counts.allTextContents(),['1/3','0/3','1/3','0/3']);
+    await checkCountsAligned(7);
+    const beatCell=backbeat.locator('button.cell:not(:disabled)').first();
+    await beatCell.click();
+    await beatCell.locator('.symbol.dot').waitFor();
+    assert.equal(await counts.first().textContent(),'2/3');
+    await beatCell.click();
+    await beatCell.locator('.exclusion-mark').waitFor();
+    assert.equal(await counts.first().textContent(),'1/3');
+    await press('undo');
+    assert.equal(await counts.first().textContent(),'2/3');
+    await beatCell.click();
+    assert.equal(await counts.first().textContent(),'1/3');
+    await page.reload();
+    await beatCell.locator('.exclusion-mark').waitFor();
+    assert.equal(await counts.first().textContent(),'1/3');
+    const restartDialog=page.getByRole('dialog',{name:'Restart this puzzle?'});
+    const restartCancel=restartDialog.getByRole('button',{name:'Keep playing'});
+    const restartConfirm=restartDialog.getByRole('button',{name:'Restart',exact:true});
+    const waitForRestartFocus=()=>page.waitForFunction(()=>document.activeElement?.dataset.action==='restart');
+    const checkNeutralRestartFocus=async()=>{
+      assert.ok(await restartDialog.getByRole('heading').evaluate(el=>document.activeElement===el));
+      assert.equal(await restartCancel.evaluate(button=>getComputedStyle(button).outlineStyle),'none');
+      if(touch) return;
+      await page.keyboard.press('Tab');
+      assert.ok(await restartCancel.evaluate(button=>document.activeElement===button));
+      const focus=await restartCancel.evaluate(button=>{
+        const probe=document.createElement('span');
+        probe.style.color='var(--fade)';
+        button.append(probe);
+        const color=getComputedStyle(probe).color;
+        const {outlineColor,outlineStyle,outlineWidth}=getComputedStyle(button);
+        probe.remove();
+        return {color,outlineColor,outlineStyle,outlineWidth};
+      });
+      assert.equal(focus.outlineColor,focus.color);
+      assert.equal(focus.outlineStyle,'solid');
+      assert.equal(focus.outlineWidth,'2px');
+    };
+    await press('restart');
+    await restartDialog.waitFor();
+    assert.equal(await restartDialog.evaluate(el=>getComputedStyle(el).backgroundColor),paper.light);
+    await checkNeutralRestartFocus();
+    assert.equal(await beatCell.locator('.exclusion-mark').count(),1,'Abrir não reinicia');
+    if(touch) await restartCancel.tap();
+    else await page.keyboard.press('Escape');
+    await page.locator('.restart-dialog').waitFor({state:'detached'});
+    await waitForRestartFocus();
+    assert.equal(await beatCell.locator('.exclusion-mark').count(),1,'Cancelar mantém a jogada');
+    await press('theme');
+    await press('restart');
+    await restartDialog.waitFor();
+    assert.equal(await restartDialog.evaluate(el=>getComputedStyle(el).backgroundColor),paper.dark);
+    await checkNeutralRestartFocus();
+    if(touch) await restartConfirm.tap();
+    else await restartConfirm.press('Enter');
+    await page.locator('.restart-dialog').waitFor({state:'detached'});
+    await waitForRestartFocus();
+    assert.equal(await beatCell.locator('.symbol,.exclusion-mark').count(),0,'Só confirmar reinicia');
+    await press('theme');
+    await beatCell.click();
+    await beatCell.click();
+    await beatCell.click();
+    assert.equal(await beatCell.locator('.symbol,.exclusion-mark').count(),0);
+    await press('l10');
+    assert.equal(await backbeat.locator('.backbeat-totals span').count(),9);
+    assert.equal(await counts.count(),6);
+    await checkCountsAligned(9);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Backbeat cabe na largura disponível');
+    await press('menu');
+    // O exemplo aprovado foi Misprint, na terceira fase, com as duas variantes de assistência.
+    await press('g10');
+    await press('l3');
+    const tutorial=el('tutorial'), assist=el('assist');
+    const captionsByLanguage={
+      'pt-BR':['Original','Giro de 90°','Giro de 180°','Giro de 270°'],
+      es:['Original','Giro de 90°','Giro de 180°','Giro de 270°'],
+      fr:['Original','Rotation de 90°','Rotation de 180°','Rotation de 270°'],
+      en:['Original','90° turn','180° turn','270° turn'],
+    };
+    const levelLabels={'pt-BR':'Fase 3',es:'Nivel 3',fr:'Niveau 3',en:'Level 3'};
+    const assertPrintsVisible=async()=>{
+      assert.deepEqual(await page.locator('.field .rot-copies [role="group"]').evaluateAll(
+        copies=>copies.filter(copy=>copy.getBoundingClientRect().width>0)
+          .map(copy=>copy.getAttribute('aria-label'))),['0°','90°','180°','270°']);
+      assert.equal(await page.locator('.field .rot-copies button:not(.cell)').count(),0);
+    };
+    await assertPrintsVisible();
+    assert.equal(await el('align-prints').count(),0);
+    const printGrid=await page.locator('.field .rot-copies').first().evaluate(grid=>{
+      const width=grid.getBoundingClientRect().width;
+      const maxWidth=15*parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const fieldWidth=grid.closest('.field').clientWidth;
+      const boards=[...grid.querySelectorAll('.board')].map(board=>board.getBoundingClientRect().width);
+      return {width, expected:Math.min(fieldWidth,maxWidth), gap:parseFloat(getComputedStyle(grid).columnGap), boards};
+    });
+    assert.ok(Math.abs(printGrid.width-printGrid.expected)<=1,'Misprint mantém a largura da grade');
+    assert.ok(printGrid.boards.every(w=>Math.abs(w-(printGrid.width-printGrid.gap)/2)<=1),'As quatro cópias ocupam as duas colunas');
+    assert.equal(await page.evaluate(()=>{
+      const save=JSON.parse(localStorage.getItem('dot-and-rule.save.v1'));
+      return save.sessions[save.active].aligned;
+    }),false);
+    for (const language of ['pt-BR','es','fr','en']) {
+      await selectPlayLanguage(page,language);
+      assert.equal(await page.locator('.eyebrow').textContent(),levelLabels[language]);
+      const captions=page.locator('.field .rot-copies figcaption');
+      assert.deepEqual(await captions.allTextContents(),captionsByLanguage[language]);
+      assert.ok(await captions.evaluateAll(nodes=>nodes.every(caption=>{
+        const board=caption.previousElementSibling.getBoundingClientRect();
+        const label=caption.getBoundingClientRect();
+        return label.width>0&&label.top>=board.bottom;
+      })));
+      await revealPlayControl(page,'assist');
+      for (const button of [tutorial,assist]) {
+        const box=await button.boundingBox();
+        const insets=await button.evaluate(node=>{
+          const face=getComputedStyle(node,'::before');
+          return [parseFloat(face.top),parseFloat(face.bottom)];
+        });
+        assert.ok(box.width>=44 && box.height>=44,language+' touch target');
+        assert.equal(box.height-insets[0]-insets[1],32,language+' visible face');
+        assert.ok(await button.evaluate(node=>node.scrollWidth<=node.clientWidth),language+' control fits');
+      }
+      assert.equal(await page.locator('.notice').count(),0);
+      assert.equal(await page.locator('.layout.has-notice').count(),0);
+      const overflow=await page.evaluate(()=>{
+        const edge=document.documentElement.clientWidth;
+        if(document.documentElement.scrollWidth<=edge) return [];
+        return [...document.querySelectorAll('.layout, .layout *')].filter(n=>n.getBoundingClientRect().right>edge+1)
+          .slice(0,8).map(n=>[n.tagName,n.getAttribute('class'),Math.round(n.getBoundingClientRect().right),edge]);
+      });
+      assert.deepEqual(overflow,[], `Misprint · ${language} · ${width}px`);
+    }
+    await press('hint');
+    const hintPanel=page.locator('.notice');
+    assert.match(await hintPanel.textContent(),/^Reasoning.+/s);
+    await hintPanel.locator('.hint-icon[aria-hidden="true"]').waitFor({state:'visible'});
+    assert.equal(await hintPanel.evaluate(panel=>getComputedStyle(panel).gridArea),'auto');
+    await press('l3');
+    assert.equal(await hintPanel.count(),0);
+    assert.equal(await tutorial.getAttribute('aria-haspopup'),'dialog');
+    await press('tutorial');
+    await page.locator('.tutorial[open]').waitFor();
+    await page.locator('.tutorial header button').click();
+    assert.equal(await page.locator('.tutorial[open]').count(),0);
+    await press('theme');
+    await press('assist');
+    assert.equal(await assist.getAttribute('aria-pressed'),'true');
+    await revealPlayControl(page,'assist');
+    assert.notEqual(await assist.locator('circle').evaluate(node=>getComputedStyle(node).transform),'none');
+    await press('assist');
+    assert.equal(await assist.getAttribute('aria-pressed'),'false');
+    await press('theme');
+    // Os fluxos de vitória abaixo usam a primeira fase persistida.
+    await press('l1');
+    await press('menu');
+    if(width===390 || width===1440) {
+      const activeGames=await page.locator('.catalog button').evaluateAll(cards=>cards.map(card=>card.dataset.action));
+      for(const cardId of activeGames) {
+        await press(cardId);
+        assert.match(await page.locator('.eyebrow').textContent(),/^Level [1-9][0-9]*$/,cardId);
+        assert.equal(await page.locator('.notice').count(),0,cardId);
+        assert.equal(await page.locator('.field .tools').count(),0,cardId);
+        assert.equal(await page.locator('[data-action="redo"], #game-options [data-action="restart"]').count(),0,cardId);
+        const restart=page.locator('.play-actions [data-action="restart"]');
+        assert.ok(await restart.isVisible(),cardId);
+        assert.equal(await restart.getAttribute('aria-label'),'Restart',cardId);
+        const restartBox=await restart.boundingBox();
+        assert.ok(restartBox.width>=44&&restartBox.height>=44,cardId);
+        await press('restart');
+        await restartDialog.waitFor();
+        await restartCancel.click();
+        await page.locator('.restart-dialog').waitFor({state:'detached'});
+        const card=page.locator('.quick-rules[data-rules-for="'+cardId.slice(1)+'"]');
+        assert.equal(await card.count(),1,cardId);
+        assert.equal(await card.locator('button,[data-action]').count(),0,cardId);
+        assert.equal(await card.locator('.quick-example .quick-illustration').count(),2,cardId);
+        assert.ok(await card.locator('.quick-example-before .quick-change').count()>0,cardId);
+        assert.ok(await card.locator('.quick-example-after .quick-change').count()>0,cardId);
+        assert.ok(await card.locator('.quick-illustration > *').first().isVisible(),cardId);
+        await press('menu');
+      }
+    }
+    for (const removed of ['05','09','11','12','14','15','16','18','19']){
       assert.equal(await el('g'+removed).count(),0,removed);
       await page.goto(appUrl+'#game-'+removed);
       await page.waitForURL(url=>url.hash==='');
-      assert.equal(await page.locator('.catalog button').count(),23);
+      assert.equal(await page.locator('.catalog button').count(),21);
       assert.equal(await page.locator('.field').count(),0);
     }
-    await press('style-position');
-    assert.equal(await page.locator('.catalog section').count(),1);
-    await press('style-all');
+    await page.goto(appUrl+'#game-06');
+    await page.getByRole('heading',{name:'Inflow',exact:true}).waitFor();
+    await page.goto(appUrl+'#game-27');
+    await page.getByRole('heading',{name:'Sight Line',exact:true}).waitFor();
+    await press('menu');
+    assert.ok(await el('g27').getAttribute('data-catalog-index'));
+    assert.equal(await page.locator('.catalog section').count(),3);
     await press('g28');
     await page.getByRole('heading',{name:'Tandem',exact:true}).waitFor();
+    const menuButton=page.getByRole('button',{name:'Menu',exact:true});
+    assert.equal(await menuButton.count(),1);
+    assert.equal(await menuButton.evaluate(el=>el.nextElementSibling?.tagName),'H1');
+    const menuBox=await menuButton.boundingBox();
+    const headingBox=await page.locator('.play-heading h1').boundingBox();
+    assert.ok(menuBox.x+menuBox.width<=headingBox.x+1,'Menu à esquerda do título');
+    assert.ok(menuBox.height>=44&&menuBox.width>=44,'Alvo de toque do Menu');
     const start=await page.locator('.cell:not([disabled])').first().getAttribute('data-action');
-    await press('tool-cross');
+    await press(start);
     await press(start);
     await press('theme');
     const selectedTheme=await page.locator('html').getAttribute('data-theme');
     assert.match(selectedTheme,/dark|light/);
     await checkPaper(page,selectedTheme);
+    if(!touch) {
+      await el('theme').hover();
+      assert.equal(await el('theme').evaluate(el=>getComputedStyle(el).color),ink[selectedTheme]);
+    }
+    if(!touch) await page.locator(selectedTheme==='dark'?'.theme-icon--sun':'.theme-icon--moon').waitFor({state:'visible'});
     assert.equal(await meta(page,selectedTheme).getAttribute('media'),'all');
-    await page.locator('#language').selectOption('fr');
+    await selectPlayLanguage(page,'fr');
     await page.reload();
     assert.equal(await page.locator('html').getAttribute('lang'),'fr');
     assert.ok((await el(start).getAttribute('class')).includes('crossed'));
@@ -131,12 +916,14 @@ try {
     await press('random');
     await page.locator('#difficulty').selectOption('hard');
     await press('generate');
-    await el('campaign').waitFor();
-    assert.match(await page.locator('.eyebrow').textContent(),/Difficile.*Graine/);
+    await el('campaign').waitFor({state:'attached'});
+    assert.equal(await page.evaluate(()=>scrollY),0,'A fase aleatória abre no topo');
+    assert.match(await page.locator('.eyebrow').textContent(),/^Difficile · Graine \d+$/);
     const seedLabel=await page.locator('.eyebrow').textContent();
     await page.reload();
     assert.equal(await page.locator('.eyebrow').textContent(),seedLabel);
     await press('campaign');
+    assert.equal(await page.evaluate(()=>scrollY),0,'A campanha reabre no topo');
     assert.equal(await page.locator('[data-action^=tab-]').count(),0);
     await press('menu');
     await press('g29');
@@ -155,10 +942,11 @@ try {
     assert.match(await el('c0').getAttribute('aria-label'),/vers la droite/);
     await press('undo');
     assert.match(await el('c0').getAttribute('aria-label'),/sans flèche/);
-    await press('redo');
+    await press('c0');
     assert.match(await el('c0').getAttribute('aria-label'),/vers la droite/);
     for(const a of ['l10','menu','g28','l10','menu','g29','l10','menu']) {
       await press(a);
+      assert.equal(await page.evaluate(()=>scrollY),0,'A tela de destino abre no topo');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Horizontal overflow at ${width} on ${a}`);
     }
     await press('g01');
@@ -169,7 +957,7 @@ try {
     await press('menu');
     await press('g02');
     await page.getByRole('heading',{name:'Blackout',exact:true}).waitFor();
-    assert.equal(await page.locator('.print-comparison [role=img]').count(),2);
+    assert.equal(await page.locator('.field .print-comparison [role=img]').count(),2);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     for (const [id,name,actions] of [
       ['03','Ripple',['c4','c5']],
@@ -195,6 +983,21 @@ try {
         assert.equal(await el('c3').locator('.symbol').count(),0);
         await press('assist');
       }
+      if(id==='25'){
+        assert.equal(await page.locator('.field .tools').count(),0);
+        const tip=page.locator('.field .slant-tip');
+        const cell=el('c0');
+        await selectPlayLanguage(page,'pt-BR');
+        assert.match(await tip.textContent(),/Clique ou toque na casa/);
+        await selectPlayLanguage(page,'fr');
+        assert.match(await tip.textContent(),/Cliquez ou touchez la case/);
+        await press('c0');
+        assert.equal(await cell.locator('.diagonal.descending').count(),1);
+        await press('c0');
+        assert.equal(await cell.locator('.diagonal.ascending').count(),1);
+        await press('c0');
+        assert.equal(await cell.locator('.diagonal').count(),0);
+      }
       if(id==='27'){
         const open=el('c0');
         await press('c0');
@@ -206,7 +1009,7 @@ try {
         assert.equal(await open.locator('.exclusion-mark').count(),1);
         await press('undo');
         assert.equal(await open.locator('.symbol.dot').count(),1);
-        await press('redo');
+        await press('c0');
         assert.equal(await open.locator('.exclusion-mark').count(),1);
         await press('c0');
         assert.equal(await open.locator('.exclusion-mark').count(),0);
@@ -246,11 +1049,11 @@ try {
       await el('advance').waitFor({state:'visible'});
       await press('undo');
       assert.equal(await el('advance').count(),0);
-      await press('redo');
+      await press(moves.at(-1));
       await el('advance').waitFor({state:'visible'});
       await press('l10');
       for(const lang of ['en','pt-BR','es','fr']){
-        await page.locator('#language').selectOption(lang);
+        await selectPlayLanguage(page,lang);
         assert.equal(await page.locator('html').getAttribute('lang'),lang);
       }
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
@@ -271,38 +1074,60 @@ try {
       await el('advance').waitFor({state:'visible'});
       await press('l10');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
+      if(id==='24'){
+        await press('l4');
+        const board=page.locator('.field .halfway-board');
+        const assertShared=async(symbols)=>{
+          assert.equal(await board.locator('.pair-diamond.shared').count(),symbols);
+          const geometry=await board.evaluate(board=>Array.from(board.querySelectorAll('.pair-diamond.shared'),diamond=>{
+            const box=diamond.getBoundingClientRect(), x=box.x+box.width/2, y=box.y+box.height/2;
+            const endpoint=[...board.querySelectorAll('.shared-center')].map(node=>node.querySelector('.symbol.dot,.hollow-dot'))
+              .map(node=>node.getBoundingClientRect()).find(p=>Math.abs(p.x+p.width/2-x)<1&&Math.abs(p.y+p.height/2-y)<1);
+            return endpoint && box.width*.9/(2*Math.SQRT2)-endpoint.width/2>2 &&
+              getComputedStyle(diamond).pointerEvents==='none' && getComputedStyle(diamond).fill==='none';
+          }));
+          assert.deepEqual(geometry,Array(symbols).fill(true),`Halfway: losangos e círculos legíveis em ${width}px`);
+        };
+        await assertShared(2);
+        await press('theme');
+        await assertShared(2);
+        await press('c4');
+        await press('c12');
+        const used=board.locator('.pair-diamond.shared.used');
+        assert.equal(await used.count(),1);
+        assert.notEqual(await used.locator('.diamond-rim').evaluate(node=>getComputedStyle(node).strokeDasharray),'none');
+        await assertShared(2);
+        await press('undo');
+        assert.equal(await used.count(),0);
+        await press('l6');
+        await assertShared(1);
+        await press('theme');
+      }
     }
     for(const [id,name,moves] of [
-      ['11','Skip Turn',['c3','c5','c8']],
-    ]) {
-      await press('menu');
-      await press('g'+id);
-      await page.getByRole('heading',{name,exact:true}).waitFor();
-      await press('hint');
-      assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
-      for(const move of moves) await press(move);
-      await el('advance').waitFor({state:'visible'});
-      await page.reload();
-      await el('advance').waitFor({state:'visible'});
-      await press('l10');
-      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
-    }
-    for(const [id,name,moves] of [
-      ['10','Misprint',['align-prints','print-zoom-0','c0','print-zoom-0','c7','c9','c14']],
-      ['14','Quarter Turn',['c0','rotate-0','c1','c1','c1','c3']],
+      ['10','Misprint',['c0','c6','c10','c15']],
     ]) {
       await press('menu');
       await press('g'+id);
       await page.getByRole('heading',{name,exact:true}).waitFor();
       if(id==='10'){
+        assert.deepEqual(await page.locator('.field .rot-copies [role="group"]').evaluateAll(groups=>
+          groups.map(group=>[...group.querySelectorAll('.cell')].flatMap((cell,i)=>
+            cell.querySelector('.symbol.dot')?[i]:[]))),[[2],[0,1,2],[1,2,3],[2]]);
         await press('c7');
         await press('c7');
         assert.equal(await el('c7').locator('.exclusion-mark').count(),1);
-        await press('align-prints');
-        assert.equal(await page.locator('.rot-copies .exclusion-mark').count(),1);
-        await press('align-prints');
+        // Uma sessão salva antes da correção volta a exibir a rotação sem perder a anotação.
+        await page.evaluate(()=>{
+          const key='dot-and-rule.save.v1', save=JSON.parse(localStorage.getItem(key));
+          save.sessions[save.active].aligned=true;
+          localStorage.setItem(key,JSON.stringify(save));
+        });
+        await page.reload();
+        await el('c7').locator('.exclusion-mark').waitFor({state:'visible'});
+        assert.equal(await el('align-prints').count(),0);
         await press('c7');
-        assert.equal(await page.locator('.rot-copies .exclusion-mark').count(),0);
+        assert.equal(await page.locator('.field .rot-copies .exclusion-mark').count(),0);
       }
       await press('hint');
       assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
@@ -331,7 +1156,6 @@ try {
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
     }
     for(const [id,name,moves] of [
-      ['12','Pulse Ring',['c0','c1','c5','c6']],
       ['20','Dial',['c0','c1','c2','c3']],
     ]) {
       await press('menu');

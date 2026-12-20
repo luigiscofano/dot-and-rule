@@ -1,3 +1,4 @@
+import {solveBackbeat} from '../src/logic/backbeat.mjs';
 import {games,getLevel} from '../src/app/session.mjs';
 import {solveMirror,solveBlackout} from '../src/logic/prints.mjs';
 import {solveDeduction} from '../src/logic/deductions.mjs';
@@ -54,6 +55,7 @@ function steps(id,l) {
     case '24': return pairs(solved(solveHalfway(l)));
     case '26': return list(solveTracks(l).solution);
     case '28': return list(solved(solveTandem(l)).flat().filter(i=>!l.g.includes(i)));
+    case '30': return marks(solved(solveBackbeat(l)),l.givens);
     case '29': return marks(solved(solveSplitVote(l)),l.givens);
     default: throw new Error(id);
   }

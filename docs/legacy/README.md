@@ -1,0 +1,36 @@
+# Dot & Rule. · Jogos legados
+
+[Projeto](../../README.md) · [Edição atual](../edition/README.md) · [PDF ilustrado dos nove jogos](dot-and-rule-jogos-legados.pdf)
+
+Os nove jogos abaixo fizeram parte de edições jogáveis anteriores. Não estão no menu atual nem podem ser abertos por um link direto do site. As fichas mantêm as regras, os controles históricos, os exemplos e a evolução das fases.
+
+O PDF reúne as fichas históricas em inglês, português brasileiro, espanhol e francês. O índice abre cada jogo e cada idioma. As figuras de prática não são gabaritos da campanha.
+
+## Índice
+
+| ID histórico | Jogo |
+|---:|---|
+| 05 | [Beacon Run](05-beacon-run/README.md) |
+| 09 | [Offset](09-offset/README.md) |
+| 11 | [Skip Turn](11-skip-turn/README.md) |
+| 12 | [Pulse Ring](12-pulse-ring/README.md) |
+| 14 | [Quarter Turn](14-quarter-turn/README.md) |
+| 15 | [Overprint](15-overprint/README.md) |
+| 16 | [Fold](16-fold/README.md) |
+| 18 | [Reverse](18-reverse/README.md) |
+| 19 | [Core](19-core/README.md) |
+
+<details>
+<summary>O que ficou preservado</summary>
+
+As [fases e a prévia original](../referencia/LEIA-ME.md) permanecem como referência histórica. As dez fases de Skip Turn, Pulse Ring e Quarter Turn também estão em [campaign.mjs](../../src/app/campaign.mjs); o acervo não reintegra esses motores ao catálogo. As [capturas de arquivo](../galeria/README.md#capturas-de-jogos-legados) registram Skip Turn e Pulse Ring no site antes da retirada.
+
+</details>
+
+### Reproduzir o volume
+
+Use Python com PyMuPDF. Baixe os manuais de Beacon Run, Offset, Overprint, Fold, Reverse e Core da [edição ilustrada anterior](https://github.com/luigiscofano/dot-and-rule/tree/463ef7170fc180fd2dcdb27a6faa191c04ed8762/docs/edition). As fichas de Skip Turn, Pulse Ring e Quarter Turn vêm da [última edição antes deste arquivamento](https://github.com/luigiscofano/dot-and-rule/tree/6769c53d1a643687372aace2be03c54768ac8b1f/docs/edition). Em uma pasta local, renomeie cada `manual.pdf` para o nome da respectiva pasta (por exemplo, `11-skip-turn.pdf`) e rode:
+
+```sh
+python3 tools/build-legacy.py caminho/dos/manuais
+```

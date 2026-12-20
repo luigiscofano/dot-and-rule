@@ -38,6 +38,7 @@ jobs:
           node tests/browser.mjs
           node tests/expert-browser.mjs
           node tests/pwa-browser.mjs
+          node tests/print-browser.mjs
           node tests/tutorial-browser.mjs
           node tests/accessibility-browser.mjs
   cross-browser:

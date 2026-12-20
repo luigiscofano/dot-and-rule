@@ -2,6 +2,8 @@
 
 [Abra a edição jogável no celular ou no computador](https://luigiscofano.github.io/dot-and-rule/). A edição hospedada pode ser jogada sem login. O endereço serve a mesma edição nos dois dispositivos; progresso e preferências não migram entre o ZIP local e o site.
 
+A rota alternativa [`/jogar/`](https://luigiscofano.github.io/dot-and-rule/jogar/) recebe o mesmo pacote, com seus próprios caminhos e cache. Ela evita a cópia antiga da rota principal e mantém o armazenamento local no mesmo navegador e na mesma origem. O app instalado consulta atualizações ao voltar ao primeiro plano ou recuperar conexão e só recarrega ao confirmar.
+
 A aplicação requer HTTPS ou localhost. O manifesto usa caminhos relativos para
 funcionar também no subdiretório de um projeto. Em Chromium, use “Instalar
 aplicativo” quando disponível; no Safari do iPhone, abra Compartilhar e escolha
