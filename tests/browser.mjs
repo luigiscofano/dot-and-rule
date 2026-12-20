@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {revealPlayControl,selectPlayLanguage} from './play-controls.mjs';
 import {campaignRevision,chooseCell,gameFor,getLevel,newSession} from '../src/app/session.mjs';
+import {checkQuickRulesFit} from './quick-rules-browser.mjs';
 import {dailyPuzzle} from '../src/app/daily-menu.mjs';
 import {completeBoard} from '../src/logic/completion.mjs';
 import { chromium, firefox, webkit } from 'playwright';
@@ -473,6 +474,7 @@ try {
   await checkButtonMotion();
   await checkProjectCredits();
   await checkHintCooldown();
+  await checkQuickRulesFit(browser,appUrl,browserName);
   await checkContextualHints();
   await checkScreenScroll();
   if(browserName==='chromium') {
