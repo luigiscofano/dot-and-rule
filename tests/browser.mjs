@@ -88,6 +88,82 @@ async function checkOpening(page) {
   await page.close();
 }
 
+async function checkMenuPresentation(){
+  for(const [width,height,columns] of [[320,640,2],[390,844,2],[1440,900,4]]){
+    const context=await browser.newContext({viewport:{width,height},hasTouch:width<500,
+      isMobile:width<500&&browserName!=='firefox',reducedMotion:'reduce',serviceWorkers:'block',colorScheme:'light'});
+    const page=await context.newPage();
+    const gear=page.locator('[data-action="menu-settings"]');
+    const dialog=page.locator('#menu-settings');
+    const compact=page.locator('#menu-compact');
+    const mainLang=page.locator('#language');
+    const panelLang=page.locator('#menu-language');
+    try {
+      await page.goto(appUrl);
+      const catalog=page.locator('.catalog--compact');
+      await catalog.waitFor();
+      const cards=page.locator('.catalog button');
+      const total=await cards.count();
+      assert.ok(total>=20);
+      assert.equal(await catalog.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),columns);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+      assert.equal(await cards.first().locator('.guide-emblem').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(165, 47, 27)');
+      assert.equal(await cards.locator('svg[aria-hidden="true"]').count(),total);
+      assert.equal(await cards.locator('img').count(),0);
+      assert.equal(await cards.first().evaluate(el=>getComputedStyle(el).backgroundColor),paper.light);
+      for(const badge of await cards.locator('.guide-emblem').all()){
+        assert.equal(await badge.evaluate(el=>el.getBoundingClientRect().width),42);
+      }
+      await page.locator('[data-action="style-patterns"]').click();
+      assert.ok(await cards.count()<total);
+      assert.equal(await cards.first().locator('.guide-emblem').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(245, 166, 35)');
+      await page.locator('[data-action="style-all"]').click();
+      await gear.click();
+      assert.equal(await dialog.evaluate(el=>el.matches(':modal')),true);
+      assert.equal(await dialog.evaluate(el=>getComputedStyle(el,'::backdrop').backgroundColor),'rgba(21, 20, 16, 0.627)');
+      assert.equal(await gear.getAttribute('aria-expanded'),'true');
+      await compact.uncheck();
+      assert.equal(await page.locator('.catalog--compact').count(),0);
+      assert.equal(await page.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width<=760?1:3);
+      assert.equal(await cards.locator('svg[aria-hidden="true"]').count(),total);
+      assert.equal(await gear.getAttribute('aria-expanded'),'true');
+      await panelLang.selectOption('pt-BR');
+      assert.equal(await mainLang.inputValue(),'pt-BR');
+      assert.equal(await dialog.locator('h2').textContent(),'Configurações');
+      await dialog.getByRole('button',{name:'Modo escuro'}).click();
+      assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+      await compact.check();
+      assert.equal(await catalog.count(),1);
+      await page.keyboard.press('Escape');
+      await dialog.waitFor({state:'detached'});
+      assert.equal(await gear.evaluate(el=>el===document.activeElement),true);
+      assert.equal(await gear.getAttribute('aria-expanded'),'false');
+      await mainLang.selectOption('fr');
+      await page.locator('[data-action="theme"]').click();
+      await gear.click();
+      assert.equal(await panelLang.inputValue(),'fr');
+      assert.equal(await dialog.getByRole('button',{name:'Mode clair'}).getAttribute('aria-pressed'),'true');
+      await compact.uncheck();
+      await page.mouse.click(3,height-3);
+      await dialog.waitFor({state:'detached'});
+      await page.reload();
+      assert.equal(await page.locator('.catalog--compact').count(),0);
+      await gear.click();
+      assert.equal(await compact.isChecked(),false);
+      await compact.check();
+      await page.keyboard.press('Escape');
+      await dialog.waitFor({state:'detached'});
+      await page.reload();
+      assert.equal(await catalog.count(),1);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+      await cards.first().click();
+      await page.locator('.play-layout').waitFor();
+      assert.equal(await gear.count(),0);
+      assert.equal(await dialog.count(),0);
+    } finally { await context.close(); }
+  }
+}
+
 async function checkScreenScroll(){
   for(const [width,height,input] of [[390,480,'touch'],[1440,540,'mouse'],[1440,540,'keyboard']]){
     const context=await browser.newContext({viewport:{width,height},hasTouch:input==='touch',
@@ -265,6 +341,7 @@ async function checkProjectCredits(){
 
 try {
   await checkStartupPaper();
+  await checkMenuPresentation();
   await checkProjectCredits();
   await checkHintCooldown();
   await checkContextualHints();
@@ -277,7 +354,12 @@ try {
   for (const [width,height,touch] of [[320,640,true],[390,844,true],[768,1024,true],[844,390,true],[1440,900,false]]) {
     const context = await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch&&browserName!=='firefox',reducedMotion:'reduce'});
     const page = await context.newPage();
-    await page.addInitScript(()=>window.__errors=[]);
+    // A regressão longa também cobre a vista regular; a compacta é testada acima.
+    await page.addInitScript(()=>{
+      window.__errors=[];
+      const key='dot-and-rule.save.v1';
+      if(!localStorage.getItem(key)) localStorage.setItem(key,JSON.stringify({version:1,compact:false}));
+    });
     const errors=[];
     page.on('dialog',async dialog=>{errors.push('Diálogo do navegador: '+dialog.type());await dialog.dismiss();});
     page.on('pageerror',error=>errors.push(String(error)));
@@ -288,20 +370,21 @@ try {
     await page.goto(process.env.APP_URL ?? 'http://127.0.0.1:8765');
     assert.equal(await page.locator('.catalog button').count(),23);
     assert.equal(await page.locator('.field').count(),0);
-    assert.equal(await page.locator('.catalog button svg, .catalog button img').count(),0);
+    assert.equal(await page.locator('.catalog button svg[aria-hidden="true"]').count(),23);
+    assert.equal(await page.locator('.catalog button img').count(),0);
     const catalogFits=()=>page.locator('.catalog button').evaluateAll(cards=>cards.every(card=>{
       const title=card.querySelector('.catalog-title');
-      const index=card.querySelector('.catalog-index');
-      const arrow=card.querySelector('.catalog-arrow');
-      return index.getBoundingClientRect().right<=title.getBoundingClientRect().left
-        && title.getBoundingClientRect().right<=arrow.getBoundingClientRect().left
-        && title.scrollWidth<=title.clientWidth+1;
+      const emblem=card.querySelector('.guide-emblem');
+      const description=card.querySelector('.guide-description');
+      return emblem.getBoundingClientRect().right<=title.getBoundingClientRect().left
+        && title.scrollWidth<=title.clientWidth+1
+        && description.scrollWidth<=description.clientWidth+1;
     }));
-    assert.ok(await catalogFits(),'Índice, título e seta cabem em cada cartão');
+    assert.ok(await catalogFits(),'Emblema, título e frase cabem em cada cartão');
 
-    assert.deepEqual(await page.locator('.catalog-index').allTextContents(),Array.from({length:23},(_,i)=>String(i+1).padStart(2,'0')));
-    assert.equal(await page.locator('.home-brand').evaluate(el=>getComputedStyle(el,'::after').borderTopStyle),'double');
-    assert.equal(await page.locator('.catalog-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width>760?3:2);
+    assert.deepEqual(await page.locator('.catalog button').evaluateAll(cards=>cards.map(card=>card.dataset.catalogIndex)),Array.from({length:23},(_,i)=>String(i+1).padStart(2,'0')));
+    assert.equal(await page.locator('.menu-mast').evaluate(el=>getComputedStyle(el).borderBottomStyle),'double');
+    assert.equal(await page.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width>760?3:1);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.locator('.theme-icon--moon').waitFor({state:'visible'});
     await press('theme');
@@ -510,9 +593,9 @@ try {
     await page.goto(appUrl+'#game-27');
     await page.getByRole('heading',{name:'Sight Line',exact:true}).waitFor();
     await press('menu');
-    const positionNumber=await el('g27').locator('.catalog-index').textContent();
+    const positionNumber=await el('g27').getAttribute('data-catalog-index');
     await press('style-position');
-    assert.equal(await el('g27').locator('.catalog-index').textContent(),positionNumber);
+    assert.equal(await el('g27').getAttribute('data-catalog-index'),positionNumber);
     assert.equal(await page.locator('.catalog section').count(),1);
     await press('style-all');
     await press('g28');
