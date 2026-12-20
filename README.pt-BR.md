@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 15427)
-Total output lines: 1210
-
 **[Jogar no celular](https://luigiscofano.github.io/dot-and-rule/)** · **[Jogar no computador](https://luigiscofano.github.io/dot-and-rule/)**
 
 Se ainda aparecer um menu antigo, [abra a edição atual](https://luigiscofano.github.io/dot-and-rule/jogar/) no mesmo navegador. Não apague os dados do site: é ali que o progresso fica salvo.
@@ -450,7 +447,301 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 
 **Progressão:** Mais tinta e quase simetrias dificultam a comparação antes de alinhar posições correspondentes.
 
-[![Diagrama independente de prática: Misprint](…3427 tokens truncated…tas:** O círculo vazio é a partida; os pontos cheios são paradas; a lista impressa fixa a ordem das distâncias.
+[![Diagrama independente de prática: Misprint](docs/edition/10-misprint/practice.png)](docs/edition/10-misprint/practice.png)
+
+<a href="docs/galeria/jogos/10-desktop-light.webp"><img src="docs/galeria/jogos/10-desktop-light.webp" width="225" alt="Misprint · Capturas reais"></a>
+<a href="docs/galeria/jogos/10-mobile-dark.webp"><img src="docs/galeria/jogos/10-mobile-dark.webp" width="225" alt="Misprint · Capturas reais"></a>
+
+**Dez posições da campanha**
+
+| # | Tamanho | marcas visíveis | |
+|---|---|---:|---|
+| 01 | 2 × 2 | 8 | Referência |
+| 02 | 3 × 3 | 10 | Tabuleiro semeado |
+| 03 | 3 × 3 | 16 | Referência |
+| 04 | 3 × 3 | 20 | Tabuleiro semeado |
+| 05 | 4 × 4 | 28 | Referência |
+| 06 | 5 × 5 | 34 | Tabuleiro semeado |
+| 07 | 5 × 5 | 52 | Referência |
+| 08 | 6 × 6 | 54 | Tabuleiro semeado |
+| 09 | 6 × 6 | 72 | Referência |
+| 10 | 7 × 7 | 64 | Tabuleiro semeado |
+
+**Amostra com semente 2026**
+
+| # | Tamanho | marcas visíveis | |
+|---|---|---:|---|
+| Fácil | 3 × 3 | 14 |  |
+| Médio | 5 × 5 | 38 |  |
+| Difícil | 7 × 7 | 68 |  |
+
+[Manual PDF](docs/edition/10-misprint/manual.pdf) · [README](docs/edition/10-misprint/README.md) · [Código](src/logic/rotation-prints.mjs)
+
+</details>
+
+<details>
+<summary>13 · Seams</summary>
+
+**Linhas. Forme pares vizinhos conciliando contagens locais sobrepostas.**
+
+**Regras e objetivo:** Una cada ponto a um vizinho pelo lado. Cada pista conta pares inteiros nas quatro casas ao redor.
+
+**Símbolos e pistas:** Pontos são pontas; a linha indica um par; cada número na interseção vale para as quatro casas ao redor.
+
+**Controles:** Toque em dois vizinhos pelo lado para ligá-los. Toque de novo no primeiro para cancelar. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+
+**Primeira abordagem:** A pista conta pares inteiros nas quatro casas, não pontas soltas. Confira se o par não tira espaço de outra emenda necessária.
+
+**Erro comum:** Um par só conta quando as duas pontas estão dentro das quatro casas, não quando só uma está.
+
+**Estratégia avançada:** Um par interno comum a janelas sobrepostas consome uma unidade em cada pista e ocupa as duas pontas.
+
+**Progressão:** Com mais pontas e janelas sobrepostas, pares locais aparentemente válidos passam a disputar vizinhos.
+
+[![Diagrama independente de prática: Seams](docs/edition/13-seams/practice.png)](docs/edition/13-seams/practice.png)
+
+<a href="docs/galeria/jogos/13-desktop-light.webp"><img src="docs/galeria/jogos/13-desktop-light.webp" width="225" alt="Seams · Capturas reais"></a>
+<a href="docs/galeria/jogos/13-mobile-dark.webp"><img src="docs/galeria/jogos/13-mobile-dark.webp" width="225" alt="Seams · Capturas reais"></a>
+
+**Dez posições da campanha**
+
+| # | Tamanho | pistas nos cruzamentos | |
+|---|---|---:|---|
+| 01 | 3 × 2 | 1 | Referência |
+| 02 | 6 × 2 | 3 | Tabuleiro semeado |
+| 03 | 4 × 3 | 3 | Referência |
+| 04 | 4 × 4 | 5 | Tabuleiro semeado |
+| 05 | 4 × 4 | 4 | Referência |
+| 06 | 6 × 4 | 8 | Tabuleiro semeado |
+| 07 | 5 × 6 | 6 | Referência |
+| 08 | 6 × 6 | 15 | Tabuleiro semeado |
+| 09 | 6 × 6 | 8 | Referência |
+| 10 | 6 × 6 | 10 | Tabuleiro semeado |
+
+**Amostra com semente 2026**
+
+| # | Tamanho | pistas nos cruzamentos | |
+|---|---|---:|---|
+| Fácil | 4 × 4 | 6 |  |
+| Médio | 6 × 4 | 7 |  |
+| Difícil | 8 × 6 | 14 |  |
+
+[Manual PDF](docs/edition/13-seams/manual.pdf) · [README](docs/edition/13-seams/README.md) · [Código](src/logic/covers.mjs)
+
+</details>
+
+<details>
+<summary>17 · Margin</summary>
+
+**Posição. Divida um total entre dois intervalos perpendiculares sem repetir pontos nas linhas ou colunas.**
+
+**Regras e objetivo:** Marque um ponto por linha e coluna, sem cobrir pistas. Cada número soma as casas estritamente entre a pista e o ponto da linha e entre a pista e o ponto da coluna.
+
+**Símbolos e pistas:** Casas numeradas são pistas e não recebem pontos; as vazias são jogáveis.
+
+**Controles:** Toque na mesma casa para alternar: marca → × (anotação) → vazio. Não coloque um ponto sobre a pista, mas conte outras pistas que estiverem no meio de um intervalo. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+
+**Primeira abordagem:** Identifique o alcance de cada pista antes de contar. Um zero pode descartar várias casas de uma vez.
+
+**Erro comum:** Exclua as pontas do intervalo, não as outras pistas que estejam entre elas.
+
+**Estratégia avançada:** Considere as decomposições de uma pista positiva pequena e cruze as posições com linhas e colunas já ocupadas.
+
+**Progressão:** Em grades mais largas, os totais têm mais decomposições concorrentes e se cruzam pela regra de um ponto.
+
+[![Diagrama independente de prática: Margin](docs/edition/17-margin/practice.png)](docs/edition/17-margin/practice.png)
+
+<a href="docs/galeria/jogos/17-desktop-light.webp"><img src="docs/galeria/jogos/17-desktop-light.webp" width="225" alt="Margin · Capturas reais"></a>
+<a href="docs/galeria/jogos/17-mobile-dark.webp"><img src="docs/galeria/jogos/17-mobile-dark.webp" width="225" alt="Margin · Capturas reais"></a>
+
+**Dez posições da campanha**
+
+| # | Tamanho | pistas numeradas | |
+|---|---|---:|---|
+| 01 | 3 × 3 | 2 | Referência |
+| 02 | 4 × 4 | 5 | Tabuleiro semeado |
+| 03 | 4 × 4 | 2 | Referência |
+| 04 | 5 × 5 | 6 | Tabuleiro semeado |
+| 05 | 5 × 5 | 3 | Referência |
+| 06 | 6 × 6 | 6 | Tabuleiro semeado |
+| 07 | 6 × 6 | 3 | Referência |
+| 08 | 7 × 7 | 10 | Tabuleiro semeado |
+| 09 | 7 × 7 | 5 | Referência |
+| 10 | 8 × 8 | 12 | Tabuleiro semeado |
+
+**Amostra com semente 2026**
+
+| # | Tamanho | pistas numeradas | |
+|---|---|---:|---|
+| Fácil | 4 × 4 | 7 |  |
+| Médio | 5 × 5 | 9 |  |
+| Difícil | 7 × 7 | 13 |  |
+
+[Manual PDF](docs/edition/17-margin/manual.pdf) · [README](docs/edition/17-margin/README.md) · [Código](src/logic/placement.mjs)
+
+</details>
+
+<details>
+<summary>20 · Dial</summary>
+
+**Padrões. Combine pares aritméticos com a geometria de segmentos que não cruzam.**
+
+**Regras e objetivo:** Una os números em pares para obter as somas da lista, sem cruzar linhas.
+
+**Símbolos e pistas:** Números no círculo são pontas, segmentos são pares, e a lista separada traz as somas pedidas.
+
+**Controles:** Toque em duas posições para ligá-las. Toque de novo na primeira para cancelar. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+
+**Primeira abordagem:** Subtraia o valor de uma ponta do alvo pendente para encontrar a outra. Confira se a corda cruzaria outra.
+
+**Erro comum:** Uma soma correta não basta se o segmento cruza outro ou divide as pontas livres em grupos ímpares.
+
+**Estratégia avançada:** Para cada segmento candidato, conte as pontas livres nos dois arcos: ambos precisam ser pares antes de checar as somas dentro deles.
+
+**Progressão:** Com mais pontas, mais somas disputam um mesmo número ou criam segmentos concorrentes no mesmo arco.
+
+[![Diagrama independente de prática: Dial](docs/edition/20-dial/practice.png)](docs/edition/20-dial/practice.png)
+
+<a href="docs/galeria/jogos/20-desktop-light.webp"><img src="docs/galeria/jogos/20-desktop-light.webp" width="225" alt="Dial · Capturas reais"></a>
+<a href="docs/galeria/jogos/20-mobile-dark.webp"><img src="docs/galeria/jogos/20-mobile-dark.webp" width="225" alt="Dial · Capturas reais"></a>
+
+**Dez posições da campanha**
+
+| # | Tamanho | pares que atingem um total | |
+|---|---|---:|---|
+| 01 | 4 posições | 2 | Referência |
+| 02 | 6 posições | 5 | Tabuleiro semeado |
+| 03 | 6 posições | 7 | Referência |
+| 04 | 6 posições | 7 | Tabuleiro semeado |
+| 05 | 8 posições | 12 | Referência |
+| 06 | 10 posições | 13 | Tabuleiro semeado |
+| 07 | 10 posições | 21 | Referência |
+| 08 | 12 posições | 26 | Tabuleiro semeado |
+| 09 | 12 posições | 29 | Referência |
+| 10 | 12 posições | 27 | Tabuleiro semeado |
+
+**Amostra com semente 2026**
+
+| # | Tamanho | pares que atingem um total | |
+|---|---|---:|---|
+| Fácil | 6 posições | 4 |  |
+| Médio | 8 posições | 8 |  |
+| Difícil | 12 posições | 21 |  |
+
+[Manual PDF](docs/edition/20-dial/manual.pdf) · [README](docs/edition/20-dial/README.md) · [Código](src/logic/rings.mjs)
+
+</details>
+
+<details>
+<summary>21 · Wave</summary>
+
+**Padrões. Cruze mudanças de orientação em dois eixos.**
+
+**Regras e objetivo:** Preencha com traços verticais e horizontais. Cada pista da borda conta as mudanças entre vizinhos na sua linha ou coluna.
+
+**Símbolos e pistas:** Traços verticais e horizontais; os números da borda contam mudanças na linha ou coluna correspondente.
+
+**Controles:** Acione a mesma casa para alternar: vertical, horizontal e vazio. Escolha um símbolo antes apenas para aplicá-lo direto na próxima casa. Conte as trocas, não os traços. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+
+**Primeira abordagem:** Conte as mudanças entre traços consecutivos, não os traços numa direção. Um zero obriga a linha inteira a ser uniforme.
+
+**Erro comum:** Dois traços horizontais vizinhos não somam mudança; um horizontal ao lado de um vertical soma uma.
+
+**Estratégia avançada:** Use a paridade nas pontas: uma pista par deixa o primeiro e o último traços com a mesma orientação; uma pista ímpar deixa os dois diferentes. Cruze essa informação com uma pista perpendicular. Num trecho longo de traços iguais, só as bordas do trecho contribuem mudanças.
+
+**Progressão:** Passe de linhas uniformes a cruzamentos cujos totais admitem vários trechos. Acompanhe onde os trechos começam e terminam, não só quantas casas já foram preenchidas.
+
+[![Diagrama independente de prática: Wave](docs/edition/21-wave/practice.png)](docs/edition/21-wave/practice.png)
+
+<a href="docs/galeria/jogos/21-desktop-light.webp"><img src="docs/galeria/jogos/21-desktop-light.webp" width="225" alt="Wave · Capturas reais"></a>
+<a href="docs/galeria/jogos/21-mobile-dark.webp"><img src="docs/galeria/jogos/21-mobile-dark.webp" width="225" alt="Wave · Capturas reais"></a>
+
+**Dez posições da campanha**
+
+| # | Tamanho | casas vazias | |
+|---|---|---:|---|
+| 01 | 3 × 3 | 5 | Referência |
+| 02 | 4 × 4 | 8 | Tabuleiro semeado |
+| 03 | 4 × 4 | 11 | Referência |
+| 04 | 5 × 5 | 14 | Tabuleiro semeado |
+| 05 | 5 × 5 | 18 | Referência |
+| 06 | 5 × 5 | 21 | Tabuleiro semeado |
+| 07 | 6 × 6 | 27 | Referência |
+| 08 | 7 × 7 | 32 | Tabuleiro semeado |
+| 09 | 7 × 7 | 37 | Referência |
+| 10 | 8 × 8 | 44 | Tabuleiro semeado |
+
+**Amostra com semente 2026**
+
+| # | Tamanho | casas vazias | |
+|---|---|---:|---|
+| Fácil | 3 × 3 | 4 |  |
+| Médio | 5 × 5 | 12 |  |
+| Difícil | 7 × 7 | 23 |  |
+
+[Manual PDF](docs/edition/21-wave/manual.pdf) · [README](docs/edition/21-wave/README.md) · [Código](src/logic/pattern-grids.mjs)
+
+</details>
+
+<details>
+<summary>22 · Perforate</summary>
+
+**Linhas. Cubra um espaço sem deixar lacunas.**
+
+**Regras e objetivo:** Use um ponto cheio e um círculo vazio como cantos opostos. Cubra a grade com retângulos sem sobreposição nem marcas extras.
+
+**Símbolos e pistas:** Ponto cheio e círculo vazio são cantos opostos; retângulos sombreados indicam casas ocupadas.
+
+**Controles:** Toque nas marcas opostas em qualquer ordem. Um retângulo pode ter só uma casa de largura ou altura. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+
+**Primeira abordagem:** Leia cada par proposto como parte de um retângulo. Confira o espaço que ele reserva antes de escolher outro.
+
+**Erro comum:** Uma tira de uma casa de largura é um retângulo válido. Cobrir todas as marcas não basta: cada casa deve ser coberta exatamente uma vez.
+
+**Estratégia avançada:** Confira os cantos do tabuleiro e as faixas descobertas estreitas antes de preencher o miolo. Liste os pares de cantos opostos cujos retângulos alcançam cada área sem incluir outra marca. Se só um retângulo alcançar uma casa, confira o que sobraria ao redor antes de confirmar.
+
+**Progressão:** Comece pelos cantos de par evidente; adiante, retângulos competem por faixas estreitas, e as consequências aparecem no espaço descoberto restante.
+
+[![Diagrama independente de prática: Perforate](docs/edition/22-perforate/practice.png)](docs/edition/22-perforate/practice.png)
+
+<a href="docs/galeria/jogos/22-desktop-light.webp"><img src="docs/galeria/jogos/22-desktop-light.webp" width="225" alt="Perforate · Capturas reais"></a>
+<a href="docs/galeria/jogos/22-mobile-dark.webp"><img src="docs/galeria/jogos/22-mobile-dark.webp" width="225" alt="Perforate · Capturas reais"></a>
+
+**Dez posições da campanha**
+
+| # | Tamanho | retângulos | |
+|---|---|---:|---|
+| 01 | 3 × 3 | 3 | Referência |
+| 02 | 4 × 4 | 5 | Tabuleiro semeado |
+| 03 | 4 × 4 | 5 | Referência |
+| 04 | 5 × 5 | 5 | Tabuleiro semeado |
+| 05 | 5 × 5 | 6 | Referência |
+| 06 | 6 × 6 | 8 | Tabuleiro semeado |
+| 07 | 6 × 6 | 8 | Referência |
+| 08 | 7 × 7 | 10 | Tabuleiro semeado |
+| 09 | 7 × 7 | 11 | Referência |
+| 10 | 8 × 8 | 14 | Tabuleiro semeado |
+
+**Amostra com semente 2026**
+
+| # | Tamanho | retângulos | |
+|---|---|---:|---|
+| Fácil | 4 × 4 | 6 |  |
+| Médio | 6 × 6 | 8 |  |
+| Difícil | 8 × 8 | 10 |  |
+
+[Manual PDF](docs/edition/22-perforate/manual.pdf) · [README](docs/edition/22-perforate/README.md) · [Código](src/logic/covers.mjs)
+
+</details>
+
+<details>
+<summary>23 · Stride</summary>
+
+**Linhas. Siga uma sequência ordenada enquanto antecipa saídas.**
+
+**Regras e objetivo:** Comece no círculo vazio. Visite cada ponto uma vez seguindo as distâncias em ordem. Ande por linhas ou colunas sem pular nenhum ponto.
+
+**Símbolos e pistas:** O círculo vazio é a partida; os pontos cheios são paradas; a lista impressa fixa a ordem das distâncias.
 
 **Controles:** Toque no próximo ponto; conte intervalos entre os centros das casas. Pontos já visitados também bloqueiam a passagem. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
