@@ -60,7 +60,7 @@ a identificação do tabuleiro aleatório e o idioma selecionado.
 `tutorial-frames.test.mjs` reproduz 23 exemplos até a primeira vitória,
 confere que nenhum é uma fase oficial candidata e renderiza cada etapa nos
 quatro idiomas e verifica o texto detalhado de todos os jogos. `tutorial-browser.mjs` abre os 23 tutoriais em desktop e
-celular emulado e testa o isolamento do save, retorno de foco e pausa.
+celular emulado e confere as figuras, a ausência da reprodução final, o progresso intacto e o retorno de foco.
 
 `difficulty-signals.test.mjs` garante que os perfis dos 240 tabuleiros mantidos nos dados (incluindo as 10 fases arquivadas de Quarter Turn)
 sejam completos e numéricos. Veja a [metodologia de dificuldade](../docs/engenharia/dificuldade.md)

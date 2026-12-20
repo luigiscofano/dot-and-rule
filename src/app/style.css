@@ -310,8 +310,7 @@ footer button { min-height:44px; padding:5px 9px; }
 .tutorial { color:var(--ink); background:var(--paper); width:min(670px,calc(100% - 24px)); max-height:calc(100% - 24px); border:1px solid var(--fine); padding:clamp(12px,4vw,22px); overflow:auto; }
 .tutorial::backdrop { background:#151410a0; }
 .tutorial h2 { margin:0; font-size:clamp(18px,4vw,26px); }
-.tutorial header button,.tutorial-controls button { min-height:44px; padding:0 9px; border:1px solid var(--fine); }
-.tutorial-jump { display:inline-block; margin:8px 0 0; color:var(--ink); padding-block:6px; }
+.tutorial header button { min-height:44px; padding:0 9px; border:1px solid var(--fine); }
 .tutorial-section { margin-block:16px; }
 .tutorial-section h3 { font-size:1.04rem; margin:0 0 6px; }
 .tutorial-section p { line-height:1.5; }
@@ -319,18 +318,8 @@ footer button { min-height:44px; padding:5px 9px; }
 .tutorial-comparison > figure { min-width:0; margin:0; padding:10px; border:1px solid var(--fine); border-radius:5px; }
 .tutorial-picture { width:min(100%,300px); margin:0 auto; }
 .tutorial-comparison figcaption { font-size:.87rem; line-height:1.4; margin-top:8px; }
-.tutorial-finished { outline:1px solid var(--sage, var(--fine)); outline-offset:3px; }
-@media (prefers-reduced-motion:no-preference) {
-  .tutorial-finished { animation:tutorial-finished .6s ease-out both; }
-  @keyframes tutorial-finished { from { outline-offset:10px; } to { outline-offset:3px; } }
-}
-.tutorial-board { width:min(100%,360px); margin:auto; }
-:is(.tutorial-board,.tutorial-picture) [data-tutorial-focus] { outline:2px dashed var(--red); outline-offset:-3px; background:var(--rose); }
-:is(.tutorial-board,.tutorial-picture) .tools { display:none; }
-.tutorial-caption { min-block-size:3em; margin:12px 0 8px; }
-.tutorial-controls { display:flex; flex-wrap:wrap; align-items:center; gap:6px; border-top:1px solid var(--fine); padding-top:8px; }
-.tutorial-controls button[aria-disabled=true] { opacity:.55; cursor:default; }
-.tutorial-count { color:var(--fade); font:500 12px/1.4 var(--mono); margin-inline-start:auto; }
+.tutorial-picture [data-tutorial-focus] { outline:2px dashed var(--red); outline-offset:-3px; background:var(--rose); }
+.tutorial-picture .tools { display:none; }
 
 .home-menu { padding-bottom:50px; }
 .home-brand { padding:44px 0 24px; }

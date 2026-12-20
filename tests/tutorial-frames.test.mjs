@@ -35,7 +35,7 @@ for(const {id,title,generate} of games) test(`tutorial de ${title} termina em vi
     const t=key=>(copy[key]??tutorialCopy[key])?.[i]??'';
     assert.ok(technique[id][i]&&t('rule-'+id)&&t('guide-'+id),lang);
     assert.ok(tutorialDetail[id]?.[i]?.length>80,`Exemplo detalhado ausente: ${id}/${lang}`);
-    for(const key of ['goal','actions','example','before','after','demo','demo-intro','jump']) assert.ok(t('tutorial-'+key),lang);
+    for(const key of ['goal','actions','example','before','after']) assert.ok(t('tutorial-'+key),lang);
     for(const frame of frames){
       const html=renderBoard(id,level,frame.session,t,frame.complete);
       for(const j of frame.focus) assert.ok(html.includes(`data-action="c${j}"`),`${id}:${j}`);

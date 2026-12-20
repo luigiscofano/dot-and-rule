@@ -1268,7 +1268,7 @@ Dans `src/app` figurent le rendu, les libellés accessibles et la progression ; 
 - [Paquet original](docs/referencia/Dot-and-Rule-Prompt.md)
 - [Tests](tests/README.md)
 
-**Comment jouer** ouvre un guide détaillé par jeu, avec des exemples illustrés et une démonstration animée indépendante.
+**Comment jouer** ouvre un guide détaillé par jeu, avec des explications pas à pas et des illustrations statiques.
 
 ```sh
 node docs/referencia/testes/campanha.cjs
