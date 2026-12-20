@@ -171,9 +171,9 @@ async function checkContextualHints(){
 }
 
 async function checkHintCooldown(){
-  for(const reducedMotion of ['no-preference','reduce']){
+  for(const [reducedMotion,colorScheme] of [['no-preference','light'],['no-preference','dark'],['reduce','light']]){
     const context=await browser.newContext({
-      reducedMotion, viewport:reducedMotion==='reduce'?{width:390,height:844}:{width:1440,height:900},
+      reducedMotion, colorScheme, viewport:reducedMotion==='reduce'?{width:390,height:844}:{width:1440,height:900},
       serviceWorkers:'block',
     });
     const page=await context.newPage();
@@ -185,23 +185,46 @@ async function checkHintCooldown(){
       await page.clock.install({time:new Date('2026-01-01')});
       await page.clock.pauseAt(new Date('2026-01-02'));
       const click=button=>button.evaluate(element=>element.click());
+      const ready=await hint.evaluate(button=>getComputedStyle(button).backgroundColor);
       await hint.press('Enter');
       assert.equal(await hint.getAttribute('aria-disabled'),'true');
-      assert.equal(await hint.evaluate(button=>getComputedStyle(button,'::after').animationName),
-        reducedMotion==='reduce'?'none':'hint-cooldown');
+      const overlay=await hint.evaluate(button=>{
+        const style=getComputedStyle(button,'::after');
+        return {name:style.animationName,duration:style.animationDuration,origin:style.transformOrigin,
+          fill:style.backgroundColor,inset:[style.top,style.right,style.bottom,style.left],opacity:getComputedStyle(button).opacity,
+          buttonFill:getComputedStyle(button).backgroundColor,transform:style.transform};
+      });
+      assert.equal(overlay.fill,'rgba(128, 128, 128, 0.24)');
+      assert.deepEqual(overlay.inset,['0px','0px','0px','0px']);
+      assert.equal(overlay.opacity,'1','texto e lâmpada mantêm o contraste');
+      assert.equal(overlay.buttonFill,ready);
+      assert.equal(overlay.name,reducedMotion==='reduce'?'none':'hint-cooldown');
+      if(reducedMotion==='reduce'){
+        assert.equal(overlay.transform,'none');
+      }else{
+        assert.equal(overlay.duration,'5s');
+        assert.match(overlay.origin,/^0px /,'a borda esquerda fica parada');
+        const half=await hint.evaluate(button=>{
+          const animation=button.getAnimations({subtree:true}).find(a=>a.animationName==='hint-cooldown');
+          animation.pause();animation.currentTime=2500;
+          return new DOMMatrix(getComputedStyle(button,'::after').transform).a;
+        });
+        assert.ok(Math.abs(half-.5)<.002,'aos 2,5 s, a máscara tem metade da largura');
+      }
       assert.equal(await hint.evaluate(button=>button===document.activeElement),true);
       assert.match(await notice.textContent(),/First move:/);
       assert.equal(await page.locator('[data-board-hint="next"]').count(),1);
-      await page.clock.runFor(1700);
+      await page.clock.runFor(2500);
       await click(page.locator('[data-board-hint="next"]'));
       assert.equal(await notice.count(),0);
       assert.equal(await hint.getAttribute('aria-disabled'),'true','redesenhar não libera nova dica');
       await click(hint);
       assert.equal(await notice.count(),0,'o bloqueio também vale para ativação por código');
-      await page.clock.runFor(1799);
+      await page.clock.runFor(2499);
       assert.equal(await hint.getAttribute('aria-disabled'),'true');
       await page.clock.runFor(1);
       assert.equal(await hint.getAttribute('aria-disabled'),null);
+      assert.equal(await hint.evaluate(button=>getComputedStyle(button,'::after').content),'none');
       await click(hint);
       assert.match(await notice.textContent(),/Continue from here:/);
       assert.equal(await hint.getAttribute('aria-disabled'),'true');
