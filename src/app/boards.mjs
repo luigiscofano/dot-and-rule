@@ -391,7 +391,12 @@ function backbeatBoard({w,h,givens,quotas},s,t,done){
     return cell(i,w,t,dotBody(state),[t(state),...(fixed?[t('fixed')]:[])],
       fixed?'fixed':dotClass(state),done||fixed);
   }).join('');
-  return `<div class="backbeat" style="--n:${w}"><div class="backbeat-totals">${totals}</div><div class="board">${cells}</div></div>`;
+  // Conta só batidas, incluindo pistas fixas; × e casas indecisas não pontuam.
+  const rowCounts=range(h).map(r=>{
+    const count=range(w).filter(c=>value(r*w+c)===0).length;
+    return `<span role="img" aria-label="${t('row')} ${r+1}: ${count}/3">${count}/3</span>`;
+  }).join('');
+  return `<div class="backbeat" style="--n:${w};--h:${h}"><div class="backbeat-totals">${totals}</div><div class="board">${cells}</div><div class="backbeat-row-counts">${rowCounts}</div></div>`;
 }
 export function renderBoard(id, level, session, t, done) {
   if(id==='30') return backbeatBoard(level,session,t,done);

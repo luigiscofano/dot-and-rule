@@ -1190,7 +1190,7 @@ Quarter Turn n’est plus jouable sur le site ; son [manuel historique](docs/edi
 
 **Symboles et indices:** Un point marque un temps ; une croix confirme le vide ; le blanc reste indécis. Les indices ne changent pas.
 
-**Commandes:** Touchez pour alterner : point → × (vide) → indécise. Les cases fixes ne changent pas. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+**Commandes:** Touchez pour alterner : point → × (vide) → indécise. Les cases fixes ne changent pas. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande. Le compteur à droite de chaque ligne indique le nombre de points placés sur trois, points fixes compris.
 
 **Première approche:** Listez les triplets régulièrement espacés d’une ligne et comparez leurs colonnes.
 

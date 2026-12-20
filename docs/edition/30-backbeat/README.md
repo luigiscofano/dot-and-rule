@@ -21,7 +21,7 @@ As fases aleatórias partem de trios válidos e removem pistas enquanto mantêm 
 Place exactly three equally spaced beats in every row. Each column must match the number above it. Mark all other cells ×.
 
 ### Controls
-Tap to cycle: beat → × (empty) → undecided. Fixed cells cannot change. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+Tap to cycle: beat → × (empty) → undecided. Fixed cells cannot change. On a computer, click or focus a control and press Enter; on touchscreens, tap it. The counter to the right of each row shows beats placed out of three, including fixed dots.
 
 ### First approach
 List the equally spaced triples that fit a row, then compare the columns they use.
@@ -84,7 +84,7 @@ A fixed seed makes the example reproducible. Difficulty is selected by the engin
 Marque exatamente três batidas igualmente espaçadas por linha. Cada coluna deve ter o total indicado acima dela. Marque as demais casas com ×.
 
 ### Controles
-Toque para alternar: batida → × (vazia) → indecisa. As casas fixas não mudam. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+Toque para alternar: batida → × (vazia) → indecisa. As casas fixas não mudam. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele. O contador à direita de cada linha mostra quantas das três batidas foram colocadas, incluindo os pontos fixos.
 
 ### Primeira abordagem
 Liste os trios igualmente espaçados que cabem numa linha e compare as colunas que ocupam.
@@ -147,7 +147,7 @@ Uma semente fixa torna a amostra reproduzível. O motor seleciona a faixa; a mé
 Coloca exactamente tres pulsos equidistantes en cada fila. Cada columna debe cumplir el total indicado arriba. Marca las demás casillas con ×.
 
 ### Controles
-Toca para alternar: pulso → × (vacía) → indecisa. Las casillas fijas no cambian. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+Toca para alternar: pulso → × (vacía) → indecisa. Las casillas fijas no cambian. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo. El contador a la derecha de cada fila indica cuántos de los tres pulsos se han colocado, incluidos los puntos fijos.
 
 ### Primer enfoque
 Enumera los tríos equidistantes de una fila y compara sus columnas.
@@ -210,7 +210,7 @@ Una semilla fija hace reproducible la muestra. El motor elige la franja; el indi
 Placez exactement trois points régulièrement espacés par ligne. Chaque colonne doit respecter le total inscrit au-dessus. Marquez les autres cases d’une ×.
 
 ### Commandes
-Touchez pour alterner : point → × (vide) → indécise. Les cases fixes ne changent pas. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+Touchez pour alterner : point → × (vide) → indécise. Les cases fixes ne changent pas. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande. Le compteur à droite de chaque ligne indique le nombre de points placés sur trois, points fixes compris.
 
 ### Première approche
 Listez les triplets régulièrement espacés d’une ligne et comparez leurs colonnes.
