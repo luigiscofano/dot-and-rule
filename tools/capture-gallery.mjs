@@ -14,13 +14,13 @@ const python=process.env.PYTHON??'python3';
 // seleção ou vista própria, sem resolver o mapa na imagem editorial.
 const interactions={
   '01':['c3'], '02':['c0'], '03':['c4'], '04':['c8'],
-  '06':['c0'], '07':['c1','tool-horizontal'], '08':['c3','tool-square'],
+  '06':['c0'], '07':['c1'], '08':['c3','c3','c3'],
   '10':['c0'], '11':['c3','c5'], '12':['c0'],
   '13':['c0','c1'],
   '17':['c0'], '20':['c0','c1'],
-  '21':['c0','tool-vertical'], '22':['c6','c0'], '23':['c6'], '24':['c7','c1'],
+  '21':['c0'], '22':['c6','c0'], '23':['c6'], '24':['c7','c1'],
   '25':['c0'], '26':['l3','c0'], '27':['c0'],
-  '28':['tool-cross','first-cell'], '29':['first-cell','tool-triangle'], '30':['first-cell'],
+  '28':['first-cell','first-cell'], '29':['first-cell','first-cell'], '30':['first-cell'],
 };
 const layout=[
   {device:'desktop',viewport:{width:1440,height:1000},hasTouch:false,isMobile:false},

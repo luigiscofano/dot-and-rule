@@ -4,7 +4,7 @@ Si l’ancien menu s’affiche encore, [ouvrez l’édition actuelle](https://lu
 
 Jouez dans le navigateur, sans compte. Sur iPhone, ouvrez Safari ; pour installer, touchez Partager → Sur l’écran d’accueil.
 
-Sur ordinateur, le plateau est à gauche d’Annuler, d’Indice et des Règles rapides illustrées. Sur mobile, ces commandes et Comment jouer se trouvent sous le plateau. Ouvrez le sélecteur pour changer de niveau et ⋯ pour générer une grille, changer le mode assisté, rétablir ou recommencer.
+Sur ordinateur, le plateau est à gauche d’Annuler, d’Indice et des Règles rapides illustrées. Sur mobile, ces commandes et Comment jouer se trouvent sous le plateau. Ouvrez le sélecteur pour changer de niveau et ⋯ pour générer une grille, ou changer le mode assisté. La flèche circulaire à côté d’Annuler et d’Indice recommence la partie en cours.
 
 <p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>
 
@@ -44,7 +44,7 @@ L’anglais est la langue initiale ; le portugais brésilien, l’espagnol et le
 
 L’application s’ouvre sur le menu, pas sur un plateau. Choisissez un style ou parcourez tous les jeux, puis sélectionnez un titre. Le bouton Menu revient au catalogue sans effacer la progression. L’ouverture respecte la préférence de réduction des animations. Le logo complet reste visible un instant avant de laisser place au menu. Les numéros figurent uniquement sur les cartes du catalogue et restent stables lors du filtrage, sans modifier les liens. Dans chaque jeu, l’en-tête indique le niveau ou la difficulté et la graine du niveau aléatoire. Dans l’en-tête, la lune active le mode sombre et le soleil active le mode clair, avec des icônes monochromes. Les cartes affichent le numéro, le titre et la progression sans illustration. Aucun panneau de tour n’apparaît par défaut ; sélectionnez Aide pour afficher le panneau de raisonnement.
 
-Le mode libre est le mode par défaut. Activez Mode assisté dans le jeu pour bloquer un coup qui rend le plateau impossible à résoudre, sans révéler la solution. Si la vérification ne permet pas de conclure, le jeu le signale. Indice, Annuler et Rétablir restent des commandes distinctes.
+Le mode libre est le mode par défaut. Activez Mode assisté dans le jeu pour bloquer un coup qui rend le plateau impossible à résoudre, sans révéler la solution. Si la vérification ne permet pas de conclure, le jeu le signale. Indice, Annuler et Recommencer restent des commandes distinctes.
 
 Les commandes compactes Comment jouer et Mode assisté ont des pictogrammes, une hauteur visible de 32 px et une zone tactile de 44 px. Le message À vous de jouer reste dans un encadré distinct du plateau.
 

@@ -25,7 +25,7 @@ Use Node.js 22 or later. Run `node --test tests/logic.test.mjs` for the independ
 `pattern-grids.test.mjs` confere as 30 fases de Core, Wave e Odd Tracks,
 compara as 15 âncoras com a referência, prova unicidade, testa estados
 incompatíveis e equivalentes e valida 900 amostras de geração. O roteiro
-Chromium também joga as três fases iniciais, recarrega e usa desfazer/refazer.
+Chromium também joga as três fases iniciais, recarrega, desfaz jogadas e verifica reinício com confirmação.
 
 `paired-routes.test.mjs` valida 30 fases e 900 sementes de Rigid Line,
 Stride e Halfway, compara as âncoras com a prévia, e testa listras,
@@ -83,7 +83,7 @@ O teste de navegação roda em Chromium, Firefox e WebKit nas larguras móveis d
 
 O teste de navegador em Chromium confere a ordem e a pausa entre o & e o ponto em dois tamanhos, além de pular a abertura com o teclado.
 
-`tests/assist-browser.mjs` verifica a mesma jogada incorreta nos modos livre e assistido, incluindo desfazer/refazer, persistência e dica explícita, com toque e teclado. Com o servidor local ligado, use `node tests/assist-browser.mjs`.
+`tests/assist-browser.mjs` verifica a mesma jogada incorreta nos modos livre e assistido, incluindo desfazer, persistência e dica explícita, com toque e teclado. Com o servidor local ligado, use `node tests/assist-browser.mjs`.
 
 ## Ciclo de peças e símbolos
 

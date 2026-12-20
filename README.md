@@ -4,7 +4,7 @@ If an older menu is still showing, [open the current build](https://luigiscofano
 
 Play in your browser. No sign-in required. On iPhone, open in Safari; to install, tap Share → Add to Home Screen.
 
-On desktop, the board sits to the left of Undo, Hint and illustrated Quick rules. On mobile, these controls and How to play sit below the board. Use the phase button to change levels and the ⋯ menu for random puzzles, assisted play, redo and restart.
+On desktop, the board sits to the left of Undo, Hint and illustrated Quick rules. On mobile, these controls and How to play sit below the board. Use the phase button to change levels and the ⋯ menu for random puzzles and assisted play. The circular arrow next to Undo and Hint restarts the current puzzle.
 
 <p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>
 
@@ -44,7 +44,7 @@ English is the default; Brazilian Portuguese, Spanish and French are available. 
 
 The app opens to the menu, not to a board. Choose a style or browse all games, then select a title. The Menu button returns to the catalogue without losing your progress. The opening respects reduced motion. The finished logo holds briefly before the menu appears. The numbers appear only on the catalogue cards; filtering does not renumber them or change links. In a game, the header shows the level or the random difficulty and seed. The header uses line-drawn moon and sun icons to switch to dark and light mode. The game cards show the index, title and progress without illustrations. The game does not show a turn panel by default; select Hint to open the reasoning panel.
 
-Free play is the default. Turn on Assisted mode inside any game to reject a move when it proves impossible to finish the puzzle; no solution is shown. If a difficult search cannot decide, the game says it could not verify the move. Hint, Undo and Redo remain separate controls.
+Free play is the default. Turn on Assisted mode inside any game to reject a move when it proves impossible to finish the puzzle; no solution is shown. If a difficult search cannot decide, the game says it could not verify the move. Hint, Undo and Restart are separate controls.
 
 The compact, illustrated How to play and Assisted mode controls stay easy to tap: their visible faces are 32 px tall, with 44 px touch targets. The framed Your turn note stays separate from the board.
 

@@ -39,7 +39,7 @@ As dez fases por jogo passaram pela calibração automatizada, que não substitu
 
 Em Misprint, a grade responsiva de até 15 rem exibe o original e os giros de 90°, 180° e 270°, com legendas abaixo. Só o tutorial usa alinhamento, para ilustrar a comparação entre as casas correspondentes. Inflow percorre os canais válidos e volta à ausência de seta.
 
-Underpass, Cascade, Wave, Slantwise, Tandem e Split Vote avançam por um estado a cada clique, toque, Enter ou Espaço na mesma casa, até voltar ao vazio. Quando disponível, a paleta opcional prepara um único valor para a próxima casa. Em Slantwise, o ciclo é feito na própria casa, sem paleta. No modo assistido, a jogada recusada não entra no tabuleiro nem no histórico; repetir na mesma casa tenta a próxima opção. Em Seams e Perforate, o primeiro toque seleciona uma ponta, o segundo confirma o par e repetir a primeira ponta cancela.
+Underpass, Cascade, Wave, Slantwise, Tandem e Split Vote avançam por um estado a cada clique, toque, Enter ou Espaço na mesma casa, até voltar ao vazio. A seleção é feita diretamente no tabuleiro, sem paleta. No Inflow, o gesto é o mesmo sobre o nó: percorre as setas válidas até apagá-las. No modo assistido, a jogada recusada não entra no tabuleiro nem no histórico; repetir na mesma casa tenta a próxima opção. Em Seams e Perforate, o primeiro toque seleciona uma ponta, o segundo confirma o par e repetir a primeira ponta cancela.
 
 Pulse Ring atualiza as frações a cada ativação; Dial usa os mesmos controles de seleção de pares num tabuleiro circular.
 

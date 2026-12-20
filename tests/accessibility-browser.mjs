@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {games,languages} from '../src/app/session.mjs';
 
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH});
 try{
   const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
   const button=id=>page.locator(`[data-action="${id}"]`).first();
@@ -21,10 +21,10 @@ try{
   assert.equal(await button('c3').locator('.symbol.square').count(),1);
   await page.keyboard.press('ArrowRight');
   assert.equal(await active(),'c4','ArrowRight finds the next board control');
-  await key('tool-square');
-  assert.equal(await button('tool-square').getAttribute('aria-pressed'),'true','a shortcut arms one placement');
   await key('c4');
-  assert.equal(await button('tool-square').getAttribute('aria-pressed'),'false');
+  await key('c4');
+  await key('c4');
+  assert.equal(await button('c4').locator('.symbol.square').count(),1);
   await key('c5');
   assert.equal(await active(),'advance','the primary action receives focus on victory');
   await choose('27');
