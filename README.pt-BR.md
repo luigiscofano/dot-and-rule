@@ -48,6 +48,8 @@ Criado por Luigi Scofano de Araujo. Consulte o [aviso de direitos autorais](COPY
 
 O progresso fica no navegador. Em localhost ou HTTPS, use o comando de instalação onde disponível; no Safari para iPhone, Compartilhar → Adicionar à Tela de Início. É preciso concluir a primeira visita para jogar offline.
 
+O ícone do app traz o & cursivo original e o ponto final em vermelho sobre fundo de papel.
+
 Inglês é o padrão; também há português brasileiro, espanhol e francês. A assinatura e os nomes dos jogos são invariáveis. Os temas claro e escuro têm paletas distintas. A navegação e os rótulos não dependem de um idioma ou de cor.
 
 O app abre no menu, não em um tabuleiro. Selecione um título no catálogo, que exibe todos os jogos agrupados por estilo. O botão Menu volta ao catálogo sem perder o progresso. Abrir um jogo, mudar de fase e voltar ao catálogo sempre leva ao topo da tela. A abertura respeita a preferência por movimento reduzido. A marca completa fica visível por um instante antes de dar lugar ao menu. Dentro de cada jogo, o cabeçalho mostra a fase ou a dificuldade e a semente da fase aleatória. No cabeçalho, a lua ativa o modo escuro e o sol ativa o claro, com ícones de traço monocromático. A aba “Sua vez” não aparece; selecione Dica para abrir o quadro de raciocínio.
