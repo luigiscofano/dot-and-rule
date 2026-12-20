@@ -1,10 +1,16 @@
+import {catalogIcon} from './catalog-icons.mjs';
+import {catalogDescription} from './catalog-description.mjs';
 import {paintOpeningInk} from './opening-ink.mjs';
 
 const shellLabels = {
-  styles:['Game styles','Estilos de jogo','Estilos de juego','Styles de jeu'],
-  all:['All','Todos','Todos','Tous'],
   heading:['Choose a game','Escolha um jogo','Elige un juego','Choisissez un jeu'],
-  gameCount:['games','jogos','juegos','jeux'],
+  'menu-overline':['Logic games','Jogos de lógica','Juegos de lógica','Jeux de logique'],
+  'menu-settings':['Settings','Configurações','Configuración','Paramètres'],
+  'menu-compact':['Compact grid','Grade compacta','Cuadrícula compacta','Grille compacte'],
+  'menu-compact-help':['Show more games per row.','Mostra mais jogos por linha.','Muestra más juegos por fila.','Affiche plus de jeux par ligne.'],
+  'menu-appearance':['Appearance','Aparência','Apariencia','Apparence'],
+  'menu-theme-light':['Light mode','Modo claro','Modo claro','Mode clair'],
+  'menu-theme-dark':['Dark mode','Modo escuro','Modo oscuro','Mode sombre'],
   progress:['levels completed','fases concluídas','niveles completados','niveaux terminés'],
 };
 export const entranceCopy=(key,lang)=>shellLabels[key]?.[lang];
@@ -26,22 +32,26 @@ export function catalogNumbers(groups, games) {
   return new Map(ordered.map(({id},index)=>[id,String(index+1).padStart(2,'0')]));
 }
 
-export function gameMenu({groups, filter, games, numbers, t, action, completed}) {
-  const filters=['all',...groups].map(g=>action('style-'+g,t(g),{attrs:`aria-pressed="${filter===g}"`})).join('');
-  const sections=groups.filter(g=>filter==='all'||filter===g).map(g=>{
-    const shelf=games.filter(k=>k.group===g);
-    const entries=shelf.map(k=>{
-      const count=completed(k.id);
-      return action('g'+k.id,`<small class="catalog-index" aria-hidden="true">${numbers.get(k.id)}</small><span class="catalog-title">${k.title}<small>${count}/10</small></span><span class="catalog-arrow" aria-hidden="true">→</span>`,{label:`${k.title}: ${count}/10 ${t('progress')}`});
+export function gameMenu({groups, games, numbers, t, action, completed, compact=false, language=0}) {
+  const sections=groups.map(group=>{
+    const entries=games.filter(game=>game.group===group).map(game=>{
+      const count=completed(game.id);
+      const progress=count?`<small class="guide-progress">${count}/10</small>`:'';
+      const description=catalogDescription(game.id,language)??'';
+      return action('g'+game.id,`<span class="guide-emblem">${catalogIcon(game.id)}</span>
+        <span class="guide-copy"><span class="catalog-title">${game.title}</span>
+        <span class="guide-description">${description}</span>${progress}</span>`,{
+          className:'catalog-guide-card',
+          attrs:`data-category="${game.group}" data-catalog-index="${numbers.get(game.id)}"`,
+          label:`${game.title}: ${count}/10 ${t('progress')}`,
+        });
     }).join('');
-    return `<section class="catalog-shelf"><div class="shelf-title"><h3>${t(g)}</h3><small>${shelf.length} ${t('gameCount')}</small></div><div class="catalog-entries">${entries}</div></section>`;
+    return `<section class="guide-shelf"><h2>${t(group)}</h2><div class="guide-entries">${entries}</div></section>`;
   }).join('');
   return `<main class="home-menu">
-    <div class="home-brand"><h1 tabindex="-1">${wordmark()}</h1></div>
-    <div class="home-selection"><h2>${t('heading')}</h2>
-      <div class="style-filter" role="group" aria-label="${t('styles')}">${filters}</div>
-    </div>
-    <div class="catalog">${sections}</div>
+    <div class="catalog-intro"><p class="catalog-overline">${t('menu-overline')}</p>
+      <h1 tabindex="-1">${t('heading')}<span aria-hidden="true">.</span></h1></div>
+    <div class="catalog${compact?' catalog--compact':''}">${sections}</div>
     <section class="project-about" aria-labelledby="project-about-title">
       <h2 id="project-about-title">${t('about-project')}</h2>
       <p>${t('about-project-text')}</p>
