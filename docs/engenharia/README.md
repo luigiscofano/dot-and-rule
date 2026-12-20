@@ -18,6 +18,8 @@ O botão Dica consulta o motor do jogo com as jogadas atuais, sem recorrer ao ga
 
 A dica mostra apenas uma ação, não muda a partida nem o histórico, e desaparece ao modificar o tabuleiro. Há mensagens, símbolos com nomes acessíveis e realces nos quatro idiomas. Em jogos com mais de uma solução, a orientação respeita as jogadas válidas já feitas sem exigir o caminho de um gabarito fixo.
 
+Cada próxima jogada vem com um motivo curto. O motor procura primeiro uma dedução local ligada à casa sugerida, como uma coluna do Backbeat que já atingiu sua cota. Sem uma dedução local, mostra a regra relevante e só chama a jogada de necessária quando verifica que não há outra conclusão possível. Com alternativas ou busca não exaustiva, chama o movimento confirmado de opção.
+
 Depois de pedir uma dica, o botão fica indisponível por 5 s na mesma partida. A máscara cinza revela o fundo do botão da direita para a esquerda; com movimento reduzido, fica estática até liberar. O prazo usa um relógio monotônico, não entra no progresso salvo e continua contando ao redesenhar ou trocar de tela. A liberação não redesenha nem apaga a dica.
 
 ## Linha de base: primeira rodada de motores

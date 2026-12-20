@@ -1,5 +1,7 @@
 import {completeBoard,orderedGame,pairGame} from './completion.mjs';
 
+import {hintEvidence} from './hint-evidence.mjs';
+
 const marks=board=>[
   ...board.dots.map(cell=>({kind:'dots',cell})),
   ...Object.entries(board.shapes).map(([cell,value])=>({kind:'shapes',cell:+cell,value})),
@@ -14,17 +16,18 @@ function without(board,{kind,cell}){
   return {...board,shapes};
 }
 
-function nextMove(id,level,s,solution){
+function nextMove(id,level,s,solution,evidence){
   const {board,selected}=s;
   if(solution.dots){
-    const open=solution.dots.filter(i=>!board.dots.includes(i));
-    const cell=orderedGame(id)?open[0]:open.find(i=>!board.notes.includes(i))??open[0];
-    return cell===undefined?null:{kind:'dots',cell};
+    const open=solution.dots.filter(i=>!board.dots.includes(i)).map(cell=>({kind:'dots',cell}));
+    if(orderedGame(id)) return open[0]??null;
+    const unmarked=open.filter(({cell})=>!board.notes.includes(cell));
+    return unmarked.find(evidence)??open.find(evidence)??unmarked[0]??open[0]??null;
   }
   if(solution.links){
     const open=solution.links.flatMap((value,cell)=>value>=0&&board.links[cell]!==value?[{kind:'links',cell,value}]:[]);
-    // Primeiro consolide uma seta que já desemboca no zero ou num trecho jogado.
-    return open.find(({value})=>value===level.root||board.links[value]>=0)??open[0]??null;
+    // Comece com o canal mais claro ou uma seta que já se liga à rota existente.
+    return open.find(evidence)??open.find(({value})=>value===level.root||board.links[value]>=0)??open[0]??null;
   }
   const open=Object.entries(solution.shapes).flatMap(([key,value])=>{
     const cell=+key;
@@ -32,7 +35,7 @@ function nextMove(id,level,s,solution){
   });
   if(pairGame(id)&&selected!==null)
     return open.find(({cell,value})=>cell===selected||value===selected)??open[0]??null;
-  return open[0]??null;
+  return open.find(move=>evidence(move)?.key==='backbeat-column')??open.find(evidence)??open[0]??null;
 }
 
 function impossibleStep(board,prove){
@@ -80,7 +83,7 @@ function conflictHint(id,s,prove){
 export function boardHint(id,level,s){
   const {board}=s;
   const prove=b=>completeBoard(id,level,b,{budget:60000});
-  let proof=prove(board);
+  let proof=completeBoard(id,level,board,{budget:60000,compare:true});
   if(proof.status==='unknown') proof=completeBoard(id,level,board,{budget:240000});
   if(proof.status==='impossible') return conflictHint(id,s,prove);
   if(proof.status==='unknown'){
@@ -88,6 +91,8 @@ export function boardHint(id,level,s){
     const move=latest?marks(board).find(m=>!isOn(latest,m)):null;
     return {status:'unknown',move};
   }
-  const move=nextMove(id,level,s,proof.solution);
-  return move?{status:'next',move,first:marks(board).length===0}:{status:'complete'};
+  const evidence=hintEvidence(id,level,board);
+  const move=nextMove(id,level,s,proof.solution,evidence);
+  return move?{status:'next',move,first:marks(board).length===0,unique:proof.unique,
+    evidence:evidence(move)}:{status:'complete'};
 }

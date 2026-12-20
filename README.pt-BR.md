@@ -1264,7 +1264,7 @@ Em `src/app` ficam renderização, rótulos acessíveis e progresso; `src/logic`
 - [Modo offline](docs/engenharia/pwa.md)
 - [Revisão de dificuldade](docs/engenharia/dificuldade.md)
 - [Tutoriais](docs/engenharia/tutoriais.md)
-- [Dicas](docs/engenharia/dicas.md) — Após cada dica, o botão Dica libera uma nova solicitação na mesma partida após 5 segundos; a cobertura cinza recua da direita para a esquerda.
+- [Dicas](docs/engenharia/dicas.md) — Após cada dica, o botão Dica libera uma nova solicitação na mesma partida após 5 segundos; a cobertura cinza recua da direita para a esquerda. A dica explica a jogada e prioriza deduções que você pode conferir no tabuleiro atual.
 - [Pacote original](docs/referencia/Dot-and-Rule-Prompt.md)
 - [Testes](tests/README.md)
 
