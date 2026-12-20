@@ -142,7 +142,8 @@ try {
         assert.equal(box.height-insets[0]-insets[1],32,language+' visible face');
         assert.ok(await button.evaluate(node=>node.scrollWidth<=node.clientWidth),language+' control fits');
       }
-      assert.equal(await page.locator('.notice .turn-icon[aria-hidden="true"]').count(),1);
+      assert.equal(await page.locator('.notice').count(),0);
+      assert.equal(await page.locator('.layout.has-notice').count(),0);
       const overflow=await page.evaluate(()=>{
         const edge=document.documentElement.clientWidth;
         if(document.documentElement.scrollWidth<=edge) return [];
@@ -151,6 +152,13 @@ try {
       });
       assert.deepEqual(overflow,[], `Misprint · ${language} · ${width}px`);
     }
+    await press('hint');
+    const hintPanel=page.locator('.notice');
+    assert.match(await hintPanel.textContent(),/^Reasoning.+/s);
+    await hintPanel.locator('.hint-icon[aria-hidden="true"]').waitFor({state:'visible'});
+    assert.equal(await hintPanel.evaluate(panel=>getComputedStyle(panel).gridArea),'notice');
+    await press('l3');
+    assert.equal(await hintPanel.count(),0);
     assert.equal(await tutorial.getAttribute('aria-haspopup'),'dialog');
     await press('tutorial');
     await page.locator('.tutorial[open]').waitFor();
@@ -171,6 +179,7 @@ try {
       for(const cardId of activeGames) {
         await press(cardId);
         assert.match(await page.locator('.eyebrow').textContent(),/^Level [1-9][0-9]*$/,cardId);
+        assert.equal(await page.locator('.notice').count(),0,cardId);
         await press('menu');
       }
     }

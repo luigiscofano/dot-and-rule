@@ -63,7 +63,7 @@ const action = (id, label, opts = {}) =>
 // Ícones decorativos: o texto e os atributos do botão continuam nomeando cada ação.
 const bookIcon = '<svg class="book-icon" viewBox="0 0 16 14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.1C5.9 1.4 3.1.8.9 1.9v9.7c2.3-1.2 4.6-.5 7.1 1.1 2.5-1.6 4.8-2.3 7.1-1.1V1.9C12.9.8 10.1 1.4 8 3.1v9.6"/></svg>';
 const assistIcon = '<svg class="assist-icon" viewBox="0 0 23 14" aria-hidden="true" focusable="false"><rect x=".5" y=".5" width="22" height="13" rx="6.5"/><circle cx="7" cy="7" r="3.5"/></svg>';
-const turnIcon = '<svg class="turn-icon" viewBox="0 0 16 14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 11.8V4.5c0-1.8.9-2.6 2.5-2.6h9.1M8.5 7.9h5.6m-2.5-2.5 2.5 2.5-2.5 2.5"/><circle cx="5.3" cy="7.9" r="1.15" fill="currentColor" stroke="none"/></svg>';
+const hintIcon = '<svg class="hint-icon" viewBox="0 0 16 14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 10.5V9.3L4.8 7.8a4.1 4.1 0 1 1 6.4 0L9.8 9.3v1.2H6.2Zm.3 2h3M8 5v2m-1-1h2"/></svg>';
 const go = k => {
   const game=gameFor(k.split(':')[0]);
   save.lastGroup[game.group]=game.id;
@@ -180,9 +180,10 @@ function render() {
   }).join('')}</div>${action('random',t('random'),{className:'random-toggle',attrs:`aria-expanded="${randomOpen}" aria-controls="random-setup"`})}</div>`;
   const randomForm = `<div id="random-setup" class="random" ${randomOpen?'':'hidden'}>${randomOpen?`<label for="difficulty">${t('difficulty')}</label><select id="difficulty">${difficulties.map(d=>`<option value="${d}" ${d===randomDifficulty?'selected':''}>${t(d)}</option>`).join('')}</select>${action('generate',t('generate'),{off:!!generation})}`:''}</div>`;
   const intro = `<section class="intro"><div class="eyebrow">${random ? `${t(value)} · ${t('seed')} ${seed}` : t('level')+' '+value}</div><h1 tabindex="-1">${game.title}</h1><p>${t('rule-'+id())}</p>${levels}${randomForm}<div class="modes">${action('tutorial',bookIcon+`<span>${t('tutorial')}</span>`,{className:'notebook-control',attrs:'aria-haspopup="dialog"'})}${action('assist',assistIcon+`<span>${t('assisted')}</span>`,{className:'notebook-control',attrs:`aria-pressed="${save.assisted}"`})}${random?action('campaign',t('campaign')):''}</div></section>`;
-  const [notice,detail] = (generation?['randomWorking','randomBandSearch']:message) ?? (done ? ['levelComplete','success'] : ['turn','guide-'+id()]);
-  const note = `<aside class="notice ${notice==='review'?'warning':''}"><b>${notice==='turn'?turnIcon:''}${t(notice)}</b>${t(detail)}</aside>`;
-  const announcement=notice==='turn'?'':t(notice)+': '+t(detail);
+  const notice = (generation?['randomWorking','randomBandSearch']:message) ?? (done ? ['levelComplete','success'] : null);
+  const [kind,detail]=notice??[];
+  const note = notice?`<aside class="notice${kind==='review'?' warning':''}"><b>${kind==='reasoning'?hintIcon:''}${t(kind)}</b>${t(detail)}</aside>`:'';
+  const announcement=notice?t(kind)+': '+t(detail):'';
   // Mantenha a região viva fora da área re-renderizada para que sua alteração seja anunciável.
   if(liveStatus.textContent!==announcement) liveStatus.textContent=announcement;
   const check=`<svg class="victory-mark" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><path d="m8 14 4 4 8-8" pathLength="1"/></svg>`;
@@ -192,7 +193,7 @@ function render() {
       `<nav class="phase-nav" aria-label="${t('campaign')}">${action('back-level','<span aria-hidden="true">←</span> '+t('previousLevel'),{off:Number(value)<=1})}${action('advance',t('nextLevel')+' <span aria-hidden="true">→</span>',{off:Number(value)>=10,className:'primary'})}</nav>`}
   </section>`:'';
   const controls = `<footer><div class="actions">${action('undo','↶ '+t('undo'),{off:!s.undo.length && s.selected===null})}${action('redo','↷ '+t('redo'),{off:!s.redo.length})}${action('restart',t('restart'))}</div>${done?'':action('hint',t('hint'),{className:'primary'})}</footer>`;
-  root.innerHTML = mast+`<main><div class="layout">${intro}<div class="field" role="group" aria-label="${game.title}">${renderBoard(id(),level,{...s,unassisted:!save.assisted,armedShape},t,done)}${victory}</div>${note}</div>${controls}${!stored?`<p role="status">${t('saveError')}</p>`:''}</main>`;
+  root.innerHTML = mast+`<main><div class="layout${notice?' has-notice':''}">${intro}<div class="field" role="group" aria-label="${game.title}">${renderBoard(id(),level,{...s,unassisted:!save.assisted,armedShape},t,done)}${victory}</div>${note}</div>${controls}${!stored?`<p role="status">${t('saveError')}</p>`:''}</main>`;
   if(celebrate){
     const stamp=root.querySelector('.victory-fresh');
     const bounds=stamp.getBoundingClientRect();
