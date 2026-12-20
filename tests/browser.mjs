@@ -137,6 +137,15 @@ try {
     };
     await assertPrintsVisible();
     assert.equal(await el('align-prints').count(),0);
+    const printGrid=await page.locator('.rot-copies').first().evaluate(grid=>{
+      const width=grid.getBoundingClientRect().width;
+      const maxWidth=15*parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const fieldWidth=grid.closest('.field').clientWidth;
+      const boards=[...grid.querySelectorAll('.board')].map(board=>board.getBoundingClientRect().width);
+      return {width, expected:Math.min(fieldWidth,maxWidth), gap:parseFloat(getComputedStyle(grid).columnGap), boards};
+    });
+    assert.ok(Math.abs(printGrid.width-printGrid.expected)<=1,'Misprint mantém a largura da grade');
+    assert.ok(printGrid.boards.every(w=>Math.abs(w-(printGrid.width-printGrid.gap)/2)<=1),'As quatro cópias ocupam as duas colunas');
     assert.equal(await page.evaluate(()=>{
       const save=JSON.parse(localStorage.getItem('dot-and-rule.save.v1'));
       return save.sessions[save.active].aligned;
