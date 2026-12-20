@@ -35,6 +35,14 @@ export const technique={
 
 export const tutorialCopy = {
  'tutorial':['How to play','Como jogar','Cómo jugar','Comment jouer'],
+ 'tutorial-goal':['1. Goal','1. Objetivo','1. Objetivo','1. Objectif'],
+ 'tutorial-actions':['2. Controls','2. Como fazer as jogadas','2. Cómo jugar cada movimiento','2. Comment jouer un coup'],
+ 'tutorial-example':['3. Read the clues','3. Como ler as pistas','3. Cómo leer las pistas','3. Comment lire les indices'],
+ 'tutorial-before':['Starting board','Tabuleiro inicial','Tablero inicial','Plateau de départ'],
+ 'tutorial-after':['After the first move.','Depois da primeira jogada.','Después de la primera jugada.','Après le premier coup.'],
+ 'tutorial-demo':['4. Full demonstration','4. Demonstração completa','4. Demostración completa','4. Démonstration complète'],
+ 'tutorial-demo-intro':['Follow the example to the end. Advance step by step, or press Play when available. Nothing here changes your game.','Acompanhe o exemplo até o fim. Avance etapa por etapa ou, quando disponível, toque em Reproduzir. Nada aqui altera sua partida.','Sigue el ejemplo hasta el final. Avanza paso a paso o pulsa Reproducir cuando esté disponible. Nada de esto cambia tu partida.','Suivez l’exemple jusqu’au bout. Avancez pas à pas ou sélectionnez Lire si disponible. Rien ici ne modifie votre partie.'],
+ 'tutorial-jump':['Skip to demonstration','Ir para a demonstração','Ir a la demostración','Aller à la démonstration'],
  'tutorial-back':['Previous step','Etapa anterior','Paso anterior','Étape précédente'],
  'tutorial-next':['Next step','Próxima etapa','Paso siguiente','Étape suivante'],
  'tutorial-restart':['Replay from start','Voltar ao início','Volver al inicio','Reprendre au début'],

@@ -1,6 +1,6 @@
 // Gerado por tools/build-offline.mjs.
 self.DOT_AND_RULE_ASSETS = {
-  "version": "a4315af09106c763",
+  "version": "c11073721ab22984",
   "entries": [
     "./",
     "./assets/ampersand.svg",
@@ -36,6 +36,7 @@ self.DOT_AND_RULE_ASSETS = {
     "./src/app/style.css",
     "./src/app/tutorial-copy.mjs",
     "./src/app/tutorial-data.mjs",
+    "./src/app/tutorial-detail.mjs",
     "./src/app/tutorial-dialog.mjs",
     "./src/app/tutorial-frames.mjs",
     "./src/logic/backbeat.mjs",

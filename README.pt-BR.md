@@ -1268,6 +1268,8 @@ Em `src/app` ficam renderização, rótulos acessíveis e progresso; `src/logic`
 - [Pacote original](docs/referencia/Dot-and-Rule-Prompt.md)
 - [Testes](tests/README.md)
 
+**Como jogar** abre um guia detalhado por jogo, com exemplos ilustrados e uma demonstração animada separada da partida.
+
 ```sh
 node docs/referencia/testes/campanha.cjs
 node docs/referencia/testes/inflow.cjs

@@ -55,9 +55,9 @@ dos pulsos, cruzamentos e multiplicidade de somas no motor de Dial.
 `pwa-browser.mjs` testa recarga offline e atualização explícita, preservando
 a identificação do tabuleiro aleatório e o idioma selecionado.
 
-`tutorial-frames.test.mjs` reproduz 29 exemplos até a primeira vitória,
+`tutorial-frames.test.mjs` reproduz 23 exemplos até a primeira vitória,
 confere que nenhum é uma fase oficial candidata e renderiza cada etapa nos
-quatro idiomas. `tutorial-browser.mjs` abre os 29 tutoriais em desktop e
+quatro idiomas e verifica o texto detalhado de todos os jogos. `tutorial-browser.mjs` abre os 23 tutoriais em desktop e
 celular emulado e testa o isolamento do save, retorno de foco e pausa.
 
 `difficulty-signals.test.mjs` garante que os perfis dos 240 tabuleiros mantidos nos dados (incluindo as 10 fases arquivadas de Quarter Turn)
