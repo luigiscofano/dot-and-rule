@@ -41,13 +41,3 @@ export function dailyFromKey(key) {
   return rotation[index%rotation.length]===id
     ? {id,phase:phaseCycle[Math.floor(index/rotation.length)],date:stamp,key} : null;
 }
-
-export function resumeCandidateKeys(save) {
-  // O save antigo não tinha ordem de visitas; sua ordem de criação é um fallback.
-  return [...new Set([save.active,...(save.recentSessions??[]),...Object.keys(save.sessions).reverse()])]
-    .filter(key=>save.sessions[key]?.undo?.length>0);
-}
-
-export function rememberSession(save,key) {
-  save.recentSessions=[key,...save.recentSessions.filter(previous=>previous!==key)].slice(0,24);
-}

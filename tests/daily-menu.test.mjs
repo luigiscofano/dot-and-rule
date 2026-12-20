@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {dailyDifficulties,dailyFromKey,dailyPuzzle,rememberSession,resumeCandidateKeys} from '../src/app/daily-menu.mjs';
+import {dailyDifficulties,dailyFromKey,dailyPuzzle} from '../src/app/daily-menu.mjs';
 import {catalogNumbers,entranceCopy,gameMenu} from '../src/app/entrance.mjs';
 import {campaignKey,campaignRevision,games,getLevel,newSession,readSave,won,writeSave} from '../src/app/session.mjs';
 
@@ -57,7 +57,6 @@ test('retomada preserva a fase aleatória exata e não mistura sessão diária c
     const session={...newSession(getLevel(key)),campaignRevision:campaignRevision(key)};
     if(key!==campaign) session.undo.push(session.board);
     state.sessions[key]=session;
-    rememberSession(state,key);
   }
   state.completed[daily.key]='assisted';
   assert.ok(writeSave(storage,state));
@@ -66,20 +65,17 @@ test('retomada preserva a fase aleatória exata e não mistura sessão diária c
   assert.equal(restored.completed[daily.key],'assisted');
   assert.equal(restored.completed[campaign],undefined);
   assert.deepEqual(restored.sessions[seeded],state.sessions[seeded]);
-  assert.deepEqual(resumeCandidateKeys(restored),[seeded,daily.key]);
+  assert.deepEqual(restored.sessions[daily.key],state.sessions[daily.key]);
 });
 
-test('o destaque oferece só uma ação principal e mantém o diário acessível',()=>{
+test('o destaque do menu leva ao desafio diário nos quatro idiomas',()=>{
   const groups=['position','lines','patterns'];
   const daily={key:'daily',id:'28',title:'Tandem'};
-  const resume={key:'resume',id:'25',title:'Slantwise',detail:'Fase 3'};
   for(let language=0;language<4;language++){
-    const render=resume=>gameMenu({groups,games,numbers:catalogNumbers(groups,games),
+    const render=gameMenu({groups,games,numbers:catalogNumbers(groups,games),
       action:(id,text)=>`<button data-action="${id}">${text}</button>`,
-      completed:()=>0,t:key=>entranceCopy(key,language)??key,language,daily,resume});
-    assert.equal((render().match(/data-action="open-daily"/g)??[]).length,1);
-    assert.equal((render(resume).match(/data-action="open-daily"/g)??[]).length,1);
-    assert.equal((render(resume).match(/data-action="resume-puzzle"/g)??[]).length,1);
-    assert.doesNotMatch(render(daily),/data-action="open-daily"/);
+      completed:()=>0,t:key=>entranceCopy(key,language)??key,language,daily});
+    assert.equal((render.match(/data-action="open-daily"/g)??[]).length,1);
+    assert.doesNotMatch(render,/data-action="resume-puzzle"/);
   }
 });

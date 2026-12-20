@@ -76,7 +76,7 @@ export function campaignRevision(k) {
 const defaults = () => ({
   version: 1,
   lang: 'en', theme: 'auto', compact: true, assisted: false, active: '28:1',
-  sessions: {}, completed: {}, recentSessions: [], lastCampaign: Object.fromEntries(games.map(g=>[g.id,1])),
+  sessions: {}, completed: {}, lastCampaign: Object.fromEntries(games.map(g=>[g.id,1])),
   lastGroup: {position:'28',lines:'06',patterns:'29'},
 });
 export function readSave(storage) {
@@ -108,10 +108,6 @@ export function readSave(storage) {
       save.sessions[k] = s;
       const completion=raw.completed?.[k];
       if (completion===true||completion==='assisted'||completion==='unassisted') save.completed[k]=completion;
-    }
-    if(Array.isArray(raw.recentSessions)) {
-      save.recentSessions=[...new Set(raw.recentSessions)]
-        .filter(k=>typeof k==='string'&&Object.hasOwn(save.sessions,k)).slice(0,24);
     }
     if (typeof raw.active === 'string' && validKey(raw.active) && gameFor(raw.active.split(':')[0])) {
       save.active = raw.active;
