@@ -60,7 +60,9 @@ body { margin:0; background:var(--paper); }
 button,select { font:inherit; color:inherit; touch-action:manipulation; }
 button { border:0; background:none; cursor:pointer; padding:0; }
 button:disabled { cursor:default; }
-button:focus-visible,select:focus-visible,.picker:focus-within,h1[tabindex]:focus-visible { outline:2px solid var(--red); outline-offset:2px; z-index:5; }
+/* O foco continua visível nos controles; títulos só recebem foco para anunciar a nova tela. */
+button:focus-visible,select:focus-visible,.picker:focus-within { outline:2px solid var(--ink); outline-offset:2px; z-index:5; }
+:is(h1,h2,h3,h4,h5,h6)[tabindex="-1"]:focus { outline:none; }
 header,.utilities,.modes,.tools,footer,.actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
 .project-about { margin-top:clamp(24px,5vw,52px); max-width:60ch; }
 .project-about h2 { margin:0 0 .35em; font:700 1.2rem/1.25 var(--serif); }
@@ -148,7 +150,7 @@ p { margin:.45em 0; }
 .rot-copies .cell.crossed { position:relative; }
 .rot-copies .exclusion-mark { position:absolute; top:0; right:3px; font-size:.85em; }
 .cell.played { color:var(--red); }
-.selected { outline:2px dashed var(--red); outline-offset:-4px; background:var(--rose); z-index:2; }
+.selected { outline:2px dashed var(--ink); outline-offset:-4px; background:var(--rose); z-index:2; }
 .symbol { display:inline-block; aspect-ratio:1; width:clamp(13px,3vw,26px); z-index:3; }
 .symbol.dot { background:currentColor; border-radius:50%; width:clamp(12px,2.8vw,24px); }
 .symbol.triangle { background:currentColor; clip-path:polygon(50% 2%,100% 95%,0 95%,50% 2%,50% 24%,17% 84%,83% 84%,50% 24%); }
@@ -182,7 +184,7 @@ p { margin:.45em 0; }
 .notice.warning { background:var(--rose); }
 /* A marca também se distingue pelo traço, sem depender da cor ou alterar o tamanho da casa. */
 .field [data-board-hint] { outline:2px dashed currentColor; outline-offset:-4px; }
-.field [data-board-hint=review] { outline-style:double; outline-width:3px; outline-color:var(--red); }
+.field [data-board-hint=review] { outline-style:double; outline-width:3px; outline-color:var(--ink); }
 .field [data-board-hint]:focus-visible { outline-offset:2px; }
 .notice b { display:flex; align-items:center; gap:6px; margin-bottom:7px; }
 footer { border-top:1px solid var(--fine); padding-top:8px; justify-content:space-between; }
@@ -318,7 +320,7 @@ footer button { min-height:44px; padding:5px 9px; }
 .tutorial-comparison > figure { min-width:0; margin:0; padding:10px; border:1px solid var(--fine); border-radius:5px; }
 .tutorial-picture { width:min(100%,300px); margin:0 auto; }
 .tutorial-comparison figcaption { font-size:.87rem; line-height:1.4; margin-top:8px; }
-.tutorial-picture [data-tutorial-focus] { outline:2px dashed var(--red); outline-offset:-3px; background:var(--rose); }
+.tutorial-picture [data-tutorial-focus] { outline:2px dashed var(--ink); outline-offset:-3px; background:var(--rose); }
 .tutorial-picture .tools { display:none; }
 
 .opening .brand { font-size:clamp(45px,10vw,84px); letter-spacing:-.045em; }
@@ -415,7 +417,7 @@ footer button { min-height:44px; padding:5px 9px; }
 #menu-compact:checked { background:var(--red); border-color:var(--red); }
 #menu-compact::before { content:""; position:absolute; inset:3px auto auto 3px; width:16px; height:16px; border-radius:50%; background:var(--fade); }
 #menu-compact:checked::before { inset-inline-start:21px; background:var(--paper); }
-#menu-compact:focus-visible { outline:2px solid var(--red); outline-offset:2px; }
+#menu-compact:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
 @media (max-width:760px) {
   .menu-mast { min-height:60px; }
   .guide-entries { grid-template-columns:minmax(0,1fr); }
@@ -585,7 +587,7 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
 .quick-example { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:6px; margin-top:8px; text-align:center; }
 .quick-example-label { color:var(--fade); font:600 .82em/1.4 var(--mono); }
 .quick-example-arrow { color:var(--fade); }
-.quick-example .quick-change { outline:1px dashed var(--red); outline-offset:-2px; }
+.quick-example .quick-change { outline:1px dashed var(--ink); outline-offset:-2px; }
 .quick-example svg .quick-change { outline:0; stroke:var(--red); stroke-dasharray:2 1; }
 .quick-example .rot-copies { gap:4px; }
 .quick-example .rot-copies figcaption { font-size:8px; }
