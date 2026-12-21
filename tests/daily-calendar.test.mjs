@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {archiveMonth,archiveRound,archiveStartFor,calendarButton,dailyArchiveStart,shiftArchiveMonth} from '../src/app/daily-calendar.mjs';
-import {dailyPuzzle} from '../src/app/daily-menu.mjs';
+import {dailyPuzzle,dailyPuzzleForStamp} from '../src/app/daily-menu.mjs';
 
 test('calendário muda de mês em UTC, atravessa o ano e mantém a semana começando na segunda',()=>{
   assert.equal(shiftArchiveMonth('2026-12',1),'2027-01');
@@ -16,7 +16,7 @@ test('calendário muda de mês em UTC, atravessa o ano e mantém a semana começ
 
 test('dias aceitos recuperam a mesma chave, semente, dificuldade e progresso do desafio',()=>{
   const date='2027-01-04',gameId='28';
-  const original=dailyPuzzle(new Date(date+'T00:00:00Z'),gameId);
+  const original=dailyPuzzle(new Date(date+'T03:00:00Z'),gameId);
   assert.deepEqual(archiveRound(gameId,date,{today:'2027-01-08'}),original);
   const completed={[original.key]:'assisted'};
   const model=archiveMonth('2027-01',{gameId,today:'2027-01-08',completed});
@@ -54,7 +54,7 @@ test('a chama acompanha apenas o dia atual concluído de uma sequência por jogo
   const gameId='28';
   const markers=(today,completed,month='2027-01')=>Object.fromEntries(
     archiveMonth(month,{gameId,today,completed}).weeks.flat().filter(Boolean).map(cell=>[cell.stamp,cell.marker]));
-  const finished=(...dates)=>Object.fromEntries(dates.map(date=>[`${gameId}:daily-v2:${date}`,'unassisted']));
+  const finished=(...dates)=>Object.fromEntries(dates.map(date=>[dailyPuzzleForStamp(date,gameId).key,'unassisted']));
   const first=markers('2027-01-01',finished('2027-01-01'));
   assert.equal(first['2027-01-01'],'solved');
   assert.equal(first['2027-01-02'],null);
@@ -66,6 +66,6 @@ test('a chama acompanha apenas o dia atual concluído de uma sequência por jogo
   assert.equal(pending['2027-01-02'],'pending');
   const next=markers('2027-01-02',{...streak,...finished('2027-01-02')});
   assert.equal(next['2027-01-02'],'streak');
-  const broken=markers('2027-01-03',{...streak,...finished('2027-01-03'),'25:daily-v2:2027-01-02':'unassisted'});
+  const broken=markers('2027-01-03',{...streak,...finished('2027-01-03'),[dailyPuzzleForStamp('2027-01-02','25').key]:'unassisted'});
   assert.equal(broken['2027-01-03'],'solved');
 });

@@ -2,8 +2,9 @@
 
 Si l’ancien menu s’affiche encore, [ouvrez l’édition actuelle](https://luigiscofano.github.io/dot-and-rule/jogar/) dans le même navigateur. Ne supprimez pas les données du site : elles contiennent votre progression.
 
-Le **Défi du jour** propose une grille distincte par jeu, chaque jour. Sélectionnez un jeu dans le menu pour ouvrir le défi du jour. Utilisez le calendrier à côté de la carte pour choisir une autre date, et l’icône en escalier pour ouvrir **Niveaux 1–10**. Les niveaux sont également accessibles dans le jeu. La difficulté est tirée parmi Facile, Moyen, Difficile et Très difficile, et la grille reste la même pour tout le monde jusqu’à minuit UTC. La progression est séparée de la campagne et les parties en cours restent enregistrées dans leur jeu.
+Le **Défi du jour** propose une grille distincte par jeu, chaque jour. Sélectionnez un jeu dans le menu pour ouvrir le défi du jour. Utilisez le calendrier à côté de la carte pour choisir une autre date, et l’icône en escalier pour ouvrir **Niveaux 1–10**. Les niveaux sont également accessibles dans le jeu. La progression est séparée de la campagne et les parties en cours restent enregistrées dans leur jeu.
 
+À partir du 22 décembre 2026, les grilles du jour sont générées indépendamment de la campagne et comparées aux dix niveaux de campagne ainsi qu’aux archives quotidiennes du même jeu. Tous les joueurs reçoivent la même grille, qui change à minuit à São Paulo (America/Sao_Paulo). Les difficultés vont de Facile à Extrêmement difficile, en passant par Moyen, Difficile et Très difficile.
 Jouez dans le navigateur, sans compte. Sur iPhone, ouvrez Safari ; pour installer, touchez Partager → Sur l’écran d’accueil.
 
 Sur ordinateur, le plateau est à gauche d’Annuler, d’Indice et des Règles rapides illustrées. Sur mobile, ces commandes et Comment jouer se trouvent sous le plateau. Ouvrez le sélecteur pour changer de niveau et ⋯ pour générer une grille, ou changer le mode assisté. La flèche circulaire à côté d’Annuler et d’Indice recommence la partie en cours.

@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {games,gameFor,getLevel,newSession,readSave,writeSave} from '../src/app/session.mjs';
 import {campaign} from '../src/app/campaign.mjs';
-import {dailyPuzzle} from '../src/app/daily-menu.mjs';
+import {legacyDailyPuzzle as dailyPuzzle} from '../src/app/daily-menu.mjs';
 import {catalogNumbers,gameMenu} from '../src/app/entrance.mjs';
 
 test('jogos legados saem do catálogo e preservam campanhas e partidas locais',()=>{
