@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {revealPlayControl,selectPlayLanguage,togglePlayTheme} from './play-controls.mjs';
 import {campaignRevision,chooseCell,gameFor,games,getLevel,newSession} from '../src/app/session.mjs';
+import {checkVictoryStamp} from './victory-browser.mjs';
 import {checkQuickRulesFit} from './quick-rules-browser.mjs';
 import {dailyPuzzle} from '../src/app/daily-menu.mjs';
 import {completeBoard} from '../src/logic/completion.mjs';
@@ -736,6 +737,7 @@ try {
   await checkDailyMenu();
   await checkDailyPage();
   await checkHubAndVictoryMotion();
+  await checkVictoryStamp(browser,appUrl,browserName);
   await checkButtonMotion();
   await checkProjectCredits();
   await checkHintCooldown();
