@@ -188,6 +188,22 @@ async function checkDailyPage(){
       assert.equal(await navigation.locator('[aria-current="page"]').getAttribute('data-action'),'view-dailies');
       await page.locator('#daily-page').waitFor();
       assert.equal(new URL(page.url()).hash,'#daily');
+      const heading=page.locator('#daily-page h1');
+      assert.equal(await heading.evaluate(el=>el===document.activeElement),true);
+      assert.equal(await heading.evaluate(el=>getComputedStyle(el).outlineStyle),'none');
+      if(!touch){
+        await page.keyboard.press('Tab');
+        const focus=await page.evaluate(()=>{
+          const el=document.activeElement, probe=document.createElement('span');
+          probe.style.color='var(--ink)';
+          el.append(probe);
+          const result=[getComputedStyle(el).outlineStyle,getComputedStyle(el).outlineColor,getComputedStyle(probe).color];
+          probe.remove();
+          return result;
+        });
+        assert.equal(focus[0],'solid');
+        assert.equal(focus[1],focus[2]);
+      }
       assert.equal(await page.locator('.daily-entry').count(),games.length);
       assert.equal(await page.locator('.daily-medal').count(),1);
       assert.match(await page.locator('[data-action="open-daily-28"]').textContent(),/3-day streak/);

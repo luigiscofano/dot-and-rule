@@ -30,6 +30,7 @@ O menu é a rota inicial. `entrance.mjs` monta o catálogo por estilo e a abertu
 - `strings.mjs` mantém os quatro textos de cada chave. Nome, semente, tabuleiro e fase não mudam com o idioma.
 - `tutorial-detail.mjs` reúne 23 explicações em quatro idiomas, e `tutorial-dialog.mjs` mostra o antes e o depois da primeira jogada em figuras estáticas, sem reprodução no final.
 - `quick-rules.mjs` monta um cartão ilustrado para os 21 jogos, com texto traduzido e duas figuras do mesmo exemplo: antes e depois da primeira jogada destacada no tutorial, sem mexer na partida. As miniaturas reservam espaço para pistas nas bordas e redimensionam os símbolos de acordo com a largura do cartão, sem recortar as figuras. No computador, o tabuleiro fica à esquerda das ações e do cartão; no celular, as ações, o tutorial completo e o cartão ficam abaixo do tabuleiro.
+- Títulos focados ao trocar de tela não ganham contorno; controles acessados por teclado mantêm um contorno neutro, contrastante no claro e no escuro.
 - `main.mjs` orquestra foco, menus, mensagens, regras, seletores de fases e tema. O formato de armazenamento tem versão 1 e usa uma chave exclusiva; não é um formato de exportação ou sincronização.
 - Os controles de interface têm transições discretas no hover do mouse. No toque, o realce só entra após 360 ms e termina ao soltar ou arrastar. Isso não muda a ativação, não anima as casas do tabuleiro e respeita a preferência por movimento reduzido.
 - `style.css` usa as cores do prompt mestre e ajusta a área do tabuleiro à largura útil, sem carregar código da prévia.
