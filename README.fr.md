@@ -50,7 +50,7 @@ Créé par Luigi Scofano de Araujo. Consultez la [mention des droits d’auteur]
 <details>
 <summary>Interface, langues, installation et thèmes</summary>
 
-La progression reste dans le navigateur. Sur localhost ou HTTPS, utilisez l’installation si elle est disponible ; dans Safari sur iPhone, Partager → Sur l’écran d’accueil. Une première visite complète est requise avant le jeu hors ligne.
+La progression reste dans le navigateur. Sur localhost ou HTTPS, utilisez l’installation si elle est disponible ; dans Safari sur iPhone, Partager → Sur l’écran d’accueil. Une première visite complète est requise avant le jeu hors ligne. L’application installée demande l’orientation portrait sur les téléphones compatibles ; dans les onglets du navigateur et sur iPhone, la rotation dépend du réglage de l’appareil.
 
 L’icône de l’application reprend le & cursif d’origine et le point final en rouge sur un fond papier.
 

@@ -55,7 +55,7 @@ borda de pistas e retângulos válidos com apenas uma casa de largura.
 `rings.test.mjs` cobre as 20 fases circulares, 600 sementes, o giro modular
 dos pulsos, cruzamentos e multiplicidade de somas no motor de Dial.
 
-`pwa.test.mjs` verifica dimensões, caminho-base e módulos do cache.
+`pwa.test.mjs` verifica orientação declarada, dimensões, caminho-base e módulos do cache; o bloqueio físico depende de teste em aparelho compatível.
 `pwa-browser.mjs` testa recarga offline e atualização explícita, preservando
 a identificação do tabuleiro aleatório e o idioma selecionado.
 

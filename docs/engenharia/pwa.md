@@ -11,13 +11,19 @@ aplicativo” no menu do navegador quando disponível; no Safari do iPhone, abra
 Sem instalação, o navegador pode continuar
 oferecendo o mesmo jogo offline após a primeira carga completa.
 
+## Orientação da tela
+
+O manifesto pede `portrait-primary` para o app instalado em celulares compatíveis. Não há rotação simulada por CSS nem pedido de tela cheia: abas do navegador e plataformas que ignoram a configuração, como o Safari no iPhone, continuam seguindo a orientação do sistema. No iPhone, o [Bloqueio de Orientação Vertical](https://support.apple.com/pt-br/guide/iphone/iph3badf94ec/ios) fica na Central de Controle. O layout de computador não mudou.
+
+Para verificar a rotação em aparelho físico: abra a versão instalada em um celular compatível com a rotação do sistema habilitada e incline o aparelho para os dois lados no menu e durante uma partida. A tela deve continuar vertical sem perder a jogada atual. O teste automatizado valida a declaração do manifesto, não o comportamento físico do aparelho.
+
 ## Publicação no GitHub Pages
 
 O fluxo `.github/workflows/pages.yml` usa a mesma lista de ativos da edição offline e publica apenas os arquivos do jogo em `/dot-and-rule/`. Os manuais e a galeria ficam no repositório, fora do pacote hospedado. Com a origem mudando, uma partida iniciada no endereço anterior não é transferida automaticamente.
 
 ## Implementação e manutenção
 
-- `manifest.webmanifest`: identidade, escopo relativo, abertura sem barra e ícones.
+- `manifest.webmanifest`: identidade, escopo relativo, abertura sem barra, orientação preferencial e ícones.
 - `tools/build-offline.mjs`: lista módulos e ativos locais determinísticos, incluindo a campanha, e versiona o conjunto pelos bytes.
 - `sw.js`: instala o cache completo antes de assumir controle, ignora recursos de terceiros e não intercepta URLs alheias ao jogo.
 - `src/app/install.mjs`: registra o service worker e permite aplicar uma atualização pronta sem apagar o armazenamento.
