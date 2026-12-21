@@ -1,6 +1,6 @@
 **[Jogar no celular](https://luigiscofano.github.io/dot-and-rule/)** · **[Jogar no computador](https://luigiscofano.github.io/dot-and-rule/)**
 
-**Progresso** reúne as conclusões da campanha por jogo, distinguindo partidas com ajuda, sem ajuda e registros antigos. **No Papel** monta um caderno A4 com fases de Slantwise, Tandem e Sight Line, com os gabaritos no fim.
+**Progresso** reúne as conclusões da campanha por jogo, distinguindo partidas com ajuda, sem ajuda e registros antigos. **No Papel** monta um caderno A4 com fases de Slantwise, Tandem e Sight Line, com os gabaritos no fim. **Coleções** reúne jogos em Por onde começar, Raciocine em rotas e Olho nos padrões. Abra uma coleção para jogar com as mesmas regras e o mesmo progresso.
 
 Se ainda aparecer um menu antigo, [abra a edição atual](https://luigiscofano.github.io/dot-and-rule/jogar/) no mesmo navegador. Não apague os dados do site: é ali que o progresso fica salvo.
 
@@ -48,7 +48,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 Criado por Luigi Scofano de Araujo. Consulte o [aviso de direitos autorais](COPYRIGHT.md).
 
-**Menu e desafios diários:** No celular, toque na barra inferior ou deslize entre Jogos, Progresso, No Papel e Configurações. O gesto também funciona no espaço vazio acima da barra inferior. No computador, use os botões de página. Configurações tem uma página própria para idioma, tema claro ou escuro e visualização do catálogo. Cada jogo tem um check ao concluir o desafio de hoje e uma sequência própria de dias consecutivos em UTC. As sequências ficam neste dispositivo. Abra o calendário ao lado de cada jogo para jogar desafios anteriores, com o mesmo tabuleiro do dia, e ver as datas já concluídas. Datas futuras não são jogáveis. A bolinha vazia marca um desafio disponível e o check dentro da bolinha marca um desafio concluído. A chama substitui o check de hoje quando a sequência naquele jogo chega a dois ou mais dias.
+**Menu e desafios diários:** No celular, toque na barra inferior ou deslize entre Jogos, Coleções, Progresso, No Papel e Configurações. O gesto também funciona no espaço vazio acima da barra inferior. No computador, use os botões de página. Configurações tem uma página própria para idioma, tema claro ou escuro e visualização do catálogo. Cada jogo tem um check ao concluir o desafio de hoje e uma sequência própria de dias consecutivos em UTC. As sequências ficam neste dispositivo. Abra o calendário ao lado de cada jogo para jogar desafios anteriores, com o mesmo tabuleiro do dia, e ver as datas já concluídas. Datas futuras não são jogáveis. A bolinha vazia marca um desafio disponível e o check dentro da bolinha marca um desafio concluído. A chama substitui o check de hoje quando a sequência naquele jogo chega a dois ou mais dias.
 
 <details>
 <summary>Interface, idiomas, instalação e temas</summary>

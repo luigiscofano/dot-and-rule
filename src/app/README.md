@@ -102,3 +102,7 @@ por gestos, sem animação.
 ### Páginas Progresso e No Papel
 
 `hub-extras.mjs` lê conclusões da campanha, sem contar desafios diários ou fases aleatórias; registros antigos não são tratados como vitórias sem ajuda. O caderno entrega uma folha por fase, com todos os gabaritos ao final via `print-phase.mjs`.
+
+### Coleções
+
+A rota `#collections` tem três listas temáticas montadas em `collections.mjs` com os jogos ativos, nos quatro idiomas. Abrir a lista não muda a fase; selecionar um jogo reutiliza a entrada do catálogo e o progresso existente. As regras, o calendário e os tabuleiros permanecem os mesmos.

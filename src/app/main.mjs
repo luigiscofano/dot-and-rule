@@ -1,3 +1,4 @@
+import {collectionCopy,collectionsPage} from './collections.mjs';
 import {hubExtraCopy,paperIds,paperPage,progressPage} from './hub-extras.mjs';
 import {boardHint} from '../logic/board-hints.mjs';
 import {describeBoardHint} from './board-hint-copy.mjs';
@@ -33,7 +34,7 @@ enableButtonMotion();
 const storage = { getItem: k => window.localStorage.getItem(k), setItem: (k,v) => window.localStorage.setItem(k,v) };
 const save = readSave(storage);
 const root = document.querySelector('#app');
-const t = k => (copy[k]??tutorialCopy[k]??assistCopy[k])?.[languages.indexOf(save.lang)] ?? entranceCopy(k,languages.indexOf(save.lang)) ?? hubExtraCopy(k,languages.indexOf(save.lang)) ?? '';
+const t = k => (copy[k]??tutorialCopy[k]??assistCopy[k])?.[languages.indexOf(save.lang)] ?? entranceCopy(k,languages.indexOf(save.lang)) ?? hubExtraCopy(k,languages.indexOf(save.lang)) ?? collectionCopy(k,languages.indexOf(save.lang)) ?? '';
 const panel=document.querySelector('#app-update-panel');
 const liveStatus=document.querySelector('#game-announcement');
 const appInstall=installation(renderAppUpdate);
@@ -389,6 +390,7 @@ function render() {
     const date=new Date();
     catalogDate=hub==='menu'?dailyStamp(date):null;
     const view=hub==='settings'?settingsPage({t,options:languageOptions(save.lang),compact:save.compact,dark:isDark(),action})
+      :hub==='collections'?collectionsPage({t,action,gameFor})
       :hub==='progress'?progressPage({t,action,games,levelsFor:hubLevelsFor,completed:save.completed,tier:progressTier})
       :hub==='paper'?paperPage({t,action,gameFor,levelsFor:hubLevelsFor,picked:paperPicked})
       :gameMenu({groups,games,numbers,t,action,compact:save.compact,language,lang:save.lang,
@@ -525,7 +527,7 @@ root.addEventListener('click',event=>{
     }
     return;
   }
-  if(a==='menu'||(menu&&hub==='menu'&&/^g\d{2}$/.test(a))){
+  if(a==='menu'||(menu&&(hub==='menu'||hub==='collections')&&/^g\d{2}$/.test(a))){
     cancelGeneration();
     clearPendingMove();
     if(a==='menu'){

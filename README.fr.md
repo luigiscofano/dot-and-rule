@@ -1,6 +1,6 @@
 **[Jouer sur mobile](https://luigiscofano.github.io/dot-and-rule/)** · **[Jouer sur ordinateur](https://luigiscofano.github.io/dot-and-rule/)**
 
-**Progression** affiche les niveaux de campagne terminés par jeu, avec aide, sans aide ou sans précision pour les anciens résultats. **Sur papier** réunit des niveaux de Slantwise, Tandem et Sight Line dans un carnet A4 avec les solutions à la fin.
+**Progression** affiche les niveaux de campagne terminés par jeu, avec aide, sans aide ou sans précision pour les anciens résultats. **Sur papier** réunit des niveaux de Slantwise, Tandem et Sight Line dans un carnet A4 avec les solutions à la fin. **Collections** regroupe des jeux dans Par où commencer, Raisonnez en parcours et Repérez les motifs. Ouvrez une collection pour jouer sans changer les règles ni la progression.
 
 Si l’ancien menu s’affiche encore, [ouvrez l’édition actuelle](https://luigiscofano.github.io/dot-and-rule/jogar/) dans le même navigateur. Ne supprimez pas les données du site : elles contiennent votre progression.
 

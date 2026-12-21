@@ -125,3 +125,6 @@ A suíte de navegador usa um relógio simulado para verificar o intervalo de 5 s
 A suíte de navegador cobre as três páginas do hub, a persistência de idioma/tema/grade, a posição fixa da barra inferior, os gestos curtos e verticais e as transições de entrada e saída com movimento normal ou reduzido. No Chromium, o teste envia toques nas coordenadas reais da tela para entrar em Configurações, sair pelo espaço vazio acima da barra inferior e confirmar que a rolagem vertical continua funcionando.
 
 - `node --test tests/daily-*.test.mjs`: valida a virada em Brasília, a continuidade do calendário, as cinco dificuldades, o reconhecimento de tabuleiros repetidos e a preservação das partidas antigas.
+
+- `node --test tests/collections.test.mjs` verifica a curadoria, os quatro idiomas e a remoção automática de jogos arquivados.
+- `node tests/collections-browser.mjs` verifica Coleções por clique, URL e histórico em desktop e celular, incluindo a barra de cinco páginas em 320 px nos quatro idiomas.

@@ -1,6 +1,6 @@
 // Gerado por tools/build-offline.mjs.
 self.DOT_AND_RULE_ASSETS = {
-  "version": "09e9e97f97c058bf",
+  "version": "65f73b7a6d215c06",
   "entries": [
     "./",
     "./assets/ampersand.svg",
@@ -21,6 +21,7 @@ self.DOT_AND_RULE_ASSETS = {
     "./src/app/catalog-description.mjs",
     "./src/app/catalog-icons.mjs",
     "./src/app/cell-cycles.mjs",
+    "./src/app/collections.mjs",
     "./src/app/daily-calendar.css",
     "./src/app/daily-calendar.mjs",
     "./src/app/daily-menu.mjs",
