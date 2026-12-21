@@ -215,6 +215,12 @@ async function checkDailyPage(){
       await calendar.waitFor();
       assert.match(await calendar.locator('h3').textContent(),/January 2027/);
       assert.equal(await calendar.locator('[data-day="2027-01-03"]').getAttribute('data-solved'),'true');
+      for(const [date,marker] of [['2027-01-01','pending'],['2027-01-03','solved'],['2027-01-04','streak']]){
+        const cell=calendar.locator(`[data-day="${date}"]`);
+        assert.equal(await cell.locator('[data-marker]').getAttribute('data-marker'),marker);
+        assert.equal((await cell.textContent()).trim(),String(Number(date.slice(-2))));
+      }
+      assert.match(await calendar.locator('[data-day="2027-01-04"]').getAttribute('aria-label'),/3 days in a row/);
       assert.equal(await calendar.locator('[data-day="2027-01-05"]').count(),0);
       assert.equal(await calendar.locator('[data-month-step="1"]').isDisabled(),true);
       const bounds=await calendar.boundingBox();

@@ -45,7 +45,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 Créé par Luigi Scofano de Araujo. Consultez la [mention des droits d’auteur](COPYRIGHT.md).
 
-**Page des défis du jour :** Sur mobile, utilisez la barre inférieure ou balayez vers la gauche pour ouvrir les défis, puis vers la droite pour revenir au Menu. Sur ordinateur, utilisez les boutons de page. Chaque jeu affiche une coche lorsque le défi du jour est résolu et sa propre série de jours consécutifs en UTC. Les séries restent sur cet appareil. Ouvrez le calendrier de chaque jeu pour jouer aux défis précédents sur leur plateau d’origine et retrouver les jours déjà terminés. Les dates futures ne sont pas jouables.
+**Page des défis du jour :** Sur mobile, utilisez la barre inférieure ou balayez vers la gauche pour ouvrir les défis, puis vers la droite pour revenir au Menu. Sur ordinateur, utilisez les boutons de page. Chaque jeu affiche une coche lorsque le défi du jour est résolu et sa propre série de jours consécutifs en UTC. Les séries restent sur cet appareil. Ouvrez le calendrier de chaque jeu pour jouer aux défis précédents sur leur plateau d’origine et retrouver les jours déjà terminés. Les dates futures ne sont pas jouables. Un cercle vide marque un défi jouable et une coche cerclée marque un défi réussi. Une flamme remplace la coche du jour après au moins deux jours de suite sur ce jeu.
 
 <details>
 <summary>Interface, langues, installation et thèmes</summary>

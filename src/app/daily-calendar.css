@@ -92,8 +92,27 @@
   font-variant-numeric:tabular-nums;
   font-size:.86rem;
 }
-.daily-calendar-day svg { width:10px; height:10px; }
-.daily-calendar-dialog .daily-calendar-day[aria-current="date"] { border-color:var(--red); font-weight:700; }
+.daily-day-marker {
+  box-sizing:border-box;
+  display:grid;
+  place-items:center;
+  width:12px;
+  height:12px;
+  border:1px solid var(--fade);
+  border-radius:50%;
+}
+.daily-day-marker[data-marker="solved"] {
+  color:var(--paper);
+  background:var(--ink);
+  border-color:var(--ink);
+}
+.daily-day-marker[data-marker="streak"] {
+  color:var(--red);
+  border:0;
+}
+.daily-day-marker svg { width:9px; height:9px; }
+.daily-day-marker[data-marker="streak"] svg { width:13px; height:13px; }
+.daily-calendar-dialog .daily-calendar-day[aria-current="date"] { border-color:var(--ink); font-weight:700; }
 .daily-calendar-day[data-solved] { color:var(--red); font-weight:700; }
 .daily-calendar-unavailable { color:var(--fade); opacity:.67; }
 .daily-calendar-sr {
