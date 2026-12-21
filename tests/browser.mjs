@@ -270,7 +270,8 @@ async function checkDailyPage(){
     const page=await context.newPage();
     try{
       await page.clock.setFixedTime(now);
-      const completed={[today.key]:'unassisted','28:daily-v2:2027-01-03':true,'28:daily-v2:2027-01-02':'assisted'};
+      const completed={[today.key]:'unassisted','28:daily-v2:2027-01-03':true,'28:daily-v2:2027-01-02':'assisted',
+        [dailyPuzzle(now,'06').key]:'unassisted'};
       const sessions=Object.fromEntries(Object.keys(completed).map(key=>[key,{
         ...newSession(getLevel(key)),campaignRevision:campaignRevision(key),
       }]));
@@ -324,9 +325,25 @@ async function checkDailyPage(){
         assert.deepEqual(focus,['solid',ink.light]);
       }
       assert.equal(await page.locator('.catalog-guide-card').count(),games.length);
-      assert.equal(await page.locator('.catalog-daily-mark').count(),1);
+      assert.equal(await page.locator('.catalog-daily-mark').count(),2);
       assert.match(await page.locator('[data-action="daily-calendar-28"]').getAttribute('aria-label'),/3 days in a row/);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+      for(const [id,state,word] of [['06','solved','Solved'],['28','streak','3 days in a row']]){
+        const opener=page.locator('[data-action="daily-calendar-'+id+'"]');
+        const badge=opener.locator('.catalog-daily-mark');
+        assert.match(await opener.getAttribute('aria-label'),new RegExp(word));
+        assert.equal(await badge.getAttribute('data-marker'),state);
+        assert.equal(await badge.getAttribute('aria-hidden'),'true');
+        const [target,marker,icon,calendarIcon]=await Promise.all([
+          opener.boundingBox(),badge.boundingBox(),badge.locator('svg').boundingBox(),opener.locator(':scope > svg').boundingBox(),
+        ]);
+        assert.equal(marker.width,15);
+        assert.equal(icon.width,11);
+        assert.equal(icon.height,11);
+        assert.ok(icon.x>=marker.x&&icon.x+icon.width<=marker.x+marker.width,'símbolo inteiro dentro do selo');
+        assert.ok(marker.x+marker.width<=target.x+target.width,'selo inteiro dentro do botão');
+        assert.ok(marker.x+marker.width/2>calendarIcon.x+calendarIcon.width,'selo separado do calendário');
+      }
       const calendarButton=page.locator('[data-action="daily-calendar-28"]');
       assert.equal(await page.locator('.daily-calendar-trigger').count(),games.length);
       assert.equal(await page.locator(".catalog-levels-trigger").count(),games.length);
@@ -383,7 +400,7 @@ async function checkDailyPage(){
       await page.locator('.home-menu').waitFor();
       await page.reload();
       await page.locator('.home-menu').waitFor();
-      assert.equal(await page.locator('.catalog-daily-mark').count(),1);
+      assert.equal(await page.locator('.catalog-daily-mark').count(),2);
       await page.locator('[data-action="view-menu"]').click();
       await page.locator('.home-menu').waitFor();
     }finally{await context.close();}

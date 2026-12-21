@@ -16,6 +16,8 @@ const monthDate=month=>dateInUtc(month+'-01');
 const attributes=text=>String(text).replace(/[&"<>'\u0060]/g,char=>({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;',"'":'&#39;','`':'&#96;'}[char]));
 const check='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg>';
 const flame='<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.6 1.4c.4 3-1.4 4.6-3 6.2C6.4 8.8 6 10 6.2 11.3c-1.2-.6-1.8-1.7-1.8-3.4C2.9 9.4 2 11.1 2 13a7.4 7.4 0 0 0 14.8 0c0-4.3-2.4-7.9-6.2-11.6Zm-.9 16a2.5 2.5 0 0 1-2.4-2.6c0-1.2.8-2.4 2.5-4 1.9 1.7 2.6 2.8 2.6 4a2.6 2.6 0 0 1-2.7 2.6Z"/></svg>';
+// Uma silhueta com mais margem continua reconhecível no selo pequeno do menu.
+const catalogFlame='<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8.3 1.3c.2 2.5-1.5 3.8-2.2 5.4-.6-.4-.9-1-1-1.7C3.7 6.3 3 7.9 3 9.7a5 5 0 1 0 10 0c0-2.9-1.5-5.3-4.7-8.4ZM8 13.6a2 2 0 0 1-2-2c0-1 .8-2 2-3.3 1.3 1.3 2 2.3 2 3.3a2 2 0 0 1-2 2Z"/></svg>';
 const calendar='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="14" height="12" rx="2"/><path d="M3 9h14M7 3v4m6-4v4m-5 5h4"/></svg>';
 
 export function shiftArchiveMonth(month,offset) {
@@ -66,7 +68,8 @@ export function calendarButton(action,lang,game,{solved=false,streak=0}={}) {
   const title=strings(lang).calendar;
   const status=solved?' · '+strings(lang).done:'';
   const sequence=streak>1?' · '+strings(lang).streak.replace('{n}',streak):'';
-  const badge=solved?`<span class="catalog-daily-mark">${streak>1?flame:check}</span>`:'';
+  const marker=streak>1?'streak':'solved';
+  const badge=solved?`<span class="catalog-daily-mark" data-marker="${marker}" aria-hidden="true">${marker==='streak'?catalogFlame:check}</span>`:'';
   return action('daily-calendar-'+game.id,calendar+badge,{className:'daily-calendar-trigger',
     label:attributes(title+' · '+game.title+status+sequence),attrs:`aria-haspopup="dialog" title="${attributes(title)}"`});
 }
