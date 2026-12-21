@@ -107,7 +107,8 @@ jobs:
           path: ${{ runner.temp }}/pages/dot-and-rule
 
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    # A reposição é ignorada em merges, mas o pacote bem-sucedido deve ir ao ar.
+    if: always() && needs.package.result == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: package
     runs-on: ubuntu-24.04
     permissions:
