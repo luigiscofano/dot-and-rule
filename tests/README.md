@@ -9,7 +9,7 @@ Use Node.js 22 or later. Run `node --test tests/logic.test.mjs` for the independ
 <details>
 <summary>Fluxos da aplicação</summary>
 
-`entrance.test.mjs` cobre a rota inicial, a ordem editorial do catálogo, o catálogo completo e a renderização dos filtros, e os quatro idiomas. O roteiro de navegador confirma o catálogo antes do primeiro tabuleiro, mostra as três categorias e só então inicia uma partida; no Chromium também verifica a evolução dos dois traços, a pausa antes do ponto e a saída da abertura pelo teclado.
+`entrance.test.mjs` cobre a rota inicial, a ordem editorial do catálogo, o catálogo completo sem faixa de filtros e o agrupamento por estilo, e os quatro idiomas. O roteiro de navegador confirma o catálogo antes do primeiro tabuleiro, mostra as três categorias e só então inicia uma partida; no Chromium também verifica a evolução dos dois traços, a pausa antes do ponto e a saída da abertura pelo teclado.
 
 O navegador verifica a confirmação de reinício no próprio jogo, com foco inicial na opção segura, cancelamento, Escape, confirmação e temas claro/escuro. O controle é exercitado nos 19 jogos.
 
