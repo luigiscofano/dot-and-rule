@@ -158,16 +158,34 @@ async function checkDailyPage(){
       },{version:1,completed,sessions});
       await page.goto(appUrl);
       await page.locator('.home-menu').waitFor();
+      const navigation=page.locator('.hub-navigation');
+      const swipe=async (selector,delta)=>page.locator(selector).evaluate((el,[dx,dy])=>{
+        const start=new Event('touchstart',{bubbles:true,cancelable:true});
+        Object.defineProperty(start,'touches',{value:[{clientX:160,clientY:330}]});
+        const end=new Event('touchend',{bubbles:true,cancelable:true});
+        Object.defineProperties(end,{touches:{value:[]},changedTouches:{value:[{clientX:160+dx,clientY:330+dy}]}});
+        el.dispatchEvent(start);
+        el.dispatchEvent(end);
+      },delta);
+      assert.equal(await navigation.locator('button').count(),2);
+      assert.equal(await navigation.locator('[aria-current="page"]').getAttribute('data-action'),'view-menu');
       if(touch){
-        await page.locator('.home-menu').evaluate(el=>{
-          const begin=new Event('touchstart',{bubbles:true,cancelable:true});
-          Object.defineProperty(begin,'touches',{value:[{clientX:260,clientY:330}]});
-          const end=new Event('touchend',{bubbles:true,cancelable:true});
-          Object.defineProperties(end,{touches:{value:[]},changedTouches:{value:[{clientX:90,clientY:335}]}});
-          el.dispatchEvent(begin);
-          el.dispatchEvent(end);
-        });
-      }else await page.locator('[data-action="view-dailies"]').press('Enter');
+        assert.equal(await navigation.evaluate(el=>getComputedStyle(el).position),'fixed');
+        assert.ok(Math.abs((await navigation.boundingBox()).y+(await navigation.boundingBox()).height-844)<2);
+        await swipe('.home-menu',[-11,135]);
+        assert.equal(new URL(page.url()).hash,'');
+        await swipe('.home-menu',[-95,4]);
+        await page.locator('#daily-page').waitFor();
+        await swipe('#daily-page',[105,-3]);
+        await page.locator('.home-menu').waitFor();
+        await navigation.locator('[data-action="view-dailies"]').tap();
+      }else{
+        assert.notEqual(await navigation.evaluate(el=>getComputedStyle(el).position),'fixed');
+        await swipe('.home-menu',[-95,4]);
+        assert.equal(new URL(page.url()).hash,'');
+        await navigation.locator('[data-action="view-dailies"]').press('Enter');
+      }
+      assert.equal(await navigation.locator('[aria-current="page"]').getAttribute('data-action'),'view-dailies');
       await page.locator('#daily-page').waitFor();
       assert.equal(new URL(page.url()).hash,'#daily');
       assert.equal(await page.locator('.daily-entry').count(),games.length);
@@ -176,6 +194,7 @@ async function checkDailyPage(){
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
       await page.locator('[data-action="open-daily-30"]').click();
       await page.getByRole('heading',{name:'Backbeat',exact:true}).waitFor();
+      assert.equal(await navigation.count(),0);
       const active=await page.evaluate(()=>JSON.parse(localStorage.getItem('dot-and-rule.save.v1')).active);
       assert.equal(active,dailyPuzzle(now,'30').key);
       await page.locator('.play-menu').click();
