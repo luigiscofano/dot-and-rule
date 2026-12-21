@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
 import { games } from '../src/app/session.mjs';
-import { revealPlayControl } from '../tests/play-controls.mjs';
+import { revealPlayControl, togglePlayTheme } from '../tests/play-controls.mjs';
 
 const output=resolve(process.env.GALLERY_DIR??'docs/galeria');
 const appUrl=process.env.APP_URL??'http://127.0.0.1:8765';
@@ -134,11 +134,13 @@ try{
       };
     },seed);
     const el=action=>page.locator(`#app [data-action="${action}"]`).first();
+    const activate=locator=>hasTouch?locator.tap():locator.click();
     const press=async action=>{
+      // No celular, o tema fica na página de Configurações, fora do jogo.
+      if(action==='theme') return togglePlayTheme(page,activate);
       const locator=action==='first-cell'?page.locator('#app .field .cell:not([disabled])').first():await revealPlayControl(page,action);
       assert.equal(await locator.getAttribute('disabled'),null,`Ação desabilitada: ${action}`);
-      if(hasTouch) await locator.tap(); else await locator.click();
-      if(action==='theme'&&await el('options').count()&&await el('options').getAttribute('aria-expanded')==='true') await el('options').tap();
+      await activate(locator);
     };
     await page.goto(appUrl);
     const go=async id=>{await press('menu');await press('g'+id);};
