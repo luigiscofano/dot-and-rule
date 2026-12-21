@@ -154,7 +154,7 @@ async function checkHubSwipeSurface(){
       }]);
       await dispatch('touchEnd',[]);
     };
-    await page.goto(appUrl+'/#daily');
+    await page.goto(new URL('#daily',appUrl).href);
     await page.locator('.home-menu').waitFor();
     assert.equal(new URL(page.url()).hash,'');
     const y=230;
@@ -786,7 +786,7 @@ async function checkProjectCredits(){
       const footer=page.locator('footer.site-credits');
       const checkCatalogEnd=async()=>{
         const gap=await footer.evaluate(el=>{
-          const last=document.querySelector('.guide-shelf:last-child .catalog-guide-card:last-child');
+          const last=document.querySelector('.guide-shelf:last-child .guide-card:last-child');
           return el.getBoundingClientRect().top-last.getBoundingClientRect().bottom;
         });
         assert.ok(gap>=0&&gap<=12,'os créditos devem vir logo após o último jogo: '+gap);
