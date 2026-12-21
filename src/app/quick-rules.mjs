@@ -20,7 +20,10 @@ function backbeatDrawing(after){
 
 function exampleFor(id){
   if(!examples.has(id)){
-    const {level,steps}=tutorials[id];
+    // O cartão de Cascade ensina a regra local antes das deduções de baixo para cima.
+    const {level,steps}=id==='08'
+      ? {level:{w:2,givens:{0:1,1:1}},steps:[{moves:[['cell',2],['shape',2]],focus:[2]}]}
+      : tutorials[id];
     const frames=makeTutorialFrames(id,level,steps);
     const next=frames.findIndex(frame=>frame.focus.length);
     const focus=frames[next].focus.map(index=>{
@@ -64,6 +67,6 @@ export function quickRules(id,lang,t){
   const drawing=quickDrawing(id,lang,t);
   const body=id==='30'
     ? `<ol class="quick-steps"><li>${t('quick-beat-row')}</li><li>${t('quick-beat-column')}</li><li>${t('quick-beat-cross')}</li></ol>`
-    : `<p>${t('rule-'+id)}</p>`;
+    : `<p>${t('rule-'+id)}</p>${id==='08'?`<p class="quick-gesture">${t('quick-cascade-example')}</p>`:''}`;
   return `<section class="quick-rules" data-rules-for="${id}" aria-labelledby="quick-rules-heading"><h2 id="quick-rules-heading">${t('quick-rules')}</h2>${body}<p class="quick-gesture">${t('guide-'+id)}</p>${drawing}</section>`;
 }

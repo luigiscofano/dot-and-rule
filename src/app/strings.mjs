@@ -167,6 +167,12 @@ export const copy = {
   seed: ['Seed', 'Semente', 'Semilla', 'Graine'],
   undo: ['Undo', 'Desfazer', 'Deshacer', 'Annuler'],
   'game-options': ['Game options','Opções do jogo','Opciones del juego','Options du jeu'],
+  'quick-cascade-example':[
+    'Follow the cycle: dot → triangle → square → dot. The two triangles above match, so the cell directly below is a square.',
+    'Siga o ciclo: ponto → triângulo → quadrado → ponto. Como os dois triângulos de cima são iguais, a casa logo abaixo recebe um quadrado.',
+    'Sigue el ciclo: punto → triángulo → cuadrado → punto. Los dos triángulos de arriba son iguales, así que la casilla justo debajo lleva un cuadrado.',
+    'Suivez le cycle : point → triangle → carré → point. Les deux triangles du haut sont identiques : la case juste en dessous reçoit un carré.',
+  ],
   'quick-rules': ['Quick rules','Regras rápidas','Reglas rápidas','Règles rapides'],
   'quick-before': ['Before','Antes','Antes','Avant'],
   'quick-after': ['After','Depois','Después','Après'],

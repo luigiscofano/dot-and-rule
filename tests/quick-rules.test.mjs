@@ -4,6 +4,7 @@ import {quickRules} from '../src/app/quick-rules.mjs';
 import {revealHintMark,revealHintNotice} from '../src/app/hint-viewport.mjs';
 import {games} from '../src/app/session.mjs';
 import {copy} from '../src/app/strings.mjs';
+import {childShape} from '../src/logic/deductions.mjs';
 
 test('regras dos jogos ativos mostram uma ação real sem controles duplicados',()=>{
   for(const {id} of games)for(const [i,lang] of ['en','pt-BR','es','fr'].entries()){
@@ -17,6 +18,19 @@ test('regras dos jogos ativos mostram uma ação real sem controles duplicados',
     const figure=part=>part.slice(part.indexOf('<div class="quick-illustration">'));
     assert.notEqual(figure(before),figure(after).replace(/<\/div><\/section>$/,''),id);
   }
+});
+
+test('Cascade: o exemplo mostra o quadrado abaixo dos dois triângulos fixos',()=>{
+  assert.equal(childShape(1,1),2);
+  const html=quickRules('08','pt-BR',key=>copy[key]?.[1]??'');
+  assert.match(html,/dois triângulos de cima são iguais/);
+  const [before,after]=html.split('<span class="quick-example-arrow">→</span>');
+  for(const figure of [before,after]){
+    const board=figure.slice(figure.indexOf('<div class="cascade"'));
+    assert.equal([...board.matchAll(/class="symbol triangle"/g)].length,2);
+  }
+  assert.match(before,/vacant quick-change/);
+  assert.match(after,/played quick-change"><span[^>]*class="symbol square"/);
 });
 
 test('abrir dica não move a tela sem necessidade e nunca joga automaticamente',()=>{

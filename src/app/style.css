@@ -592,6 +592,8 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
 .quick-illustration :is(.tools,.slant-tip) { display:none; }
 .quick-illustration .symbol { width:min(58%,19px); }
 .quick-illustration .symbol.dot { width:min(44%,16px); }
+.quick-illustration .cycle { gap:clamp(2px,4cqi,6px); }
+.quick-illustration .cycle .symbol { flex:none; width:clamp(7px,9cqi,12px); }
 .quick-illustration .node { min-width:0; width:70%; font-size:clamp(9px,9cqi,13px); }
 .quick-illustration .numeric { font-size:clamp(9px,9cqi,13px); }
 .quick-illustration :is(.vote,.seam-mark) { width:clamp(12px,12cqi,17px); height:auto; aspect-ratio:1; font-size:clamp(8px,8cqi,11px); }
