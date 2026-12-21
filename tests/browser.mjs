@@ -543,7 +543,7 @@ async function checkMenuPresentation(){
       await compact.check();
       await menu.click();
       assert.equal(await page.locator('.catalog--compact').count(),1);
-      assert.equal(await catalog.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width<500?2:5);
+      assert.equal(await catalog.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width<=760?2:width<=1019?3:4);
       await checkEmblems();
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
       await cards.first().click();
