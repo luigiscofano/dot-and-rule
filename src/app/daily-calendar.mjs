@@ -62,10 +62,13 @@ export function archiveMonth(month,{gameId,earliest=dailyArchiveStart,today=date
   };
 }
 
-export function calendarButton(action,lang,game) {
+export function calendarButton(action,lang,game,{solved=false,streak=0}={}) {
   const title=strings(lang).calendar;
-  return action('daily-calendar-'+game.id,calendar,{className:'daily-calendar-trigger',
-    label:attributes(title+' · '+game.title),attrs:`aria-haspopup="dialog" title="${attributes(title)}"`});
+  const status=solved?' · '+strings(lang).done:'';
+  const sequence=streak>1?' · '+strings(lang).streak.replace('{n}',streak):'';
+  const badge=solved?`<span class="catalog-daily-mark">${streak>1?flame:check}</span>`:'';
+  return action('daily-calendar-'+game.id,calendar+badge,{className:'daily-calendar-trigger',
+    label:attributes(title+' · '+game.title+status+sequence),attrs:`aria-haspopup="dialog" title="${attributes(title)}"`});
 }
 
 function calendarContent({month,lang,game,earliest,today,completed}) {

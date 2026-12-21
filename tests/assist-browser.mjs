@@ -12,6 +12,8 @@ try{
   await page.goto(process.env.APP_URL ?? 'http://127.0.0.1:8765/');
   if(await a('menu').count()) await enter('menu');
   await enter('g01');
+  await enter('levels');
+  await enter('l1');
   await selectPlayLanguage(page,'pt-BR');
   const solution=solveMirror(getLevel('01:1'));
   const editable=await page.locator('.field button:not(:disabled)').evaluateAll(x=>x.map(y=>y.dataset.action));

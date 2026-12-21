@@ -2,7 +2,7 @@
 
 Si l’ancien menu s’affiche encore, [ouvrez l’édition actuelle](https://luigiscofano.github.io/dot-and-rule/jogar/) dans le même navigateur. Ne supprimez pas les données du site : elles contiennent votre progression.
 
-Le **Défi du jour** propose une grille distincte par jeu, chaque jour. Ouvrez-le depuis le jeu ou depuis la page des défis du jour. La difficulté est tirée parmi Facile, Moyen, Difficile et Très difficile, et la grille reste la même pour tout le monde jusqu’à minuit UTC. La progression est séparée de la campagne et les parties en cours restent enregistrées dans leur jeu.
+Le **Défi du jour** propose une grille distincte par jeu, chaque jour. Sélectionnez un jeu dans le menu pour ouvrir le défi du jour. Utilisez le calendrier à côté de la carte pour choisir une autre date, et l’icône en escalier pour ouvrir **Niveaux 1–10**. Les niveaux sont également accessibles dans le jeu. La difficulté est tirée parmi Facile, Moyen, Difficile et Très difficile, et la grille reste la même pour tout le monde jusqu’à minuit UTC. La progression est séparée de la campagne et les parties en cours restent enregistrées dans leur jeu.
 
 Jouez dans le navigateur, sans compte. Sur iPhone, ouvrez Safari ; pour installer, touchez Partager → Sur l’écran d’accueil.
 
@@ -45,7 +45,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 Créé par Luigi Scofano de Araujo. Consultez la [mention des droits d’auteur](COPYRIGHT.md).
 
-**Page des défis du jour :** Sur téléphone, utilisez la barre du bas ou balayez entre Menu, Défis du jour et Paramètres. Le geste fonctionne aussi dans l’espace vide au-dessus de la barre inférieure. Sur ordinateur, utilisez les boutons de navigation. La page Paramètres regroupe la langue, le thème clair ou sombre et l’affichage du catalogue. Chaque jeu affiche une coche lorsque le défi du jour est résolu et sa propre série de jours consécutifs en UTC. Les séries restent sur cet appareil. Ouvrez le calendrier de chaque jeu pour jouer aux défis précédents sur leur plateau d’origine et retrouver les jours déjà terminés. Les dates futures ne sont pas jouables. Un cercle vide marque un défi jouable et une coche cerclée marque un défi réussi. Une flamme remplace la coche du jour après au moins deux jours de suite sur ce jeu.
+**Menu et défis du jour :** Sur téléphone, utilisez la barre du bas ou balayez entre Jeux et Paramètres. Le geste fonctionne aussi dans l’espace vide au-dessus de la barre inférieure. Sur ordinateur, utilisez les boutons de navigation. La page Paramètres regroupe la langue, le thème clair ou sombre et l’affichage du catalogue. Chaque jeu affiche une coche lorsque le défi du jour est résolu et sa propre série de jours consécutifs en UTC. Les séries restent sur cet appareil. Ouvrez le calendrier de chaque jeu pour jouer aux défis précédents sur leur plateau d’origine et retrouver les jours déjà terminés. Les dates futures ne sont pas jouables. Un cercle vide marque un défi jouable et une coche cerclée marque un défi réussi. Une flamme remplace la coche du jour après au moins deux jours de suite sur ce jeu.
 
 <details>
 <summary>Interface, langues, installation et thèmes</summary>

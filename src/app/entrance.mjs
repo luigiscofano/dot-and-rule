@@ -1,18 +1,14 @@
+import {calendarButton} from './daily-calendar.mjs';
 import {catalogIcon} from './catalog-icons.mjs';
 import {catalogDescription} from './catalog-description.mjs';
 import {paintOpeningInk} from './opening-ink.mjs';
 
 const shellLabels = {
   heading:['Choose a game','Escolha um jogo','Elige un juego','Choisissez un jeu'],
+  'campaign-levels':['Levels 1–10','Fases 1–10','Niveles 1–10','Niveaux 1–10'],
   'hub-games':['Games','Jogos','Juegos','Jeux'],
   'menu-daily':['Daily Puzzle','Desafio do dia','Reto del día','Défi du jour'],
   'hub-nav':['Site pages','Páginas do site','Páginas del sitio','Pages du site'],
-  'hub-dailies':['Daily Puzzles','Desafios diários','Retos diarios','Défis du jour'],
-  'hub-intro':['One new puzzle per game. The boards change at midnight UTC.','Um desafio novo por jogo. Os tabuleiros mudam à meia-noite UTC.','Un reto nuevo por juego. Los tableros cambian a medianoche UTC.','Un nouveau défi par jeu. Les grilles changent à minuit UTC.'],
-  'hub-play':['Play','Jogar','Jugar','Jouer'],
-  'hub-streak-one':['1-day streak','Sequência de 1 dia','Racha de 1 día','Série de 1 jour'],
-  'hub-streak-many':['{n}-day streak','Sequência de {n} dias','Racha de {n} días','Série de {n} jours'],
-  'hub-streak-none':['No streak yet','Sem sequência','Sin racha aún','Pas encore de série'],
   'menu-daily-done':['Solved','Concluído','Resuelto','Résolu'],
   'menu-catalog':['Back to menu','Voltar ao menu','Volver al menú','Retour au menu'],
   'menu-settings':['Settings','Configurações','Configuración','Paramètres'],
@@ -55,22 +51,25 @@ export function catalogNumbers(groups, games) {
   return new Map(ordered.map(({id},index)=>[id,String(index+1).padStart(2,'0')]));
 }
 
-const cardArrow='<svg class="guide-arrow" viewBox="0 0 14 14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 3 4 4-4 4"/></svg>';
+const levelsIcon='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.5h4v-4h4v-4h4M4 17h12"/></svg>';
 
-export function gameMenu({groups, games, numbers, t, action, completed, compact=false, language=0}) {
+export function gameMenu({groups, games, numbers, t, action, completed, dailyStatus=()=>({}), lang, compact=false, language=0}) {
   const sections=groups.map(group=>{
     const shelf=gamesInGroup(games,group);
     const entries=shelf.map(game=>{
       const count=completed(game.id);
       const progress=count?`<small class="guide-progress">${count}/10</small>`:'';
       const description=catalogDescription(game.id,language)??'';
-      return action('g'+game.id,`<span class="guide-art"><span class="guide-emblem">${catalogIcon(game.id)}</span>${cardArrow}</span>
+      const daily=dailyStatus(game.id);
+      return `<div class="guide-card">${action('g'+game.id,`<span class="guide-art"><span class="guide-emblem">${catalogIcon(game.id)}</span></span>
         <span class="guide-copy"><span class="catalog-title">${game.title}</span>
         <span class="guide-description">${description}</span>${progress}</span>`,{
           className:'catalog-guide-card',
           attrs:`data-category="${game.group}" data-catalog-index="${numbers.get(game.id)}"`,
-          label:`${game.title}: ${count}/10 ${t('progress')}`,
-        });
+          label:`${game.title} · ${t('menu-daily')}`,
+        })}${calendarButton(action,lang,game,daily)}${action('catalog-levels-'+game.id,levelsIcon,{
+        className:'catalog-levels-trigger',label:t('campaign-levels')+' · '+game.title,attrs:'aria-haspopup="dialog"',
+      })}</div>`;
     }).join('');
     return `<section class="guide-shelf" data-category="${group}">
       <h2><span aria-hidden="true" class="catalog-dot"></span>${t(group)}</h2>

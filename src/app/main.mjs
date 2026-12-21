@@ -22,9 +22,9 @@ import {revealHintMark,revealHintNotice} from './hint-viewport.mjs';
 import {boardKeydown,focusAfterAction} from './keyboard.mjs';
 import {catalogNumbers,entranceCopy,gameFromHash,gameMenu,showOpening,themeIcon,wordmark} from './entrance.mjs';
 import {enableButtonMotion} from './button-motion.mjs';
-import {openDailyCalendar} from './daily-calendar.mjs';
-import {dailyFromKey,dailyPuzzle} from './daily-menu.mjs';
-import {dailyPage,hubNavigation} from './daily-page.mjs';
+import {archiveRound,archiveStartFor,openDailyCalendar} from './daily-calendar.mjs';
+import {dailyFromKey,dailyPuzzle,dailyStreak} from './daily-menu.mjs';
+import {hubNavigation} from './hub-tabs.mjs';
 import {hubPages,hubHashes,hubMotion} from './hub-navigation.mjs';
 
 enableButtonMotion();
@@ -51,9 +51,9 @@ const groups = ['position','lines','patterns'];
 const numbers = catalogNumbers(groups,games);
 let menu = true, randomOpen = false, randomDifficulty = difficulties[0], message = null;
 const wideGame=matchMedia('(min-width: 920px)');
-let hub='menu', fromDailyHub=false;
-const motion=hubMotion(root,()=>menu&&!dailyCalendar?.dialog.open?hub:null,switchHub);
-let loadedKey, level, generation, rejectedCycle, victoryFrame, openPanel, restartDialog, dailyHubDate, dailyCalendar;
+let hub='menu';
+const motion=hubMotion(root,()=>menu&&!dailyCalendar?.dialog.open&&!campaignDialog?.open?hub:null,switchHub);
+let loadedKey, level, generation, rejectedCycle, victoryFrame, openPanel, restartDialog, catalogDate, dailyCalendar, campaignDialog;
 function clearPendingMove(){rejectedCycle=null;}
 const id = () => save.active.split(':')[0];
 function gameState() {
@@ -89,6 +89,7 @@ function renderScreen(focusHeading=false) {
 }
 const go = k => {
   if(dailyCalendar?.dialog.open) dailyCalendar.dialog.close();
+  campaignDialog?.close();
   restartDialog?.close('cancel');
   const game=gameFor(k.split(':')[0]);
   save.lastGroup[game.group]=game.id;
@@ -97,13 +98,13 @@ const go = k => {
   message=null;
   randomOpen=false;
   openPanel=null;
-  const hash='#game-'+game.id;
-  if(location.hash!==hash) history[menu?'pushState':'replaceState']({dailyHub:menu?hub==='dailies':fromDailyHub},'',hash);
-  fromDailyHub=menu?hub==='dailies':fromDailyHub;
+  const round=dailyFromKey(k);
+  const hash='#game-'+game.id+(round?'/'+round.date:'');
+  if(location.hash!==hash) history[menu?'pushState':'replaceState'](null,'',hash);
   menu=false;
 };
 function switchHub(next,swipe=false){
-  if(!menu||hub===next||!hubPages.includes(next)||dailyCalendar?.dialog.open)return false;
+  if(!menu||hub===next||!hubPages.includes(next)||dailyCalendar?.dialog.open||campaignDialog?.open)return false;
   const previous=hub;
   const outgoing=swipe?null:motion.capture();
   history.pushState(null,'',hubHashes[next]||location.pathname+location.search);
@@ -115,9 +116,11 @@ function switchHub(next,swipe=false){
 }
 function routeFromLocation(){
   if(dailyCalendar?.dialog.open) dailyCalendar.dialog.close();
+  campaignDialog?.close();
   hub=hubPages.find(page=>hubHashes[page]===location.hash)||'menu';
-  fromDailyHub=history.state?.dailyHub===true;
-  const selected=gameFor(gameFromHash(location.hash))?.id;
+  const [base,stamp,...rest]=location.hash.split('/');
+  const selected=rest.length===0?gameFor(gameFromHash(base))?.id:null;
+  const archived=selected&&stamp?archiveRound(selected,stamp,{earliest:archiveStartFor(selected,save)}):null;
   // Endereços de jogos descontinuados voltam ao catálogo sem abrir um tabuleiro inválido.
   if (!selected && hub==='menu' && location.hash) history.replaceState(null,'',location.pathname+location.search);
   menu=!selected;
@@ -125,7 +128,9 @@ function routeFromLocation(){
   message=null;
   randomOpen=false;
   openPanel=null;
-  if(selected&&selected!==id()) save.active=campaignKey(selected,save.lastCampaign[selected]);
+  if(archived) save.active=archived.key;
+  else if(selected&&(selected!==id()||dailyFromKey(save.active))) save.active=campaignKey(selected,save.lastCampaign[selected]);
+  if(selected&&stamp!==undefined&&!archived) history.replaceState(null,'',base);
 }
 
 function goGame(otherId) { go(campaignKey(otherId,save.lastCampaign[otherId])); }
@@ -293,6 +298,46 @@ function showGameOptions(){
   dialog.showModal();
   dialog.querySelector('[data-game-options-close]').focus({preventScroll:true});
 }
+// A mesma grade e os mesmos marcadores servem para escolher fases no menu ou no jogo.
+function campaignButtons(gameId,current=0){
+  return `<div class="levels" role="group" aria-label="${t('campaign-levels')}">${Array.from({length:10},(_,idx)=>{
+    const n=idx+1,completed=save.completed[campaignKey(gameId,n)];
+    const style=completed===true?'legacy':completed;
+    const status=style?t('completion-'+style):'';
+    const check=completed?'<svg class="phase-check" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6l3 3 5-6"/></svg>':'';
+    return action('l'+n,check?`<span class="phase-number">${n}</span>${check}`:n,{
+      label:t('level')+' '+n+(status?' · '+status:''),
+      attrs:`aria-pressed="${current===n}"${style?` data-completion="${style}" title="${status}"`:''}`,
+    });
+  }).join('')}</div>`;
+}
+function openCampaign(game,openerAction){
+  if(campaignDialog?.open)return;
+  const dialog=document.createElement('dialog');
+  campaignDialog=dialog;
+  dialog.className='catalog-campaign-dialog';
+  dialog.setAttribute('aria-labelledby','catalog-campaign-title');
+  dialog.innerHTML=`<header><h2 id="catalog-campaign-title" tabindex="-1">${game.title} · ${t('campaign-levels')}</h2>
+    <button type="button" data-campaign-close aria-label="${t('close')}">×</button></header>
+    <div class="phase-picker">${campaignButtons(game.id)}</div>`;
+  document.body.append(dialog);
+  dialog.addEventListener('click',event=>{
+    if(event.target===dialog||event.target.closest('[data-campaign-close]')){dialog.close();return;}
+    const selected=/^l(10|[1-9])$/.exec(event.target.closest('[data-action]')?.dataset.action??'');
+    if(!selected)return;
+    const n=Number(selected[1]);
+    save.lastCampaign[game.id]=n;
+    go(campaignKey(game.id,n));
+    renderScreen(true);
+  });
+  dialog.addEventListener('close',()=>{
+    dialog.remove();
+    if(campaignDialog===dialog)campaignDialog=null;
+    if(menu&&hub==='menu')root.querySelector(`[data-action="${openerAction}"]`)?.focus({preventScroll:true});
+  },{once:true});
+  dialog.showModal();
+  dialog.querySelector('h2').focus();
+}
 function render() {
   document.documentElement.lang = save.lang;
   document.querySelector("#copyright-link").textContent=t("copyright");
@@ -309,10 +354,10 @@ function render() {
     liveStatus.textContent='';
     const stored=writeSave(storage,save);
     const date=new Date();
-    dailyHubDate=hub==='dailies'?date.toISOString().slice(0,10):null;
+    catalogDate=hub==='menu'?dailyPuzzle(date).date:null;
     const view=hub==='settings'?settingsPage({t,options:languageOptions(save.lang),compact:save.compact,dark:isDark(),action})
-      :hub==='dailies'?dailyPage({action,t,games:[...games].sort((a,b)=>numbers.get(a.id)-numbers.get(b.id)),completed:save.completed,date,lang:save.lang})
-      :gameMenu({groups,games,numbers,t,action,compact:save.compact,language,
+      :gameMenu({groups,games,numbers,t,action,compact:save.compact,language,lang:save.lang,
+        dailyStatus:id=>dailyStreak(save.completed,dailyPuzzle(date,id)),
         completed:id=>Array.from({length:10},(_,i)=>save.completed[campaignKey(id,i+1)]).filter(Boolean).length});
     root.innerHTML=mast+hubNavigation(action,t,hub)+view+
       (!stored?`<p role="status">${t('saveError')}</p>`:'');
@@ -330,22 +375,14 @@ function render() {
   if(celebrate) recordCompletion(save,save.active,s.assistanceUsed===true);
   else if(done&&!save.completed[save.active]) save.completed[save.active]=true;
   const stored=writeSave(storage,save);
-  const levels = `<div class="phase-picker" id="campaign-choices" ${openPanel!=='levels'?'hidden':''}><div class="levels" role="group" aria-label="${t('campaign')}">${Array.from({length:10},(_,idx)=>{
-    const n=idx+1, current=!random && Number(value)===n, completed=save.completed[campaignKey(id(),n)];
-    const style=completed===true?'legacy':completed;
-    const status=style?t('completion-'+style):'';
-    return action('l'+n,completed ? `<span class="phase-number">${n}</span><svg class="phase-check" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6l3 3 5-6"/></svg>` : n,{
-      label:t('level')+' '+n+(status?' · '+status:''),
-      attrs:`aria-pressed="${current}"${style?` data-completion="${style}" title="${status}"`:''}`,
-    });
-  }).join('')}</div></div>`;
+  const levels = `<div class="phase-picker" id="campaign-choices" ${openPanel!=='levels'?'hidden':''}>${campaignButtons(game.id,!daily&&!random?Number(value):0)}</div>`;
   const randomForm = `<div id="random-setup" class="random" ${randomOpen?'':'hidden'}>${randomOpen?`<label for="difficulty">${t('difficulty')}</label><select id="difficulty">${difficulties.map(d=>`<option value="${d}" ${d===randomDifficulty?'selected':''}>${t(d)}</option>`).join('')}</select>${action('generate',t('generate'),{off:!!generation})}`:''}</div>`;
   const help=action('tutorial',bookIcon+`<span>${t('tutorial')}</span>`,{className:'notebook-control game-help',attrs:'aria-haspopup="dialog"'});
   const settingsButton=action('options','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>',{
     label:t('game-options'),className:'game-options-toggle',attrs:`aria-expanded="${openPanel==='options'}" aria-controls="game-options" aria-haspopup="dialog"`,
   });
   const archiveDate=daily&&round.date!==today.date?new Intl.DateTimeFormat(save.lang,{dateStyle:'medium',timeZone:'UTC'}).format(new Date(round.date+'T00:00:00Z')):null;
-  const phaseLabel=daily?(archiveDate?archiveDate+' · ':'')+(round.difficulty?t(round.difficulty):t('menu-daily')):random?`${t(value)} · ${t('seed')} ${seed}`:t('level')+' '+value;
+  const phaseLabel=random?`${t(value)} · ${t('seed')} ${seed}`:daily?t('campaign-levels'):t('level')+' '+value;
   const phaseButton=action('levels',`<span class="eyebrow">${phaseLabel}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>`,{
     className:'phase-toggle',attrs:`aria-expanded="${openPanel==='levels'}" aria-controls="campaign-choices"`,
   });
@@ -355,18 +392,20 @@ function render() {
       <button type="button" data-game-options-close aria-label="${t('close')}" autofocus><span aria-hidden="true">×</span></button>
     </header>
     ${action('random',t('random'),{className:'random-toggle',attrs:`aria-expanded="${randomOpen}" aria-controls="random-setup"`})}
-    ${(random||daily)?action('campaign',t('campaign')):''}
+    ${random?action('campaign',t('campaign')):''}
     ${assist}
   </dialog>`;
   const dailyComplete=Boolean(save.completed[today.key]);
   const dailyLabel=t('menu-daily');
-  const dailyControl=action('daily-game',dailyLabel+(dailyComplete?' <span aria-hidden="true">✓</span>':''),{
-    className:'phase-daily',label:dailyComplete?dailyLabel+' · '+t('menu-daily-done'):dailyLabel,
-    attrs:`aria-pressed="${save.active===today.key}"`,
-  });
+  const dailyControl=daily&&!archiveDate
+    ?`<span class="phase-daily daily-phase-label">${dailyLabel}${round.difficulty?' · '+t(round.difficulty):''}${dailyComplete?' <span aria-label="'+t('menu-daily-done')+'">✓</span>':''}</span>`
+    :action('daily-game',dailyLabel+(dailyComplete?' <span aria-hidden="true">✓</span>':''),{
+      className:'phase-daily',label:dailyComplete?dailyLabel+' · '+t('menu-daily-done'):dailyLabel,
+    });
+  const archiveLabel=archiveDate?`<span class="phase-archive daily-phase-label">${archiveDate} · ${t(round.difficulty)}</span>`:'';
   const intro=`<div class="intro">
     <div class="play-heading">${action('menu','<span aria-hidden="true">‹</span> Menu',{className:'play-menu'})}<h1 tabindex="-1">${game.title}</h1><div class="play-heading-controls">${settingsButton}</div></div>
-    <div class="play-phase">${phaseButton}${levels}${dailyControl}</div>${randomForm}
+    <div class="play-phase">${archiveLabel}${dailyControl}${phaseButton}${levels}</div>${randomForm}
   </div>`;
   const notice = (generation?['randomWorking','randomBandSearch']:message) ?? (done ? ['levelComplete','success'] : null);
   const [kind,detail]=notice??[];
@@ -430,7 +469,12 @@ root.addEventListener('click',event=>{
     return;
   }
   if(menu&&a.startsWith('view-')){switchHub(a.slice(5));return;}
-  if(menu&&hub==='dailies'&&/^daily-calendar-\d{2}$/.test(a)){
+  if(menu&&hub==='menu'&&/^catalog-levels-\d{2}$/.test(a)){
+    const game=gameFor(a.slice(-2));
+    if(game)openCampaign(game,a);
+    return;
+  }
+  if(menu&&hub==='menu'&&/^daily-calendar-\d{2}$/.test(a)){
     if(dailyCalendar?.dialog.open)return;
     const game=gameFor(a.slice(-2));
     if(game){
@@ -445,20 +489,17 @@ root.addEventListener('click',event=>{
     }
     return;
   }
-  if(menu&&hub==='dailies'&&/^open-daily-\d{2}$/.test(a)){
-    const game=gameFor(a.slice(-2));
-    if(game){go(dailyPuzzle(new Date(),game.id).key);renderScreen(event.detail===0);}
-    return;
-  }
-  if(a==='menu'||/^g\d+$/.test(a)){
+  if(a==='menu'||(menu&&hub==='menu'&&/^g\d{2}$/.test(a))){
     cancelGeneration();
     clearPendingMove();
     if(a==='menu'){
-      const backToDailies=fromDailyHub&&Boolean(dailyFromKey(save.active));
-      history.pushState(null,'',backToDailies?'#daily':location.pathname+location.search);
+      history.pushState(null,'',location.pathname+location.search);
       routeFromLocation();
-    } else if(a.slice(1)===id()&&!dailyFromKey(save.active)) go(save.active);
-    else goGame(a.slice(1));
+    }else{
+      const game=gameFor(a.slice(1));
+      if(!game)return;
+      go(dailyPuzzle(new Date(),game.id).key);
+    }
     renderScreen(event.detail===0);
     return;
   }
@@ -497,7 +538,7 @@ root.addEventListener('click',event=>{
   message = null;
   if(!/^(?:c\d+|rotate-[0-3])$/.test(a)) clearPendingMove();
   const changesLevel=/^l\d+$/.test(a) || a==='advance' || a==='back-level';
-  const changesScreen=changesLevel || a==='campaign';
+  const changesScreen=changesLevel||a==='campaign';
   if (a==='assist') save.assisted=!save.assisted;
   else if (changesLevel) {
     const n = /^l/.test(a) ? Number(a.slice(1)) : Number(save.active.split(':')[1])+(a==='advance'?1:-1);
@@ -579,7 +620,11 @@ window.addEventListener('popstate',()=>{
 });
 function refreshDailyMenu(){
   if(dailyCalendar?.dialog.open){dailyCalendar.refresh();return;}
-  if(!menu||(hub==='dailies'&&dailyHubDate!==dailyPuzzle().date)) render();
+  if(!menu||(hub==='menu'&&catalogDate!==dailyPuzzle().date)){
+    const focused=document.activeElement?.dataset.action;
+    render();
+    if(focused)root.querySelector(`[data-action="${CSS.escape(focused)}"]`)?.focus({preventScroll:true});
+  }
 }
 document.addEventListener('visibilitychange',()=>{
   if(!document.hidden) refreshDailyMenu();

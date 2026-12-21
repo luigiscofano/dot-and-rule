@@ -8,7 +8,7 @@ try{
   const button=id=>page.locator(`[data-action="${id}"]`).first();
   const active=()=>page.evaluate(()=>document.activeElement?.dataset.action);
   const key=id=>button(id).press('Enter');
-  const choose=async id=>{if(await button('menu').count())await key('menu');await key('g'+id);};
+  const choose=async id=>{if(await button('menu').count())await key('menu');await key('g'+id);await key('levels');await key('l1');};
   await page.goto(process.env.APP_URL??'http://127.0.0.1:8765');
   await choose('08');
   await key('c3');
