@@ -9,7 +9,7 @@ import {dialPair, generateRings, ringIds, ringsWon} from '../logic/rings.mjs';
 import {chooseCoverPair, coverIds, coversWon, generateCovers, underpassClue} from '../logic/covers.mjs';
 import {generateRotation, rotate, rotationIds, rotationWon, unionInk} from '../logic/rotation-prints.mjs';
 import { campaign } from './campaign.mjs';
-import {dailyDifficulties,dailyFromKey} from './daily-menu.mjs';
+import {archivedDailyLevel,dailyDifficulties,dailyFromKey} from './daily-menu.mjs';
 import { checkInflow, flowChannels } from '../logic/inflow.mjs';
 import { tandemDomains, tandemHint, tandemVictory } from '../logic/tandem.mjs';
 import { splitVoteHint, splitVoteVictory } from '../logic/split-vote.mjs';
@@ -92,7 +92,7 @@ export function readSave(storage) {
       const parts=k.split(':'), [id,value,seed]=parts;
       if (!gameDefinitions.some(game => game.id === id)) return false;
       if(parts.length===2)return /^(?:[1-9]|10)$/.test(value);
-      if(value==='daily'||value==='daily-v2')return Boolean(dailyFromKey(k));
+      if(value==='daily'||value==='daily-v2'||value==='daily-v3')return Boolean(dailyFromKey(k));
       if(parts.length!==3||!difficulties.includes(value))return false;
       const prefix=value==='expert'&&seed.startsWith(expertSeedPrefix)?expertSeedPrefix:
         id==='06'&&seed.startsWith(inflowSeedPrefix)?inflowSeedPrefix:'';
@@ -136,11 +136,12 @@ export function writeSave(storage, save) {
 const dailyLevels=new Map();
 export function getLevel(k) {
   const [id, value, seed] = k.split(':');
-  if(value==='daily'||value==='daily-v2'){
+  if(value==='daily'||value==='daily-v2'||value==='daily-v3'){
     const daily=dailyFromKey(k);
     const game=gameFor(id);
     if(!daily||!game) throw new Error('Invalid daily puzzle');
     if(daily.phase) return getLevel(campaignKey(daily.id,daily.phase));
+    if(value==='daily-v3')return archivedDailyLevel(id,daily.date);
     if(dailyLevels.has(k)) return dailyLevels.get(k);
     const result=pickCalibrated(game,daily.difficulty,daily.seed,l=>won(id,l,newSession(l)));
     if(!result) throw new Error('Could not generate the daily puzzle');
