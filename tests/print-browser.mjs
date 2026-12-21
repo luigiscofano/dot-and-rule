@@ -70,6 +70,26 @@ try{
       await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
       await preview.locator('form button').click();
     }
+    if(width===1440){
+      // Cinco fases exercitam a grade 2×2 completa e a última folha parcial.
+      await page.locator('#paper-add-level').selectOption('2');
+      await page.locator('[data-action="paper-add"]').click();
+      await page.locator('#paper-add-game').selectOption('27');
+      await page.locator('[data-action="paper-add"]').click();
+      await page.locator('#language').selectOption('fr');
+      await page.locator('#paper-layout').selectOption('4');
+      await previewButton.click();
+      assert.deepEqual(await preview.locator('.paper-print-page').evaluateAll(sheets=>sheets.map(sheet=>sheet.querySelectorAll('article').length)),[4,1]);
+      await preview.locator('[data-print-booklet]').click();
+      const printed=page.locator('body > .paper-print > .paper-print-page');
+      assert.deepEqual(await printed.evaluateAll(sheets=>sheets.map(sheet=>[...sheet.querySelectorAll('.paper-print-kicker')].map(label=>label.textContent.split(' / ')[1]))),[
+        Array(4).fill('Grille de jeu'),['Grille de jeu'],Array(4).fill('Une solution valide'),['Une solution valide'],
+      ]);
+      const pdf=await page.pdf({format:'A4'});
+      assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)??[]).length,4);
+      await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+      await preview.locator('form button').click();
+    }
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.close();
   }
