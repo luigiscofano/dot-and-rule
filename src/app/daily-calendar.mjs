@@ -1,12 +1,12 @@
-import {dailyFromKey,dailyPuzzle} from './daily-menu.mjs';
+import {dailyFromKey,dailyPuzzle,dailyStreak} from './daily-menu.mjs';
 
 export const dailyArchiveStart='2026-12-20';
 
 const labels={
-  en:{calendar:'Calendar',previous:'Previous month',next:'Next month',close:'Close',today:'Today',done:'Solved',pending:'Ready to play',unavailable:'Unavailable',help:'Choose a date to play its puzzle.'},
-  'pt-BR':{calendar:'Calendário',previous:'Mês anterior',next:'Próximo mês',close:'Fechar',today:'Hoje',done:'Concluído',pending:'Disponível para jogar',unavailable:'Indisponível',help:'Escolha uma data para jogar o desafio daquele dia.'},
-  es:{calendar:'Calendario',previous:'Mes anterior',next:'Mes siguiente',close:'Cerrar',today:'Hoy',done:'Resuelto',pending:'Disponible para jugar',unavailable:'No disponible',help:'Elige una fecha para jugar el reto de ese día.'},
-  fr:{calendar:'Calendrier',previous:'Mois précédent',next:'Mois suivant',close:'Fermer',today:'Aujourd’hui',done:'Résolu',pending:'Jouable',unavailable:'Indisponible',help:'Choisissez une date pour jouer au défi de ce jour.'},
+  en:{streak:'{n} days in a row',calendar:'Calendar',previous:'Previous month',next:'Next month',close:'Close',today:'Today',done:'Solved',pending:'Ready to play',unavailable:'Unavailable',help:'Choose a date to play its puzzle.'},
+  'pt-BR':{streak:'{n} dias seguidos',calendar:'Calendário',previous:'Mês anterior',next:'Próximo mês',close:'Fechar',today:'Hoje',done:'Concluído',pending:'Disponível para jogar',unavailable:'Indisponível',help:'Escolha uma data para jogar o desafio daquele dia.'},
+  es:{streak:'{n} días seguidos',calendar:'Calendario',previous:'Mes anterior',next:'Mes siguiente',close:'Cerrar',today:'Hoy',done:'Resuelto',pending:'Disponible para jugar',unavailable:'No disponible',help:'Elige una fecha para jugar el reto de ese día.'},
+  fr:{streak:'{n} jours de suite',calendar:'Calendrier',previous:'Mois précédent',next:'Mois suivant',close:'Fermer',today:'Aujourd’hui',done:'Résolu',pending:'Jouable',unavailable:'Indisponible',help:'Choisissez une date pour jouer au défi de ce jour.'},
 };
 const strings=lang=>labels[lang]??labels.en;
 const dateInUtc=stamp=>new Date(stamp+'T00:00:00Z');
@@ -15,6 +15,7 @@ const monthOf=stamp=>stamp.slice(0,7);
 const monthDate=month=>dateInUtc(month+'-01');
 const attributes=text=>String(text).replace(/[&"<>'\u0060]/g,char=>({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;',"'":'&#39;','`':'&#96;'}[char]));
 const check='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg>';
+const flame='<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.6 1.4c.4 3-1.4 4.6-3 6.2C6.4 8.8 6 10 6.2 11.3c-1.2-.6-1.8-1.7-1.8-3.4C2.9 9.4 2 11.1 2 13a7.4 7.4 0 0 0 14.8 0c0-4.3-2.4-7.9-6.2-11.6Zm-.9 16a2.5 2.5 0 0 1-2.4-2.6c0-1.2.8-2.4 2.5-4 1.9 1.7 2.6 2.8 2.6 4a2.6 2.6 0 0 1-2.7 2.6Z"/></svg>';
 const calendar='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="14" height="12" rx="2"/><path d="M3 9h14M7 3v4m6-4v4m-5 5h4"/></svg>';
 
 export function shiftArchiveMonth(month,offset) {
@@ -47,7 +48,11 @@ export function archiveMonth(month,{gameId,earliest=dailyArchiveStart,today=date
   while(monthOf(dateStamp(date))===month){
     const stamp=dateStamp(date);
     const round=archiveRound(gameId,stamp,{earliest,today});
-    cells.push({stamp,date:new Date(date),today:stamp===today,round,solved:Boolean(round&&completed[round.key])});
+    const solved=Boolean(round&&completed[round.key]);
+    // A chama é de hoje e exige uma sequência de pelo menos dois dias deste jogo.
+    const streak=stamp===today&&solved?dailyStreak(completed,round).streak:0;
+    const marker=!round?null:!solved?'pending':streak>=2?'streak':'solved';
+    cells.push({stamp,date:new Date(date),today:stamp===today,round,solved,streak,marker});
     date.setUTCDate(date.getUTCDate()+1);
   }
   while(cells.length%7) cells.push(null);
@@ -76,9 +81,12 @@ function calendarContent({month,lang,game,earliest,today,completed}) {
     if(!cell) return '<td></td>';
     const day=cell.date.getUTCDate();
     const state=cell.round?(cell.solved?t.done:t.pending):t.unavailable;
-    const label=fullDate.format(cell.date)+(cell.today?' · '+t.today:'')+' · '+state;
+    const sequence=cell.marker==='streak'?' · '+t.streak.replace('{n}',String(cell.streak)):'';
+    const label=fullDate.format(cell.date)+(cell.today?' · '+t.today:'')+' · '+state+sequence;
+    const symbol=cell.marker==='streak'?flame:cell.marker==='solved'?check:'';
+    const marker=`<span class="daily-day-marker" data-marker="${cell.marker}" aria-hidden="true">${symbol}</span>`;
     return `<td>${cell.round
-      ? `<button type="button" class="daily-calendar-day" data-day="${cell.stamp}" aria-label="${attributes(label)}"${cell.today?' aria-current="date"':''}${cell.solved?' data-solved="true"':''}><span>${day}</span>${cell.solved?check:''}</button>`
+      ? `<button type="button" class="daily-calendar-day" data-day="${cell.stamp}" aria-label="${attributes(label)}"${cell.today?' aria-current="date"':''}${cell.solved?' data-solved="true"':''}><span>${day}</span>${marker}</button>`
       : `<span class="daily-calendar-day daily-calendar-unavailable"><span aria-hidden="true">${day}</span><span class="daily-calendar-sr">${attributes(label)}</span></span>`}</td>`;
   }).join('')}</tr>`).join('');
   return `<header class="daily-calendar-header"><h2 id="daily-calendar-title">${attributes(game.title)} <span>· ${t.calendar}</span></h2><button type="button" data-calendar-close aria-label="${t.close}">×</button></header>
@@ -93,13 +101,30 @@ function calendarContent({month,lang,game,earliest,today,completed}) {
 
 export function openDailyCalendar({game,lang,completed={},sessions={},now=()=>new Date(),opener,onChoose}) {
   const earliest=archiveStartFor(game.id,{completed,sessions});
-  let month=monthOf(dateStamp(now())), chosen;
+  let renderedDate=dateStamp(now()), month=monthOf(renderedDate), chosen;
   const dialog=document.createElement('dialog');
   dialog.className='daily-calendar-dialog';
   dialog.setAttribute('aria-labelledby','daily-calendar-title');
   dialog.setAttribute('aria-describedby','daily-calendar-help');
-  function render(){
-    dialog.innerHTML=calendarContent({month,lang,game,earliest,today:dateStamp(now()),completed});
+  function render(today=dateStamp(now())){
+    renderedDate=today;
+    dialog.innerHTML=calendarContent({month,lang,game,earliest,today,completed});
+  }
+  function refresh(){
+    const today=dateStamp(now());
+    if(today===renderedDate||!dialog.open) return;
+    // Na virada UTC, atualize o mês que está à vista sem jogar o foco para o início.
+    const active=document.activeElement;
+    const day=active?.dataset.day;
+    const step=active?.dataset.monthStep;
+    const hadFocus=dialog.contains(active);
+    const wasClose=active?.hasAttribute('data-calendar-close');
+    render(today);
+    if(!hadFocus) return;
+    const target=day?dialog.querySelector(`[data-day="${day}"]`)
+      :step!==undefined?dialog.querySelector(`[data-month-step="${step}"]:not(:disabled)`)
+      :wasClose?dialog.querySelector('[data-calendar-close]'):null;
+    (target??dialog.querySelector('h3')).focus({preventScroll:true});
   }
   dialog.addEventListener('click',event=>{
     const button=event.target.closest('button');
@@ -139,5 +164,5 @@ export function openDailyCalendar({game,lang,completed={},sessions={},now=()=>ne
   document.body.append(dialog);
   dialog.showModal();
   (dialog.querySelector('[aria-current="date"]')??dialog.querySelector('[data-calendar-close]')).focus();
-  return dialog;
+  return {dialog,refresh};
 }

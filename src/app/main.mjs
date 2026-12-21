@@ -89,7 +89,7 @@ function renderScreen(focusHeading=false) {
   if(focusHeading) root.querySelector('h1')?.focus({preventScroll:true});
 }
 const go = k => {
-  if(dailyCalendar?.open) dailyCalendar.close();
+  if(dailyCalendar?.dialog.open) dailyCalendar.dialog.close();
   restartDialog?.close('cancel');
   const game=gameFor(k.split(':')[0]);
   save.lastGroup[game.group]=game.id;
@@ -104,7 +104,7 @@ const go = k => {
   menu=false;
 };
 function switchHub(next){
-  if(!menu||dailyHub===next||menuSettings?.open||dailyCalendar?.open)return false;
+  if(!menu||dailyHub===next||menuSettings?.open||dailyCalendar?.dialog.open)return false;
   const destination=next?'#daily':location.pathname+location.search;
   history.pushState(null,'',destination);
   routeFromLocation();
@@ -113,9 +113,9 @@ function switchHub(next){
     {duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:160,easing:'ease-out'});
   return true;
 }
-enableHubSwipe(root,()=>menu&&!menuSettings?.open&&!dailyCalendar?.open, switchHub);
+enableHubSwipe(root,()=>menu&&!menuSettings?.open&&!dailyCalendar?.dialog.open, switchHub);
 function routeFromLocation(){
-  if(dailyCalendar?.open) dailyCalendar.close();
+  if(dailyCalendar?.dialog.open) dailyCalendar.dialog.close();
   dailyHub=location.hash==='#daily';
   fromDailyHub=history.state?.dailyHub===true;
   const selected=gameFor(gameFromHash(location.hash))?.id;
@@ -438,15 +438,15 @@ root.addEventListener('click',event=>{
   }
   if(menu&&(a==='view-menu'||a==='view-dailies')){switchHub(a==='view-dailies');return;}
   if(menu&&dailyHub&&/^daily-calendar-\d{2}$/.test(a)){
-    if(dailyCalendar?.open)return;
+    if(dailyCalendar?.dialog.open)return;
     const game=gameFor(a.slice(-2));
     if(game){
-      const dialog=openDailyCalendar({game,lang:save.lang,completed:save.completed,sessions:save.sessions,
+      const calendar=openDailyCalendar({game,lang:save.lang,completed:save.completed,sessions:save.sessions,
         opener:()=>root.querySelector(`[data-action="${a}"]`),
         onChoose:round=>{go(round.key);renderScreen(true);}});
-      dailyCalendar=dialog;
-      dialog.addEventListener('close',()=>{
-        if(dailyCalendar===dialog)dailyCalendar=null;
+      dailyCalendar=calendar;
+      calendar.dialog.addEventListener('close',()=>{
+        if(dailyCalendar===calendar)dailyCalendar=null;
         if(menu)refreshDailyMenu();
       },{once:true});
     }
@@ -586,7 +586,8 @@ window.addEventListener('popstate',()=>{
   renderScreen(true);
 });
 function refreshDailyMenu(){
-  if(!menu||(!menuSettings?.open&&!dailyCalendar?.open&&menuDaily?.key!==dailyPuzzle().key)) render();
+  if(dailyCalendar?.dialog.open){dailyCalendar.refresh();return;}
+  if(!menu||(!menuSettings?.open&&menuDaily?.key!==dailyPuzzle().key)) render();
 }
 document.addEventListener('visibilitychange',()=>{
   if(!document.hidden) refreshDailyMenu();

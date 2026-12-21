@@ -49,3 +49,23 @@ test('botão independente do calendário tem nome por jogo nos quatro idiomas',(
     assert.match(args[2].attrs,/aria-haspopup="dialog"/);
   }
 });
+
+test('a chama acompanha apenas o dia atual concluído de uma sequência por jogo',()=>{
+  const gameId='28';
+  const markers=(today,completed,month='2027-01')=>Object.fromEntries(
+    archiveMonth(month,{gameId,today,completed}).weeks.flat().filter(Boolean).map(cell=>[cell.stamp,cell.marker]));
+  const finished=(...dates)=>Object.fromEntries(dates.map(date=>[`${gameId}:daily-v2:${date}`,'unassisted']));
+  const first=markers('2027-01-01',finished('2027-01-01'));
+  assert.equal(first['2027-01-01'],'solved');
+  assert.equal(first['2027-01-02'],null);
+  const streak=finished('2026-12-31','2027-01-01');
+  assert.equal(markers('2027-01-01',streak)['2027-01-01'],'streak');
+  assert.equal(markers('2027-01-01',streak,'2026-12')['2026-12-31'],'solved');
+  const pending=markers('2027-01-02',streak);
+  assert.equal(pending['2027-01-01'],'solved');
+  assert.equal(pending['2027-01-02'],'pending');
+  const next=markers('2027-01-02',{...streak,...finished('2027-01-02')});
+  assert.equal(next['2027-01-02'],'streak');
+  const broken=markers('2027-01-03',{...streak,...finished('2027-01-03'),'25:daily-v2:2027-01-02':'unassisted'});
+  assert.equal(broken['2027-01-03'],'solved');
+});
