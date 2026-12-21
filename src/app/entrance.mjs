@@ -92,10 +92,6 @@ export function gameMenu({groups, games, numbers, t, action, completed, compact=
       <div class="catalog-filters" role="group" aria-label="${t('catalog-filters')}">${filters}</div>
     </div>
     <div class="catalog${compact?' catalog--compact':''}">${sections}</div>
-    <section class="project-about" aria-labelledby="project-about-title">
-      <h2 id="project-about-title">${t('about-project')}</h2>
-      <p>${t('about-project-text')}</p>
-    </section>
   </main>`;
 }
 

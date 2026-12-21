@@ -64,9 +64,6 @@ button:disabled { cursor:default; }
 button:focus-visible,select:focus-visible,.picker:focus-within { outline:2px solid var(--ink); outline-offset:2px; z-index:5; }
 :is(h1,h2,h3,h4,h5,h6)[tabindex="-1"]:focus { outline:none; }
 header,.utilities,.modes,.tools,footer,.actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
-.project-about { margin-top:clamp(24px,5vw,52px); max-width:60ch; }
-.project-about h2 { margin:0 0 .35em; font:700 1.2rem/1.25 var(--serif); }
-.project-about p { margin:0; color:var(--fade); }
 .site-credits {
   width:min(1086px,calc(100% - 24px)); margin:1.25rem auto 0; padding:12px 0 max(22px,env(safe-area-inset-bottom));
   border-top:1px solid var(--fine); color:var(--fade); text-align:center;
@@ -371,12 +368,13 @@ footer button { min-height:44px; padding:5px 9px; }
 .catalog--compact .guide-art { min-height:40px; padding:4px 6px; }
 .catalog--compact .guide-emblem { width:32px; height:32px; border-radius:7px; }
 .catalog--compact .guide-emblem svg { width:21px; height:21px; }
-.home-menu .project-about { max-width:none; border-top:4px double var(--ink); margin-top:23px; padding-top:18px; }
-.home-menu .project-about h2 { font-size:23px; }
-.home-menu .project-about p { max-width:75ch; }
 /* As preferências são uma página, com os mesmos controles do restante do site. */
 .settings-page { padding:12px 0 26px; }
 .settings-preferences { max-width:33rem; }
+.settings-page .project-about { max-width:min(60ch,33rem); border-top:1px solid var(--ink); margin-top:24px; padding-top:18px; }
+.project-about h2 { margin:0 0 .5em; font:700 1.2rem/1.25 var(--serif); }
+.project-about p { margin:0; color:var(--fade); }
+.project-about p + p { margin-top:.75em; }
 .settings-preferences .settings-row { padding-block:12px; }
 .settings-preferences :is(select,button) { min-height:44px; }
 .game-options header { border:0; padding:0 0 6px; }
