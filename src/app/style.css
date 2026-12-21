@@ -304,9 +304,9 @@ footer button { min-height:44px; padding:5px 9px; }
 .ring-targets span { background:var(--wash); border-radius:1rem; padding:.35rem .65rem; }
 .ring-targets .matching { text-decoration:line-through; }
 
-#install-panel { width:min(calc(100% - 32px),990px); margin:0 auto 1rem; color:var(--fade); font-size:.82rem; }
-#install-panel button { min-height:44px; text-decoration:underline; text-underline-offset:.2em; }
-#install-panel p { margin:0; max-width:46em; }
+#app-update-panel { width:min(calc(100% - 32px),990px); margin:0 auto 1rem; color:var(--fade); font-size:.82rem; }
+#app-update-panel button { min-height:44px; text-decoration:underline; text-underline-offset:.2em; }
+#app-update-panel:empty { display:none; }
 
 /* A ajuda mantém o tabuleiro jogável intacto e usa a mesma linguagem editorial. */
 .tutorial { color:var(--ink); background:var(--paper); width:min(670px,calc(100% - 24px)); max-height:calc(100% - 24px); border:1px solid var(--fine); padding:clamp(12px,4vw,22px); overflow:auto; }

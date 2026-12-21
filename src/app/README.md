@@ -53,9 +53,9 @@ Underpass, Cascade, Wave, Slantwise, Tandem e Split Vote avançam por um estado 
 
 Dial usa controles de seleção de pares num tabuleiro circular.
 
-A entrada `install.mjs` integra o manifesto e o atualizador offline. O
-[painel é independente da partida](../../docs/engenharia/pwa.md): as ações
-de instalação e atualização não resetam sessões nem alteram o tabuleiro.
+A instalação é oferecida pelo navegador. O módulo `install.mjs` integra o atualizador
+offline; o [aviso de atualização](../../docs/engenharia/pwa.md) é independente
+da partida e não reseta sessões nem altera o tabuleiro.
 
 [Auxílio animado e exemplos independentes](../../docs/engenharia/tutoriais.md).
 

@@ -1,18 +1,11 @@
 // O aviso fica fora do tabuleiro para não alterar o foco ou o progresso da partida.
 export function installation(onChange){
   const platform=window.navigator;
-  const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||platform.standalone===true;
-  const state={supported:'serviceWorker' in platform, installed:standalone(), ready:false, update:false, prompt:null, manual:false};
+  const state={ready:false,update:false};
   let worker, requestedUpdate=false;
   const emit=()=>onChange(state);
-  window.addEventListener('beforeinstallprompt',event=>{
-    event.preventDefault();
-    state.prompt=event;emit();
-  });
-  window.addEventListener('appinstalled',()=>{
-    state.installed=true;state.prompt=null;state.manual=false;emit();
-  });
-  if(state.supported){
+  // A instalação fica a cargo do navegador; este módulo cuida do cache e das atualizações.
+  if('serviceWorker' in platform){
     const check=()=>{
       state.ready=!!platform.serviceWorker.controller;
       state.update=Boolean(worker?.waiting&&state.ready);
@@ -24,7 +17,7 @@ export function installation(onChange){
         worker.installing?.addEventListener('statechange',check);
       });
       check();
-    }).catch(()=>{state.supported=false;emit();});
+    }).catch(emit);
     let lastCheck=-Infinity;
     function refresh(){
       if(!worker || !platform.onLine || document.visibilityState!=='visible') return;
@@ -43,14 +36,6 @@ export function installation(onChange){
   }
   return {
     state,
-    async install(){
-      if(!state.prompt){state.manual=!state.manual;emit();return;}
-      const prompt=state.prompt;
-      state.prompt=null;
-      try { await prompt.prompt(); await prompt.userChoice; }
-      catch { state.manual=true; }
-      emit();
-    },
     update(){
       if(!worker?.waiting) return;
       requestedUpdate=true;
