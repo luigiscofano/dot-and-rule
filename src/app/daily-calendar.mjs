@@ -1,6 +1,5 @@
-import {dailyFromKey,dailyPuzzle,dailyStreak} from './daily-menu.mjs';
-
-export const dailyArchiveStart='2026-12-20';
+import {dailyArchiveStart,dailyFromKey,dailyPuzzleForStamp,dailyStamp,dailyStreak} from './daily-menu.mjs';
+export {dailyArchiveStart} from './daily-menu.mjs';
 
 const labels={
   en:{streak:'{n} days in a row',calendar:'Calendar',previous:'Previous month',next:'Next month',close:'Close',today:'Today',done:'Solved',pending:'Ready to play',unavailable:'Unavailable',help:'Choose a date to play its puzzle.'},
@@ -37,13 +36,13 @@ export function archiveStartFor(gameId,{completed={},sessions={}}={}) {
   return earliest;
 }
 
-export function archiveRound(gameId,stamp,{earliest=dailyArchiveStart,today=dateStamp(new Date())}={}) {
+export function archiveRound(gameId,stamp,{earliest=dailyArchiveStart,today=dailyStamp()}={}) {
   if(!/^\d{4}-\d{2}-\d{2}$/.test(stamp)||stamp<earliest||stamp>today) return null;
   const date=dateInUtc(stamp);
-  return Number.isFinite(date.getTime())&&dateStamp(date)===stamp ? dailyPuzzle(date,gameId) : null;
+  return Number.isFinite(date.getTime())&&dateStamp(date)===stamp ? dailyPuzzleForStamp(stamp,gameId) : null;
 }
 
-export function archiveMonth(month,{gameId,earliest=dailyArchiveStart,today=dateStamp(new Date()),completed={}}) {
+export function archiveMonth(month,{gameId,earliest=dailyArchiveStart,today=dailyStamp(),completed={}}) {
   const date=monthDate(month);
   const blanks=(date.getUTCDay()+6)%7;
   const cells=Array(blanks).fill(null);
@@ -107,19 +106,19 @@ function calendarContent({month,lang,game,earliest,today,completed}) {
 
 export function openDailyCalendar({game,lang,completed={},sessions={},now=()=>new Date(),opener,onChoose}) {
   const earliest=archiveStartFor(game.id,{completed,sessions});
-  let renderedDate=dateStamp(now()), month=monthOf(renderedDate), chosen;
+  let renderedDate=dailyStamp(now()), month=monthOf(renderedDate), chosen;
   const dialog=document.createElement('dialog');
   dialog.className='daily-calendar-dialog';
   dialog.setAttribute('aria-labelledby','daily-calendar-title');
   dialog.setAttribute('aria-describedby','daily-calendar-help');
-  function render(today=dateStamp(now())){
+  function render(today=dailyStamp(now())){
     renderedDate=today;
     dialog.innerHTML=calendarContent({month,lang,game,earliest,today,completed});
   }
   function refresh(){
-    const today=dateStamp(now());
+    const today=dailyStamp(now());
     if(today===renderedDate||!dialog.open) return;
-    // Na virada UTC, atualize o mês que está à vista sem jogar o foco para o início.
+    // Na virada do calendário, atualize o mês que está à vista sem jogar o foco para o início.
     const active=document.activeElement;
     const day=active?.dataset.day;
     const step=active?.dataset.monthStep;
@@ -138,14 +137,14 @@ export function openDailyCalendar({game,lang,completed={},sessions={},now=()=>ne
     if(button.hasAttribute('data-calendar-close')) dialog.close();
     if(button.dataset.monthStep!==undefined){
       const next=shiftArchiveMonth(month,Number(button.dataset.monthStep));
-      if(next<monthOf(earliest)||next>monthOf(dateStamp(now()))) return;
+      if(next<monthOf(earliest)||next>monthOf(dailyStamp(now()))) return;
       const direction=button.dataset.monthStep;
       month=next;
       render();
       (dialog.querySelector(`[data-month-step="${direction}"]:not(:disabled)`)??dialog.querySelector('h3')).focus();
     }
     if(button.dataset.day){
-      chosen=archiveRound(game.id,button.dataset.day,{earliest,today:dateStamp(now())});
+      chosen=archiveRound(game.id,button.dataset.day,{earliest,today:dailyStamp(now())});
       if(chosen) dialog.close();
     }
   });
@@ -154,7 +153,7 @@ export function openDailyCalendar({game,lang,completed={},sessions={},now=()=>ne
     if(!step||!event.target.dataset.day||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey) return;
     const date=dateInUtc(event.target.dataset.day);
     date.setUTCDate(date.getUTCDate()+step);
-    const stamp=dateStamp(date), today=dateStamp(now());
+    const stamp=dateStamp(date), today=dailyStamp(now());
     if(!archiveRound(game.id,stamp,{earliest,today})) return;
     event.preventDefault();
     const next=monthOf(stamp);

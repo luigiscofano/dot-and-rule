@@ -2,8 +2,9 @@
 
 Se ainda aparecer um menu antigo, [abra a edição atual](https://luigiscofano.github.io/dot-and-rule/jogar/) no mesmo navegador. Não apague os dados do site: é ali que o progresso fica salvo.
 
-O **Desafio do dia** oferece um tabuleiro distinto por jogo, todos os dias. Selecione um jogo no menu para abrir o desafio de hoje. Use o calendário ao lado do cartão para escolher outra data e o ícone de degraus para abrir **Fases 1–10**. As fases também podem ser escolhidas de dentro do jogo. A dificuldade é sorteada entre Fácil, Médio, Difícil e Muito difícil, e o tabuleiro é o mesmo para todos até meia-noite UTC (21h em Brasília). O progresso é separado da campanha; partidas em andamento continuam salvas em seus jogos.
+O **Desafio do dia** oferece um tabuleiro distinto por jogo, todos os dias. Selecione um jogo no menu para abrir o desafio de hoje. Use o calendário ao lado do cartão para escolher outra data e o ícone de degraus para abrir **Fases 1–10**. As fases também podem ser escolhidas de dentro do jogo. O progresso é separado da campanha; partidas em andamento continuam salvas em seus jogos.
 
+A partir de 22 de dezembro de 2026, os tabuleiros diários são gerados do zero e conferidos contra as dez fases da campanha e o arquivo diário de cada jogo. Todos recebem o mesmo tabuleiro, que muda à meia-noite de Brasília (America/Sao_Paulo). As dificuldades variam entre Fácil, Médio, Difícil, Muito difícil e Extremamente difícil.
 Jogue no navegador, sem precisar entrar em uma conta. No iPhone, abra no Safari; para instalar, toque em Compartilhar → Adicionar à Tela de Início.
 
 No computador, o tabuleiro fica à esquerda de Desfazer, Dica e Regras rápidas ilustradas. No celular, esses controles e Como jogar ficam abaixo do tabuleiro. Toque no seletor de fases para trocar de nível e abra ⋯ para gerar uma fase aleatória, ou controlar o modo assistido. A seta circular ao lado de Desfazer e Dica reinicia a partida atual.

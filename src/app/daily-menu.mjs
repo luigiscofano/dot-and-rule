@@ -1,3 +1,5 @@
+import {dailyStock} from './daily-stock.mjs';
+
 const dayLength=86_400_000;
 // Ordem do destaque editorial e referência histórica dos desafios da primeira edição.
 const rotation=Object.freeze([
@@ -21,7 +23,24 @@ function mix32(value) {
   return (value^(value>>>15))>>>0;
 }
 
-export function dailyPuzzle(date=new Date(),id) {
+export const dailyV3Start='2026-12-22';
+const firstRollover=Date.parse(dailyV3Start+'T03:00:00Z');
+export const dailyArchiveStart='2026-12-20';
+const brasiliaClock=new Intl.DateTimeFormat('en-CA',{
+  timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',
+});
+export function dailyStamp(now=new Date()){
+  if(+now<firstRollover) return now.toISOString().slice(0,10)<dailyV3Start
+    ?now.toISOString().slice(0,10):'2026-12-21';
+  const fields=Object.fromEntries(brasiliaClock.formatToParts(now).map(({type,value})=>[type,value]));
+  return fields.year+'-'+fields.month+'-'+fields.day;
+}
+export function nextDailyRollover(now=new Date()){
+  const next=Date.parse(dailyStamp(now)+'T00:00:00Z')+dayLength;
+  return next>=Date.parse(dailyV3Start+'T00:00:00Z')? next+10_800_000:next;
+}
+
+export function legacyDailyPuzzle(date,id) {
   const day=utcDay(date);
   const game=id??activeRotation[((day%activeRotation.length)+activeRotation.length)%activeRotation.length];
   const stamp=date.toISOString().slice(0,10);
@@ -30,13 +49,25 @@ export function dailyPuzzle(date=new Date(),id) {
     seed:mix32(entropy^0xa5e3d497),key:`${game}:daily-v2:${stamp}`};
 }
 
+export function dailyPuzzleForStamp(stamp,id){
+  if(stamp<dailyV3Start)return legacyDailyPuzzle(new Date(stamp+'T00:00:00Z'),id);
+  const day=utcDay(new Date(stamp+'T00:00:00Z'));
+  const game=id??activeRotation[((day%activeRotation.length)+activeRotation.length)%activeRotation.length];
+  const entry=dailyStock[game]?.[stamp];
+  return entry?{id:game,date:stamp,difficulty:entry[0],key:`${game}:daily-v3:${stamp}`}:null;
+}
+
+export const dailyPuzzle=(now=new Date(),id)=>dailyPuzzleForStamp(dailyStamp(now),id);
+export const archivedDailyLevel=(id,stamp)=>dailyStock[id]?.[stamp]?.[1];
+
 export function dailyFromKey(key) {
-  const match=/^(\d{2}):(daily|daily-v2):(\d{4}-\d{2}-\d{2})$/.exec(key);
+  const match=/^(\d{2}):(daily|daily-v2|daily-v3):(\d{4}-\d{2}-\d{2})$/.exec(key);
   if(!match) return null;
   const [,id,mode,stamp]=match;
   const date=new Date(stamp+'T00:00:00Z');
   if(!Number.isFinite(date.getTime())||date.toISOString().slice(0,10)!==stamp) return null;
-  if(mode==='daily-v2') return dailyPuzzle(date,id);
+  if(mode==='daily-v2') return legacyDailyPuzzle(date,id);
+  if(mode==='daily-v3') return stamp>=dailyV3Start?dailyPuzzleForStamp(stamp,id):null;
   // Mantém o desafio antigo jogável para quem já tinha uma partida salva.
   const modulus=rotation.length*phaseCycle.length;
   const index=((utcDay(date)%modulus)+modulus)%modulus;
@@ -46,13 +77,14 @@ export function dailyFromKey(key) {
 
 /** A sequência tolera o desafio de hoje pendente, mas não pula dias anteriores. */
 export function dailyStreak(completed,round) {
+  if(!round)return {solved:false,streak:0};
   let date=Date.parse(round.date+'T00:00:00Z');
   const solved=Boolean(completed[round.key]);
   let streak=0;
   if(!solved) date-=dayLength;
   while(Number.isFinite(date)){
-    const key=dailyPuzzle(new Date(date),round.id).key;
-    if(!completed[key]) break;
+    const prior=dailyPuzzleForStamp(new Date(date).toISOString().slice(0,10),round.id);
+    if(!prior||!completed[prior.key]) break;
     streak++;
     date-=dayLength;
   }

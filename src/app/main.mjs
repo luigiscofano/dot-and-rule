@@ -23,7 +23,7 @@ import {boardKeydown,focusAfterAction} from './keyboard.mjs';
 import {catalogNumbers,entranceCopy,gameFromHash,gameMenu,showOpening,themeIcon,wordmark} from './entrance.mjs';
 import {enableButtonMotion} from './button-motion.mjs';
 import {archiveRound,archiveStartFor,openDailyCalendar} from './daily-calendar.mjs';
-import {dailyFromKey,dailyPuzzle,dailyStreak} from './daily-menu.mjs';
+import {dailyFromKey,dailyPuzzle,dailyStamp,dailyStreak,nextDailyRollover} from './daily-menu.mjs';
 import {hubNavigation} from './hub-tabs.mjs';
 import {hubPages,hubHashes,hubMotion} from './hub-navigation.mjs';
 
@@ -354,7 +354,7 @@ function render() {
     liveStatus.textContent='';
     const stored=writeSave(storage,save);
     const date=new Date();
-    catalogDate=hub==='menu'?dailyPuzzle(date).date:null;
+    catalogDate=hub==='menu'?dailyStamp(date):null;
     const view=hub==='settings'?settingsPage({t,options:languageOptions(save.lang),compact:save.compact,dark:isDark(),action})
       :gameMenu({groups,games,numbers,t,action,compact:save.compact,language,lang:save.lang,
         dailyStatus:id=>dailyStreak(save.completed,dailyPuzzle(date,id)),
@@ -381,7 +381,7 @@ function render() {
   const settingsButton=action('options','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>',{
     label:t('game-options'),className:'game-options-toggle',attrs:`aria-expanded="${openPanel==='options'}" aria-controls="game-options" aria-haspopup="dialog"`,
   });
-  const archiveDate=daily&&round.date!==today.date?new Intl.DateTimeFormat(save.lang,{dateStyle:'medium',timeZone:'UTC'}).format(new Date(round.date+'T00:00:00Z')):null;
+  const archiveDate=daily&&round.date!==dailyStamp()?new Intl.DateTimeFormat(save.lang,{dateStyle:'medium',timeZone:'UTC'}).format(new Date(round.date+'T00:00:00Z')):null;
   const phaseLabel=random?`${t(value)} · ${t('seed')} ${seed}`:daily?t('campaign-levels'):t('level')+' '+value;
   const phaseButton=action('levels',`<span class="eyebrow">${phaseLabel}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>`,{
     className:'phase-toggle',attrs:`aria-expanded="${openPanel==='levels'}" aria-controls="campaign-choices"`,
@@ -395,12 +395,12 @@ function render() {
     ${random?action('campaign',t('campaign')):''}
     ${assist}
   </dialog>`;
-  const dailyComplete=Boolean(save.completed[today.key]);
+  const dailyComplete=Boolean(today&&save.completed[today.key]);
   const dailyLabel=t('menu-daily');
   const dailyControl=daily&&!archiveDate
     ?`<span class="phase-daily daily-phase-label">${dailyLabel}${round.difficulty?' · '+t(round.difficulty):''}${dailyComplete?' <span aria-label="'+t('menu-daily-done')+'">✓</span>':''}</span>`
     :action('daily-game',dailyLabel+(dailyComplete?' <span aria-hidden="true">✓</span>':''),{
-      className:'phase-daily',label:dailyComplete?dailyLabel+' · '+t('menu-daily-done'):dailyLabel,
+      className:'phase-daily',off:!today,label:dailyComplete?dailyLabel+' · '+t('menu-daily-done'):dailyLabel,
     });
   const archiveLabel=archiveDate?`<span class="phase-archive daily-phase-label">${archiveDate} · ${t(round.difficulty)}</span>`:'';
   const intro=`<div class="intro">
@@ -498,7 +498,9 @@ root.addEventListener('click',event=>{
     }else{
       const game=gameFor(a.slice(1));
       if(!game)return;
-      go(dailyPuzzle(new Date(),game.id).key);
+      const today=dailyPuzzle(new Date(),game.id);
+      if(today)go(today.key);
+      else {openCampaign(game,a);return;}
     }
     renderScreen(event.detail===0);
     return;
@@ -511,7 +513,7 @@ root.addEventListener('click',event=>{
   }
   if(a==='daily-game'){
     const today=dailyPuzzle(new Date(),id());
-    if(save.active!==today.key){cancelGeneration();go(today.key);renderScreen(event.detail===0);}
+    if(today&&save.active!==today.key){cancelGeneration();go(today.key);renderScreen(event.detail===0);}
     return;
   }
   if(a==='restart'){askRestart();return;}
@@ -620,7 +622,7 @@ window.addEventListener('popstate',()=>{
 });
 function refreshDailyMenu(){
   if(dailyCalendar?.dialog.open){dailyCalendar.refresh();return;}
-  if(!menu||(hub==='menu'&&catalogDate!==dailyPuzzle().date)){
+  if(!menu||(hub==='menu'&&catalogDate!==dailyStamp())){
     const focused=document.activeElement?.dataset.action;
     render();
     if(focused)root.querySelector(`[data-action="${CSS.escape(focused)}"]`)?.focus({preventScroll:true});
@@ -630,9 +632,8 @@ document.addEventListener('visibilitychange',()=>{
   if(!document.hidden) refreshDailyMenu();
 });
 function scheduleDailyRefresh(){
-  const nextUtcDay=new Date();
-  nextUtcDay.setUTCHours(24,0,0,100);
-  setTimeout(()=>{refreshDailyMenu();scheduleDailyRefresh();},nextUtcDay.getTime()-Date.now());
+  const now=new Date();
+  setTimeout(()=>{refreshDailyMenu();scheduleDailyRefresh();},nextDailyRollover(now)-+now+100);
 }
 routeFromLocation();
 renderScreen();

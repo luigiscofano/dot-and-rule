@@ -35,3 +35,10 @@ O roteiro da galeria captura o catálogo diretamente na abertura, sem abrir uma 
 ### Acervo histórico
 
 `python3 tools/build-legacy.py pasta-dos-manuais-originais` monta o PDF único dos jogos legados. As versões dos manuais de origem estão registradas no [acervo histórico](../docs/legacy/README.md).
+
+## Calendário diário
+
+- `node tools/daily-ledger.mjs check` valida o lote inicial: datas contínuas, cinco faixas, pressão do nível extremo e ausência de repetições por jogo, inclusive contra a campanha e o arquivo oficial anterior.
+- `node tools/daily-ledger.mjs export` gera `src/app/daily-stock.mjs` a partir de `data/daily-bootstrap.json`; depois, rode `node tools/build-offline.mjs`.
+- `node tools/daily-ledger.mjs refill ACERVO.json NOVO.json` acrescenta desafios até 28 dias depois da data atual, sem alterar mapas existentes. O GitHub Pages guarda o acervo na branch `daily-ledger`, fora da `main`, e o revisa semanalmente. A renovação também pode ser acionada em Actions → GitHub Pages → Run workflow, na `main`.
+- Se não houver candidato válido, o comando falha em vez de aceitar um mapa repetido ou baixar sua dificuldade; o acervo anterior não muda. As assinaturas comparam as pistas visíveis normalizadas de cada jogo, não a mera troca de semente.
