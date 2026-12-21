@@ -105,7 +105,7 @@ function drawBoard(id,level,solution) {
     drawGame[id](level,solution)+'</svg>';
 }
 
-export function printablePhase(key,level,language) {
+function printableSheets(key,level,language,onlyPuzzle=false) {
   if(!canPrintPhase(key)) return null;
   const [id,number]=key.split(':');
   const phase=campaignPosition(id,Number(number));
@@ -113,17 +113,28 @@ export function printablePhase(key,level,language) {
   if(!solution) return null;
   const [,phaseLabel,worksheet,answer]=copyFor(language);
   const rules=copyFor(language)[printRules[id]].replace('{count}',level.count);
-  return [[worksheet,null],[answer,solution]].map(([label,board])=>
+  return (onlyPuzzle?[[worksheet,null]]:[[worksheet,null],[answer,solution]]).map(([label,board])=>
     '<article class="paper-print-sheet"><p class="paper-print-kicker">Dot and Rule. / '+label+'</p>'+
     '<h1>'+printTitles[id]+' · '+phaseLabel+' '+phase+'</h1>'+
     '<p class="paper-print-rules">'+rules+'</p>'+drawBoard(id,level,board)+
     '<p class="paper-print-credit">© Luigi Scofano de Araujo · luigiscofano.github.io/dot-and-rule/</p></article>'
-  ).join('');
+  );
+}
+
+export function printablePhase(key,level,language) {
+  return printableSheets(key,level,language)?.join('')??null;
+}
+
+export function printableBooklet(entries,language,onlyPuzzle=false){
+  const sheets=entries.map(({key,level})=>printableSheets(key,level,language,onlyPuzzle));
+  if(!sheets.length||sheets.some(sheet=>!sheet))return null;
+  // Reúna todas as folhas de jogo antes de abrir a seção de gabaritos.
+  return sheets.map(([puzzle])=>puzzle).concat(onlyPuzzle?[]:sheets.map(([,answer])=>answer)).join('');
 }
 
 const printCSS = [
   '.paper-print { display:none }',
-  '@page { margin:14mm }',
+  '@page { size:A4; margin:14mm }',
   '@media print {',
   'html:has(body.paper-print-active), body.paper-print-active { background:#fff!important; color:#000!important; margin:0!important; color-scheme:light; display:block!important; height:auto!important; overflow:visible!important }',
   'body.paper-print-active > :not(.paper-print) { display:none!important }',
@@ -139,8 +150,11 @@ const printCSS = [
 ].join('\n');
 
 export function printPhase(key,level,language) {
-  const markup=printablePhase(key,level,language);
-  if(!markup) return false;
+  return printSheets(printablePhase(key,level,language));
+}
+
+export function printSheets(markup){
+  if(!markup)return false;
   document.querySelector('body > .paper-print')?.remove();
   const paper=document.createElement('section');
   paper.className='paper-print';

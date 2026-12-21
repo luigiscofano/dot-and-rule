@@ -99,4 +99,8 @@ faz um deslize curto e opaco, sem sobrepor a anterior. Se o gesto for curto ou
 cancelado, a página atual volta ao lugar. Movimento reduzido mantém a navegação
 por gestos, sem animação.
 
+### Páginas Progresso e No Papel
+
+`hub-extras.mjs` lê conclusões da campanha, sem contar desafios diários ou fases aleatórias; registros antigos não são tratados como vitórias sem ajuda. O caderno entrega uma folha por fase, com todos os gabaritos ao final via `print-phase.mjs`.
+
 A [campanha ampliada](../../docs/engenharia/campanha-50.md) separa a posição de exibição, usada pelos botões e pelo avanço, da chave que guarda o tabuleiro e o progresso no navegador. A ordem está em `campaign-expansion.mjs`; `campaign-order.mjs` resolve as duas representações sem migrar conteúdos antigos.

@@ -1,5 +1,5 @@
-export const hubPages=['menu','settings'];
-export const hubHashes={menu:'',settings:'#settings'};
+export const hubPages=['menu','progress','paper','settings'];
+export const hubHashes={menu:'',progress:'#progress',paper:'#paper',settings:'#settings'};
 
 const ease='cubic-bezier(.22,.75,.25,1)';
 const shift=x=>`translateX(${x}px)`;
