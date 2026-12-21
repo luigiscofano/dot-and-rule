@@ -13,7 +13,7 @@ Use Node.js 22 or later. Run `node --test tests/logic.test.mjs` for the independ
 
 O navegador verifica a confirmação de reinício no próprio jogo, com foco inicial na opção segura, cancelamento, Escape, confirmação e temas claro/escuro. O controle é exercitado nos 19 jogos.
 
-O navegador verifica o rodapé de autoria e a seção Sobre nos quatro idiomas, em celular e desktop, sem mostrar Sobre na área de jogo.
+O navegador verifica o rodapé de autoria e a seção Sobre nos quatro idiomas, em celular e desktop, sem mostrar Sobre na área de jogo. No catálogo regular e no compacto, os créditos aparecem logo após o último jogo, sem ficar atrás da barra fixa do celular.
 
 O navegador testa a grade compacta em 320, 390 e 1440 px, a vista regular, os filtros e a navegação por teclado e toque, o foco na página de configurações, o tema e o idioma sincronizados e a persistência após recarga.
 
