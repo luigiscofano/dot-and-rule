@@ -19,7 +19,7 @@ O navegador testa a grade compacta em 320, 390 e 1440 px, a vista regular, os fi
 
 A regressão de navegação abre os 19 jogos por toque, clique e teclado, partindo do catálogo rolado, e verifica o topo e o título visível ao abrir um jogo, retornar ao catálogo e navegar pelo histórico. Os endereços dos onze legados voltam ao catálogo sem abrir um tabuleiro.
 
-- `node --test tests/board-hints.test.mjs`: segue as dicas nas 190 fases oficiais e em amostras aleatórias dos 19 jogos nas quatro dificuldades; verifica correções, traduções, desenhos das peças, escolha de uma dedução local, soluções alternativas e que o histórico não muda.
+- `node --test tests/board-hints.test.mjs`: segue as dicas nas 950 fases oficiais e em amostras aleatórias dos 19 jogos nas quatro dificuldades; verifica correções, traduções, desenhos das peças, escolha de uma dedução local, soluções alternativas e que o histórico não muda.
 - `node --test tests/*.test.mjs`: ações, vitória, desfazer/refazer, anotações,
   retomada, geração por semente e chaves de dicas nos quatro idiomas.
 - `tests/browser.mjs`: navega com Chromium em 320×640, 390×844, 844×390 e
@@ -125,3 +125,5 @@ A suíte de navegador usa um relógio simulado para verificar o intervalo de 5 s
 A suíte de navegador cobre as três páginas do hub, a persistência de idioma/tema/grade, a posição fixa da barra inferior, os gestos curtos e verticais e as transições de entrada e saída com movimento normal ou reduzido. No Chromium, o teste envia toques nas coordenadas reais da tela para entrar em Configurações, sair pelo espaço vazio acima da barra inferior e confirmar que a rolagem vertical continua funcionando.
 
 - `node --test tests/daily-*.test.mjs`: valida a virada em Brasília, a continuidade do calendário, as cinco dificuldades, o reconhecimento de tabuleiros repetidos e a preservação das partidas antigas.
+
+- `node --test tests/campaign-expansion.test.mjs`: prova a composição das 19 campanhas e a estabilidade de chaves, rascunhos e vizinhança na ordem de exibição.

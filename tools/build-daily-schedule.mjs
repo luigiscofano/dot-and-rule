@@ -1,7 +1,8 @@
+import {campaignLevels} from '../src/app/campaign-order.mjs';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {dailyArchiveStart} from '../src/app/daily-calendar.mjs';
 import {legacyDailyPuzzle as dailyPuzzle} from '../src/app/daily-menu.mjs';
-import {campaignKey,games,getLevel,newSession,won} from '../src/app/session.mjs';
+import {games,getLevel,newSession,won} from '../src/app/session.mjs';
 import {generateBlackout} from '../src/logic/prints.mjs';
 import {expertBenchmark} from '../src/logic/expert-levels.mjs';
 import {evaluateCandidate} from '../src/logic/random-bands.mjs';
@@ -25,7 +26,7 @@ for(const game of selected){
   const {id}=game,current=previous.games[id]??{};
   const seen=new Set();
   const solved=level=>won(id,level,newSession(level));
-  for(let n=1;n<=10;n++)seen.add(dailyFingerprint(id,getLevel(campaignKey(id,n))));
+  for(const {data} of campaignLevels(id))seen.add(dailyFingerprint(id,data));
   const historicalEnd=Object.keys(current).sort()[0]??from;
   for(let t=Date.parse(dailyArchiveStart+'T00:00:00Z');t<Date.parse(historicalEnd+'T00:00:00Z');t+=dayMs){
     const legacy=dailyPuzzle(new Date(t),id);

@@ -6,9 +6,14 @@ export async function revealPlayControl(page,id) {
   if(await panel.count()&&!await panel.locator(`[data-action="${id}"]`).count()) {
     await page.keyboard.press('Escape');
   }
-  if(!await control.isVisible() && await control.count()){
+  if(!await control.isVisible() && await control.count() && !await control.evaluate(el=>Boolean(el.closest(".catalog-campaign-dialog")))){
     const toggle=/^l\d+$/.test(id)?'levels':'options';
-    await page.locator(`[data-action="${toggle}"]`).click();
+    const trigger=page.locator(`[data-action="${toggle}"]`);
+    if(await trigger.getAttribute("aria-expanded")!=="true") await trigger.click();
+  }
+  if(/^l\d+$/.test(id)&&await control.count()&&!await control.isVisible()){
+    const tier=control.locator("xpath=ancestor::details[1]");
+    if(await tier.count()&&await tier.getAttribute("open")===null) await tier.locator("summary").click();
   }
   return control;
 }

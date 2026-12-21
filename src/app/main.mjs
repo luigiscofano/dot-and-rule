@@ -1,3 +1,4 @@
+import {campaignLevels,campaignEntry,campaignPosition,campaignNeighbor} from './campaign-order.mjs';
 import {boardHint} from '../logic/board-hints.mjs';
 import {describeBoardHint} from './board-hint-copy.mjs';
 import { installation } from './install.mjs';
@@ -300,16 +301,27 @@ function showGameOptions(){
 }
 // A mesma grade e os mesmos marcadores servem para escolher fases no menu ou no jogo.
 function campaignButtons(gameId,current=0){
-  return `<div class="levels" role="group" aria-label="${t('campaign-levels')}">${Array.from({length:10},(_,idx)=>{
-    const n=idx+1,completed=save.completed[campaignKey(gameId,n)];
-    const style=completed===true?'legacy':completed;
-    const status=style?t('completion-'+style):'';
-    const check=completed?'<svg class="phase-check" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6l3 3 5-6"/></svg>':'';
-    return action('l'+n,check?`<span class="phase-number">${n}</span>${check}`:n,{
-      label:t('level')+' '+n+(status?' · '+status:''),
-      attrs:`aria-pressed="${current===n}"${style?` data-completion="${style}" title="${status}"`:''}`,
-    });
-  }).join('')}</div>`;
+  const tiers=new Map();
+  for(const {number,difficulty} of campaignLevels(gameId)){
+    if(!tiers.has(difficulty))tiers.set(difficulty,[]);
+    tiers.get(difficulty).push(number);
+  }
+  return [...tiers].map(([difficulty,entries])=>{
+    const label=t(difficulty??'campaign-levels');
+    const buttons=entries.map(n=>{
+      const position=campaignPosition(gameId,n);
+      const completed=save.completed[campaignKey(gameId,n)];
+      const style=completed===true?'legacy':completed;
+      const status=style?t('completion-'+style):'';
+      const check=completed?'<svg class="phase-check" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6l3 3 5-6"/></svg>':'';
+      return action('l'+n,check?`<span class="phase-number">${position}</span>${check}`:position,{
+        label:t('level')+' '+position+(status?' · '+status:''),
+        attrs:`aria-pressed="${current===n}"${style?` data-completion="${style}" title="${status}"`:''}`,
+      });
+    }).join('');
+    const grid=`<div class="levels" role="group" aria-label="${label}">${buttons}</div>`;
+    return difficulty?`<details class="campaign-tier" ${entries.includes(current)||(!current&&difficulty==='easy')?'open':''}><summary>${label} <span>${campaignPosition(gameId,entries[0])}–${campaignPosition(gameId,entries.at(-1))}</span></summary>${grid}</details>`:grid;
+  }).join('');
 }
 function openCampaign(game,openerAction){
   if(campaignDialog?.open)return;
@@ -323,9 +335,10 @@ function openCampaign(game,openerAction){
   document.body.append(dialog);
   dialog.addEventListener('click',event=>{
     if(event.target===dialog||event.target.closest('[data-campaign-close]')){dialog.close();return;}
-    const selected=/^l(10|[1-9])$/.exec(event.target.closest('[data-action]')?.dataset.action??'');
+    const selected=/^l([1-9]|[1-4]\d|50)$/.exec(event.target.closest('[data-action]')?.dataset.action??'');
     if(!selected)return;
     const n=Number(selected[1]);
+    if(!campaignEntry(game.id,n))return;
     save.lastCampaign[game.id]=n;
     go(campaignKey(game.id,n));
     renderScreen(true);
@@ -358,7 +371,8 @@ function render() {
     const view=hub==='settings'?settingsPage({t,options:languageOptions(save.lang),compact:save.compact,dark:isDark(),action})
       :gameMenu({groups,games,numbers,t,action,compact:save.compact,language,lang:save.lang,
         dailyStatus:id=>dailyStreak(save.completed,dailyPuzzle(date,id)),
-        completed:id=>Array.from({length:10},(_,i)=>save.completed[campaignKey(id,i+1)]).filter(Boolean).length});
+        limit:id=>campaignLevels(id).length,
+        completed:id=>campaignLevels(id).map(({number})=>save.completed[campaignKey(id,number)]).filter(Boolean).length});
     root.innerHTML=mast+hubNavigation(action,t,hub)+view+
       (!stored?`<p role="status">${t('saveError')}</p>`:'');
     return;
@@ -382,7 +396,7 @@ function render() {
     label:t('game-options'),className:'game-options-toggle',attrs:`aria-expanded="${openPanel==='options'}" aria-controls="game-options" aria-haspopup="dialog"`,
   });
   const archiveDate=daily&&round.date!==dailyStamp()?new Intl.DateTimeFormat(save.lang,{dateStyle:'medium',timeZone:'UTC'}).format(new Date(round.date+'T00:00:00Z')):null;
-  const phaseLabel=random?`${t(value)} · ${t('seed')} ${seed}`:daily?t('campaign-short'):t('level')+' '+value;
+  const phaseLabel=random?`${t(value)} · ${t('seed')} ${seed}`:daily?t('campaign-short'):t('level')+' '+campaignPosition(game.id,Number(value));
   const phaseButton=action('levels',`<span class="eyebrow">${phaseLabel}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>`,{
     className:'phase-toggle',attrs:`aria-expanded="${openPanel==='levels'}" aria-controls="campaign-choices"`,
   });
@@ -428,7 +442,7 @@ function render() {
   const victory=done?`<section class="victory ${celebrate?'victory-fresh':''}" aria-labelledby="victory-heading">
     <h2 id="victory-heading">${check}${t('levelComplete')}</h2>
     ${daily?action('menu',t('menu-catalog'),{className:'primary'}):random?action('again',t('randomAgain'),{className:'primary',off:!!generation}):
-      `<nav class="phase-nav" aria-label="${t('campaign')}">${action('back-level','<span aria-hidden="true">←</span> '+t('previousLevel'),{off:Number(value)<=1})}${action('advance',t('nextLevel')+' <span aria-hidden="true">→</span>',{off:Number(value)>=10,className:'primary'})}</nav>`}
+      `<nav class="phase-nav" aria-label="${t('campaign')}">${action('back-level','<span aria-hidden="true">←</span> '+t('previousLevel'),{off:campaignNeighbor(game.id,Number(value),-1)===undefined})}${action('advance',t('nextLevel')+' <span aria-hidden="true">→</span>',{off:campaignNeighbor(game.id,Number(value),1)===undefined,className:'primary'})}</nav>`}
   </section>`:'';
   const controls=`<footer class="play-actions">${action('undo','↶ '+t('undo'),{off:!s.undo.length && s.selected===null})}${done?'':renderHint(s)}${action('restart',restartIcon,{label:t('restart'),className:'restart-control',attrs:`title="${t('restart')}" aria-haspopup="dialog"`})}</footer>`;
   const paper=canPrintPhase(save.active)?action('print-phase',printPhaseLabel(language),{className:'print-phase-control'}):'';
@@ -543,8 +557,8 @@ root.addEventListener('click',event=>{
   const changesScreen=changesLevel||a==='campaign';
   if (a==='assist') save.assisted=!save.assisted;
   else if (changesLevel) {
-    const n = /^l/.test(a) ? Number(a.slice(1)) : Number(save.active.split(':')[1])+(a==='advance'?1:-1);
-    if(!Number.isInteger(n)||n<1||n>10)return;
+    const n = /^l/.test(a) ? Number(a.slice(1)) : campaignNeighbor(game,Number(save.active.split(':')[1]),a==='advance'?1:-1);
+    if(!campaignEntry(game,n))return;
     save.lastCampaign[game] = n;
     go(campaignKey(game,n));
   } else if (a==='random') { randomOpen = !randomOpen; openPanel=null; }

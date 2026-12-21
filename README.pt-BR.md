@@ -2,9 +2,11 @@
 
 Se ainda aparecer um menu antigo, [abra a edição atual](https://luigiscofano.github.io/dot-and-rule/jogar/) no mesmo navegador. Não apague os dados do site: é ali que o progresso fica salvo.
 
-O **Desafio do dia** oferece um tabuleiro distinto por jogo, todos os dias. Selecione um jogo no menu para abrir o desafio de hoje. Use o calendário ao lado do cartão para escolher outra data e o ícone de degraus para abrir **Fases 1–10**. As fases também podem ser escolhidas de dentro do jogo. O progresso é separado da campanha; partidas em andamento continuam salvas em seus jogos.
+O **Desafio do dia** oferece um tabuleiro distinto por jogo, todos os dias. Selecione um jogo no menu para abrir o desafio de hoje. Use o calendário ao lado do cartão para escolher outra data e o ícone de degraus para abrir **Fases**. As fases também podem ser escolhidas de dentro do jogo. O progresso é separado da campanha; partidas em andamento continuam salvas em seus jogos.
 
-A partir de 22 de dezembro de 2026, os tabuleiros diários são gerados do zero e conferidos contra as dez fases da campanha e o arquivo diário de cada jogo. Todos recebem o mesmo tabuleiro, que muda à meia-noite de Brasília (America/Sao_Paulo). As dificuldades variam entre Fácil, Médio, Difícil, Muito difícil e Extremamente difícil.
+As quatro faixas da campanha têm **13 fáceis, 13 médias, 12 difíceis e 12 muito difíceis** por jogo. Os tabuleiros antigos e o progresso mantêm seus identificadores, ainda que apareçam em outra posição na lista.
+
+A partir de 22 de dezembro de 2026, os tabuleiros diários são gerados do zero e conferidos contra as 50 fases da campanha e o arquivo diário de cada jogo. Todos recebem o mesmo tabuleiro, que muda à meia-noite de Brasília (America/Sao_Paulo). As dificuldades variam entre Fácil, Médio, Difícil, Muito difícil e Extremamente difícil.
 Jogue no navegador, sem precisar entrar em uma conta. No iPhone, abra no Safari; para instalar, toque em Compartilhar → Adicionar à Tela de Início.
 
 No computador, o tabuleiro fica à esquerda de Desfazer, Dica e Regras rápidas ilustradas. No celular, esses controles e Como jogar ficam abaixo do tabuleiro. Toque no seletor de fases para trocar de nível e abra ⋯ para gerar uma fase aleatória, ou controlar o modo assistido. A seta circular ao lado de Desfazer e Dica reinicia a partida atual.
@@ -25,9 +27,9 @@ Coleção editorial de passatempos de lápis e papel, com jogos de lógica visua
 
 [![Tandem · Capturas reais](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-A referência aprovada contém 145 tabuleiros. A aplicação conecta 19 motores a dez tabuleiros de campanha por jogo e quatro faixas com semente (Fácil, Médio, Difícil e Muito difícil; [como a dificuldade é verificada](docs/engenharia/dificuldade-muito-dificil.md)). Um tabuleiro pode ser jogável e ainda estar em avaliação de dificuldade.
+A referência aprovada contém 145 tabuleiros. A aplicação conecta 19 motores a 50 tabuleiros de campanha por jogo e quatro faixas com semente (Fácil, Médio, Difícil e Muito difícil; [como a dificuldade é verificada](docs/engenharia/dificuldade-muito-dificil.md)). Um tabuleiro pode ser jogável e ainda estar em avaliação de dificuldade.
 
-As novas partidas Muito difícil usam a fase 10 de cada jogo como referência de tamanho e de complexidade das pistas ou rotas.
+As novas partidas Muito difícil usam a antiga fase 10 de cada jogo como referência de tamanho e de complexidade das pistas ou rotas.
 
 A edição jogável está publicada no GitHub Pages.
 

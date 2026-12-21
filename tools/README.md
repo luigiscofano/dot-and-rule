@@ -42,3 +42,24 @@ O roteiro da galeria captura o catálogo diretamente na abertura, sem abrir uma 
 - `node tools/daily-ledger.mjs export` gera `src/app/daily-stock.mjs` a partir de `data/daily-bootstrap.json`; depois, rode `node tools/build-offline.mjs`.
 - `node tools/daily-ledger.mjs refill ACERVO.json NOVO.json` acrescenta desafios até 28 dias depois da data atual, sem alterar mapas existentes. O GitHub Pages guarda o acervo na branch `daily-ledger`, fora da `main`, e o revisa semanalmente. A renovação também pode ser acionada em Actions → GitHub Pages → Run workflow, na `main`.
 - Se não houver candidato válido, o comando falha em vez de aceitar um mapa repetido ou baixar sua dificuldade; o acervo anterior não muda. As assinaturas comparam as pistas visíveis normalizadas de cada jogo, não a mera troca de semente.
+
+## Expansão da campanha
+
+- `node tools/build-campaign-expansion.mjs --out=/tmp/campanha.mjs` reproduz
+  as fases novas com as sementes editoriais e o acervo inicial. Passe
+  `--ledger=ACERVO.json` para evitar também os mapas acrescentados ao acervo
+  depois da estreia. Para iterar em um jogo, use `--game=06`.
+- `node tools/audit-campaign-expansion.mjs` confere quatro faixas, ordem
+  crescente, unicidade dos mapas e das soluções novas, campanhas que começam
+  em aberto e dicas iniciais. Para verificar outro manifesto, passe o caminho
+  absoluto como primeiro argumento; para verificar o acervo completo, passe
+  o JSON como segundo argumento.
+- Cada jogo tem 13 fases fáceis, 13 médias, 12 difíceis e 12 muito difíceis.
+  Os números exibidos são posições editoriais; as chaves internas 1 a 10
+  continuam apontando para os mapas de origem. As chaves 11 a 50 pertencem
+  aos 40 mapas novos.
+- A comparação é local a cada jogo: carga do tabuleiro, pressão da própria
+  mecânica e, se necessário, suas métricas de estrutura. Ela não estima
+  tempo humano nem promete que uma mecânica de comparação visual passe a
+  exigir busca em profundidade. As cinco âncoras históricas de Inflow com
+  múltiplas soluções são preservadas e registradas na auditoria.

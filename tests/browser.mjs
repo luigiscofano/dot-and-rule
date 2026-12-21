@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {campaignLevels,campaignPosition} from '../src/app/campaign-order.mjs';
 import {revealPlayControl,selectPlayLanguage,togglePlayTheme} from './play-controls.mjs';
 import {campaignRevision,chooseCell,gameFor,games,getLevel,newSession} from '../src/app/session.mjs';
 import {checkVictoryStamp} from './victory-browser.mjs';
@@ -424,7 +425,10 @@ async function checkDailyMenu(){
     const page=await context.newPage();
     const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('dot-and-rule.save.v1')));
     const control=name=>page.locator(`[data-action="${name}"]`);
-    const activate=name=>width===320?control(name).tap():control(name).click();
+    const activate=async name=>{
+      const button=/^l\d+$/.test(name)?await revealPlayControl(page,name):control(name);
+      return width===320?button.tap():button.click();
+    };
     try {
       await page.clock.setFixedTime(instant);
       await page.goto(appUrl);
@@ -436,13 +440,24 @@ async function checkDailyMenu(){
       await activate('catalog-levels-06');
       const picker=page.locator('.catalog-campaign-dialog');
       await picker.waitFor();
-      assert.equal(await picker.locator('.levels button').count(),10);
+      assert.deepEqual(await picker.locator('.campaign-tier').evaluateAll(nodes=>nodes.map(node=>node.querySelectorAll('.levels button').length)),[13,13,12,12]);
+      const finalLevel=campaignLevels('06').at(-1).number;
+      const finalButton=await revealPlayControl(page,'l'+finalLevel);
+      assert.match(await finalButton.getAttribute('aria-label'),/^Level 50(?: ·|$)/);
+      await finalButton.click();
+      assert.equal((await saved()).active,'06:'+finalLevel);
+      await page.reload();
+      assert.equal((await saved()).active,'06:'+finalLevel);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+      await activate('menu');
+      await activate('catalog-levels-06');
       assert.ok((await shortcut.boundingBox()).width>=44);
       await page.keyboard.press('Escape');
       await picker.waitFor({state:'detached'});
       assert.equal(await shortcut.evaluate(el=>el===document.activeElement),true);
       await activate('catalog-levels-06');
-      await picker.locator('[data-action="l3"]').click();
+      await activate('l3');
+      assert.match(await control('levels').textContent(),new RegExp('Level '+campaignPosition('06',3)));
       assert.equal((await saved()).active,'06:3');
       await activate('menu');
       for (const gameId of ['06','25','30']){
@@ -460,7 +475,7 @@ async function checkDailyMenu(){
         const [phase,more]=await Promise.all([control('levels').boundingBox(),control('options').boundingBox()]);
         assert.equal((await control('levels').textContent()).trim(),'Levels');
         assert.ok(phase.y-(more.y+more.height)>=9,'Fases precisa de respiro abaixo de ⋯');
-        assert.equal(await page.locator('#campaign-choices button').count(),10);
+        assert.equal(await page.locator('#campaign-choices button').count(),50);
         await activate('l2');
         assert.equal((await saved()).active,gameId+':2');
         await activate('daily-game');
@@ -923,7 +938,7 @@ try {
       if(/^g\d{2}$/.test(action)){
         // Os casos abaixo exercitam tabuleiros fixos da campanha, não a rotação diária.
         await activate(el('levels'));
-        await activate(el('l1'));
+        await activate(await revealPlayControl(page,'l1'));
       }
     };
     await page.goto(process.env.APP_URL ?? 'http://127.0.0.1:8765');

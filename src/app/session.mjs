@@ -9,6 +9,7 @@ import {dialPair, generateRings, ringIds, ringsWon} from '../logic/rings.mjs';
 import {chooseCoverPair, coverIds, coversWon, generateCovers, underpassClue} from '../logic/covers.mjs';
 import {generateRotation, rotate, rotationIds, rotationWon, unionInk} from '../logic/rotation-prints.mjs';
 import { campaign } from './campaign.mjs';
+import {campaignEntry} from './campaign-order.mjs';
 import {archivedDailyLevel,dailyDifficulties,dailyFromKey} from './daily-menu.mjs';
 import { checkInflow, flowChannels } from '../logic/inflow.mjs';
 import { tandemDomains, tandemHint, tandemVictory } from '../logic/tandem.mjs';
@@ -70,7 +71,7 @@ export function campaignRevision(k) {
   const daily=dailyFromKey(k);
   if(daily) return daily.phase ? campaignRevision(campaignKey(daily.id,daily.phase)) : 1;
   if(seed!==undefined) return 1;
-  return campaign.find(game=>game.id===id)?.levels[Number(n)-1]?.revision??1;
+  return campaignEntry(id,Number(n))?.revision??1;
 }
 
 const defaults = () => ({
@@ -91,7 +92,7 @@ export function readSave(storage) {
     const validKey = k => {
       const parts=k.split(':'), [id,value,seed]=parts;
       if (!gameDefinitions.some(game => game.id === id)) return false;
-      if(parts.length===2)return /^(?:[1-9]|10)$/.test(value);
+      if(parts.length===2)return /^(?:[1-9]|[1-4]\d|50)$/.test(value)&&Boolean(campaignEntry(id,Number(value)));
       if(value==='daily'||value==='daily-v2'||value==='daily-v3')return Boolean(dailyFromKey(k));
       if(parts.length!==3||!difficulties.includes(value))return false;
       const prefix=value==='expert'&&seed.startsWith(expertSeedPrefix)?expertSeedPrefix:
@@ -114,7 +115,7 @@ export function readSave(storage) {
     }
     for (const {id} of gameDefinitions) {
       const n = raw.lastCampaign?.[id];
-      if (Number.isInteger(n) && n >= 1 && n <= 10) save.lastCampaign[id] = n;
+      if (campaignEntry(id,n)) save.lastCampaign[id] = n;
     }
     for (const g of Object.keys(save.lastGroup)) {
       const selected = raw.lastGroup?.[g];
@@ -150,7 +151,11 @@ export function getLevel(k) {
     dailyLevels.set(k,result.level);
     return result.level;
   }
-  if(seed===undefined)return campaign.find(item => item.id === id).levels[Number(value) - 1].data;
+  if(seed===undefined){
+    const entry=campaignEntry(id,Number(value));
+    if(!entry)throw new Error('Invalid campaign level');
+    return entry.data;
+  }
   if(value==='expert'&&seed.startsWith(expertSeedPrefix))
     return gameFor(id).generateExpert(Number(seed.slice(expertSeedPrefix.length))).level;
   if(id==='06'&&seed.startsWith(inflowSeedPrefix))

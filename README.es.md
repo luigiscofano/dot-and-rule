@@ -2,9 +2,11 @@
 
 Si aún aparece el menú antiguo, [abre la edición actual](https://luigiscofano.github.io/dot-and-rule/jogar/) en el mismo navegador. No borres los datos del sitio: allí se guarda tu progreso.
 
-El **Reto del día** ofrece un tablero distinto por juego, todos los días. Selecciona un juego en el menú para abrir el reto de hoy. Usa el calendario junto a la tarjeta para elegir otra fecha y el icono de escalones para abrir **Niveles 1–10**. También puedes elegir un nivel dentro del juego. El progreso se guarda por separado y las partidas pendientes siguen guardadas en sus juegos.
+El **Reto del día** ofrece un tablero distinto por juego, todos los días. Selecciona un juego en el menú para abrir el reto de hoy. Usa el calendario junto a la tarjeta para elegir otra fecha y el icono de escalones para abrir **Niveles**. También puedes elegir un nivel dentro del juego. El progreso se guarda por separado y las partidas pendientes siguen guardadas en sus juegos.
 
-Desde el 22 de diciembre de 2026, los tableros diarios se generan desde cero y se comparan con los diez niveles de la campaña y el archivo diario del mismo juego. El tablero es igual para todos y cambia a medianoche de São Paulo (America/Sao_Paulo). La dificultad varía entre Fácil, Medio, Difícil, Muy difícil y Extremadamente difícil.
+Cada campaña contiene **13 niveles fáciles, 13 medios, 12 difíciles y 12 muy difíciles**. Los tableros originales y el progreso conservan sus identificadores aunque cambie su posición en la lista.
+
+Desde el 22 de diciembre de 2026, los tableros diarios se generan desde cero y se comparan con los 50 niveles de la campaña y el archivo diario del mismo juego. El tablero es igual para todos y cambia a medianoche de São Paulo (America/Sao_Paulo). La dificultad varía entre Fácil, Medio, Difícil, Muy difícil y Extremadamente difícil.
 Juega en el navegador sin iniciar sesión. En iPhone, abre Safari; para instalar, pulsa Compartir → Añadir a pantalla de inicio.
 
 En el ordenador, el tablero queda a la izquierda de Deshacer, Pista y Reglas rápidas ilustradas. En el móvil, estos controles y Cómo jugar quedan debajo del tablero. Abre el selector para cambiar de nivel y ⋯ para generar un nivel aleatorio, o cambiar el modo asistido. La flecha circular junto a Deshacer y Pista reinicia la partida actual.
@@ -25,9 +27,9 @@ Colección editorial de pasatiempos de lápiz y papel, con juegos de lógica vis
 
 [![Tandem · Capturas reales](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-La referencia aprobada contiene 145 tableros. La aplicación vincula 19 motores a diez tableros de campaña por juego y cuatro niveles con semilla (Fácil, Medio, Difícil y Muy difícil; [cómo se verifica la dificultad](docs/engenharia/dificuldade-muito-dificil.md)). Un tablero jugable aún puede estar en evaluación de dificultad.
+La referencia aprobada contiene 145 tableros. La aplicación vincula 19 motores a 50 tableros de campaña por juego y cuatro niveles con semilla (Fácil, Medio, Difícil y Muy difícil; [cómo se verifica la dificultad](docs/engenharia/dificuldade-muito-dificil.md)). Un tablero jugable aún puede estar en evaluación de dificultad.
 
-Las nuevas partidas Muy difícil se comparan con el nivel 10 de cada juego por tamaño y por complejidad de sus pistas o recorridos.
+Las nuevas partidas Muy difícil se comparan con el nivel 10 original de cada juego por tamaño y por complejidad de sus pistas o recorridos.
 
 El repositorio no está desplegado públicamente.
 

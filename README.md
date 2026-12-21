@@ -2,9 +2,11 @@
 
 If an older menu is still showing, [open the current build](https://luigiscofano.github.io/dot-and-rule/jogar/) in the same browser. Do not clear site data: it stores your progress.
 
-**Daily Puzzle** offers a separate board for every game, every day. Select a game in the menu to open today’s board. Use the calendar beside its card for earlier dates, and the steps icon next to the calendar for **Levels 1–10**. The campaign picker is also available inside the game. Daily progress is saved separately from the campaign; unfinished boards remain saved in their games.
+**Daily Puzzle** offers a separate board for every game, every day. Select a game in the menu to open today’s board. Use the calendar beside its card for earlier dates, and the steps icon next to the calendar for **Levels**. The campaign picker is also available inside the game. Daily progress is saved separately from the campaign; unfinished boards remain saved in their games.
 
-From 22 December 2026, daily boards are generated independently of the campaign and checked against the ten campaign levels and the daily archive for the same game. The board is shared by all players and changes at midnight in São Paulo (America/Sao_Paulo). Difficulty rotates among Easy, Medium, Hard, Very hard and Extremely hard.
+The four campaign sections contain **13 Easy, 13 Medium, 12 Hard and 12 Very hard** levels per game. Original boards and saved progress keep their identifiers, so an old board can show a new position in the list.
+
+From 22 December 2026, daily boards are generated independently of the campaign and checked against the 50 campaign levels and the daily archive for the same game. The board is shared by all players and changes at midnight in São Paulo (America/Sao_Paulo). Difficulty rotates among Easy, Medium, Hard, Very hard and Extremely hard.
 Play in your browser. No sign-in required. On iPhone, open in Safari; to install, tap Share → Add to Home Screen.
 
 On desktop, the board sits to the left of Undo, Hint and illustrated Quick rules. On mobile, these controls and How to play sit below the board. Use the phase button to change levels and the ⋯ menu for random puzzles and assisted play. The circular arrow next to Undo and Hint restarts the current puzzle.
@@ -25,9 +27,9 @@ An editorial collection of visual logic puzzles in the pencil-and-paper traditio
 
 [![Tandem · Real screenshots](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-The approved reference contains 145 boards. The current application connects 19 rule engines to ten campaign boards per game and four seeded settings (Easy, Medium, Hard and Very hard; [how difficulty is verified](docs/engenharia/dificuldade-muito-dificil.md)). A campaign board can be playable and still be a difficulty candidate.
+The approved reference contains 145 boards. The current application connects 19 rule engines to 50 campaign boards per game and four seeded settings (Easy, Medium, Hard and Very hard; [how difficulty is verified](docs/engenharia/dificuldade-muito-dificil.md)). A campaign board can be playable and still be a difficulty candidate.
 
-New Very hard puzzles are benchmarked against level 10 of each game for both board size and the complexity of its own clues or routes.
+New Very hard puzzles are benchmarked against the original level 10 of each game for both board size and the complexity of its own clues or routes.
 
 The playable edition is published on GitHub Pages.
 

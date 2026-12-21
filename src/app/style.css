@@ -750,3 +750,11 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
   .hub-navigation button[aria-current=page] { color:var(--red); border-color:transparent; }
   .hub-navigation button[aria-current=page] svg { stroke-width:1.8; }
 }
+
+.campaign-tier + .campaign-tier { margin-top:6px; }
+.campaign-tier summary {
+  display:list-item; padding:10px 8px; min-height:44px; cursor:pointer;
+  background:var(--wash); border-radius:5px; font-size:.86rem; font-weight:600;
+}
+.campaign-tier summary span { float:inline-end; font-family:var(--mono); }
+.campaign-tier[open] .levels { margin-block:4px 8px; }

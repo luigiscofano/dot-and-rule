@@ -1,3 +1,4 @@
+import {campaignEntry,campaignPosition} from './campaign-order.mjs';
 import { solveDeduction } from '../logic/deductions.mjs';
 import { solveTandem } from '../logic/tandem.mjs';
 
@@ -26,7 +27,8 @@ const printRules = Object.freeze({ '25': 4, '27': 5, '28': 6 });
 const isPrintGame = id => Object.hasOwn(printTitles,id);
 
 export function canPrintPhase(key) {
-  return typeof key==='string' && /^(25|27|28):(?:[1-9]|10)$/.test(key);
+  const match=typeof key==='string'&&/^(25|27|28):([1-9]|[1-4]\d|50)$/.exec(key);
+  return Boolean(match&&campaignEntry(match[1],Number(match[2])));
 }
 
 export const printPhaseLabel = language => copyFor(language)[0];
@@ -105,7 +107,8 @@ function drawBoard(id,level,solution) {
 
 export function printablePhase(key,level,language) {
   if(!canPrintPhase(key)) return null;
-  const [id,phase]=key.split(':');
+  const [id,number]=key.split(':');
+  const phase=campaignPosition(id,Number(number));
   const solution=solutionForPrint(id,level);
   if(!solution) return null;
   const [,phaseLabel,worksheet,answer]=copyFor(language);

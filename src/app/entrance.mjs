@@ -6,7 +6,7 @@ import {paintOpeningInk} from './opening-ink.mjs';
 const shellLabels = {
   heading:['Choose a game','Escolha um jogo','Elige un juego','Choisissez un jeu'],
   'campaign-short':['Levels','Fases','Niveles','Niveaux'],
-  'campaign-levels':['Levels 1–10','Fases 1–10','Niveles 1–10','Niveaux 1–10'],
+  'campaign-levels':['Levels','Fases','Niveles','Niveaux'],
   'hub-games':['Games','Jogos','Juegos','Jeux'],
   'menu-daily':['Daily Puzzle','Desafio do dia','Reto del día','Défi du jour'],
   'hub-nav':['Site pages','Páginas do site','Páginas del sitio','Pages du site'],
@@ -55,12 +55,12 @@ export function catalogNumbers(groups, games) {
 
 const levelsIcon='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.5h4v-4h4v-4h4M4 17h12"/></svg>';
 
-export function gameMenu({groups, games, numbers, t, action, completed, dailyStatus=()=>({}), lang, compact=false, language=0}) {
+export function gameMenu({groups, games, numbers, t, action, completed, limit=()=>10, dailyStatus=()=>({}), lang, compact=false, language=0}) {
   const sections=groups.map(group=>{
     const shelf=gamesInGroup(games,group);
     const entries=shelf.map(game=>{
       const count=completed(game.id);
-      const progress=count?`<small class="guide-progress">${count}/10</small>`:'';
+      const progress=count?`<small class="guide-progress">${count}/${limit(game.id)}</small>`:'';
       const description=catalogDescription(game.id,language)??'';
       const daily=dailyStatus(game.id);
       return `<div class="guide-card">${action('g'+game.id,`<span class="guide-art"><span class="guide-emblem">${catalogIcon(game.id)}</span></span>
