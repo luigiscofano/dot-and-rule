@@ -101,13 +101,30 @@ function calendarContent({month,lang,game,earliest,today,completed}) {
 
 export function openDailyCalendar({game,lang,completed={},sessions={},now=()=>new Date(),opener,onChoose}) {
   const earliest=archiveStartFor(game.id,{completed,sessions});
-  let month=monthOf(dateStamp(now())), chosen;
+  let renderedDate=dateStamp(now()), month=monthOf(renderedDate), chosen;
   const dialog=document.createElement('dialog');
   dialog.className='daily-calendar-dialog';
   dialog.setAttribute('aria-labelledby','daily-calendar-title');
   dialog.setAttribute('aria-describedby','daily-calendar-help');
-  function render(){
-    dialog.innerHTML=calendarContent({month,lang,game,earliest,today:dateStamp(now()),completed});
+  function render(today=dateStamp(now())){
+    renderedDate=today;
+    dialog.innerHTML=calendarContent({month,lang,game,earliest,today,completed});
+  }
+  function refresh(){
+    const today=dateStamp(now());
+    if(today===renderedDate||!dialog.open) return;
+    // Na virada UTC, atualize o mês que está à vista sem jogar o foco para o início.
+    const active=document.activeElement;
+    const day=active?.dataset.day;
+    const step=active?.dataset.monthStep;
+    const hadFocus=dialog.contains(active);
+    const wasClose=active?.hasAttribute('data-calendar-close');
+    render(today);
+    if(!hadFocus) return;
+    const target=day?dialog.querySelector(`[data-day="${day}"]`)
+      :step!==undefined?dialog.querySelector(`[data-month-step="${step}"]:not(:disabled)`)
+      :wasClose?dialog.querySelector('[data-calendar-close]'):null;
+    (target??dialog.querySelector('h3')).focus({preventScroll:true});
   }
   dialog.addEventListener('click',event=>{
     const button=event.target.closest('button');
@@ -147,5 +164,5 @@ export function openDailyCalendar({game,lang,completed={},sessions={},now=()=>ne
   document.body.append(dialog);
   dialog.showModal();
   (dialog.querySelector('[aria-current="date"]')??dialog.querySelector('[data-calendar-close]')).focus();
-  return dialog;
+  return {dialog,refresh};
 }

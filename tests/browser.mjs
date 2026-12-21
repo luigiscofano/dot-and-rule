@@ -223,6 +223,21 @@ async function checkDailyPage(){
       assert.match(await calendar.locator('[data-day="2027-01-04"]').getAttribute('aria-label'),/3 days in a row/);
       assert.equal(await calendar.locator('[data-day="2027-01-05"]').count(),0);
       assert.equal(await calendar.locator('[data-month-step="1"]').isDisabled(),true);
+
+      // Mantém o calendário aberto enquanto o relógio UTC passa para o dia seguinte.
+      const lastDay=calendar.locator('[data-day="2027-01-04"]');
+      const nextDay=calendar.locator('[data-day="2027-01-05"]');
+      await lastDay.focus();
+      await page.clock.setFixedTime(new Date('2027-01-05T00:00:01Z'));
+      await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+      assert.equal(await lastDay.locator('[data-marker]').getAttribute('data-marker'),'solved');
+      assert.equal(await lastDay.getAttribute('aria-current'),null);
+      assert.equal(await nextDay.locator('[data-marker]').getAttribute('data-marker'),'pending');
+      assert.equal(await nextDay.getAttribute('aria-current'),'date');
+      assert.equal(await lastDay.evaluate(el=>el===document.activeElement),true);
+      assert.match(await calendar.locator('h3').textContent(),/January 2027/);
+      await page.clock.setFixedTime(now);
+      await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
       const bounds=await calendar.boundingBox();
       assert.ok(bounds.x>=0&&bounds.x+bounds.width<=width+1);
       await page.keyboard.press('Escape');
