@@ -51,7 +51,7 @@ const numbers = catalogNumbers(groups,games);
 let menu = true, randomOpen = false, randomDifficulty = difficulties[0], message = null;
 const wideGame=matchMedia('(min-width: 920px)');
 let dailyHub=false, fromDailyHub=false;
-let loadedKey, level, generation, rejectedCycle, victoryFrame, openPanel, restartDialog, menuSettings, menuDaily, dailyCalendar;
+let loadedKey, level, generation, rejectedCycle, victoryFrame, openPanel, restartDialog, menuSettings, dailyHubDate, dailyCalendar;
 function clearPendingMove(){rejectedCycle=null;}
 const id = () => save.active.split(':')[0];
 function gameState() {
@@ -307,10 +307,10 @@ function render() {
     victoryFrame=null;
     liveStatus.textContent='';
     const stored=writeSave(storage,save);
-    const daily=dailyPuzzle();
-    menuDaily={...daily,title:gameFor(daily.id).title,done:Boolean(save.completed[daily.key])};
-    const view=dailyHub?dailyPage({action,t,games:[...games].sort((a,b)=>numbers.get(a.id)-numbers.get(b.id)),completed:save.completed,date:new Date(daily.date+'T00:00:00Z'),lang:save.lang})
-      :gameMenu({groups,games,numbers,t,action,compact:save.compact,language,daily:menuDaily,
+    const date=new Date();
+    dailyHubDate=dailyHub?date.toISOString().slice(0,10):null;
+    const view=dailyHub?dailyPage({action,t,games:[...games].sort((a,b)=>numbers.get(a.id)-numbers.get(b.id)),completed:save.completed,date,lang:save.lang})
+      :gameMenu({groups,games,numbers,t,action,compact:save.compact,language,
         completed:id=>Array.from({length:10},(_,i)=>save.completed[campaignKey(id,i+1)]).filter(Boolean).length});
     root.innerHTML=mast+hubNavigation(action,t,dailyHub)+view+
       (!stored?`<p role="status">${t('saveError')}</p>`:'');
@@ -453,11 +453,6 @@ root.addEventListener('click',event=>{
     if(game){go(dailyPuzzle(new Date(),game.id).key);renderScreen(event.detail===0);}
     return;
   }
-  if(menu&&a==='open-daily'){
-    const key=menuDaily?.key;
-    if(key){go(key);renderScreen(event.detail===0);}
-    return;
-  }
   if(a==='menu'||/^g\d+$/.test(a)){
     cancelGeneration();
     clearPendingMove();
@@ -583,7 +578,7 @@ window.addEventListener('popstate',()=>{
 });
 function refreshDailyMenu(){
   if(dailyCalendar?.dialog.open){dailyCalendar.refresh();return;}
-  if(!menu||(!menuSettings?.open&&menuDaily?.key!==dailyPuzzle().key)) render();
+  if(!menu||(dailyHub&&!menuSettings?.open&&dailyHubDate!==dailyPuzzle().date)) render();
 }
 document.addEventListener('visibilitychange',()=>{
   if(!document.hidden) refreshDailyMenu();

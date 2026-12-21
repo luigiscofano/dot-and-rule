@@ -2,7 +2,7 @@
 
 Se ainda aparecer um menu antigo, [abra a edição atual](https://luigiscofano.github.io/dot-and-rule/jogar/) no mesmo navegador. Não apague os dados do site: é ali que o progresso fica salvo.
 
-O **Desafio do dia** oferece um tabuleiro distinto por jogo, todos os dias. Abra o desafio dentro de qualquer jogo ou pelo destaque no menu. A dificuldade é sorteada entre Fácil, Médio, Difícil e Muito difícil, e o tabuleiro é o mesmo para todos até meia-noite UTC (21h em Brasília). O progresso é separado da campanha; partidas em andamento continuam salvas em seus jogos.
+O **Desafio do dia** oferece um tabuleiro distinto por jogo, todos os dias. Abra o desafio dentro de qualquer jogo ou pela página Desafios diários. A dificuldade é sorteada entre Fácil, Médio, Difícil e Muito difícil, e o tabuleiro é o mesmo para todos até meia-noite UTC (21h em Brasília). O progresso é separado da campanha; partidas em andamento continuam salvas em seus jogos.
 
 Jogue no navegador, sem precisar entrar em uma conta. No iPhone, abra no Safari; para instalar, toque em Compartilhar → Adicionar à Tela de Início.
 

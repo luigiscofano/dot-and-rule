@@ -68,15 +68,13 @@ test('retomada preserva a fase aleatória exata e não mistura sessão diária c
   assert.deepEqual(restored.sessions[daily.key],state.sessions[daily.key]);
 });
 
-test('o destaque do menu leva ao desafio diário nos quatro idiomas',()=>{
+test('o menu não mostra destaque diário nem botão de retomada nos quatro idiomas',()=>{
   const groups=['position','lines','patterns'];
-  const daily={key:'daily',id:'28',title:'Tandem'};
   for(let language=0;language<4;language++){
     const render=gameMenu({groups,games,numbers:catalogNumbers(groups,games),
       action:(id,text)=>`<button data-action="${id}">${text}</button>`,
-      completed:()=>0,t:key=>entranceCopy(key,language)??key,language,daily});
-    assert.equal((render.match(/data-action="open-daily"/g)??[]).length,1);
-    assert.doesNotMatch(render,/data-action="resume-puzzle"/);
+      completed:()=>0,t:key=>entranceCopy(key,language)??key,language});
+    assert.doesNotMatch(render,/data-action="(?:open-daily|resume-puzzle)"/);
   }
 });
 

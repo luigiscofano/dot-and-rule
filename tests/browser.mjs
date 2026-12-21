@@ -271,7 +271,7 @@ async function checkDailyPage(){
 
 async function checkDailyMenu(){
   const instant=new Date('2027-01-01T12:00:00Z');
-  const daily=dailyPuzzle(instant);
+  const daily=dailyPuzzle(instant,'06');
   const seed='28:easy:17';
   const seededLevel=getLevel(seed);
   const session={...newSession(seededLevel),campaignRevision:campaignRevision(seed)};
@@ -290,15 +290,17 @@ async function checkDailyMenu(){
     try {
       await page.clock.setFixedTime(instant);
       await page.goto(appUrl);
-      await page.locator('.catalog-feature-main').waitFor();
-      assert.match(await page.locator('.catalog-feature-main').textContent(),/Daily Puzzle/);
+      await page.locator('.home-menu .catalog').waitFor();
+      assert.equal(await control('open-daily').count(),0);
       assert.equal(await control('resume-puzzle').count(),0);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
-      await activate('open-daily');
+      await activate('view-dailies');
+      await activate('open-daily-06');
       await page.getByRole('heading',{name:gameFor(daily.id).title,exact:true}).waitFor();
       assert.equal((await saved()).active,daily.key);
       assert.equal(await control('daily-game').getAttribute('aria-pressed'),'true');
       await activate('menu');
+      await activate('view-menu');
       for (const gameId of ['06','25','30']){
         await activate('g'+gameId);
         const round=dailyPuzzle(instant,gameId);
@@ -315,9 +317,9 @@ async function checkDailyMenu(){
       await page.evaluate(({seed,session})=>localStorage.setItem('dot-and-rule.save.v1',
         JSON.stringify({version:1,active:seed,sessions:{[seed]:session}})),{seed,session});
       await page.reload();
-      await control('open-daily').waitFor();
+      await page.locator('.home-menu .catalog').waitFor();
       assert.equal(await control('resume-puzzle').count(),0);
-      assert.equal(await control('open-daily').count(),1);
+      assert.equal(await control('open-daily').count(),0);
       await activate('g28');
       assert.equal((await saved()).active,seed);
       assert.deepEqual((await saved()).sessions[seed].board,session.board);
