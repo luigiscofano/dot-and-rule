@@ -45,7 +45,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 Creado por Luigi Scofano de Araujo. Consulta el [aviso de derechos de autor](COPYRIGHT.md).
 
-**Página de retos diarios:** En el móvil, usa la barra inferior o desliza hacia la izquierda para abrir los retos y hacia la derecha para volver al Menú. En el ordenador, usa los botones de página. Cada juego muestra una marca al resolver el reto de hoy y su propia racha de días consecutivos en UTC. Las rachas se guardan en este dispositivo.
+**Página de retos diarios:** En el móvil, usa la barra inferior o desliza hacia la izquierda para abrir los retos y hacia la derecha para volver al Menú. En el ordenador, usa los botones de página. Cada juego muestra una marca al resolver el reto de hoy y su propia racha de días consecutivos en UTC. Las rachas se guardan en este dispositivo. Abre el calendario junto a cada juego para jugar retos anteriores con el tablero original y ver las fechas resueltas. No se pueden jugar fechas futuras.
 
 <details>
 <summary>Interfaz, idiomas, instalación y temas</summary>

@@ -1,0 +1,107 @@
+/* O cartão mantém a ação de jogar; o calendário ocupa um segundo alvo independente. */
+.daily-list > li.daily-list-item {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:stretch;
+  gap:4px;
+}
+.daily-calendar-trigger {
+  width:44px;
+  min-height:44px;
+  justify-self:end;
+  display:grid;
+  place-items:center;
+  color:var(--fade);
+  background:var(--paper);
+  border:1px solid var(--fine);
+  border-radius:7px;
+}
+.daily-calendar-trigger:hover, .daily-calendar-dialog button:not(:disabled):hover { background:var(--wash); }
+.daily-calendar-trigger svg { width:21px; height:21px; }
+.daily-calendar-dialog {
+  box-sizing:border-box;
+  width:min(410px,calc(100% - 12px));
+  max-width:none;
+  padding:12px;
+  max-height:calc(100% - 20px);
+  overflow:auto;
+  color:var(--ink);
+  background:var(--paper);
+  border:1px solid var(--structure);
+  border-radius:9px;
+}
+.daily-calendar-dialog::backdrop { background:#151410a0; }
+.daily-calendar-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0;
+  border:0;
+  gap:4px 8px;
+  flex-wrap:nowrap;
+}
+.daily-calendar-header h2 { margin:0; font:700 20px/1.17 var(--serif); overflow-wrap:anywhere; }
+.daily-calendar-header h2 span { font-size:.8em; color:var(--fade); }
+.daily-calendar-dialog p { margin:4px 0 8px; color:var(--fade); font-size:.89rem; }
+.daily-calendar-dialog button {
+  margin:0;
+  border:1px solid transparent;
+  background:transparent;
+  border-radius:6px;
+}
+.daily-calendar-header button, .daily-calendar-nav button {
+  width:44px;
+  height:44px;
+  flex:0 0 44px;
+  padding:0;
+  color:var(--ink);
+  font-size:23px;
+}
+.daily-calendar-nav {
+  display:grid;
+  grid-template-columns:44px minmax(0,1fr) 44px;
+  align-items:center;
+  text-align:center;
+  border-block:1px solid var(--fine);
+}
+.daily-calendar-nav button:disabled { opacity:.42; cursor:default; }
+.daily-calendar-nav h3 {
+  margin:0;
+  font-size:1rem;
+  text-transform:capitalize;
+  overflow-wrap:anywhere;
+}
+.daily-calendar-dialog table {
+  border-spacing:2px;
+  table-layout:fixed;
+  width:100%;
+  text-align:center;
+}
+.daily-calendar-dialog th { color:var(--fade); font-size:.73rem; min-width:0; }
+.daily-calendar-dialog th abbr { text-decoration:none; }
+.daily-calendar-dialog td { padding:0; }
+.daily-calendar-day {
+  display:grid;
+  grid-auto-flow:column;
+  justify-content:center;
+  align-items:center;
+  gap:1px;
+  width:100%;
+  min-height:38px;
+  padding:2px 0;
+  font-variant-numeric:tabular-nums;
+  font-size:.86rem;
+}
+.daily-calendar-day svg { width:10px; height:10px; }
+.daily-calendar-dialog .daily-calendar-day[aria-current="date"] { border-color:var(--red); font-weight:700; }
+.daily-calendar-day[data-solved] { color:var(--red); font-weight:700; }
+.daily-calendar-unavailable { color:var(--fade); opacity:.67; }
+.daily-calendar-sr {
+  position:absolute;
+  width:1px;
+  height:1px;
+  margin:-1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
