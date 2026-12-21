@@ -452,7 +452,7 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
 .random[hidden] { display:none; }
 .victory { display:grid; gap:10px; width:min(100%,530px); padding:12px; border:1px solid var(--fine); border-radius:5px; background:var(--wash); color:var(--ink); }
 .victory h2 { display:flex; align-items:center; gap:8px; margin:0; font-size:clamp(20px,4.5vw,26px); line-height:1.15; }
-.victory-mark { display:block; flex:none; width:28px; height:28px; color:var(--red); fill:none; stroke:currentColor; stroke-width:1.75; stroke-linejoin:round; stroke-linecap:round; }
+.victory-mark { display:block; flex:none; width:36px; height:36px; color:var(--red); fill:none; stroke:currentColor; stroke-width:1.75; stroke-linejoin:round; stroke-linecap:round; }
 .victory button { min-height:44px; padding:4px 8px; font-weight:650; border:1px solid var(--fine); border-radius:5px; }
 .victory button:not(.primary) { background:var(--paper); }
 .victory button:disabled { opacity:.48; cursor:default; }
@@ -460,21 +460,36 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
 .phase-nav button { display:flex; align-items:center; justify-content:center; gap:6px; line-height:1.1; font-size:clamp(12px,3vw,15px); }
 .phase-nav span { font-size:20px; }
 #app.hub-transitioning { overflow-x:clip; }
+/* O selo desenha o traço, carimba o check e solta um só brilho; nada cobre os botões. */
+.victory-mark :is(.victory-ring,.victory-tick,.victory-flourish) { transform-box:view-box; transform-origin:center; }
+.victory-flourish { opacity:0; }
 @media(prefers-reduced-motion:no-preference) {
-  .victory-fresh { animation:victory-arrive 420ms cubic-bezier(.22,.75,.25,1) both; }
+  .victory-fresh { animation:victory-arrive 280ms cubic-bezier(.22,.75,.25,1) both; }
   .victory-fresh .victory-ring {
-    stroke-dasharray:1; transform:rotate(-90deg); transform-origin:50% 50%;
-    animation:victory-ink 380ms 50ms cubic-bezier(.22,.75,.25,1) both;
+    stroke-dasharray:1; transform:rotate(-90deg);
+    animation:victory-ink 315ms 25ms cubic-bezier(.32,.68,.34,1) both;
   }
   .victory-fresh .victory-tick {
-    stroke-dasharray:1; animation:victory-ink 310ms 350ms ease-out both;
+    stroke-dasharray:1;
+    animation:victory-ink 190ms 245ms ease-out both, victory-stamp 360ms 245ms cubic-bezier(.24,.8,.34,1) both;
   }
+  .victory-fresh .victory-flourish { animation:victory-flourish 370ms 335ms ease-out both; }
 }
 @keyframes victory-arrive {
-  from { opacity:.72; transform:translateY(6px); }
+  from { opacity:.84; transform:translateY(4px); }
   to { opacity:1; transform:translateY(0); }
 }
 @keyframes victory-ink { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+@keyframes victory-stamp {
+  0% { transform:scale(.85); }
+  56% { transform:scale(1.1); }
+  100% { transform:scale(1); }
+}
+@keyframes victory-flourish {
+  0% { opacity:0; transform:scale(.72); }
+  24% { opacity:.73; }
+  100% { opacity:0; transform:scale(1); }
+}
 
 .phase-picker .levels { container-type:inline-size; }
 /* O traço distingue o modo sem depender de cor nem ocupar o anel de foco. */

@@ -400,7 +400,11 @@ function render() {
   const announcement=notice?t(kind)+': '+detailText:'';
   // Mantenha a região viva fora da área re-renderizada para que sua alteração seja anunciável.
   if(liveStatus.textContent!==announcement) liveStatus.textContent=announcement;
-  const check=`<svg class="victory-mark" viewBox="0 0 28 28" aria-hidden="true"><circle class="victory-ring" cx="14" cy="14" r="12" pathLength="1"/><path class="victory-tick" d="m8 14 4 4 8-8" pathLength="1"/></svg>`;
+  const check=`<svg class="victory-mark" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+    <circle class="victory-ring" cx="18" cy="18" r="11" pathLength="1"/>
+    <path class="victory-tick" d="m12.8 18 3.5 3.5 7-7" pathLength="1"/>
+    ${celebrate?'<path class="victory-flourish" d="m18 4v-2m10 6 2-2m2 12h2m-6 10 2 2M18 32v2m-10-6-2 2M4 18H2M8 8 6 6"/>':''}
+  </svg>`;
   const victory=done?`<section class="victory ${celebrate?'victory-fresh':''}" aria-labelledby="victory-heading">
     <h2 id="victory-heading">${check}${t('levelComplete')}</h2>
     ${daily?action('menu',t('menu-catalog'),{className:'primary'}):random?action('again',t('randomAgain'),{className:'primary',off:!!generation}):

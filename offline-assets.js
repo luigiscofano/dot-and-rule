@@ -1,6 +1,6 @@
 // Gerado por tools/build-offline.mjs.
 self.DOT_AND_RULE_ASSETS = {
-  "version": "1ad14a8de536b989",
+  "version": "7b89d208c615bb4d",
   "entries": [
     "./",
     "./assets/ampersand.svg",
