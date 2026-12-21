@@ -4,10 +4,6 @@ import {paintOpeningInk} from './opening-ink.mjs';
 
 const shellLabels = {
   heading:['Choose a game','Escolha um jogo','Elige un juego','Choisissez un jeu'],
-  'menu-overline':['Pencil-and-paper puzzles','Passatempos de lápis e papel','Pasatiempos de lápiz y papel','Jeux de logique sur papier'],
-  'catalog-tagline':['Logic puzzles in the pencil-and-paper tradition.','Desafios de lógica no estilo lápis e papel.','Retos de lógica al estilo de lápiz y papel.','Des défis de logique dans l’esprit du crayon et du papier.'],
-  'catalog-all':['All','Todos','Todos','Tous'],
-  'catalog-filters':['Filter games by category','Filtrar jogos por categoria','Filtrar juegos por categoría','Filtrer les jeux par catégorie'],
   'hub-games':['Games','Jogos','Juegos','Jeux'],
   'menu-daily':['Daily Puzzle','Desafio do dia','Reto del día','Défi du jour'],
   'hub-nav':['Site pages','Páginas do site','Páginas del sitio','Pages du site'],
@@ -61,12 +57,7 @@ export function catalogNumbers(groups, games) {
 
 const cardArrow='<svg class="guide-arrow" viewBox="0 0 14 14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 3 4 4-4 4"/></svg>';
 
-export function gameMenu({groups, games, numbers, t, action, completed, compact=false, language=0, filter='all'}) {
-  const filters=['all',...groups].map(key=>action('catalog-'+key,
-    key==='all'?`${t('catalog-all')} · ${games.length}`:`<span aria-hidden="true" class="catalog-dot"></span>${t(key)}`,{
-      className:'catalog-filter',
-      attrs:`data-category="${key}" aria-pressed="${filter===key}"`,
-    })).join('');
+export function gameMenu({groups, games, numbers, t, action, completed, compact=false, language=0}) {
   const sections=groups.map(group=>{
     const shelf=gamesInGroup(games,group);
     const entries=shelf.map(game=>{
@@ -81,16 +72,12 @@ export function gameMenu({groups, games, numbers, t, action, completed, compact=
           label:`${game.title}: ${count}/10 ${t('progress')}`,
         });
     }).join('');
-    return `<section class="guide-shelf" data-category="${group}"${filter==='all'||filter===group?'':' hidden'}>
-      <h2><span aria-hidden="true" class="catalog-dot"></span>${t(group)} <small>${String(shelf.length).padStart(2,'0')}</small></h2>
+    return `<section class="guide-shelf" data-category="${group}">
+      <h2><span aria-hidden="true" class="catalog-dot"></span>${t(group)}</h2>
       <div class="guide-entries">${entries}</div></section>`;
   }).join('');
   return `<main class="home-menu">
-    <div class="catalog-intro"><div class="catalog-title-block"><p class="catalog-overline">${t('menu-overline')}</p>
-      <h1 tabindex="-1">${t('heading')}</h1>
-      <p class="catalog-tagline">${t('catalog-tagline')}</p></div>
-      <div class="catalog-filters" role="group" aria-label="${t('catalog-filters')}">${filters}</div>
-    </div>
+    <h1 class="visually-hidden" tabindex="-1">${t('heading')}</h1>
     <div class="catalog${compact?' catalog--compact':''}">${sections}</div>
   </main>`;
 }

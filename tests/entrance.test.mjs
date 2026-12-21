@@ -8,7 +8,7 @@ test('menu é a rota padrão e só aceita rotas de jogos do catálogo',()=>{
   for(const value of ['', '#play', '#game-00', '#game-31', '#game-01-extra']) assert.equal(gameFromHash(value),null);
   for(const {id} of games) assert.equal(gameFromHash('#game-'+id),id);
 });
-test('o menu exibe todos os jogos em ordem editorial, com filtros por categoria',()=>{
+test('o menu exibe todos os jogos em ordem editorial, em três seções de categoria',()=>{
   const groups=['position','lines','patterns'];
   const numbers=catalogNumbers(groups,games);
   assert.deepEqual([...numbers.values()],Array.from({length:games.length},(_,i)=>String(i+1).padStart(2,'0')));
@@ -18,26 +18,16 @@ test('o menu exibe todos os jogos em ordem editorial, com filtros por categoria'
   assert.deepEqual([...html.matchAll(/id="g(\d+)"/g)].map(match=>match[1]),[
     '28','27','01','03','24','02','06','07','25','23','13','22','26','30','21','10','29','08','20',
   ]);
-  assert.match(html,/id="catalog-all" data-category="all" aria-pressed="true"/);
+  assert.doesNotMatch(html,/catalog-intro|catalog-filters|catalog-tagline/);
   for(const group of groups){
     assert.ok(html.includes(`class="guide-shelf" data-category="${group}"`));
-    assert.ok(html.includes(`id="catalog-${group}" data-category="${group}" aria-pressed="false"`));
   }
   for(const game of games){
     assert.ok(html.includes(`id="g${game.id}" data-category="${game.group}" data-catalog-index="${numbers.get(game.id)}"`));
   }
 });
-test('a renderização mantém o filtro selecionado sem alterar os cartões',()=>{
-  const groups=['position','lines','patterns'];
-  const html=gameMenu({groups,games,numbers:catalogNumbers(groups,games),t:key=>key,filter:'lines',
-    action:(id,label,options)=>`<button id="${id}" ${options.attrs??''}>${label}</button>`,completed:()=>0});
-  assert.match(html,/id="catalog-lines" data-category="lines" aria-pressed="true"/);
-  assert.equal((html.match(/aria-pressed="true"/g)??[]).length,1);
-  assert.deepEqual([...html.matchAll(/class="guide-shelf" data-category="([^"]+)" hidden/g)].map(match=>match[1]),['position','patterns']);
-  assert.equal((html.match(/id="g\d+"/g)??[]).length,games.length);
-});
 test('textos de entrada são completos nos quatro idiomas e a marca é invariável',()=>{
-  for(let lang=0;lang<4;lang++) for(const key of ['menu-overline','menu-settings','progress','heading','catalog-tagline','catalog-all','catalog-filters','hub-games']) assert.ok(entranceCopy(key,lang));
+  for(let lang=0;lang<4;lang++) for(const key of ['menu-settings','progress','heading','hub-games']) assert.ok(entranceCopy(key,lang));
   assert.ok(wordmark().includes('aria-label="Dot and Rule."'));
 });
 
