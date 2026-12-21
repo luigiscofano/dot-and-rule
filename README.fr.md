@@ -229,57 +229,6 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 </details>
 
 <details>
-<summary>04 · Rigid Line</summary>
-
-**Position. Croisez les contraintes dans deux directions**
-
-**Règles et objectif:** Placez un point par colonne. En haut, les indices donnent l’écart de hauteur entre colonnes voisines. À gauche, ils comptent les points par ligne. Évitez les hachures.
-
-**Symboles et indices:** En haut : écarts absolus de hauteur ; à gauche : totaux par ligne ; hachures : cases interdites.
-
-**Commandes:** Touchez plusieurs fois : marque → × (note) → vide. Commencez par les colonnes qui ont le moins de cases libres. Les points de colonnes voisines sont reliés automatiquement. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
-
-**Première approche:** Un écart nul place les deux points sur la même ligne. Sinon, envisagez de monter ou de descendre avant de marquer.
-
-**Erreur courante:** Un écart de deux permet de monter ou descendre de deux lignes, pas d’ajouter deux marques.
-
-**Stratégie avancée:** Lorsque plusieurs colonnes voisines partagent une hauteur, traitez le groupe comme une décision. Le tronçon doit tenir dans le total d’une ligne ; une seule case hachurée exclut cette hauteur pour tout le groupe.
-
-**Progression:** Sur un plateau plus large, des totaux lointains peuvent contraindre les premiers choix.
-
-[![Diagramme indépendant d’entraînement: Rigid Line](docs/edition/04-rigid-line/practice.png)](docs/edition/04-rigid-line/practice.png)
-
-<a href="docs/galeria/jogos/04-desktop-light.webp"><img src="docs/galeria/jogos/04-desktop-light.webp" width="225" alt="Rigid Line · Captures réelles"></a>
-<a href="docs/galeria/jogos/04-mobile-dark.webp"><img src="docs/galeria/jogos/04-mobile-dark.webp" width="225" alt="Rigid Line · Captures réelles"></a>
-
-**Dix positions de campagne**
-
-| # | Taille | changements de hauteur | |
-|---|---|---:|---|
-| 01 | 4 × 3 | 3 | Référence |
-| 02 | 5 × 3 | 4 | Plateau avec graine |
-| 03 | 5 × 4 | 4 | Référence |
-| 04 | 6 × 5 | 3 | Plateau avec graine |
-| 05 | 6 × 5 | 5 | Référence |
-| 06 | 7 × 5 | 5 | Plateau avec graine |
-| 07 | 7 × 5 | 6 | Référence |
-| 08 | 7 × 6 | 6 | Plateau avec graine |
-| 09 | 7 × 6 | 6 | Référence |
-| 10 | 8 × 6 | 6 | Plateau avec graine |
-
-**Exemple avec la graine 2026**
-
-| # | Taille | changements de hauteur | |
-|---|---|---:|---|
-| Facile | 4 × 3 | 1 |  |
-| Moyen | 6 × 5 | 4 |  |
-| Difficile | 8 × 6 | 7 |  |
-
-[Manuel PDF](docs/edition/04-rigid-line/manual.pdf) · [README](docs/edition/04-rigid-line/README.md) · [Code](src/logic/rigid-line.mjs)
-
-</details>
-
-<details>
 <summary>06 · Inflow</summary>
 
 **Lignes. Suivez les distances dans un graphe orienté**
@@ -531,57 +480,6 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 | Difficile | 8 × 6 | 14 |  |
 
 [Manuel PDF](docs/edition/13-seams/manual.pdf) · [README](docs/edition/13-seams/README.md) · [Code](src/logic/covers.mjs)
-
-</details>
-
-<details>
-<summary>17 · Margin</summary>
-
-**Position. Partagez un total entre deux intervalles perpendiculaires sans répéter les points sur une ligne ou colonne.**
-
-**Règles et objectif:** Placez un point par ligne et par colonne sans couvrir les indices. Un indice additionne les cases strictement entre lui et le point de sa ligne, puis entre lui et le point de sa colonne.
-
-**Symboles et indices:** Les cases numérotées sont des indices et ne reçoivent pas de point ; les cases vides sont jouables.
-
-**Commandes:** Touchez plusieurs fois : marque → × (note) → vide. Un indice ne peut pas porter de point, mais les autres indices peuvent compter comme cases intermédiaires. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
-
-**Première approche:** Repérez la zone de chaque indice avant de compter. Un zéro peut exclure plusieurs cases à la fois.
-
-**Erreur courante:** Excluez les extrémités de l’intervalle, pas les autres indices qui se trouvent entre elles.
-
-**Stratégie avancée:** Envisagez les décompositions d’un petit indice positif et comparez-les aux lignes et colonnes occupées.
-
-**Progression:** Sur de grandes grilles, les totaux admettent plus de décompositions et se croisent via la règle du point unique.
-
-[![Diagramme indépendant d’entraînement: Margin](docs/edition/17-margin/practice.png)](docs/edition/17-margin/practice.png)
-
-<a href="docs/galeria/jogos/17-desktop-light.webp"><img src="docs/galeria/jogos/17-desktop-light.webp" width="225" alt="Margin · Captures réelles"></a>
-<a href="docs/galeria/jogos/17-mobile-dark.webp"><img src="docs/galeria/jogos/17-mobile-dark.webp" width="225" alt="Margin · Captures réelles"></a>
-
-**Dix positions de campagne**
-
-| # | Taille | indices chiffrés | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 2 | Référence |
-| 02 | 4 × 4 | 5 | Plateau avec graine |
-| 03 | 4 × 4 | 2 | Référence |
-| 04 | 5 × 5 | 6 | Plateau avec graine |
-| 05 | 5 × 5 | 3 | Référence |
-| 06 | 6 × 6 | 6 | Plateau avec graine |
-| 07 | 6 × 6 | 3 | Référence |
-| 08 | 7 × 7 | 10 | Plateau avec graine |
-| 09 | 7 × 7 | 5 | Référence |
-| 10 | 8 × 8 | 12 | Plateau avec graine |
-
-**Exemple avec la graine 2026**
-
-| # | Taille | indices chiffrés | |
-|---|---|---:|---|
-| Facile | 4 × 4 | 7 |  |
-| Moyen | 5 × 5 | 9 |  |
-| Difficile | 7 × 7 | 13 |  |
-
-[Manuel PDF](docs/edition/17-margin/manual.pdf) · [README](docs/edition/17-margin/README.md) · [Code](src/logic/placement.mjs)
 
 </details>
 
@@ -1102,6 +1000,7 @@ Retirés du catalogue jouable ; règles, stratégies et conception des niveaux s
 
 [PDF illustré des jeux historiques](docs/legacy/dot-and-rule-jogos-legados.pdf) · [Índice](docs/legacy/README.md)
 
+- [Rigid Line](docs/legacy/04-rigid-line/README.md)
 - [Beacon Run](docs/legacy/05-beacon-run/README.md)
 - [Offset](docs/legacy/09-offset/README.md)
 - [Skip Turn](docs/legacy/11-skip-turn/README.md)
@@ -1109,6 +1008,7 @@ Retirés du catalogue jouable ; règles, stratégies et conception des niveaux s
 - [Quarter Turn](docs/legacy/14-quarter-turn/README.md)
 - [Overprint](docs/legacy/15-overprint/README.md)
 - [Fold](docs/legacy/16-fold/README.md)
+- [Margin](docs/legacy/17-margin/README.md)
 - [Reverse](docs/legacy/18-reverse/README.md)
 - [Core](docs/legacy/19-core/README.md)
 

@@ -11,15 +11,15 @@ Use Node.js 22 or later. Run `node --test tests/logic.test.mjs` for the independ
 
 `entrance.test.mjs` cobre a rota inicial, a ordem editorial do catálogo, o catálogo completo e a renderização dos filtros, e os quatro idiomas. O roteiro de navegador confirma o catálogo antes do primeiro tabuleiro, mostra as três categorias e só então inicia uma partida; no Chromium também verifica a evolução dos dois traços, a pausa antes do ponto e a saída da abertura pelo teclado.
 
-O navegador verifica a confirmação de reinício no próprio jogo, com foco inicial na opção segura, cancelamento, Escape, confirmação e temas claro/escuro. O controle é exercitado nos 21 jogos.
+O navegador verifica a confirmação de reinício no próprio jogo, com foco inicial na opção segura, cancelamento, Escape, confirmação e temas claro/escuro. O controle é exercitado nos 19 jogos.
 
 O navegador verifica o rodapé de autoria e a seção Sobre nos quatro idiomas, em celular e desktop, sem mostrar Sobre na área de jogo.
 
 O navegador testa a grade compacta em 320, 390 e 1440 px, a vista regular, os filtros e a navegação por teclado e toque, o foco na página de configurações, o tema e o idioma sincronizados e a persistência após recarga.
 
-A regressão de navegação abre os 21 jogos por toque, clique e teclado, partindo do catálogo rolado, e verifica o topo e o título visível ao abrir um jogo, retornar ao catálogo e navegar pelo histórico. Os endereços dos nove legados voltam ao catálogo sem abrir um tabuleiro.
+A regressão de navegação abre os 19 jogos por toque, clique e teclado, partindo do catálogo rolado, e verifica o topo e o título visível ao abrir um jogo, retornar ao catálogo e navegar pelo histórico. Os endereços dos onze legados voltam ao catálogo sem abrir um tabuleiro.
 
-- `node --test tests/board-hints.test.mjs`: segue as dicas nas 210 fases oficiais e em amostras aleatórias dos 21 jogos nas quatro dificuldades; verifica correções, traduções, desenhos das peças, escolha de uma dedução local, soluções alternativas e que o histórico não muda.
+- `node --test tests/board-hints.test.mjs`: segue as dicas nas 190 fases oficiais e em amostras aleatórias dos 19 jogos nas quatro dificuldades; verifica correções, traduções, desenhos das peças, escolha de uma dedução local, soluções alternativas e que o histórico não muda.
 - `node --test tests/*.test.mjs`: ações, vitória, desfazer/refazer, anotações,
   retomada, geração por semente e chaves de dicas nos quatro idiomas.
 - `tests/browser.mjs`: navega com Chromium em 320×640, 390×844, 844×390 e
@@ -112,7 +112,7 @@ recupera o progresso e testa a navegação após a vitória.
 
 ## Área de jogo e regras rápidas
 
-`node --test tests/quick-rules.test.mjs` verifica os 23 cartões nos quatro idiomas e garante que as figuras não contenham controles de jogo. `node tests/browser.mjs` verifica as posições do tabuleiro e das ações, a ordem no celular e as interações com os painéis de fase e opções.
+`node --test tests/quick-rules.test.mjs` verifica os 19 cartões nos quatro idiomas e garante que as figuras não contenham controles de jogo. `node tests/browser.mjs` verifica as posições do tabuleiro e das ações, a ordem no celular e as interações com os painéis de fase e opções.
 
 O teste de vitória confere a ordem dos três efeitos, os botões disponíveis durante a animação e a conclusão estática após recarregar ou com movimento reduzido.
 

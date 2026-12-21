@@ -11,8 +11,8 @@ export async function checkVictoryStamp(browser,appUrl,browserName){
     try{
       const page=await context.newPage();
       const play=action=>page.locator(`[data-action="${action}"]`);
-      await page.goto(new URL('#game-17',appUrl).href);
-      for(const id of ['c0','c4','c8'])await play(id).click();
+      await page.goto(new URL('#game-23',appUrl).href);
+      for(const id of ['c6','c8','c5'])await play(id).click();
       const stamp=page.locator('.victory-fresh');
       await stamp.waitFor();
       const timings=await stamp.evaluate(el=>['ring','tick','flourish'].map(part=>{

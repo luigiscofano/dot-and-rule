@@ -7,9 +7,9 @@ import {difficultyPressure,puzzleProof} from '../src/logic/expert-profile.mjs';
 import {boardArea,expertBenchmark} from '../src/logic/expert-levels.mjs';
 import {expertCuts} from '../src/logic/expert-cuts.mjs';
 
-test('as 84 faixas são distintas, selecionáveis e reabrem o mapa pela semente guardada',()=>{
-  assert.deepEqual(Object.keys(randomCuts).sort(),[...games.map(g=>g.id),'11','12'].sort());
-  assert.deepEqual(Object.keys(expertCuts).sort(),[...games.map(g=>g.id),'11','12'].sort());
+test('as 76 faixas são distintas, selecionáveis e reabrem o mapa pela semente guardada',()=>{
+  assert.deepEqual(Object.keys(randomCuts).sort(),[...games.map(g=>g.id),'04','11','12','17'].sort());
+  assert.deepEqual(Object.keys(expertCuts).sort(),[...games.map(g=>g.id),'04','11','12','17'].sort());
   assert.deepEqual(difficulties,['easy','medium','hard','expert']);
   for(const game of games){
     const [a,b]=randomCuts[game.id];

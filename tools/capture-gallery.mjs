@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
 import { games } from '../src/app/session.mjs';
-import { revealPlayControl } from '../tests/play-controls.mjs';
+import { revealPlayControl, togglePlayTheme } from '../tests/play-controls.mjs';
 
 const output=resolve(process.env.GALLERY_DIR??'docs/galeria');
 const appUrl=process.env.APP_URL??'http://127.0.0.1:8765';
@@ -34,7 +34,7 @@ const screens=[
   ['random','Tabuleiro gerado em dificuldade média'],
   ['theme','Alternância para o tema escuro'],
   ['hint','Dica de raciocínio durante a partida'],
-  ['tutorial','Segunda etapa do tutorial de Inflow'],
+  ['tutorial','Regras ilustradas de Inflow'],
 ];
 const moment={
   '01':'Marca posicionada para testar a simetria do padrão.',
@@ -134,11 +134,13 @@ try{
       };
     },seed);
     const el=action=>page.locator(`#app [data-action="${action}"]`).first();
+    const activate=locator=>hasTouch?locator.tap():locator.click();
     const press=async action=>{
+      // No celular, o tema fica na página de Configurações, fora do jogo.
+      if(action==='theme') return togglePlayTheme(page,activate);
       const locator=action==='first-cell'?page.locator('#app .field .cell:not([disabled])').first():await revealPlayControl(page,action);
       assert.equal(await locator.getAttribute('disabled'),null,`Ação desabilitada: ${action}`);
-      if(hasTouch) await locator.tap(); else await locator.click();
-      if(action==='theme'&&await el('options').count()&&await el('options').getAttribute('aria-expanded')==='true') await el('options').tap();
+      await activate(locator);
     };
     await page.goto(appUrl);
     const go=async id=>{await press('menu');await press('g'+id);};
@@ -167,9 +169,9 @@ try{
     await record(page,'interface','05-hint-'+device,{screen:'hint',theme:'dark'});
     await press('tutorial');
     const tutorial=page.getByRole('dialog',{name:/Inflow/});
-    const step=tutorial.getByRole('button',{name:'Next step'});
-    await step.click();
-    assert.match(await tutorial.locator('.tutorial-count').textContent(),/^2 \/ \d+/);
+    // O guia atual mostra o antes e o depois juntos, sem etapas navegáveis.
+    await tutorial.waitFor();
+    assert.equal(await tutorial.locator('.tutorial-comparison figure').count(),2);
     await record(page,'interface','06-tutorial-'+device,{screen:'tutorial',theme:'dark'});
     await page.keyboard.press('Escape');
     await tutorial.waitFor({state:'detached'});

@@ -1,6 +1,6 @@
 # Aplicação web e estado da partida
 
-[Voltar à raiz](../../README.md) · [Matriz dos 21 jogos](../../docs/engenharia/matriz.csv) · [Testes](../../tests/README.md)
+[Voltar à raiz](../../README.md) · [Matriz dos 19 jogos](../../docs/engenharia/matriz.csv) · [Testes](../../tests/README.md)
 
 <details>
 <summary>Como executar e o que esta etapa cobre</summary>
@@ -29,7 +29,7 @@ O menu é a rota inicial. `entrance.mjs` monta o catálogo por estilo e a abertu
 - `boards.mjs` exibe células, nós, conexões e pistas dos motores. Cascade usa a pirâmide e ciclo de três figuras; Slantwise usa números nas interseções. Ripple e Sight Line mantêm suas pistas e contadores no tabuleiro. As pistas estáticas são identificadas; as setas ficam sobre as arestas. O ciclo peça → × → vazio está disponível onde a posição é opcional: Mirror Line, Blackout, Ripple, Rigid Line, Misprint, Pulse Ring, Margin, Sight Line e Tandem. Riscar é só uma anotação que fica no histórico; o solucionador, a assistência, os contadores e as pistas não usam o ×. Os percursos, os pares e as casas que exigem um valor mantêm os controles próprios.
 - `strings.mjs` mantém os quatro textos de cada chave. Nome, semente, tabuleiro e fase não mudam com o idioma.
 - `tutorial-detail.mjs` reúne 23 explicações em quatro idiomas, e `tutorial-dialog.mjs` mostra o antes e o depois da primeira jogada em figuras estáticas, sem reprodução no final.
-- `quick-rules.mjs` monta um cartão ilustrado para os 21 jogos, com texto traduzido e duas figuras do mesmo exemplo: antes e depois da primeira jogada destacada no tutorial, sem mexer na partida. As miniaturas reservam espaço para pistas nas bordas e redimensionam os símbolos de acordo com a largura do cartão, sem recortar as figuras. Em Cascade, o cartão usa um triângulo de duas fileiras para mostrar diretamente por que dois triângulos iguais formam um quadrado logo abaixo. No computador, o tabuleiro fica à esquerda das ações e do cartão; no celular, as ações, o tutorial completo e o cartão ficam abaixo do tabuleiro.
+- `quick-rules.mjs` monta um cartão ilustrado para os 19 jogos, com texto traduzido e duas figuras do mesmo exemplo: antes e depois da primeira jogada destacada no tutorial, sem mexer na partida. As miniaturas reservam espaço para pistas nas bordas e redimensionam os símbolos de acordo com a largura do cartão, sem recortar as figuras. Em Cascade, o cartão usa um triângulo de duas fileiras para mostrar diretamente por que dois triângulos iguais formam um quadrado logo abaixo. No computador, o tabuleiro fica à esquerda das ações e do cartão; no celular, as ações, o tutorial completo e o cartão ficam abaixo do tabuleiro.
 - Títulos focados ao trocar de tela não ganham contorno; controles acessados por teclado mantêm um contorno neutro, contrastante no claro e no escuro.
 - `main.mjs` orquestra foco, menus, mensagens, regras, seletores de fases e tema. O formato de armazenamento tem versão 1 e usa uma chave exclusiva; não é um formato de exportação ou sincronização.
 - Os controles de interface têm transições discretas no hover do mouse. No toque, o realce só entra após 360 ms e termina ao soltar ou arrastar. Isso não muda a ativação, não anima as casas do tabuleiro e respeita a preferência por movimento reduzido.

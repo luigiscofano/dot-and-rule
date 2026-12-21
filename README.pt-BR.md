@@ -24,7 +24,7 @@ Coleção editorial de passatempos de lápis e papel, com jogos de lógica visua
 
 [![Tandem · Capturas reais](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-A referência aprovada contém 145 tabuleiros. A aplicação conecta 21 motores a dez tabuleiros de campanha por jogo e quatro faixas com semente (Fácil, Médio, Difícil e Muito difícil; [como a dificuldade é verificada](docs/engenharia/dificuldade-muito-dificil.md)). Um tabuleiro pode ser jogável e ainda estar em avaliação de dificuldade.
+A referência aprovada contém 145 tabuleiros. A aplicação conecta 19 motores a dez tabuleiros de campanha por jogo e quatro faixas com semente (Fácil, Médio, Difícil e Muito difícil; [como a dificuldade é verificada](docs/engenharia/dificuldade-muito-dificil.md)). Um tabuleiro pode ser jogável e ainda estar em avaliação de dificuldade.
 
 As novas partidas Muito difícil usam a fase 10 de cada jogo como referência de tamanho e de complexidade das pistas ou rotas.
 
@@ -225,57 +225,6 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 | Difícil | 6 × 6 | 6 |  |
 
 [Manual PDF](docs/edition/03-ripple/manual.pdf) · [README](docs/edition/03-ripple/README.md) · [Código](src/logic/deductions.mjs)
-
-</details>
-
-<details>
-<summary>04 · Rigid Line</summary>
-
-**Posição. Cruze restrições em dois sentidos**
-
-**Regras e objetivo:** Marque um ponto por coluna. As pistas acima indicam o desnível entre colunas vizinhas. As pistas à esquerda contam pontos por linha. Evite as listras.
-
-**Símbolos e pistas:** Acima: diferenças absolutas de altura; à esquerda: totais por linha; listras: casas proibidas.
-
-**Controles:** Toque na mesma casa para alternar: marca → × (anotação) → vazio. Comece pelas colunas com menos casas livres. Os pontos em colunas vizinhas se ligam automaticamente. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
-
-**Primeira abordagem:** Desnível zero coloca os pontos na mesma linha. Se não for zero, teste subir e descer antes de marcar.
-
-**Erro comum:** Um desnível de dois permite subir ou descer duas linhas, não marcar dois pontos a mais.
-
-**Estratégia avançada:** Quando várias colunas vizinhas têm a mesma altura, trate o grupo como uma decisão. O trecho inteiro precisa caber no total de uma linha, e uma única listra exclui essa altura do grupo inteiro.
-
-**Progressão:** Tabuleiros mais largos deixam totais distantes influenciar escolhas iniciais.
-
-[![Diagrama independente de prática: Rigid Line](docs/edition/04-rigid-line/practice.png)](docs/edition/04-rigid-line/practice.png)
-
-<a href="docs/galeria/jogos/04-desktop-light.webp"><img src="docs/galeria/jogos/04-desktop-light.webp" width="225" alt="Rigid Line · Capturas reais"></a>
-<a href="docs/galeria/jogos/04-mobile-dark.webp"><img src="docs/galeria/jogos/04-mobile-dark.webp" width="225" alt="Rigid Line · Capturas reais"></a>
-
-**Dez posições da campanha**
-
-| # | Tamanho | desníveis | |
-|---|---|---:|---|
-| 01 | 4 × 3 | 3 | Referência |
-| 02 | 5 × 3 | 4 | Tabuleiro semeado |
-| 03 | 5 × 4 | 4 | Referência |
-| 04 | 6 × 5 | 3 | Tabuleiro semeado |
-| 05 | 6 × 5 | 5 | Referência |
-| 06 | 7 × 5 | 5 | Tabuleiro semeado |
-| 07 | 7 × 5 | 6 | Referência |
-| 08 | 7 × 6 | 6 | Tabuleiro semeado |
-| 09 | 7 × 6 | 6 | Referência |
-| 10 | 8 × 6 | 6 | Tabuleiro semeado |
-
-**Amostra com semente 2026**
-
-| # | Tamanho | desníveis | |
-|---|---|---:|---|
-| Fácil | 4 × 3 | 1 |  |
-| Médio | 6 × 5 | 4 |  |
-| Difícil | 8 × 6 | 7 |  |
-
-[Manual PDF](docs/edition/04-rigid-line/manual.pdf) · [README](docs/edition/04-rigid-line/README.md) · [Código](src/logic/rigid-line.mjs)
 
 </details>
 
@@ -531,57 +480,6 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 | Difícil | 8 × 6 | 14 |  |
 
 [Manual PDF](docs/edition/13-seams/manual.pdf) · [README](docs/edition/13-seams/README.md) · [Código](src/logic/covers.mjs)
-
-</details>
-
-<details>
-<summary>17 · Margin</summary>
-
-**Posição. Divida um total entre dois intervalos perpendiculares sem repetir pontos nas linhas ou colunas.**
-
-**Regras e objetivo:** Marque um ponto por linha e coluna, sem cobrir pistas. Cada número soma as casas estritamente entre a pista e o ponto da linha e entre a pista e o ponto da coluna.
-
-**Símbolos e pistas:** Casas numeradas são pistas e não recebem pontos; as vazias são jogáveis.
-
-**Controles:** Toque na mesma casa para alternar: marca → × (anotação) → vazio. Não coloque um ponto sobre a pista, mas conte outras pistas que estiverem no meio de um intervalo. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
-
-**Primeira abordagem:** Identifique o alcance de cada pista antes de contar. Um zero pode descartar várias casas de uma vez.
-
-**Erro comum:** Exclua as pontas do intervalo, não as outras pistas que estejam entre elas.
-
-**Estratégia avançada:** Considere as decomposições de uma pista positiva pequena e cruze as posições com linhas e colunas já ocupadas.
-
-**Progressão:** Em grades mais largas, os totais têm mais decomposições concorrentes e se cruzam pela regra de um ponto.
-
-[![Diagrama independente de prática: Margin](docs/edition/17-margin/practice.png)](docs/edition/17-margin/practice.png)
-
-<a href="docs/galeria/jogos/17-desktop-light.webp"><img src="docs/galeria/jogos/17-desktop-light.webp" width="225" alt="Margin · Capturas reais"></a>
-<a href="docs/galeria/jogos/17-mobile-dark.webp"><img src="docs/galeria/jogos/17-mobile-dark.webp" width="225" alt="Margin · Capturas reais"></a>
-
-**Dez posições da campanha**
-
-| # | Tamanho | pistas numeradas | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 2 | Referência |
-| 02 | 4 × 4 | 5 | Tabuleiro semeado |
-| 03 | 4 × 4 | 2 | Referência |
-| 04 | 5 × 5 | 6 | Tabuleiro semeado |
-| 05 | 5 × 5 | 3 | Referência |
-| 06 | 6 × 6 | 6 | Tabuleiro semeado |
-| 07 | 6 × 6 | 3 | Referência |
-| 08 | 7 × 7 | 10 | Tabuleiro semeado |
-| 09 | 7 × 7 | 5 | Referência |
-| 10 | 8 × 8 | 12 | Tabuleiro semeado |
-
-**Amostra com semente 2026**
-
-| # | Tamanho | pistas numeradas | |
-|---|---|---:|---|
-| Fácil | 4 × 4 | 7 |  |
-| Médio | 5 × 5 | 9 |  |
-| Difícil | 7 × 7 | 13 |  |
-
-[Manual PDF](docs/edition/17-margin/manual.pdf) · [README](docs/edition/17-margin/README.md) · [Código](src/logic/placement.mjs)
 
 </details>
 
@@ -1102,6 +1000,7 @@ Retirados do catálogo jogável; preservados com regras, estratégias e design d
 
 [PDF ilustrado dos jogos legados](docs/legacy/dot-and-rule-jogos-legados.pdf) · [Índice](docs/legacy/README.md)
 
+- [Rigid Line](docs/legacy/04-rigid-line/README.md)
 - [Beacon Run](docs/legacy/05-beacon-run/README.md)
 - [Offset](docs/legacy/09-offset/README.md)
 - [Skip Turn](docs/legacy/11-skip-turn/README.md)
@@ -1109,6 +1008,7 @@ Retirados do catálogo jogável; preservados com regras, estratégias e design d
 - [Quarter Turn](docs/legacy/14-quarter-turn/README.md)
 - [Overprint](docs/legacy/15-overprint/README.md)
 - [Fold](docs/legacy/16-fold/README.md)
+- [Margin](docs/legacy/17-margin/README.md)
 - [Reverse](docs/legacy/18-reverse/README.md)
 - [Core](docs/legacy/19-core/README.md)
 

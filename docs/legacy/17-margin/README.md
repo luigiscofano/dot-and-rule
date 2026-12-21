@@ -1,6 +1,10 @@
 # 17 · Margin
 
-[Dot & Rule.](../../../README.md) · [PDF](manual.pdf) · [Code](../../../src/logic/placement.mjs)
+> **Jogo legado.** Esta ficha descreve a edição histórica, não o catálogo jogável atual.
+
+[Voltar ao acervo de jogos legados](../README.md)
+
+[Dot & Rule.](../../../README.md) · [PDF da ficha](manual.pdf) · [PDF do acervo](../dot-and-rule-jogos-legados.pdf) · [Code](../../../src/logic/placement.mjs)
 
 [![Practice board: before and after](practice.png)](practice.png)
 

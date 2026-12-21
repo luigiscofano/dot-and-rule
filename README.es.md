@@ -24,7 +24,7 @@ Colección editorial de pasatiempos de lápiz y papel, con juegos de lógica vis
 
 [![Tandem · Capturas reales](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-La referencia aprobada contiene 145 tableros. La aplicación vincula 21 motores a diez tableros de campaña por juego y cuatro niveles con semilla (Fácil, Medio, Difícil y Muy difícil; [cómo se verifica la dificultad](docs/engenharia/dificuldade-muito-dificil.md)). Un tablero jugable aún puede estar en evaluación de dificultad.
+La referencia aprobada contiene 145 tableros. La aplicación vincula 19 motores a diez tableros de campaña por juego y cuatro niveles con semilla (Fácil, Medio, Difícil y Muy difícil; [cómo se verifica la dificultad](docs/engenharia/dificuldade-muito-dificil.md)). Un tablero jugable aún puede estar en evaluación de dificultad.
 
 Las nuevas partidas Muy difícil se comparan con el nivel 10 de cada juego por tamaño y por complejidad de sus pistas o recorridos.
 
@@ -225,57 +225,6 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 | Difícil | 6 × 6 | 6 |  |
 
 [Manual PDF](docs/edition/03-ripple/manual.pdf) · [README](docs/edition/03-ripple/README.md) · [Código](src/logic/deductions.mjs)
-
-</details>
-
-<details>
-<summary>04 · Rigid Line</summary>
-
-**Posición. Cruza restricciones en dos direcciones**
-
-**Reglas y objetivo:** Marca un punto por columna. Las pistas de arriba indican el desnivel entre columnas vecinas. Las de la izquierda cuentan puntos por fila. Evita las rayas.
-
-**Símbolos y pistas:** Arriba: diferencias absolutas de altura; izquierda: totales por fila; rayas: casillas prohibidas.
-
-**Controles:** Toca varias veces: marca → × (nota) → vacío. Empieza por las columnas con menos casillas libres. Los puntos de columnas vecinas se unen automáticamente. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
-
-**Primer enfoque:** Un desnivel de cero deja ambos puntos en la misma fila. Si no es cero, considera subir o bajar antes de marcar.
-
-**Error común:** Un desnivel de dos permite subir o bajar dos filas, no añadir dos marcas.
-
-**Estrategia avanzada:** Cuando varias columnas vecinas comparten altura, trátalas como una sola decisión. El tramo entero debe caber en el total de una fila, y una casilla rayada excluye esa altura para todo el grupo.
-
-**Progresión:** Los tableros más anchos permiten que totales alejados restrinjan decisiones iniciales.
-
-[![Diagrama independiente de práctica: Rigid Line](docs/edition/04-rigid-line/practice.png)](docs/edition/04-rigid-line/practice.png)
-
-<a href="docs/galeria/jogos/04-desktop-light.webp"><img src="docs/galeria/jogos/04-desktop-light.webp" width="225" alt="Rigid Line · Capturas reales"></a>
-<a href="docs/galeria/jogos/04-mobile-dark.webp"><img src="docs/galeria/jogos/04-mobile-dark.webp" width="225" alt="Rigid Line · Capturas reales"></a>
-
-**Diez posiciones de la campaña**
-
-| # | Tamaño | desniveles | |
-|---|---|---:|---|
-| 01 | 4 × 3 | 3 | Referencia |
-| 02 | 5 × 3 | 4 | Tablero con semilla |
-| 03 | 5 × 4 | 4 | Referencia |
-| 04 | 6 × 5 | 3 | Tablero con semilla |
-| 05 | 6 × 5 | 5 | Referencia |
-| 06 | 7 × 5 | 5 | Tablero con semilla |
-| 07 | 7 × 5 | 6 | Referencia |
-| 08 | 7 × 6 | 6 | Tablero con semilla |
-| 09 | 7 × 6 | 6 | Referencia |
-| 10 | 8 × 6 | 6 | Tablero con semilla |
-
-**Muestra con semilla 2026**
-
-| # | Tamaño | desniveles | |
-|---|---|---:|---|
-| Fácil | 4 × 3 | 1 |  |
-| Medio | 6 × 5 | 4 |  |
-| Difícil | 8 × 6 | 7 |  |
-
-[Manual PDF](docs/edition/04-rigid-line/manual.pdf) · [README](docs/edition/04-rigid-line/README.md) · [Código](src/logic/rigid-line.mjs)
 
 </details>
 
@@ -531,57 +480,6 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 | Difícil | 8 × 6 | 14 |  |
 
 [Manual PDF](docs/edition/13-seams/manual.pdf) · [README](docs/edition/13-seams/README.md) · [Código](src/logic/covers.mjs)
-
-</details>
-
-<details>
-<summary>17 · Margin</summary>
-
-**Posición. Divide un total entre dos intervalos perpendiculares sin repetir puntos en filas ni columnas.**
-
-**Reglas y objetivo:** Coloca un punto por fila y columna sin tapar pistas. Cada pista suma las casillas estrictamente intermedias hasta el punto de su fila y hasta el de su columna.
-
-**Símbolos y pistas:** Las casillas numeradas son pistas y no admiten puntos; las vacías son jugables.
-
-**Controles:** Toca varias veces: marca → × (nota) → vacío. Una pista no puede contener un punto, pero otras pistas sí cuentan como casillas intermedias. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
-
-**Primer enfoque:** Identifica el alcance de cada pista antes de contar. Un cero puede descartar varias casillas a la vez.
-
-**Error común:** Excluye los extremos del intervalo, no las otras pistas que queden entre ellos.
-
-**Estrategia avanzada:** Considera las descomposiciones de una pista positiva pequeña y contrástalas con las filas y columnas ocupadas.
-
-**Progresión:** En cuadrículas más anchas, los totales tienen más descomposiciones y se cruzan gracias a la regla de un punto.
-
-[![Diagrama independiente de práctica: Margin](docs/edition/17-margin/practice.png)](docs/edition/17-margin/practice.png)
-
-<a href="docs/galeria/jogos/17-desktop-light.webp"><img src="docs/galeria/jogos/17-desktop-light.webp" width="225" alt="Margin · Capturas reales"></a>
-<a href="docs/galeria/jogos/17-mobile-dark.webp"><img src="docs/galeria/jogos/17-mobile-dark.webp" width="225" alt="Margin · Capturas reales"></a>
-
-**Diez posiciones de la campaña**
-
-| # | Tamaño | pistas numeradas | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 2 | Referencia |
-| 02 | 4 × 4 | 5 | Tablero con semilla |
-| 03 | 4 × 4 | 2 | Referencia |
-| 04 | 5 × 5 | 6 | Tablero con semilla |
-| 05 | 5 × 5 | 3 | Referencia |
-| 06 | 6 × 6 | 6 | Tablero con semilla |
-| 07 | 6 × 6 | 3 | Referencia |
-| 08 | 7 × 7 | 10 | Tablero con semilla |
-| 09 | 7 × 7 | 5 | Referencia |
-| 10 | 8 × 8 | 12 | Tablero con semilla |
-
-**Muestra con semilla 2026**
-
-| # | Tamaño | pistas numeradas | |
-|---|---|---:|---|
-| Fácil | 4 × 4 | 7 |  |
-| Medio | 5 × 5 | 9 |  |
-| Difícil | 7 × 7 | 13 |  |
-
-[Manual PDF](docs/edition/17-margin/manual.pdf) · [README](docs/edition/17-margin/README.md) · [Código](src/logic/placement.mjs)
 
 </details>
 
@@ -1102,6 +1000,7 @@ Retirados del catálogo jugable; conservados con reglas, estrategias y diseño d
 
 [PDF ilustrado de los juegos legados](docs/legacy/dot-and-rule-jogos-legados.pdf) · [Índice](docs/legacy/README.md)
 
+- [Rigid Line](docs/legacy/04-rigid-line/README.md)
 - [Beacon Run](docs/legacy/05-beacon-run/README.md)
 - [Offset](docs/legacy/09-offset/README.md)
 - [Skip Turn](docs/legacy/11-skip-turn/README.md)
@@ -1109,6 +1008,7 @@ Retirados del catálogo jugable; conservados con reglas, estrategias y diseño d
 - [Quarter Turn](docs/legacy/14-quarter-turn/README.md)
 - [Overprint](docs/legacy/15-overprint/README.md)
 - [Fold](docs/legacy/16-fold/README.md)
+- [Margin](docs/legacy/17-margin/README.md)
 - [Reverse](docs/legacy/18-reverse/README.md)
 - [Core](docs/legacy/19-core/README.md)
 

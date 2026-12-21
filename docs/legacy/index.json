@@ -1,5 +1,9 @@
 [
   {
+    "slug": "04-rigid-line",
+    "title": "Rigid Line"
+  },
+  {
     "slug": "05-beacon-run",
     "title": "Beacon Run"
   },
@@ -26,6 +30,10 @@
   {
     "slug": "16-fold",
     "title": "Fold"
+  },
+  {
+    "slug": "17-margin",
+    "title": "Margin"
   },
   {
     "slug": "18-reverse",

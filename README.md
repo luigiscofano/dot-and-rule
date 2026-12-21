@@ -24,7 +24,7 @@ An editorial collection of visual logic puzzles in the pencil-and-paper traditio
 
 [![Tandem · Real screenshots](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-The approved reference contains 145 boards. The current application connects 21 rule engines to ten campaign boards per game and four seeded settings (Easy, Medium, Hard and Very hard; [how difficulty is verified](docs/engenharia/dificuldade-muito-dificil.md)). A campaign board can be playable and still be a difficulty candidate.
+The approved reference contains 145 boards. The current application connects 19 rule engines to ten campaign boards per game and four seeded settings (Easy, Medium, Hard and Very hard; [how difficulty is verified](docs/engenharia/dificuldade-muito-dificil.md)). A campaign board can be playable and still be a difficulty candidate.
 
 New Very hard puzzles are benchmarked against level 10 of each game for both board size and the complexity of its own clues or routes.
 
@@ -225,57 +225,6 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 | Hard | 6 × 6 | 6 |  |
 
 [Manual PDF](docs/edition/03-ripple/manual.pdf) · [README](docs/edition/03-ripple/README.md) · [Code](src/logic/deductions.mjs)
-
-</details>
-
-<details>
-<summary>04 · Rigid Line</summary>
-
-**Position. Integrate constraints in two directions**
-
-**Rules and goal:** Place one dot per column. Top clues give the change in height between neighbouring columns. Left clues count dots by row. Avoid stripes.
-
-**Symbols and clues:** Top: absolute height gaps; left: row quotas; stripes: blocked cells.
-
-**Controls:** Tap repeatedly: mark → × (note) → empty. Start with the columns with fewest free cells. Dots in adjoining columns are joined automatically. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
-
-**First approach:** A height difference of zero puts both dots on the same row. For nonzero differences, consider both directions before placing a dot.
-
-**Common mistake:** A gap of two allows two rows up or down, not two extra marks.
-
-**Advanced approach:** When several neighbouring columns share a height, treat the group as one decision. Its whole run must fit a row quota, and one striped cell excludes that height for the entire run.
-
-**Progression:** Wider boards give distant row totals room to constrain early choices.
-
-[![Independent practice diagram: Rigid Line](docs/edition/04-rigid-line/practice.png)](docs/edition/04-rigid-line/practice.png)
-
-<a href="docs/galeria/jogos/04-desktop-light.webp"><img src="docs/galeria/jogos/04-desktop-light.webp" width="225" alt="Rigid Line · Real screenshots"></a>
-<a href="docs/galeria/jogos/04-mobile-dark.webp"><img src="docs/galeria/jogos/04-mobile-dark.webp" width="225" alt="Rigid Line · Real screenshots"></a>
-
-**Ten campaign positions**
-
-| # | Size | height changes | |
-|---|---|---:|---|
-| 01 | 4 × 3 | 3 | Reference |
-| 02 | 5 × 3 | 4 | Seeded board |
-| 03 | 5 × 4 | 4 | Reference |
-| 04 | 6 × 5 | 3 | Seeded board |
-| 05 | 6 × 5 | 5 | Reference |
-| 06 | 7 × 5 | 5 | Seeded board |
-| 07 | 7 × 5 | 6 | Reference |
-| 08 | 7 × 6 | 6 | Seeded board |
-| 09 | 7 × 6 | 6 | Reference |
-| 10 | 8 × 6 | 6 | Seeded board |
-
-**Sample seed 2026**
-
-| # | Size | height changes | |
-|---|---|---:|---|
-| Easy | 4 × 3 | 1 |  |
-| Medium | 6 × 5 | 4 |  |
-| Hard | 8 × 6 | 7 |  |
-
-[Manual PDF](docs/edition/04-rigid-line/manual.pdf) · [README](docs/edition/04-rigid-line/README.md) · [Code](src/logic/rigid-line.mjs)
 
 </details>
 
@@ -531,57 +480,6 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 | Hard | 8 × 6 | 14 |  |
 
 [Manual PDF](docs/edition/13-seams/manual.pdf) · [README](docs/edition/13-seams/README.md) · [Code](src/logic/covers.mjs)
-
-</details>
-
-<details>
-<summary>17 · Margin</summary>
-
-**Position. Split a total between two perpendicular intervals and respect independent line placements.**
-
-**Rules and goal:** Place one dot per row and column, avoiding clue cells. A clue adds the cells strictly between it and its row dot, and between it and its column dot.
-
-**Symbols and clues:** Numbered cells are clues and cannot hold dots; the empty cells are playable.
-
-**Controls:** Tap repeatedly: mark → × (note) → empty. A clue cell cannot hold a dot, but another clue can count as a cell in a gap. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
-
-**First approach:** Find the scope of each clue before counting. A zero can rule out several spots at once.
-
-**Common mistake:** Exclude the endpoints of an interval, not the clue cells that happen to lie between them.
-
-**Advanced approach:** Reserve both possible splits of a small positive clue and compare them against rows and columns already occupied.
-
-**Progression:** As grids widen, totals have more competing decompositions and overlap indirectly through the one-dot rule.
-
-[![Independent practice diagram: Margin](docs/edition/17-margin/practice.png)](docs/edition/17-margin/practice.png)
-
-<a href="docs/galeria/jogos/17-desktop-light.webp"><img src="docs/galeria/jogos/17-desktop-light.webp" width="225" alt="Margin · Real screenshots"></a>
-<a href="docs/galeria/jogos/17-mobile-dark.webp"><img src="docs/galeria/jogos/17-mobile-dark.webp" width="225" alt="Margin · Real screenshots"></a>
-
-**Ten campaign positions**
-
-| # | Size | numbered clues | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 2 | Reference |
-| 02 | 4 × 4 | 5 | Seeded board |
-| 03 | 4 × 4 | 2 | Reference |
-| 04 | 5 × 5 | 6 | Seeded board |
-| 05 | 5 × 5 | 3 | Reference |
-| 06 | 6 × 6 | 6 | Seeded board |
-| 07 | 6 × 6 | 3 | Reference |
-| 08 | 7 × 7 | 10 | Seeded board |
-| 09 | 7 × 7 | 5 | Reference |
-| 10 | 8 × 8 | 12 | Seeded board |
-
-**Sample seed 2026**
-
-| # | Size | numbered clues | |
-|---|---|---:|---|
-| Easy | 4 × 4 | 7 |  |
-| Medium | 5 × 5 | 9 |  |
-| Hard | 7 × 7 | 13 |  |
-
-[Manual PDF](docs/edition/17-margin/manual.pdf) · [README](docs/edition/17-margin/README.md) · [Code](src/logic/placement.mjs)
 
 </details>
 
@@ -1102,6 +1000,7 @@ Retired from the live catalogue; preserved with rules, strategy and level design
 
 [Illustrated legacy PDF](docs/legacy/dot-and-rule-jogos-legados.pdf) · [Índice](docs/legacy/README.md)
 
+- [Rigid Line](docs/legacy/04-rigid-line/README.md)
 - [Beacon Run](docs/legacy/05-beacon-run/README.md)
 - [Offset](docs/legacy/09-offset/README.md)
 - [Skip Turn](docs/legacy/11-skip-turn/README.md)
@@ -1109,6 +1008,7 @@ Retired from the live catalogue; preserved with rules, strategy and level design
 - [Quarter Turn](docs/legacy/14-quarter-turn/README.md)
 - [Overprint](docs/legacy/15-overprint/README.md)
 - [Fold](docs/legacy/16-fold/README.md)
+- [Margin](docs/legacy/17-margin/README.md)
 - [Reverse](docs/legacy/18-reverse/README.md)
 - [Core](docs/legacy/19-core/README.md)
 

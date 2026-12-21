@@ -56,7 +56,7 @@ const gameDefinitions = [
     game.generate(seed,'hard',expertOptions[game.id]),
 }));
 // Preserva IDs e partidas antigas sem expor jogos arquivados no catálogo.
-const archivedIds = new Set(['11', '12']);
+const archivedIds = new Set(['04', '11', '12', '17']);
 export const games = gameDefinitions.filter(game => !archivedIds.has(game.id));
 export const legacyDifficulties = Object.freeze(['easy', 'medium', 'hard']);
 export const difficulties = dailyDifficulties;
@@ -92,7 +92,7 @@ export function readSave(storage) {
       const parts=k.split(':'), [id,value,seed]=parts;
       if (!gameDefinitions.some(game => game.id === id)) return false;
       if(parts.length===2)return /^(?:[1-9]|10)$/.test(value);
-      if(value==='daily'||value==='daily-v2')return Boolean(dailyFromKey(k) && gameFor(id));
+      if(value==='daily'||value==='daily-v2')return Boolean(dailyFromKey(k));
       if(parts.length!==3||!difficulties.includes(value))return false;
       const prefix=value==='expert'&&seed.startsWith(expertSeedPrefix)?expertSeedPrefix:
         id==='06'&&seed.startsWith(inflowSeedPrefix)?inflowSeedPrefix:'';
