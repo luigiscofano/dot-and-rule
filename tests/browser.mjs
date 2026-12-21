@@ -762,12 +762,24 @@ async function checkProjectCredits(){
       await page.goto(appUrl);
       const footer=page.locator('footer.site-credits');
       for(const [lang,[heading,label]] of Object.entries(names)){
-        await selectPlayLanguage(page,lang);
-        assert.equal(await page.locator('.project-about h2').textContent(),heading);
-        assert.match(await page.locator('.project-about p').textContent(),/Luigi Scofano de Araujo/);
+        assert.equal(await page.locator('.project-about').count(),0);
+        const settings=page.locator('[data-action="view-settings"]');
+        await (touch?settings.tap():settings.click());
+        await page.locator('#menu-language').selectOption(lang);
+        const about=page.locator('#settings-page .project-about');
+        assert.equal(await about.locator('h2').textContent(),heading);
+        assert.match(await about.locator('p').first().textContent(),/Luigi Scofano de Araujo.*sudoku/i);
+        assert.equal(await about.locator('p').count(),2);
+        assert.equal(await about.isVisible(),true);
         assert.equal(await footer.locator('a').textContent(),label);
         assert.match(await footer.locator('a').getAttribute('href'),/COPYRIGHT\.md$/);
+        const dailies=page.locator('[data-action="view-dailies"]');
+        await (touch?dailies.tap():dailies.click());
+        assert.equal(await page.locator('.project-about').count(),0);
+        const menu=page.locator('[data-action="view-menu"]');
+        await (touch?menu.tap():menu.click());
       }
+      assert.equal(await page.locator('.project-about').count(),0);
       const card=page.locator('.catalog button').first();
       await (touch?card.tap():card.click());
       assert.equal(await page.locator('.project-about').count(),0);

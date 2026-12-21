@@ -22,5 +22,10 @@ export function settingsPage({t,options,compact,dark,action}) {
         </div>
       </div>
     </div>
+    <section class="project-about" aria-labelledby="project-about-title">
+      <h2 id="project-about-title">${t('about-project')}</h2>
+      <p>${t('about-project-text')}</p>
+      <p>${t('about-project-purpose')}</p>
+    </section>
   </main>`;
 }
