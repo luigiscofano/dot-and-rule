@@ -42,18 +42,7 @@ export function catalogNumbers(groups, games) {
   return new Map(ordered.map(({id},index)=>[id,String(index+1).padStart(2,'0')]));
 }
 
-function featuredPuzzle({daily,t,action}) {
-  if(!daily) return '';
-  return `<div class="catalog-feature">
-    ${action('open-daily',
-      `<span class="catalog-feature-icon">${catalogIcon(daily.id)}</span>
-      <span class="catalog-feature-copy"><span>${t('menu-daily')}</span><strong>${daily.title}</strong>${daily.done?`<small>${t('menu-daily-done')}</small>`:''}</span>
-      <span class="catalog-feature-arrow" aria-hidden="true">→</span>`,
-      {className:'catalog-feature-main'})}
-  </div>`;
-}
-
-export function gameMenu({groups, games, numbers, t, action, completed, compact=false, language=0, daily}) {
+export function gameMenu({groups, games, numbers, t, action, completed, compact=false, language=0}) {
   const sections=groups.map(group=>{
     const entries=games.filter(game=>game.group===group).map(game=>{
       const count=completed(game.id);
@@ -71,8 +60,7 @@ export function gameMenu({groups, games, numbers, t, action, completed, compact=
   }).join('');
   return `<main class="home-menu">
     <div class="catalog-intro"><div class="catalog-title-block"><p class="catalog-overline">${t('menu-overline')}</p>
-      <h1 tabindex="-1">${t('heading')}<span aria-hidden="true">.</span></h1></div>
-      ${featuredPuzzle({daily,t,action})}</div>
+      <h1 tabindex="-1">${t('heading')}<span aria-hidden="true">.</span></h1></div></div>
     <div class="catalog${compact?' catalog--compact':''}">${sections}</div>
     <section class="project-about" aria-labelledby="project-about-title">
       <h2 id="project-about-title">${t('about-project')}</h2>
