@@ -45,7 +45,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 Creado por Luigi Scofano de Araujo. Consulta el [aviso de derechos de autor](COPYRIGHT.md).
 
-**Página de retos diarios:** En el móvil, usa la barra inferior o desliza hacia la izquierda para abrir los retos y hacia la derecha para volver al Menú. En el ordenador, usa los botones de página. Cada juego muestra una marca al resolver el reto de hoy y su propia racha de días consecutivos en UTC. Las rachas se guardan en este dispositivo. Abre el calendario junto a cada juego para jugar retos anteriores con el tablero original y ver las fechas resueltas. No se pueden jugar fechas futuras. Un círculo vacío marca un reto disponible y un círculo con marca indica que ya lo resolviste. La llama sustituye la marca de hoy cuando llevas dos o más días consecutivos en ese juego.
+**Página de retos diarios:** En el móvil, toca la barra inferior o desliza entre Menú, Retos diarios y Ajustes. En el ordenador, usa los botones de página. Ajustes es una página propia para el idioma, el tema claro u oscuro y la vista del catálogo. Cada juego muestra una marca al resolver el reto de hoy y su propia racha de días consecutivos en UTC. Las rachas se guardan en este dispositivo. Abre el calendario junto a cada juego para jugar retos anteriores con el tablero original y ver las fechas resueltas. No se pueden jugar fechas futuras. Un círculo vacío marca un reto disponible y un círculo con marca indica que ya lo resolviste. La llama sustituye la marca de hoy cuando llevas dos o más días consecutivos en ese juego.
 
 <details>
 <summary>Interfaz, idiomas, instalación y temas</summary>
@@ -58,7 +58,7 @@ El inglés es el idioma inicial; también hay portugués brasileño, español y 
 
 La aplicación abre en el menú, no en un tablero. Selecciona un título del catálogo, que muestra todos los juegos agrupados por estilo. El botón Menu vuelve al catálogo sin perder tu progreso. Al abrir un juego, cambiar de nivel o volver al catálogo, la pantalla empieza arriba. La apertura respeta la preferencia de movimiento reducido. El logotipo completo permanece visible un instante antes de dar paso al menú. En cada juego, el encabezado indica el nivel o la dificultad y la semilla del nivel aleatorio. En la cabecera, la luna activa el modo oscuro y el sol activa el claro, con iconos monocromos. No se muestra un panel de turno de forma predeterminada; selecciona Pista para abrir el panel de razonamiento.
 
-El menú se abre en una cuadrícula compacta con tarjetas de papel y emblemas originales de colores. En el engranaje junto al selector de idioma puedes elegir la vista más espaciada o cambiar el idioma y la apariencia. El navegador recuerda tu elección.
+El menú se abre en una cuadrícula compacta con tarjetas de papel y emblemas originales de colores. En Ajustes puedes elegir la vista más espaciada o cambiar el idioma y la apariencia. El navegador recuerda tu elección.
 
 El modo libre es el predeterminado. Activa Modo asistido dentro del juego para bloquear una jugada que impida resolver el tablero, sin revelar la solución. Si la comprobación no es concluyente, el juego lo indica. Pista, Deshacer y Reiniciar siguen siendo controles independientes. Reiniciar pide confirmación dentro del juego y no borra los niveles completados. La Pista analiza el tablero actual: sugiere el primer movimiento, resalta una jugada que permite continuar o señala una jugada incompatible para revisar. No juega por ti ni muestra la solución completa. La pista muestra la misma figura del tablero para indicar la pieza, con un nombre accesible. La × es una nota, no una restricción.
 
@@ -66,7 +66,7 @@ Los controles compactos Cómo jugar y Modo asistido tienen iconos propios, 32 px
 
 [Modo sin conexión](docs/engenharia/pwa.md)
 
-Usa **Menu** para volver al catálogo. El botón **⋯**, en la misma fila, abre las opciones del juego, incluido el nivel aleatorio, y oscurece el fondo. El engranaje de al lado permite cambiar el idioma, el tema y la vista del catálogo. Al ganar, una animación breve da paso a las flechas del nivel anterior y siguiente.
+Usa **Menu** para volver al catálogo. El botón **⋯**, en la misma fila, abre las opciones del juego, incluido el nivel aleatorio, y oscurece el fondo. Para cambiar el idioma, el tema o la vista del catálogo, vuelve al Menú y abre Ajustes. Al ganar, una animación breve da paso a las flechas del nivel anterior y siguiente.
 
 En la campaña, un contorno continuo indica una victoria sin modo asistido, un contorno punteado indica que se utilizó y las victorias antiguas sin modo registrado muestran solo una marca de verificación. El estado de finalización queda en el botón del nivel, sin una leyenda aparte en el juego.
 

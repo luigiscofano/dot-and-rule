@@ -45,7 +45,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 Créé par Luigi Scofano de Araujo. Consultez la [mention des droits d’auteur](COPYRIGHT.md).
 
-**Page des défis du jour :** Sur mobile, utilisez la barre inférieure ou balayez vers la gauche pour ouvrir les défis, puis vers la droite pour revenir au Menu. Sur ordinateur, utilisez les boutons de page. Chaque jeu affiche une coche lorsque le défi du jour est résolu et sa propre série de jours consécutifs en UTC. Les séries restent sur cet appareil. Ouvrez le calendrier de chaque jeu pour jouer aux défis précédents sur leur plateau d’origine et retrouver les jours déjà terminés. Les dates futures ne sont pas jouables. Un cercle vide marque un défi jouable et une coche cerclée marque un défi réussi. Une flamme remplace la coche du jour après au moins deux jours de suite sur ce jeu.
+**Page des défis du jour :** Sur téléphone, utilisez la barre du bas ou balayez entre Menu, Défis du jour et Paramètres. Sur ordinateur, utilisez les boutons de navigation. La page Paramètres regroupe la langue, le thème clair ou sombre et l’affichage du catalogue. Chaque jeu affiche une coche lorsque le défi du jour est résolu et sa propre série de jours consécutifs en UTC. Les séries restent sur cet appareil. Ouvrez le calendrier de chaque jeu pour jouer aux défis précédents sur leur plateau d’origine et retrouver les jours déjà terminés. Les dates futures ne sont pas jouables. Un cercle vide marque un défi jouable et une coche cerclée marque un défi réussi. Une flamme remplace la coche du jour après au moins deux jours de suite sur ce jeu.
 
 <details>
 <summary>Interface, langues, installation et thèmes</summary>
@@ -58,7 +58,7 @@ L’anglais est la langue initiale ; le portugais brésilien, l’espagnol et le
 
 L’application s’ouvre sur le menu, pas sur un plateau. Sélectionnez un titre dans le catalogue, qui affiche tous les jeux regroupés par style. Le bouton Menu revient au catalogue sans effacer la progression. Ouvrir un jeu, changer de niveau ou revenir au catalogue ramène en haut de l’écran. L’ouverture respecte la préférence de réduction des animations. Le logo complet reste visible un instant avant de laisser place au menu. Dans chaque jeu, l’en-tête indique le niveau ou la difficulté et la graine du niveau aléatoire. Dans l’en-tête, la lune active le mode sombre et le soleil active le mode clair, avec des icônes monochromes. Aucun panneau de tour n’apparaît par défaut ; sélectionnez Aide pour afficher le panneau de raisonnement.
 
-Le menu s’ouvre sur une grille compacte avec des cartes de papier et des emblèmes originaux en couleur. La roue dentée à côté du sélecteur permet de choisir une vue plus aérée et de régler la langue ou l’apparence. Le navigateur retient votre choix.
+Le menu s’ouvre sur une grille compacte avec des cartes de papier et des emblèmes originaux en couleur. La page Paramètres permet de choisir une vue plus aérée et de régler la langue ou l’apparence. Le navigateur retient votre choix.
 
 Le mode libre est le mode par défaut. Activez Mode assisté dans le jeu pour bloquer un coup qui rend le plateau impossible à résoudre, sans révéler la solution. Si la vérification ne permet pas de conclure, le jeu le signale. Indice, Annuler et Recommencer restent des commandes distinctes. Recommencer demande une confirmation dans le jeu sans effacer les niveaux terminés. L’Indice analyse la grille actuelle : il propose le premier coup, montre un coup qui permet de continuer ou signale un coup incompatible à revoir. Il ne joue pas à votre place et ne montre pas la solution complète. L’indice affiche la même figure que sur la grille pour indiquer la pièce, avec un nom accessible. Le × est une annotation, pas une contrainte.
 
@@ -66,7 +66,7 @@ Les commandes compactes Comment jouer et Mode assisté ont des pictogrammes, une
 
 [Mode hors ligne](docs/engenharia/pwa.md)
 
-Utilisez **Menu** pour revenir au catalogue. Le bouton **⋯**, sur la même ligne, ouvre les options du jeu, dont le niveau aléatoire, et assombrit l’arrière-plan. L’engrenage à côté permet de changer la langue, le thème et la vue du catalogue. Une animation discrète confirme la victoire et révèle les flèches du niveau précédent et suivant.
+Utilisez **Menu** pour revenir au catalogue. Le bouton **⋯**, sur la même ligne, ouvre les options du jeu, dont le niveau aléatoire, et assombrit l’arrière-plan. Pour changer la langue, le thème ou la vue du catalogue, revenez au Menu et ouvrez Paramètres. Une animation discrète confirme la victoire et révèle les flèches du niveau précédent et suivant.
 
 Dans la campagne, un contour plein signale une victoire sans mode assisté, un contour pointillé son utilisation, et une simple coche une victoire ancienne dont le mode est inconnu. L’état de réussite figure sur le bouton du niveau, sans légende séparée dans le jeu.
 

@@ -117,3 +117,5 @@ recupera o progresso e testa a navegação após a vitória.
 A suíte de navegador usa um relógio simulado para verificar o intervalo de 5 s entre dicas, bloqueio durante o redesenho, cobertura cinza que recua da direita para a esquerda, liberação automática e modo sem animação.
 
 - `node --test tests/legacy-catalog.test.mjs`: garante que retirar jogos não apaga campanhas nem partidas antigas e não os torna selecionáveis.
+
+A suíte de navegador cobre as três páginas do hub, a persistência de idioma/tema/grade, a posição fixa da barra inferior, os gestos curtos e verticais e as transições de entrada e saída com movimento normal ou reduzido.

@@ -148,26 +148,52 @@ async function checkHubAndVictoryMotion(){
         const animate=Element.prototype.animate;
         window.hubMotions=[];
         Element.prototype.animate=function(frames,options){
-          if(this.matches('main.home-menu,main#daily-page')){
-            window.hubMotions.push({direction:frames[0].transform,duration:options.duration});
+          if(this.matches('main.home-menu,main.daily-page,main.settings-page')){
+            window.hubMotions.push({from:parseFloat(frames[0].transform.slice(11)),
+              to:parseFloat(frames.at(-1).transform.slice(11)),outgoing:!!this.closest('.hub-outgoing')});
           }
           return animate.call(this,frames,options);
         };
       });
       const control=name=>page.locator(`[data-action="${name}"]`).first();
+      const move=(dx,dy,stop)=>page.evaluate(([dx,dy,stop])=>{
+        const el=document.querySelector('#app > main');
+        const event=(name,touches)=>Object.assign(new Event(name,{bubbles:true,cancelable:true}),{
+          touches,changedTouches:[{clientX:200+dx,clientY:330+dy}],
+        });
+        el.dispatchEvent(event('touchstart',[{clientX:200,clientY:330}]));
+        el.dispatchEvent(event('touchmove',[{clientX:200+dx,clientY:330+dy}]));
+        const translate=el.style.translate;
+        el.dispatchEvent(event(stop?'touchcancel':'touchend',[]));
+        return translate;
+      },[dx,dy,stop]);
       await page.goto(appUrl);
+      const navigation=page.locator('.hub-navigation');
+      const baseline=await navigation.boundingBox();
+      await control('view-settings').tap();
+      await page.locator('#settings-page').waitFor();
       await control('view-dailies').tap();
       await page.locator('#daily-page').waitFor();
+      const motions=await page.evaluate(()=>window.hubMotions);
+      if(reducedMotion==='reduce')assert.deepEqual(motions,[]);
+      else{
+        assert.equal(motions.length,4);
+        assert.ok(motions[0].outgoing&&motions[0].to<0&&motions[1].from>0);
+        assert.ok(motions[2].outgoing&&motions[2].to>0&&motions[3].from<0);
+      }
+      assert.deepEqual(await navigation.boundingBox(),baseline);
+      assert.ok(await page.locator('.hub-outgoing').count()<=1);
+      await page.locator('.hub-outgoing').waitFor({state:'detached'});
+      assert.equal(await move(12,105,true),'');
+      assert.equal(new URL(page.url()).hash,'#daily');
+      const drag=await move(-44,4,true);
+      if(reducedMotion==='reduce')assert.equal(drag,'');
+      else assert.ok(parseFloat(drag)<0);
+      assert.equal(new URL(page.url()).hash,'#daily');
+      await move(-95,4,false);
+      await page.locator('#settings-page').waitFor();
       await control('view-menu').tap();
       await page.locator('.home-menu').waitFor();
-      const mobile=await page.evaluate(()=>matchMedia('(max-width: 919px) and (pointer: coarse)').matches);
-      const offset=mobile?20:10;
-      const duration=mobile?250:160;
-      const motions=await page.evaluate(()=>window.hubMotions);
-      assert.deepEqual(motions,reducedMotion==='reduce'?[]:[
-        {direction:`translateX(${offset}px)`,duration},
-        {direction:`translateX(-${offset}px)`,duration},
-      ]);
       await control('g17').tap();
       for(const action of ['c0','c4','c8']) await control(action).tap();
       const fresh=page.locator('.victory-fresh');
@@ -211,7 +237,7 @@ async function checkDailyPage(){
         el.dispatchEvent(start);
         el.dispatchEvent(end);
       },delta);
-      assert.equal(await navigation.locator('button').count(),2);
+      assert.equal(await navigation.locator('button').count(),3);
       assert.equal(await navigation.locator('[aria-current="page"]').getAttribute('data-action'),'view-menu');
       if(touch){
         assert.equal(await navigation.evaluate(el=>getComputedStyle(el).position),'fixed');
@@ -219,6 +245,10 @@ async function checkDailyPage(){
         await swipe('.home-menu',[-11,135]);
         assert.equal(new URL(page.url()).hash,'');
         await swipe('.home-menu',[-95,4]);
+        await page.locator('#daily-page').waitFor();
+        await swipe('#daily-page',[-100,3]);
+        await page.locator('#settings-page').waitFor();
+        await swipe('#settings-page',[105,-3]);
         await page.locator('#daily-page').waitFor();
         await swipe('#daily-page',[105,-3]);
         await page.locator('.home-menu').waitFor();
@@ -376,8 +406,9 @@ async function checkMenuPresentation(){
     const context=await browser.newContext({viewport:{width,height},hasTouch:width<500,
       isMobile:width<500&&browserName!=='firefox',reducedMotion:'reduce',serviceWorkers:'block',colorScheme:'light'});
     const page=await context.newPage();
-    const gear=page.locator('[data-action="menu-settings"]');
-    const dialog=page.locator('#menu-settings');
+    const settings=page.locator('[data-action="view-settings"]');
+    const menu=page.locator('[data-action="view-menu"]');
+    const preferences=page.locator('#settings-page');
     const compact=page.locator('#menu-compact');
     const mainLang=page.locator('#language');
     const panelLang=page.locator('#menu-language');
@@ -414,50 +445,39 @@ async function checkMenuPresentation(){
       assert.equal(await page.locator('.catalog-tagline, .style-filter, [data-action^="style-"]').count(),0);
       assert.equal(await page.locator('.guide-shelf').count(),3);
       assert.equal(await cards.count(),total);
-      await gear.click();
-      assert.equal(await dialog.evaluate(el=>el.matches(':modal')),true);
-      const shade=await dialog.evaluate(el=>getComputedStyle(el,'::backdrop').backgroundColor);
-      assert.match(shade,/^rgba\(21, 20, 16, 0\.62\d+\)$/,'Mesmo tom dos outros diálogos');
-      assert.equal(await gear.getAttribute('aria-expanded'),'true');
+      await settings.click();
+      await preferences.waitFor();
+      assert.equal(await page.locator('dialog[open],[data-action="menu-settings"]').count(),0);
+      assert.equal(await settings.getAttribute('aria-current'),'page');
       await compact.uncheck();
-      assert.equal(await page.locator('.catalog--compact').count(),0);
-      assert.equal(await page.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width<=760?1:3);
-      assert.equal(await cards.locator('svg[aria-hidden="true"]').count(),total);
-      assert.equal(await gear.getAttribute('aria-expanded'),'true');
       await panelLang.selectOption('pt-BR');
       assert.equal(await mainLang.inputValue(),'pt-BR');
-      assert.equal(await dialog.locator('h2').textContent(),'Configurações');
-      await dialog.getByRole('button',{name:'Modo escuro'}).click();
+      assert.equal(await preferences.locator('h1').textContent(),'Configurações');
+      assert.equal(await panelLang.evaluate(el=>el===document.activeElement),true);
+      await preferences.getByRole('button',{name:'Modo escuro'}).click();
       assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
-      await compact.check();
-      assert.equal(await catalog.count(),1);
-      await checkEmblems();
-      await page.keyboard.press('Escape');
-      await dialog.waitFor({state:'detached'});
-      assert.equal(await gear.evaluate(el=>el===document.activeElement),true);
-      assert.equal(await gear.getAttribute('aria-expanded'),'false');
+      await menu.click();
+      assert.equal(await catalog.count(),0);
+      assert.equal(await page.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width<=760?1:3);
+      assert.equal(await cards.locator('svg[aria-hidden="true"]').count(),total);
       await mainLang.selectOption('fr');
       await page.locator('[data-action="theme"]').click();
-      await gear.click();
+      await settings.click();
       assert.equal(await panelLang.inputValue(),'fr');
-      assert.equal(await dialog.getByRole('button',{name:'Mode clair'}).getAttribute('aria-pressed'),'true');
-      await compact.uncheck();
-      await page.mouse.click(3,height-3);
-      await dialog.waitFor({state:'detached'});
+      assert.equal(await preferences.getByRole('button',{name:'Mode clair'}).getAttribute('aria-pressed'),'true');
       await page.reload();
-      assert.equal(await page.locator('.catalog--compact').count(),0);
-      await gear.click();
+      await preferences.waitFor();
+      assert.equal(new URL(page.url()).hash,'#settings');
       assert.equal(await compact.isChecked(),false);
       await compact.check();
-      await page.keyboard.press('Escape');
-      await dialog.waitFor({state:'detached'});
-      await page.reload();
+      await menu.click();
       assert.equal(await catalog.count(),1);
+      await checkEmblems();
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
       await cards.first().click();
       await page.locator('.play-layout').waitFor();
-      assert.equal(await gear.count(),1,'As configurações também ficam acessíveis dentro de um jogo');
-      assert.equal(await dialog.count(),0);
+      assert.equal(await settings.count(),0,'Configurações só existe como página, fora dos tabuleiros');
+      assert.equal(await page.locator('[data-action="menu-settings"]').count(),0);
     } finally { await context.close(); }
   }
 }
@@ -473,13 +493,10 @@ async function checkGameOptions(){
       const menu=page.locator('.play-heading [data-action="menu"]');
       const options=page.locator('.play-heading [data-action="options"]');
       const dialog=page.locator('#game-options');
-      const gear=page.locator('.play-heading [data-action="menu-settings"]');
       const center=box=>box.y+box.height/2;
       const bounds=await options.boundingBox();
       assert.ok(Math.abs(center(await menu.boundingBox())-center(bounds))<=1,'Menu e ⋯ na mesma linha');
       assert.ok(bounds.width>=44 && bounds.height>=44);
-      const gearBounds=await gear.boundingBox();
-      assert.ok(Math.abs(center(gearBounds)-center(bounds))<=1 && gearBounds.x>bounds.x);
       const board=page.locator('.field');
       const before=await board.boundingBox();
       const session=()=>page.evaluate(()=>{
@@ -508,21 +525,9 @@ async function checkGameOptions(){
       await levels.click();
       assert.equal(await dialog.count(),1);
       assert.equal(await dialog.isVisible(),false,'O seletor de fases não abre o fundo escurecido');
-      await (touch?gear.tap():gear.click());
-      const preferences=page.locator('#menu-settings[open]');
-      const compact=preferences.locator('#menu-compact');
-      await compact.click();
-      const want=await compact.isChecked();
-      await preferences.locator('#menu-language').selectOption('pt-BR');
-      await preferences.locator('[data-settings-theme="dark"]').click();
-      assert.equal(await page.locator('html').getAttribute('lang'),'pt-BR');
-      assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
-      await preferences.locator('[data-settings-close]').click();
-      // O evento nativo de fechamento é assíncrono, inclusive depois de tirar o atributo open.
-      await page.locator('#menu-settings').waitFor({state:'detached'});
-      await gear.evaluate(el=>{if(el!==document.activeElement)throw Error('A engrenagem deve recuperar o foco');});
+      assert.equal(await page.locator('[data-action="view-settings"],[data-action="menu-settings"]').count(),0);
       await menu.click();
-      assert.equal(await page.locator('.catalog--compact').count(),want?1:0);
+      await page.locator('.home-menu').waitFor();
       if(!touch){
         await page.locator('[data-action="g30"]').click();
         const geometry=await page.locator('.play-layout').evaluate(layout=>{

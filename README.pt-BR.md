@@ -45,7 +45,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 Criado por Luigi Scofano de Araujo. Consulte o [aviso de direitos autorais](COPYRIGHT.md).
 
-**Página de desafios diários:** No celular, use a barra inferior ou deslize para a esquerda para abrir os desafios e para a direita para voltar ao Menu. No computador, use os botões de página. Cada jogo tem um check ao concluir o desafio de hoje e uma sequência própria de dias consecutivos em UTC. As sequências ficam neste dispositivo. Abra o calendário ao lado de cada jogo para jogar desafios anteriores, com o mesmo tabuleiro do dia, e ver as datas já concluídas. Datas futuras não são jogáveis. A bolinha vazia marca um desafio disponível e o check dentro da bolinha marca um desafio concluído. A chama substitui o check de hoje quando a sequência naquele jogo chega a dois ou mais dias.
+**Página de desafios diários:** No celular, toque na barra inferior ou deslize entre Menu, Desafios diários e Configurações. No computador, use os botões de página. Configurações tem uma página própria para idioma, tema claro ou escuro e visualização do catálogo. Cada jogo tem um check ao concluir o desafio de hoje e uma sequência própria de dias consecutivos em UTC. As sequências ficam neste dispositivo. Abra o calendário ao lado de cada jogo para jogar desafios anteriores, com o mesmo tabuleiro do dia, e ver as datas já concluídas. Datas futuras não são jogáveis. A bolinha vazia marca um desafio disponível e o check dentro da bolinha marca um desafio concluído. A chama substitui o check de hoje quando a sequência naquele jogo chega a dois ou mais dias.
 
 <details>
 <summary>Interface, idiomas, instalação e temas</summary>
@@ -58,7 +58,7 @@ Inglês é o padrão; também há português brasileiro, espanhol e francês. A 
 
 O app abre no menu, não em um tabuleiro. Selecione um título no catálogo, que exibe todos os jogos agrupados por estilo. O botão Menu volta ao catálogo sem perder o progresso. Abrir um jogo, mudar de fase e voltar ao catálogo sempre leva ao topo da tela. A abertura respeita a preferência por movimento reduzido. A marca completa fica visível por um instante antes de dar lugar ao menu. Dentro de cada jogo, o cabeçalho mostra a fase ou a dificuldade e a semente da fase aleatória. No cabeçalho, a lua ativa o modo escuro e o sol ativa o claro, com ícones de traço monocromático. A aba “Sua vez” não aparece; selecione Dica para abrir o quadro de raciocínio.
 
-O menu abre na grade compacta, com cartões de papel e um emblema colorido original por jogo. Na engrenagem ao lado do idioma, você pode alternar para a vista mais espaçada ou ajustar idioma e aparência. O navegador lembra sua escolha.
+O menu abre na grade compacta, com cartões de papel e um emblema colorido original por jogo. Na página Configurações, você pode alternar para a vista mais espaçada ou ajustar idioma e aparência. O navegador lembra sua escolha.
 
 O modo livre é o padrão. Ative Modo assistido dentro de qualquer jogo para bloquear uma jogada que torna o tabuleiro impossível de resolver, sem revelar a solução. Se a verificação não for conclusiva, o jogo informa isso. Dica, Desfazer e Reiniciar são controles separados. O reinício pede confirmação dentro do jogo e não apaga fases concluídas. A Dica lê o tabuleiro atual: indica o primeiro movimento, destaca uma jogada que permite continuar ou aponta uma jogada conflitante para revisar. Não joga por você nem mostra a solução inteira. O cartão mostra a mesma figura do tabuleiro para indicar a peça, com nome acessível. O × é uma anotação, não uma restrição.
 
@@ -66,7 +66,7 @@ Os controles compactos Como jogar e Modo assistido usam ícones desenhados e tê
 
 [Modo offline](docs/engenharia/pwa.md)
 
-Use **Menu** para voltar ao catálogo. O botão **⋯**, na mesma linha, abre as opções do jogo, incluindo a fase aleatória, e escurece o fundo. A engrenagem ao lado reúne idioma, tema e visualização do catálogo. Ao concluir, uma animação discreta indica a vitória e aparecem as setas de fase anterior e próxima fase.
+Use **Menu** para voltar ao catálogo. O botão **⋯**, na mesma linha, abre as opções do jogo, incluindo a fase aleatória, e escurece o fundo. Para mudar idioma, tema ou visualização do catálogo, volte ao Menu e abra Configurações. Ao concluir, uma animação discreta indica a vitória e aparecem as setas de fase anterior e próxima fase.
 
 As fases da campanha ganham contorno contínuo quando concluídas sem usar o modo assistido, pontilhado quando houve assistência; vitórias antigas sem modo registrado exibem apenas o ✓. O estado de conclusão fica no botão da fase, sem uma legenda separada no jogo.
 

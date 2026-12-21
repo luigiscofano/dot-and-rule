@@ -310,7 +310,7 @@ footer button { min-height:44px; padding:5px 9px; }
 
 /* A ajuda mantém o tabuleiro jogável intacto e usa a mesma linguagem editorial. */
 .tutorial { color:var(--ink); background:var(--paper); width:min(670px,calc(100% - 24px)); max-height:calc(100% - 24px); border:1px solid var(--fine); padding:clamp(12px,4vw,22px); overflow:auto; }
-.tutorial::backdrop,.menu-settings::backdrop,.game-options::backdrop { background:#151410a0; }
+.tutorial::backdrop,.game-options::backdrop { background:#151410a0; }
 .tutorial h2 { margin:0; font-size:clamp(18px,4vw,26px); }
 .tutorial header button { min-height:44px; padding:0 9px; border:1px solid var(--fine); }
 .tutorial-section { margin-block:16px; }
@@ -324,11 +324,9 @@ footer button { min-height:44px; padding:5px 9px; }
 .tutorial-picture .tools { display:none; }
 
 .opening .brand { font-size:clamp(45px,10vw,84px); letter-spacing:-.045em; }
-.utilities .menu-settings-toggle { display:grid; place-items:center; min-width:44px; }
-.menu-settings-toggle svg { width:20px; height:20px; }
 .menu-mast { min-height:76px; }
 .menu-mast .brand { font-size:clamp(26px,7vw,35px); }
-.menu-mast :is(.menu-settings-toggle,.theme-toggle,.picker) { border:1px solid var(--fine); border-radius:7px; }
+.menu-mast :is(.theme-toggle,.picker) { border:1px solid var(--fine); border-radius:7px; }
 .menu-mast .picker { padding-inline:7px; }
 .home-menu { padding-bottom:16px; }
 .catalog-intro { padding:31px 0 21px; }
@@ -364,15 +362,14 @@ footer button { min-height:44px; padding:5px 9px; }
 .home-menu .project-about { max-width:none; border-top:4px double var(--ink); margin-top:23px; padding-top:18px; }
 .home-menu .project-about h2 { font-size:23px; }
 .home-menu .project-about p { max-width:75ch; }
-.menu-settings {
-  position:fixed; inset:62px max(12px,calc((100vw - 1086px) / 2)) auto auto; margin:0;
-  width:min(290px,calc(100% - 24px)); max-height:calc(100dvh - 74px); overflow:auto;
-  color:var(--ink); background:var(--paper); border:1px solid var(--fine); border-radius:10px;
-  padding:14px; box-shadow:0 8px 24px #211b1820;
-}
-.menu-settings header,.game-options header { border:0; padding:0 0 6px; }
-.menu-settings h2,.game-options h2 { margin:0; font:700 19px/1.2 var(--serif); }
-.menu-settings header button,.game-options header button { min-width:34px; min-height:34px; font-size:20px; border-radius:5px; }
+/* As preferências são uma página, com os mesmos controles do restante do site. */
+.settings-page { padding:12px 0 26px; }
+.settings-preferences { max-width:33rem; }
+.settings-preferences .settings-row { padding-block:12px; }
+.settings-preferences :is(select,button) { min-height:44px; }
+.game-options header { border:0; padding:0 0 6px; }
+.game-options h2 { margin:0; font:700 19px/1.2 var(--serif); }
+.game-options header button { min-width:34px; min-height:34px; font-size:20px; border-radius:5px; }
 .settings-row {
   display:flex; justify-content:space-between; align-items:center; gap:10px; padding-block:9px 4px;
   border-top:1px solid var(--fine); font-size:13px; font-weight:700;
@@ -405,7 +402,6 @@ footer button { min-height:44px; padding:5px 9px; }
   .catalog .catalog-title { font-size:20px; }
   .catalog--compact .catalog-title { font-size:clamp(15px,4.3vw,18px); }
   .catalog .guide-description { font-size:10px; }
-  .menu-settings { inset-block-start:55px; }
 }
 
 /* A marca completa fica visível 750 ms antes de dissolver para o menu. */
@@ -459,7 +455,11 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
 .phase-nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
 .phase-nav button { display:flex; align-items:center; justify-content:center; gap:6px; line-height:1.1; font-size:clamp(12px,3vw,15px); }
 .phase-nav span { font-size:20px; }
-#app.hub-transitioning { overflow-x:clip; }
+#app:has(> .hub-navigation) { overflow-x:clip; }
+.hub-outgoing {
+  position:fixed; inset:0; z-index:2; pointer-events:none; overflow:hidden;
+  clip-path:inset(var(--hub-top) 0 0);
+}
 @media(prefers-reduced-motion:no-preference) {
   .victory-fresh { animation:victory-arrive 420ms cubic-bezier(.22,.75,.25,1) both; }
   .victory-fresh .victory-ring {
@@ -503,8 +503,7 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
 .phase-toggle .eyebrow { overflow-wrap:anywhere; }
 .phase-toggle svg { width:16px; fill:none; stroke:currentColor; stroke-width:1.5; flex:none; }
 .play-heading-controls { grid-column:3; justify-self:end; display:flex; gap:5px; }
-.play-heading-controls .menu-settings-toggle { display:grid; place-items:center; }
-.play-heading-controls :is(.game-options-toggle,.menu-settings-toggle) { min-width:44px; min-height:44px; border:1px solid var(--fine); border-radius:5px; }
+.play-heading-controls .game-options-toggle { min-width:44px; min-height:44px; border:1px solid var(--fine); border-radius:5px; }
 .game-options-toggle svg { width:20px; height:20px; fill:currentColor; }
 .phase-toggle[aria-expanded=true],.game-options-toggle[aria-expanded=true] { background:var(--wash); }
 .play-phase .phase-picker { grid-row:2; grid-column:1 / -1; justify-self:center; margin-top:4px; padding:8px; border:1px solid var(--structure); border-radius:7px; background:var(--paper); box-shadow:0 6px 20px #0002; }
@@ -647,7 +646,7 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
   box-shadow:0 2px 6px color-mix(in srgb,var(--ink) 17%,transparent);
 }
 
-/* Duas páginas irmãs compartilham a capa, sem mudar a navegação dos tabuleiros. */
+/* Três páginas irmãs compartilham a capa, sem mudar a navegação dos tabuleiros. */
 .hub-navigation { margin:10px 0 12px; }
 .hub-navigation-pages { display:flex; gap:6px; }
 .hub-navigation button { display:flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding-inline:13px; border:1px solid transparent; border-radius:6px; font-weight:700; }
@@ -662,7 +661,7 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
   .hub-navigation { position:fixed; inset:auto 0 0; z-index:9; margin:0;
     padding:5px max(12px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
     border-top:1px solid var(--fine); background:var(--paper); }
-  .hub-navigation-pages { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-width:450px; margin:auto; }
+  .hub-navigation-pages { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); max-width:520px; margin:auto; }
   .hub-navigation button { flex-direction:column; gap:3px; padding:3px 5px; min-height:54px;
     font-size:.82rem; line-height:1.2; text-align:center; color:var(--fade); }
   .hub-navigation button[aria-current=page] { color:var(--red); border-color:transparent; }
