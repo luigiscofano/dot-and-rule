@@ -184,7 +184,8 @@ async function checkHubAndVictoryMotion(){
         Element.prototype.animate=function(frames,options){
           if(this.matches('main.home-menu,main.daily-page,main.settings-page')){
             window.hubMotions.push({from:parseFloat(frames[0].transform.slice(11)),
-              to:parseFloat(frames.at(-1).transform.slice(11)),outgoing:!!this.closest('.hub-outgoing')});
+              to:parseFloat(frames.at(-1).transform.slice(11)),outgoing:!!this.closest('.hub-outgoing'),
+              fades:frames.some(frame=>frame.opacity!==undefined)});
           }
           return animate.call(this,frames,options);
         };
@@ -224,8 +225,24 @@ async function checkHubAndVictoryMotion(){
       if(reducedMotion==='reduce')assert.equal(drag,'');
       else assert.ok(parseFloat(drag)<0);
       assert.equal(new URL(page.url()).hash,'#daily');
-      await move(-95,4,false);
-      await page.locator('#settings-page').waitFor();
+      // Depois de soltar, só a nova página se move: nenhuma camada antiga ou transparência.
+      for(const [dx,target,sign] of [[-95,'#settings-page',1],[95,'#daily-page',-1]]){
+        await page.evaluate(()=>{window.hubMotions.length=0;});
+        await move(dx,4,false);
+        await page.locator(target).waitFor();
+        assert.equal(await page.locator('.hub-outgoing').count(),0);
+        const swipeMotions=await page.evaluate(()=>window.hubMotions);
+        if(reducedMotion==='reduce')assert.deepEqual(swipeMotions,[]);
+        else{
+          assert.equal(swipeMotions.length,1);
+          const [entry]=swipeMotions;
+          assert.ok(entry.from*sign>0&&Math.abs(entry.from)<=30);
+          assert.equal(entry.to,0);
+          assert.equal(entry.outgoing,false);
+          assert.equal(entry.fades,false);
+        }
+        assert.deepEqual(await navigation.boundingBox(),baseline);
+      }
       await control('view-menu').tap();
       await page.locator('.home-menu').waitFor();
       await control('g23').tap();

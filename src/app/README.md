@@ -92,8 +92,9 @@ Na vitória, o selo ganha um traço de tinta: primeiro o círculo, depois o chec
 Em [Backbeat](../../docs/edition/30-backbeat/README.md), cada toque percorre batida → × (vazia confirmada) → indecisa. A fase só termina quando todas as casas estão decididas e as cotas conferem. O contador à direita de cada linha inclui os pontos fixos e não conta os ×.
 
 A vitória recém-concluída desenha o selo e depois o check, sem bloquear os botões
-ou repetir na recarga. `hub-navigation.mjs` anima a saída e a entrada do conteúdo
-entre Menu, Desafios diários e Configurações, sem deslocar a barra. No celular,
-um arrasto horizontal move o conteúdo proporcionalmente e um gesto curto
-retorna à posição inicial. A navegação não espera a animação e a preferência de
-movimento reduzido desativa os efeitos sem bloquear os gestos.
+ou repetir na recarga. Ao usar os botões de Menu, Desafios diários e Configurações,
+`hub-navigation.mjs` anima a saída e a entrada sem mover a barra de navegação.
+No celular, a página acompanha levemente o arrasto; ao soltar, só a nova página
+faz um deslize curto e opaco, sem sobrepor a anterior. Se o gesto for curto ou
+cancelado, a página atual volta ao lugar. Movimento reduzido mantém a navegação
+por gestos, sem animação.

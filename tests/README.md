@@ -27,7 +27,9 @@ A regressão de navegação abre os 19 jogos por toque, clique e teclado, partin
   Instale `npm install --no-save --package-lock=false playwright@1.55.1` e
   `npx playwright install chromium`, inicie o servidor do README e execute
   `node tests/browser.mjs`. Navegador emulado não substitui aparelhos reais
-  nem auditoria de acessibilidade.
+  nem auditoria de acessibilidade. A troca por arrasto em ambos os sentidos não
+  pode sobrepor a página anterior nem aplicar transparência; o roteiro também
+  cobre o gesto cancelado e a preferência de movimento reduzido.
 
 </details>
 

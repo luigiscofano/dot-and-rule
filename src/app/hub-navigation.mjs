@@ -15,7 +15,7 @@ export function hubMotion(root,currentPage,navigate){
     if(!transition)return;
     const {layer,animations}=transition;
     transition=null;
-    layer.remove();
+    layer?.remove();
     for(const animation of animations)animation.cancel();
   }
   function capture(){
@@ -26,13 +26,13 @@ export function hubMotion(root,currentPage,navigate){
     // A cópia só existe durante a saída: sem foco, cliques ou IDs da página nova.
     content.removeAttribute('id');
     for(const el of content.querySelectorAll('[id]'))el.removeAttribute('id');
-    return {content,left,top,width,drag:gesture?.offset??0};
+    return {content,left,top,width};
   }
   function play(snapshot,from,to){
     const page=main();
     if(!snapshot||!page||reduced.matches)return;
     clear();
-    const {content,left,top,width,drag}=snapshot;
+    const {content,left,top,width}=snapshot;
     const side=direction(from,to);
     const offset=Math.max(30,Math.min(width*.12,64));
     const duration=mobile.matches?300:265;
@@ -47,9 +47,21 @@ export function hubMotion(root,currentPage,navigate){
     root.append(layer);
     const timing={duration,easing:ease};
     const animations=[
-      content.animate([{transform:shift(0),opacity:1},{transform:shift(-side*offset-Math.abs(drag)*side*.25),opacity:0}],timing),
+      content.animate([{transform:shift(0),opacity:1},{transform:shift(-side*offset),opacity:0}],timing),
       page.animate([{transform:shift(side*offset),opacity:0},{transform:shift(0),opacity:1}],timing),
     ];
+    track(animations,layer);
+  }
+  function playSwipe(from,to){
+    const page=main();
+    if(!page?.animate||reduced.matches)return;
+    clear();
+    // Só a página nova desliza após soltar o dedo, sem sobrepor a anterior.
+    track([page.animate([
+      {transform:shift(direction(from,to)*24)},{transform:shift(0)},
+    ],{duration:185,easing:ease})]);
+  }
+  function track(animations,layer){
     const active={layer,animations};
     transition=active;
     Promise.allSettled(animations.map(a=>a.finished)).then(()=>{
@@ -61,8 +73,10 @@ export function hubMotion(root,currentPage,navigate){
     gesture=null;
     if(!old?.offset)return;
     old.node.style.removeProperty('translate');
-    if(old.node.isConnected&&!reduced.matches)
-      old.node.animate([{transform:shift(old.offset)},{transform:shift(0)}],{duration:190,easing:ease});
+    if(old.node.isConnected&&!reduced.matches){
+      clear();
+      track([old.node.animate([{transform:shift(old.offset)},{transform:shift(0)}],{duration:160,easing:ease})]);
+    }
   }
 
   // A página de Configurações é curta; o espaço até a barra também recebe o gesto.
@@ -84,7 +98,7 @@ export function hubMotion(root,currentPage,navigate){
       gesture.axis=Math.abs(dx)>Math.abs(dy)*1.4?'x':'y';
     if(gesture.axis!=='x'||reduced.matches)return;
     const target=hubPages[hubPages.indexOf(gesture.page)-Math.sign(dx)];
-    gesture.offset=Math.sign(dx)*Math.min(target?90:22,Math.abs(dx)*(target ? .65 : .2));
+    gesture.offset=Math.sign(dx)*Math.min(target?36:12,Math.abs(dx)*(target ? .35 : .15));
     gesture.node.style.translate=`${gesture.offset}px 0`;
   },{passive:true});
   document.addEventListener('touchcancel',release,{passive:true});
@@ -95,11 +109,11 @@ export function hubMotion(root,currentPage,navigate){
     const dx=finger.clientX-x,dy=finger.clientY-y;
     const next=hubPages[hubPages.indexOf(page)-Math.sign(dx)];
     if(mobile.matches&&currentPage()===page&&!event.touches.length&&axis!=='y'&&next&&
-        Math.abs(dx)>=65&&Math.abs(dx)>=Math.abs(dy)*1.7&&navigate(next)){
+        Math.abs(dx)>=65&&Math.abs(dx)>=Math.abs(dy)*1.7&&navigate(next,true)){
       gesture=null;
       if(event.cancelable)event.preventDefault();
     }else release();
   },{passive:false});
   reduced.addEventListener('change',()=>{clear();release();});
-  return {capture,play,clear};
+  return {capture,play,playSwipe,clear};
 }
