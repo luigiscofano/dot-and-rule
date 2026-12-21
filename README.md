@@ -1,5 +1,7 @@
 **[Play on mobile](https://luigiscofano.github.io/dot-and-rule/)** · **[Play on desktop](https://luigiscofano.github.io/dot-and-rule/)**
 
+**Progress** shows campaign completions by game, distinguishing assisted, unassisted and older completions. **On Paper** combines selected Slantwise, Tandem and Sight Line levels into an A4 booklet with answers at the end.
+
 If an older menu is still showing, [open the current build](https://luigiscofano.github.io/dot-and-rule/jogar/) in the same browser. Do not clear site data: it stores your progress.
 
 **Daily Puzzle** offers a separate board for every game, every day. Select a game in the menu to open today’s board. Use the calendar beside its card for earlier dates, and the steps icon next to the calendar for **Levels 1–10**. The campaign picker is also available inside the game. Daily progress is saved separately from the campaign; unfinished boards remain saved in their games.
@@ -46,7 +48,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 Created by Luigi Scofano de Araujo. See the [copyright notice](COPYRIGHT.md).
 
-**Menu and daily puzzles:** On a phone, use the bottom bar or swipe between Games and Settings. You can start a swipe in the blank space above the bottom bar. On desktop, use the page buttons. Settings is its own page for language, light/dark theme and catalog layout. Each game shows a check when today’s puzzle is solved and its own streak of consecutive UTC days. Streaks are stored on this device. Every game has its own calendar: open it to play earlier daily puzzles on their original boards and see the days you have solved. Future dates are not playable. A hollow circle marks a playable day and a circled check marks a solved one. A flame replaces today’s check once you solve at least two days in a row in that game.
+**Menu and daily puzzles:** On a phone, use the bottom bar or swipe between Games, Progress, On Paper and Settings. You can start a swipe in the blank space above the bottom bar. On desktop, use the page buttons. Settings is its own page for language, light/dark theme and catalog layout. Each game shows a check when today’s puzzle is solved and its own streak of consecutive UTC days. Streaks are stored on this device. Every game has its own calendar: open it to play earlier daily puzzles on their original boards and see the days you have solved. Future dates are not playable. A hollow circle marks a playable day and a circled check marks a solved one. A flame replaces today’s check once you solve at least two days in a row in that game.
 
 <details>
 <summary>Layout, languages, installation and themes</summary>
