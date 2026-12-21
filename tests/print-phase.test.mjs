@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { campaign } from '../src/app/campaign.mjs';
+import { campaignLevels } from '../src/app/campaign-order.mjs';
+import { getLevel } from '../src/app/session.mjs';
 import { canPrintPhase, printablePhase, printPhase, printPhaseLabel, solutionForPrint } from '../src/app/print-phase.mjs';
 import { deductionStatus } from '../src/logic/deductions.mjs';
 import { tandemVictory } from '../src/logic/tandem.mjs';
@@ -10,20 +12,27 @@ test('somente a campanha dos três jogos selecionados oferece impressão',()=>{
     assert.equal(canPrintPhase(id+':1'),['25','27','28'].includes(id));
     assert.equal(canPrintPhase(id+':hard:123'),false);
   }
-  for(const key of [null, '', '25:0', '27:11', '28:01']) assert.equal(canPrintPhase(key),false);
+  for(const id of ['25','27','28']){
+    assert.equal(canPrintPhase(id+':11'),true);
+    assert.equal(canPrintPhase(id+':50'),true);
+  }
+  for(const key of [null, '', '25:0', '27:51', '28:01']) assert.equal(canPrintPhase(key),false);
 });
 
-test('as 30 folhas são do tabuleiro canônico e têm uma solução válida separada',()=>{
-  for(const {id,levels} of campaign.filter(g=>canPrintPhase(g.id+':1'))){
-    for(const {number,data:level} of levels){
+test('as 150 fases imprimíveis usam o tabuleiro canônico e têm solução válida separada',()=>{
+  for(const {id} of campaign.filter(g=>canPrintPhase(g.id+':1'))){
+    for(const [index,{number}] of campaignLevels(id).entries()){
+      const key=id+':'+number;
+      const level=getLevel(key);
       const solution=solutionForPrint(id,level);
       const state=id==='25'?{shapes:{...solution}}:{dots:solution.flatMap((v,i)=>v===1?[i]:[])};
       if(id==='28') assert.equal(tandemVictory(level,solution.flat().filter(i=>!level.g.includes(i))),true);
       else assert.equal(deductionStatus(id,level,state),'complete');
       for(let language=0;language<4;language++){
-        const html=printablePhase(id+':'+number,level,language);
+        const html=printablePhase(key,level,language);
         const sheets=html.match(/<article class="paper-print-sheet">.*?<\/article>/g);
         assert.equal(sheets.length,2);
+        assert.match(sheets[0],new RegExp(' '+(index+1)+'</h1>'));
         assert.equal((html.match(/<svg /g)??[]).length,2);
         assert.doesNotMatch(html,/\{count\}|undefined|<button|<script|data-action|#a52f1b/);
         assert.notEqual(sheets[0].split('<svg ')[1],sheets[1].split('<svg ')[1]);

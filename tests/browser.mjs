@@ -158,13 +158,20 @@ async function checkHubSwipeSurface(){
     await page.goto(new URL('#daily',appUrl).href);
     await page.locator('.home-menu').waitFor();
     assert.equal(new URL(page.url()).hash,'');
-    const y=230;
-    // Usa coordenadas reais: a página curta deixa espaço vazio acima da barra.
-    await swipe(290,y,105,y);
+    // O filtro de dificuldade e os seletores do caderno têm gestos nativos.
+    // Comece no título estático, medido na página atual, sem tocar nesses controles.
+    const swipeFromHeading=async(from,to)=>{
+      const heading=await page.locator('#app > main h1').boundingBox();
+      assert.ok(heading,'A página deve exibir um título visível');
+      const y=Math.round(heading.y+heading.height/2);
+      assert.equal(await page.evaluate(([x,y])=>Boolean(document.elementFromPoint(x,y)?.closest('select,input,dialog,.hub-navigation')), [from,y]),false);
+      await swipe(from,y,to,y);
+    };
+    await swipe(290,230,105,230);
     await page.waitForURL('**/#progress',{timeout:3000});
-    await swipe(290,y,105,y);
+    await swipeFromHeading(290,105);
     await page.waitForURL('**/#paper',{timeout:3000});
-    await swipe(290,y,105,y);
+    await swipeFromHeading(290,105);
     await page.waitForURL('**/#settings',{timeout:3000});
     const bar=await page.locator('.hub-navigation').boundingBox();
     const blankY=Math.round(bar.y-32);
@@ -172,9 +179,9 @@ async function checkHubSwipeSurface(){
     assert.ok(blankY>settings.y+settings.height,'o gesto deve nascer fora do conteúdo de Configurações');
     await swipe(100,blankY,285,blankY);
     await page.waitForURL('**/#paper',{timeout:3000});
-    await swipe(105,y,290,y);
+    await swipeFromHeading(105,290);
     await page.waitForURL('**/#progress',{timeout:3000});
-    await swipe(105,y,290,y);
+    await swipeFromHeading(105,290);
     await page.waitForURL(url=>url.hash==='',{timeout:3000});
     await swipe(195,620,200,320);
     assert.equal(new URL(page.url()).hash,'');
@@ -903,16 +910,33 @@ async function checkProjectCredits(){
       const shelf=page.locator('.catalog--compact .guide-entries').first();
       const columns=await shelf.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
       assert.equal(columns,touch?2:4);
+      const compactIcons=[];
       for(const row of await shelf.locator('.guide-card').all()){
         const [game,calendar,levels]=await row.locator('button').all();
         const [g,c,l]=await Promise.all([game,calendar,levels].map(button=>button.boundingBox()));
         assert.ok(c.width>=44&&c.height>=44&&l.width>=44&&l.height>=44);
         assert.ok(c.x+c.width<=l.x+1);
-        if(touch) assert.ok(g.y+g.height<=c.y+1);
-        else assert.ok(g.x+g.width<=c.x+1);
-        assert.equal(await calendar.evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
-        assert.equal(await levels.evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
+        assert.ok(g.y+g.height<=c.y+1&&Math.abs(c.y-l.y)<1);
+        assert.ok(g.x<=c.x+1&&g.x+g.width>=l.x+l.width-1);
+        for(const control of [calendar,levels])compactIcons.push({
+          action:await control.getAttribute('data-action'),
+          icon:await control.locator(':scope > svg').evaluate(svg=>svg.outerHTML),
+          width:(await control.locator(':scope > svg').boundingBox()).width,
+          label:await control.getAttribute('aria-label'),
+        });
       }
+      await settings.click();
+      await compact.uncheck();
+      await menu.click();
+      for(const {action,icon,width,label} of compactIcons){
+        const control=page.locator(`.guide-card [data-action="${action}"]`);
+        assert.equal(await control.locator(':scope > svg').evaluate(svg=>svg.outerHTML),icon);
+        assert.equal((await control.locator(':scope > svg').boundingBox()).width,width);
+        assert.equal(await control.getAttribute('aria-label'),label);
+      }
+      await settings.click();
+      await compact.check();
+      await menu.click();
       if(!touch) await settings.hover();
       assert.equal(await settings.evaluate(el=>getComputedStyle(el).borderTopColor),'rgba(0, 0, 0, 0)');
       await page.locator('[data-action="view-paper"]').focus();
@@ -1229,6 +1253,8 @@ try {
     assert.equal(await page.locator('.catalog section').count(),3);
     await press('g28');
     await page.getByRole('heading',{name:'Tandem',exact:true}).waitFor();
+    // O teste de preferências usa uma fase fixa; os diários têm cobertura de recarga separada.
+    await press('l1');
     const menuButton=page.getByRole('button',{name:'Menu',exact:true});
     assert.equal(await menuButton.count(),1);
     assert.equal(await menuButton.evaluate(el=>el.nextElementSibling?.tagName),'H1');
