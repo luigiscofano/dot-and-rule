@@ -459,11 +459,21 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
 .phase-nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
 .phase-nav button { display:flex; align-items:center; justify-content:center; gap:6px; line-height:1.1; font-size:clamp(12px,3vw,15px); }
 .phase-nav span { font-size:20px; }
+#app.hub-transitioning { overflow-x:clip; }
 @media(prefers-reduced-motion:no-preference) {
-  .victory-fresh { animation:victory-arrive 300ms ease-out both; }
-  .victory-fresh .victory-mark path { stroke-dasharray:1; animation:victory-ink 340ms 80ms ease-out both; }
+  .victory-fresh { animation:victory-arrive 420ms cubic-bezier(.22,.75,.25,1) both; }
+  .victory-fresh .victory-ring {
+    stroke-dasharray:1; transform:rotate(-90deg); transform-origin:50% 50%;
+    animation:victory-ink 380ms 50ms cubic-bezier(.22,.75,.25,1) both;
+  }
+  .victory-fresh .victory-tick {
+    stroke-dasharray:1; animation:victory-ink 310ms 350ms ease-out both;
+  }
 }
-@keyframes victory-arrive { from { opacity:.45; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
+@keyframes victory-arrive {
+  from { opacity:.72; transform:translateY(6px); }
+  to { opacity:1; transform:translateY(0); }
+}
 @keyframes victory-ink { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
 
 .phase-picker .levels { container-type:inline-size; }

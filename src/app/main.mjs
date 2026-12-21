@@ -50,7 +50,7 @@ const groups = ['position','lines','patterns'];
 const numbers = catalogNumbers(groups,games);
 let menu = true, randomOpen = false, randomDifficulty = difficulties[0], message = null;
 const wideGame=matchMedia('(min-width: 920px)');
-let dailyHub=false, fromDailyHub=false;
+let dailyHub=false, fromDailyHub=false, hubPageAnimation;
 let loadedKey, level, generation, rejectedCycle, victoryFrame, openPanel, restartDialog, menuSettings, dailyHubDate, dailyCalendar;
 function clearPendingMove(){rejectedCycle=null;}
 const id = () => save.active.split(':')[0];
@@ -99,14 +99,35 @@ const go = k => {
   fromDailyHub=menu?dailyHub:fromDailyHub;
   menu=false;
 };
+function animateHubPage(toDaily){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const page=root.querySelector('main');
+  if(!page?.animate)return;
+  const mobile=matchMedia('(max-width: 919px) and (pointer: coarse)').matches;
+  const offset=(toDaily?1:-1)*(mobile?20:10);
+  // Anima só o conteúdo novo: a barra de navegação e os gestos continuam disponíveis.
+  const animation=page.animate([
+    {transform:`translateX(${offset}px)`,opacity:mobile ? .76 : .55},
+    {transform:'translateX(0)',opacity:1},
+  ],{duration:mobile?250:160,easing:'cubic-bezier(.22,.75,.25,1)'});
+  root.classList.add('hub-transitioning');
+  if(hubPageAnimation) hubPageAnimation.cancel();
+  hubPageAnimation=animation;
+  const cleanup=()=>{
+    if(hubPageAnimation===animation){
+      root.classList.remove('hub-transitioning');
+      hubPageAnimation=null;
+    }
+  };
+  animation.finished.then(cleanup,cleanup);
+}
 function switchHub(next){
   if(!menu||dailyHub===next||menuSettings?.open||dailyCalendar?.dialog.open)return false;
   const destination=next?'#daily':location.pathname+location.search;
   history.pushState(null,'',destination);
   routeFromLocation();
   renderScreen(true);
-  root.querySelector('main')?.animate([{transform:`translateX(${next?10:-10}px)`,opacity:0.55},{transform:'none',opacity:1}],
-    {duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:160,easing:'ease-out'});
+  animateHubPage(next);
   return true;
 }
 enableHubSwipe(root,()=>menu&&!menuSettings?.open&&!dailyCalendar?.dialog.open, switchHub);
@@ -379,7 +400,7 @@ function render() {
   const announcement=notice?t(kind)+': '+detailText:'';
   // Mantenha a região viva fora da área re-renderizada para que sua alteração seja anunciável.
   if(liveStatus.textContent!==announcement) liveStatus.textContent=announcement;
-  const check=`<svg class="victory-mark" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><path d="m8 14 4 4 8-8" pathLength="1"/></svg>`;
+  const check=`<svg class="victory-mark" viewBox="0 0 28 28" aria-hidden="true"><circle class="victory-ring" cx="14" cy="14" r="12" pathLength="1"/><path class="victory-tick" d="m8 14 4 4 8-8" pathLength="1"/></svg>`;
   const victory=done?`<section class="victory ${celebrate?'victory-fresh':''}" aria-labelledby="victory-heading">
     <h2 id="victory-heading">${check}${t('levelComplete')}</h2>
     ${daily?action('menu',t('menu-catalog'),{className:'primary'}):random?action('again',t('randomAgain'),{className:'primary',off:!!generation}):
@@ -570,11 +591,13 @@ root.addEventListener('change',e=>{
 // O histórico do navegador também deve abrir o destino no topo.
 history.scrollRestoration='manual';
 window.addEventListener('popstate',()=>{
+  const wasMenu=menu, previousHub=dailyHub;
   restartDialog?.close('cancel');
   menuSettings?.close();
   cancelGeneration();
   routeFromLocation();
   renderScreen(true);
+  if(wasMenu&&menu&&dailyHub!==previousHub) animateHubPage(dailyHub);
 });
 function refreshDailyMenu(){
   if(dailyCalendar?.dialog.open){dailyCalendar.refresh();return;}

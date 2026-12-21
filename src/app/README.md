@@ -86,3 +86,8 @@ O botão de geração oferece Fácil, Médio, Difícil e Muito difícil. Novas p
 A legenda textual de alternância não é exibida sob os tabuleiros. O ciclo de cliques, as marcações com ×, os nomes acessíveis das células e as dicas acionáveis permanecem.
 
 Em [Backbeat](../../docs/edition/30-backbeat/README.md), cada toque percorre batida → × (vazia confirmada) → indecisa. A fase só termina quando todas as casas estão decididas e as cotas conferem. O contador à direita de cada linha inclui os pontos fixos e não conta os ×.
+
+A vitória recém-concluída desenha o selo e depois o check, sem bloquear os botões
+ou repetir na recarga. No celular, a troca entre Menu e Desafios diários anima
+só o conteúdo, no sentido do gesto ou da aba escolhida. A navegação não espera
+a animação, e a preferência de movimento reduzido desativa os efeitos.
