@@ -313,21 +313,16 @@ async function checkDailyPage(){
       const heading=page.locator('#settings-page h1');
       assert.equal(await heading.evaluate(el=>el===document.activeElement),true);
       assert.equal(await heading.evaluate(el=>getComputedStyle(el).outlineStyle),'none');
+      await navigation.locator('[data-action="view-menu"]').click();
+      await page.locator('.home-menu').waitFor();
       if(!touch){
         await page.keyboard.press('Tab');
         const focus=await page.evaluate(()=>{
-          const el=document.activeElement, probe=document.createElement('span');
-          probe.style.color='var(--ink)';
-          el.append(probe);
-          const result=[getComputedStyle(el).outlineStyle,getComputedStyle(el).outlineColor,getComputedStyle(probe).color];
-          probe.remove();
-          return result;
+          const el=document.activeElement;
+          return [getComputedStyle(el).outlineStyle,getComputedStyle(el).outlineColor];
         });
-        assert.equal(focus[0],'solid');
-        assert.equal(focus[1],focus[2]);
+        assert.deepEqual(focus,['solid',ink.light]);
       }
-      await navigation.locator('[data-action="view-menu"]').click();
-      await page.locator('.home-menu').waitFor();
       assert.equal(await page.locator('.catalog-guide-card').count(),games.length);
       assert.equal(await page.locator('.catalog-daily-mark').count(),1);
       assert.match(await page.locator('[data-action="daily-calendar-28"]').getAttribute('aria-label'),/3 days in a row/);
