@@ -776,6 +776,18 @@ async function checkProjectCredits(){
     try{
       await page.goto(appUrl);
       const footer=page.locator('footer.site-credits');
+      const checkCatalogEnd=async()=>{
+        const gap=await footer.evaluate(el=>{
+          const last=document.querySelector('.guide-shelf:last-child .catalog-guide-card:last-child');
+          return el.getBoundingClientRect().top-last.getBoundingClientRect().bottom;
+        });
+        assert.ok(gap>=0&&gap<=12,'os créditos devem vir logo após o último jogo: '+gap);
+        if(touch){
+          await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+          const [credits,bar]=await Promise.all([footer.boundingBox(),page.locator('.hub-navigation').boundingBox()]);
+          assert.ok(credits.y+credits.height<=bar.y+1,'a barra não pode cobrir os créditos');
+        }
+      };
       for(const [lang,[heading,label]] of Object.entries(names)){
         assert.equal(await page.locator('.project-about').count(),0);
         const settings=page.locator('[data-action="view-settings"]');
@@ -795,6 +807,15 @@ async function checkProjectCredits(){
         await (touch?menu.tap():menu.click());
       }
       assert.equal(await page.locator('.project-about').count(),0);
+      await checkCatalogEnd();
+      const settings=page.locator('[data-action="view-settings"]');
+      await (touch?settings.tap():settings.click());
+      const compact=page.locator('#menu-compact');
+      await (touch?compact.tap():compact.click());
+      const menu=page.locator('[data-action="view-menu"]');
+      await (touch?menu.tap():menu.click());
+      assert.equal(await page.locator('.catalog--compact').count(),1);
+      await checkCatalogEnd();
       const card=page.locator('.catalog button').first();
       await (touch?card.tap():card.click());
       assert.equal(await page.locator('.project-about').count(),0);
