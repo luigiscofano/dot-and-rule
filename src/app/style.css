@@ -782,6 +782,7 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
 /* Cadernos separados das opções que só afetam a prévia e o PDF. */
 .paper-booklet-selector,.paper-booklet-fields { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); gap:10px; align-items:end; }
 .paper-booklet-selector { grid-template-columns:minmax(0,1fr) auto; margin-bottom:12px; }
+.paper-booklet-selector button,.paper-booklet-add button { min-height:44px; min-width:44px; padding:6px 12px; border:1px solid var(--fine); border-radius:6px; }
 .paper-booklet-add { display:grid; gap:10px; margin:14px 0; justify-items:start; }
 .paper-booklet-add .paper-booklet-fields { width:100%; }
 .paper-booklet-selector label,.paper-booklet-settings label,.paper-booklet-add label { display:grid; gap:5px; min-width:0; font-weight:600; }
