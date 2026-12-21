@@ -1,3 +1,4 @@
+import {calendarButton} from './daily-calendar.mjs';
 import {catalogIcon} from './catalog-icons.mjs';
 import {dailyPuzzle,dailyStreak} from './daily-menu.mjs';
 
@@ -22,7 +23,7 @@ export function dailyPage({action,t,games,completed,date,lang}) {
     const title=game.title;
     const label=title+' · '+t(solved?'menu-daily-done':'hub-play');
     const streakText=streak?t(streak===1?'hub-streak-one':'hub-streak-many').replace('{n}',String(streak)):t('hub-streak-none');
-    return `<li>${action('open-daily-'+game.id,`<span class="daily-emblem">${catalogIcon(game.id)}${solved?`<span class="daily-medal">${check}</span>`:''}</span><span class="daily-entry-copy"><strong>${title}</strong><span class="daily-streak">${chain}<span>${streakText}</span></span></span><span class="daily-entry-meta"><span>${t(round.difficulty)}</span><span>${solved?t('menu-daily-done'):t('hub-play')}${solved?'':arrow}</span></span>`,{className:'daily-entry',label,attrs:`data-daily-state="${solved?'solved':'open'}" data-category="${game.group}"`})}</li>`;
+    return `<li class="daily-list-item">${action('open-daily-'+game.id,`<span class="daily-emblem">${catalogIcon(game.id)}${solved?`<span class="daily-medal">${check}</span>`:''}</span><span class="daily-entry-copy"><strong>${title}</strong><span class="daily-streak">${chain}<span>${streakText}</span></span></span><span class="daily-entry-meta"><span>${t(round.difficulty)}</span><span>${solved?t('menu-daily-done'):t('hub-play')}${solved?'':arrow}</span></span>`,{className:'daily-entry',label,attrs:`data-daily-state="${solved?'solved':'open'}" data-category="${game.group}"`})}${calendarButton(action,lang,game)}</li>`;
   }).join('');
   return `<main class="daily-page" id="daily-page"><div class="daily-heading"><p class="eyebrow"><time datetime="${date.toISOString().slice(0,10)}">${dateLabel}</time></p><h1 tabindex="-1">${t('hub-dailies')}</h1><p>${t('hub-intro')}</p></div><ul class="daily-list">${cards}</ul></main>`;
 }

@@ -45,7 +45,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 Criado por Luigi Scofano de Araujo. Consulte o [aviso de direitos autorais](COPYRIGHT.md).
 
-**Página de desafios diários:** No celular, use a barra inferior ou deslize para a esquerda para abrir os desafios e para a direita para voltar ao Menu. No computador, use os botões de página. Cada jogo tem um check ao concluir o desafio de hoje e uma sequência própria de dias consecutivos em UTC. As sequências ficam neste dispositivo.
+**Página de desafios diários:** No celular, use a barra inferior ou deslize para a esquerda para abrir os desafios e para a direita para voltar ao Menu. No computador, use os botões de página. Cada jogo tem um check ao concluir o desafio de hoje e uma sequência própria de dias consecutivos em UTC. As sequências ficam neste dispositivo. Abra o calendário ao lado de cada jogo para jogar desafios anteriores, com o mesmo tabuleiro do dia, e ver as datas já concluídas. Datas futuras não são jogáveis.
 
 <details>
 <summary>Interface, idiomas, instalação e temas</summary>

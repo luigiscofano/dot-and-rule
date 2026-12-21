@@ -45,7 +45,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 Created by Luigi Scofano de Araujo. See the [copyright notice](COPYRIGHT.md).
 
-**Daily Puzzles page:** On a phone, use the bottom bar or swipe left to Daily Puzzles and right to return to Menu. On desktop, use the page buttons. Each game shows a check when today’s puzzle is solved and its own streak of consecutive UTC days. Streaks are stored on this device.
+**Daily Puzzles page:** On a phone, use the bottom bar or swipe left to Daily Puzzles and right to return to Menu. On desktop, use the page buttons. Each game shows a check when today’s puzzle is solved and its own streak of consecutive UTC days. Streaks are stored on this device. Every game has its own calendar: open it to play earlier daily puzzles on their original boards and see the days you have solved. Future dates are not playable.
 
 <details>
 <summary>Layout, languages, installation and themes</summary>
