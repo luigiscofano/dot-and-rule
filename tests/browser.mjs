@@ -547,6 +547,7 @@ async function checkMenuPresentation(){
       ].map(locator=>locator.boundingBox()));
       assert.ok(selector.height>=44 && light.height>=44 && dark.height>=44);
       assert.ok(light.x+light.width<dark.x,'Tema claro e escuro têm alvos distintos');
+      assert.equal(await preferences.locator('.settings-themes .theme-icon:visible').count(),2);
       if(width<760) assert.ok(card.y+card.height<about.y,'Sobre fica abaixo das preferências no celular');
       else assert.ok(card.x+card.width<about.x,'Sobre fica em outra coluna no computador');
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);

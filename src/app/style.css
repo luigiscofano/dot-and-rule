@@ -79,11 +79,11 @@ header { flex-wrap:nowrap; justify-content:space-between; border-bottom:4px doub
 .utilities .theme-toggle { display:grid; place-items:center; min-width:44px; color:var(--ink); }
 .utilities .theme-toggle:not(:disabled):hover { color:var(--ink); }
 .theme-icon { width:21px; height:21px; }
-.theme-icon--sun,.theme-icon--moon { display:none; }
-:root[data-theme=dark] .theme-icon--sun,:root:not([data-theme=dark]) .theme-icon--moon { display:block; }
+.theme-toggle :is(.theme-icon--sun,.theme-icon--moon) { display:none; }
+:root[data-theme=dark] .theme-toggle .theme-icon--sun,:root:not([data-theme=dark]) .theme-toggle .theme-icon--moon { display:block; }
 @media (prefers-color-scheme:dark) {
-  :root[data-theme=auto] .theme-icon--sun { display:block; }
-  :root[data-theme=auto] .theme-icon--moon { display:none; }
+  :root[data-theme=auto] .theme-toggle .theme-icon--sun { display:block; }
+  :root[data-theme=auto] .theme-toggle .theme-icon--moon { display:none; }
 }
 .picker { display:grid; place-items:center; position:relative; min-width:40px; }
 .picker select { opacity:0; position:absolute; inset:0; width:100%; }
