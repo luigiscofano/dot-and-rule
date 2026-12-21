@@ -45,7 +45,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 Created by Luigi Scofano de Araujo. See the [copyright notice](COPYRIGHT.md).
 
-**Daily Puzzles page:** On a phone, use the bottom bar or swipe left to Daily Puzzles and right to return to Menu. On desktop, use the page buttons. Each game shows a check when today’s puzzle is solved and its own streak of consecutive UTC days. Streaks are stored on this device. Every game has its own calendar: open it to play earlier daily puzzles on their original boards and see the days you have solved. Future dates are not playable. A hollow circle marks a playable day and a circled check marks a solved one. A flame replaces today’s check once you solve at least two days in a row in that game.
+**Daily Puzzles page:** On a phone, tap the bottom bar or swipe between Menu, Daily Puzzles and Settings. On desktop, use the page buttons. Settings is its own page for language, light/dark theme and catalog layout. Each game shows a check when today’s puzzle is solved and its own streak of consecutive UTC days. Streaks are stored on this device. Every game has its own calendar: open it to play earlier daily puzzles on their original boards and see the days you have solved. Future dates are not playable. A hollow circle marks a playable day and a circled check marks a solved one. A flame replaces today’s check once you solve at least two days in a row in that game.
 
 <details>
 <summary>Layout, languages, installation and themes</summary>
@@ -58,7 +58,7 @@ English is the default; Brazilian Portuguese, Spanish and French are available. 
 
 The app opens to the menu, not to a board. Select a title from the catalogue, which displays all games grouped by style. The Menu button returns to the catalogue without losing your progress. Opening a game, switching levels and returning to the catalogue always start at the top. The opening respects reduced motion. The finished logo holds briefly before the menu appears. In a game, the header shows the level or the random difficulty and seed. The header uses line-drawn moon and sun icons to switch to dark and light mode. The game does not show a turn panel by default; select Hint to open the reasoning panel.
 
-The menu opens in a compact grid with paper cards and original coloured game emblems. Open the gear next to the language selector to switch to the roomier view or change the language or appearance. The browser remembers your choice.
+The menu opens in a compact grid with paper cards and original coloured game emblems. Open Settings to switch to the roomier view or change the language or appearance. The browser remembers your choice.
 
 Free play is the default. Turn on Assisted mode inside any game to reject a move when it proves impossible to finish the puzzle; no solution is shown. If a difficult search cannot decide, the game says it could not verify the move. Hint, Undo and Restart are separate controls. Restart asks for confirmation inside the game and leaves completed levels intact. Hint uses the current board: it shows an opening move, highlights one valid continuation after you play, or points to a conflicting move you can review. It never makes the move for you or displays the full solution. The hint card shows the piece to place using the same shape as the board, with accessible text. Pencil-mark × entries are notes, not constraints.
 
@@ -66,7 +66,7 @@ The compact, illustrated How to play and Assisted mode controls stay easy to tap
 
 [Offline](docs/engenharia/pwa.md)
 
-Use **Menu** to return to the catalogue. The **⋯** button on the same row opens game options, including random levels, and dims the background. Use the gear beside it to change the language, theme or catalogue layout. Finish a board to reveal a brief victory animation and navigate between levels of the same game.
+Use **Menu** to return to the catalogue. The **⋯** button on the same row opens game options, including random levels, and dims the background. For language, theme or catalogue layout, return to Menu and open Settings. Finish a board to reveal a brief victory animation and navigate between levels of the same game.
 
 Campaign levels have a solid outline after an unassisted-mode win and a dotted outline if assisted mode was used; older wins without a recorded mode show a checkmark only. The completion status is on the level button, without a separate in-game legend.
 

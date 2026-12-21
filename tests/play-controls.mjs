@@ -13,10 +13,20 @@ export async function revealPlayControl(page,id) {
   return control;
 }
 
-async function openPreferences(page,activate=button=>button.click()){
-  const panel=page.locator('#menu-settings[open]');
-  if(!await panel.count())await activate(await revealPlayControl(page,'menu-settings'));
-  return panel;
+async function usePreferences(page,update){
+  const game=new URL(page.url());
+  const difficulty=page.locator('#difficulty');
+  const random=await difficulty.isVisible()?await difficulty.inputValue():null;
+  if(await page.locator('#game-options[open]').count())await page.keyboard.press('Escape');
+  await page.locator('.play-heading [data-action="menu"]').click();
+  await page.locator('[data-action="view-settings"]').click();
+  await update(page.locator('#settings-page'));
+  await page.goto(game.href);
+  // Depois de sair da partida para mudar preferências, reabra o sorteio em edição.
+  if(random){
+    await (await revealPlayControl(page,'random')).click();
+    await difficulty.selectOption(random);
+  }
 }
 
 export async function selectPlayLanguage(page,lang) {
@@ -27,9 +37,7 @@ export async function selectPlayLanguage(page,lang) {
     await language.selectOption(lang);
     return;
   }
-  const panel=await openPreferences(page);
-  await panel.locator('#menu-language').selectOption(lang);
-  await panel.locator('[data-settings-close]').click();
+  await usePreferences(page,panel=>panel.locator('#menu-language').selectOption(lang));
 }
 
 export async function togglePlayTheme(page,activate){
@@ -37,8 +45,5 @@ export async function togglePlayTheme(page,activate){
     await activate(await revealPlayControl(page,'theme'));
     return;
   }
-  const panel=await openPreferences(page,activate);
-  const alternate=panel.locator('[data-settings-theme][aria-pressed="false"]');
-  await activate(alternate);
-  await activate(panel.locator('[data-settings-close]'));
+  await usePreferences(page,panel=>activate(panel.locator('[data-action^="preference-theme-"][aria-pressed="false"]')));
 }

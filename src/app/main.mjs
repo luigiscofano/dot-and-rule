@@ -15,7 +15,7 @@ import {tutorials} from './tutorial-data.mjs';
 import {tutorialDetail} from './tutorial-detail.mjs';
 import {makeTutorialFrames} from './tutorial-frames.mjs';
 import {openTutorial} from './tutorial-dialog.mjs';
-import {openMenuSettings,settingsIcon} from './menu-settings.mjs';
+import {settingsPage} from './menu-settings.mjs';
 import {quickRules} from './quick-rules.mjs';
 import {canPrintPhase,printPhase,printPhaseLabel} from './print-phase.mjs';
 import {revealHintMark,revealHintNotice} from './hint-viewport.mjs';
@@ -24,7 +24,8 @@ import {catalogNumbers,entranceCopy,gameFromHash,gameMenu,showOpening,themeIcon,
 import {enableButtonMotion} from './button-motion.mjs';
 import {openDailyCalendar} from './daily-calendar.mjs';
 import {dailyFromKey,dailyPuzzle} from './daily-menu.mjs';
-import {dailyPage,enableHubSwipe,hubNavigation} from './daily-page.mjs';
+import {dailyPage,hubNavigation} from './daily-page.mjs';
+import {hubPages,hubHashes,hubMotion} from './hub-navigation.mjs';
 
 enableButtonMotion();
 
@@ -50,8 +51,9 @@ const groups = ['position','lines','patterns'];
 const numbers = catalogNumbers(groups,games);
 let menu = true, randomOpen = false, randomDifficulty = difficulties[0], message = null;
 const wideGame=matchMedia('(min-width: 920px)');
-let dailyHub=false, fromDailyHub=false, hubPageAnimation;
-let loadedKey, level, generation, rejectedCycle, victoryFrame, openPanel, restartDialog, menuSettings, dailyHubDate, dailyCalendar;
+let hub='menu', fromDailyHub=false;
+const motion=hubMotion(root,()=>menu&&!dailyCalendar?.dialog.open?hub:null,next=>switchHub(next));
+let loadedKey, level, generation, rejectedCycle, victoryFrame, openPanel, restartDialog, dailyHubDate, dailyCalendar;
 function clearPendingMove(){rejectedCycle=null;}
 const id = () => save.active.split(':')[0];
 function gameState() {
@@ -80,6 +82,7 @@ const hintIcon = '<svg class="hint-icon" viewBox="0 0 16 14" aria-hidden="true" 
 const restartIcon = '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a6.3 6.3 0 1 1 .6 5.7M4 4v4h4"/></svg>';
 // A tela nova começa no topo; redesenhar uma jogada não muda a rolagem.
 function renderScreen(focusHeading=false) {
+  motion.clear();
   render();
   window.scrollTo({top:0,left:0,behavior:'instant'});
   if(focusHeading) root.querySelector('h1')?.focus({preventScroll:true});
@@ -95,49 +98,27 @@ const go = k => {
   randomOpen=false;
   openPanel=null;
   const hash='#game-'+game.id;
-  if(location.hash!==hash) history[menu?'pushState':'replaceState']({dailyHub:menu?dailyHub:fromDailyHub},'',hash);
-  fromDailyHub=menu?dailyHub:fromDailyHub;
+  if(location.hash!==hash) history[menu?'pushState':'replaceState']({dailyHub:menu?hub==='dailies':fromDailyHub},'',hash);
+  fromDailyHub=menu?hub==='dailies':fromDailyHub;
   menu=false;
 };
-function animateHubPage(toDaily){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const page=root.querySelector('main');
-  if(!page?.animate)return;
-  const mobile=matchMedia('(max-width: 919px) and (pointer: coarse)').matches;
-  const offset=(toDaily?1:-1)*(mobile?20:10);
-  // Anima só o conteúdo novo: a barra de navegação e os gestos continuam disponíveis.
-  const animation=page.animate([
-    {transform:`translateX(${offset}px)`,opacity:mobile ? .76 : .55},
-    {transform:'translateX(0)',opacity:1},
-  ],{duration:mobile?250:160,easing:'cubic-bezier(.22,.75,.25,1)'});
-  root.classList.add('hub-transitioning');
-  if(hubPageAnimation) hubPageAnimation.cancel();
-  hubPageAnimation=animation;
-  const cleanup=()=>{
-    if(hubPageAnimation===animation){
-      root.classList.remove('hub-transitioning');
-      hubPageAnimation=null;
-    }
-  };
-  animation.finished.then(cleanup,cleanup);
-}
 function switchHub(next){
-  if(!menu||dailyHub===next||menuSettings?.open||dailyCalendar?.dialog.open)return false;
-  const destination=next?'#daily':location.pathname+location.search;
-  history.pushState(null,'',destination);
+  if(!menu||hub===next||!hubPages.includes(next)||dailyCalendar?.dialog.open)return false;
+  const previous=hub;
+  const outgoing=motion.capture();
+  history.pushState(null,'',hubHashes[next]||location.pathname+location.search);
   routeFromLocation();
   renderScreen(true);
-  animateHubPage(next);
+  motion.play(outgoing,previous,hub);
   return true;
 }
-enableHubSwipe(root,()=>menu&&!menuSettings?.open&&!dailyCalendar?.dialog.open, switchHub);
 function routeFromLocation(){
   if(dailyCalendar?.dialog.open) dailyCalendar.dialog.close();
-  dailyHub=location.hash==='#daily';
+  hub=hubPages.find(page=>hubHashes[page]===location.hash)||'menu';
   fromDailyHub=history.state?.dailyHub===true;
   const selected=gameFor(gameFromHash(location.hash))?.id;
   // Endereços de jogos descontinuados voltam ao catálogo sem abrir um tabuleiro inválido.
-  if (!selected && !dailyHub && location.hash) history.replaceState(null,'',location.pathname+location.search);
+  if (!selected && hub==='menu' && location.hash) history.replaceState(null,'',location.pathname+location.search);
   menu=!selected;
   clearPendingMove();
   message=null;
@@ -239,12 +220,13 @@ function languageOptions(current) {
   return ['English','Português (Brasil)','Español','Français'].map((name,i)=>
     `<option value="${languages[i]}"${current===languages[i]?' selected':''}>${name}</option>`).join('');
 }
-function changeMenuPreference(key,value) {
+function changeMenuPreference(key,value,focusSelector) {
   if ((key==='lang' && !languages.includes(value)) ||
       (key==='theme' && !['light','dark'].includes(value)) ||
       (key==='compact' && typeof value!=='boolean')) return;
   save[key]=value;
   render();
+  root.querySelector(focusSelector)?.focus({preventScroll:true});
 }
 function syncTheme(mode){
   document.documentElement.dataset.theme=mode;
@@ -317,10 +299,7 @@ function render() {
   syncTheme(save.theme);
   const language=languages.indexOf(save.lang);
   const picker = `<label class="picker"><span aria-hidden="true">${['EN','PT','ES','FR'][language]} ﹀</span><select aria-label="${t('language')}" id="language">${languageOptions(save.lang)}</select></label>`;
-  const gear=action('menu-settings',settingsIcon,{
-    label:t('menu-settings'),className:'menu-settings-toggle',attrs:`aria-haspopup="dialog" aria-expanded="${menuSettings?.open??false}"`,
-  });
-  const settings=`<div class="utilities">${picker}${menu?gear:''}${action('theme',themeIcon('sun')+themeIcon('moon'),{label:t('theme'),className:'theme-toggle'})}</div>`;
+  const settings=`<div class="utilities">${picker}${action('theme',themeIcon('sun')+themeIcon('moon'),{label:t('theme'),className:'theme-toggle'})}</div>`;
   const mast=menu||wideGame.matches?`<header${menu?' class="menu-mast"':''}>${wordmark()}${settings}</header>`:'';
 
 
@@ -329,11 +308,12 @@ function render() {
     liveStatus.textContent='';
     const stored=writeSave(storage,save);
     const date=new Date();
-    dailyHubDate=dailyHub?date.toISOString().slice(0,10):null;
-    const view=dailyHub?dailyPage({action,t,games:[...games].sort((a,b)=>numbers.get(a.id)-numbers.get(b.id)),completed:save.completed,date,lang:save.lang})
+    dailyHubDate=hub==='dailies'?date.toISOString().slice(0,10):null;
+    const view=hub==='settings'?settingsPage({t,options:languageOptions(save.lang),compact:save.compact,dark:isDark(),action})
+      :hub==='dailies'?dailyPage({action,t,games:[...games].sort((a,b)=>numbers.get(a.id)-numbers.get(b.id)),completed:save.completed,date,lang:save.lang})
       :gameMenu({groups,games,numbers,t,action,compact:save.compact,language,
         completed:id=>Array.from({length:10},(_,i)=>save.completed[campaignKey(id,i+1)]).filter(Boolean).length});
-    root.innerHTML=mast+hubNavigation(action,t,dailyHub)+view+
+    root.innerHTML=mast+hubNavigation(action,t,hub)+view+
       (!stored?`<p role="status">${t('saveError')}</p>`:'');
     return;
   }
@@ -384,7 +364,7 @@ function render() {
     attrs:`aria-pressed="${save.active===today.key}"`,
   });
   const intro=`<div class="intro">
-    <div class="play-heading">${action('menu','<span aria-hidden="true">‹</span> Menu',{className:'play-menu'})}<h1 tabindex="-1">${game.title}</h1><div class="play-heading-controls">${settingsButton}${gear}</div></div>
+    <div class="play-heading">${action('menu','<span aria-hidden="true">‹</span> Menu',{className:'play-menu'})}<h1 tabindex="-1">${game.title}</h1><div class="play-heading-controls">${settingsButton}</div></div>
     <div class="play-phase">${phaseButton}${levels}${dailyControl}</div>${randomForm}
   </div>`;
   const notice = (generation?['randomWorking','randomBandSearch']:message) ?? (done ? ['levelComplete','success'] : null);
@@ -400,7 +380,11 @@ function render() {
   const announcement=notice?t(kind)+': '+detailText:'';
   // Mantenha a região viva fora da área re-renderizada para que sua alteração seja anunciável.
   if(liveStatus.textContent!==announcement) liveStatus.textContent=announcement;
-  const check=`<svg class="victory-mark" viewBox="0 0 28 28" aria-hidden="true"><circle class="victory-ring" cx="14" cy="14" r="12" pathLength="1"/><path class="victory-tick" d="m8 14 4 4 8-8" pathLength="1"/></svg>`;
+  const check=`<svg class="victory-mark" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+    <circle class="victory-ring" cx="18" cy="18" r="11" pathLength="1"/>
+    <path class="victory-tick" d="m12.8 18 3.5 3.5 7-7" pathLength="1"/>
+    ${celebrate?'<path class="victory-flourish" d="m18 4v-2m10 6 2-2m2 12h2m-6 10 2 2M18 32v2m-10-6-2 2M4 18H2M8 8 6 6"/>':''}
+  </svg>`;
   const victory=done?`<section class="victory ${celebrate?'victory-fresh':''}" aria-labelledby="victory-heading">
     <h2 id="victory-heading">${check}${t('levelComplete')}</h2>
     ${daily?action('menu',t('menu-catalog'),{className:'primary'}):random?action('again',t('randomAgain'),{className:'primary',off:!!generation}):
@@ -434,17 +418,8 @@ root.addEventListener('click',event=>{
     revealHintMark(root,event.detail===0);
     return;
   }
-  if(a==='menu-settings'){
-    menuSettings=openMenuSettings({
-      t,getOptions:languageOptions,getState:()=>save,isDark,onChange:changeMenuPreference,
-      opener:()=>root.querySelector('[data-action="menu-settings"]'),
-    });
-    pressed.setAttribute('aria-expanded','true');
-    menuSettings.addEventListener('close',()=>{
-      menuSettings=null;
-      root.querySelector('[data-action="menu-settings"]')?.setAttribute('aria-expanded','false');
-      if(menu)refreshDailyMenu();
-    },{once:true});
+  if(menu&&hub==='settings'&&a.startsWith('preference-theme-')){
+    changeMenuPreference('theme',a.slice('preference-theme-'.length),`[data-action="${a}"]`);
     return;
   }
   if(a==='theme'){
@@ -453,8 +428,8 @@ root.addEventListener('click',event=>{
     if(event.detail===0) root.querySelector('[data-action="theme"]')?.focus();
     return;
   }
-  if(menu&&(a==='view-menu'||a==='view-dailies')){switchHub(a==='view-dailies');return;}
-  if(menu&&dailyHub&&/^daily-calendar-\d{2}$/.test(a)){
+  if(menu&&a.startsWith('view-')){switchHub(a.slice(5));return;}
+  if(menu&&hub==='dailies'&&/^daily-calendar-\d{2}$/.test(a)){
     if(dailyCalendar?.dialog.open)return;
     const game=gameFor(a.slice(-2));
     if(game){
@@ -469,7 +444,7 @@ root.addEventListener('click',event=>{
     }
     return;
   }
-  if(menu&&dailyHub&&/^open-daily-\d{2}$/.test(a)){
+  if(menu&&hub==='dailies'&&/^open-daily-\d{2}$/.test(a)){
     const game=gameFor(a.slice(-2));
     if(game){go(dailyPuzzle(new Date(),game.id).key);renderScreen(event.detail===0);}
     return;
@@ -575,6 +550,8 @@ root.addEventListener('focusin',event=>{
   if(rejectedCycle&&/^c\d+$/.test(action??'')&&Number(action.slice(1))!==rejectedCycle.cell) rejectedCycle=null;
 });
 root.addEventListener('change',e=>{
+  if(menu&&hub==='settings'&&e.target.id==='menu-language') changeMenuPreference('lang',e.target.value,'#menu-language');
+  if(menu&&hub==='settings'&&e.target.id==='menu-compact') changeMenuPreference('compact',e.target.checked,'#menu-compact');
   if (e.target.id==='language' && languages.includes(e.target.value)) {
     save.lang=e.target.value;
     if(randomOpen)openPanel=null;
@@ -591,17 +568,17 @@ root.addEventListener('change',e=>{
 // O histórico do navegador também deve abrir o destino no topo.
 history.scrollRestoration='manual';
 window.addEventListener('popstate',()=>{
-  const wasMenu=menu, previousHub=dailyHub;
+  const wasMenu=menu, previousHub=hub;
+  const outgoing=wasMenu&&!dailyCalendar?.dialog.open?motion.capture():null;
   restartDialog?.close('cancel');
-  menuSettings?.close();
   cancelGeneration();
   routeFromLocation();
   renderScreen(true);
-  if(wasMenu&&menu&&dailyHub!==previousHub) animateHubPage(dailyHub);
+  if(wasMenu&&menu&&hub!==previousHub) motion.play(outgoing,previousHub,hub);
 });
 function refreshDailyMenu(){
   if(dailyCalendar?.dialog.open){dailyCalendar.refresh();return;}
-  if(!menu||(dailyHub&&!menuSettings?.open&&dailyHubDate!==dailyPuzzle().date)) render();
+  if(!menu||(hub==='dailies'&&dailyHubDate!==dailyPuzzle().date)) render();
 }
 document.addEventListener('visibilitychange',()=>{
   if(!document.hidden) refreshDailyMenu();
@@ -613,5 +590,5 @@ function scheduleDailyRefresh(){
 }
 routeFromLocation();
 renderScreen();
-if(menu&&!dailyHub)showOpening(root);
+if(menu&&hub==='menu')showOpening(root);
 scheduleDailyRefresh();
