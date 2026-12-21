@@ -1222,6 +1222,8 @@ try {
     assert.equal(await page.locator('.catalog section').count(),3);
     await press('g28');
     await page.getByRole('heading',{name:'Tandem',exact:true}).waitFor();
+    // O teste de preferências usa uma fase fixa; os diários têm cobertura de recarga separada.
+    await press('l1');
     const menuButton=page.getByRole('button',{name:'Menu',exact:true});
     assert.equal(await menuButton.count(),1);
     assert.equal(await menuButton.evaluate(el=>el.nextElementSibling?.tagName),'H1');
