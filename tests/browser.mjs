@@ -457,6 +457,9 @@ async function checkDailyMenu(){
         assert.deepEqual((await saved()).sessions[round.key].board,board);
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
         await activate('levels');
+        const [phase,more]=await Promise.all([control('levels').boundingBox(),control('options').boundingBox()]);
+        assert.equal((await control('levels').textContent()).trim(),'Levels');
+        assert.ok(phase.y-(more.y+more.height)>=9,'Fases precisa de respiro abaixo de ⋯');
         assert.equal(await page.locator('#campaign-choices button').count(),10);
         await activate('l2');
         assert.equal((await saved()).active,gameId+':2');

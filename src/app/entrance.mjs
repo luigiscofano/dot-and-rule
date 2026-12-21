@@ -5,6 +5,7 @@ import {paintOpeningInk} from './opening-ink.mjs';
 
 const shellLabels = {
   heading:['Choose a game','Escolha um jogo','Elige un juego','Choisissez un jeu'],
+  'campaign-short':['Levels','Fases','Niveles','Niveaux'],
   'campaign-levels':['Levels 1–10','Fases 1–10','Niveles 1–10','Niveaux 1–10'],
   'hub-games':['Games','Jogos','Juegos','Jeux'],
   'menu-daily':['Daily Puzzle','Desafio do dia','Reto del día','Défi du jour'],
