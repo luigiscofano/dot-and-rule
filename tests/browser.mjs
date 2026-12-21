@@ -543,7 +543,7 @@ async function checkMenuPresentation(){
       await compact.check();
       await menu.click();
       assert.equal(await page.locator('.catalog--compact').count(),1);
-      assert.equal(await catalog.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width<500?2:5);
+      assert.equal(await catalog.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width<=760?2:width<=1019?3:4);
       await checkEmblems();
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
       await cards.first().click();
@@ -820,6 +820,25 @@ async function checkProjectCredits(){
       const menu=page.locator('[data-action="view-menu"]');
       await (touch?menu.tap():menu.click());
       assert.equal(await page.locator('.catalog--compact').count(),1);
+      const shelf=page.locator('.catalog--compact .guide-entries').first();
+      const columns=await shelf.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
+      assert.equal(columns,touch?2:4);
+      for(const row of await shelf.locator('.guide-card').all()){
+        const [game,calendar,levels]=await row.locator('button').all();
+        const [g,c,l]=await Promise.all([game,calendar,levels].map(button=>button.boundingBox()));
+        assert.ok(c.width>=44&&c.height>=44&&l.width>=44&&l.height>=44);
+        assert.ok(c.x+c.width<=l.x+1);
+        if(touch) assert.ok(g.y+g.height<=c.y+1);
+        else assert.ok(g.x+g.width<=c.x+1);
+        assert.equal(await calendar.evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
+        assert.equal(await levels.evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
+      }
+      if(!touch) await settings.hover();
+      assert.equal(await settings.evaluate(el=>getComputedStyle(el).borderTopColor),'rgba(0, 0, 0, 0)');
+      await menu.focus();
+      await page.keyboard.press('Tab');
+      assert.equal(await settings.evaluate(el=>el.matches(':focus-visible')),true);
+      assert.equal(await settings.evaluate(el=>getComputedStyle(el).textDecorationLine),'underline');
       await checkCatalogEnd();
       const card=page.locator('.catalog .catalog-guide-card').first();
       await (touch?card.tap():card.click());
