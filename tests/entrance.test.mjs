@@ -55,7 +55,7 @@ test('ambas as vistas exibem nome e progresso sem mudar seus destinos',()=>{
     assert.equal(cards.length,games.length);
     for(const [,id,name,contents] of cards){
       const {title}=games.find(game=>game.id===id);
-      assert.equal(name,`${title}: 3/10 progress`);
+      assert.equal(name,`${title} · menu-daily`);
       assert.ok(contents.includes(`<span class="catalog-title">${title}</span>`));
       assert.ok(contents.includes('<small class="guide-progress">3/10</small>'));
       assert.match(contents,/<svg.*aria-hidden="true"/);

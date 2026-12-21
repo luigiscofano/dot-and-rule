@@ -155,8 +155,9 @@ async function checkHubSwipeSurface(){
       await dispatch('touchEnd',[]);
     };
     await page.goto(appUrl+'/#daily');
-    const heading=await page.locator('#daily-page h1').boundingBox();
-    const y=Math.round(heading.y+heading.height/2);
+    await page.locator('.home-menu').waitFor();
+    assert.equal(new URL(page.url()).hash,'');
+    const y=230;
     // Usa coordenadas reais: a página curta deixa espaço vazio acima da barra.
     await swipe(290,y,105,y);
     await page.waitForURL('**/#settings',{timeout:3000});
@@ -165,9 +166,9 @@ async function checkHubSwipeSurface(){
     const settings=await page.locator('#settings-page').boundingBox();
     assert.ok(blankY>settings.y+settings.height,'o gesto deve nascer fora do conteúdo de Configurações');
     await swipe(100,blankY,285,blankY);
-    await page.waitForURL('**/#daily',{timeout:3000});
+    await page.waitForURL(url=>url.hash==='',{timeout:3000});
     await swipe(195,620,200,320);
-    assert.equal(new URL(page.url()).hash,'#daily');
+    assert.equal(new URL(page.url()).hash,'');
     await page.waitForFunction(()=>scrollY>0,null,{timeout:3000});
   }finally{await context.close();}
 }
@@ -182,7 +183,7 @@ async function checkHubAndVictoryMotion(){
         const animate=Element.prototype.animate;
         window.hubMotions=[];
         Element.prototype.animate=function(frames,options){
-          if(this.matches('main.home-menu,main.daily-page,main.settings-page')){
+          if(this.matches('main.home-menu,main.settings-page')){
             window.hubMotions.push({from:parseFloat(frames[0].transform.slice(11)),
               to:parseFloat(frames.at(-1).transform.slice(11)),outgoing:!!this.closest('.hub-outgoing'),
               fades:frames.some(frame=>frame.opacity!==undefined)});
@@ -207,8 +208,8 @@ async function checkHubAndVictoryMotion(){
       const baseline=await navigation.boundingBox();
       await control('view-settings').tap();
       await page.locator('#settings-page').waitFor();
-      await control('view-dailies').tap();
-      await page.locator('#daily-page').waitFor();
+      await control('view-menu').tap();
+      await page.locator('.home-menu').waitFor();
       const motions=await page.evaluate(()=>window.hubMotions);
       if(reducedMotion==='reduce')assert.deepEqual(motions,[]);
       else{
@@ -220,13 +221,13 @@ async function checkHubAndVictoryMotion(){
       assert.ok(await page.locator('.hub-outgoing').count()<=1);
       await page.locator('.hub-outgoing').waitFor({state:'detached'});
       assert.equal(await move(12,105,true),'');
-      assert.equal(new URL(page.url()).hash,'#daily');
+      assert.equal(new URL(page.url()).hash,'');
       const drag=await move(-44,4,true);
       if(reducedMotion==='reduce')assert.equal(drag,'');
       else assert.ok(parseFloat(drag)<0);
-      assert.equal(new URL(page.url()).hash,'#daily');
+      assert.equal(new URL(page.url()).hash,'');
       // Depois de soltar, só a nova página se move: nenhuma camada antiga ou transparência.
-      for(const [dx,target,sign] of [[-95,'#settings-page',1],[95,'#daily-page',-1]]){
+      for(const [dx,target,sign] of [[-95,'#settings-page',1],[95,'.home-menu',-1]]){
         await page.evaluate(()=>{window.hubMotions.length=0;});
         await move(dx,4,false);
         await page.locator(target).waitFor();
@@ -245,7 +246,7 @@ async function checkHubAndVictoryMotion(){
       }
       await control('view-menu').tap();
       await page.locator('.home-menu').waitFor();
-      await control('g23').tap();
+      await page.goto(new URL('#game-23',appUrl).href);
       for(const action of ['c6','c8','c5']) await control(action).tap();
       const fresh=page.locator('.victory-fresh');
       await fresh.waitFor();
@@ -288,7 +289,7 @@ async function checkDailyPage(){
         el.dispatchEvent(start);
         el.dispatchEvent(end);
       },delta);
-      assert.equal(await navigation.locator('button').count(),3);
+      assert.equal(await navigation.locator('button').count(),2);
       assert.equal(await navigation.locator('[aria-current="page"]').getAttribute('data-action'),'view-menu');
       if(touch){
         assert.equal(await navigation.evaluate(el=>getComputedStyle(el).position),'fixed');
@@ -296,24 +297,20 @@ async function checkDailyPage(){
         await swipe('.home-menu',[-11,135]);
         assert.equal(new URL(page.url()).hash,'');
         await swipe('.home-menu',[-95,4]);
-        await page.locator('#daily-page').waitFor();
-        await swipe('#daily-page',[-100,3]);
         await page.locator('#settings-page').waitFor();
         await swipe('#settings-page',[105,-3]);
-        await page.locator('#daily-page').waitFor();
-        await swipe('#daily-page',[105,-3]);
         await page.locator('.home-menu').waitFor();
-        await navigation.locator('[data-action="view-dailies"]').tap();
+        await navigation.locator('[data-action="view-settings"]').tap();
       }else{
         assert.notEqual(await navigation.evaluate(el=>getComputedStyle(el).position),'fixed');
         await swipe('.home-menu',[-95,4]);
         assert.equal(new URL(page.url()).hash,'');
-        await navigation.locator('[data-action="view-dailies"]').press('Enter');
+        await navigation.locator('[data-action="view-settings"]').press('Enter');
       }
-      assert.equal(await navigation.locator('[aria-current="page"]').getAttribute('data-action'),'view-dailies');
-      await page.locator('#daily-page').waitFor();
-      assert.equal(new URL(page.url()).hash,'#daily');
-      const heading=page.locator('#daily-page h1');
+      assert.equal(await navigation.locator('[aria-current="page"]').getAttribute('data-action'),'view-settings');
+      await page.locator('#settings-page').waitFor();
+      assert.equal(new URL(page.url()).hash,'#settings');
+      const heading=page.locator('#settings-page h1');
       assert.equal(await heading.evaluate(el=>el===document.activeElement),true);
       assert.equal(await heading.evaluate(el=>getComputedStyle(el).outlineStyle),'none');
       if(!touch){
@@ -329,12 +326,15 @@ async function checkDailyPage(){
         assert.equal(focus[0],'solid');
         assert.equal(focus[1],focus[2]);
       }
-      assert.equal(await page.locator('.daily-entry').count(),games.length);
-      assert.equal(await page.locator('.daily-medal').count(),1);
-      assert.match(await page.locator('[data-action="open-daily-28"]').textContent(),/3-day streak/);
+      await navigation.locator('[data-action="view-menu"]').click();
+      await page.locator('.home-menu').waitFor();
+      assert.equal(await page.locator('.catalog-guide-card').count(),games.length);
+      assert.equal(await page.locator('.catalog-daily-mark').count(),1);
+      assert.match(await page.locator('[data-action="daily-calendar-28"]').getAttribute('aria-label'),/3 days in a row/);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
       const calendarButton=page.locator('[data-action="daily-calendar-28"]');
       assert.equal(await page.locator('.daily-calendar-trigger').count(),games.length);
+      assert.equal(await page.locator(".catalog-levels-trigger").count(),games.length);
       await calendarButton.click();
       const calendar=page.locator('.daily-calendar-dialog');
       await calendar.waitFor();
@@ -374,20 +374,21 @@ async function checkDailyPage(){
       assert.equal(await calendar.locator('[data-day="2026-12-19"]').count(),0);
       await calendar.locator('[data-day="2026-12-20"]').click();
       await calendar.waitFor({state:'detached'});
-      await page.waitForURL('**/#game-28');
+      await page.waitForURL('**/#game-28/2026-12-20');
+      await page.reload();
       assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('dot-and-rule.save.v1')).active),'28:daily-v2:2026-12-20');
       await page.locator('.play-menu').click();
-      await page.locator('#daily-page').waitFor();
-      await page.locator('[data-action="open-daily-30"]').click();
+      await page.locator('.home-menu').waitFor();
+      await page.locator('[data-action="g30"]').click();
       await page.getByRole('heading',{name:'Backbeat',exact:true}).waitFor();
       assert.equal(await navigation.count(),0);
       const active=await page.evaluate(()=>JSON.parse(localStorage.getItem('dot-and-rule.save.v1')).active);
       assert.equal(active,dailyPuzzle(now,'30').key);
       await page.locator('.play-menu').click();
-      await page.locator('#daily-page').waitFor();
+      await page.locator('.home-menu').waitFor();
       await page.reload();
-      await page.locator('#daily-page').waitFor();
-      assert.equal(await page.locator('.daily-medal').count(),1);
+      await page.locator('.home-menu').waitFor();
+      assert.equal(await page.locator('.catalog-daily-mark').count(),1);
       await page.locator('[data-action="view-menu"]').click();
       await page.locator('.home-menu').waitFor();
     }finally{await context.close();}
@@ -419,24 +420,36 @@ async function checkDailyMenu(){
       assert.equal(await control('open-daily').count(),0);
       assert.equal(await control('resume-puzzle').count(),0);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
-      await activate('view-dailies');
-      await activate('open-daily-06');
-      await page.getByRole('heading',{name:gameFor(daily.id).title,exact:true}).waitFor();
-      assert.equal((await saved()).active,daily.key);
-      assert.equal(await control('daily-game').getAttribute('aria-pressed'),'true');
+      const shortcut=control('catalog-levels-06');
+      await activate('catalog-levels-06');
+      const picker=page.locator('.catalog-campaign-dialog');
+      await picker.waitFor();
+      assert.equal(await picker.locator('.levels button').count(),10);
+      assert.ok((await shortcut.boundingBox()).width>=44);
+      await page.keyboard.press('Escape');
+      await picker.waitFor({state:'detached'});
+      assert.equal(await shortcut.evaluate(el=>el===document.activeElement),true);
+      await activate('catalog-levels-06');
+      await picker.locator('[data-action="l3"]').click();
+      assert.equal((await saved()).active,'06:3');
       await activate('menu');
-      await activate('view-menu');
       for (const gameId of ['06','25','30']){
         await activate('g'+gameId);
         const round=dailyPuzzle(instant,gameId);
-        assert.notEqual((await saved()).active,round.key);
-        await activate('daily-game');
+        await page.getByRole('heading',{name:gameFor(gameId).title,exact:true}).waitFor();
         assert.equal((await saved()).active,round.key);
+        assert.equal(new URL(page.url()).hash,'#game-'+gameId+'/'+round.date);
         const board=(await saved()).sessions[round.key].board;
         await page.reload();
         assert.equal((await saved()).active,round.key);
         assert.deepEqual((await saved()).sessions[round.key].board,board);
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+        await activate('levels');
+        assert.equal(await page.locator('#campaign-choices button').count(),10);
+        await activate('l2');
+        assert.equal((await saved()).active,gameId+':2');
+        await activate('daily-game');
+        assert.deepEqual((await saved()).sessions[round.key].board,board);
         await activate('menu');
       }
       await page.evaluate(({seed,session})=>localStorage.setItem('dot-and-rule.save.v1',
@@ -445,7 +458,7 @@ async function checkDailyMenu(){
       await page.locator('.home-menu .catalog').waitFor();
       assert.equal(await control('resume-puzzle').count(),0);
       assert.equal(await control('open-daily').count(),0);
-      await activate('g28');
+      await page.goto(new URL('#game-28',appUrl).href);
       assert.equal((await saved()).active,seed);
       assert.deepEqual((await saved()).sessions[seed].board,session.board);
     } finally {await context.close();}
@@ -467,7 +480,7 @@ async function checkMenuPresentation(){
       await page.goto(appUrl);
       const catalog=page.locator('.catalog');
       await catalog.waitFor();
-      const cards=page.locator('.catalog button');
+      const cards=page.locator('.catalog .catalog-guide-card');
       const total=await cards.count();
       assert.equal(total,19);
       assert.equal(await page.locator('.catalog--compact').count(),0);
@@ -624,7 +637,7 @@ async function checkScreenScroll(){
     };
     try{
       await page.goto(appUrl);
-      const cards=await page.locator('.catalog button').evaluateAll(buttons=>buttons.map(button=>button.dataset.action));
+      const cards=await page.locator('.catalog .catalog-guide-card').evaluateAll(buttons=>buttons.map(button=>button.dataset.action));
       assert.equal(cards.length,19);
       await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
       assert.ok(await page.evaluate(()=>window.scrollY)>0,'Catálogo precisa ter rolagem no teste');
@@ -800,9 +813,6 @@ async function checkProjectCredits(){
         assert.equal(await about.isVisible(),true);
         assert.equal(await footer.locator('a').textContent(),label);
         assert.match(await footer.locator('a').getAttribute('href'),/COPYRIGHT\.md$/);
-        const dailies=page.locator('[data-action="view-dailies"]');
-        await (touch?dailies.tap():dailies.click());
-        assert.equal(await page.locator('.project-about').count(),0);
         const menu=page.locator('[data-action="view-menu"]');
         await (touch?menu.tap():menu.click());
       }
@@ -816,7 +826,7 @@ async function checkProjectCredits(){
       await (touch?menu.tap():menu.click());
       assert.equal(await page.locator('.catalog--compact').count(),1);
       await checkCatalogEnd();
-      const card=page.locator('.catalog button').first();
+      const card=page.locator('.catalog .catalog-guide-card').first();
       await (touch?card.tap():card.click());
       assert.equal(await page.locator('.project-about').count(),0);
       assert.match(await footer.textContent(),/© 2026 Luigi Scofano de Araujo/);
@@ -864,13 +874,19 @@ try {
       if(action==='theme')return togglePlayTheme(page,activate);
       const button=await revealPlayControl(page,action);
       if(action==='hint') await page.locator('[data-action="hint"]:not([aria-disabled=true])').waitFor();
-      return activate(button);};
+      await activate(button);
+      if(/^g\d{2}$/.test(action)){
+        // Os casos abaixo exercitam tabuleiros fixos da campanha, não a rotação diária.
+        await activate(el('levels'));
+        await activate(el('l1'));
+      }
+    };
     await page.goto(process.env.APP_URL ?? 'http://127.0.0.1:8765');
-    assert.equal(await page.locator('.catalog button').count(),19);
+    assert.equal(await page.locator('.catalog .catalog-guide-card').count(),19);
     assert.equal(await page.locator('.field').count(),0);
-    assert.equal(await page.locator('.catalog button .guide-emblem svg[aria-hidden="true"]').count(),19);
-    assert.equal(await page.locator('.catalog button img').count(),0);
-    const catalogFits=()=>page.locator('.catalog button').evaluateAll(cards=>cards.every(card=>{
+    assert.equal(await page.locator('.catalog .catalog-guide-card .guide-emblem svg[aria-hidden="true"]').count(),19);
+    assert.equal(await page.locator('.catalog .catalog-guide-card img').count(),0);
+    const catalogFits=()=>page.locator('.catalog .catalog-guide-card').evaluateAll(cards=>cards.every(card=>{
       const title=card.querySelector('.catalog-title');
       const emblem=card.querySelector('.guide-emblem');
       const description=card.querySelector('.guide-description');
@@ -880,7 +896,7 @@ try {
     }));
     assert.ok(await catalogFits(),'Emblema, título e frase cabem em cada cartão');
 
-    assert.deepEqual(await page.locator('.catalog button').evaluateAll(cards=>cards.map(card=>card.dataset.catalogIndex)),Array.from({length:19},(_,i)=>String(i+1).padStart(2,'0')));
+    assert.deepEqual(await page.locator('.catalog .catalog-guide-card').evaluateAll(cards=>cards.map(card=>card.dataset.catalogIndex)),Array.from({length:19},(_,i)=>String(i+1).padStart(2,'0')));
     assert.equal(await page.locator('.menu-mast').evaluate(el=>getComputedStyle(el).borderBottomStyle),'double');
     assert.equal(await page.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width>760?4:width>600?2:1);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -1077,7 +1093,7 @@ try {
     await press('l1');
     await press('menu');
     if(width===390 || width===1440) {
-      const activeGames=await page.locator('.catalog button').evaluateAll(cards=>cards.map(card=>card.dataset.action));
+      const activeGames=await page.locator('.catalog .catalog-guide-card').evaluateAll(cards=>cards.map(card=>card.dataset.action));
       for(const cardId of activeGames) {
         await press(cardId);
         assert.match(await page.locator('.eyebrow').textContent(),/^Level [1-9][0-9]*$/,cardId);
@@ -1107,7 +1123,7 @@ try {
       assert.equal(await el('g'+removed).count(),0,removed);
       await page.goto(appUrl+'#game-'+removed);
       await page.waitForURL(url=>url.hash==='');
-      assert.equal(await page.locator('.catalog button').count(),19);
+      assert.equal(await page.locator('.catalog .catalog-guide-card').count(),19);
       assert.equal(await page.locator('.field').count(),0);
     }
     await page.goto(appUrl+'#game-06');

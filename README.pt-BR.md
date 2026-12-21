@@ -2,7 +2,7 @@
 
 Se ainda aparecer um menu antigo, [abra a edição atual](https://luigiscofano.github.io/dot-and-rule/jogar/) no mesmo navegador. Não apague os dados do site: é ali que o progresso fica salvo.
 
-O **Desafio do dia** oferece um tabuleiro distinto por jogo, todos os dias. Abra o desafio dentro de qualquer jogo ou pela página Desafios diários. A dificuldade é sorteada entre Fácil, Médio, Difícil e Muito difícil, e o tabuleiro é o mesmo para todos até meia-noite UTC (21h em Brasília). O progresso é separado da campanha; partidas em andamento continuam salvas em seus jogos.
+O **Desafio do dia** oferece um tabuleiro distinto por jogo, todos os dias. Selecione um jogo no menu para abrir o desafio de hoje. Use o calendário ao lado do cartão para escolher outra data e o ícone de degraus para abrir **Fases 1–10**. As fases também podem ser escolhidas de dentro do jogo. A dificuldade é sorteada entre Fácil, Médio, Difícil e Muito difícil, e o tabuleiro é o mesmo para todos até meia-noite UTC (21h em Brasília). O progresso é separado da campanha; partidas em andamento continuam salvas em seus jogos.
 
 Jogue no navegador, sem precisar entrar em uma conta. No iPhone, abra no Safari; para instalar, toque em Compartilhar → Adicionar à Tela de Início.
 
@@ -45,7 +45,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 Criado por Luigi Scofano de Araujo. Consulte o [aviso de direitos autorais](COPYRIGHT.md).
 
-**Página de desafios diários:** No celular, toque na barra inferior ou deslize entre Menu, Desafios diários e Configurações. O gesto também funciona no espaço vazio acima da barra inferior. No computador, use os botões de página. Configurações tem uma página própria para idioma, tema claro ou escuro e visualização do catálogo. Cada jogo tem um check ao concluir o desafio de hoje e uma sequência própria de dias consecutivos em UTC. As sequências ficam neste dispositivo. Abra o calendário ao lado de cada jogo para jogar desafios anteriores, com o mesmo tabuleiro do dia, e ver as datas já concluídas. Datas futuras não são jogáveis. A bolinha vazia marca um desafio disponível e o check dentro da bolinha marca um desafio concluído. A chama substitui o check de hoje quando a sequência naquele jogo chega a dois ou mais dias.
+**Menu e desafios diários:** No celular, toque na barra inferior ou deslize entre Jogos e Configurações. O gesto também funciona no espaço vazio acima da barra inferior. No computador, use os botões de página. Configurações tem uma página própria para idioma, tema claro ou escuro e visualização do catálogo. Cada jogo tem um check ao concluir o desafio de hoje e uma sequência própria de dias consecutivos em UTC. As sequências ficam neste dispositivo. Abra o calendário ao lado de cada jogo para jogar desafios anteriores, com o mesmo tabuleiro do dia, e ver as datas já concluídas. Datas futuras não são jogáveis. A bolinha vazia marca um desafio disponível e o check dentro da bolinha marca um desafio concluído. A chama substitui o check de hoje quando a sequência naquele jogo chega a dois ou mais dias.
 
 <details>
 <summary>Interface, idiomas, instalação e temas</summary>

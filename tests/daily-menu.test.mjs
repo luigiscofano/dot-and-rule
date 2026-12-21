@@ -68,13 +68,18 @@ test('retomada preserva a fase aleatória exata e não mistura sessão diária c
   assert.deepEqual(restored.sessions[daily.key],state.sessions[daily.key]);
 });
 
-test('o menu não mostra destaque diário nem botão de retomada nos quatro idiomas',()=>{
+test('o menu dá um calendário irmão para cada jogo, sem criar destaque nem botão de retomada',()=>{
   const groups=['position','lines','patterns'];
   for(let language=0;language<4;language++){
     const render=gameMenu({groups,games,numbers:catalogNumbers(groups,games),
       action:(id,text)=>`<button data-action="${id}">${text}</button>`,
       completed:()=>0,t:key=>entranceCopy(key,language)??key,language});
     assert.doesNotMatch(render,/data-action="(?:open-daily|resume-puzzle)"/);
+    assert.equal((render.match(/data-action="daily-calendar-\d+"/g)??[]).length,games.length);
+    assert.equal((render.match(/data-action="catalog-levels-\d+"/g)??[]).length,games.length);
+    for(const {id} of games){
+      assert.ok(render.includes(`</button><button data-action="daily-calendar-${id}">`));
+    }
   }
 });
 
