@@ -32,23 +32,19 @@ const storage = { getItem: k => window.localStorage.getItem(k), setItem: (k,v) =
 const save = readSave(storage);
 const root = document.querySelector('#app');
 const t = k => (copy[k]??tutorialCopy[k]??assistCopy[k])?.[languages.indexOf(save.lang)] ?? entranceCopy(k,languages.indexOf(save.lang)) ?? '';
-const panel=document.querySelector('#install-panel');
+const panel=document.querySelector('#app-update-panel');
 const liveStatus=document.querySelector('#game-announcement');
-const appInstall=installation(renderInstall);
-function renderInstall(state=appInstall.state){
+const appInstall=installation(renderAppUpdate);
+function renderAppUpdate(state=appInstall.state){
   if(!panel) return;
-  panel.setAttribute('aria-label',t('app-install'));
-  const pieces=[];
-  if(state.update) pieces.push('<button type="button" data-pwa="update">'+t('app-update')+'</button>');
-  if(!state.installed&&state.supported) pieces.push('<button type="button" data-pwa="install" aria-expanded="'+state.manual+'">'+t('app-install')+'</button>');
-  if(state.manual) pieces.push('<p>'+t('app-install-manual')+'</p>');
+  const label=t('app-update');
+  panel.setAttribute('aria-label',label);
+  const content=state.update?'<button type="button" data-pwa="update">'+label+'</button>':'';
   panel.dataset.offlineReady=String(state.ready);
-  if(panel.innerHTML!==pieces.join('')) panel.innerHTML=pieces.join('');
+  if(panel.innerHTML!==content) panel.innerHTML=content;
 }
 panel?.addEventListener('click',event=>{
-  const action=event.target.closest('button')?.dataset.pwa;
-  if(action==='install') appInstall.install();
-  else if(action==='update') appInstall.update();
+  if(event.target.closest('[data-pwa="update"]')) appInstall.update();
 });
 const groups = ['position','lines','patterns'];
 const numbers = catalogNumbers(groups,games);
@@ -296,7 +292,7 @@ function showGameOptions(){
 function render() {
   document.documentElement.lang = save.lang;
   document.querySelector("#copyright-link").textContent=t("copyright");
-  renderInstall();
+  renderAppUpdate();
   syncTheme(save.theme);
   const language=languages.indexOf(save.lang);
   const picker = `<label class="picker"><span aria-hidden="true">${['EN','PT','ES','FR'][language]} ﹀</span><select aria-label="${t('language')}" id="language">${languageOptions(save.lang)}</select></label>`;

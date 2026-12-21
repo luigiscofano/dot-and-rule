@@ -27,7 +27,13 @@ try{
   const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   const page=await context.newPage();
   await page.goto(url);
-  await page.locator('#install-panel[data-offline-ready="true"]').waitFor({state:'attached'});
+  const updatePanel=page.locator('#app-update-panel[data-offline-ready="true"]');
+  await updatePanel.waitFor({state:'attached'});
+  assert.equal(await updatePanel.isVisible(),false);
+  assert.equal(await page.locator('[data-pwa="install"]').count(),0);
+  assert.equal(await page.evaluate(()=>window.dispatchEvent(
+    new Event('beforeinstallprompt',{cancelable:true})
+  )),true,'O site não intercepta a instalação do navegador');
   await selectPlayLanguage(page,'pt-BR');
   await page.locator('[data-action="g28"]').tap();
   await (await revealPlayControl(page,'random')).tap();

@@ -6,8 +6,9 @@ A rota alternativa [`/jogar/`](https://luigiscofano.github.io/dot-and-rule/jogar
 
 A aplicação requer HTTPS ou localhost. O manifesto usa caminhos relativos para
 funcionar também no subdiretório de um projeto. Em Chromium, use “Instalar
-aplicativo” quando disponível; no Safari do iPhone, abra Compartilhar e escolha
-“Adicionar à Tela de Início”. Sem instalação, o navegador pode continuar
+aplicativo” no menu do navegador quando disponível; no Safari do iPhone, abra Compartilhar e escolha
+“Adicionar à Tela de Início”. O site não exibe um botão ou um bloco de instalação.
+Sem instalação, o navegador pode continuar
 oferecendo o mesmo jogo offline após a primeira carga completa.
 
 ## Publicação no GitHub Pages
@@ -19,7 +20,7 @@ O fluxo `.github/workflows/pages.yml` usa a mesma lista de ativos da edição of
 - `manifest.webmanifest`: identidade, escopo relativo, abertura sem barra e ícones.
 - `tools/build-offline.mjs`: lista módulos e ativos locais determinísticos, incluindo a campanha, e versiona o conjunto pelos bytes.
 - `sw.js`: instala o cache completo antes de assumir controle, ignora recursos de terceiros e não intercepta URLs alheias ao jogo.
-- `src/app/install.mjs`: pede instalação quando a API está disponível e oferece instruções nos demais navegadores; permite aplicar atualização pronta sem apagamento do armazenamento.
+- `src/app/install.mjs`: registra o service worker e permite aplicar uma atualização pronta sem apagar o armazenamento.
 - `assets/icon.svg`: original editável do ícone. Se mudar a arte, execute `python tools/build-icons.py` com Inkscape instalado.
 - Depois de mudar qualquer arquivo da aplicação, rode `node tools/build-offline.mjs`. `node tools/build-offline.mjs --check` verifica no clone limpo.
 
