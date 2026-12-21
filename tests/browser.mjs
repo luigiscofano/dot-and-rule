@@ -139,6 +139,39 @@ async function checkButtonMotion(){
 }
 
 
+async function checkHubSwipeSurface(){
+  if(browserName!=='chromium')return;
+  const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,
+    reducedMotion:'reduce',serviceWorkers:'block'});
+  const page=await context.newPage();
+  try{
+    const input=await context.newCDPSession(page);
+    const swipe=async (x1,y1,x2,y2)=>{
+      const dispatch=(type,touchPoints)=>input.send('Input.dispatchTouchEvent',{type,touchPoints});
+      await dispatch('touchStart',[{x:x1,y:y1}]);
+      for(let step=1;step<=8;step++)await dispatch('touchMove',[{
+        x:x1+(x2-x1)*step/8,y:y1+(y2-y1)*step/8,
+      }]);
+      await dispatch('touchEnd',[]);
+    };
+    await page.goto(appUrl+'/#daily');
+    const heading=await page.locator('#daily-page h1').boundingBox();
+    const y=Math.round(heading.y+heading.height/2);
+    // Usa coordenadas reais: a página curta deixa espaço vazio acima da barra.
+    await swipe(290,y,105,y);
+    await page.waitForURL('**/#settings',{timeout:3000});
+    const bar=await page.locator('.hub-navigation').boundingBox();
+    const blankY=Math.round(bar.y-32);
+    const settings=await page.locator('#settings-page').boundingBox();
+    assert.ok(blankY>settings.y+settings.height,'o gesto deve nascer fora do conteúdo de Configurações');
+    await swipe(100,blankY,285,blankY);
+    await page.waitForURL('**/#daily',{timeout:3000});
+    await swipe(195,620,200,320);
+    assert.equal(new URL(page.url()).hash,'#daily');
+    await page.waitForFunction(()=>scrollY>0,null,{timeout:3000});
+  }finally{await context.close();}
+}
+
 async function checkHubAndVictoryMotion(){
   for(const reducedMotion of ['no-preference','reduce']){
     const context=await browser.newContext({viewport:{width:390,height:844},
@@ -736,6 +769,7 @@ try {
   await checkMenuPresentation();
   await checkDailyMenu();
   await checkDailyPage();
+  await checkHubSwipeSurface();
   await checkHubAndVictoryMotion();
   await checkVictoryStamp(browser,appUrl,browserName);
   await checkButtonMotion();

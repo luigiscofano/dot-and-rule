@@ -672,7 +672,7 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
   /* Reserve o espaço da barra também no rodapé e na navegação por foco. */
   html:has(.hub-navigation) { scroll-padding-bottom:calc(72px + env(safe-area-inset-bottom)); }
   body:has(#app > .hub-navigation) { padding-bottom:calc(68px + env(safe-area-inset-bottom)); }
-  #app:has(> .hub-navigation) { touch-action:pan-y pinch-zoom; }
+  html:has(#app > .hub-navigation) { touch-action:pan-y pinch-zoom; }
   .hub-navigation { position:fixed; inset:auto 0 0; z-index:9; margin:0;
     padding:5px max(12px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
     border-top:1px solid var(--fine); background:var(--paper); }

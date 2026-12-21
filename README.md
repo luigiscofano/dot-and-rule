@@ -45,7 +45,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 Created by Luigi Scofano de Araujo. See the [copyright notice](COPYRIGHT.md).
 
-**Daily Puzzles page:** On a phone, tap the bottom bar or swipe between Menu, Daily Puzzles and Settings. On desktop, use the page buttons. Settings is its own page for language, light/dark theme and catalog layout. Each game shows a check when today’s puzzle is solved and its own streak of consecutive UTC days. Streaks are stored on this device. Every game has its own calendar: open it to play earlier daily puzzles on their original boards and see the days you have solved. Future dates are not playable. A hollow circle marks a playable day and a circled check marks a solved one. A flame replaces today’s check once you solve at least two days in a row in that game.
+**Daily Puzzles page:** On a phone, tap the bottom bar or swipe between Menu, Daily Puzzles and Settings. You can start a swipe in the blank space above the bottom bar. On desktop, use the page buttons. Settings is its own page for language, light/dark theme and catalog layout. Each game shows a check when today’s puzzle is solved and its own streak of consecutive UTC days. Streaks are stored on this device. Every game has its own calendar: open it to play earlier daily puzzles on their original boards and see the days you have solved. Future dates are not playable. A hollow circle marks a playable day and a circled check marks a solved one. A flame replaces today’s check once you solve at least two days in a row in that game.
 
 <details>
 <summary>Layout, languages, installation and themes</summary>
