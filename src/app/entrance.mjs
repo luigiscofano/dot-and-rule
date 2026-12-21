@@ -13,6 +13,7 @@ const shellLabels = {
   'menu-daily-done':['Solved','Concluído','Resuelto','Résolu'],
   'menu-catalog':['Back to menu','Voltar ao menu','Volver al menú','Retour au menu'],
   'menu-settings':['Settings','Configurações','Configuración','Paramètres'],
+  'menu-preferences':['Preferences','Preferências','Preferencias','Préférences'],
   'menu-compact':['Compact grid','Grade compacta','Cuadrícula compacta','Grille compacte'],
   'menu-compact-help':['Use smaller cards to see more games.','Usa cartões menores para mostrar mais jogos.','Usa tarjetas más pequeñas para mostrar más juegos.','Utilise des cartes plus petites pour afficher plus de jeux.'],
   'menu-appearance':['Appearance','Aparência','Apariencia','Apparence'],

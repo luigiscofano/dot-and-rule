@@ -141,7 +141,7 @@ async function checkButtonMotion(){
 
 async function checkHubSwipeSurface(){
   if(browserName!=='chromium')return;
-  const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,
+  const context=await browser.newContext({viewport:{width:390,height:980},hasTouch:true,isMobile:true,
     reducedMotion:'reduce',serviceWorkers:'block'});
   const page=await context.newPage();
   try{
@@ -544,6 +544,17 @@ async function checkMenuPresentation(){
       await panelLang.selectOption('pt-BR');
       assert.equal(await mainLang.inputValue(),'pt-BR');
       assert.equal(await preferences.locator('h1').textContent(),'Configurações');
+      const [card,about,selector,light,dark]=await Promise.all([
+        preferences.locator('.settings-preferences'),preferences.locator('.project-about'),panelLang,
+        preferences.getByRole('button',{name:'Modo claro'}),preferences.getByRole('button',{name:'Modo escuro'}),
+      ].map(locator=>locator.boundingBox()));
+      assert.ok(selector.height>=44 && light.height>=44 && dark.height>=44);
+      assert.ok(light.x+light.width<dark.x,'Tema claro e escuro têm alvos distintos');
+      assert.equal(await preferences.locator('.settings-themes .theme-icon:visible').count(),2);
+      if(width<760) assert.ok(card.y+card.height<about.y,'Sobre fica abaixo das preferências no celular');
+      else assert.ok(card.x+card.width<about.x,'Sobre fica em outra coluna no computador');
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+
       assert.equal(await panelLang.evaluate(el=>el===document.activeElement),true);
       await preferences.getByRole('button',{name:'Modo escuro'}).click();
       assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');

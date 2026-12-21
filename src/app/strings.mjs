@@ -10,10 +10,10 @@ import {deductionHintCopy} from './deduction-hint-copy.mjs';
 export const copy = {
   'about-project':['About the project','Sobre o projeto','Sobre el proyecto','À propos du projet'],
   'about-project-text':[
-    'Luigi Scofano de Araujo created Dot and Rule. to bring pencil puzzles to the screen without losing what makes them work on paper. You can solve them digitally or with a pencil and paper, just like a sudoku.',
-    'Luigi Scofano de Araujo criou o Dot and Rule. para levar os passatempos de lápis e papel à tela sem perder a graça de resolvê-los no papel. São jogos que você pode resolver tanto no celular ou no computador quanto com lápis e papel, como um sudoku.',
-    'Luigi Scofano de Araujo creó Dot and Rule. para llevar los pasatiempos de lápiz y papel a la pantalla sin perder el encanto de resolverlos en papel. Puedes resolverlos en el móvil, en el ordenador o con lápiz y papel, como un sudoku.',
-    'Luigi Scofano de Araujo a créé Dot and Rule. pour faire passer les jeux de logique du papier à l’écran sans perdre le plaisir de les résoudre sur papier. On peut y jouer sur téléphone, sur ordinateur ou avec un crayon et du papier, comme au sudoku.',
+    'Luigi Scofano de Araujo created “Dot and Rule.” to bring pencil puzzles to the screen without losing what makes them work on paper. You can solve them digitally or with a pencil and paper, just like a sudoku.',
+    'Luigi Scofano de Araujo criou o “Dot and Rule.” para levar os passatempos de lápis e papel à tela sem perder a graça de resolvê-los no papel. São jogos que você pode resolver no celular, no computador ou com lápis e papel, como um sudoku.',
+    'Luigi Scofano de Araujo creó «Dot and Rule.» para llevar los pasatiempos de lápiz y papel a la pantalla sin perder el encanto de resolverlos en papel. Puedes resolverlos en el móvil, en el ordenador o con lápiz y papel, como un sudoku.',
+    'Luigi Scofano de Araujo a créé « Dot and Rule. » pour faire passer les jeux de logique du papier à l’écran sans perdre le plaisir de les résoudre sur papier. On peut y jouer sur téléphone, sur ordinateur ou avec un crayon et du papier, comme au sudoku.',
   ],
   'about-project-purpose':[
     'The goal is to exercise creativity, logical thinking and problem-solving: spot patterns, test ideas and use one deduction to find the next move.',
