@@ -161,15 +161,19 @@ async function checkHubSwipeSurface(){
     // Usa coordenadas reais: a página curta deixa espaço vazio acima da barra.
     await swipe(290,y,105,y);
     await page.waitForURL('**/#progress',{timeout:3000});
-    await page.locator('[data-action="view-settings"]').tap();
-    await page.locator('#settings-page').waitFor();
+    await swipe(290,y,105,y);
+    await page.waitForURL('**/#paper',{timeout:3000});
+    await swipe(290,y,105,y);
+    await page.waitForURL('**/#settings',{timeout:3000});
     const bar=await page.locator('.hub-navigation').boundingBox();
     const blankY=Math.round(bar.y-32);
     const settings=await page.locator('#settings-page').boundingBox();
     assert.ok(blankY>settings.y+settings.height,'o gesto deve nascer fora do conteúdo de Configurações');
     await swipe(100,blankY,285,blankY);
     await page.waitForURL('**/#paper',{timeout:3000});
-    await page.locator('[data-action="view-menu"]').tap();
+    await swipe(105,y,290,y);
+    await page.waitForURL('**/#progress',{timeout:3000});
+    await swipe(105,y,290,y);
     await page.waitForURL(url=>url.hash==='',{timeout:3000});
     await swipe(195,620,200,320);
     assert.equal(new URL(page.url()).hash,'');
