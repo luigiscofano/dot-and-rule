@@ -15,11 +15,18 @@ export async function revealPlayControl(page,id) {
 
 async function usePreferences(page,update){
   const game=new URL(page.url());
+  const difficulty=page.locator('#difficulty');
+  const random=await difficulty.isVisible()?await difficulty.inputValue():null;
   if(await page.locator('#game-options[open]').count())await page.keyboard.press('Escape');
   await page.locator('.play-heading [data-action="menu"]').click();
   await page.locator('[data-action="view-settings"]').click();
   await update(page.locator('#settings-page'));
   await page.goto(game.href);
+  // Depois de sair da partida para mudar preferências, reabra o sorteio em edição.
+  if(random){
+    await (await revealPlayControl(page,'random')).click();
+    await difficulty.selectOption(random);
+  }
 }
 
 export async function selectPlayLanguage(page,lang) {
