@@ -382,7 +382,7 @@ function render() {
     label:t('game-options'),className:'game-options-toggle',attrs:`aria-expanded="${openPanel==='options'}" aria-controls="game-options" aria-haspopup="dialog"`,
   });
   const archiveDate=daily&&round.date!==today.date?new Intl.DateTimeFormat(save.lang,{dateStyle:'medium',timeZone:'UTC'}).format(new Date(round.date+'T00:00:00Z')):null;
-  const phaseLabel=random?`${t(value)} · ${t('seed')} ${seed}`:daily?t('campaign-levels'):t('level')+' '+value;
+  const phaseLabel=random?`${t(value)} · ${t('seed')} ${seed}`:daily?t('campaign-short'):t('level')+' '+value;
   const phaseButton=action('levels',`<span class="eyebrow">${phaseLabel}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>`,{
     className:'phase-toggle',attrs:`aria-expanded="${openPanel==='levels'}" aria-controls="campaign-choices"`,
   });

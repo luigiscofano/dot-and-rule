@@ -569,7 +569,7 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
 .play-heading { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:6px; }
 .play-heading h1 { text-align:center; overflow-wrap:anywhere; font-size:clamp(26px,7vw,34px); }
 .play-menu { justify-self:start; min-width:44px; min-height:44px; padding-inline:8px; border:1px solid var(--structure); border-radius:6px; font-weight:700; white-space:nowrap; }
-.play-phase { position:relative; display:grid; grid-template-columns:repeat(2,minmax(0,auto)); align-items:center; justify-content:center; gap:6px; max-width:530px; margin-inline:auto; }
+.play-phase { position:relative; display:grid; grid-template-columns:repeat(2,minmax(0,auto)); align-items:center; justify-content:center; gap:6px; max-width:530px; margin:10px auto 0; }
 .phase-toggle,.game-options-toggle { display:inline-flex; justify-content:center; align-items:center; gap:6px; min-height:44px; min-width:44px; border-radius:5px; }
 .phase-toggle { grid-column:2; grid-row:1; justify-self:center; max-width:100%; padding-inline:8px; }
 .phase-toggle .eyebrow { overflow-wrap:anywhere; }
@@ -688,7 +688,7 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
   .play-layout .field { justify-items:start; }
   .play-heading { grid-template-columns:auto minmax(0,1fr) auto; gap:12px; }
   .play-heading h1 { text-align:start; }
-  .play-phase { max-width:none; margin:3px 0 0; grid-template-columns:repeat(2,minmax(0,auto)); justify-content:start; gap:8px; }
+  .play-phase { max-width:none; margin:12px 0 0; grid-template-columns:repeat(2,minmax(0,auto)); justify-content:start; gap:8px; }
   .phase-toggle { justify-self:start; }
   .play-phase .phase-picker { justify-self:start; width:250px; }
   .play-layout .random { margin-inline:0; }
