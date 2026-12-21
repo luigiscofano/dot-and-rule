@@ -4,6 +4,8 @@ const rotation=Object.freeze([
   '28','25','21','27','06','29','01','07','20','03','13',
   '08','02','22','10','17','23','26','04','30','24',
 ]);
+// Mantém a rotação histórica para reabrir desafios v1 sem trocar o tabuleiro.
+const activeRotation=rotation.filter(id=>id!=='04'&&id!=='17');
 const phaseCycle=Object.freeze([2,4,3,6,5,7]);
 
 export const dailyDifficulties=Object.freeze(['easy','medium','hard','expert']);
@@ -21,7 +23,7 @@ function mix32(value) {
 
 export function dailyPuzzle(date=new Date(),id) {
   const day=utcDay(date);
-  const game=id??rotation[((day%rotation.length)+rotation.length)%rotation.length];
+  const game=id??activeRotation[((day%activeRotation.length)+activeRotation.length)%activeRotation.length];
   const stamp=date.toISOString().slice(0,10);
   const entropy=(day+Math.imul(Number(game),0x9e3779b9))>>>0;
   return {id:game,date:stamp,difficulty:dailyDifficulties[mix32(entropy)%dailyDifficulties.length],

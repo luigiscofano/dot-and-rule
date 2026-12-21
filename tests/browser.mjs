@@ -228,8 +228,8 @@ async function checkHubAndVictoryMotion(){
       await page.locator('#settings-page').waitFor();
       await control('view-menu').tap();
       await page.locator('.home-menu').waitFor();
-      await control('g17').tap();
-      for(const action of ['c0','c4','c8']) await control(action).tap();
+      await control('g23').tap();
+      for(const action of ['c6','c8','c5']) await control(action).tap();
       const fresh=page.locator('.victory-fresh');
       await fresh.waitFor();
       assert.equal(await fresh.locator('.victory-ring').evaluate(el=>getComputedStyle(el).animationName),
@@ -452,7 +452,7 @@ async function checkMenuPresentation(){
       await catalog.waitFor();
       const cards=page.locator('.catalog button');
       const total=await cards.count();
-      assert.equal(total,21);
+      assert.equal(total,19);
       assert.equal(await page.locator('.catalog--compact').count(),0);
       assert.equal(await catalog.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),columns);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
@@ -610,7 +610,7 @@ async function checkScreenScroll(){
     try{
       await page.goto(appUrl);
       const cards=await page.locator('.catalog button').evaluateAll(buttons=>buttons.map(button=>button.dataset.action));
-      assert.equal(cards.length,21);
+      assert.equal(cards.length,19);
       await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
       assert.ok(await page.evaluate(()=>window.scrollY)>0,'Catálogo precisa ter rolagem no teste');
       for(const action of cards.toReversed()){
@@ -830,9 +830,9 @@ try {
       if(action==='hint') await page.locator('[data-action="hint"]:not([aria-disabled=true])').waitFor();
       return activate(button);};
     await page.goto(process.env.APP_URL ?? 'http://127.0.0.1:8765');
-    assert.equal(await page.locator('.catalog button').count(),21);
+    assert.equal(await page.locator('.catalog button').count(),19);
     assert.equal(await page.locator('.field').count(),0);
-    assert.equal(await page.locator('.catalog button .guide-emblem svg[aria-hidden="true"]').count(),21);
+    assert.equal(await page.locator('.catalog button .guide-emblem svg[aria-hidden="true"]').count(),19);
     assert.equal(await page.locator('.catalog button img').count(),0);
     const catalogFits=()=>page.locator('.catalog button').evaluateAll(cards=>cards.every(card=>{
       const title=card.querySelector('.catalog-title');
@@ -844,7 +844,7 @@ try {
     }));
     assert.ok(await catalogFits(),'Emblema, título e frase cabem em cada cartão');
 
-    assert.deepEqual(await page.locator('.catalog button').evaluateAll(cards=>cards.map(card=>card.dataset.catalogIndex)),Array.from({length:21},(_,i)=>String(i+1).padStart(2,'0')));
+    assert.deepEqual(await page.locator('.catalog button').evaluateAll(cards=>cards.map(card=>card.dataset.catalogIndex)),Array.from({length:19},(_,i)=>String(i+1).padStart(2,'0')));
     assert.equal(await page.locator('.menu-mast').evaluate(el=>getComputedStyle(el).borderBottomStyle),'double');
     assert.equal(await page.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width>760?4:2);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -1067,11 +1067,11 @@ try {
         await press('menu');
       }
     }
-    for (const removed of ['05','09','11','12','14','15','16','18','19']){
+    for (const removed of ['04','05','09','11','12','14','15','16','17','18','19']){
       assert.equal(await el('g'+removed).count(),0,removed);
       await page.goto(appUrl+'#game-'+removed);
       await page.waitForURL(url=>url.hash==='');
-      assert.equal(await page.locator('.catalog button').count(),21);
+      assert.equal(await page.locator('.catalog button').count(),19);
       assert.equal(await page.locator('.field').count(),0);
     }
     await page.goto(appUrl+'#game-06');
@@ -1216,19 +1216,6 @@ try {
       await press('l10');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
     }
-    for(const [id,name,moves] of [['17','Margin',['c0','c4','c8']]]) {
-      await press('menu');
-      await press('g'+id);
-      await page.getByRole('heading',{name,exact:true}).waitFor();
-      await press('hint');
-      assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
-      for(const move of moves) await press(move);
-      await el('advance').waitFor({state:'visible'});
-      await page.reload();
-      await el('advance').waitFor({state:'visible'});
-      await press('l10');
-      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
-    }
     for(const [id,name,moves] of [
       ['21','Wave',['c0','c3','c3','c6','c7','c8','c8']],
       ['26','Odd Tracks',['c0']],
@@ -1254,7 +1241,6 @@ try {
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
     }
     for(const [id,name,moves] of [
-      ['04','Rigid Line',['c8','c1','c6','c11']],
       ['23','Stride',['c6','c8','c5']],
       ['24','Halfway',['c7','c1','c3','c2']],
     ]) {

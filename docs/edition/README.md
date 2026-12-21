@@ -21,7 +21,7 @@ na geração de novas partidas.
 
 ## Figuras ampliadas e critérios de leitura
 
-Os 21 manuais ativos incorporam exemplos do renderizador web. Os seis volumes descrevem o catálogo ativo; os jogos retirados estão em um acervo separado.
+Os 19 manuais ativos incorporam exemplos do renderizador web. Os seis volumes descrevem o catálogo ativo; os jogos retirados estão em um acervo separado.
 O ID de cada jogo vem da edição original e continua o mesmo; por isso a sequência tem lacunas.
 Cada manual mostra as etapas do tutorial, com contorno tracejado indicando
 o gesto e um estado final verificado pelo motor; compara os tabuleiros
@@ -62,13 +62,11 @@ redação, atualize as fontes, reexporte e confira links, exemplos e páginas.
 | 01 | [Mirror Line](01-mirror-line/README.md) | [PDF](01-mirror-line/manual.pdf) |
 | 02 | [Blackout](02-blackout/README.md) | [PDF](02-blackout/manual.pdf) |
 | 03 | [Ripple](03-ripple/README.md) | [PDF](03-ripple/manual.pdf) |
-| 04 | [Rigid Line](04-rigid-line/README.md) | [PDF](04-rigid-line/manual.pdf) |
 | 06 | [Inflow](06-inflow/README.md) | [PDF](06-inflow/manual.pdf) |
 | 07 | [Underpass](07-underpass/README.md) | [PDF](07-underpass/manual.pdf) |
 | 08 | [Cascade](08-cascade/README.md) | [PDF](08-cascade/manual.pdf) |
 | 10 | [Misprint](10-misprint/README.md) | [PDF](10-misprint/manual.pdf) |
 | 13 | [Seams](13-seams/README.md) | [PDF](13-seams/manual.pdf) |
-| 17 | [Margin](17-margin/README.md) | [PDF](17-margin/manual.pdf) |
 | 20 | [Dial](20-dial/README.md) | [PDF](20-dial/manual.pdf) |
 | 21 | [Wave](21-wave/README.md) | [PDF](21-wave/manual.pdf) |
 | 22 | [Perforate](22-perforate/README.md) | [PDF](22-perforate/manual.pdf) |

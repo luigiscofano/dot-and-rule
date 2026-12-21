@@ -56,17 +56,6 @@ Marcação de ponto na grade com pistas de distância.
 
 </details>
 
-<details><summary>04 · Rigid Line</summary>
-
-Primeiro ponto em uma coluna da linha articulada.
-
-| Estado | Computador | Celular |
-|---|---|---|
-| Início, tema claro | [![Rigid Line em computador, tema claro antes da primeira ação](jogos/04-desktop-light-mini.webp)](jogos/04-desktop-light.webp) | [![Rigid Line em celular, tema claro antes da primeira ação](jogos/04-mobile-light-mini.webp)](jogos/04-mobile-light.webp) |
-| Interação, tema escuro | [![Rigid Line em computador, tema escuro em interação](jogos/04-desktop-dark-mini.webp)](jogos/04-desktop-dark.webp) | [![Rigid Line em celular, tema escuro em interação](jogos/04-mobile-dark-mini.webp)](jogos/04-mobile-dark.webp) |
-
-</details>
-
 <details><summary>06 · Inflow</summary>
 
 Primeira seta orientada pelo canal.
@@ -119,17 +108,6 @@ Primeira união entre duas casas adjacentes.
 |---|---|---|
 | Início, tema claro | [![Seams em computador, tema claro antes da primeira ação](jogos/13-desktop-light-mini.webp)](jogos/13-desktop-light.webp) | [![Seams em celular, tema claro antes da primeira ação](jogos/13-mobile-light-mini.webp)](jogos/13-mobile-light.webp) |
 | Interação, tema escuro | [![Seams em computador, tema escuro em interação](jogos/13-desktop-dark-mini.webp)](jogos/13-desktop-dark.webp) | [![Seams em celular, tema escuro em interação](jogos/13-mobile-dark-mini.webp)](jogos/13-mobile-dark.webp) |
-
-</details>
-
-<details><summary>17 · Margin</summary>
-
-Primeiro ponto ao calcular os intervalos das pistas.
-
-| Estado | Computador | Celular |
-|---|---|---|
-| Início, tema claro | [![Margin em computador, tema claro antes da primeira ação](jogos/17-desktop-light-mini.webp)](jogos/17-desktop-light.webp) | [![Margin em celular, tema claro antes da primeira ação](jogos/17-mobile-light-mini.webp)](jogos/17-mobile-light.webp) |
-| Interação, tema escuro | [![Margin em computador, tema escuro em interação](jogos/17-desktop-dark-mini.webp)](jogos/17-desktop-dark.webp) | [![Margin em celular, tema escuro em interação](jogos/17-mobile-dark-mini.webp)](jogos/17-mobile-dark.webp) |
 
 </details>
 
@@ -266,6 +244,28 @@ Ativação de uma posição do anel de pulsos.
 |---|---|---|
 | Início, tema claro | [![Pulse Ring em computador, tema claro antes da primeira ação](jogos/12-desktop-light-mini.webp)](jogos/12-desktop-light.webp) | [![Pulse Ring em celular, tema claro antes da primeira ação](jogos/12-mobile-light-mini.webp)](jogos/12-mobile-light.webp) |
 | Interação, tema escuro | [![Pulse Ring em computador, tema escuro em interação](jogos/12-desktop-dark-mini.webp)](jogos/12-desktop-dark.webp) | [![Pulse Ring em celular, tema escuro em interação](jogos/12-mobile-dark-mini.webp)](jogos/12-mobile-dark.webp) |
+
+</details>
+
+<details><summary>04 · Rigid Line</summary>
+
+Primeiro ponto em uma coluna da linha articulada.
+
+| Estado | Computador | Celular |
+|---|---|---|
+| Início, tema claro | [![Rigid Line em computador, tema claro antes da primeira ação](jogos/04-desktop-light-mini.webp)](jogos/04-desktop-light.webp) | [![Rigid Line em celular, tema claro antes da primeira ação](jogos/04-mobile-light-mini.webp)](jogos/04-mobile-light.webp) |
+| Interação, tema escuro | [![Rigid Line em computador, tema escuro em interação](jogos/04-desktop-dark-mini.webp)](jogos/04-desktop-dark.webp) | [![Rigid Line em celular, tema escuro em interação](jogos/04-mobile-dark-mini.webp)](jogos/04-mobile-dark.webp) |
+
+</details>
+
+<details><summary>17 · Margin</summary>
+
+Primeiro ponto ao calcular os intervalos das pistas.
+
+| Estado | Computador | Celular |
+|---|---|---|
+| Início, tema claro | [![Margin em computador, tema claro antes da primeira ação](jogos/17-desktop-light-mini.webp)](jogos/17-desktop-light.webp) | [![Margin em celular, tema claro antes da primeira ação](jogos/17-mobile-light-mini.webp)](jogos/17-mobile-light.webp) |
+| Interação, tema escuro | [![Margin em computador, tema escuro em interação](jogos/17-desktop-dark-mini.webp)](jogos/17-desktop-dark.webp) | [![Margin em celular, tema escuro em interação](jogos/17-mobile-dark-mini.webp)](jogos/17-mobile-dark.webp) |
 
 </details>
 

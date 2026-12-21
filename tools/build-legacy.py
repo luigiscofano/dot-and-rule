@@ -21,7 +21,7 @@ def assemble(source_dir, destination):
         cover.insert_text((54, 142), 'Jogos legados', fontsize=36, fontname='tibo', color=ink)
         cover.draw_line((54, 171), (541, 171), color=accent, width=1)
         cover.insert_textbox(fitz.Rect(54, 192, 530, 261),
-                             'Nove jogos retirados do catálogo atual, preservados com regras, '
+                             f'{len(catalogue)} jogos retirados do catálogo atual, preservados com regras, '
                              'estratégias, diagramas, exemplos e design de fases. '
                              'Abra um capítulo para consultar a ficha histórica.',
                              fontsize=12, fontname='helv', color=ink, lineheight=1.5)
@@ -57,6 +57,6 @@ def assemble(source_dir, destination):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('originais', type=Path, help='Pasta com os nove PDFs chamados <id>-<slug>.pdf')
+    parser.add_argument('originais', type=Path, help='Pasta com os PDFs chamados <id>-<slug>.pdf')
     args = parser.parse_args()
     assemble(args.originais, ARCHIVE / 'dot-and-rule-jogos-legados.pdf')

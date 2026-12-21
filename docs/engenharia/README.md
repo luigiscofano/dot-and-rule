@@ -8,7 +8,7 @@
 
 [A calibração do quarto patamar: Muito difícil](dificuldade-muito-dificil.md).
 
-A [matriz de aceitação atual](matriz.csv) reúne as 21 campanhas de dez níveis, as 84 combinações de jogo e dificuldade no modo aleatório, tutoriais, dicas, traduções, testes e evidências editoriais. Consulte também as [faixas medidas](faixas-aleatorias.md) e a [edição documentada](../edition/README.md).
+A [matriz de aceitação atual](matriz.csv) reúne as 19 campanhas de dez níveis, as 76 combinações de jogo e dificuldade no modo aleatório, tutoriais, dicas, traduções, testes e evidências editoriais. Consulte também as [faixas medidas](faixas-aleatorias.md) e a [edição documentada](../edition/README.md).
 
 As seções a seguir são registros cronológicos de etapas anteriores. Menções a jogos ainda não portados ou verificações que ainda não existiam descrevem aquelas etapas, não a edição atual.
 

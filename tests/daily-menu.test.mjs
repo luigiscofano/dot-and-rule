@@ -38,9 +38,9 @@ test('todos os jogos têm um tabuleiro diário, com as quatro dificuldades distr
 });
 
 test('a partida diária antiga mantém o tabuleiro da edição original',()=>{
-  const date=new Date('2027-01-01T00:00:00Z');
-  const {id}=dailyPuzzle(date);
-  const key=id+':daily:2027-01-01';
+  // A rotação atual pode mudar, mas chaves v1 conservam o jogo original da data.
+  const id='20', key=id+':daily:2027-01-01';
+  assert.equal(dailyFromKey('04:daily:2026-12-21')?.id,'04');
   const {phase}=dailyFromKey(key);
   assert.equal(getLevel(key),getLevel(campaignKey(id,phase)));
 });

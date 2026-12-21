@@ -3,7 +3,7 @@
 A partida aleatória oferece **Fácil, Médio, Difícil e Muito difícil** nos 24
 jogos. Escolha a faixa e gere uma partida. Se a busca não encontrar uma fase
 válida dentro do limite, tente novamente; o jogo não diminui a dificuldade por
-conta própria. As fases não foram alteradas por essa calibração; o catálogo atual tem 210 fases jogáveis.
+conta própria. As fases não foram alteradas por essa calibração; o catálogo atual tem 190 fases jogáveis.
 
 ## O que foi medido
 

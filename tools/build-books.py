@@ -106,7 +106,7 @@ def book(key,spec,records):
             story += [p(game['title'],HEAD),p(game['translations'][i]['symbols']),
                       *plates.plate_tables([plates.sequence(game,i)[n] for n in (0,1,-1)])]
         if key=='interface':
-            for game in (entry for entry in records if entry['id'] in ('01','06','13','17','20','29')):
+            for game in (entry for entry in records if entry['id'] in ('01','06','13','20','29')):
                 seq=plates.sequence(game,i)
                 story += [KeepTogether([p(game['title'],HEAD),p(game['translations'][i]['controls']),
                              *plates.plate_tables([seq[0],seq[1],seq[-1]]),Spacer(1,10)])]

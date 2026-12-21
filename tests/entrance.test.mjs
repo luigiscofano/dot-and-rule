@@ -16,7 +16,7 @@ test('o menu exibe todos os jogos em ordem editorial, com filtros por categoria'
     action:(id,label,options)=>`<button id="${id}" ${options.attrs??''}>${label}</button>`,completed:()=>0});
   assert.equal((html.match(/id="g\d+"/g)??[]).length,games.length);
   assert.deepEqual([...html.matchAll(/id="g(\d+)"/g)].map(match=>match[1]),[
-    '28','27','01','03','24','17','04','02','06','07','25','23','13','22','26','30','21','10','29','08','20',
+    '28','27','01','03','24','02','06','07','25','23','13','22','26','30','21','10','29','08','20',
   ]);
   assert.match(html,/id="catalog-all" data-category="all" aria-pressed="true"/);
   for(const group of groups){
