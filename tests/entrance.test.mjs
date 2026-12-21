@@ -94,12 +94,13 @@ test('a grade compacta usa um símbolo decorativo e texto nos quatro idiomas',()
   }
 });
 
-test('rótulo de lápis e papel aparece no menu nos quatro idiomas',()=>{
+test('o título acessível continua localizado sem criar um bloco acima dos jogos',()=>{
   const groups=['position','lines','patterns'];
-  const expected=['Pencil-and-paper puzzles','Passatempos de lápis e papel','Pasatiempos de lápiz y papel','Jeux de logique sur papier'];
+  const expected=['Choose a game','Escolha um jogo','Elige un juego','Choisissez un jeu'];
   for(const [language,label] of expected.entries()){
     const html=gameMenu({groups,games,numbers:catalogNumbers(groups,games),
       t:key=>entranceCopy(key,language)??key,action:()=>'',completed:()=>0,language});
-    assert.ok(html.includes(`<p class="catalog-overline">${label}</p>`));
+    assert.ok(html.includes(`<h1 class="visually-hidden" tabindex="-1">${label}</h1>`));
+    assert.doesNotMatch(html,/catalog-overline|catalog-intro|catalog-filters/);
   }
 });
