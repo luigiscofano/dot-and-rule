@@ -51,7 +51,7 @@ const groups = ['position','lines','patterns'];
 const numbers = catalogNumbers(groups,games);
 let menu = true, randomOpen = false, randomDifficulty = difficulties[0], message = null;
 const wideGame=matchMedia('(min-width: 920px)');
-let hub='menu', fromDailyHub=false;
+let hub='menu', fromDailyHub=false, catalogFilter='all';
 const motion=hubMotion(root,()=>menu&&!dailyCalendar?.dialog.open?hub:null,next=>switchHub(next));
 let loadedKey, level, generation, rejectedCycle, victoryFrame, openPanel, restartDialog, dailyHubDate, dailyCalendar;
 function clearPendingMove(){rejectedCycle=null;}
@@ -311,7 +311,7 @@ function render() {
     dailyHubDate=hub==='dailies'?date.toISOString().slice(0,10):null;
     const view=hub==='settings'?settingsPage({t,options:languageOptions(save.lang),compact:save.compact,dark:isDark(),action})
       :hub==='dailies'?dailyPage({action,t,games:[...games].sort((a,b)=>numbers.get(a.id)-numbers.get(b.id)),completed:save.completed,date,lang:save.lang})
-      :gameMenu({groups,games,numbers,t,action,compact:save.compact,language,
+      :gameMenu({groups,games,numbers,t,action,compact:save.compact,language,filter:catalogFilter,
         completed:id=>Array.from({length:10},(_,i)=>save.completed[campaignKey(id,i+1)]).filter(Boolean).length});
     root.innerHTML=mast+hubNavigation(action,t,hub)+view+
       (!stored?`<p role="status">${t('saveError')}</p>`:'');
@@ -426,6 +426,18 @@ root.addEventListener('click',event=>{
     save.theme=isDark()?'light':'dark';
     render();
     if(event.detail===0) root.querySelector('[data-action="theme"]')?.focus();
+    return;
+  }
+  if(menu&&hub==='menu'&&a.startsWith('catalog-')){
+    const next=a.slice('catalog-'.length);
+    if(next==='all'||groups.includes(next)){
+      catalogFilter=next;
+      // Filtrar só a estante mantém o foco no botão e não interrompe a navegação da página.
+      for(const button of root.querySelectorAll('.catalog-filter'))
+        button.setAttribute('aria-pressed',String(button===pressed));
+      for(const shelf of root.querySelectorAll('.guide-shelf'))
+        shelf.hidden=next!=='all'&&shelf.dataset.category!==next;
+    }
     return;
   }
   if(menu&&a.startsWith('view-')){switchHub(a.slice(5));return;}

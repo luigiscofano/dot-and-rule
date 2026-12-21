@@ -448,11 +448,12 @@ async function checkMenuPresentation(){
     const panelLang=page.locator('#menu-language');
     try {
       await page.goto(appUrl);
-      const catalog=page.locator('.catalog--compact');
+      const catalog=page.locator('.catalog');
       await catalog.waitFor();
       const cards=page.locator('.catalog button');
       const total=await cards.count();
-      assert.ok(total>=20);
+      assert.equal(total,21);
+      assert.equal(await page.locator('.catalog--compact').count(),0);
       assert.equal(await catalog.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),columns);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
       const expectedEmblems={
@@ -470,20 +471,33 @@ async function checkMenuPresentation(){
         }
       };
       await checkEmblems();
-      assert.equal(await cards.locator('svg[aria-hidden="true"]').count(),total);
+      assert.equal(await cards.locator('.guide-emblem svg[aria-hidden="true"]').count(),total);
       assert.equal(await cards.locator('img').count(),0);
       assert.equal(await cards.first().evaluate(el=>getComputedStyle(el).backgroundColor),paper.light);
       for(const badge of await cards.locator('.guide-emblem').all()){
-        assert.equal(await badge.evaluate(el=>el.getBoundingClientRect().width),42);
+        assert.equal(await badge.evaluate(el=>el.getBoundingClientRect().width),48);
       }
-      assert.equal(await page.locator('.catalog-tagline, .style-filter, [data-action^="style-"]').count(),0);
-      assert.equal(await page.locator('.guide-shelf').count(),3);
-      assert.equal(await cards.count(),total);
+      assert.equal(await page.locator('.catalog-tagline').count(),1);
+      assert.equal(await page.locator('.guide-shelf:visible').count(),3);
+      const filter=category=>page.locator('[data-action="catalog-'+category+'"]');
+      assert.equal(await filter('all').getAttribute('aria-pressed'),'true');
+      if(width<500) await filter('lines').tap();
+      else await filter('lines').press('Enter');
+      assert.equal(await filter('lines').getAttribute('aria-pressed'),'true');
+      assert.equal(await page.locator('.guide-shelf:visible').getAttribute('data-category'),'lines');
+      assert.equal(await page.locator('.catalog button:visible').count(),6);
+      assert.equal(await page.locator('.catalog button:visible').first().getAttribute('data-action'),'g06');
+      if(width>=500) assert.equal(await filter('lines').evaluate(el=>el===document.activeElement),true);
+      await filter('patterns').click();
+      assert.equal(await page.locator('.catalog button:visible').first().getAttribute('data-action'),'g26');
+      await filter('all').click();
+      assert.equal(await page.locator('.catalog button:visible').count(),total);
+      assert.equal(await cards.first().getAttribute('data-action'),'g28');
       await settings.click();
       await preferences.waitFor();
       assert.equal(await page.locator('dialog[open],[data-action="menu-settings"]').count(),0);
       assert.equal(await settings.getAttribute('aria-current'),'page');
-      await compact.uncheck();
+      assert.equal(await compact.isChecked(),false);
       await panelLang.selectOption('pt-BR');
       assert.equal(await mainLang.inputValue(),'pt-BR');
       assert.equal(await preferences.locator('h1').textContent(),'Configurações');
@@ -491,9 +505,9 @@ async function checkMenuPresentation(){
       await preferences.getByRole('button',{name:'Modo escuro'}).click();
       assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
       await menu.click();
-      assert.equal(await catalog.count(),0);
-      assert.equal(await page.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width<=760?1:3);
-      assert.equal(await cards.locator('svg[aria-hidden="true"]').count(),total);
+      assert.equal(await page.locator('.catalog--compact').count(),0);
+      assert.equal(await page.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),columns);
+      assert.equal(await cards.locator('.guide-emblem svg[aria-hidden="true"]').count(),total);
       await mainLang.selectOption('fr');
       await page.locator('[data-action="theme"]').click();
       await settings.click();
@@ -505,7 +519,8 @@ async function checkMenuPresentation(){
       assert.equal(await compact.isChecked(),false);
       await compact.check();
       await menu.click();
-      assert.equal(await catalog.count(),1);
+      assert.equal(await page.locator('.catalog--compact').count(),1);
+      assert.equal(await catalog.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width<500?2:5);
       await checkEmblems();
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
       await cards.first().click();
@@ -805,13 +820,13 @@ try {
     await page.goto(process.env.APP_URL ?? 'http://127.0.0.1:8765');
     assert.equal(await page.locator('.catalog button').count(),21);
     assert.equal(await page.locator('.field').count(),0);
-    assert.equal(await page.locator('.catalog button svg[aria-hidden="true"]').count(),21);
+    assert.equal(await page.locator('.catalog button .guide-emblem svg[aria-hidden="true"]').count(),21);
     assert.equal(await page.locator('.catalog button img').count(),0);
     const catalogFits=()=>page.locator('.catalog button').evaluateAll(cards=>cards.every(card=>{
       const title=card.querySelector('.catalog-title');
       const emblem=card.querySelector('.guide-emblem');
       const description=card.querySelector('.guide-description');
-      return emblem.getBoundingClientRect().right<=title.getBoundingClientRect().left
+      return emblem.getBoundingClientRect().bottom<=title.getBoundingClientRect().top
         && title.scrollWidth<=title.clientWidth+1
         && description.scrollWidth<=description.clientWidth+1;
     }));
@@ -819,7 +834,7 @@ try {
 
     assert.deepEqual(await page.locator('.catalog button').evaluateAll(cards=>cards.map(card=>card.dataset.catalogIndex)),Array.from({length:21},(_,i)=>String(i+1).padStart(2,'0')));
     assert.equal(await page.locator('.menu-mast').evaluate(el=>getComputedStyle(el).borderBottomStyle),'double');
-    assert.equal(await page.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width>760?3:1);
+    assert.equal(await page.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width>760?4:2);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.locator('.theme-icon--moon').waitFor({state:'visible'});
     await press('theme');

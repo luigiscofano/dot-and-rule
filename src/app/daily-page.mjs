@@ -14,7 +14,7 @@ export function hubNavigation(action,t,page){
   const tab=(key,icon,label)=>action('view-'+key,icon+`<span>${label}</span>`,{
     attrs:page===key?'aria-current="page"':'',
   });
-  return `<nav class="hub-navigation" aria-label="${t('hub-nav')}"><div class="hub-navigation-pages">${tab('menu',menuIcon,'Menu')}${tab('dailies',dailyIcon,t('hub-dailies'))}${tab('settings',settingsIcon,t('menu-settings'))}</div></nav>`;
+  return `<nav class="hub-navigation" aria-label="${t('hub-nav')}"><div class="hub-navigation-pages">${tab('menu',menuIcon,t('hub-games'))}${tab('dailies',dailyIcon,t('hub-dailies'))}${tab('settings',settingsIcon,t('menu-settings'))}</div></nav>`;
 }
 
 export function dailyPage({action,t,games,completed,date,lang}) {
