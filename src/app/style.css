@@ -656,11 +656,26 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
 }
 
 /* Duas páginas irmãs compartilham a capa, sem mudar a navegação dos tabuleiros. */
-.hub-navigation { display:flex; gap:6px; margin:10px 0 12px; }
-.hub-navigation button { min-height:44px; padding-inline:13px; border:1px solid transparent; border-radius:6px; font-weight:700; }
+.hub-navigation { margin:10px 0 12px; }
+.hub-navigation-pages { display:flex; gap:6px; }
+.hub-navigation button { display:flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding-inline:13px; border:1px solid transparent; border-radius:6px; font-weight:700; }
+.hub-navigation button svg { width:18px; height:18px; flex:none; }
 .hub-navigation button[aria-current=page] { background:var(--wash); border-color:var(--fine); color:var(--ink); }
 .hub-navigation button:not([aria-current]):hover { border-color:var(--fine); }
-#app:has(.hub-navigation) { touch-action:pan-y pinch-zoom; }
+@media (max-width:919px) and (pointer:coarse) {
+  /* Reserve o espaço da barra também no rodapé e na navegação por foco. */
+  html:has(.hub-navigation) { scroll-padding-bottom:calc(72px + env(safe-area-inset-bottom)); }
+  body:has(#app > .hub-navigation) { padding-bottom:calc(68px + env(safe-area-inset-bottom)); }
+  #app:has(> .hub-navigation) { touch-action:pan-y pinch-zoom; }
+  .hub-navigation { position:fixed; inset:auto 0 0; z-index:9; margin:0;
+    padding:5px max(12px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+    border-top:1px solid var(--fine); background:var(--paper); }
+  .hub-navigation-pages { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-width:450px; margin:auto; }
+  .hub-navigation button { flex-direction:column; gap:3px; padding:3px 5px; min-height:54px;
+    font-size:.82rem; line-height:1.2; text-align:center; color:var(--fade); }
+  .hub-navigation button[aria-current=page] { color:var(--red); border-color:transparent; }
+  .hub-navigation button[aria-current=page] svg { stroke-width:1.8; }
+}
 .daily-page { padding:12px 0 20px; }
 .daily-heading { border-bottom:4px double var(--ink); margin:0 0 14px; padding-bottom:12px; }
 .daily-heading h1 { font-size:clamp(34px,6vw,54px); }
