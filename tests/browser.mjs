@@ -334,7 +334,7 @@ async function checkDailyPage(){
       await phases.waitFor();
       await phases.locator('[data-campaign-close]').click();
       await navigation.locator('[data-action="view-paper"]').click();
-      await page.locator('[data-paper-game="27"]').selectOption('');
+      await page.locator('[data-action="paper-remove-27:7"]').click();
       await page.locator('[data-action="preview-paper"]').click();
       const paper=page.locator('.paper-preview-dialog');
       assert.equal(await paper.locator('article').count(),2);

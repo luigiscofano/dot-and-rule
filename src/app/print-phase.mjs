@@ -122,11 +122,19 @@ export function printablePhase(key,level,language) {
   return printableSheets(key,level,language)?.join('')??null;
 }
 
-export function printableBooklet(entries,language,onlyPuzzle=false){
+function groupSheets(sheets,layout){
+  return Array.from({length:Math.ceil(sheets.length/layout)},(_,index)=>
+    '<div class="paper-print-page" data-per-page="'+layout+'">'+
+    sheets.slice(index*layout,(index+1)*layout).join('')+'</div>').join('');
+}
+
+export function printableBooklet(entries,language,onlyPuzzle=false,layout=1){
   const sheets=entries.map(({key,level})=>printableSheets(key,level,language,onlyPuzzle));
   if(!sheets.length||sheets.some(sheet=>!sheet))return null;
-  // Reúna todas as folhas de jogo antes de abrir a seção de gabaritos.
-  return sheets.map(([puzzle])=>puzzle).concat(onlyPuzzle?[]:sheets.map(([,answer])=>answer)).join('');
+  // Cada seção começa em uma folha própria, mesmo se a última grade tiver espaço sobrando.
+  const perPage=[2,4].includes(layout)?layout:1;
+  return groupSheets(sheets.map(([puzzle])=>puzzle),perPage)+
+    (onlyPuzzle?'':groupSheets(sheets.map(([,answer])=>answer),perPage));
 }
 
 const printCSS = [
@@ -142,6 +150,14 @@ const printCSS = [
   '.paper-print-kicker { font:700 10pt Arial,sans-serif; letter-spacing:.06em; text-transform:uppercase }',
   '.paper-print-rules { max-width:160mm; margin:0 0 6mm }',
   '.paper-print-sheet svg { display:block; width:135mm; max-width:100%; margin:0 0 6mm }',
+  '.paper-print-page { break-inside:avoid }',
+  '.paper-print-page + .paper-print-page { break-before:page }',
+  '.paper-print-page[data-per-page="2"], .paper-print-page[data-per-page="4"] { display:grid; gap:5mm }',
+  '.paper-print-page[data-per-page="4"] { grid-template-columns:repeat(2,minmax(0,1fr)) }',
+  '.paper-print-page:not([data-per-page="1"]) .paper-print-sheet { break-before:auto; page-break-before:auto; border:1px solid #999; padding:3mm }',
+  '.paper-print-page:not([data-per-page="1"]) h1 { font-size:15pt; margin:1mm 0 }',
+  '.paper-print-page:not([data-per-page="1"]) p { font-size:9pt; line-height:1.25; margin:0 0 2mm }',
+  '.paper-print-page:not([data-per-page="1"]) svg { width:min(70mm,100%); margin:0 auto 2mm }',
   '.paper-print-credit { font-size:9pt }',
   '}',
 ].join('\n');

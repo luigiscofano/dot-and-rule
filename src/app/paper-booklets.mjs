@@ -1,0 +1,53 @@
+import {canPrintPhase} from './print-phase.mjs';
+
+export const paperIds=Object.freeze(['25','28','27']);
+const storageKey='dot-and-rule:paper-booklets:v1';
+const defaultPhases=['25:1','28:4','27:7'];
+export const paperName=name=>typeof name==='string'?name.trim().slice(0,72):'';
+const saneLayout=value=>[2,4].includes(Number(value))?Number(value):1;
+
+export function readBooklets(storage){
+  try {
+    const saved=JSON.parse(storage.getItem(storageKey));
+    const seen=new Set();
+    const books=(Array.isArray(saved?.books)?saved.books:[]).flatMap(book=>{
+      if(!Number.isSafeInteger(book?.id)||book.id<1||seen.has(book.id))return [];
+      seen.add(book.id);
+      return [{
+        id:book.id,name:paperName(book.name),layout:saneLayout(book.layout),
+        filter:paperIds.includes(book.filter)?book.filter:'',
+        keys:[...new Set(Array.isArray(book.keys)?book.keys.filter(canPrintPhase):[])],
+      }];
+    });
+    if(books.length)return {active:seen.has(saved.active)?saved.active:books[0].id,books};
+  } catch {
+    // Um armazenamento indisponível ou inválido não impede a impressão.
+  }
+  return {active:1,books:[{id:1,name:'',layout:1,filter:'',keys:[...defaultPhases]}]};
+}
+
+export function writeBooklets(storage,state){
+  try {storage.setItem(storageKey,JSON.stringify(state));return true;}
+  catch {return false;}
+}
+
+export const activeBook=state=>state.books.find(book=>book.id===state.active);
+
+export function createBooklet(state){
+  const id=state.books.reduce((last,book)=>Math.max(last,book.id),0)+1;
+  const book={id,name:'',layout:1,filter:'',keys:[]};
+  state.books.push(book);
+  state.active=id;
+  return book;
+}
+
+export function addPaperPhase(book,key){
+  if(!canPrintPhase(key)||book.keys.includes(key))return false;
+  book.keys.push(key);
+  return true;
+}
+
+// O filtro só muda as folhas exportadas; fases dos outros jogos continuam salvas.
+export function includedPhases(book){
+  return book.filter?book.keys.filter(key=>key.split(':')[0]===book.filter):[...book.keys];
+}

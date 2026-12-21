@@ -101,4 +101,4 @@ por gestos, sem animação.
 
 ### Páginas Progresso e No Papel
 
-`hub-extras.mjs` lê conclusões da campanha, sem contar desafios diários ou fases aleatórias; registros antigos não são tratados como vitórias sem ajuda. O caderno entrega uma folha por fase, com todos os gabaritos ao final via `print-phase.mjs`.
+`hub-extras.mjs` lê conclusões da campanha, sem contar desafios diários ou fases aleatórias; registros antigos não são tratados como vitórias sem ajuda. A página No Papel salva cadernos por dispositivo em `paper-booklets.mjs`. A prévia e a impressão usam o mesmo agrupamento (1, 2 ou 4 tabuleiros por página A4), com filtro por jogo sem alterar o conteúdo salvo e gabaritos em folhas separadas via `print-phase.mjs`.

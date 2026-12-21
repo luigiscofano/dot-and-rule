@@ -1,6 +1,6 @@
 **[Play on mobile](https://luigiscofano.github.io/dot-and-rule/)** · **[Play on desktop](https://luigiscofano.github.io/dot-and-rule/)**
 
-**Progress** shows campaign completions by game, distinguishing assisted, unassisted and older completions. **On Paper** combines selected Slantwise, Tandem and Sight Line levels into an A4 booklet with answers at the end.
+**Progress** shows campaign completions by game, distinguishing assisted, unassisted and older completions. **On Paper** lets you save several named booklets on this device, add levels from Slantwise, Tandem and Sight Line, and print one, two or four puzzles per A4 page, with answers at the end. Filter the preview and PDF to one game without changing the saved booklet.
 
 If an older menu is still showing, [open the current build](https://luigiscofano.github.io/dot-and-rule/jogar/) in the same browser. Do not clear site data: it stores your progress.
 

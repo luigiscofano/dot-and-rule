@@ -21,3 +21,39 @@ test('caderno real coloca desafios antes dos gabaritos e não mostra soluções 
   assert.ok(complete.indexOf('Uma solução válida')>complete.lastIndexOf('Folha de jogo'));
   assert.doesNotMatch(preview,/Uma solução válida/);
 });
+
+test('cada caderno mantém suas fases, filtro e diagramação ao recarregar',async()=>{
+  const {activeBook,addPaperPhase,createBooklet,includedPhases,readBooklets,writeBooklets}=await import('../src/app/paper-booklets.mjs');
+  let raw=null;
+  const storage={getItem:()=>raw,setItem:(_,value)=>{raw=value;}};
+  const state=readBooklets(storage);
+  const other=createBooklet(state);
+  other.name='Férias';
+  other.layout=4;
+  assert.equal(addPaperPhase(other,'25:1'),true);
+  assert.equal(addPaperPhase(other,'25:2'),true);
+  assert.equal(addPaperPhase(other,'28:3'),true);
+  assert.equal(addPaperPhase(other,'25:2'),false);
+  assert.equal(addPaperPhase(other,'06:1'),false);
+  other.filter='25';
+  assert.deepEqual(includedPhases(other),['25:1','25:2']);
+  assert.equal(writeBooklets(storage,state),true);
+  const reloaded=readBooklets(storage);
+  assert.deepEqual(activeBook(reloaded),other);
+  assert.equal(reloaded.books[0].keys.length,3);
+  const badStorage={getItem:()=>'{',setItem(){throw Error();}};
+  assert.equal(readBooklets(badStorage).books.length,1);
+  assert.equal(writeBooklets(badStorage,state),false);
+});
+
+test('separação de gabaritos funciona com páginas parcialmente preenchidas',()=>{
+  const entries=['25:1','25:2','25:3','28:4','27:7'].map(key=>({key,level:getLevel(key)}));
+  for(const perPage of [1,2,4]){
+    const full=printableBooklet(entries,1,false,perPage);
+    const pages=full.split('<div class="paper-print-page"').slice(1);
+    assert.equal(pages.length,2*Math.ceil(5/perPage));
+    assert.ok(pages.every(page=>(page.match(/<article/g)??[]).length<=perPage));
+    assert.ok(pages.slice(0,pages.length/2).every(page=>!page.includes('Uma solução válida')));
+    assert.ok(pages.slice(pages.length/2).every(page=>!page.includes('Folha de jogo')));
+  }
+});
