@@ -4,12 +4,59 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "47 11 * * 1"
 
 permissions:
   contents: read
 
+concurrency:
+  group: pages-build-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
+  refill-daily:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validar e abastecer o calendário
+        run: |
+          ref=refs/heads/daily-ledger
+          old=
+          source=data/daily-bootstrap.json
+          if git ls-remote --exit-code origin "$ref" > "${RUNNER_TEMP}/daily-ref"; then
+            git fetch --no-tags origin "$ref"
+            old=$(git rev-parse FETCH_HEAD)
+            git show "$old:daily.json" > "${RUNNER_TEMP}/previous-daily.json"
+            source="${RUNNER_TEMP}/previous-daily.json"
+          else
+            status=$?
+            test "$status" = 2 || exit "$status"
+          fi
+          node tools/daily-ledger.mjs refill "$source" "${RUNNER_TEMP}/next-daily.json"
+          cmp -s "$source" "${RUNNER_TEMP}/next-daily.json" && test -n "$old" && exit 0
+          # Grava só o acervo, em uma branch própria e sempre por avanço normal.
+          blob=$(git hash-object -w "${RUNNER_TEMP}/next-daily.json")
+          tree=$(printf '100644 blob %s	daily.json\n' "$blob" | git mktree)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if test -n "$old"; then
+            commit=$(git commit-tree "$tree" -p "$old" -m "Preserva e amplia o calendário diário")
+          else
+            commit=$(git commit-tree "$tree" -m "Inicia o acervo de desafios diários")
+          fi
+          git push origin "$commit:$ref"
+
   package:
+    needs: refill-daily
+    if: always() && (needs.refill-daily.result == 'success' || needs.refill-daily.result == 'skipped')
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -19,7 +66,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node tools/daily-ledger.mjs export data/daily-bootstrap.json "${RUNNER_TEMP}/daily-stock.mjs" && cmp src/app/daily-stock.mjs "${RUNNER_TEMP}/daily-stock.mjs"
       - run: node tools/build-offline.mjs --check
+      - if: github.event_name != 'pull_request'
+        name: Incluir os tabuleiros do acervo publicado
+        run: |
+          if git ls-remote --exit-code origin refs/heads/daily-ledger > /dev/null; then
+            git fetch --no-tags origin refs/heads/daily-ledger
+            git show FETCH_HEAD:daily.json > "${RUNNER_TEMP}/daily.json"
+            node tools/daily-ledger.mjs export "${RUNNER_TEMP}/daily.json"
+            node tools/build-offline.mjs
+          else
+            status=$?
+            test "$status" = 2 || exit "$status"
+          fi
       - name: Empacotar somente a versão jogável
         run: |
           # O mesmo manifesto da edição offline define os arquivos servidos.
@@ -47,7 +107,8 @@ jobs:
           path: ${{ runner.temp }}/pages/dot-and-rule
 
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    # A reposição é ignorada em merges, mas o pacote bem-sucedido deve ir ao ar.
+    if: always() && needs.package.result == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: package
     runs-on: ubuntu-24.04
     permissions:

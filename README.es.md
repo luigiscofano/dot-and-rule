@@ -2,8 +2,9 @@
 
 Si aún aparece el menú antiguo, [abre la edición actual](https://luigiscofano.github.io/dot-and-rule/jogar/) en el mismo navegador. No borres los datos del sitio: allí se guarda tu progreso.
 
-El **Reto del día** ofrece un tablero distinto por juego, todos los días. Selecciona un juego en el menú para abrir el reto de hoy. Usa el calendario junto a la tarjeta para elegir otra fecha y el icono de escalones para abrir **Niveles 1–10**. También puedes elegir un nivel dentro del juego. La dificultad se elige entre Fácil, Medio, Difícil y Muy difícil, y el tablero es el mismo para todos hasta medianoche UTC. El progreso se guarda por separado y las partidas pendientes siguen guardadas en sus juegos.
+El **Reto del día** ofrece un tablero distinto por juego, todos los días. Selecciona un juego en el menú para abrir el reto de hoy. Usa el calendario junto a la tarjeta para elegir otra fecha y el icono de escalones para abrir **Niveles 1–10**. También puedes elegir un nivel dentro del juego. El progreso se guarda por separado y las partidas pendientes siguen guardadas en sus juegos.
 
+Desde el 22 de diciembre de 2026, los tableros diarios se generan desde cero y se comparan con los diez niveles de la campaña y el archivo diario del mismo juego. El tablero es igual para todos y cambia a medianoche de São Paulo (America/Sao_Paulo). La dificultad varía entre Fácil, Medio, Difícil, Muy difícil y Extremadamente difícil.
 Juega en el navegador sin iniciar sesión. En iPhone, abre Safari; para instalar, pulsa Compartir → Añadir a pantalla de inicio.
 
 En el ordenador, el tablero queda a la izquierda de Deshacer, Pista y Reglas rápidas ilustradas. En el móvil, estos controles y Cómo jugar quedan debajo del tablero. Abre el selector para cambiar de nivel y ⋯ para generar un nivel aleatorio, o cambiar el modo asistido. La flecha circular junto a Deshacer y Pista reinicia la partida actual.

@@ -2,8 +2,9 @@
 
 If an older menu is still showing, [open the current build](https://luigiscofano.github.io/dot-and-rule/jogar/) in the same browser. Do not clear site data: it stores your progress.
 
-**Daily Puzzle** offers a separate board for every game, every day. Select a game in the menu to open today’s board. Use the calendar beside its card for earlier dates, and the steps icon next to the calendar for **Levels 1–10**. The campaign picker is also available inside the game. The difficulty is drawn from Easy, Medium, Hard and Very Hard, and the board is the same for everyone until midnight UTC. Daily progress is saved separately from the campaign; unfinished boards remain saved in their games.
+**Daily Puzzle** offers a separate board for every game, every day. Select a game in the menu to open today’s board. Use the calendar beside its card for earlier dates, and the steps icon next to the calendar for **Levels 1–10**. The campaign picker is also available inside the game. Daily progress is saved separately from the campaign; unfinished boards remain saved in their games.
 
+From 22 December 2026, daily boards are generated independently of the campaign and checked against the ten campaign levels and the daily archive for the same game. The board is shared by all players and changes at midnight in São Paulo (America/Sao_Paulo). Difficulty rotates among Easy, Medium, Hard, Very hard and Extremely hard.
 Play in your browser. No sign-in required. On iPhone, open in Safari; to install, tap Share → Add to Home Screen.
 
 On desktop, the board sits to the left of Undo, Hint and illustrated Quick rules. On mobile, these controls and How to play sit below the board. Use the phase button to change levels and the ⋯ menu for random puzzles and assisted play. The circular arrow next to Undo and Hint restarts the current puzzle.

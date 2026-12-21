@@ -3,7 +3,7 @@ import {revealPlayControl,selectPlayLanguage,togglePlayTheme} from './play-contr
 import {campaignRevision,chooseCell,gameFor,games,getLevel,newSession} from '../src/app/session.mjs';
 import {checkVictoryStamp} from './victory-browser.mjs';
 import {checkQuickRulesFit} from './quick-rules-browser.mjs';
-import {dailyPuzzle} from '../src/app/daily-menu.mjs';
+import {dailyPuzzle,dailyPuzzleForStamp} from '../src/app/daily-menu.mjs';
 import {completeBoard} from '../src/logic/completion.mjs';
 import { chromium, firefox, webkit } from 'playwright';
 
@@ -270,7 +270,7 @@ async function checkDailyPage(){
     const page=await context.newPage();
     try{
       await page.clock.setFixedTime(now);
-      const completed={[today.key]:'unassisted','28:daily-v2:2027-01-03':true,'28:daily-v2:2027-01-02':'assisted',
+      const completed={[today.key]:'unassisted',[dailyPuzzleForStamp('2027-01-03','28').key]:true,[dailyPuzzleForStamp('2027-01-02','28').key]:'assisted',
         [dailyPuzzle(now,'06').key]:'unassisted'};
       const sessions=Object.fromEntries(Object.keys(completed).map(key=>[key,{
         ...newSession(getLevel(key)),campaignRevision:campaignRevision(key),
@@ -361,11 +361,11 @@ async function checkDailyPage(){
       assert.equal(await calendar.locator('[data-day="2027-01-05"]').count(),0);
       assert.equal(await calendar.locator('[data-month-step="1"]').isDisabled(),true);
 
-      // Mantém o calendário aberto enquanto o relógio UTC passa para o dia seguinte.
+      // Mantém o calendário aberto enquanto o relógio de Brasília passa para o dia seguinte.
       const lastDay=calendar.locator('[data-day="2027-01-04"]');
       const nextDay=calendar.locator('[data-day="2027-01-05"]');
       await lastDay.focus();
-      await page.clock.setFixedTime(new Date('2027-01-05T00:00:01Z'));
+      await page.clock.setFixedTime(new Date('2027-01-05T03:00:01Z'));
       await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
       assert.equal(await lastDay.locator('[data-marker]').getAttribute('data-marker'),'solved');
       assert.equal(await lastDay.getAttribute('aria-current'),null);
@@ -457,6 +457,9 @@ async function checkDailyMenu(){
         assert.deepEqual((await saved()).sessions[round.key].board,board);
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
         await activate('levels');
+        const [phase,more]=await Promise.all([control('levels').boundingBox(),control('options').boundingBox()]);
+        assert.equal((await control('levels').textContent()).trim(),'Levels');
+        assert.ok(phase.y-(more.y+more.height)>=9,'Fases precisa de respiro abaixo de ⋯');
         assert.equal(await page.locator('#campaign-choices button').count(),10);
         await activate('l2');
         assert.equal((await saved()).active,gameId+':2');
