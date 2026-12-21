@@ -349,6 +349,11 @@ async function checkDailyPage(){
         });
         assert.deepEqual(focus,['solid',ink.light]);
       }
+      const subtitle=page.locator('.catalog-mast-subtitle');
+      assert.equal(await subtitle.textContent(),'Pencil Puzzles');
+      const [subtitleBox,brandBox]=await Promise.all([subtitle.boundingBox(),page.locator('.menu-mast .brand').boundingBox()]);
+      assert.ok(subtitleBox.y>=brandBox.y+brandBox.height);
+      assert.ok(subtitleBox.height<brandBox.height);
       assert.equal(await page.locator('.catalog-guide-card').count(),games.length);
       assert.equal(await page.locator('.catalog-daily-mark').count(),2);
       assert.match(await page.locator('[data-action="daily-calendar-28"]').getAttribute('aria-label'),/3 days in a row/);

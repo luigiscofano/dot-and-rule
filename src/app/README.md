@@ -102,3 +102,5 @@ por gestos, sem animação.
 ### Páginas Progresso e No Papel
 
 `hub-extras.mjs` lê conclusões da campanha, sem contar desafios diários ou fases aleatórias; registros antigos não são tratados como vitórias sem ajuda. O caderno entrega uma folha por fase, com todos os gabaritos ao final via `print-phase.mjs`.
+
+O subtítulo tipográfico `Pencil Puzzles` aparece apenas no catálogo, separado da marca e da abertura animada.

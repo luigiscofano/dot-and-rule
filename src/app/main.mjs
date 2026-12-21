@@ -379,7 +379,8 @@ function render() {
   const language=languages.indexOf(save.lang);
   const picker = `<label class="picker"><span aria-hidden="true">${['EN','PT','ES','FR'][language]} ﹀</span><select aria-label="${t('language')}" id="language">${languageOptions(save.lang)}</select></label>`;
   const settings=`<div class="utilities">${picker}${action('theme',themeIcon('sun')+themeIcon('moon'),{label:t('theme'),className:'theme-toggle'})}</div>`;
-  const mast=menu||wideGame.matches?`<header${menu?' class="menu-mast"':''}>${wordmark()}${settings}</header>`:'';
+  const mastBrand=menu&&hub==='menu'?'<div class="catalog-mast-brand">'+wordmark()+'<span class="catalog-mast-subtitle" lang="en">Pencil Puzzles</span></div>':wordmark();
+  const mast=menu||wideGame.matches?`<header${menu?' class="menu-mast"':''}>${mastBrand}${settings}</header>`:'';
 
 
   if(menu){
