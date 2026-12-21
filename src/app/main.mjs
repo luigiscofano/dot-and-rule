@@ -1,3 +1,4 @@
+import {hubExtraCopy,paperIds,paperPage,progressPage} from './hub-extras.mjs';
 import {boardHint} from '../logic/board-hints.mjs';
 import {describeBoardHint} from './board-hint-copy.mjs';
 import { installation } from './install.mjs';
@@ -17,7 +18,7 @@ import {makeTutorialFrames} from './tutorial-frames.mjs';
 import {openTutorial} from './tutorial-dialog.mjs';
 import {settingsPage} from './menu-settings.mjs';
 import {quickRules} from './quick-rules.mjs';
-import {canPrintPhase,printPhase,printPhaseLabel} from './print-phase.mjs';
+import {canPrintPhase,printPhase,printPhaseLabel,printableBooklet,printSheets} from './print-phase.mjs';
 import {revealHintMark,revealHintNotice} from './hint-viewport.mjs';
 import {boardKeydown,focusAfterAction} from './keyboard.mjs';
 import {catalogNumbers,entranceCopy,gameFromHash,gameMenu,showOpening,themeIcon,wordmark} from './entrance.mjs';
@@ -32,7 +33,7 @@ enableButtonMotion();
 const storage = { getItem: k => window.localStorage.getItem(k), setItem: (k,v) => window.localStorage.setItem(k,v) };
 const save = readSave(storage);
 const root = document.querySelector('#app');
-const t = k => (copy[k]??tutorialCopy[k]??assistCopy[k])?.[languages.indexOf(save.lang)] ?? entranceCopy(k,languages.indexOf(save.lang)) ?? '';
+const t = k => (copy[k]??tutorialCopy[k]??assistCopy[k])?.[languages.indexOf(save.lang)] ?? entranceCopy(k,languages.indexOf(save.lang)) ?? hubExtraCopy(k,languages.indexOf(save.lang)) ?? '';
 const panel=document.querySelector('#app-update-panel');
 const liveStatus=document.querySelector('#game-announcement');
 const appInstall=installation(renderAppUpdate);
@@ -104,7 +105,7 @@ const go = k => {
   menu=false;
 };
 function switchHub(next,swipe=false){
-  if(!menu||hub===next||!hubPages.includes(next)||dailyCalendar?.dialog.open||campaignDialog?.open)return false;
+  if(!menu||hub===next||!hubPages.includes(next)||dailyCalendar?.dialog.open||campaignDialog?.open||paperDialog?.open)return false;
   const previous=hub;
   const outgoing=swipe?null:motion.capture();
   history.pushState(null,'',hubHashes[next]||location.pathname+location.search);
@@ -117,6 +118,7 @@ function switchHub(next,swipe=false){
 function routeFromLocation(){
   if(dailyCalendar?.dialog.open) dailyCalendar.dialog.close();
   campaignDialog?.close();
+  paperDialog?.close();
   hub=hubPages.find(page=>hubHashes[page]===location.hash)||'menu';
   const [base,stamp,...rest]=location.hash.split('/');
   const selected=rest.length===0?gameFor(gameFromHash(base))?.id:null;
@@ -333,10 +335,41 @@ function openCampaign(game,openerAction){
   dialog.addEventListener('close',()=>{
     dialog.remove();
     if(campaignDialog===dialog)campaignDialog=null;
-    if(menu&&hub==='menu')root.querySelector(`[data-action="${openerAction}"]`)?.focus({preventScroll:true});
+    if(menu)root.querySelector(`[data-action="${openerAction}"]`)?.focus({preventScroll:true});
   },{once:true});
   dialog.showModal();
   dialog.querySelector('h2').focus();
+}
+// Os IDs dos tabuleiros seguem a campanha; editar o caderno não altera partidas.
+const hubLevelsFor=id=>Array.from({length:10},(_,i)=>({number:i+1}));
+const paperPicked={'25':1,'28':4,'27':7};
+let paperDialog;
+let progressTier='all';
+function previewPaper(){
+  const lang=languages.indexOf(save.lang);
+  const status=root.querySelector('#paper-status');
+  const entries=paperIds.filter(id=>paperPicked[id]).map(id=>{
+    const key=campaignKey(id,paperPicked[id]);
+    return {key,level:getLevel(key)};
+  });
+  const sheets=printableBooklet(entries,lang,true);
+  if(!sheets){status.textContent=t('paper-error');return;}
+  const dialog=document.createElement('dialog');
+  paperDialog=dialog;
+  dialog.className='paper-preview-dialog';
+  dialog.setAttribute('aria-labelledby','paper-dialog-title');
+  dialog.innerHTML=`<form method="dialog"><h2 id="paper-dialog-title">${t('paper-booklet')}</h2><button aria-label="${t('close')}">×</button></form>
+    <button type="button" data-print-booklet class="primary">${t('paper-print')}</button>
+    <p data-paper-print-status role="status"></p>${sheets}`;
+  document.body.append(dialog);
+  dialog.querySelector('[data-print-booklet]').addEventListener('click',()=>{
+    if(!printSheets(printableBooklet(entries,lang)))dialog.querySelector('[data-paper-print-status]').textContent=t('paper-error');
+  });
+  dialog.addEventListener('close',()=>{
+    dialog.remove();paperDialog=null;
+    root.querySelector('[data-action="preview-paper"]')?.focus({preventScroll:true});
+  },{once:true});
+  dialog.showModal();
 }
 function render() {
   document.documentElement.lang = save.lang;
@@ -356,6 +389,8 @@ function render() {
     const date=new Date();
     catalogDate=hub==='menu'?dailyStamp(date):null;
     const view=hub==='settings'?settingsPage({t,options:languageOptions(save.lang),compact:save.compact,dark:isDark(),action})
+      :hub==='progress'?progressPage({t,action,games,levelsFor:hubLevelsFor,completed:save.completed,tier:progressTier})
+      :hub==='paper'?paperPage({t,action,gameFor,levelsFor:hubLevelsFor,picked:paperPicked})
       :gameMenu({groups,games,numbers,t,action,compact:save.compact,language,lang:save.lang,
         dailyStatus:id=>dailyStreak(save.completed,dailyPuzzle(date,id)),
         completed:id=>Array.from({length:10},(_,i)=>save.completed[campaignKey(id,i+1)]).filter(Boolean).length});
@@ -469,7 +504,8 @@ root.addEventListener('click',event=>{
     return;
   }
   if(menu&&a.startsWith('view-')){switchHub(a.slice(5));return;}
-  if(menu&&hub==='menu'&&/^catalog-levels-\d{2}$/.test(a)){
+  if(menu&&hub==='paper'&&a==='preview-paper'){previewPaper();return;}
+  if(menu&&(hub==='menu'||hub==='progress')&&/^catalog-levels-\d{2}$/.test(a)){
     const game=gameFor(a.slice(-2));
     if(game)openCampaign(game,a);
     return;
@@ -594,6 +630,14 @@ root.addEventListener('focusin',event=>{
   if(rejectedCycle&&/^c\d+$/.test(action??'')&&Number(action.slice(1))!==rejectedCycle.cell) rejectedCycle=null;
 });
 root.addEventListener('change',e=>{
+  if(menu&&hub==='progress'&&e.target.id==='progress-tier'){
+    progressTier=e.target.value;render();root.querySelector('#progress-tier')?.focus({preventScroll:true});return;
+  }
+  if(menu&&hub==='paper'&&e.target.dataset.paperGame){
+    const id=e.target.dataset.paperGame;
+    paperPicked[id]=Number(e.target.value);render();
+    root.querySelector(`[data-paper-game="${id}"]`)?.focus({preventScroll:true});return;
+  }
   if(menu&&hub==='settings'&&e.target.id==='menu-language') changeMenuPreference('lang',e.target.value,'#menu-language');
   if(menu&&hub==='settings'&&e.target.id==='menu-compact') changeMenuPreference('compact',e.target.checked,'#menu-compact');
   if (e.target.id==='language' && languages.includes(e.target.value)) {

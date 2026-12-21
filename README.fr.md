@@ -1,5 +1,7 @@
 **[Jouer sur mobile](https://luigiscofano.github.io/dot-and-rule/)** · **[Jouer sur ordinateur](https://luigiscofano.github.io/dot-and-rule/)**
 
+**Progression** affiche les niveaux de campagne terminés par jeu, avec aide, sans aide ou sans précision pour les anciens résultats. **Sur papier** réunit des niveaux de Slantwise, Tandem et Sight Line dans un carnet A4 avec les solutions à la fin.
+
 Si l’ancien menu s’affiche encore, [ouvrez l’édition actuelle](https://luigiscofano.github.io/dot-and-rule/jogar/) dans le même navigateur. Ne supprimez pas les données du site : elles contiennent votre progression.
 
 Le **Défi du jour** propose une grille distincte par jeu, chaque jour. Sélectionnez un jeu dans le menu pour ouvrir le défi du jour. Utilisez le calendrier à côté de la carte pour choisir une autre date, et l’icône en escalier pour ouvrir **Niveaux 1–10**. Les niveaux sont également accessibles dans le jeu. La progression est séparée de la campagne et les parties en cours restent enregistrées dans leur jeu.
