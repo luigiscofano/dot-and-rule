@@ -138,6 +138,50 @@ async function checkButtonMotion(){
 }
 
 
+async function checkHubAndVictoryMotion(){
+  for(const reducedMotion of ['no-preference','reduce']){
+    const context=await browser.newContext({viewport:{width:390,height:844},
+      hasTouch:true,isMobile:browserName!=='firefox',reducedMotion,serviceWorkers:'block'});
+    const page=await context.newPage();
+    try{
+      await page.addInitScript(()=>{
+        const animate=Element.prototype.animate;
+        window.hubMotions=[];
+        Element.prototype.animate=function(frames,options){
+          if(this.matches('main.home-menu,main#daily-page')){
+            window.hubMotions.push({direction:frames[0].transform,duration:options.duration});
+          }
+          return animate.call(this,frames,options);
+        };
+      });
+      const control=name=>page.locator(`[data-action="${name}"]`).first();
+      await page.goto(appUrl);
+      await control('view-dailies').tap();
+      await page.locator('#daily-page').waitFor();
+      await control('view-menu').tap();
+      await page.locator('.home-menu').waitFor();
+      const mobile=await page.evaluate(()=>matchMedia('(max-width: 919px) and (pointer: coarse)').matches);
+      const offset=mobile?20:10;
+      const duration=mobile?250:160;
+      const motions=await page.evaluate(()=>window.hubMotions);
+      assert.deepEqual(motions,reducedMotion==='reduce'?[]:[
+        {direction:`translateX(${offset}px)`,duration},
+        {direction:`translateX(-${offset}px)`,duration},
+      ]);
+      await control('g17').tap();
+      for(const action of ['c0','c4','c8']) await control(action).tap();
+      const fresh=page.locator('.victory-fresh');
+      await fresh.waitFor();
+      assert.equal(await fresh.locator('.victory-ring').evaluate(el=>getComputedStyle(el).animationName),
+        reducedMotion==='reduce'?'none':'victory-ink');
+      assert.equal(await control('advance').isEnabled(),true);
+      await page.reload();
+      await page.locator('.victory').waitFor();
+      assert.equal(await fresh.count(),0);
+    }finally{await context.close();}
+  }
+}
+
 async function checkDailyPage(){
   const now=new Date('2027-01-04T12:00:00Z');
   const today=dailyPuzzle(now,'28');
@@ -686,6 +730,7 @@ try {
   await checkMenuPresentation();
   await checkDailyMenu();
   await checkDailyPage();
+  await checkHubAndVictoryMotion();
   await checkButtonMotion();
   await checkProjectCredits();
   await checkHintCooldown();
