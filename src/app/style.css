@@ -740,9 +740,9 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
   .hub-navigation button[aria-current=page] svg { stroke-width:1.8; }
 }
 
-/* As páginas de apoio mantêm a mesma largura editorial do catálogo. */
-.hub-extra { max-width:940px; margin:0 auto 20px; }
-.hub-extra h1 { font:700 clamp(29px,5vw,40px)/1.1 var(--serif); margin:0 0 6px; }
+/* Separa a assinatura do site dos títulos sem empurrar o catálogo para baixo. */
+.hub-extra { max-width:940px; margin:0 auto 20px; padding-block-start:clamp(18px,3vw,26px); }
+.hub-extra h1 { font:700 clamp(29px,5vw,40px)/1.1 var(--serif); margin:0 0 10px; }
 .hub-extra h1:focus { outline:none; }
 .extra-intro { color:var(--fade); margin:0 0 16px; }
 .extra-summary,.extra-progress-card,.extra-paper-row {

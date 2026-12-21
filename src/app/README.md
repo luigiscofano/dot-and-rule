@@ -102,3 +102,5 @@ por gestos, sem animação.
 ### Páginas Progresso e No Papel
 
 `hub-extras.mjs` lê conclusões da campanha, sem contar desafios diários ou fases aleatórias; registros antigos não são tratados como vitórias sem ajuda. O caderno entrega uma folha por fase, com todos os gabaritos ao final via `print-phase.mjs`.
+
+Os títulos de Progresso e No Papel têm respiro próprio abaixo da marca, sem alterar o topo compacto do catálogo.

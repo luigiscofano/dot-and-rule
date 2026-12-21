@@ -326,14 +326,26 @@ async function checkDailyPage(){
       const heading=page.locator('#settings-page h1');
       assert.equal(await heading.evaluate(el=>el===document.activeElement),true);
       assert.equal(await heading.evaluate(el=>getComputedStyle(el).outlineStyle),'none');
+      const checkHubTitleSpacing=async()=>{
+        const [mast,title,intro]=await Promise.all([
+          page.locator('.menu-mast').boundingBox(),
+          page.locator('.hub-extra > h1').boundingBox(),
+          page.locator('.hub-extra > .extra-intro').boundingBox(),
+        ]);
+        assert.ok(title.y-(mast.y+mast.height)>=17,'O título não fica colado à marca');
+        assert.ok(intro.y-(title.y+title.height)>=9,'O subtítulo tem respiro abaixo do título');
+      };
       await navigation.locator('[data-action="view-progress"]').click();
       const progress=page.locator('.extra-progress-grid');
       await progress.waitFor();
+      await checkHubTitleSpacing();
       await progress.locator('[data-action="catalog-levels-28"]').click();
       const phases=page.locator('.catalog-campaign-dialog');
       await phases.waitFor();
       await phases.locator('[data-campaign-close]').click();
       await navigation.locator('[data-action="view-paper"]').click();
+      await page.locator('.extra-paper-list').waitFor();
+      await checkHubTitleSpacing();
       await page.locator('[data-paper-game="27"]').selectOption('');
       await page.locator('[data-action="preview-paper"]').click();
       const paper=page.locator('.paper-preview-dialog');
