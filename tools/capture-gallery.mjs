@@ -34,7 +34,7 @@ const screens=[
   ['random','Tabuleiro gerado em dificuldade média'],
   ['theme','Alternância para o tema escuro'],
   ['hint','Dica de raciocínio durante a partida'],
-  ['tutorial','Segunda etapa do tutorial de Inflow'],
+  ['tutorial','Regras ilustradas de Inflow'],
 ];
 const moment={
   '01':'Marca posicionada para testar a simetria do padrão.',
@@ -167,9 +167,9 @@ try{
     await record(page,'interface','05-hint-'+device,{screen:'hint',theme:'dark'});
     await press('tutorial');
     const tutorial=page.getByRole('dialog',{name:/Inflow/});
-    const step=tutorial.getByRole('button',{name:'Next step'});
-    await step.click();
-    assert.match(await tutorial.locator('.tutorial-count').textContent(),/^2 \/ \d+/);
+    // O guia atual mostra o antes e o depois juntos, sem etapas navegáveis.
+    await tutorial.waitFor();
+    assert.equal(await tutorial.locator('.tutorial-comparison figure').count(),2);
     await record(page,'interface','06-tutorial-'+device,{screen:'tutorial',theme:'dark'});
     await page.keyboard.press('Escape');
     await tutorial.waitFor({state:'detached'});
