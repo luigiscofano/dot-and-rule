@@ -52,7 +52,7 @@ const numbers = catalogNumbers(groups,games);
 let menu = true, randomOpen = false, randomDifficulty = difficulties[0], message = null;
 const wideGame=matchMedia('(min-width: 920px)');
 let hub='menu', fromDailyHub=false;
-const motion=hubMotion(root,()=>menu&&!dailyCalendar?.dialog.open?hub:null,next=>switchHub(next));
+const motion=hubMotion(root,()=>menu&&!dailyCalendar?.dialog.open?hub:null,switchHub);
 let loadedKey, level, generation, rejectedCycle, victoryFrame, openPanel, restartDialog, dailyHubDate, dailyCalendar;
 function clearPendingMove(){rejectedCycle=null;}
 const id = () => save.active.split(':')[0];
@@ -102,14 +102,15 @@ const go = k => {
   fromDailyHub=menu?hub==='dailies':fromDailyHub;
   menu=false;
 };
-function switchHub(next){
+function switchHub(next,swipe=false){
   if(!menu||hub===next||!hubPages.includes(next)||dailyCalendar?.dialog.open)return false;
   const previous=hub;
-  const outgoing=motion.capture();
+  const outgoing=swipe?null:motion.capture();
   history.pushState(null,'',hubHashes[next]||location.pathname+location.search);
   routeFromLocation();
   renderScreen(true);
-  motion.play(outgoing,previous,hub);
+  if(swipe)motion.playSwipe(previous,hub);
+  else motion.play(outgoing,previous,hub);
   return true;
 }
 function routeFromLocation(){
