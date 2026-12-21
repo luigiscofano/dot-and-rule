@@ -98,3 +98,7 @@ No celular, a página acompanha levemente o arrasto; ao soltar, só a nova pági
 faz um deslize curto e opaco, sem sobrepor a anterior. Se o gesto for curto ou
 cancelado, a página atual volta ao lugar. Movimento reduzido mantém a navegação
 por gestos, sem animação.
+
+### Páginas Progresso e No Papel
+
+`hub-extras.mjs` lê conclusões da campanha, sem contar desafios diários ou fases aleatórias; registros antigos não são tratados como vitórias sem ajuda. O caderno entrega uma folha por fase, com todos os gabaritos ao final via `print-phase.mjs`.

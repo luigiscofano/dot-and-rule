@@ -160,12 +160,20 @@ async function checkHubSwipeSurface(){
     const y=230;
     // Usa coordenadas reais: a página curta deixa espaço vazio acima da barra.
     await swipe(290,y,105,y);
+    await page.waitForURL('**/#progress',{timeout:3000});
+    await swipe(290,y,105,y);
+    await page.waitForURL('**/#paper',{timeout:3000});
+    await swipe(290,y,105,y);
     await page.waitForURL('**/#settings',{timeout:3000});
     const bar=await page.locator('.hub-navigation').boundingBox();
     const blankY=Math.round(bar.y-32);
     const settings=await page.locator('#settings-page').boundingBox();
     assert.ok(blankY>settings.y+settings.height,'o gesto deve nascer fora do conteúdo de Configurações');
     await swipe(100,blankY,285,blankY);
+    await page.waitForURL('**/#paper',{timeout:3000});
+    await swipe(105,y,290,y);
+    await page.waitForURL('**/#progress',{timeout:3000});
+    await swipe(105,y,290,y);
     await page.waitForURL(url=>url.hash==='',{timeout:3000});
     await swipe(195,620,200,320);
     assert.equal(new URL(page.url()).hash,'');
@@ -183,7 +191,7 @@ async function checkHubAndVictoryMotion(){
         const animate=Element.prototype.animate;
         window.hubMotions=[];
         Element.prototype.animate=function(frames,options){
-          if(this.matches('main.home-menu,main.settings-page')){
+          if(this.matches('main.home-menu,main.settings-page,main.hub-extra')){
             window.hubMotions.push({from:parseFloat(frames[0].transform.slice(11)),
               to:parseFloat(frames.at(-1).transform.slice(11)),outgoing:!!this.closest('.hub-outgoing'),
               fades:frames.some(frame=>frame.opacity!==undefined)});
@@ -227,7 +235,7 @@ async function checkHubAndVictoryMotion(){
       else assert.ok(parseFloat(drag)<0);
       assert.equal(new URL(page.url()).hash,'');
       // Depois de soltar, só a nova página se move: nenhuma camada antiga ou transparência.
-      for(const [dx,target,sign] of [[-95,'#settings-page',1],[95,'.home-menu',-1]]){
+      for(const [dx,target,sign] of [[-95,'.extra-progress-grid',1],[95,'.home-menu',-1]]){
         await page.evaluate(()=>{window.hubMotions.length=0;});
         await move(dx,4,false);
         await page.locator(target).waitFor();
@@ -290,7 +298,7 @@ async function checkDailyPage(){
         el.dispatchEvent(start);
         el.dispatchEvent(end);
       },delta);
-      assert.equal(await navigation.locator('button').count(),2);
+      assert.equal(await navigation.locator('button').count(),4);
       assert.equal(await navigation.locator('[aria-current="page"]').getAttribute('data-action'),'view-menu');
       if(touch){
         assert.equal(await navigation.evaluate(el=>getComputedStyle(el).position),'fixed');
@@ -298,9 +306,13 @@ async function checkDailyPage(){
         await swipe('.home-menu',[-11,135]);
         assert.equal(new URL(page.url()).hash,'');
         await swipe('.home-menu',[-95,4]);
+        await page.locator('.extra-progress-grid').waitFor();
+        await swipe('.hub-extra',[-95,4]);
+        await page.locator('.extra-paper-list').waitFor();
+        await swipe('.hub-extra',[-95,4]);
         await page.locator('#settings-page').waitFor();
         await swipe('#settings-page',[105,-3]);
-        await page.locator('.home-menu').waitFor();
+        await page.locator('.extra-paper-list').waitFor();
         await navigation.locator('[data-action="view-settings"]').tap();
       }else{
         assert.notEqual(await navigation.evaluate(el=>getComputedStyle(el).position),'fixed');
@@ -314,6 +326,19 @@ async function checkDailyPage(){
       const heading=page.locator('#settings-page h1');
       assert.equal(await heading.evaluate(el=>el===document.activeElement),true);
       assert.equal(await heading.evaluate(el=>getComputedStyle(el).outlineStyle),'none');
+      await navigation.locator('[data-action="view-progress"]').click();
+      const progress=page.locator('.extra-progress-grid');
+      await progress.waitFor();
+      await progress.locator('[data-action="catalog-levels-28"]').click();
+      const phases=page.locator('.catalog-campaign-dialog');
+      await phases.waitFor();
+      await phases.locator('[data-campaign-close]').click();
+      await navigation.locator('[data-action="view-paper"]').click();
+      await page.locator('[data-paper-game="27"]').selectOption('');
+      await page.locator('[data-action="preview-paper"]').click();
+      const paper=page.locator('.paper-preview-dialog');
+      assert.equal(await paper.locator('article').count(),2);
+      await paper.locator('form button').click();
       await navigation.locator('[data-action="view-menu"]').click();
       await page.locator('.home-menu').waitFor();
       if(!touch){
@@ -883,7 +908,7 @@ async function checkProjectCredits(){
       await menu.click();
       if(!touch) await settings.hover();
       assert.equal(await settings.evaluate(el=>getComputedStyle(el).borderTopColor),'rgba(0, 0, 0, 0)');
-      await menu.focus();
+      await page.locator('[data-action="view-paper"]').focus();
       await page.keyboard.press('Tab');
       assert.equal(await settings.evaluate(el=>el.matches(':focus-visible')),true);
       assert.equal(await settings.evaluate(el=>getComputedStyle(el).textDecorationLine),'underline');
