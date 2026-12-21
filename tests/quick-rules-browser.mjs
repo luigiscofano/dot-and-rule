@@ -26,6 +26,13 @@ export async function checkQuickRulesFit(browser, appUrl, browserName){
             if(illustrations.length!==2) errors.push([id,lang,'duas figuras']);
             for(const illustration of illustrations){
               const box=illustration.getBoundingClientRect();
+              if(id==='08'){
+                const symbols=[...illustration.querySelectorAll('.cycle .symbol')];
+                if(symbols.length!==4||symbols.some(symbol=>{
+                  const bounds=symbol.getBoundingClientRect();
+                  return bounds.width<6||bounds.height<6||!fits(bounds,box);
+                })) errors.push([id,lang,'símbolos do ciclo invisíveis ou cortados']);
+              }
               const parts=illustration.querySelectorAll('.board,.cell,.rim-mark,.track-switch,.ring-peg,.ring-targets,.vote,.seam-mark,.node,.pair-diamond,figcaption,.dot-total,svg');
               for(const el of parts){
                 if(!fits(el.getBoundingClientRect(),box)) errors.push([id,lang,el.getAttribute('class')]);
