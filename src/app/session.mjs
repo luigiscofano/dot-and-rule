@@ -75,7 +75,7 @@ export function campaignRevision(k) {
 
 const defaults = () => ({
   version: 1,
-  lang: 'en', theme: 'auto', compact: true, assisted: false, active: '28:1',
+  lang: 'en', theme: 'auto', compact: false, assisted: false, active: '28:1',
   sessions: {}, completed: {}, lastCampaign: Object.fromEntries(games.map(g=>[g.id,1])),
   lastGroup: {position:'28',lines:'06',patterns:'29'},
 });

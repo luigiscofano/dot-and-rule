@@ -329,36 +329,48 @@ footer button { min-height:44px; padding:5px 9px; }
 .menu-mast :is(.theme-toggle,.picker) { border:1px solid var(--fine); border-radius:7px; }
 .menu-mast .picker { padding-inline:7px; }
 .home-menu { padding-bottom:16px; }
-.catalog-intro { padding:31px 0 21px; }
-.catalog-intro h1 { margin:9px 0 7px; font:700 clamp(38px,5.5vw,65px)/.98 var(--serif); letter-spacing:-.055em; }
-.catalog-intro h1 span { color:var(--red); }
-.catalog-overline { margin:0; color:var(--fade); font-size:10px; letter-spacing:.17em; text-transform:uppercase; font-weight:700; }
-.catalog-overline::before { content:""; display:inline-block; width:7px; height:7px; border-radius:50%; margin-inline-end:8px; background:var(--red); }
-.catalog { display:grid; gap:18px; }
-.guide-shelf { min-width:0; border-top:1px solid var(--fine); padding-top:11px; }
-.guide-shelf h2 {
-  margin:0 0 9px; font:700 11px/1.35 var(--mono); letter-spacing:.11em; text-transform:uppercase;
-}
-.guide-entries { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
-.catalog--compact .guide-entries { grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.catalog-intro { padding:30px 0 24px; }
+.catalog-intro h1 { margin:9px 0 7px; font:700 clamp(35px,5.2vw,61px)/1 var(--serif); letter-spacing:-.046em; }
+.catalog-overline { margin:0; color:var(--red); font-size:10px; letter-spacing:.17em; text-transform:uppercase; font-weight:700; }
+.catalog-tagline { margin:0; color:var(--fade); font-size:clamp(13px,2vw,16px); }
+.catalog-filters { display:flex; flex-wrap:wrap; gap:4px 7px; margin-top:16px; }
+.catalog-filter { display:inline-flex; min-height:44px; align-items:center; gap:6px; padding:0 12px;
+  border:1px solid var(--fine); border-radius:999px; font-size:12px; line-height:1.2; font-weight:700; }
+.catalog-filter[aria-pressed=true] { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+.catalog-dot { display:inline-block; width:7px; height:7px; border-radius:50%; flex:none; background:var(--emblem); }
+.catalog-filter[aria-pressed=true] .catalog-dot { outline:1px solid var(--paper); }
+.catalog { display:grid; gap:23px; }
+.guide-shelf { min-width:0; }
+.guide-shelf[hidden] { display:none; }
+.guide-shelf h2 { display:flex; align-items:center; gap:8px; margin:0 0 9px; font:700 23px/1.2 var(--serif); }
+.guide-shelf h2 small { color:var(--fade); font-size:11px; font-weight:400; }
+.guide-entries { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.catalog--compact .guide-entries { grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
 .catalog .catalog-guide-card {
-  min-width:0; min-height:74px; padding:9px 10px; border:1px solid var(--fine); border-radius:11px;
-  display:grid; grid-template-columns:42px minmax(0,1fr); align-items:center; gap:11px; text-align:start;
+  min-width:0; min-height:116px; padding:10px; border:1px solid var(--fine); border-radius:13px;
+  display:grid; grid-template-rows:auto 1fr; align-content:start; gap:8px; text-align:start;
   background:var(--paper); color:var(--ink);
 }
-:is(.catalog-guide-card,.daily-entry)[data-category=position] { --emblem:#a52f1b; --emblem-ink:#fffdf6; }
-:is(.catalog-guide-card,.daily-entry)[data-category=lines] { --emblem:#346bac; --emblem-ink:#fffdf6; }
-:is(.catalog-guide-card,.daily-entry)[data-category=patterns] { --emblem:#ebbd43; --emblem-ink:#302408; }
+:is(.catalog-guide-card,.daily-entry,.guide-shelf,.catalog-filter)[data-category=position] { --emblem:#a52f1b; --emblem-ink:#fffdf6; }
+:is(.catalog-guide-card,.daily-entry,.guide-shelf,.catalog-filter)[data-category=lines] { --emblem:#346bac; --emblem-ink:#fffdf6; }
+:is(.catalog-guide-card,.daily-entry,.guide-shelf,.catalog-filter)[data-category=patterns] { --emblem:#ebbd43; --emblem-ink:#302408; }
 .catalog .catalog-guide-card:not(:disabled):hover { color:var(--ink); background:var(--wash); border-color:var(--structure); }
+.guide-art { min-width:0; min-height:62px; padding:7px; border-radius:8px; display:flex; align-items:center; justify-content:space-between;
+  background:var(--wash); background:color-mix(in srgb,var(--emblem) 10%,var(--paper)); }
 .guide-emblem {
-  display:grid; place-items:center; width:42px; height:42px; border-radius:8px;
+  display:grid; place-items:center; width:48px; height:48px; border-radius:11px; flex:none;
   color:var(--emblem-ink); background:var(--emblem);
 }
-.guide-emblem svg { display:block; width:27px; height:27px; }
-.catalog .guide-copy { display:grid; gap:4px; }
-.catalog .catalog-title { font:700 21px/1 var(--serif); letter-spacing:-.04em; overflow-wrap:anywhere; }
-.catalog .guide-description { color:var(--fade); font-size:12px; line-height:1.25; overflow-wrap:anywhere; }
+.guide-emblem svg { display:block; width:28px; height:28px; }
+.guide-arrow { width:14px; height:14px; flex:none; color:var(--fade); }
+.catalog .guide-copy { display:grid; align-content:start; gap:4px; }
+.catalog .catalog-title { font:700 15px/1.22 "Helvetica Neue",Arial,sans-serif; overflow-wrap:anywhere; }
+.catalog .guide-description { color:var(--fade); font-size:12px; line-height:1.3; overflow-wrap:anywhere; }
 .catalog .guide-progress { color:var(--fade); font:600 10px/1 var(--mono); }
+.catalog--compact .catalog-guide-card { padding:8px; min-height:91px; gap:5px; }
+.catalog--compact .guide-art { min-height:40px; padding:4px 6px; }
+.catalog--compact .guide-emblem { width:32px; height:32px; border-radius:7px; }
+.catalog--compact .guide-emblem svg { width:21px; height:21px; }
 .home-menu .project-about { max-width:none; border-top:4px double var(--ink); margin-top:23px; padding-top:18px; }
 .home-menu .project-about h2 { font-size:23px; }
 .home-menu .project-about p { max-width:75ch; }
@@ -395,13 +407,13 @@ footer button { min-height:44px; padding:5px 9px; }
 #menu-compact:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
 @media (max-width:760px) {
   .menu-mast { min-height:60px; }
-  .guide-entries { grid-template-columns:minmax(0,1fr); }
-  .catalog--compact .guide-entries { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
-  .catalog-intro { padding:23px 0 15px; }
-  .catalog .catalog-guide-card { min-height:72px; padding:7px; gap:7px; border-radius:9px; }
-  .catalog .catalog-title { font-size:20px; }
-  .catalog--compact .catalog-title { font-size:clamp(15px,4.3vw,18px); }
-  .catalog .guide-description { font-size:10px; }
+  :is(.guide-entries,.catalog--compact .guide-entries) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .catalog-intro { padding:23px 0 20px; }
+  .catalog .catalog-guide-card { border-radius:11px; }
+}
+@media (max-width:360px) {
+  .catalog-filter { padding-inline:8px; font-size:11px; }
+  .catalog-filters { column-gap:4px; }
 }
 
 /* A marca completa fica visível 750 ms antes de dissolver para o menu. */

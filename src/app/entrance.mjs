@@ -5,6 +5,10 @@ import {paintOpeningInk} from './opening-ink.mjs';
 const shellLabels = {
   heading:['Choose a game','Escolha um jogo','Elige un juego','Choisissez un jeu'],
   'menu-overline':['Pencil-and-paper puzzles','Passatempos de lápis e papel','Pasatiempos de lápiz y papel','Jeux de logique sur papier'],
+  'catalog-tagline':['Logic puzzles in the pencil-and-paper tradition.','Desafios de lógica no estilo lápis e papel.','Retos de lógica al estilo de lápiz y papel.','Des défis de logique dans l’esprit du crayon et du papier.'],
+  'catalog-all':['All','Todos','Todos','Tous'],
+  'catalog-filters':['Filter games by category','Filtrar jogos por categoria','Filtrar juegos por categoría','Filtrer les jeux par catégorie'],
+  'hub-games':['Games','Jogos','Juegos','Jeux'],
   'menu-daily':['Daily Puzzle','Desafio do dia','Reto del día','Défi du jour'],
   'hub-nav':['Site pages','Páginas do site','Páginas del sitio','Pages du site'],
   'hub-dailies':['Daily Puzzles','Desafios diários','Retos diarios','Défis du jour'],
@@ -17,7 +21,7 @@ const shellLabels = {
   'menu-catalog':['Back to menu','Voltar ao menu','Volver al menú','Retour au menu'],
   'menu-settings':['Settings','Configurações','Configuración','Paramètres'],
   'menu-compact':['Compact grid','Grade compacta','Cuadrícula compacta','Grille compacte'],
-  'menu-compact-help':['Show more games per row.','Mostra mais jogos por linha.','Muestra más juegos por fila.','Affiche plus de jeux par ligne.'],
+  'menu-compact-help':['Use smaller cards to see more games.','Usa cartões menores para mostrar mais jogos.','Usa tarjetas más pequeñas para mostrar más juegos.','Utilise des cartes plus petites pour afficher plus de jeux.'],
   'menu-appearance':['Appearance','Aparência','Apariencia','Apparence'],
   'menu-theme-light':['Light mode','Modo claro','Modo claro','Mode clair'],
   'menu-theme-dark':['Dark mode','Modo escuro','Modo oscuro','Mode sombre'],
@@ -36,19 +40,40 @@ export function gameFromHash(hash) {
   return /^#game-(0[1-9]|1\d|2\d|30)$/.exec(hash)?.[1]??null;
 }
 
+// A vitrine começa por mecânicas distintas que são fáceis de reconhecer pelo ícone.
+const editorialOrder = {
+  position: ['28','27','01','03','24','17','04','02'],
+  lines: ['06','07','25','23','13','22'],
+  patterns: ['26','30','21','10','29','08','20'],
+};
+
+function gamesInGroup(games,group) {
+  const order=editorialOrder[group]??[];
+  const rank=id=>order.includes(id)?order.indexOf(id):order.length;
+  return games.filter(game=>game.group===group).sort((a,b)=>rank(a.id)-rank(b.id));
+}
+
 export function catalogNumbers(groups, games) {
-  // Os números são editoriais; o identificador original continua nos links e nos dados salvos.
-  const ordered=groups.flatMap(group=>games.filter(game=>game.group===group));
+  // A ordem da estante não muda IDs, atalhos nem partidas salvas.
+  const ordered=groups.flatMap(group=>gamesInGroup(games,group));
   return new Map(ordered.map(({id},index)=>[id,String(index+1).padStart(2,'0')]));
 }
 
-export function gameMenu({groups, games, numbers, t, action, completed, compact=false, language=0}) {
+const cardArrow='<svg class="guide-arrow" viewBox="0 0 14 14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 3 4 4-4 4"/></svg>';
+
+export function gameMenu({groups, games, numbers, t, action, completed, compact=false, language=0, filter='all'}) {
+  const filters=['all',...groups].map(key=>action('catalog-'+key,
+    key==='all'?`${t('catalog-all')} · ${games.length}`:`<span aria-hidden="true" class="catalog-dot"></span>${t(key)}`,{
+      className:'catalog-filter',
+      attrs:`data-category="${key}" aria-pressed="${filter===key}"`,
+    })).join('');
   const sections=groups.map(group=>{
-    const entries=games.filter(game=>game.group===group).map(game=>{
+    const shelf=gamesInGroup(games,group);
+    const entries=shelf.map(game=>{
       const count=completed(game.id);
       const progress=count?`<small class="guide-progress">${count}/10</small>`:'';
       const description=catalogDescription(game.id,language)??'';
-      return action('g'+game.id,`<span class="guide-emblem">${catalogIcon(game.id)}</span>
+      return action('g'+game.id,`<span class="guide-art"><span class="guide-emblem">${catalogIcon(game.id)}</span>${cardArrow}</span>
         <span class="guide-copy"><span class="catalog-title">${game.title}</span>
         <span class="guide-description">${description}</span>${progress}</span>`,{
           className:'catalog-guide-card',
@@ -56,11 +81,16 @@ export function gameMenu({groups, games, numbers, t, action, completed, compact=
           label:`${game.title}: ${count}/10 ${t('progress')}`,
         });
     }).join('');
-    return `<section class="guide-shelf"><h2>${t(group)}</h2><div class="guide-entries">${entries}</div></section>`;
+    return `<section class="guide-shelf" data-category="${group}"${filter==='all'||filter===group?'':' hidden'}>
+      <h2><span aria-hidden="true" class="catalog-dot"></span>${t(group)} <small>${String(shelf.length).padStart(2,'0')}</small></h2>
+      <div class="guide-entries">${entries}</div></section>`;
   }).join('');
   return `<main class="home-menu">
     <div class="catalog-intro"><div class="catalog-title-block"><p class="catalog-overline">${t('menu-overline')}</p>
-      <h1 tabindex="-1">${t('heading')}<span aria-hidden="true">.</span></h1></div></div>
+      <h1 tabindex="-1">${t('heading')}</h1>
+      <p class="catalog-tagline">${t('catalog-tagline')}</p></div>
+      <div class="catalog-filters" role="group" aria-label="${t('catalog-filters')}">${filters}</div>
+    </div>
     <div class="catalog${compact?' catalog--compact':''}">${sections}</div>
     <section class="project-about" aria-labelledby="project-about-title">
       <h2 id="project-about-title">${t('about-project')}</h2>
