@@ -65,16 +65,17 @@ export function hubMotion(root,currentPage,navigate){
       old.node.animate([{transform:shift(old.offset)},{transform:shift(0)}],{duration:190,easing:ease});
   }
 
-  root.addEventListener('touchstart',event=>{
+  // A página de Configurações é curta; o espaço até a barra também recebe o gesto.
+  document.addEventListener('touchstart',event=>{
     release();
     const finger=event.touches[0];
     const page=currentPage(), node=main();
-    if(!mobile.matches||!page||!node?.contains(event.target)||event.touches.length!==1||
-      event.target.closest('select,input,dialog')||finger.clientX<=24||finger.clientX>=innerWidth-24)return;
+    if(!mobile.matches||!page||!node||event.touches.length!==1||
+      event.target.closest('select,input,dialog,.hub-navigation,#app-update-panel,.opening')||finger.clientX<=24||finger.clientX>=innerWidth-24)return;
     clear();
     gesture={page,node,x:finger.clientX,y:finger.clientY,offset:0,axis:null};
   },{passive:true});
-  root.addEventListener('touchmove',event=>{
+  document.addEventListener('touchmove',event=>{
     if(!gesture)return;
     if(event.touches.length!==1||currentPage()!==gesture.page){release();return;}
     const finger=event.touches[0];
@@ -86,8 +87,8 @@ export function hubMotion(root,currentPage,navigate){
     gesture.offset=Math.sign(dx)*Math.min(target?90:22,Math.abs(dx)*(target ? .65 : .2));
     gesture.node.style.translate=`${gesture.offset}px 0`;
   },{passive:true});
-  root.addEventListener('touchcancel',release,{passive:true});
-  root.addEventListener('touchend',event=>{
+  document.addEventListener('touchcancel',release,{passive:true});
+  document.addEventListener('touchend',event=>{
     if(!gesture)return;
     const {page,x,y,axis}=gesture;
     const finger=event.changedTouches[0];

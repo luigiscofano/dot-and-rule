@@ -120,4 +120,4 @@ A suíte de navegador usa um relógio simulado para verificar o intervalo de 5 s
 
 - `node --test tests/legacy-catalog.test.mjs`: garante que retirar jogos não apaga campanhas nem partidas antigas e não os torna selecionáveis.
 
-A suíte de navegador cobre as três páginas do hub, a persistência de idioma/tema/grade, a posição fixa da barra inferior, os gestos curtos e verticais e as transições de entrada e saída com movimento normal ou reduzido.
+A suíte de navegador cobre as três páginas do hub, a persistência de idioma/tema/grade, a posição fixa da barra inferior, os gestos curtos e verticais e as transições de entrada e saída com movimento normal ou reduzido. No Chromium, o teste envia toques nas coordenadas reais da tela para entrar em Configurações, sair pelo espaço vazio acima da barra inferior e confirmar que a rolagem vertical continua funcionando.
