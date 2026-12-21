@@ -4,10 +4,11 @@ import {readFile} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
 
 const root=new URL('../',import.meta.url);
-test('manifesto instalável declara ícones corretos e caminhos relativos',async()=>{
+test('manifesto instalável declara orientação vertical, ícones corretos e caminhos relativos',async()=>{
   const manifest=JSON.parse(await readFile(new URL('manifest.webmanifest',root),'utf8'));
   assert.equal(manifest.start_url,'./');assert.equal(manifest.scope,'./');
   assert.equal(manifest.display,'standalone');
+  assert.equal(manifest.orientation,'portrait-primary');
   assert.equal(manifest.background_color,'#FFFDF6');
   assert.equal(manifest.theme_color,'#FFFDF6');
   assert.ok(manifest.icons.some(x=>x.purpose==='maskable'&&x.sizes==='512x512'));

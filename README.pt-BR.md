@@ -50,7 +50,7 @@ Criado por Luigi Scofano de Araujo. Consulte o [aviso de direitos autorais](COPY
 <details>
 <summary>Interface, idiomas, instalação e temas</summary>
 
-O progresso fica no navegador. Em localhost ou HTTPS, use o comando de instalação onde disponível; no Safari para iPhone, Compartilhar → Adicionar à Tela de Início. É preciso concluir a primeira visita para jogar offline.
+O progresso fica no navegador. Em localhost ou HTTPS, use o comando de instalação onde disponível; no Safari para iPhone, Compartilhar → Adicionar à Tela de Início. É preciso concluir a primeira visita para jogar offline. O app instalado solicita a posição vertical em celulares compatíveis; em abas do navegador e no iPhone, a rotação depende da configuração do aparelho.
 
 O ícone do app traz o & cursivo original e o ponto final em vermelho sobre fundo de papel.
 

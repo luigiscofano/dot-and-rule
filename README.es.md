@@ -50,7 +50,7 @@ Creado por Luigi Scofano de Araujo. Consulta el [aviso de derechos de autor](COP
 <details>
 <summary>Interfaz, idiomas, instalación y temas</summary>
 
-El progreso queda en el navegador. En localhost o HTTPS, usa la opción de instalación donde esté disponible; en Safari para iPhone, Compartir → Añadir a pantalla de inicio. Completa la primera visita para jugar sin conexión.
+El progreso queda en el navegador. En localhost o HTTPS, usa la opción de instalación donde esté disponible; en Safari para iPhone, Compartir → Añadir a pantalla de inicio. Completa la primera visita para jugar sin conexión. La aplicación instalada solicita la orientación vertical en móviles compatibles; en pestañas del navegador y en iPhone, la rotación depende del ajuste del dispositivo.
 
 El icono de la aplicación usa el & cursivo original y el punto final en rojo sobre fondo de papel.
 

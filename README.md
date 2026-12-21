@@ -50,7 +50,7 @@ Created by Luigi Scofano de Araujo. See the [copyright notice](COPYRIGHT.md).
 <details>
 <summary>Layout, languages, installation and themes</summary>
 
-Save data stays in the browser. From localhost or HTTPS, use the browser installation command where available; in iOS Safari use Share → Add to Home Screen. The first complete visit is required before offline use.
+Save data stays in the browser. From localhost or HTTPS, use the browser installation command where available; in iOS Safari use Share → Add to Home Screen. The first complete visit is required before offline use. The installed app requests upright portrait mode on compatible phones; regular browser tabs and iPhone use the device’s rotation settings.
 
 The app icon uses the original red cursive ampersand and final dot on a paper background.
 
