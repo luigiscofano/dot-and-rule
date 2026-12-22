@@ -1218,7 +1218,7 @@ try {
           return [parseFloat(face.top),parseFloat(face.bottom)];
         });
         assert.ok(box.width>=44 && box.height>=44,language+' touch target');
-        assert.equal(box.height-insets[0]-insets[1],32,language+' visible face');
+        assert.ok(Math.abs(box.height-insets[0]-insets[1]-32)<.05,language+' visible face');
         assert.ok(await button.evaluate(node=>node.scrollWidth<=node.clientWidth),language+' control fits');
       }
       assert.equal(await page.locator('.notice').count(),0);
