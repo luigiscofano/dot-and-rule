@@ -75,7 +75,7 @@ export function gameMenu({groups, games, numbers, t, action, completed, limit=()
     const entries=shelf.map(game=>{
       const counts=campaignProgress(game.id);
       const count=counts?.solved??completed(game.id);
-      const progress=count?`<small class="guide-progress">${count}/${counts?.total??limit(game.id)}</small>`:'';
+      const progress=`<small class="guide-progress">${count}/${counts?.total??limit(game.id)}</small>`;
       const seal=campaignSeal(counts);
       const sealLabel=seal?t('campaign-complete-'+seal):'';
       const description=catalogDescription(game.id,language)??'';

@@ -27,6 +27,10 @@ try{
     await page.locator('#menu-compact').setChecked(compact);
     await page.locator('[data-action="view-menu"]').click();
     assert.equal(await page.locator('.campaign-badge').count(),3);
+    assert.equal(await page.locator('.guide-progress').count(),19);
+    assert.equal(await page.locator('[data-action="g28"] .guide-progress').textContent(),'50/50');
+    assert.equal(await page.locator('[data-action="g07"] .guide-progress').textContent(),'49/50');
+    assert.equal(await page.locator('[data-action="g01"] .guide-progress').textContent(),'0/50');
     for(const [game,kind] of [['28','solo'],['25','help'],['26','legacy']]){
       const button=page.locator('[data-action="g'+game+'"]');
       const card=button.locator('..');

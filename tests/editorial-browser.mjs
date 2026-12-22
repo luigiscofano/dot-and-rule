@@ -55,6 +55,13 @@ for(const width of [320,390,844,1440]){
    for(const compact of [false,true]){
     await p.locator('#menu-compact').setChecked(compact);await p.locator('[data-action="view-menu"]').click();
     assert.equal(await p.locator('.catalog-guide-card').count(),19);
+    assert.equal(await p.locator('.guide-progress').count(),19);
+    assert.ok(await p.locator('.guide-progress').evaluateAll(nodes=>nodes.every(node=>node.textContent==='0/50')));
+    assert.ok(await p.locator('.guide-progress').evaluateAll(nodes=>nodes.every(node=>{
+      const marker=node.getBoundingClientRect(),button=node.closest('button').getBoundingClientRect();
+      const title=node.parentElement.querySelector('.catalog-title').getBoundingClientRect();
+      return marker.top-title.bottom>=4 && button.bottom-marker.bottom>=6;
+    })),`espaçamento dos contadores em ${width}px (${theme}, compacto=${compact})`);
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
     assert.ok(await p.locator('.catalog-guide-card').evaluateAll(rows=>rows.every(row=>row.scrollWidth<=row.clientWidth+1)));
     await p.locator('[data-action="view-settings"]').click();
