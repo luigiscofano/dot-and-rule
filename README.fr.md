@@ -1,6 +1,6 @@
 **[Jouer sur mobile](https://luigiscofano.github.io/dot-and-rule/)** · **[Jouer sur ordinateur](https://luigiscofano.github.io/dot-and-rule/)**
 
-**Progression** affiche les niveaux de campagne terminés par jeu, avec aide, sans aide ou sans précision pour les anciens résultats. **Sur papier** permet d’enregistrer plusieurs carnets nommés sur cet appareil, d’ajouter les 950 niveaux de campagne des 19 jeux actifs et d’imprimer une, deux ou quatre grilles par page A4, avec les solutions à la fin. Filtrer l’aperçu et le PDF sur un seul jeu ne modifie pas le carnet enregistré. **Collections** regroupe des jeux dans Par où commencer, Raisonnez en parcours et Repérez les motifs. Ouvrez une collection pour jouer sans changer les règles ni la progression.
+**Progression** affiche les niveaux de campagne terminés par jeu, avec aide, sans aide ou sans précision pour les anciens résultats. **Sur papier** permet d’enregistrer plusieurs carnets nommés sur cet appareil, d’ajouter les 950 niveaux de campagne des 19 jeux actifs et d’imprimer une, deux ou quatre grilles par page A4, avec les solutions à la fin. Filtrer l’aperçu et le PDF sur un seul jeu ne modifie pas le carnet enregistré.
 
 Si l’ancien menu s’affiche encore, [ouvrez l’édition actuelle](https://luigiscofano.github.io/dot-and-rule/jogar/) dans le même navigateur. Ne supprimez pas les données du site : elles contiennent votre progression.
 
@@ -50,7 +50,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 Créé par Luigi Scofano de Araujo. Consultez la [mention des droits d’auteur](COPYRIGHT.md).
 
-**Menu et défis du jour :** Sur téléphone, utilisez la barre du bas ou balayez entre Jeux et Paramètres. Le geste fonctionne aussi dans l’espace vide au-dessus de la barre inférieure. Sur ordinateur, utilisez les boutons de navigation. La page Paramètres regroupe la langue, le thème clair ou sombre et l’affichage du catalogue. Chaque jeu affiche une coche lorsque le défi du jour est résolu et sa propre série de jours consécutifs en UTC. Les séries restent sur cet appareil. Ouvrez le calendrier de chaque jeu pour jouer aux défis précédents sur leur plateau d’origine et retrouver les jours déjà terminés. Les dates futures ne sont pas jouables. Un cercle vide marque un défi jouable et une coche cerclée marque un défi réussi. Une flamme remplace la coche du jour après au moins deux jours de suite sur ce jeu.
+**Menu et défis du jour :** Sur téléphone, utilisez la barre du bas ou balayez entre Jeux, Progression, Sur papier et Paramètres. Le geste fonctionne aussi dans l’espace vide au-dessus de la barre inférieure. Sur ordinateur, utilisez les boutons de navigation. La page Paramètres regroupe la langue, le thème clair ou sombre et l’affichage du catalogue. Chaque jeu affiche une coche lorsque le défi du jour est résolu et sa propre série de jours consécutifs en UTC. Les séries restent sur cet appareil. Ouvrez le calendrier de chaque jeu pour jouer aux défis précédents sur leur plateau d’origine et retrouver les jours déjà terminés. Les dates futures ne sont pas jouables. Un cercle vide marque un défi jouable et une coche cerclée marque un défi réussi. Une flamme remplace la coche du jour après au moins deux jours de suite sur ce jeu.
 
 <details>
 <summary>Interface, langues, installation et thèmes</summary>

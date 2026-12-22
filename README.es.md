@@ -1,6 +1,6 @@
 **[Jugar en el móvil](https://luigiscofano.github.io/dot-and-rule/)** · **[Jugar en el ordenador](https://luigiscofano.github.io/dot-and-rule/)**
 
-**Progreso** muestra los niveles de campaña resueltos por juego, distinguiendo los resultados con ayuda, sin ayuda y antiguos. **En papel** permite guardar varios cuadernos con nombre en este dispositivo, añadir cualquiera de los 950 niveles de campaña de los 19 juegos activos e imprimir uno, dos o cuatro juegos por página A4, con soluciones al final. Puedes filtrar la vista previa y el PDF a un solo juego sin cambiar el cuaderno guardado. **Colecciones** agrupa juegos en Por dónde empezar, Piensa en rutas y Detecta el patrón. Abre una colección para jugar con las mismas reglas y el mismo progreso.
+**Progreso** muestra los niveles de campaña resueltos por juego, distinguiendo los resultados con ayuda, sin ayuda y antiguos. **En papel** permite guardar varios cuadernos con nombre en este dispositivo, añadir cualquiera de los 950 niveles de campaña de los 19 juegos activos e imprimir uno, dos o cuatro juegos por página A4, con soluciones al final. Puedes filtrar la vista previa y el PDF a un solo juego sin cambiar el cuaderno guardado.
 
 Si aún aparece el menú antiguo, [abre la edición actual](https://luigiscofano.github.io/dot-and-rule/jogar/) en el mismo navegador. No borres los datos del sitio: allí se guarda tu progreso.
 
@@ -50,7 +50,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 Creado por Luigi Scofano de Araujo. Consulta el [aviso de derechos de autor](COPYRIGHT.md).
 
-**Menú y retos diarios:** En el móvil, toca la barra inferior o desliza entre Juegos y Ajustes. También puedes iniciar el gesto en el espacio vacío encima de la barra inferior. En el ordenador, usa los botones de página. Ajustes es una página propia para el idioma, el tema claro u oscuro y la vista del catálogo. Cada juego muestra una marca al resolver el reto de hoy y su propia racha de días consecutivos en UTC. Las rachas se guardan en este dispositivo. Abre el calendario junto a cada juego para jugar retos anteriores con el tablero original y ver las fechas resueltas. No se pueden jugar fechas futuras. Un círculo vacío marca un reto disponible y un círculo con marca indica que ya lo resolviste. La llama sustituye la marca de hoy cuando llevas dos o más días consecutivos en ese juego.
+**Menú y retos diarios:** En el móvil, toca la barra inferior o desliza entre Juegos, Progreso, En papel y Ajustes. También puedes iniciar el gesto en el espacio vacío encima de la barra inferior. En el ordenador, usa los botones de página. Ajustes es una página propia para el idioma, el tema claro u oscuro y la vista del catálogo. Cada juego muestra una marca al resolver el reto de hoy y su propia racha de días consecutivos en UTC. Las rachas se guardan en este dispositivo. Abre el calendario junto a cada juego para jugar retos anteriores con el tablero original y ver las fechas resueltas. No se pueden jugar fechas futuras. Un círculo vacío marca un reto disponible y un círculo con marca indica que ya lo resolviste. La llama sustituye la marca de hoy cuando llevas dos o más días consecutivos en ese juego.
 
 <details>
 <summary>Interfaz, idiomas, instalación y temas</summary>

@@ -1,4 +1,3 @@
-import {collectionCopy,collectionsPage} from './collections.mjs';
 import {hubExtraCopy,paperPage,progressPage} from './hub-extras.mjs';
 import {activeBook,addPaperPhase,createBooklet,includedPhases,paperIds,paperName,readBooklets,writeBooklets} from './paper-booklets.mjs';
 import {campaignLevels,campaignEntry,campaignPosition,campaignNeighbor} from './campaign-order.mjs';
@@ -36,7 +35,7 @@ enableButtonMotion();
 const storage = { getItem: k => window.localStorage.getItem(k), setItem: (k,v) => window.localStorage.setItem(k,v) };
 const save = readSave(storage);
 const root = document.querySelector('#app');
-const t = k => (copy[k]??tutorialCopy[k]??assistCopy[k])?.[languages.indexOf(save.lang)] ?? entranceCopy(k,languages.indexOf(save.lang)) ?? hubExtraCopy(k,languages.indexOf(save.lang)) ?? collectionCopy(k,languages.indexOf(save.lang)) ?? '';
+const t = k => (copy[k]??tutorialCopy[k]??assistCopy[k])?.[languages.indexOf(save.lang)] ?? entranceCopy(k,languages.indexOf(save.lang)) ?? hubExtraCopy(k,languages.indexOf(save.lang)) ?? '';
 const panel=document.querySelector('#app-update-panel');
 const liveStatus=document.querySelector('#game-announcement');
 const appInstall=installation(renderAppUpdate);
@@ -126,7 +125,7 @@ function routeFromLocation(){
   const [base,stamp,...rest]=location.hash.split('/');
   const selected=rest.length===0?gameFor(gameFromHash(base))?.id:null;
   const archived=selected&&stamp?archiveRound(selected,stamp,{earliest:archiveStartFor(selected,save)}):null;
-  // Endereços de jogos descontinuados voltam ao catálogo sem abrir um tabuleiro inválido.
+  // Endereços de jogos e páginas descontinuados voltam ao catálogo.
   if (!selected && hub==='menu' && location.hash) history.replaceState(null,'',location.pathname+location.search);
   menu=!selected;
   clearPendingMove();
@@ -404,7 +403,6 @@ function render() {
     const date=new Date();
     catalogDate=hub==='menu'?dailyStamp(date):null;
     const view=hub==='settings'?settingsPage({t,options:languageOptions(save.lang),compact:save.compact,dark:isDark(),action})
-      :hub==='collections'?collectionsPage({t,action,gameFor})
       :hub==='progress'?progressPage({t,action,games,levelsFor:campaignLevels,completed:save.completed,tier:progressTier})
       :hub==='paper'?paperPage({t,action,gameFor,levelsFor:campaignLevels,books:booklets.books,book:activeBook(booklets),addGame:paperAddGame})
       :gameMenu({groups,games,numbers,t,action,compact:save.compact,language,lang:save.lang,
@@ -562,7 +560,7 @@ root.addEventListener('click',event=>{
     }
     return;
   }
-  if(a==='menu'||(menu&&(hub==='menu'||hub==='collections')&&/^g\d{2}$/.test(a))){
+  if(a==='menu'||(menu&&hub==='menu'&&/^g\d{2}$/.test(a))){
     cancelGeneration();
     clearPendingMove();
     if(a==='menu'){

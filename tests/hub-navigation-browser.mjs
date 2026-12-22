@@ -8,17 +8,17 @@ const browser=await {chromium,firefox,webkit}[engine].launch({
 const url=process.env.APP_URL??'http://127.0.0.1:8765';
 try{
   for(const viewport of [{width:320,height:740},{width:1024,height:840}]){
-    for(const [lang,label] of Object.entries({en:'Collections','pt-BR':'Coleções',es:'Colecciones',fr:'Collections'})){
+    for(const lang of ['en','pt-BR','es','fr']){
       const context=await browser.newContext({viewport,hasTouch:viewport.width<500,reducedMotion:'reduce',serviceWorkers:'block'});
       const page=await context.newPage();
       await page.addInitScript(language=>localStorage.setItem('dot-and-rule.save.v1',JSON.stringify({version:1,lang:language})),lang);
-      await page.goto(url);
-      const tab=page.getByRole('button',{name:label,exact:true});
-      await tab.click();
-      await page.locator('.collections-page').waitFor();
-      assert.equal(await tab.getAttribute('aria-current'),'page');
-      assert.equal(new URL(page.url()).hash,'#collections');
-      assert.equal(await page.locator('.collection-card').count(),3);
+      await page.goto(new URL('#collections',url).href);
+      await page.locator('.home-menu').waitFor();
+      assert.equal(new URL(page.url()).hash,'');
+      const nav=page.locator('.hub-navigation-pages');
+      assert.deepEqual(await nav.locator('button').evaluateAll(buttons=>buttons.map(b=>b.dataset.action)),
+        ['view-menu','view-progress','view-paper','view-settings']);
+      assert.equal(await nav.locator('[aria-current="page"]').getAttribute('data-action'),'view-menu');
       assert(await page.evaluate(()=>{
         const nav=document.querySelector('.hub-navigation-pages');
         const bounds=nav.getBoundingClientRect();
@@ -27,18 +27,19 @@ try{
           return size.left>=0&&size.right<=window.innerWidth+1&&size.right<=bounds.right+1&&size.height>=44;
         })&&document.documentElement.scrollWidth<=window.innerWidth;
       }),lang+' barra e página sem corte');
-      await page.reload();
-      await page.locator('.collection-card summary').first().click();
-      const game=page.getByRole('button',{name:'Tandem',exact:true});
-      await game.click();
-      // Quando ainda não há estoque diário, a mesma ação abre o seletor de fases.
-      const open=await page.locator('dialog[open]').count();
-      if(open)await page.locator('dialog[open] button[data-action=l1]').first().click();
-      await page.waitForURL(/#game-28/);
+      for(const [name,selector] of [['progress','.extra-progress-grid'],['paper','.extra-paper-list'],['settings','#settings-page']]){
+        await nav.locator('[data-action="view-'+name+'"]').click();
+        await page.locator(selector).waitFor();
+        assert.equal(new URL(page.url()).hash,'#'+name);
+      }
       await page.goBack();
-      await page.locator('.collections-page').waitFor();
+      await page.locator('.extra-paper-list').waitFor();
+      await page.goBack();
+      await page.locator('.extra-progress-grid').waitFor();
+      await page.goBack();
+      await page.locator('.home-menu').waitFor();
       await context.close();
     }
   }
 }finally{await browser.close();}
-console.log(engine+': Coleções, jogo e navegação nos quatro idiomas');
+console.log(engine+': Quatro páginas e compatibilidade da rota antiga nos quatro idiomas');

@@ -790,25 +790,10 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
 .campaign-tier summary span { float:inline-end; font-family:var(--mono); }
 .campaign-tier[open] .levels { margin-block:4px 8px; }
 
-/* A coleção abre sem sair do menu; só o botão do jogo muda a partida. */
+/* Os quatro atalhos permanecem legíveis mesmo na largura mínima. */
 .hub-label-short { display:none; }
-.collections-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); align-items:start; gap:10px; }
-.collection-card { background:var(--paper); color:var(--ink); border:1px solid var(--fine); border-radius:12px; overflow:hidden; }
-.collection-card summary { list-style:none; display:grid; gap:7px; position:relative; min-height:124px; padding:14px 34px 14px 13px; cursor:pointer; }
-.collection-card summary::-webkit-details-marker { display:none; }
-.collection-card summary:focus-visible { outline-offset:-3px; }
-.collection-card summary strong { font:700 20px/1.2 var(--serif); }
-.collection-emblems { display:flex; gap:7px; }
-.collection-description { color:var(--fade); font-size:.9rem; }
-.collection-chevron { position:absolute; inset-inline-end:12px; top:50%; transform:translateY(-50%); }
-.collection-card[open] .collection-chevron { transform:translateY(-50%) rotate(90deg); }
-.collection-card ul { list-style:none; padding:0; margin:0; border-top:1px solid var(--fine); }
-.collection-card li+li { border-top:1px solid var(--fine); }
-.collection-card .collection-play { min-height:48px; display:flex; gap:9px; align-items:center; width:100%; text-align:start; padding:7px 12px; border:0; border-radius:0; }
-.collection-play strong { flex:1; }
 @media (max-width:600px), (max-width:919px) and (pointer:coarse) {
-  .hub-navigation-pages { grid-template-columns:repeat(5,minmax(0,1fr)); }
-  .hub-navigation button { font-size:clamp(.57rem,2.1vw,.78rem); overflow-wrap:anywhere; }
+  .hub-navigation button { overflow-wrap:anywhere; }
   .hub-label-long { display:none; }
   .hub-label-short { display:inline; }
 }
