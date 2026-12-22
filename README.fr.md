@@ -1,12 +1,14 @@
 **[Jouer sur mobile](https://luigiscofano.github.io/dot-and-rule/)** · **[Jouer sur ordinateur](https://luigiscofano.github.io/dot-and-rule/)**
 
-**Progression** affiche les niveaux de campagne terminés par jeu, avec aide, sans aide ou sans précision pour les anciens résultats. **Sur papier** réunit des niveaux de Slantwise, Tandem et Sight Line dans un carnet A4 avec les solutions à la fin.
+**Progression** affiche les niveaux de campagne terminés par jeu, avec aide, sans aide ou sans précision pour les anciens résultats. **Sur papier** permet d’enregistrer plusieurs carnets nommés sur cet appareil, d’ajouter des niveaux de Slantwise, Tandem et Sight Line et d’imprimer une, deux ou quatre grilles par page A4, avec les solutions à la fin. Filtrer l’aperçu et le PDF sur un seul jeu ne modifie pas le carnet enregistré. **Collections** regroupe des jeux dans Par où commencer, Raisonnez en parcours et Repérez les motifs. Ouvrez une collection pour jouer sans changer les règles ni la progression.
 
 Si l’ancien menu s’affiche encore, [ouvrez l’édition actuelle](https://luigiscofano.github.io/dot-and-rule/jogar/) dans le même navigateur. Ne supprimez pas les données du site : elles contiennent votre progression.
 
-Le **Défi du jour** propose une grille distincte par jeu, chaque jour. Sélectionnez un jeu dans le menu pour ouvrir le défi du jour. Utilisez le calendrier à côté de la carte pour choisir une autre date, et l’icône en escalier pour ouvrir **Niveaux 1–10**. Les niveaux sont également accessibles dans le jeu. La progression est séparée de la campagne et les parties en cours restent enregistrées dans leur jeu.
+Le **Défi du jour** propose une grille distincte par jeu, chaque jour. Sélectionnez un jeu dans le menu pour ouvrir le défi du jour. Utilisez le calendrier à côté de la carte pour choisir une autre date, et l’icône en escalier pour ouvrir **Niveaux**. Les niveaux sont également accessibles dans le jeu. La progression est séparée de la campagne et les parties en cours restent enregistrées dans leur jeu.
 
-À partir du 22 décembre 2026, les grilles du jour sont générées indépendamment de la campagne et comparées aux dix niveaux de campagne ainsi qu’aux archives quotidiennes du même jeu. Tous les joueurs reçoivent la même grille, qui change à minuit à São Paulo (America/Sao_Paulo). Les difficultés vont de Facile à Extrêmement difficile, en passant par Moyen, Difficile et Très difficile.
+Les campagnes proposent **13 niveaux faciles, 13 moyens, 12 difficiles et 12 très difficiles** par jeu. Les grilles d’origine et la progression conservent leurs identifiants même si leur position change dans la liste.
+
+À partir du 22 décembre 2026, les grilles du jour sont générées indépendamment de la campagne et comparées aux 50 niveaux de campagne ainsi qu’aux archives quotidiennes du même jeu. Tous les joueurs reçoivent la même grille, qui change à minuit à São Paulo (America/Sao_Paulo). Les difficultés vont de Facile à Extrêmement difficile, en passant par Moyen, Difficile et Très difficile.
 Jouez dans le navigateur, sans compte. Sur iPhone, ouvrez Safari ; pour installer, touchez Partager → Sur l’écran d’accueil.
 
 Sur ordinateur, le plateau est à gauche d’Annuler, d’Indice et des Règles rapides illustrées. Sur mobile, ces commandes et Comment jouer se trouvent sous le plateau. Ouvrez le sélecteur pour changer de niveau et ⋯ pour générer une grille, ou changer le mode assisté. La flèche circulaire à côté d’Annuler et d’Indice recommence la partie en cours.
@@ -27,9 +29,9 @@ Collection éditoriale de jeux de logique sur papier, axés sur la déduction vi
 
 [![Tandem · Captures réelles](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-La référence approuvée contient 145 plateaux. L’application relie 21 moteurs à dix plateaux de campagne par jeu et quatre niveaux avec graine (Facile, Moyen, Difficile et Très difficile ; [comment la difficulté est vérifiée](docs/engenharia/dificuldade-muito-dificil.md)). Un plateau jouable peut rester candidat pour la difficulté.
+La référence approuvée contient 145 plateaux. L’application relie 19 moteurs à 50 plateaux de campagne par jeu et quatre niveaux avec graine (Facile, Moyen, Difficile et Très difficile ; [comment la difficulté est vérifiée](docs/engenharia/dificuldade-muito-dificil.md)). Un plateau jouable peut rester candidat pour la difficulté.
 
-Les nouvelles parties Très difficile sont comparées au niveau 10 de chaque jeu selon la taille du plateau et la complexité des indices ou des trajets.
+Les nouvelles parties Très difficile sont comparées au ancien niveau 10 de chaque jeu selon la taille du plateau et la complexité des indices ou des trajets.
 
 Le dépôt n’est pas déployé publiquement.
 

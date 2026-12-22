@@ -1,8 +1,9 @@
+import {campaignLevels} from '../src/app/campaign-order.mjs';
 import {execFileSync} from 'node:child_process';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {dailyStamp,dailyV3Start,legacyDailyPuzzle} from '../src/app/daily-menu.mjs';
 import {dailyArchiveStart} from '../src/app/daily-calendar.mjs';
-import {campaignKey,games,getLevel} from '../src/app/session.mjs';
+import {games,getLevel} from '../src/app/session.mjs';
 import {dailyFingerprint} from './daily-fingerprint.mjs';
 import {isExtremePressure,scheduledTier} from './daily-schedule.mjs';
 
@@ -22,7 +23,7 @@ export function validateDailyLedger(ledger){
   let end;
   for(const {id} of games){
     const seen=new Set();
-    for(let n=1;n<=10;n++)seen.add(dailyFingerprint(id,getLevel(campaignKey(id,n))));
+    for(const {data} of campaignLevels(id))seen.add(dailyFingerprint(id,data));
     for(let t=Date.parse(dailyArchiveStart+'T00:00:00Z');t<start;t+=dayMs)
       seen.add(dailyFingerprint(id,getLevel(legacyDailyPuzzle(new Date(t),id).key)));
     const entries=Object.entries(ledger.games[id]??{}).sort(([a],[b])=>a.localeCompare(b));

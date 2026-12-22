@@ -55,6 +55,8 @@ A tabela é de uma execução local de 100 sementes por combinação. “Distint
 | Split Vote | medium | 100 | 0 | 0.17 | 0.96 |
 | Split Vote | hard | 100 | 0 | 0.22 | 0.64 |
 
+[Campanha de 50 fases por jogo](campanha-50.md) · progressão, preservação de partidas e auditoria dos tabuleiros.
+
 <details>
 <summary>Integração inicial dos três jogos</summary>
 

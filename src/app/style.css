@@ -322,6 +322,8 @@ footer button { min-height:44px; padding:5px 9px; }
 
 .opening .brand { font-size:clamp(45px,10vw,84px); letter-spacing:-.045em; }
 .menu-mast { min-height:76px; }
+.catalog-mast-brand { display:grid; justify-items:start; gap:2px; }
+.catalog-mast-subtitle { color:var(--fade); font:500 .68rem/1.1 system-ui,sans-serif; letter-spacing:.045em; }
 .menu-mast .brand { font-size:clamp(26px,7vw,35px); }
 .menu-mast :is(.theme-toggle,.picker) { border:1px solid var(--fine); border-radius:7px; }
 .menu-mast .picker { padding-inline:7px; }
@@ -725,7 +727,8 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
 .hub-navigation button:not([aria-current]):focus-visible {
   outline:none; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:2px;
 }
-@media (max-width:919px) and (pointer:coarse) {
+/* Em telas estreitas a barra também precisa caber após alternar o tipo de entrada. */
+@media (max-width:600px), (max-width:919px) and (pointer:coarse) {
   /* Reserve o espaço da barra também no rodapé e na navegação por foco. */
   html:has(.hub-navigation) { scroll-padding-bottom:calc(72px + env(safe-area-inset-bottom)); }
   body:has(#app > .hub-navigation) { padding-bottom:calc(68px + env(safe-area-inset-bottom)); }
@@ -740,9 +743,9 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
   .hub-navigation button[aria-current=page] svg { stroke-width:1.8; }
 }
 
-/* As páginas de apoio mantêm a mesma largura editorial do catálogo. */
-.hub-extra { max-width:940px; margin:0 auto 20px; }
-.hub-extra h1 { font:700 clamp(29px,5vw,40px)/1.1 var(--serif); margin:0 0 6px; }
+/* Separa a assinatura do site dos títulos sem empurrar o catálogo para baixo. */
+.hub-extra { max-width:940px; margin:0 auto 20px; padding-block-start:clamp(18px,3vw,26px); }
+.hub-extra h1 { font:700 clamp(29px,5vw,40px)/1.1 var(--serif); margin:0 0 10px; }
 .hub-extra h1:focus { outline:none; }
 .extra-intro { color:var(--fade); margin:0 0 16px; }
 .extra-summary,.extra-progress-card,.extra-paper-row {
@@ -774,7 +777,56 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
 .paper-preview-dialog button { min-width:44px; min-height:44px; }
 .paper-preview-dialog article { margin-top:10px; padding:12px; color:#211e1a; background:#fffdf6; border:1px solid #ded6c7; border-radius:8px; }
 .paper-preview-dialog svg { display:block; width:min(100%,360px); }
-@media (max-width:919px) and (pointer:coarse) {
+@media (max-width:600px), (max-width:919px) and (pointer:coarse) {
   .hub-navigation-pages { grid-template-columns:repeat(4,minmax(0,1fr)); }
   .hub-navigation button { font-size:clamp(.61rem,2.25vw,.82rem); padding-inline:2px; }
 }
+
+.campaign-tier + .campaign-tier { margin-top:6px; }
+.campaign-tier summary {
+  display:list-item; padding:10px 8px; min-height:44px; cursor:pointer;
+  background:var(--wash); border-radius:5px; font-size:.86rem; font-weight:600;
+}
+.campaign-tier summary span { float:inline-end; font-family:var(--mono); }
+.campaign-tier[open] .levels { margin-block:4px 8px; }
+
+/* A coleção abre sem sair do menu; só o botão do jogo muda a partida. */
+.hub-label-short { display:none; }
+.collections-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); align-items:start; gap:10px; }
+.collection-card { background:var(--paper); color:var(--ink); border:1px solid var(--fine); border-radius:12px; overflow:hidden; }
+.collection-card summary { list-style:none; display:grid; gap:7px; position:relative; min-height:124px; padding:14px 34px 14px 13px; cursor:pointer; }
+.collection-card summary::-webkit-details-marker { display:none; }
+.collection-card summary:focus-visible { outline-offset:-3px; }
+.collection-card summary strong { font:700 20px/1.2 var(--serif); }
+.collection-emblems { display:flex; gap:7px; }
+.collection-description { color:var(--fade); font-size:.9rem; }
+.collection-chevron { position:absolute; inset-inline-end:12px; top:50%; transform:translateY(-50%); }
+.collection-card[open] .collection-chevron { transform:translateY(-50%) rotate(90deg); }
+.collection-card ul { list-style:none; padding:0; margin:0; border-top:1px solid var(--fine); }
+.collection-card li+li { border-top:1px solid var(--fine); }
+.collection-card .collection-play { min-height:48px; display:flex; gap:9px; align-items:center; width:100%; text-align:start; padding:7px 12px; border:0; border-radius:0; }
+.collection-play strong { flex:1; }
+@media (max-width:600px), (max-width:919px) and (pointer:coarse) {
+  .hub-navigation-pages { grid-template-columns:repeat(5,minmax(0,1fr)); }
+  .hub-navigation button { font-size:clamp(.57rem,2.1vw,.78rem); overflow-wrap:anywhere; }
+  .hub-label-long { display:none; }
+  .hub-label-short { display:inline; }
+}
+
+/* Cadernos separados das opções que só afetam a prévia e o PDF. */
+.paper-booklet-selector,.paper-booklet-fields { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); gap:10px; align-items:end; }
+.paper-booklet-selector { grid-template-columns:minmax(0,1fr) auto; margin-bottom:12px; }
+.paper-booklet-selector button,.paper-booklet-add button { min-height:44px; min-width:44px; padding:6px 12px; border:1px solid var(--fine); border-radius:6px; }
+.paper-booklet-add { display:grid; gap:10px; margin:14px 0; justify-items:start; }
+.paper-booklet-add .paper-booklet-fields { width:100%; }
+.paper-booklet-selector label,.paper-booklet-settings label,.paper-booklet-add label { display:grid; gap:5px; min-width:0; font-weight:600; }
+.paper-booklet-selector select,.paper-booklet-settings :is(select,input),.paper-booklet-add select { width:100%; min-width:0; min-height:44px; padding:6px; border:1px solid var(--fine); border-radius:6px; color:var(--ink); background:var(--paper); font:inherit; font-weight:400; }
+.paper-booklet-settings { display:grid; gap:10px; }
+.extra-paper-list { list-style:none; padding:0; }
+.extra-paper-row small { display:block; margin-top:3px; font:400 .82rem/1.3 system-ui,sans-serif; }
+.extra-paper-row button { min-width:44px; min-height:44px; }
+.paper-preview-dialog .paper-print-page { display:grid; gap:6px; margin-top:10px; }
+.paper-preview-dialog [data-per-page="4"] { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.paper-preview-dialog .paper-print-page article { min-width:0; margin:0; overflow-wrap:anywhere; }
+.paper-preview-dialog [data-per-page="4"] :is(h1,p) { font-size:.8rem; }
+.paper-preview-dialog .paper-print-rules { line-height:1.35; }

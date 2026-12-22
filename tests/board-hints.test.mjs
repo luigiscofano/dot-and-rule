@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {campaignLevels} from '../src/app/campaign-order.mjs';
 import {playMove} from '../src/app/assist.mjs';
 import {usesCellCycle} from '../src/app/cell-cycles.mjs';
 import {renderHintPiece} from '../src/app/boards.mjs';
@@ -53,8 +54,8 @@ function walk(id,level,max=250){
   assert.equal(boardHint(id,level,s).status,'complete');
 }
 
-test('dicas executáveis do primeiro ao último movimento nas 190 fases da campanha',()=>{
-  for(const {id} of games) for(let n=1;n<=10;n++) walk(id,getLevel(id+':'+n));
+test('dicas executáveis do primeiro ao último movimento nas 950 fases da campanha',()=>{
+  for(const {id} of games) for(const {data} of campaignLevels(id)) walk(id,data);
 });
 
 test('dicas executáveis em fases aleatórias sem depender de gabarito da campanha',()=>{

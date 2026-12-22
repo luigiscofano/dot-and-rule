@@ -32,6 +32,68 @@ try{
     await page.goto(origin+'/#game-06');
     await page.locator('.field').waitFor();
     assert.equal(await page.locator('[data-action="print-phase"]').count(),0);
+    await page.goto(origin+'/#paper');
+    await page.locator('[data-action="paper-new"]').click();
+    await page.locator('#paper-name').fill('Training <puzzles>');
+    await page.locator('#paper-add-level').selectOption('1');
+    await page.locator('[data-action="paper-add"]').click();
+    await page.locator('#paper-add-level').selectOption('2');
+    await page.locator('[data-action="paper-add"]').click();
+    await page.locator('[data-action="paper-add"]').click();
+    assert.match(await page.locator('#paper-status').textContent(),/already in the booklet/);
+    await page.locator('#paper-add-game').selectOption('28');
+    await page.locator('#paper-add-level').selectOption('1');
+    await page.locator('[data-action="paper-add"]').click();
+    await page.locator('#paper-layout').selectOption('4');
+    await page.locator('#paper-filter').selectOption('25');
+    const books=page.locator('#paper-book');
+    await books.selectOption('1');
+    assert.equal(await page.locator('.extra-paper-row').count(),3);
+    await books.selectOption('2');
+    await page.reload();
+    assert.equal(await page.locator('#paper-name').inputValue(),'Training <puzzles>');
+    assert.equal(await page.locator('#paper-layout').inputValue(),'4');
+    assert.equal(await page.locator('#paper-filter').inputValue(),'25');
+    assert.equal(await page.locator('.extra-paper-row').count(),3);
+    const previewButton=page.locator('[data-action="preview-paper"]');
+    const preview=page.locator('.paper-preview-dialog');
+    for(const [filter,layout,count,pages] of [['25','4',2,2],['','2',3,4],['','1',3,6]]){
+      await page.locator('#paper-filter').selectOption(filter);
+      await page.locator('#paper-layout').selectOption(layout);
+      await previewButton.click();
+      assert.equal(await preview.locator('article').count(),count);
+      assert.match(await preview.locator('h2').textContent(),/Training <puzzles>/);
+      assert.doesNotMatch(await preview.textContent(),/One valid solution/);
+      await preview.locator('[data-print-booklet]').click();
+      if(width===1440){
+        const pdf=await page.pdf({format:'A4'});
+        assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)??[]).length,pages);
+      }
+      await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+      await preview.locator('form button').click();
+    }
+    if(width===1440){
+      // Cinco fases exercitam a grade 2×2 completa e a última folha parcial.
+      await page.locator('#paper-add-game').selectOption('28');
+      await page.locator('#paper-add-level').selectOption('2');
+      await page.locator('[data-action="paper-add"]').click();
+      await page.locator('#paper-add-game').selectOption('27');
+      await page.locator('[data-action="paper-add"]').click();
+      await page.locator('#language').selectOption('fr');
+      await page.locator('#paper-layout').selectOption('4');
+      await previewButton.click();
+      assert.deepEqual(await preview.locator('.paper-print-page').evaluateAll(sheets=>sheets.map(sheet=>sheet.querySelectorAll('article').length)),[4,1]);
+      await preview.locator('[data-print-booklet]').click();
+      const printed=page.locator('body > .paper-print > .paper-print-page');
+      assert.deepEqual(await printed.evaluateAll(sheets=>sheets.map(sheet=>[...sheet.querySelectorAll('.paper-print-kicker')].map(label=>label.textContent.split(' / ')[1]))),[
+        Array(4).fill('Grille de jeu'),['Grille de jeu'],Array(4).fill('Une solution valide'),['Une solution valide'],
+      ]);
+      const pdf=await page.pdf({format:'A4'});
+      assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)??[]).length,4);
+      await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+      await preview.locator('form button').click();
+    }
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.close();
   }
 }finally{await browser.close();}

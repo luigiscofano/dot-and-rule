@@ -1,12 +1,14 @@
 **[Jogar no celular](https://luigiscofano.github.io/dot-and-rule/)** · **[Jogar no computador](https://luigiscofano.github.io/dot-and-rule/)**
 
-**Progresso** reúne as conclusões da campanha por jogo, distinguindo partidas com ajuda, sem ajuda e registros antigos. **No Papel** monta um caderno A4 com fases de Slantwise, Tandem e Sight Line, com os gabaritos no fim.
+**Progresso** reúne as conclusões da campanha por jogo, distinguindo partidas com ajuda, sem ajuda e registros antigos. **No Papel** permite salvar vários cadernos nomeados neste dispositivo, adicionar fases de Slantwise, Tandem e Sight Line e imprimir um, dois ou quatro jogos por página A4, com os gabaritos no fim. Filtre a prévia e o PDF para um só jogo sem alterar o caderno salvo. **Coleções** reúne jogos em Por onde começar, Raciocine em rotas e Olho nos padrões. Abra uma coleção para jogar com as mesmas regras e o mesmo progresso.
 
 Se ainda aparecer um menu antigo, [abra a edição atual](https://luigiscofano.github.io/dot-and-rule/jogar/) no mesmo navegador. Não apague os dados do site: é ali que o progresso fica salvo.
 
-O **Desafio do dia** oferece um tabuleiro distinto por jogo, todos os dias. Selecione um jogo no menu para abrir o desafio de hoje. Use o calendário ao lado do cartão para escolher outra data e o ícone de degraus para abrir **Fases 1–10**. As fases também podem ser escolhidas de dentro do jogo. O progresso é separado da campanha; partidas em andamento continuam salvas em seus jogos.
+O **Desafio do dia** oferece um tabuleiro distinto por jogo, todos os dias. Selecione um jogo no menu para abrir o desafio de hoje. Use o calendário ao lado do cartão para escolher outra data e o ícone de degraus para abrir **Fases**. As fases também podem ser escolhidas de dentro do jogo. O progresso é separado da campanha; partidas em andamento continuam salvas em seus jogos.
 
-A partir de 22 de dezembro de 2026, os tabuleiros diários são gerados do zero e conferidos contra as dez fases da campanha e o arquivo diário de cada jogo. Todos recebem o mesmo tabuleiro, que muda à meia-noite de Brasília (America/Sao_Paulo). As dificuldades variam entre Fácil, Médio, Difícil, Muito difícil e Extremamente difícil.
+As quatro faixas da campanha têm **13 fáceis, 13 médias, 12 difíceis e 12 muito difíceis** por jogo. Os tabuleiros antigos e o progresso mantêm seus identificadores, ainda que apareçam em outra posição na lista.
+
+A partir de 22 de dezembro de 2026, os tabuleiros diários são gerados do zero e conferidos contra as 50 fases da campanha e o arquivo diário de cada jogo. Todos recebem o mesmo tabuleiro, que muda à meia-noite de Brasília (America/Sao_Paulo). As dificuldades variam entre Fácil, Médio, Difícil, Muito difícil e Extremamente difícil.
 Jogue no navegador, sem precisar entrar em uma conta. No iPhone, abra no Safari; para instalar, toque em Compartilhar → Adicionar à Tela de Início.
 
 No computador, o tabuleiro fica à esquerda de Desfazer, Dica e Regras rápidas ilustradas. No celular, esses controles e Como jogar ficam abaixo do tabuleiro. Toque no seletor de fases para trocar de nível e abra ⋯ para gerar uma fase aleatória, ou controlar o modo assistido. A seta circular ao lado de Desfazer e Dica reinicia a partida atual.
@@ -27,9 +29,9 @@ Coleção editorial de passatempos de lápis e papel, com jogos de lógica visua
 
 [![Tandem · Capturas reais](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-A referência aprovada contém 145 tabuleiros. A aplicação conecta 19 motores a dez tabuleiros de campanha por jogo e quatro faixas com semente (Fácil, Médio, Difícil e Muito difícil; [como a dificuldade é verificada](docs/engenharia/dificuldade-muito-dificil.md)). Um tabuleiro pode ser jogável e ainda estar em avaliação de dificuldade.
+A referência aprovada contém 145 tabuleiros. A aplicação conecta 19 motores a 50 tabuleiros de campanha por jogo e quatro faixas com semente (Fácil, Médio, Difícil e Muito difícil; [como a dificuldade é verificada](docs/engenharia/dificuldade-muito-dificil.md)). Um tabuleiro pode ser jogável e ainda estar em avaliação de dificuldade.
 
-As novas partidas Muito difícil usam a fase 10 de cada jogo como referência de tamanho e de complexidade das pistas ou rotas.
+As novas partidas Muito difícil usam a antiga fase 10 de cada jogo como referência de tamanho e de complexidade das pistas ou rotas.
 
 A edição jogável está publicada no GitHub Pages.
 
@@ -48,7 +50,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 Criado por Luigi Scofano de Araujo. Consulte o [aviso de direitos autorais](COPYRIGHT.md).
 
-**Menu e desafios diários:** No celular, toque na barra inferior ou deslize entre Jogos, Progresso, No Papel e Configurações. O gesto também funciona no espaço vazio acima da barra inferior. No computador, use os botões de página. Configurações tem uma página própria para idioma, tema claro ou escuro e visualização do catálogo. Cada jogo tem um check ao concluir o desafio de hoje e uma sequência própria de dias consecutivos em UTC. As sequências ficam neste dispositivo. Abra o calendário ao lado de cada jogo para jogar desafios anteriores, com o mesmo tabuleiro do dia, e ver as datas já concluídas. Datas futuras não são jogáveis. A bolinha vazia marca um desafio disponível e o check dentro da bolinha marca um desafio concluído. A chama substitui o check de hoje quando a sequência naquele jogo chega a dois ou mais dias.
+**Menu e desafios diários:** No celular, toque na barra inferior ou deslize entre Jogos, Coleções, Progresso, No Papel e Configurações. O gesto também funciona no espaço vazio acima da barra inferior. No computador, use os botões de página. Configurações tem uma página própria para idioma, tema claro ou escuro e visualização do catálogo. Cada jogo tem um check ao concluir o desafio de hoje e uma sequência própria de dias consecutivos em UTC. As sequências ficam neste dispositivo. Abra o calendário ao lado de cada jogo para jogar desafios anteriores, com o mesmo tabuleiro do dia, e ver as datas já concluídas. Datas futuras não são jogáveis. A bolinha vazia marca um desafio disponível e o check dentro da bolinha marca um desafio concluído. A chama substitui o check de hoje quando a sequência naquele jogo chega a dois ou mais dias.
 
 <details>
 <summary>Interface, idiomas, instalação e temas</summary>

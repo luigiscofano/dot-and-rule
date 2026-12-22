@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
 import {revealPlayControl,selectPlayLanguage,togglePlayTheme} from './play-controls.mjs';
+import {campaignLevels} from '../src/app/campaign-order.mjs';
 import {chromium} from 'playwright';
 
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH});
 const url=process.env.APP_URL??'http://127.0.0.1:8765';
+const order=campaignLevels('01').map(({number})=>number);
+const neighbor=(number,step)=>'l'+order[order.indexOf(number)+step];
 try {
   for(const phone of [true,false]){
     const page=await browser.newPage({viewport:phone?{width:320,height:640}:{width:1440,height:900},
@@ -30,7 +33,9 @@ try {
     assert.equal(await el('advance').isEnabled(),true);
     assert.match(await el('l1').getAttribute('aria-label'),/modo assistido/);
     await press('advance');
-    assert.equal(await el('l2').getAttribute('aria-pressed'),'true');
+    assert.equal(await el(neighbor(1,1)).getAttribute('aria-pressed'),'true');
+    // As jogadas abaixo resolvem o tabuleiro de ID 2, não a segunda posição exibida.
+    await press('l2');
     for(const i of [1,6,7,14]) await press('c'+i);
     assert.equal(await el('l2').getAttribute('data-completion'),'unassisted');
     assert.equal(await style('l2'),'solid');
@@ -39,7 +44,8 @@ try {
     assert.equal(await el('l2').getAttribute('data-completion'),'unassisted');
     assert.equal(await page.locator('.victory-fresh').count(),0);
     await press('back-level');
-    assert.equal(await el('l1').getAttribute('aria-pressed'),'true');
+    assert.equal(await el(neighbor(2,-1)).getAttribute('aria-pressed'),'true');
+    await press('l1');
     await press('assist');
     await press('restart');
     const confirmation=page.getByRole('dialog',{name:'Reiniciar esta fase?'});
