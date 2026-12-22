@@ -1,5 +1,5 @@
 import {hubExtraCopy,paperPage,progressPage} from './hub-extras.mjs';
-import {activeBook,addPaperPhase,createBooklet,includedPhases,paperIds,paperName,readBooklets,writeBooklets} from './paper-booklets.mjs';
+import {activeBook,addPaperPhase,createBooklet,deleteBooklet,includedPhases,paperIds,paperName,readBooklets,writeBooklets} from './paper-booklets.mjs';
 import {campaignLevels,campaignEntry,campaignPosition,campaignNeighbor} from './campaign-order.mjs';
 import {boardHint} from '../logic/board-hints.mjs';
 import {describeBoardHint} from './board-hint-copy.mjs';
@@ -359,6 +359,32 @@ const booklets=readBooklets(storage);
 let paperAddGame='25';
 let paperDialog;
 let progressTier='all';
+function confirmDeleteBooklet(id){
+  const book=booklets.books.find(entry=>entry.id===id);
+  if(!book||paperDialog?.open)return;
+  const dialog=document.createElement('dialog');
+  paperDialog=dialog;
+  dialog.className='restart-dialog paper-delete-dialog';
+  dialog.setAttribute('aria-labelledby','paper-delete-title');
+  dialog.setAttribute('aria-describedby','paper-delete-detail');
+  dialog.innerHTML=`<form method="dialog">
+    <h2 id="paper-delete-title">${t('paper-delete')}</h2>
+    <strong class="paper-delete-name"></strong>
+    <p id="paper-delete-detail">${t('paper-delete-detail')}</p>
+    <div class="restart-options"><button value="cancel" autofocus>${t('paper-cancel')}</button><button value="delete">${t('paper-delete')}</button></div>
+  </form>`;
+  dialog.querySelector('.paper-delete-name').textContent=book.name||t('paper-booklet')+' '+book.id;
+  document.body.append(dialog);
+  dialog.addEventListener('close',()=>{
+    dialog.remove();
+    if(paperDialog===dialog)paperDialog=null;
+    if(!menu||hub!=='paper')return;
+    if(dialog.returnValue==='delete'&&deleteBooklet(booklets,id)){
+      updatePaper(booklets.active?`[data-action="paper-open-${booklets.active}"]`:'[data-action="paper-new"]');
+    }else root.querySelector(`[data-action="paper-delete-${id}"]`)?.focus({preventScroll:true});
+  },{once:true});
+  dialog.showModal();
+}
 function previewPaper(){
   const lang=languages.indexOf(save.lang);
   const status=root.querySelector('#paper-status');
@@ -526,6 +552,18 @@ root.addEventListener('click',event=>{
       updatePaper('#paper-name');
       return;
     }
+    if(/^paper-open-\d+$/.test(a)){
+      const id=Number(a.slice('paper-open-'.length));
+      if(booklets.books.some(book=>book.id===id)){
+        booklets.active=id;
+        updatePaper(`[data-action="${a}"]`);
+      }
+      return;
+    }
+    if(/^paper-delete-\d+$/.test(a)){
+      confirmDeleteBooklet(Number(a.slice('paper-delete-'.length)));
+      return;
+    }
     if(a==='paper-add'){
       const level=root.querySelector('#paper-add-level').value;
       if(addPaperPhase(activeBook(booklets),campaignKey(paperAddGame,Number(level))))updatePaper('[data-action="paper-add"]',level);
@@ -667,7 +705,7 @@ root.addEventListener('focusin',event=>{
 function updatePaper(focus,lastLevel){
   const stored=writeBooklets(storage,booklets);
   render();
-  if(lastLevel)root.querySelector('#paper-add-level').value=lastLevel;
+  if(lastLevel&&root.querySelector('#paper-add-level'))root.querySelector('#paper-add-level').value=lastLevel;
   root.querySelector(focus)?.focus({preventScroll:true});
   if(!stored)root.querySelector('#paper-status').textContent=t('paper-unsaved');
 }
@@ -676,7 +714,10 @@ root.addEventListener('input',({target})=>{
   if(!menu||hub!=='paper'||target.id!=='paper-name')return;
   const book=activeBook(booklets);
   book.name=paperName(target.value);
-  root.querySelector('#paper-book').selectedOptions[0].textContent=book.name||t('paper-booklet')+' '+book.id;
+  const row=root.querySelector(`[data-book-id="${book.id}"]`);
+  const name=book.name||t('paper-booklet')+' '+book.id;
+  row.querySelector('.paper-library-name').textContent=name;
+  row.querySelector('.paper-library-delete').setAttribute('aria-label',t('paper-delete')+' · '+name);
   if(!writeBooklets(storage,booklets))root.querySelector('#paper-status').textContent=t('paper-unsaved');
 });
 
@@ -693,8 +734,7 @@ root.addEventListener('change',e=>{
       root.querySelector('#paper-add-game')?.focus({preventScroll:true});
       return;
     }
-    if(id==='paper-book'&&booklets.books.some(entry=>entry.id===Number(value)))booklets.active=Number(value);
-    else if(id==='paper-layout'&&[1,2,4].includes(Number(value)))book.layout=Number(value);
+    if(id==='paper-layout'&&[1,2,4].includes(Number(value)))book.layout=Number(value);
     else if(id==='paper-filter'&&(!value||paperIds.includes(value)))book.filter=value;
     else return;
     updatePaper('#'+id,root.querySelector('#paper-add-level').value);

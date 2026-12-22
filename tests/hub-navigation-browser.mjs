@@ -35,6 +35,11 @@ try{
         await nav.locator('[data-action="view-'+name+'"]').click();
         await page.locator(selector).waitFor();
         assert.equal(new URL(page.url()).hash,'#'+name);
+        if(name==='paper'){
+          assert(await page.locator('.paper-library').isVisible(),lang+' biblioteca visível');
+          assert(await page.locator('.paper-editor').isVisible(),lang+' editor visível');
+          assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),lang+' No Papel sem corte');
+        }
       }
       await page.goBack();
       await page.locator('.extra-paper-list').waitFor();

@@ -1,6 +1,6 @@
 **[Play on mobile](https://luigiscofano.github.io/dot-and-rule/)** · **[Play on desktop](https://luigiscofano.github.io/dot-and-rule/)**
 
-**Progress** shows campaign completions by game, distinguishing assisted, unassisted and older completions. **On Paper** lets you save several named booklets on this device, add any of the 950 campaign levels across all 19 active games, and print one, two or four puzzles per A4 page, with answers at the end. Filter the preview and PDF to one game without changing the saved booklet.
+**Progress** shows campaign completions by game, distinguishing assisted, unassisted and older completions. **On Paper** lets you save several named booklets on this device, add any of the 950 campaign levels across all 19 active games, and print one, two or four puzzles per A4 page, with answers at the end. Filter the preview and PDF to one game without changing the saved booklet. The booklet library lets you select, create and delete individual booklets with confirmation, without affecting game progress.
 
 If an older menu is still showing, [open the current build](https://luigiscofano.github.io/dot-and-rule/jogar/) in the same browser. Do not clear site data: it stores your progress.
 

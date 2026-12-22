@@ -19,6 +19,8 @@ export function readBooklets(storage){
         keys:[...new Set(Array.isArray(book.keys)?book.keys.filter(canPrintPhase):[])],
       }];
     });
+    // Uma biblioteca vazia é uma escolha válida, não um erro de armazenamento.
+    if(Array.isArray(saved?.books)&&saved.books.length===0)return {active:null,books:[]};
     if(books.length)return {active:seen.has(saved.active)?saved.active:books[0].id,books};
   } catch {
     // Um armazenamento indisponível ou inválido não impede a impressão.
@@ -39,6 +41,15 @@ export function createBooklet(state){
   state.books.push(book);
   state.active=id;
   return book;
+}
+
+export function deleteBooklet(state,id){
+  const index=state.books.findIndex(book=>book.id===id);
+  if(index<0)return false;
+  state.books.splice(index,1);
+  // Ao excluir o caderno ativo, escolha o seguinte ou o anterior; nunca recrie um caderno.
+  if(state.active===id)state.active=state.books[Math.min(index,state.books.length-1)]?.id??null;
+  return true;
 }
 
 export function addPaperPhase(book,key){

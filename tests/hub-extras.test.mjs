@@ -59,3 +59,24 @@ test('separação de gabaritos funciona com páginas parcialmente preenchidas',(
     assert.ok(pages.slice(pages.length/2).every(page=>!page.includes('Folha de jogo')));
   }
 });
+
+test('excluir cadernos mantém os demais e uma biblioteca vazia continua vazia após recarregar',async()=>{
+  const {activeBook,createBooklet,deleteBooklet,readBooklets,writeBooklets}=await import('../src/app/paper-booklets.mjs');
+  let raw=null;
+  const storage={getItem:()=>raw,setItem:(_,value)=>{raw=value;}};
+  const state=readBooklets(storage);
+  const second=createBooklet(state),third=createBooklet(state);
+  second.name='Treino';
+  state.active=second.id;
+  assert.equal(deleteBooklet(state,999),false);
+  assert.equal(deleteBooklet(state,1),true);
+  assert.equal(activeBook(state),second);
+  assert.equal(deleteBooklet(state,second.id),true);
+  assert.equal(activeBook(state),third);
+  assert.equal(deleteBooklet(state,third.id),true);
+  assert.equal(state.active,null);
+  assert.equal(writeBooklets(storage,state),true);
+  const reloaded=readBooklets(storage);
+  assert.deepEqual(reloaded,{active:null,books:[]});
+  assert.deepEqual(createBooklet(reloaded).keys,[]);
+});
