@@ -11,7 +11,7 @@
 Pair each filled dot with an open circle. Each link must have a diamond at its exact midpoint. Use each diamond once. Links may cross.
 
 ### Controls
-Select either endpoint and then one of the opposite kind. The link can run at any angle. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+Select either endpoint and then one of the opposite kind. The link can run at any angle. Tap your first choice again to cancel. Tap either linked endpoint to remove the connection. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 ### First approach
 A diamond must be exactly halfway along the link, not merely somewhere on it. The link may be diagonal.
@@ -74,7 +74,7 @@ A fixed seed makes the example reproducible. Difficulty is selected by the engin
 Ligue cada ponto cheio a um círculo vazio. Cada ligação precisa de um losango no seu ponto médio exato. Use cada losango uma vez. Linhas podem cruzar.
 
 ### Controles
-Selecione uma ponta e depois uma do outro tipo. A ligação pode ter qualquer inclinação. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+Selecione uma ponta e depois uma do outro tipo. A ligação pode ter qualquer inclinação. Toque de novo na primeira escolha para cancelar. Toque em qualquer ponta ligada para remover a ligação. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 ### Primeira abordagem
 O losango precisa estar no meio exato do segmento, não só sobre ele. A ligação pode ser diagonal.
@@ -137,7 +137,7 @@ Uma semente fixa torna a amostra reproduzível. O motor seleciona a faixa; a mé
 Une cada punto lleno con un círculo vacío. Cada conexión debe tener un rombo en su punto medio exacto. Usa cada rombo una vez. Las líneas pueden cruzarse.
 
 ### Controles
-Selecciona un extremo y luego otro del tipo opuesto. La conexión puede tener cualquier inclinación. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+Selecciona un extremo y luego otro del tipo opuesto. La conexión puede tener cualquier inclinación. Vuelve a tocar la primera elección para cancelar. Toca cualquiera de los extremos unidos para eliminar la conexión. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 ### Primer enfoque
 El rombo debe estar en el centro exacto del segmento, no solo sobre él. La conexión puede ser diagonal.
@@ -200,7 +200,7 @@ Una semilla fija hace reproducible la muestra. El motor elige la franja; el indi
 Reliez chaque point plein à un cercle vide. Chaque lien doit avoir un losange en son milieu exact. Utilisez chaque losange une fois. Les liens peuvent se croiser.
 
 ### Commandes
-Sélectionnez une extrémité, puis une autre du type opposé. Le lien peut avoir n’importe quelle inclinaison. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+Sélectionnez une extrémité, puis une autre du type opposé. Le lien peut avoir n’importe quelle inclinaison. Touchez à nouveau le premier choix pour annuler. Touchez l’une des extrémités reliées pour supprimer la liaison. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 ### Première approche
 Le losange doit se trouver au milieu exact du segment, pas seulement dessus. Le segment peut être diagonal.

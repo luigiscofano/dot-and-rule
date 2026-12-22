@@ -113,3 +113,7 @@ O subtítulo tipográfico `Pencil Puzzles` aparece apenas no catálogo, separado
 No Papel inclui todos os 16 jogos ativos, com as 50 fases oficiais de cada jogo. Os módulos `print-grids.mjs`, `print-patterns.mjs` e `print-routes.mjs` adaptam pistas e gabaritos para SVG em escala de cinza; a solução usa o motor do mesmo tabuleiro, sem alterar as regras no site. Jogos arquivados não aparecem no seletor.
 
 Blackout, Misprint e Stride foram arquivados em 22/12/2026. As 50 chaves de fase por jogo e registros históricos de diário continuam arquivados; os cadernos mantêm referências a fases retiradas, mas a interface e a exportação mostram apenas jogos ativos.
+
+### Jogadas reversíveis pelo tabuleiro
+
+Em Seams, Dial, Perforate e Halfway, tocar novamente na primeira ponta cancela a seleção; tocar em qualquer ponta de uma ligação já feita remove apenas aquela ligação. A remoção também é possível em modo assistido, pois elimina uma restrição em vez de introduzir outra. Os demais jogos preservam os ciclos de marcas, canais e interruptores e as pistas fixas continuam intocáveis. Uma fase concluída mantém o bloqueio de vitória e pode ser retomada pelo botão Desfazer.

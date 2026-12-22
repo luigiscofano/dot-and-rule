@@ -344,7 +344,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 
 **Symboles et indices:** Les points sont des extrémités ; un trait forme une paire ; chaque nombre au croisement concerne les quatre cases autour.
 
-**Commandes:** Touchez deux voisins par un côté pour les relier. Touchez le premier à nouveau pour annuler. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+**Commandes:** Touchez deux voisins par un côté pour les relier. Touchez le premier à nouveau pour annuler. Touchez l’une des extrémités reliées pour supprimer la liaison. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 **Première approche:** L’indice compte les paires entières dans ses quatre cases, pas les extrémités seules. Vérifiez que votre paire ne bloque pas une autre jointure nécessaire.
 
@@ -395,7 +395,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 
 **Symboles et indices:** Les nombres du cercle sont des extrémités, les traits sont des paires et la liste séparée donne les sommes à atteindre.
 
-**Commandes:** Touchez deux positions pour les relier. Touchez à nouveau la première pour annuler. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+**Commandes:** Touchez deux positions pour les relier. Touchez à nouveau la première pour annuler. Touchez l’une des extrémités reliées pour supprimer la liaison. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 **Première approche:** Soustrayez la valeur d’une extrémité de la cible pour trouver l’autre. Vérifiez si la corde en croiserait une autre.
 
@@ -497,7 +497,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 
 **Symboles et indices:** Point plein et cercle vide forment des coins opposés ; les rectangles ombrés indiquent les cases occupées.
 
-**Commandes:** Touchez les marques opposées dans n’importe quel ordre. Un rectangle peut faire une seule case de large ou de haut. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+**Commandes:** Touchez les marques opposées dans n’importe quel ordre. Un rectangle peut faire une seule case de large ou de haut. Touchez à nouveau le premier choix pour annuler. Touchez l’une des extrémités reliées pour supprimer la liaison. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 **Première approche:** Lisez chaque paire proposée comme partie d’un rectangle. Vérifiez l’espace qu’il réserve avant de choisir une autre paire.
 
@@ -548,7 +548,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 
 **Symboles et indices:** Points pleins et cercles vides sont les extrémités ; les losanges sont les milieux obligatoires, pas des étapes. Si un milieu partage une case avec une extrémité, un losange plus grand entoure le point ou le cercle sans le masquer. Un contour pointillé indique un milieu déjà utilisé.
 
-**Commandes:** Sélectionnez une extrémité, puis une autre du type opposé. Le lien peut avoir n’importe quelle inclinaison. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+**Commandes:** Sélectionnez une extrémité, puis une autre du type opposé. Le lien peut avoir n’importe quelle inclinaison. Touchez à nouveau le premier choix pour annuler. Touchez l’une des extrémités reliées pour supprimer la liaison. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 **Première approche:** Le losange doit se trouver au milieu exact du segment, pas seulement dessus. Le segment peut être diagonal.
 

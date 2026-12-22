@@ -344,7 +344,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 
 **Symbols and clues:** Dots are endpoints; a line is a pair; each number at an intersection belongs to its four surrounding cells.
 
-**Controls:** Tap two side neighbours to connect them. Tap the first one again to cancel. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+**Controls:** Tap two side neighbours to connect them. Tap the first one again to cancel. Tap either linked endpoint to remove the connection. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 **First approach:** A clue counts whole pairs inside its four cells, not single endpoints. Check that your pair does not take away space needed by another seam.
 
@@ -395,7 +395,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 
 **Symbols and clues:** Circle numbers are endpoints, lines are pairs, and the separate totals list supplies the sums to match.
 
-**Controls:** Tap two positions to join them. Tap your first choice again to cancel. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+**Controls:** Tap two positions to join them. Tap your first choice again to cancel. Tap either linked endpoint to remove the connection. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 **First approach:** Subtract a chosen end value from a pending target to find its partner. Check whether that chord would cross another.
 
@@ -497,7 +497,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 
 **Symbols and clues:** Filled dot and hollow circle mark opposite corners; shaded rectangles show occupied cells.
 
-**Controls:** Tap the two opposite marks in either order. A rectangle may be one cell wide or high. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+**Controls:** Tap the two opposite marks in either order. A rectangle may be one cell wide or high. Tap your first choice again to cancel. Tap either linked endpoint to remove the connection. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 **First approach:** Read each proposed pair as part of a rectangle. Check the space it reserves before choosing another pair.
 
@@ -548,7 +548,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 
 **Symbols and clues:** Filled dots and hollow circles are endpoints; diamonds are required midpoints, not waypoints. When a midpoint shares a square with an endpoint, a larger outlined diamond surrounds the dot or circle without covering it. A dashed outline marks a used midpoint.
 
-**Controls:** Select either endpoint and then one of the opposite kind. The link can run at any angle. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+**Controls:** Select either endpoint and then one of the opposite kind. The link can run at any angle. Tap your first choice again to cancel. Tap either linked endpoint to remove the connection. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 **First approach:** A diamond must be exactly halfway along the link, not merely somewhere on it. The link may be diagonal.
 

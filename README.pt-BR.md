@@ -344,7 +344,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 
 **Símbolos e pistas:** Pontos são pontas; a linha indica um par; cada número na interseção vale para as quatro casas ao redor.
 
-**Controles:** Toque em dois vizinhos pelo lado para ligá-los. Toque de novo no primeiro para cancelar. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+**Controles:** Toque em dois vizinhos pelo lado para ligá-los. Toque de novo no primeiro para cancelar. Toque em qualquer ponta ligada para remover a ligação. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 **Primeira abordagem:** A pista conta pares inteiros nas quatro casas, não pontas soltas. Confira se o par não tira espaço de outra emenda necessária.
 
@@ -395,7 +395,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 
 **Símbolos e pistas:** Números no círculo são pontas, segmentos são pares, e a lista separada traz as somas pedidas.
 
-**Controles:** Toque em duas posições para ligá-las. Toque de novo na primeira para cancelar. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+**Controles:** Toque em duas posições para ligá-las. Toque de novo na primeira para cancelar. Toque em qualquer ponta ligada para remover a ligação. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 **Primeira abordagem:** Subtraia o valor de uma ponta do alvo pendente para encontrar a outra. Confira se a corda cruzaria outra.
 
@@ -497,7 +497,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 
 **Símbolos e pistas:** Ponto cheio e círculo vazio são cantos opostos; retângulos sombreados indicam casas ocupadas.
 
-**Controles:** Toque nas marcas opostas em qualquer ordem. Um retângulo pode ter só uma casa de largura ou altura. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+**Controles:** Toque nas marcas opostas em qualquer ordem. Um retângulo pode ter só uma casa de largura ou altura. Toque de novo na primeira escolha para cancelar. Toque em qualquer ponta ligada para remover a ligação. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 **Primeira abordagem:** Leia cada par proposto como parte de um retângulo. Confira o espaço que ele reserva antes de escolher outro.
 
@@ -548,7 +548,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 
 **Símbolos e pistas:** Pontos cheios e círculos vazios são pontas; os losangos são pontos médios obrigatórios, não paradas. Quando o ponto médio divide a casa com uma extremidade, um losango maior contorna o ponto ou círculo sem cobri-lo. O contorno tracejado indica um ponto médio usado.
 
-**Controles:** Selecione uma ponta e depois uma do outro tipo. A ligação pode ter qualquer inclinação. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+**Controles:** Selecione uma ponta e depois uma do outro tipo. A ligação pode ter qualquer inclinação. Toque de novo na primeira escolha para cancelar. Toque em qualquer ponta ligada para remover a ligação. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 **Primeira abordagem:** O losango precisa estar no meio exato do segmento, não só sobre ele. A ligação pode ser diagonal.
 

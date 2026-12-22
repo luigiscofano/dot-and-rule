@@ -226,7 +226,7 @@ function pathBoard(id,l,s,t,done){
     const blocked=rigid&&l.blocks.includes(i), crossedOut=rigid&&!blocked&&s.board.notes.includes(i);
     const classes=(blocked?'striped':marked||hollow?'printed-pin':crossedOut?'crossed':rigid?'vacant':'')+
       ((inPath.has(i)||dots.includes(i))?' played':'')+(i===s.selected||i===last?' selected':'')+(sharedCenters.has(i)?' shared-center':'');
-    const off=done||blocked||(stride?(!marked||i===l.start||dots.includes(i)):!rigid&&((!marked&&!hollow)||inPath.has(i)));
+    const off=done||blocked||(stride?(!marked||i===l.start||dots.includes(i)):!rigid&&(!marked&&!hollow));
     return cell(i,w,t,hollow?'<i class="hollow-dot" aria-hidden="true"></i>':marked?symbol(0):crossedOut?crossed:'',
       [t(blocked?'blocked':hollow?'hollow-circle':marked?'dot':crossedOut?'cross':'empty'),...(i===last?[t('selected')]:[])],classes,off);
   }).join('');
@@ -334,7 +334,7 @@ function coverBoard(id,l,s,t,done){
     }
     const dot=id==='13'||l.solid.includes(i), hollow=id==='22'&&l.hollow.includes(i);
     return cell(i,w,t,dot?symbol(0):hollow?ring:'',[t(dot?'dot':hollow?'hollow-circle':'empty'),...(used.has(i)?[t('paired')]:[])],
-      (dot||hollow?'printed-pin':'vacant')+select+(used.has(i)?' played':''),done||used.has(i)||!(dot||hollow));
+      (dot||hollow?'printed-pin':'vacant')+select+(used.has(i)?' played':''),done||!(dot||hollow));
   }).join('');
   const overlay=id==='13'
     ? lineLayer(w,h,pairs.map(([a,b])=>segment(a,b,w,'route')).join(''))+l.c.map(([y,x,n])=>{
@@ -366,7 +366,7 @@ function circularBoard(id,l,s,t,done){
     const label=[t('ring-position')+' '+(pulse?value:i+1),...(!pulse?[String(value)]:[]),...(count===null?[]:[count+'/'+target]),...(used?[t('paired')]:[]),...(crossedOut?[t('cross')]:[])].join(', ');
     const inner=String(value)+(count===null?'':`<small>${count}/${target}</small>`)+(crossedOut?crossed:'');
     return `<div class="ring-slot" style="left:${x}%;top:${y}%">${button('c'+i,label,inner,
-      {className:'ring-peg '+(met?'matching ':'')+(active?'selected ':'')+(used?'played':'')+(crossedOut?' crossed':''),pressed:active,off:done||used})}</div>`;
+      {className:'ring-peg '+(met?'matching ':'')+(active?'selected ':'')+(used?'played':'')+(crossedOut?' crossed':''),pressed:active,off:done})}</div>`;
   }).join('');
   const targets=pulse?'':`<div class="ring-targets" role="list" aria-label="${t('dial-goals')}">${l.c.map((n,i)=>{
     const completed=l.c.slice(0,i+1).filter(k=>k===n).length<=matched.filter(k=>k===n).length;
