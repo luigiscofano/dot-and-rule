@@ -1,5 +1,5 @@
 import {hubExtraCopy,paperPage,progressPage} from './hub-extras.mjs';
-import {activeBook,addPaperPhase,createBooklet,deleteBooklet,includedPhases,paperIds,paperName,readBooklets,writeBooklets} from './paper-booklets.mjs';
+import {activeBook,addPaperPhase,createBooklet,deleteBooklet,includedPhases,paperIds,paperName,readBooklets,saveBooklets} from './paper-booklets.mjs';
 import {campaignLevels,campaignEntry,campaignPosition,campaignNeighbor} from './campaign-order.mjs';
 import {boardHint} from '../logic/board-hints.mjs';
 import {describeBoardHint} from './board-hint-copy.mjs';
@@ -355,7 +355,7 @@ function openCampaign(game,openerAction){
   dialog.querySelector('h2').focus();
 }
 // Os IDs dos tabuleiros seguem a campanha; editar o caderno não altera partidas.
-const booklets=readBooklets(storage);
+let booklets=readBooklets(storage);
 let paperAddGame='25';
 let paperDialog;
 let progressTier='all';
@@ -702,23 +702,42 @@ root.addEventListener('focusin',event=>{
   const action=event.target.dataset.action;
   if(rejectedCycle&&/^c\d+$/.test(action??'')&&Number(action.slice(1))!==rejectedCycle.cell) rejectedCycle=null;
 });
+// Uma aba desatualizada nunca deve sobrescrever a biblioteca que outra acabou de editar.
+function savePaperState(){
+  const result=saveBooklets(storage,booklets);
+  if(result==='conflict')booklets=readBooklets(storage);
+  return result;
+}
+function reportPaperSave(result){
+  if(result==='saved')return;
+  const status=root.querySelector('#paper-status');
+  status.textContent=t(result==='conflict'?'paper-conflict':'paper-unsaved');
+  if(result==='conflict')status.scrollIntoView({block:'nearest'});
+}
 function updatePaper(focus,lastLevel){
-  const stored=writeBooklets(storage,booklets);
+  const result=savePaperState();
   render();
-  if(lastLevel&&root.querySelector('#paper-add-level'))root.querySelector('#paper-add-level').value=lastLevel;
-  root.querySelector(focus)?.focus({preventScroll:true});
-  if(!stored)root.querySelector('#paper-status').textContent=t('paper-unsaved');
+  if(result!=='conflict'&&lastLevel&&root.querySelector('#paper-add-level'))root.querySelector('#paper-add-level').value=lastLevel;
+  if(result==='conflict')root.querySelector('[data-action="paper-new"]')?.focus({preventScroll:true});
+  else root.querySelector(focus)?.focus({preventScroll:true});
+  reportPaperSave(result);
 }
 
 root.addEventListener('input',({target})=>{
   if(!menu||hub!=='paper'||target.id!=='paper-name')return;
   const book=activeBook(booklets);
   book.name=paperName(target.value);
-  const row=root.querySelector(`[data-book-id="${book.id}"]`);
-  const name=book.name||t('paper-booklet')+' '+book.id;
-  row.querySelector('.paper-library-name').textContent=name;
-  row.querySelector('.paper-library-delete').setAttribute('aria-label',t('paper-delete')+' · '+name);
-  if(!writeBooklets(storage,booklets))root.querySelector('#paper-status').textContent=t('paper-unsaved');
+  const result=savePaperState();
+  if(result==='conflict'){
+    render();
+    root.querySelector('[data-action="paper-new"]')?.focus({preventScroll:true});
+  }else {
+    const row=root.querySelector(`[data-book-id="${book.id}"]`);
+    const name=book.name||t('paper-booklet')+' '+book.id;
+    row.querySelector('.paper-library-name').textContent=name;
+    row.querySelector('.paper-library-delete').setAttribute('aria-label',t('paper-delete')+' · '+name);
+  }
+  reportPaperSave(result);
 });
 
 root.addEventListener('change',e=>{

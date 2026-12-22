@@ -80,3 +80,22 @@ test('excluir cadernos mantém os demais e uma biblioteca vazia continua vazia a
   assert.deepEqual(reloaded,{active:null,books:[]});
   assert.deepEqual(createBooklet(reloaded).keys,[]);
 });
+
+test('uma aba com estado antigo não restaura cadernos excluídos ou altera uma versão mais recente',async()=>{
+  const {readBooklets,createBooklet,deleteBooklet,saveBooklets}=await import('../src/app/paper-booklets.mjs');
+  let raw=null;
+  const storage={getItem:()=>raw,setItem:(_,next)=>{raw=next;}};
+  const first=readBooklets(storage);
+  createBooklet(first).name='Segundo';
+  assert.equal(saveBooklets(storage,first),'saved');
+  const other=readBooklets(storage);
+  deleteBooklet(first,1);
+  assert.equal(saveBooklets(storage,first),'saved');
+  other.books[1].name='Nome antigo';
+  assert.equal(saveBooklets(storage,other),'conflict');
+  const fresh=readBooklets(storage);
+  assert.deepEqual(fresh.books.map(book=>book.name),['Segundo']);
+  fresh.books[0].name='Nome novo';
+  assert.equal(saveBooklets(storage,fresh),'saved');
+  assert.equal(readBooklets(storage).books[0].name,'Nome novo');
+});
