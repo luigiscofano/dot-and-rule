@@ -3,6 +3,49 @@ import {games} from '../src/app/session.mjs';
 import assert from 'node:assert/strict';
 const b=await chromium.launch();
 const appUrl=process.env.APP_URL??'http://127.0.0.1:8765';
+// Confirma que a elevação não modifica as tintas, mesmo nas categorias preenchidas.
+async function cardAppearance(button){
+  return button.evaluate(el=>{
+    const style=getComputedStyle(el);
+    return [style.color,style.backgroundColor,
+      ...[...el.querySelectorAll('.catalog-title,.guide-description,.guide-emblem')].map(part=>getComputedStyle(part).color)];
+  });
+}
+for(const touch of [false,true]){
+ for(const reducedMotion of ['no-preference','reduce']){
+  const p=await b.newPage({viewport:{width:touch?390:1440,height:844},hasTouch:touch,isMobile:touch,reducedMotion,serviceWorkers:'block'});
+  await p.goto(appUrl);await p.locator('.home-menu').waitFor();
+  for(const theme of ['light','dark']){
+   for(const compact of [false,true]){
+    await p.locator('[data-action="view-settings"]').click();
+    await p.locator('[data-action="preference-theme-'+theme+'"]').click();
+    await p.locator('#menu-compact').setChecked(compact);
+    await p.locator('[data-action="view-menu"]').click();
+    for(const category of ['position','lines','patterns']){
+     const button=p.locator('.catalog-guide-card[data-category="'+category+'"]').first();
+     const card=button.locator('..');
+     await button.scrollIntoViewIfNeeded();
+     await p.mouse.move(0,0);
+     const initial=await cardAppearance(button);
+     const gesture={pointerType:'touch',pointerId:1,isPrimary:true,clientX:5,clientY:5};
+     if(touch){
+      await button.dispatchEvent('pointerdown',gesture);
+      await p.waitForFunction(el=>el.classList.contains('button-held'),await button.elementHandle());
+     }else await button.hover();
+     assert.deepEqual(await cardAppearance(button),initial,category+' deve manter as cores');
+     if(reducedMotion==='no-preference'&&(touch||await p.evaluate(()=>matchMedia('(hover:hover) and (pointer:fine)').matches))){
+      await p.waitForFunction(el=>getComputedStyle(el).transform!=='none',await card.elementHandle());
+     }else assert.equal(await card.evaluate(el=>getComputedStyle(el).transform),'none');
+     if(touch) await button.dispatchEvent('pointercancel',gesture);
+     else await p.mouse.move(0,0);
+     await p.waitForFunction(el=>getComputedStyle(el).transform==='none',await card.elementHandle());
+    }
+   }
+  }
+  await p.close();
+ }
+}
+console.log('Pop de cartões: mouse, toque, cores e movimento reduzido OK');
 for(const width of [320,390,844,1440]){
  const touch=width<500;
  const p=await b.newPage({viewport:{width,height:844},hasTouch:touch,isMobile:touch,reducedMotion:'reduce',serviceWorkers:'block'});
