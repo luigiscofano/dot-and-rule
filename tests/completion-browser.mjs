@@ -54,6 +54,14 @@ try {
     await page.waitForFunction(()=>document.activeElement?.dataset.action==='restart');
     assert.equal(await page.locator('.victory').count(),0);
     assert.equal(await style('l1'),'dotted');
+    // Uma dica explícita impede que a tentativa seja registrada como sem ajuda.
+    await press('hint');
+    await page.reload();
+    for(const i of [3,6,11]) await press('c'+i);
+    assert.equal(await style('l1'),'dotted');
+    await press('restart');
+    await page.getByRole('dialog',{name:'Reiniciar esta fase?'}).getByRole('button',{name:'Reiniciar',exact:true}).click();
+    await page.locator('.restart-dialog').waitFor({state:'detached'});
     for(const i of [3,6,11]) await press('c'+i);
     assert.equal(await style('l1'),'solid');
     await press('l10');

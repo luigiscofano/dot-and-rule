@@ -19,7 +19,7 @@ O navegador verifica o rodapé de autoria e a seção Sobre nos quatro idiomas, 
 
 A regressão da margem segura superior verifica uma superfície opaca sem sobreposição da marca nos tamanhos móveis; o efeito nativo de desfoque do iOS requer validação em um iPhone real.
 
-`editorial-browser.mjs` abre os 19 jogos em 320, 390, 844 e 1440 px nos dois temas, verifica a grade normal e compacta e a ausência de rolagem horizontal. A interface editorial compartilha a paleta de papel e cores de categoria em `src/app/editorial.css`; o navegador verifica cartões regulares e compactos, contraste, dimensões de controles, navegação, ações e jogabilidade. O mesmo roteiro verifica o pop dos cartões nos modos regular e compacto, tanto com mouse quanto com toque prolongado, sem alteração da cor de texto, ícones ou fundo, inclusive em movimento reduzido.
+`campaign-badges-browser.mjs` usa progresso sintético em contexto isolado para verificar os dois selos, o caso legado, campanhas incompletas, os atalhos livres e a posição nos dois temas e modos de grade em quatro larguras. `entrance.test.mjs` verifica a regra nos 19 jogos, incluindo registros de desafios diários que não contam para a campanha. `editorial-browser.mjs` abre os 19 jogos em 320, 390, 844 e 1440 px nos dois temas, verifica a grade normal e compacta e a ausência de rolagem horizontal. A interface editorial compartilha a paleta de papel e cores de categoria em `src/app/editorial.css`; o navegador verifica cartões regulares e compactos, contraste, dimensões de controles, navegação, ações e jogabilidade. O mesmo roteiro verifica o pop dos cartões nos modos regular e compacto, tanto com mouse quanto com toque prolongado, sem alteração da cor de texto, ícones ou fundo, inclusive em movimento reduzido.
 
 O navegador testa a grade compacta em 320, 390 e 1440 px, a vista regular, os filtros e a navegação por teclado e toque, o foco na página de configurações, o tema e o idioma sincronizados e a persistência após recarga.
 
@@ -111,7 +111,7 @@ O teste de navegador em Chromium confere a ordem e a pausa entre o & e o ponto e
 - `node tests/expert-browser.mjs` valida as quatro opções e seus nomes em EN/PT-BR/ES/FR, a geração e reabertura de Inflow Muito difícil pelo navegador e a exibição de um tabuleiro V3 de cada jogo em celular e computador.
 
 `completion.test.mjs` verifica a migração e a prioridade de uma conclusão
-sem modo assistido. `completion-browser.mjs` joga duas fases de Mirror Line
+sem ajuda. `completion-browser.mjs` joga duas fases de Mirror Line
 por toque e teclado, confere os dois contornos e o ✓ sem contorno de vitórias antigas,
 mede a folga do número e do ✓ na fase 10, alterna o modo assistido,
 recupera o progresso e testa a navegação após a vitória.

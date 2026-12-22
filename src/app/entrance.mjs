@@ -20,6 +20,9 @@ const shellLabels = {
   'menu-appearance':['Appearance','Aparência','Apariencia','Apparence'],
   'menu-theme-light':['Light mode','Modo claro','Modo claro','Mode clair'],
   'menu-theme-dark':['Dark mode','Modo escuro','Modo oscuro','Mode sombre'],
+  'campaign-complete-help':['Campaign completed with help','Campanha concluída com ajuda','Campaña completada con ayuda','Campagne terminée avec aide'],
+  'campaign-complete-solo':['Campaign mastered without help','Campanha concluída sem ajuda','Campaña completada sin ayuda','Campagne terminée sans aide'],
+  'campaign-complete-legacy':['Campaign completed (help not recorded)','Campanha concluída (ajuda não registrada)','Campaña completada (ayuda no registrada)','Campagne terminée (aide non enregistrée)'],
   progress:['levels completed','fases concluídas','niveles completados','niveaux terminés'],
 };
 export const entranceCopy=(key,lang)=>shellLabels[key]?.[lang];
@@ -56,12 +59,25 @@ export function catalogNumbers(groups, games) {
 
 const levelsIcon='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.5h4v-4h4v-4h4M4 17h12"/></svg>';
 
-export function gameMenu({groups, games, numbers, t, action, completed, limit=()=>10, dailyStatus=()=>({}), lang, compact=false, language=0}) {
+// Só as fases oficiais contam; registros antigos sem classificação nunca ganham a coroa.
+export function campaignSeal(counts) {
+  if(!counts?.total || counts.solved!==counts.total) return null;
+  if(counts.solo===counts.total) return 'solo';
+  return counts.help>0?'help':'legacy';
+}
+const campaignStamp=`<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="2.4 2.6"/><path d="m7.5 12 3 3L17 8.5"/></svg>`;
+const campaignCrown=`<svg aria-hidden="true" focusable="false" viewBox="0 0 36 36" fill="none" stroke="#b78318" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24c-4-6 0-13 6-13 3 0 5 2 6 5 1-3 3-5 6-5 6 0 10 7 6 13M10 24c0-5 2-9 8-12 6 3 8 7 8 12M18 8v16"/><path d="M18 8c-4-1-4-5 0-2 4-3 4 1 0 2ZM6 24q12 2 24 0l-2 6q-10 2-20 0Z"/><g fill="#346bac" stroke="none"><circle cx="12" cy="28" r="1.3"/><path d="m18 25.6 2.5 2.5-2.5 2.5-2.5-2.5Z"/><circle cx="24" cy="28" r="1.3"/></g></svg>`;
+const sealMarkup=kind=>kind?`<span class="campaign-badge campaign-badge--${kind}" aria-hidden="true">${kind==='solo'?campaignCrown:campaignStamp}</span>`:'';
+
+export function gameMenu({groups, games, numbers, t, action, completed, limit=()=>10, campaignProgress=()=>null, dailyStatus=()=>({}), lang, compact=false, language=0}) {
   const sections=groups.map(group=>{
     const shelf=gamesInGroup(games,group);
     const entries=shelf.map(game=>{
-      const count=completed(game.id);
-      const progress=count?`<small class="guide-progress">${count}/${limit(game.id)}</small>`:'';
+      const counts=campaignProgress(game.id);
+      const count=counts?.solved??completed(game.id);
+      const progress=count?`<small class="guide-progress">${count}/${counts?.total??limit(game.id)}</small>`:'';
+      const seal=campaignSeal(counts);
+      const sealLabel=seal?t('campaign-complete-'+seal):'';
       const description=catalogDescription(game.id,language)??'';
       const daily=dailyStatus(game.id);
       return `<div class="guide-card">${action('g'+game.id,`<span class="guide-art"><span class="guide-emblem">${catalogIcon(game.id)}</span></span>
@@ -69,10 +85,10 @@ export function gameMenu({groups, games, numbers, t, action, completed, limit=()
         <span class="guide-description">${description}</span>${progress}</span>`,{
           className:'catalog-guide-card',
           attrs:`data-category="${game.group}" data-catalog-index="${numbers.get(game.id)}"`,
-          label:`${game.title} · ${t('menu-daily')}`,
+          label:`${game.title} · ${t('menu-daily')}${sealLabel?' · '+sealLabel:''}`,
         })}${calendarButton(action,lang,game,daily)}${action('catalog-levels-'+game.id,levelsIcon,{
         className:'catalog-levels-trigger',label:t('campaign-levels')+' · '+game.title,attrs:'aria-haspopup="dialog"',
-      })}</div>`;
+      })}${sealMarkup(seal)}</div>`;
     }).join('');
     return `<section class="guide-shelf" data-category="${group}">
       <h2><span aria-hidden="true" class="catalog-dot"></span>${t(group)}</h2>
