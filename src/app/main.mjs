@@ -1,3 +1,4 @@
+import {readProgressOrder,writeProgressOrder,openProgressOrder} from './progress-order.mjs';
 import {hubExtraCopy,paperPage,progressPage} from './hub-extras.mjs';
 import {activeBook,addPaperPhase,createBooklet,deleteBooklet,includedPhases,paperIds,paperName,readBooklets,writeBooklets} from './paper-booklets.mjs';
 import {campaignLevels,campaignEntry,campaignPosition,campaignNeighbor} from './campaign-order.mjs';
@@ -52,6 +53,8 @@ panel?.addEventListener('click',event=>{
 });
 const groups = ['position','lines','patterns'];
 const numbers = catalogNumbers(groups,games);
+const defaultProgressOrder=[...numbers.keys()];
+let progressOrder=readProgressOrder(storage,defaultProgressOrder),progressOrderDialog;
 let menu = true, randomOpen = false, randomDifficulty = difficulties[0], message = null;
 const wideGame=matchMedia('(min-width: 920px)');
 let hub='menu';
@@ -429,7 +432,7 @@ function render() {
     const date=new Date();
     catalogDate=hub==='menu'?dailyStamp(date):null;
     const view=hub==='settings'?settingsPage({t,options:languageOptions(save.lang),compact:save.compact,dark:isDark(),action})
-      :hub==='progress'?progressPage({t,action,games,levelsFor:campaignLevels,completed:save.completed,tier:progressTier})
+      :hub==='progress'?progressPage({t,action,games:progressOrder.map(gameFor),levelsFor:campaignLevels,completed:save.completed,tier:progressTier})
       :hub==='paper'?paperPage({t,action,gameFor,levelsFor:campaignLevels,books:booklets.books,book:activeBook(booklets),addGame:paperAddGame})
       :gameMenu({groups,games,numbers,t,action,compact:save.compact,language,lang:save.lang,
         dailyStatus:id=>dailyStreak(save.completed,dailyPuzzle(date,id)),
@@ -545,6 +548,16 @@ root.addEventListener('click',event=>{
     return;
   }
   if(menu&&a.startsWith('view-')){switchHub(a.slice(5));return;}
+  if(menu&&hub==='progress'&&a==='progress-reorder'){
+    if(progressOrderDialog?.open)return;
+    progressOrderDialog=openProgressOrder({order:progressOrder,defaults:defaultProgressOrder,games,t,
+      onSave:order=>{
+        if(!writeProgressOrder(storage,order))return false;
+        progressOrder=order;render();return true;
+      },
+      onClose:()=>{progressOrderDialog=null;root.querySelector('[data-action="progress-reorder"]')?.focus({preventScroll:true});}});
+    return;
+  }
   if(menu&&hub==='paper'){
     if(a==='preview-paper'){previewPaper();return;}
     if(a==='paper-new'){

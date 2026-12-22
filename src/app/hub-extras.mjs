@@ -9,6 +9,14 @@ const labels={
   'progress-solo':['Without help','Sem ajuda','Sin ayuda','Sans aide'],
   'progress-help':['With help','Com ajuda','Con ayuda','Avec aide'],
   'progress-legacy':['Help not recorded','Assistência não registrada','Ayuda no registrada','Aide non enregistrée'],
+  'progress-reorder':['Reorder','Reorganizar','Reordenar','Réorganiser'],
+  'progress-reorder-help':['Drag the handles or use the arrows to change the order of games.','Arraste pelas alças ou use as setas para mudar a ordem dos jogos.','Arrastra los controles o usa las flechas para cambiar el orden de los juegos.','Faites glisser les poignées ou utilisez les flèches pour modifier l’ordre des jeux.'],
+  'progress-order-reset':['Menu order','Ordem do menu','Orden del menú','Ordre du menu'],
+  'progress-order-save':['Save order','Salvar ordem','Guardar orden','Enregistrer l’ordre'],
+  'progress-order-error':['Could not save the order.','Não foi possível salvar a ordem.','No se pudo guardar el orden.','Impossible d’enregistrer l’ordre.'],
+  'progress-up':['Move up','Mover para cima','Mover arriba','Monter'],
+  'progress-down':['Move down','Mover para baixo','Mover abajo','Descendre'],
+  'progress-drag':['Drag to reorder','Arrastar para reorganizar','Arrastrar para reordenar','Glisser pour réorganiser'],
   'progress-all':['All difficulties','Todas as dificuldades','Todas las dificultades','Toutes les difficultés'],
   'paper-intro':['Build a puzzle booklet to print and solve in pencil.','Monte seu caderno de puzzles para imprimir e resolver a lápis.','Prepara un cuaderno de puzzles para imprimir y resolver con lápiz.','Composez un carnet de grilles à imprimer et à résoudre au crayon.'],
   'paper-answers':['Answers on separate pages','Gabaritos em páginas separadas','Soluciones en páginas separadas','Solutions sur des pages séparées'],
@@ -73,7 +81,7 @@ export function progressPage({t,action,games,levelsFor,completed,tier}){
   const filter=hasTiers?`<label class="extra-filter"><span>${t('difficulty')}</span><select id="progress-tier">${['all','easy','medium','hard','expert'].map(key=>`<option value="${key}" ${key===tier?'selected':''}>${t(key==='all'?'progress-all':key)}</option>`).join('')}</select></label>`:'';
   return `<main class="hub-extra">${heading(t('hub-progress'),t('progress-intro'))}
     <section class="extra-summary"><strong><b>${totals.solved}</b> ${t('progress-solved')}</strong><div class="extra-counts">${countLine(t,totals)}</div></section>
-    ${filter}<div class="extra-progress-grid">${rows}</div></main>`;
+    <div class="progress-tools">${filter}${action('progress-reorder',t('progress-reorder'),{attrs:'aria-haspopup="dialog"'})}</div><div class="extra-progress-grid">${rows}</div></main>`;
 }
 
 export function paperPage({t,action,gameFor,levelsFor,books,book,addGame}){
