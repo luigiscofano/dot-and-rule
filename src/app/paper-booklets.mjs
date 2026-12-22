@@ -1,6 +1,6 @@
-import {canPrintPhase} from './print-phase.mjs';
+import {canPrintPhase,printGameIds} from './print-phase.mjs';
 
-export const paperIds=Object.freeze(['25','28','27']);
+export const paperIds=printGameIds;
 const storageKey='dot-and-rule:paper-booklets:v1';
 const defaultPhases=['25:1','28:4','27:7'];
 export const paperName=name=>typeof name==='string'?name.trim().slice(0,72):'';

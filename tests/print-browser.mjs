@@ -33,6 +33,8 @@ try{
     await page.locator('.field').waitFor();
     assert.equal(await page.locator('[data-action="print-phase"]').count(),0);
     await page.goto(origin+'/#paper');
+    assert.equal(await page.locator('#paper-add-game option').count(),19);
+    assert.equal(await page.locator('#paper-filter option').count(),20);
     await page.locator('[data-action="paper-new"]').click();
     await page.locator('#paper-name').fill('Training <puzzles>');
     await page.locator('#paper-add-level').selectOption('1');
@@ -77,7 +79,8 @@ try{
       await page.locator('#paper-add-game').selectOption('28');
       await page.locator('#paper-add-level').selectOption('2');
       await page.locator('[data-action="paper-add"]').click();
-      await page.locator('#paper-add-game').selectOption('27');
+      await page.locator('#paper-add-game').selectOption('10');
+      await page.locator('#paper-add-level').selectOption({index:49});
       await page.locator('[data-action="paper-add"]').click();
       await page.locator('#language').selectOption('fr');
       await page.locator('#paper-layout').selectOption('4');
@@ -90,6 +93,27 @@ try{
       ]);
       const pdf=await page.pdf({format:'A4'});
       assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)??[]).length,4);
+      await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+      await preview.locator('form button').click();
+      // Um caderno misto reúne a fase mais difícil de cada jogo em A4.
+      await page.locator('[data-action="paper-new"]').click();
+      const selector=page.locator('#paper-add-game');
+      const ids=await selector.locator('option').evaluateAll(options=>options.map(option=>option.value));
+      for(const id of ids){
+        await selector.selectOption(id);
+        await page.locator('#paper-add-level').selectOption({index:49});
+        await page.locator('[data-action="paper-add"]').click();
+      }
+      await page.locator('#paper-layout').selectOption('4');
+      await previewButton.click();
+      assert.equal(await preview.locator('article').count(),19);
+      assert.ok(await preview.locator('article svg').evaluateAll(boards=>boards.every(board=>{
+        const bounds=board.getBoundingClientRect(),page=board.closest('article').getBoundingClientRect();
+        return bounds.width>0&&bounds.height>0&&bounds.left>=page.left-1&&bounds.right<=page.right+1;
+      })));
+      await preview.locator('[data-print-booklet]').click();
+      const bookPdf=await page.pdf({format:'A4'});
+      assert.equal((bookPdf.toString('latin1').match(/\/Type\s*\/Page\b/g)??[]).length,10);
       await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
       await preview.locator('form button').click();
     }

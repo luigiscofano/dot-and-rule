@@ -130,3 +130,5 @@ A suíte de navegador cobre as três páginas do hub, a persistência de idioma/
 
 - `node --test tests/collections.test.mjs` verifica a curadoria, os quatro idiomas e a remoção automática de jogos arquivados.
 - `node tests/collections-browser.mjs` verifica Coleções por clique, URL e histórico em desktop e celular, incluindo a barra de cinco páginas em 320 px nos quatro idiomas.
+
+- Os testes de impressão validam as 950 folhas e a composição dos cadernos. No Chromium, monte um caderno com a 50ª fase dos 19 jogos e exporte A4 para conferir que os gabaritos ficam em folhas próprias.

@@ -1,8 +1,15 @@
 import {campaignEntry,campaignPosition} from './campaign-order.mjs';
 import { solveDeduction } from '../logic/deductions.mjs';
 import { solveTandem } from '../logic/tandem.mjs';
+import { gameFor, games } from './session.mjs';
+import { printGrids } from './print-grids.mjs';
+import { printPatterns } from './print-patterns.mjs';
+import { printRoutes } from './print-routes.mjs';
 
-const printTitles = Object.freeze({ '25': 'Slantwise', '27': 'Sight Line', '28': 'Tandem' });
+const extraGames=Object.freeze({...printGrids,...printPatterns,...printRoutes});
+const originalIds=['25','28','27'];
+export const printGameIds=Object.freeze(games.map(({id})=>id));
+
 const content = [
   ['Print level', 'Level', 'Worksheet', 'One valid solution',
     'Put one diagonal in every square. The number at an intersection tells how many diagonals must touch it.',
@@ -24,13 +31,14 @@ const content = [
 
 const copyFor = language => content[language] ?? content[0];
 const printRules = Object.freeze({ '25': 4, '27': 5, '28': 6 });
-const isPrintGame = id => Object.hasOwn(printTitles,id);
-
+const escapeText=text=>text.replace(/[&<>]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[char]));
 export function canPrintPhase(key) {
-  const match=typeof key==='string'&&/^(25|27|28):([1-9]|[1-4]\d|50)$/.exec(key);
-  return Boolean(match&&campaignEntry(match[1],Number(match[2])));
+  const match=typeof key==='string'&&/^(\d{2}):([1-9]\d*)$/.exec(key);
+  return Boolean(match&&printGameIds.includes(match[1])&&campaignEntry(match[1],Number(match[2])));
 }
 
+// A ampliação do catálogo está no caderno; os atalhos internos existentes não mudam.
+export const canPrintFromBoard=key=>canPrintPhase(key)&&originalIds.includes(key.split(':')[0]);
 export const printPhaseLabel = language => copyFor(language)[0];
 
 const cell = (index,width) => [index%width,Math.floor(index/width)];
@@ -91,14 +99,21 @@ function tandemBoard(level,solution) {
 
 const drawGame = Object.freeze({ '25': slantBoard, '27': sightBoard, '28': tandemBoard });
 
+const solvedBoards=new Map();
 export function solutionForPrint(id,level) {
-  if(!isPrintGame(id)) return null;
-  const result=id==='28'?solveTandem(level,[],{limit:1}):
-    solveDeduction(id,level,undefined,{limit:1});
-  return result.solutions[0]??null;
+  if(!printGameIds.includes(id)||!level)return null;
+  if(!solvedBoards.has(id))solvedBoards.set(id,new WeakMap());
+  const cache=solvedBoards.get(id);
+  if(cache.has(level))return cache.get(level);
+  // Revisitar um PDF não recalcula a solução do mesmo tabuleiro imutável.
+  const solution=extraGames[id]?extraGames[id].solve(level):
+    (id==='28'?solveTandem(level,[],{limit:1}):solveDeduction(id,level,undefined,{limit:1})).solutions[0]??null;
+  cache.set(level,solution);
+  return solution;
 }
 
 function drawBoard(id,level,solution) {
+  if(extraGames[id])return extraGames[id].draw(level,solution);
   const end=level.w*size+20;
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 '+end+' '+end+
     '" aria-hidden="true" fill="#000" font-family="Arial,sans-serif">'+grid(level.w)+
@@ -109,14 +124,16 @@ function printableSheets(key,level,language,onlyPuzzle=false) {
   if(!canPrintPhase(key)) return null;
   const [id,number]=key.split(':');
   const phase=campaignPosition(id,Number(number));
-  const solution=solutionForPrint(id,level);
-  if(!solution) return null;
+  const solution=onlyPuzzle?null:solutionForPrint(id,level);
+  if(!onlyPuzzle&&solution==null)return null;
   const [,phaseLabel,worksheet,answer]=copyFor(language);
-  const rules=copyFor(language)[printRules[id]].replace('{count}',level.count);
+  const game=extraGames[id];
+  const lines=typeof game?.rules==='function'?game.rules(level):game?.rules;
+  const rules=lines?(lines[language]??lines[0]):copyFor(language)[printRules[id]].replace('{count}',level.count);
   return (onlyPuzzle?[[worksheet,null]]:[[worksheet,null],[answer,solution]]).map(([label,board])=>
     '<article class="paper-print-sheet"><p class="paper-print-kicker">Dot and Rule. / '+label+'</p>'+
-    '<h1>'+printTitles[id]+' · '+phaseLabel+' '+phase+'</h1>'+
-    '<p class="paper-print-rules">'+rules+'</p>'+drawBoard(id,level,board)+
+    '<h1>'+gameFor(id).title+' · '+phaseLabel+' '+phase+'</h1>'+
+    '<p class="paper-print-rules">'+escapeText(rules)+'</p>'+drawBoard(id,level,board)+
     '<p class="paper-print-credit">© Luigi Scofano de Araujo · luigiscofano.github.io/dot-and-rule/</p></article>'
   );
 }
@@ -152,7 +169,7 @@ const printCSS = [
   '.paper-print-sheet h1 { font:700 26pt Georgia,serif; margin:4mm 0; color:#000 }',
   '.paper-print-kicker { font:700 10pt Arial,sans-serif; letter-spacing:.06em; text-transform:uppercase }',
   '.paper-print-rules { max-width:160mm; margin:0 0 6mm }',
-  '.paper-print-sheet svg { display:block; width:135mm; max-width:100%; margin:0 0 6mm }',
+  '.paper-print-sheet svg { display:block; width:135mm; max-width:100%; max-height:175mm; margin:0 0 6mm }',
   '.paper-print-page { break-inside:avoid }',
   '.paper-print-page + .paper-print-page { break-before:page }',
   '.paper-print-page[data-per-page="2"], .paper-print-page[data-per-page="4"] { display:grid; gap:5mm }',
@@ -160,7 +177,7 @@ const printCSS = [
   '.paper-print-page:not([data-per-page="1"]) .paper-print-sheet { break-before:auto; page-break-before:auto; border:1px solid #999; padding:3mm }',
   '.paper-print-page:not([data-per-page="1"]) h1 { font-size:15pt; margin:1mm 0 }',
   '.paper-print-page:not([data-per-page="1"]) p { font-size:9pt; line-height:1.25; margin:0 0 2mm }',
-  '.paper-print-page:not([data-per-page="1"]) svg { width:min(70mm,100%); margin:0 auto 2mm }',
+  '.paper-print-page:not([data-per-page="1"]) svg { width:min(78mm,100%); max-height:75mm; margin:0 auto 2mm }',
   '.paper-print-credit { font-size:9pt }',
   '}',
 ].join('\n');

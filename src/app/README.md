@@ -110,3 +110,5 @@ A [campanha ampliada](../../docs/engenharia/campanha-50.md) separa a posição d
 A rota `#collections` tem três listas temáticas montadas em `collections.mjs` com os jogos ativos, nos quatro idiomas. Abrir a lista não muda a fase; selecionar um jogo reutiliza a entrada do catálogo e o progresso existente. As regras, o calendário e os tabuleiros permanecem os mesmos.
 Os títulos de Progresso e No Papel têm respiro próprio abaixo da marca, sem alterar o topo compacto do catálogo.
 O subtítulo tipográfico `Pencil Puzzles` aparece apenas no catálogo, separado da marca e da abertura animada.
+
+No Papel inclui todos os 19 jogos ativos, com as 50 fases oficiais de cada jogo. Os módulos `print-grids.mjs`, `print-patterns.mjs` e `print-routes.mjs` adaptam pistas e gabaritos para SVG em escala de cinza; a solução usa o motor do mesmo tabuleiro, sem alterar as regras no site. Jogos arquivados não aparecem no seletor.
