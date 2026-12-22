@@ -31,7 +31,7 @@ function winningBoard(id,level,solution){
   return session;
 }
 
-test('as 950 fases têm tabuleiro, texto legível e gabarito separado',()=>{
+test('as 800 fases têm tabuleiro, texto legível e gabarito separado',()=>{
   let checked=0;
   for(const {id,title} of games){
     for(const [index,{number}] of campaignLevels(id).entries()){
@@ -54,7 +54,7 @@ test('as 950 fases têm tabuleiro, texto legível e gabarito separado',()=>{
       checked++;
     }
   }
-  assert.equal(checked,950);
+  assert.equal(checked,800);
 });
 
 test('a ação e os títulos da folha são traduzidos',()=>{

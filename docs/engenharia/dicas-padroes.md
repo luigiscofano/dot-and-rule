@@ -2,7 +2,7 @@
 
 > Registro histórico das pistas pedagógicas. O botão Dica da edição atual usa a [orientação contextual](README.md#dicas-contextuais).
 
-> Parte das análises abaixo registra a edição anterior; consulte a [matriz atual de 19 jogos](matriz.csv) para o catálogo vigente.
+> Parte das análises abaixo registra a edição anterior; consulte a [matriz atual de 16 jogos](matriz.csv) para o catálogo vigente.
 
 [Engenharia](README.md) · [Aplicação](../../src/app/README.md)
 

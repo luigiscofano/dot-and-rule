@@ -87,10 +87,11 @@ export function progressPage({t,action,games,levelsFor,completed,tier}){
 export function paperPage({t,action,gameFor,levelsFor,books,book,addGame}){
   const name=entry=>entry.name||t('paper-booklet')+' '+entry.id;
   const trash='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12M8 6V3.5h4V6m-6 0 .8 11h6.4L14 6M9 9v5m2-5v5"/></svg>';
+  const visibleKeys=entry=>entry.keys.filter(key=>paperIds.includes(key.split(':')[0]));
   const library=`<section class="paper-library paper-panel" aria-labelledby="paper-library-title">
     <header><h2 id="paper-library-title">${t('paper-books')}</h2>${action('paper-new','+ '+t('paper-new'))}</header>
     ${books.length?`<ul class="paper-library-list">${books.map(entry=>`<li class="paper-library-row" data-book-id="${entry.id}">
-      ${action('paper-open-'+entry.id,`<span class="paper-library-name">${escapeText(name(entry))}</span><small>${t('paper-level-count')}: ${entry.keys.length}</small>`,{className:'paper-library-open',attrs:`aria-pressed="${entry.id===book?.id}"`})}
+      ${action('paper-open-'+entry.id,`<span class="paper-library-name">${escapeText(name(entry))}</span><small>${t('paper-level-count')}: ${visibleKeys(entry).length}</small>`,{className:'paper-library-open',attrs:`aria-pressed="${entry.id===book?.id}"`})}
       ${action('paper-delete-'+entry.id,trash,{label:escapeText(t('paper-delete')+' · '+name(entry)),className:'paper-library-delete',attrs:'aria-haspopup="dialog"'})}
     </li>`).join('')}</ul>`:`<p class="paper-empty">${t('paper-no-books')}</p>`}
   </section>`;
@@ -98,7 +99,7 @@ export function paperPage({t,action,gameFor,levelsFor,books,book,addGame}){
   const count=includedPhases(book).length;
   const gameOptions=paperIds.map(id=>`<option value="${id}" ${id===addGame?'selected':''}>${gameFor(id).title}</option>`).join('');
   const levelOptions=levelsFor(addGame).map(({number,difficulty},i)=>`<option value="${number}">${t('level')} ${i+1}${difficulty?' · '+t(difficulty):''}</option>`).join('');
-  const rows=book.keys.map(key=>{
+  const rows=visibleKeys(book).map(key=>{
     const [id,number]=key.split(':');
     // A ordem exibida pode mudar; o botão continua usando a chave salva.
     const phase=levelsFor(id).findIndex(entry=>entry.number===Number(number))+1;
@@ -110,7 +111,7 @@ export function paperPage({t,action,gameFor,levelsFor,books,book,addGame}){
       <section class="paper-panel paper-booklet-settings"><h2>${t('paper-booklet')}</h2>
         <label>${t('paper-name')}<input id="paper-name" maxlength="72" value="${escapeText(book.name)}" placeholder="${escapeText(name(book))}"></label>
       </section>
-      <section class="paper-panel paper-contents"><header><h2>${t('paper-content')}</h2><span class="paper-count">${book.keys.length}</span></header>
+      <section class="paper-panel paper-contents"><header><h2>${t('paper-content')}</h2><span class="paper-count">${visibleKeys(book).length}</span></header>
         <div class="paper-booklet-add"><div class="paper-booklet-fields">
           <label>${t('paper-game')}<select id="paper-add-game">${gameOptions}</select></label>
           <label>${t('level')}<select id="paper-add-level">${levelOptions}</select></label>

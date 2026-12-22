@@ -34,17 +34,6 @@ Marca posicionada para testar a simetria do padrão.
 
 </details>
 
-<details><summary>02 · Blackout</summary>
-
-Marca no tabuleiro ao comparar as duas estampas.
-
-| Estado | Computador | Celular |
-|---|---|---|
-| Início, tema claro | [![Blackout em computador, tema claro antes da primeira ação](jogos/02-desktop-light-mini.webp)](jogos/02-desktop-light.webp) | [![Blackout em celular, tema claro antes da primeira ação](jogos/02-mobile-light-mini.webp)](jogos/02-mobile-light.webp) |
-| Interação, tema escuro | [![Blackout em computador, tema escuro em interação](jogos/02-desktop-dark-mini.webp)](jogos/02-desktop-dark.webp) | [![Blackout em celular, tema escuro em interação](jogos/02-mobile-dark-mini.webp)](jogos/02-mobile-dark.webp) |
-
-</details>
-
 <details><summary>03 · Ripple</summary>
 
 Marcação de ponto na grade com pistas de distância.
@@ -89,17 +78,6 @@ Primeira peça da composição triangular.
 
 </details>
 
-<details><summary>10 · Misprint</summary>
-
-Estampas alinhadas para facilitar a comparação.
-
-| Estado | Computador | Celular |
-|---|---|---|
-| Início, tema claro | [![Misprint em computador, tema claro antes da primeira ação](jogos/10-desktop-light-mini.webp)](jogos/10-desktop-light.webp) | [![Misprint em celular, tema claro antes da primeira ação](jogos/10-mobile-light-mini.webp)](jogos/10-mobile-light.webp) |
-| Interação, tema escuro | [![Misprint em computador, tema escuro em interação](jogos/10-desktop-dark-mini.webp)](jogos/10-desktop-dark.webp) | [![Misprint em celular, tema escuro em interação](jogos/10-mobile-dark-mini.webp)](jogos/10-mobile-dark.webp) |
-
-</details>
-
 <details><summary>13 · Seams</summary>
 
 Primeira união entre duas casas adjacentes.
@@ -141,17 +119,6 @@ Primeiro par ligado por um retângulo.
 |---|---|---|
 | Início, tema claro | [![Perforate em computador, tema claro antes da primeira ação](jogos/22-desktop-light-mini.webp)](jogos/22-desktop-light.webp) | [![Perforate em celular, tema claro antes da primeira ação](jogos/22-mobile-light-mini.webp)](jogos/22-mobile-light.webp) |
 | Interação, tema escuro | [![Perforate em computador, tema escuro em interação](jogos/22-desktop-dark-mini.webp)](jogos/22-desktop-dark.webp) | [![Perforate em celular, tema escuro em interação](jogos/22-mobile-dark-mini.webp)](jogos/22-mobile-dark.webp) |
-
-</details>
-
-<details><summary>23 · Stride</summary>
-
-Primeiro avanço da sequência de distâncias.
-
-| Estado | Computador | Celular |
-|---|---|---|
-| Início, tema claro | [![Stride em computador, tema claro antes da primeira ação](jogos/23-desktop-light-mini.webp)](jogos/23-desktop-light.webp) | [![Stride em celular, tema claro antes da primeira ação](jogos/23-mobile-light-mini.webp)](jogos/23-mobile-light.webp) |
-| Interação, tema escuro | [![Stride em computador, tema escuro em interação](jogos/23-desktop-dark-mini.webp)](jogos/23-desktop-dark.webp) | [![Stride em celular, tema escuro em interação](jogos/23-mobile-dark-mini.webp)](jogos/23-mobile-dark.webp) |
 
 </details>
 
@@ -266,6 +233,39 @@ Primeiro ponto ao calcular os intervalos das pistas.
 |---|---|---|
 | Início, tema claro | [![Margin em computador, tema claro antes da primeira ação](jogos/17-desktop-light-mini.webp)](jogos/17-desktop-light.webp) | [![Margin em celular, tema claro antes da primeira ação](jogos/17-mobile-light-mini.webp)](jogos/17-mobile-light.webp) |
 | Interação, tema escuro | [![Margin em computador, tema escuro em interação](jogos/17-desktop-dark-mini.webp)](jogos/17-desktop-dark.webp) | [![Margin em celular, tema escuro em interação](jogos/17-mobile-dark-mini.webp)](jogos/17-mobile-dark.webp) |
+
+</details>
+
+<details><summary>02 · Blackout</summary>
+
+Marca no tabuleiro ao comparar as duas estampas.
+
+| Estado | Computador | Celular |
+|---|---|---|
+| Início, tema claro | [![Blackout em computador, tema claro antes da primeira ação](jogos/02-desktop-light-mini.webp)](jogos/02-desktop-light.webp) | [![Blackout em celular, tema claro antes da primeira ação](jogos/02-mobile-light-mini.webp)](jogos/02-mobile-light.webp) |
+| Interação, tema escuro | [![Blackout em computador, tema escuro em interação](jogos/02-desktop-dark-mini.webp)](jogos/02-desktop-dark.webp) | [![Blackout em celular, tema escuro em interação](jogos/02-mobile-dark-mini.webp)](jogos/02-mobile-dark.webp) |
+
+</details>
+
+<details><summary>10 · Misprint</summary>
+
+Estampas alinhadas para facilitar a comparação.
+
+| Estado | Computador | Celular |
+|---|---|---|
+| Início, tema claro | [![Misprint em computador, tema claro antes da primeira ação](jogos/10-desktop-light-mini.webp)](jogos/10-desktop-light.webp) | [![Misprint em celular, tema claro antes da primeira ação](jogos/10-mobile-light-mini.webp)](jogos/10-mobile-light.webp) |
+| Interação, tema escuro | [![Misprint em computador, tema escuro em interação](jogos/10-desktop-dark-mini.webp)](jogos/10-desktop-dark.webp) | [![Misprint em celular, tema escuro em interação](jogos/10-mobile-dark-mini.webp)](jogos/10-mobile-dark.webp) |
+
+</details>
+
+<details><summary>23 · Stride</summary>
+
+Primeiro avanço da sequência de distâncias.
+
+| Estado | Computador | Celular |
+|---|---|---|
+| Início, tema claro | [![Stride em computador, tema claro antes da primeira ação](jogos/23-desktop-light-mini.webp)](jogos/23-desktop-light.webp) | [![Stride em celular, tema claro antes da primeira ação](jogos/23-mobile-light-mini.webp)](jogos/23-mobile-light.webp) |
+| Interação, tema escuro | [![Stride em computador, tema escuro em interação](jogos/23-desktop-dark-mini.webp)](jogos/23-desktop-dark.webp) | [![Stride em celular, tema escuro em interação](jogos/23-mobile-dark-mini.webp)](jogos/23-mobile-dark.webp) |
 
 </details>
 

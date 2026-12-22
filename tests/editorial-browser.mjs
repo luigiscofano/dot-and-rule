@@ -54,8 +54,8 @@ for(const width of [320,390,844,1440]){
    await p.locator('[data-action="view-settings"]').click();await p.locator('[data-action="preference-theme-'+theme+'"]').click();
    for(const compact of [false,true]){
     await p.locator('#menu-compact').setChecked(compact);await p.locator('[data-action="view-menu"]').click();
-    assert.equal(await p.locator('.catalog-guide-card').count(),19);
-    assert.equal(await p.locator('.guide-progress').count(),19);
+    assert.equal(await p.locator('.catalog-guide-card').count(),16);
+    assert.equal(await p.locator('.guide-progress').count(),16);
     assert.ok(await p.locator('.guide-progress').evaluateAll(nodes=>nodes.every(node=>node.textContent==='0/50')));
     assert.ok(await p.locator('.guide-progress').evaluateAll(nodes=>nodes.every(node=>{
       const marker=node.getBoundingClientRect(),button=node.closest('button').getBoundingClientRect();
@@ -77,6 +77,6 @@ for(const width of [320,390,844,1440]){
      await p.locator('.play-menu').click();
    }
  }
- await p.close();console.log(width,'19 jogos, 2 temas, 2 menus OK');
+ await p.close();console.log(width,'16 jogos, 2 temas, 2 menus OK');
 }
 await b.close();

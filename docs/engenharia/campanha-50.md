@@ -1,8 +1,8 @@
 # Campanha de 50 fases por jogo
 
-Nos 19 jogos ativos, cada campanha tem 13 fases fáceis (1–13), 13 médias
+Nos 16 jogos ativos, cada campanha tem 13 fases fáceis (1–13), 13 médias
 (14–26), 12 difíceis (27–38) e 12 muito difíceis (39–50).
-São 190 tabuleiros preservados e 760 novos. Os jogos legados não são alterados.
+São 160 tabuleiros originais e 640 novos no catálogo oficial (800 no total). As 150 fases de Blackout, Misprint e Stride permanecem preservadas no acervo legado, com chaves e revisões intactas.
 
 ## Progressão e limites
 
@@ -13,9 +13,9 @@ medida suba em cada par de fases adjacentes, inclusive entre faixas. É
 uma medida reproduzível por jogo, não uma garantia de dificuldade
 percebida nem uma escala comparável entre jogos.
 
-Slantwise e Stride passam de 3 × 3 a 9 × 9; Tandem, de 4 × 4 a 9 × 9;
+Slantwise passa de 3 × 3 a 9 × 9; Tandem, de 4 × 4 a 9 × 9;
 Inflow, de 3 × 3 a 7 × 6. Onde a regra é de comparação visual,
-como Blackout, Misprint e Mirror Line, aumenta o trabalho de localizar
+como Mirror Line, aumenta o trabalho de localizar
 e comparar marcas; não se atribui a esses jogos uma busca de três passos
 que suas regras não exigem. Nem todos os sinais precisam subir juntos:
 em fases de mesma área, as pistas podem exigir mais dedução.

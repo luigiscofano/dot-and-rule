@@ -1,6 +1,6 @@
 **[Jogar no celular](https://luigiscofano.github.io/dot-and-rule/)** · **[Jogar no computador](https://luigiscofano.github.io/dot-and-rule/)**
 
-**Progresso** reúne as conclusões da campanha por jogo, distinguindo partidas com ajuda, sem ajuda e registros antigos. **No Papel** permite salvar vários cadernos nomeados neste dispositivo, adicionar qualquer uma das 950 fases dos 19 jogos ativos e imprimir um, dois ou quatro jogos por página A4, com os gabaritos no fim. Filtre a prévia e o PDF para um só jogo sem alterar o caderno salvo. Em Meus cadernos, selecione, crie ou exclua cadernos individualmente com confirmação, sem afetar o progresso dos jogos. O subtítulo “Pencil Puzzles” aparece no cabeçalho de todas as páginas e telas de jogo. Progresso usa a ordem do catálogo por padrão: toque no ícone de duas setas para abrir Reorganizar; arraste o cartão destacado ou use as setas, salve a ordem pessoal ou restaure a ordem do menu. A interface editorial apresenta emblemas maiores, cartões de papel arredondados, blocos compactos preenchidos e barras de progresso pela cor da categoria; tabuleiros, regras, fases e impressão continuam preservados. Os cartões de jogos têm um pequeno efeito de elevação ao passar o mouse ou manter o toque, sem alterar a cor do texto ou dos ícones; a preferência por movimento reduzido é respeitada. Um selo no canto superior direito do cartão indica todas as fases oficiais concluídas: um check pontilhado se houve ajuda (ou se há registro antigo sem modo conhecido) e uma coroa imperial dourada se todas as fases estão registradas sem ajuda. Pedir uma dica agora também conta como ajuda; os registros anteriores são preservados. Todos os cartões exibem o contador de fases da campanha, inclusive 0/50 antes da primeira vitória.
+**Progresso** reúne as conclusões da campanha por jogo, distinguindo partidas com ajuda, sem ajuda e registros antigos. **No Papel** permite salvar vários cadernos nomeados neste dispositivo, adicionar qualquer uma das 800 fases dos 16 jogos ativos e imprimir um, dois ou quatro jogos por página A4, com os gabaritos no fim. Filtre a prévia e o PDF para um só jogo sem alterar o caderno salvo. Em Meus cadernos, selecione, crie ou exclua cadernos individualmente com confirmação, sem afetar o progresso dos jogos. O subtítulo “Pencil Puzzles” aparece no cabeçalho de todas as páginas e telas de jogo. Progresso usa a ordem do catálogo por padrão: toque no ícone de duas setas para abrir Reorganizar; arraste o cartão destacado ou use as setas, salve a ordem pessoal ou restaure a ordem do menu. A interface editorial apresenta emblemas maiores, cartões de papel arredondados, blocos compactos preenchidos e barras de progresso pela cor da categoria; tabuleiros, regras, fases e impressão continuam preservados. Os cartões de jogos têm um pequeno efeito de elevação ao passar o mouse ou manter o toque, sem alterar a cor do texto ou dos ícones; a preferência por movimento reduzido é respeitada. Um selo no canto superior direito do cartão indica todas as fases oficiais concluídas: um check pontilhado se houve ajuda (ou se há registro antigo sem modo conhecido) e uma coroa imperial dourada se todas as fases estão registradas sem ajuda. Pedir uma dica agora também conta como ajuda; os registros anteriores são preservados. Todos os cartões exibem o contador de fases da campanha, inclusive 0/50 antes da primeira vitória.
 
 Se ainda aparecer um menu antigo, [abra a edição atual](https://luigiscofano.github.io/dot-and-rule/jogar/) no mesmo navegador. Não apague os dados do site: é ali que o progresso fica salvo.
 
@@ -29,7 +29,7 @@ Coleção editorial de passatempos de lápis e papel, com jogos de lógica visua
 
 [![Tandem · Capturas reais](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-A referência aprovada contém 145 tabuleiros. A aplicação conecta 19 motores a 50 tabuleiros de campanha por jogo e quatro faixas com semente (Fácil, Médio, Difícil e Muito difícil; [como a dificuldade é verificada](docs/engenharia/dificuldade-muito-dificil.md)). Um tabuleiro pode ser jogável e ainda estar em avaliação de dificuldade.
+A referência aprovada contém 145 tabuleiros. A aplicação conecta 16 motores a 50 tabuleiros de campanha por jogo e quatro faixas com semente (Fácil, Médio, Difícil e Muito difícil; [como a dificuldade é verificada](docs/engenharia/dificuldade-muito-dificil.md)). Um tabuleiro pode ser jogável e ainda estar em avaliação de dificuldade.
 
 As novas partidas Muito difícil usam a antiga fase 10 de cada jogo como referência de tamanho e de complexidade das pistas ou rotas.
 
@@ -63,7 +63,7 @@ Inglês é o padrão; também há português brasileiro, espanhol e francês. A 
 
 O app abre com os jogos logo abaixo da marca, agrupados por categoria. A visualização padrão tem uma coluna no celular e quatro cartões por linha no computador. Selecione um título no catálogo, que exibe todos os jogos agrupados por estilo. O botão Menu volta ao catálogo sem perder o progresso. Abrir um jogo, mudar de fase e voltar ao catálogo sempre leva ao topo da tela. A abertura respeita a preferência por movimento reduzido. A marca completa fica visível por um instante antes de dar lugar ao menu. Dentro de cada jogo, o cabeçalho mostra a fase ou a dificuldade e a semente da fase aleatória. No cabeçalho, a lua ativa o modo escuro e o sol ativa o claro, com ícones de traço monocromático. A aba “Sua vez” não aparece; selecione Dica para abrir o quadro de raciocínio.
 
-Na seção azul (Linhas), a ordem é Slantwise, Underpass, Inflow, Seams, Perforate e Stride. Halfway é o terceiro em Posição (vermelha), e Misprint fecha Padrões (amarela). Em Configurações, a Grade compacta usa cartões leves: Calendário e Fases ficam lado a lado em uma faixa abaixo do nome em todas as telas. Você também pode ajustar idioma e aparência. O navegador lembra essas preferências. A seção Sobre o projeto fica ao lado do cartão de Preferências no computador e abaixo dele no celular.
+Na seção azul (Linhas), a ordem é Slantwise, Underpass, Inflow, Seams e Perforate. Halfway é o terceiro em Posição (vermelha), e Dial fecha Padrões (amarela). Em Configurações, a Grade compacta usa cartões leves: Calendário e Fases ficam lado a lado em uma faixa abaixo do nome em todas as telas. Você também pode ajustar idioma e aparência. O navegador lembra essas preferências. A seção Sobre o projeto fica ao lado do cartão de Preferências no computador e abaixo dele no celular.
 
 O modo livre é o padrão. Ative Modo assistido dentro de qualquer jogo para bloquear uma jogada que torna o tabuleiro impossível de resolver, sem revelar a solução. Se a verificação não for conclusiva, o jogo informa isso. Dica, Desfazer e Reiniciar são controles separados. O reinício pede confirmação dentro do jogo e não apaga fases concluídas. A Dica lê o tabuleiro atual: indica o primeiro movimento, destaca uma jogada que permite continuar ou aponta uma jogada conflitante para revisar. Não joga por você nem mostra a solução inteira. O cartão mostra a mesma figura do tabuleiro para indicar a peça, com nome acessível. O × é uma anotação, não uma restrição.
 
@@ -128,57 +128,6 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 | Difícil | 8 × 8 | 16 |  |
 
 [Manual PDF](docs/edition/01-mirror-line/manual.pdf) · [README](docs/edition/01-mirror-line/README.md) · [Código](src/logic/prints.mjs)
-
-</details>
-
-<details>
-<summary>02 · Blackout</summary>
-
-**Posição. Comparação e cancelamento**
-
-**Regras e objetivo:** Marque as casas com ponto em apenas uma das duas impressões. Pontos coincidentes se anulam.
-
-**Símbolos e pistas:** Folhas de cima: entradas; folha de baixo: casas em que as estampas diferem.
-
-**Controles:** Toque na mesma casa para alternar: marca → × (anotação) → vazio. Compare as impressões linha a linha e toque nas casas que diferem, na grade inferior. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
-
-**Primeira abordagem:** Compare a mesma posição nas duas folhas. Tinta nas duas se anula; só uma diferença deixa marca.
-
-**Erro comum:** Um ponto nas duas folhas deixa a casa correspondente vazia.
-
-**Estratégia avançada:** Se as estampas forem muito parecidas, confira uma faixa horizontal por vez. Conte as marcas da faixa só depois de cancelar as coincidências aos pares.
-
-**Progressão:** Estampas maiores e mais coincidências dificultam enxergar as diferenças de um olhar.
-
-[![Diagrama independente de prática: Blackout](docs/edition/02-blackout/practice.png)](docs/edition/02-blackout/practice.png)
-
-<a href="docs/galeria/jogos/02-desktop-light.webp"><img src="docs/galeria/jogos/02-desktop-light.webp" width="225" alt="Blackout · Capturas reais"></a>
-<a href="docs/galeria/jogos/02-mobile-dark.webp"><img src="docs/galeria/jogos/02-mobile-dark.webp" width="225" alt="Blackout · Capturas reais"></a>
-
-**Dez posições da campanha**
-
-| # | Tamanho | marcas coincidentes | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 2 | Referência |
-| 02 | 4 × 4 | 2 | Tabuleiro semeado |
-| 03 | 4 × 4 | 4 | Referência |
-| 04 | 4 × 4 | 4 | Tabuleiro semeado |
-| 05 | 5 × 5 | 7 | Referência |
-| 06 | 6 × 6 | 9 | Tabuleiro semeado |
-| 07 | 6 × 6 | 11 | Referência |
-| 08 | 6 × 6 | 11 | Tabuleiro semeado |
-| 09 | 7 × 7 | 14 | Referência |
-| 10 | 8 × 8 | 23 | Tabuleiro semeado |
-
-**Amostra com semente 2026**
-
-| # | Tamanho | marcas coincidentes | |
-|---|---|---:|---|
-| Fácil | 4 × 4 | 4 |  |
-| Médio | 6 × 6 | 11 |  |
-| Difícil | 8 × 8 | 25 |  |
-
-[Manual PDF](docs/edition/02-blackout/manual.pdf) · [README](docs/edition/02-blackout/README.md) · [Código](src/logic/prints.mjs)
 
 </details>
 
@@ -387,57 +336,6 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 </details>
 
 <details>
-<summary>10 · Misprint</summary>
-
-**Padrões. Identifique uma exceção após rotação**
-
-**Regras e objetivo:** Cada cópia girada ganhou ou perdeu um ponto. Marque o erro em cada uma.
-
-**Símbolos e pistas:** Quatro estampas giradas; rótulos de rotação distinguem as cópias; contorno marca um erro.
-
-**Controles:** Toque na mesma casa para alternar: marca → × (anotação) → vazio. Use o ângulo abaixo de cada cópia para comparar as casas correspondentes. Toque no ponto excedente ou na casa vazia. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
-
-**Primeira abordagem:** Compare as mesmas posições nas quatro impressões. Distinga o motivo comum de uma marca isolada de uma só impressão.
-
-**Erro comum:** A posição divergente pode estar vazia; não procure apenas marcas impressas.
-
-**Estratégia avançada:** Use o alinhamento antes de julgar um desenho quase simétrico. A marca que falta também é o erro: selecione sua casa vazia naquela cópia, não um ponto vizinho.
-
-**Progressão:** Mais tinta e quase simetrias dificultam a comparação antes de alinhar posições correspondentes.
-
-[![Diagrama independente de prática: Misprint](docs/edition/10-misprint/practice.png)](docs/edition/10-misprint/practice.png)
-
-<a href="docs/galeria/jogos/10-desktop-light.webp"><img src="docs/galeria/jogos/10-desktop-light.webp" width="225" alt="Misprint · Capturas reais"></a>
-<a href="docs/galeria/jogos/10-mobile-dark.webp"><img src="docs/galeria/jogos/10-mobile-dark.webp" width="225" alt="Misprint · Capturas reais"></a>
-
-**Dez posições da campanha**
-
-| # | Tamanho | marcas visíveis | |
-|---|---|---:|---|
-| 01 | 2 × 2 | 8 | Referência |
-| 02 | 3 × 3 | 10 | Tabuleiro semeado |
-| 03 | 3 × 3 | 16 | Referência |
-| 04 | 3 × 3 | 20 | Tabuleiro semeado |
-| 05 | 4 × 4 | 28 | Referência |
-| 06 | 5 × 5 | 34 | Tabuleiro semeado |
-| 07 | 5 × 5 | 52 | Referência |
-| 08 | 6 × 6 | 54 | Tabuleiro semeado |
-| 09 | 6 × 6 | 72 | Referência |
-| 10 | 7 × 7 | 64 | Tabuleiro semeado |
-
-**Amostra com semente 2026**
-
-| # | Tamanho | marcas visíveis | |
-|---|---|---:|---|
-| Fácil | 3 × 3 | 14 |  |
-| Médio | 5 × 5 | 38 |  |
-| Difícil | 7 × 7 | 68 |  |
-
-[Manual PDF](docs/edition/10-misprint/manual.pdf) · [README](docs/edition/10-misprint/README.md) · [Código](src/logic/rotation-prints.mjs)
-
-</details>
-
-<details>
 <summary>13 · Seams</summary>
 
 **Linhas. Forme pares vizinhos conciliando contagens locais sobrepostas.**
@@ -638,57 +536,6 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 | Difícil | 8 × 8 | 10 |  |
 
 [Manual PDF](docs/edition/22-perforate/manual.pdf) · [README](docs/edition/22-perforate/README.md) · [Código](src/logic/covers.mjs)
-
-</details>
-
-<details>
-<summary>23 · Stride</summary>
-
-**Linhas. Siga uma sequência ordenada enquanto antecipa saídas.**
-
-**Regras e objetivo:** Comece no círculo vazio. Visite cada ponto uma vez seguindo as distâncias em ordem. Ande por linhas ou colunas sem pular nenhum ponto.
-
-**Símbolos e pistas:** O círculo vazio é a partida; os pontos cheios são paradas; a lista impressa fixa a ordem das distâncias.
-
-**Controles:** Toque no próximo ponto; conte intervalos entre os centros das casas. Pontos já visitados também bloqueiam a passagem. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
-
-**Primeira abordagem:** Conte os intervalos de centro a centro, na ordem. Um ponto visitado ainda bloqueia o salto.
-
-**Erro comum:** Conte a distância entre centros, não as casas vazias no meio. Pontos já visitados ainda obstruem um trecho.
-
-**Estratégia avançada:** Compare duas distâncias seguidas antes de escolher entre destinos válidos. Considere também as últimas distâncias de trás para a frente: um ponto com poucos vizinhos desobstruídos pode precisar de visita cedo ou ficar reservado para o fim. É proibido saltar um ponto no caminho, mesmo que ele já tenha sido visitado.
-
-**Progressão:** Rotas curtas ensinam distância e caminho livre. Listas maiores repetem distâncias e podem deixar destinos igualmente plausíveis até você conferir os próximos passos.
-
-[![Diagrama independente de prática: Stride](docs/edition/23-stride/practice.png)](docs/edition/23-stride/practice.png)
-
-<a href="docs/galeria/jogos/23-desktop-light.webp"><img src="docs/galeria/jogos/23-desktop-light.webp" width="225" alt="Stride · Capturas reais"></a>
-<a href="docs/galeria/jogos/23-mobile-dark.webp"><img src="docs/galeria/jogos/23-mobile-dark.webp" width="225" alt="Stride · Capturas reais"></a>
-
-**Dez posições da campanha**
-
-| # | Tamanho | maior salto | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 2 | Referência |
-| 02 | 4 × 4 | 3 | Tabuleiro semeado |
-| 03 | 4 × 4 | 2 | Referência |
-| 04 | 4 × 4 | 3 | Tabuleiro semeado |
-| 05 | 5 × 5 | 2 | Referência |
-| 06 | 6 × 6 | 4 | Tabuleiro semeado |
-| 07 | 6 × 6 | 3 | Referência |
-| 08 | 7 × 7 | 6 | Tabuleiro semeado |
-| 09 | 7 × 7 | 4 | Referência |
-| 10 | 8 × 8 | 7 | Tabuleiro semeado |
-
-**Amostra com semente 2026**
-
-| # | Tamanho | maior salto | |
-|---|---|---:|---|
-| Fácil | 4 × 4 | 2 |  |
-| Médio | 5 × 5 | 3 |  |
-| Difícil | 7 × 7 | 6 |  |
-
-[Manual PDF](docs/edition/23-stride/manual.pdf) · [README](docs/edition/23-stride/README.md) · [Código](src/logic/paired-routes.mjs)
 
 </details>
 
@@ -1005,9 +852,11 @@ Retirados do catálogo jogável; preservados com regras, estratégias e design d
 
 [PDF ilustrado dos jogos legados](docs/legacy/dot-and-rule-jogos-legados.pdf) · [Índice](docs/legacy/README.md)
 
+- [Blackout](docs/legacy/02-blackout/README.md)
 - [Rigid Line](docs/legacy/04-rigid-line/README.md)
 - [Beacon Run](docs/legacy/05-beacon-run/README.md)
 - [Offset](docs/legacy/09-offset/README.md)
+- [Misprint](docs/legacy/10-misprint/README.md)
 - [Skip Turn](docs/legacy/11-skip-turn/README.md)
 - [Pulse Ring](docs/legacy/12-pulse-ring/README.md)
 - [Quarter Turn](docs/legacy/14-quarter-turn/README.md)
@@ -1016,6 +865,7 @@ Retirados do catálogo jogável; preservados com regras, estratégias e design d
 - [Margin](docs/legacy/17-margin/README.md)
 - [Reverse](docs/legacy/18-reverse/README.md)
 - [Core](docs/legacy/19-core/README.md)
+- [Stride](docs/legacy/23-stride/README.md)
 
 </details>
 
