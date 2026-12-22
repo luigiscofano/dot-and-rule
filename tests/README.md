@@ -19,6 +19,8 @@ O navegador verifica o rodapé de autoria e a seção Sobre nos quatro idiomas, 
 
 A regressão da margem segura superior verifica uma superfície opaca sem sobreposição da marca nos tamanhos móveis; o efeito nativo de desfoque do iOS requer validação em um iPhone real.
 
+`editorial-browser.mjs` abre os 19 jogos em 320, 390, 844 e 1440 px nos dois temas, verifica a grade normal e compacta e a ausência de rolagem horizontal. A interface editorial compartilha a paleta de papel e cores de categoria em `src/app/editorial.css`; o navegador verifica cartões regulares e compactos, contraste, dimensões de controles, navegação, ações e jogabilidade.
+
 O navegador testa a grade compacta em 320, 390 e 1440 px, a vista regular, os filtros e a navegação por teclado e toque, o foco na página de configurações, o tema e o idioma sincronizados e a persistência após recarga.
 
 A regressão de navegação abre os 19 jogos por toque, clique e teclado, partindo do catálogo rolado, e verifica o topo e o título visível ao abrir um jogo, retornar ao catálogo e navegar pelo histórico. Os endereços dos onze legados voltam ao catálogo sem abrir um tabuleiro.
