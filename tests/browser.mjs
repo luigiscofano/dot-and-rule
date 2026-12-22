@@ -581,7 +581,7 @@ async function checkDailyMenu(){
 }
 
 async function checkMenuPresentation(){
-  for(const [width,height,columns] of [[320,640,1],[390,844,1],[1440,900,4]]){
+  for(const [width,height,columns] of [[320,640,1],[390,844,1],[1440,900,3]]){
     const context=await browser.newContext({viewport:{width,height},hasTouch:width<500,
       isMobile:width<500&&browserName!=='firefox',reducedMotion:'reduce',serviceWorkers:'block',colorScheme:'light'});
     const page=await context.newPage();
@@ -611,16 +611,17 @@ async function checkMenuPresentation(){
           const emblem=catalog.locator(`[data-category="${category}"] .guide-emblem`).first();
           assert.deepEqual(await emblem.evaluate(el=>{
             const style=getComputedStyle(el);
-            return [style.backgroundColor,style.color];
+            const surface=el.closest('.catalog--compact')?getComputedStyle(el.closest('.catalog-guide-card')):style;
+            return [surface.backgroundColor,style.color];
           }),colors,category);
         }
       };
       await checkEmblems();
       assert.equal(await cards.locator('.guide-emblem svg[aria-hidden="true"]').count(),total);
       assert.equal(await cards.locator('img').count(),0);
-      assert.equal(await cards.first().evaluate(el=>getComputedStyle(el).backgroundColor),paper.light);
+      assert.equal(await cards.first().evaluate(el=>getComputedStyle(el.closest('.guide-card')).backgroundColor),'rgb(245, 241, 231)');
       for(const badge of await cards.locator('.guide-emblem').all()){
-        assert.equal(await badge.evaluate(el=>el.getBoundingClientRect().width),width>=1020?46:42);
+        assert.equal(await badge.evaluate(el=>el.getBoundingClientRect().width),width>=1020?56:48);
       }
       assert.equal(await page.locator('.catalog-tagline,.catalog-intro,.catalog-filters').count(),0);
       assert.deepEqual(await page.locator('.guide-shelf:visible').evaluateAll(shelves=>
@@ -632,8 +633,8 @@ async function checkMenuPresentation(){
       assert.ok(first.y-mast.y-mast.height<65,'O primeiro jogo aparece logo abaixo da marca');
       assert.ok(second.y+second.height<height-75,'Dois jogos aparecem antes da rolagem');
       if(width>=1020){
-        const fourth=await cards.nth(3).boundingBox(), nav=await settings.boundingBox();
-        assert.equal(first.y,fourth.y,'A primeira fileira do desktop tem quatro jogos');
+        const third=await cards.nth(2).boundingBox(), nav=await settings.boundingBox();
+        assert.equal(first.y,third.y,'A primeira fileira do desktop tem três jogos');
         assert.ok(nav.y+nav.height<=mast.y+mast.height,'A navegação cabe no cabeçalho');
       }
       await settings.click();
@@ -674,7 +675,7 @@ async function checkMenuPresentation(){
       await compact.check();
       await menu.click();
       assert.equal(await page.locator('.catalog--compact').count(),1);
-      assert.equal(await catalog.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width<=760?2:width<=1019?3:4);
+      assert.equal(await catalog.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width<=760?2:width<=1019?3:6);
       await checkEmblems();
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
       await cards.first().click();
@@ -953,7 +954,7 @@ async function checkProjectCredits(){
       assert.equal(await page.locator('.catalog--compact').count(),1);
       const shelf=page.locator('.catalog--compact .guide-entries').first();
       const columns=await shelf.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
-      assert.equal(columns,touch?2:4);
+      assert.equal(columns,touch?2:6);
       const compactIcons=[];
       for(const row of await shelf.locator('.guide-card').all()){
         const [game,calendar,levels]=await row.locator('button').all();
@@ -1060,7 +1061,7 @@ try {
 
     assert.deepEqual(await page.locator('.catalog .catalog-guide-card').evaluateAll(cards=>cards.map(card=>card.dataset.catalogIndex)),Array.from({length:19},(_,i)=>String(i+1).padStart(2,'0')));
     assert.equal(await page.locator('.menu-mast').evaluate(el=>getComputedStyle(el).borderBottomStyle),'double');
-    assert.equal(await page.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width>760?4:width>600?2:1);
+    assert.equal(await page.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width>=1020?3:width>600?2:1);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.locator('.theme-icon--moon').waitFor({state:'visible'});
     await press('theme');
@@ -1076,7 +1077,7 @@ try {
     const actionBox=await page.locator('.play-actions').boundingBox();
     const rulesBox=await page.locator('.quick-rules').boundingBox();
     const helpBox=await el('tutorial').boundingBox();
-    assert.equal(await page.locator('.quick-rules h2').evaluate(el=>getComputedStyle(el).fontSize),'15px');
+    assert.equal(await page.locator('.quick-rules h2').evaluate(el=>getComputedStyle(el).fontSize),'16px');
     assert.ok(boardBox.width>=Math.min(width-36,585),'Backbeat usa a largura do tabuleiro');
     assert.ok(rulesBox.y>=actionBox.y+actionBox.height,'As regras ficam abaixo das ações');
     if(width>=920){

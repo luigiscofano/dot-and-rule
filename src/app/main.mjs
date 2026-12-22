@@ -227,6 +227,7 @@ function applyMove(game,s,kind,value){
   if(save.assisted&&(s.board!==before||reason)) s.assistanceUsed=true;
   rejectedCycle=cycle===undefined?null:{key,value:cycle,cell:value};
   if(reason) message=['review',reason];
+  return s.board!==before;
 }
 const isDark = () => save.theme==='dark'||save.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches;
 function languageOptions(current) {
@@ -663,6 +664,7 @@ root.addEventListener('click',event=>{
   if(!/^(?:c\d+|rotate-[0-3])$/.test(a)) clearPendingMove();
   const changesLevel=/^l\d+$/.test(a) || a==='advance' || a==='back-level';
   const changesScreen=changesLevel||a==='campaign';
+  let moved=false;
   if (a==='assist') save.assisted=!save.assisted;
   else if (changesLevel) {
     const n = /^l/.test(a) ? Number(a.slice(1)) : campaignNeighbor(game,Number(save.active.split(':')[1]),a==='advance'?1:-1);
@@ -677,13 +679,15 @@ root.addEventListener('click',event=>{
     message = ['reasoning',boardHint(game,level,s)];
     startHintCooldown(s);
   }
-  else if (game==='14' && /^rotate-[0-3]$/.test(a)) applyMove(game,s,'cell',Number(a.at(-1)));
+  else if (game==='14' && /^rotate-[0-3]$/.test(a)) moved=applyMove(game,s,'cell',Number(a.at(-1)));
   else if (game==='16' && /^fold-(full|left|right)$/.test(a)) s.zoom=a.slice(5);
   else if (/^c\d+$/.test(a)) {
-    applyMove(game,s,usesCellCycle(game)?'cycle':'cell',Number(a.slice(1)));
+    moved=applyMove(game,s,usesCellCycle(game)?'cycle':'cell',Number(a.slice(1)));
   }
   if(changesScreen) renderScreen();
   else render();
+  // Só o controle da jogada efetivamente aplicada recebe o efeito, nunca o tabuleiro inteiro.
+  if(moved) root.querySelector(`[data-action="${a}"]`)?.setAttribute('data-piece-arrive','');
   if (event.detail===0) {
     const destination=/^l\d+$/.test(a)?root.querySelector('[data-action="levels"]'):
       changesScreen?root.querySelector('h1'):
