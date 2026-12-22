@@ -128,7 +128,6 @@ A suíte de navegador cobre as três páginas do hub, a persistência de idioma/
 
 - `node --test tests/campaign-expansion.test.mjs`: prova a composição das 19 campanhas e a estabilidade de chaves, rascunhos e vizinhança na ordem de exibição.
 
-- `node --test tests/collections.test.mjs` verifica a curadoria, os quatro idiomas e a remoção automática de jogos arquivados.
-- `node tests/collections-browser.mjs` verifica Coleções por clique, URL e histórico em desktop e celular, incluindo a barra de cinco páginas em 320 px nos quatro idiomas.
+- `node tests/hub-navigation-browser.mjs` verifica as quatro páginas por clique, URL e histórico em desktop e celular, incluindo a barra em 320 px nos quatro idiomas e o redirecionamento da antiga rota Coleções.
 
 - Os testes de impressão validam as 950 folhas e a composição dos cadernos. No Chromium, monte um caderno com a 50ª fase dos 19 jogos e exporte A4 para conferir que os gabaritos ficam em folhas próprias.

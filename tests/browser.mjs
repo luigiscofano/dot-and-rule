@@ -168,8 +168,6 @@ async function checkHubSwipeSurface(){
       await swipe(from,y,to,y);
     };
     await swipe(290,230,105,230);
-    await page.waitForURL('**/#collections',{timeout:3000});
-    await swipeFromHeading(290,105);
     await page.waitForURL('**/#progress',{timeout:3000});
     await swipeFromHeading(290,105);
     await page.waitForURL('**/#paper',{timeout:3000});
@@ -183,8 +181,6 @@ async function checkHubSwipeSurface(){
     await page.waitForURL('**/#paper',{timeout:3000});
     await swipeFromHeading(105,290);
     await page.waitForURL('**/#progress',{timeout:3000});
-    await swipeFromHeading(105,290);
-    await page.waitForURL('**/#collections',{timeout:3000});
     await swipeFromHeading(105,290);
     await page.waitForURL(url=>url.hash==='',{timeout:3000});
     await swipe(195,620,200,320);
@@ -247,7 +243,7 @@ async function checkHubAndVictoryMotion(){
       else assert.ok(parseFloat(drag)<0);
       assert.equal(new URL(page.url()).hash,'');
       // Depois de soltar, só a nova página se move: nenhuma camada antiga ou transparência.
-      for(const [dx,target,sign] of [[-95,'.collections-page',1],[95,'.home-menu',-1]]){
+      for(const [dx,target,sign] of [[-95,'.extra-progress-grid',1],[95,'.home-menu',-1]]){
         await page.evaluate(()=>{window.hubMotions.length=0;});
         await move(dx,4,false);
         await page.locator(target).waitFor();
@@ -310,7 +306,8 @@ async function checkDailyPage(){
         el.dispatchEvent(start);
         el.dispatchEvent(end);
       },delta);
-      assert.equal(await navigation.locator('button').count(),5);
+      assert.equal(await navigation.locator('button').count(),4);
+      assert.equal(await navigation.locator('[data-action="view-collections"]').count(),0);
       assert.equal(await navigation.locator('[aria-current="page"]').getAttribute('data-action'),'view-menu');
       if(touch){
         assert.equal(await navigation.evaluate(el=>getComputedStyle(el).position),'fixed');
@@ -318,8 +315,6 @@ async function checkDailyPage(){
         await swipe('.home-menu',[-11,135]);
         assert.equal(new URL(page.url()).hash,'');
         await swipe('.home-menu',[-95,4]);
-        await page.locator('.collections-page').waitFor();
-        await swipe('.collections-page',[-95,4]);
         await page.locator('.extra-progress-grid').waitFor();
         await swipe('.hub-extra',[-95,4]);
         await page.locator('.extra-paper-list').waitFor();

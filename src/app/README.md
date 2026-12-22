@@ -92,7 +92,7 @@ Na vitória, o selo ganha um traço de tinta: primeiro o círculo, depois o chec
 Em [Backbeat](../../docs/edition/30-backbeat/README.md), cada toque percorre batida → × (vazia confirmada) → indecisa. A fase só termina quando todas as casas estão decididas e as cotas conferem. O contador à direita de cada linha inclui os pontos fixos e não conta os ×.
 
 A vitória recém-concluída desenha o selo e depois o check, sem bloquear os botões
-ou repetir na recarga. Ao usar os botões de Menu, Desafios diários e Configurações,
+ou repetir na recarga. Ao usar os botões de Jogos, Progresso, No Papel e Configurações,
 `hub-navigation.mjs` anima a saída e a entrada sem mover a barra de navegação.
 No celular, a página acompanha levemente o arrasto; ao soltar, só a nova página
 faz um deslize curto e opaco, sem sobrepor a anterior. Se o gesto for curto ou
@@ -105,9 +105,8 @@ por gestos, sem animação.
 
 A [campanha ampliada](../../docs/engenharia/campanha-50.md) separa a posição de exibição, usada pelos botões e pelo avanço, da chave que guarda o tabuleiro e o progresso no navegador. A ordem está em `campaign-expansion.mjs`; `campaign-order.mjs` resolve as duas representações sem migrar conteúdos antigos.
 
-### Coleções
+A navegação tem quatro páginas: Jogos, Progresso, No Papel e Configurações. A antiga rota `#collections` retorna ao catálogo, sem alterar o progresso salvo.
 
-A rota `#collections` tem três listas temáticas montadas em `collections.mjs` com os jogos ativos, nos quatro idiomas. Abrir a lista não muda a fase; selecionar um jogo reutiliza a entrada do catálogo e o progresso existente. As regras, o calendário e os tabuleiros permanecem os mesmos.
 Os títulos de Progresso e No Papel têm respiro próprio abaixo da marca, sem alterar o topo compacto do catálogo.
 O subtítulo tipográfico `Pencil Puzzles` aparece apenas no catálogo, separado da marca e da abertura animada.
 

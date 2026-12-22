@@ -5,9 +5,10 @@ import {progressCount} from '../src/app/hub-extras.mjs';
 import {printableBooklet} from '../src/app/print-phase.mjs';
 import {getLevel} from '../src/app/session.mjs';
 
-test('ordem e URLs das cinco páginas',()=>{
-  assert.deepEqual(hubPages,['menu','collections','progress','paper','settings']);
-  assert.equal(new Set(Object.values(hubHashes)).size,5);
+test('ordem e URLs das quatro páginas',()=>{
+  assert.deepEqual(hubPages,['menu','progress','paper','settings']);
+  assert.equal(new Set(Object.values(hubHashes)).size,4);
+  assert.equal(Object.values(hubHashes).includes('#collections'),false);
 });
 test('contagem separa assistência e não inclui diários nem fase fora do filtro',()=>{
   const records={'25:1':'unassisted','25:2':'assisted','25:3':true,'25:4':'unassisted','25:daily-v2:2026-12-21':'unassisted'};
