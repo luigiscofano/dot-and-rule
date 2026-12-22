@@ -325,6 +325,11 @@ footer button { min-height:44px; padding:5px 9px; }
 .catalog-mast-brand { display:grid; justify-items:start; gap:2px; }
 .catalog-mast-subtitle { color:var(--fade); font:500 .68rem/1.1 system-ui,sans-serif; letter-spacing:.045em; }
 .menu-mast .brand { font-size:clamp(26px,7vw,35px); }
+/* A marca permanece visível nas partidas móveis sem repetir controles de preferências. */
+@media (max-width:919px) {
+  .play-mast { padding-bottom:4px; }
+  .play-mast .brand { font-size:22px; }
+}
 .menu-mast :is(.theme-toggle,.picker) { border:1px solid var(--fine); border-radius:7px; }
 .menu-mast .picker { padding-inline:7px; }
 /* No catálogo, os créditos encerram a lista sem somar margens entre as seções. */

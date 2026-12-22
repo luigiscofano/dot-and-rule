@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {hubPages,hubHashes} from '../src/app/hub-navigation.mjs';
-import {progressCount} from '../src/app/hub-extras.mjs';
+import {hubExtraCopy,progressCount} from '../src/app/hub-extras.mjs';
 import {printableBooklet} from '../src/app/print-phase.mjs';
 import {getLevel} from '../src/app/session.mjs';
 
@@ -79,4 +79,9 @@ test('excluir cadernos mantém os demais e uma biblioteca vazia continua vazia a
   const reloaded=readBooklets(storage);
   assert.deepEqual(reloaded,{active:null,books:[]});
   assert.deepEqual(createBooklet(reloaded).keys,[]);
+});
+
+test('introdução No Papel menciona a impressão nos quatro idiomas',()=>{
+  const expected=['print','imprimir','imprimir','imprimer'];
+  expected.forEach((word,index)=>assert.ok(hubExtraCopy('paper-intro',index).includes(word)));
 });

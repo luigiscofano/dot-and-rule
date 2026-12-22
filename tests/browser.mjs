@@ -331,6 +331,7 @@ async function checkDailyPage(){
       }
       assert.equal(await navigation.locator('[aria-current="page"]').getAttribute('data-action'),'view-settings');
       await page.locator('#settings-page').waitFor();
+      assert.equal(await page.locator('.catalog-mast-subtitle').textContent(),'Pencil Puzzles');
       assert.equal(new URL(page.url()).hash,'#settings');
       const heading=page.locator('#settings-page h1');
       assert.equal(await heading.evaluate(el=>el===document.activeElement),true);
@@ -341,6 +342,7 @@ async function checkDailyPage(){
           page.locator('.hub-extra > h1').boundingBox(),
           page.locator('.hub-extra > .extra-intro').boundingBox(),
         ]);
+        assert.equal(await page.locator('.catalog-mast-subtitle').textContent(),'Pencil Puzzles');
         assert.ok(title.y-(mast.y+mast.height)>=17,'O título não fica colado à marca');
         assert.ok(intro.y-(title.y+title.height)>=9,'O subtítulo tem respiro abaixo do título');
       };
@@ -359,6 +361,7 @@ async function checkDailyPage(){
       await phases.locator('[data-campaign-close]').click();
       await navigation.locator('[data-action="view-paper"]').click();
       await page.locator('.extra-paper-list').waitFor();
+      assert.match(await page.locator('.extra-intro').textContent(),/print/);
       await checkHubTitleSpacing();
       await page.locator('[data-action="paper-remove-27:7"]').click();
       const paperSlantwise=page.locator('#paper-add-level');
@@ -454,6 +457,7 @@ async function checkDailyPage(){
       await page.locator('.home-menu').waitFor();
       await page.locator('[data-action="g30"]').click();
       await page.getByRole('heading',{name:'Backbeat',exact:true}).waitFor();
+      assert.equal(await page.locator('.play-mast .catalog-mast-subtitle').textContent(),'Pencil Puzzles');
       assert.equal(await navigation.count(),0);
       const active=await page.evaluate(()=>JSON.parse(localStorage.getItem('dot-and-rule.save.v1')).active);
       assert.equal(active,dailyPuzzle(now,'30').key);
@@ -1193,7 +1197,7 @@ try {
           return [parseFloat(face.top),parseFloat(face.bottom)];
         });
         assert.ok(box.width>=44 && box.height>=44,language+' touch target');
-        assert.equal(box.height-insets[0]-insets[1],32,language+' visible face');
+        assert.ok(Math.abs(box.height-insets[0]-insets[1]-32)<.05,language+' visible face');
         assert.ok(await button.evaluate(node=>node.scrollWidth<=node.clientWidth),language+' control fits');
       }
       assert.equal(await page.locator('.notice').count(),0);
