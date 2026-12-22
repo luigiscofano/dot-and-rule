@@ -2,13 +2,18 @@ import {canPrintPhase,printGameIds} from './print-phase.mjs';
 
 export const paperIds=printGameIds;
 const storageKey='dot-and-rule:paper-booklets:v1';
+const snapshots=new WeakMap();
 const defaultPhases=['25:1','28:4','27:7'];
 export const paperName=name=>typeof name==='string'?name.trim().slice(0,72):'';
 const saneLayout=value=>[2,4].includes(Number(value))?Number(value):1;
 
 export function readBooklets(storage){
+  let raw=null;
+  // Guardar o texto exato permite reconhecer qualquer gravação feita em outra aba.
+  const remember=state=>{snapshots.set(state,raw);return state;};
   try {
-    const saved=JSON.parse(storage.getItem(storageKey));
+    raw=storage.getItem(storageKey);
+    const saved=JSON.parse(raw);
     const seen=new Set();
     const books=(Array.isArray(saved?.books)?saved.books:[]).flatMap(book=>{
       if(!Number.isSafeInteger(book?.id)||book.id<1||seen.has(book.id))return [];
@@ -20,18 +25,26 @@ export function readBooklets(storage){
       }];
     });
     // Uma biblioteca vazia é uma escolha válida, não um erro de armazenamento.
-    if(Array.isArray(saved?.books)&&saved.books.length===0)return {active:null,books:[]};
-    if(books.length)return {active:seen.has(saved.active)?saved.active:books[0].id,books};
+    if(Array.isArray(saved?.books)&&saved.books.length===0)return remember({active:null,books:[]});
+    if(books.length)return remember({active:seen.has(saved.active)?saved.active:books[0].id,books});
   } catch {
     // Um armazenamento indisponível ou inválido não impede a impressão.
   }
-  return {active:1,books:[{id:1,name:'',layout:1,filter:'',keys:[...defaultPhases]}]};
+  return remember({active:1,books:[{id:1,name:'',layout:1,filter:'',keys:[...defaultPhases]}]});
 }
 
-export function writeBooklets(storage,state){
-  try {storage.setItem(storageKey,JSON.stringify(state));return true;}
-  catch {return false;}
+export function saveBooklets(storage,state){
+  try {
+    const current=storage.getItem(storageKey);
+    if(snapshots.has(state)&&current!==snapshots.get(state))return 'conflict';
+    // Uma revisão inédita também diferencia duas bibliotecas de conteúdo idêntico.
+    const next=JSON.stringify({...state,revision:globalThis.crypto?.randomUUID?.()??(Date.now()+'-'+Math.random())});
+    storage.setItem(storageKey,next);
+    snapshots.set(state,next);
+    return 'saved';
+  } catch {return 'unavailable';}
 }
+export const writeBooklets=(storage,state)=>saveBooklets(storage,state)==='saved';
 
 export const activeBook=state=>state.books.find(book=>book.id===state.active);
 

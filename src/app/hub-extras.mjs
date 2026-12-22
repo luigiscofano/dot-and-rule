@@ -34,6 +34,7 @@ const labels={
   'paper-remove':['Remove level','Remover fase','Quitar nivel','Retirer le niveau'],
   'paper-empty':['Choose a game and level to start.','Escolha um jogo e uma fase para começar.','Elige un juego y un nivel para empezar.','Choisis un jeu et un niveau pour commencer.'],
   'paper-duplicate':['This level is already in the booklet.','Essa fase já está no caderno.','Este nivel ya está en el cuaderno.','Ce niveau est déjà dans le carnet.'],
+  'paper-conflict':['Booklets changed in another tab. The library has been refreshed; repeat your action.','Os cadernos mudaram em outra aba. A biblioteca foi atualizada; repita a ação.','Los cuadernos cambiaron en otra pestaña. La biblioteca se actualizó; repite la acción.','Les carnets ont changé dans un autre onglet. La bibliothèque a été actualisée ; réessayez.'],
   'paper-unsaved':['Changes could not be saved on this device.','Não foi possível salvar as alterações neste dispositivo.','No se pudieron guardar los cambios en este dispositivo.','Impossible d’enregistrer les modifications sur cet appareil.'],
   'paper-excluded':['Not included in this preview','Fora desta prévia','Fuera de esta vista previa','Absent de cet aperçu'],
 

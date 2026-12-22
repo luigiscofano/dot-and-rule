@@ -150,4 +150,32 @@ try{
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.close();
   }
+  // Duas abas do mesmo perfil, com dados exclusivamente descartáveis.
+  const context=await browser.newContext({serviceWorkers:'block',reducedMotion:'reduce'});
+  const first=await context.newPage();
+  await first.goto(origin+'/#paper');
+  await first.locator('[data-action=paper-new]').click();
+  await first.locator('#paper-name').fill('Second booklet');
+  const stale=await context.newPage();
+  await stale.goto(origin+'/#paper');
+  await stale.locator('[data-action=paper-delete-1]').click();
+  await first.locator('[data-action=paper-delete-1]').click();
+  await first.locator('.paper-delete-dialog [value=delete]').click();
+  await first.locator('.paper-delete-dialog').waitFor({state:'detached'});
+  await first.locator('#paper-name').fill('Current name');
+  await stale.locator('.paper-delete-dialog [value=delete]').click();
+  await stale.locator('.paper-delete-dialog').waitFor({state:'detached'});
+  assert.match(await stale.locator('#paper-status').textContent(),/changed in another tab/);
+  assert.equal(await stale.locator('.paper-library-row').count(),1);
+  assert.equal(await stale.locator('#paper-name').inputValue(),'Current name');
+  await first.reload();
+  assert.equal(await first.locator('#paper-name').inputValue(),'Current name');
+  await first.locator('#paper-name').fill('Newest name');
+  await stale.locator('#paper-name').fill('Outdated name');
+  assert.match(await stale.locator('#paper-status').textContent(),/changed in another tab/);
+  assert.equal(await stale.locator('#paper-name').inputValue(),'Newest name');
+  await stale.locator('#paper-name').fill('Accepted retry');
+  await first.reload();
+  assert.equal(await first.locator('#paper-name').inputValue(),'Accepted retry');
+  await context.close();
 }finally{await browser.close();}
