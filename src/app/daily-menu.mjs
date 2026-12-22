@@ -7,7 +7,7 @@ const rotation=Object.freeze([
   '08','02','22','10','17','23','26','04','30','24',
 ]);
 // Mantém a rotação histórica para reabrir desafios v1 sem trocar o tabuleiro.
-const activeRotation=rotation.filter(id=>id!=='04'&&id!=='17');
+const activeRotation=rotation.filter(id=>!['02','04','10','17','23'].includes(id));
 const phaseCycle=Object.freeze([2,4,3,6,5,7]);
 
 export const dailyDifficulties=Object.freeze(['easy','medium','hard','expert']);

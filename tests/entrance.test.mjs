@@ -18,7 +18,7 @@ test('o menu exibe todos os jogos em ordem editorial, em três seções de categ
     action:(id,label,options)=>`<button id="${id}" ${options.attrs??''}>${label}</button>`,completed:()=>0});
   assert.equal((html.match(/id="g\d+"/g)??[]).length,games.length);
   assert.deepEqual([...html.matchAll(/id="g(\d+)"/g)].map(match=>match[1]),[
-    '28','27','24','01','03','02','25','07','06','13','22','23','26','30','21','29','08','20','10',
+    '28','27','24','01','03','25','07','06','13','22','26','30','21','29','08','20',
   ]);
   assert.doesNotMatch(html,/catalog-intro|catalog-filters|catalog-tagline/);
   for(const group of groups){
@@ -146,7 +146,7 @@ test('o contador de todas as fases aparece em todos os cartões, inclusive com z
     const html=gameMenu({groups,games,numbers:catalogNumbers(groups,games),t:k=>k,compact,
       action:(id,label)=>`<button id="${id}">${label}</button>`,
       campaignProgress:id=>({total:campaignLevels(id).length,solved:id==='28'?2:0,solo:id==='28'?2:0,help:0})});
-    assert.equal((html.match(/class="guide-progress">0\/50<\/small>/g)||[]).length,18);
+    assert.equal((html.match(/class="guide-progress">0\/50<\/small>/g)||[]).length,15);
     assert.equal((html.match(/class="guide-progress">2\/50<\/small>/g)||[]).length,1);
   }
 });

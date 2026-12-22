@@ -1,6 +1,6 @@
 **[Play on mobile](https://luigiscofano.github.io/dot-and-rule/)** · **[Play on desktop](https://luigiscofano.github.io/dot-and-rule/)**
 
-**Progress** shows campaign completions by game, distinguishing assisted, unassisted and older completions. **On Paper** lets you save several named booklets on this device, add any of the 950 campaign levels across all 19 active games, and print one, two or four puzzles per A4 page, with answers at the end. Filter the preview and PDF to one game without changing the saved booklet. The booklet library lets you select, create and delete individual booklets with confirmation, without affecting game progress. The “Pencil Puzzles” subtitle appears in the header on every page and game screen. Progress defaults to the catalog order; use the stacked chevrons to open Reorder, then drag a raised game card or move it with arrows, save a personal order or restore the menu order. The editorial interface uses larger game emblems, rounded paper cards, solid-colored compact tiles and category-colored progress bars; the same game boards, rules, levels and print formats are preserved. Game cards lift subtly on mouse hover or sustained touch without changing their text or icon colours; reduced-motion preferences are respected. A seal over the upper-right corner of a game card marks completion of every official level: a dashed check for completions with help (or older records with unknown help status), and a gold imperial crown for levels all recorded without help. Asking for a hint now counts as help; earlier records are preserved. Every game card displays completed campaign levels out of the total, including 0/50 before the first win.
+**Progress** shows campaign completions by game, distinguishing assisted, unassisted and older completions. **On Paper** lets you save several named booklets on this device, add any of the 800 campaign levels across all 16 active games, and print one, two or four puzzles per A4 page, with answers at the end. Filter the preview and PDF to one game without changing the saved booklet. The booklet library lets you select, create and delete individual booklets with confirmation, without affecting game progress. The “Pencil Puzzles” subtitle appears in the header on every page and game screen. Progress defaults to the catalog order; use the stacked chevrons to open Reorder, then drag a raised game card or move it with arrows, save a personal order or restore the menu order. The editorial interface uses larger game emblems, rounded paper cards, solid-colored compact tiles and category-colored progress bars; the same game boards, rules, levels and print formats are preserved. Game cards lift subtly on mouse hover or sustained touch without changing their text or icon colours; reduced-motion preferences are respected. A seal over the upper-right corner of a game card marks completion of every official level: a dashed check for completions with help (or older records with unknown help status), and a gold imperial crown for levels all recorded without help. Asking for a hint now counts as help; earlier records are preserved. Every game card displays completed campaign levels out of the total, including 0/50 before the first win.
 
 If an older menu is still showing, [open the current build](https://luigiscofano.github.io/dot-and-rule/jogar/) in the same browser. Do not clear site data: it stores your progress.
 
@@ -29,7 +29,7 @@ An editorial collection of visual logic puzzles in the pencil-and-paper traditio
 
 [![Tandem · Real screenshots](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-The approved reference contains 145 boards. The current application connects 19 rule engines to 50 campaign boards per game and four seeded settings (Easy, Medium, Hard and Very hard; [how difficulty is verified](docs/engenharia/dificuldade-muito-dificil.md)). A campaign board can be playable and still be a difficulty candidate.
+The approved reference contains 145 boards. The current application connects 16 rule engines to 50 campaign boards per game and four seeded settings (Easy, Medium, Hard and Very hard; [how difficulty is verified](docs/engenharia/dificuldade-muito-dificil.md)). A campaign board can be playable and still be a difficulty candidate.
 
 New Very hard puzzles are benchmarked against the original level 10 of each game for both board size and the complexity of its own clues or routes.
 
@@ -63,7 +63,7 @@ English is the default; Brazilian Portuguese, Spanish and French are available. 
 
 The app opens directly below the wordmark with games grouped by category. On phones the default view is a single list; on desktops the first row has four games. Select a title from the catalogue, which displays all games grouped by style. The Menu button returns to the catalogue without losing your progress. Opening a game, switching levels and returning to the catalogue always start at the top. The opening respects reduced motion. The finished logo holds briefly before the menu appears. In a game, the header shows the level or the random difficulty and seed. The header uses line-drawn moon and sun icons to switch to dark and light mode. The game does not show a turn panel by default; select Hint to open the reasoning panel.
 
-The blue Lines category lists Slantwise, Underpass, Inflow, Seams, Perforate and Stride, in that order. Halfway is third in the red Position category, and Misprint closes the yellow Patterns category. Settings has a compact view with light cards: Calendar and Levels sit side by side below the game name on every screen. Settings also lets you change the language or appearance. The browser remembers those preferences. About the project sits alongside the Preferences card on desktop and below it on phones.
+The blue Lines category lists Slantwise, Underpass, Inflow, Seams and Perforate, in that order. Halfway is third in the red Position category, and Dial closes the yellow Patterns category. Settings has a compact view with light cards: Calendar and Levels sit side by side below the game name on every screen. Settings also lets you change the language or appearance. The browser remembers those preferences. About the project sits alongside the Preferences card on desktop and below it on phones.
 
 Free play is the default. Turn on Assisted mode inside any game to reject a move when it proves impossible to finish the puzzle; no solution is shown. If a difficult search cannot decide, the game says it could not verify the move. Hint, Undo and Restart are separate controls. Restart asks for confirmation inside the game and leaves completed levels intact. Hint uses the current board: it shows an opening move, highlights one valid continuation after you play, or points to a conflicting move you can review. It never makes the move for you or displays the full solution. The hint card shows the piece to place using the same shape as the board, with accessible text. Pencil-mark × entries are notes, not constraints.
 
@@ -128,57 +128,6 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 | Hard | 8 × 8 | 16 |  |
 
 [Manual PDF](docs/edition/01-mirror-line/manual.pdf) · [README](docs/edition/01-mirror-line/README.md) · [Code](src/logic/prints.mjs)
-
-</details>
-
-<details>
-<summary>02 · Blackout</summary>
-
-**Position. Compare and cancel**
-
-**Rules and goal:** Mark the cells that have a dot in exactly one of the two prints. Matching dots cancel out.
-
-**Symbols and clues:** Top sheets: inputs; lower sheet: positions where the prints differ.
-
-**Controls:** Tap repeatedly: mark → × (note) → empty. Compare the two prints one row at a time, then tap the cells that differ on the lower grid. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
-
-**First approach:** Compare the same position on both sheets. Ink in both cancels; only a difference leaves a mark.
-
-**Common mistake:** A dot on both sheets must leave the corresponding square empty.
-
-**Advanced approach:** If the two prints look nearly identical, inspect one horizontal band at a time. Count all marked positions in that band only after cancelling matches in pairs.
-
-**Progression:** Larger prints and more coincident marks make it harder to track differences at a glance.
-
-[![Independent practice diagram: Blackout](docs/edition/02-blackout/practice.png)](docs/edition/02-blackout/practice.png)
-
-<a href="docs/galeria/jogos/02-desktop-light.webp"><img src="docs/galeria/jogos/02-desktop-light.webp" width="225" alt="Blackout · Real screenshots"></a>
-<a href="docs/galeria/jogos/02-mobile-dark.webp"><img src="docs/galeria/jogos/02-mobile-dark.webp" width="225" alt="Blackout · Real screenshots"></a>
-
-**Ten campaign positions**
-
-| # | Size | coincident marks | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 2 | Reference |
-| 02 | 4 × 4 | 2 | Seeded board |
-| 03 | 4 × 4 | 4 | Reference |
-| 04 | 4 × 4 | 4 | Seeded board |
-| 05 | 5 × 5 | 7 | Reference |
-| 06 | 6 × 6 | 9 | Seeded board |
-| 07 | 6 × 6 | 11 | Reference |
-| 08 | 6 × 6 | 11 | Seeded board |
-| 09 | 7 × 7 | 14 | Reference |
-| 10 | 8 × 8 | 23 | Seeded board |
-
-**Sample seed 2026**
-
-| # | Size | coincident marks | |
-|---|---|---:|---|
-| Easy | 4 × 4 | 4 |  |
-| Medium | 6 × 6 | 11 |  |
-| Hard | 8 × 8 | 25 |  |
-
-[Manual PDF](docs/edition/02-blackout/manual.pdf) · [README](docs/edition/02-blackout/README.md) · [Code](src/logic/prints.mjs)
 
 </details>
 
@@ -387,57 +336,6 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 </details>
 
 <details>
-<summary>10 · Misprint</summary>
-
-**Patterns. Identify an outlier after rotation**
-
-**Rules and goal:** Each rotated print gained or lost one dot. Mark the error in each.
-
-**Symbols and clues:** Four rotated prints; rotation labels identify the copies; contour marks an error.
-
-**Controls:** Tap repeatedly: mark → × (note) → empty. Use the angle below each print to compare corresponding cells. Tap the extra dot or its blank position. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
-
-**First approach:** Compare matching positions across all four prints. Prefer the common motif to an isolated mark made by one impression.
-
-**Common mistake:** The minority position may be empty; do not limit the search to printed dots.
-
-**Advanced approach:** Use alignment before judging an almost-symmetric shape. A missing mark is still the error: select its empty position in that copy rather than an adjacent mark.
-
-**Progression:** More ink and near-symmetries make comparison unreliable until corresponding positions are aligned.
-
-[![Independent practice diagram: Misprint](docs/edition/10-misprint/practice.png)](docs/edition/10-misprint/practice.png)
-
-<a href="docs/galeria/jogos/10-desktop-light.webp"><img src="docs/galeria/jogos/10-desktop-light.webp" width="225" alt="Misprint · Real screenshots"></a>
-<a href="docs/galeria/jogos/10-mobile-dark.webp"><img src="docs/galeria/jogos/10-mobile-dark.webp" width="225" alt="Misprint · Real screenshots"></a>
-
-**Ten campaign positions**
-
-| # | Size | visible marks | |
-|---|---|---:|---|
-| 01 | 2 × 2 | 8 | Reference |
-| 02 | 3 × 3 | 10 | Seeded board |
-| 03 | 3 × 3 | 16 | Reference |
-| 04 | 3 × 3 | 20 | Seeded board |
-| 05 | 4 × 4 | 28 | Reference |
-| 06 | 5 × 5 | 34 | Seeded board |
-| 07 | 5 × 5 | 52 | Reference |
-| 08 | 6 × 6 | 54 | Seeded board |
-| 09 | 6 × 6 | 72 | Reference |
-| 10 | 7 × 7 | 64 | Seeded board |
-
-**Sample seed 2026**
-
-| # | Size | visible marks | |
-|---|---|---:|---|
-| Easy | 3 × 3 | 14 |  |
-| Medium | 5 × 5 | 38 |  |
-| Hard | 7 × 7 | 68 |  |
-
-[Manual PDF](docs/edition/10-misprint/manual.pdf) · [README](docs/edition/10-misprint/README.md) · [Code](src/logic/rotation-prints.mjs)
-
-</details>
-
-<details>
 <summary>13 · Seams</summary>
 
 **Lines. Match neighbours under overlapping local counts.**
@@ -638,57 +536,6 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 | Hard | 8 × 8 | 10 |  |
 
 [Manual PDF](docs/edition/22-perforate/manual.pdf) · [README](docs/edition/22-perforate/README.md) · [Code](src/logic/covers.mjs)
-
-</details>
-
-<details>
-<summary>23 · Stride</summary>
-
-**Lines. Follow an ordered sequence while planning exits.**
-
-**Rules and goal:** Start from the hollow circle. Visit each dot once, following the distances in order. Move along rows or columns without jumping over any dot.
-
-**Symbols and clues:** The hollow circle is the start; filled dots are stops; the printed list fixes the order of distances.
-
-**Controls:** Tap the next dot; count gaps between cell centres. Already visited dots still block a move. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
-
-**First approach:** Count centre-to-centre gaps in order. A visited dot still blocks a jump.
-
-**Common mistake:** Count the distance between centres, not the intervening empty cells. Previously visited dots still obstruct a segment.
-
-**Advanced approach:** Compare two successive distances before choosing between legal landings. Consider the final distances from the other end too: a dot with few clear neighbours may need to be visited early or reserved for the finish. A move that skips an intervening dot is illegal even after that dot has been visited.
-
-**Progression:** Short routes teach distance and clear sightlines. Longer lists repeat distances and can make distinct destinations look equally plausible until you check the next moves.
-
-[![Independent practice diagram: Stride](docs/edition/23-stride/practice.png)](docs/edition/23-stride/practice.png)
-
-<a href="docs/galeria/jogos/23-desktop-light.webp"><img src="docs/galeria/jogos/23-desktop-light.webp" width="225" alt="Stride · Real screenshots"></a>
-<a href="docs/galeria/jogos/23-mobile-dark.webp"><img src="docs/galeria/jogos/23-mobile-dark.webp" width="225" alt="Stride · Real screenshots"></a>
-
-**Ten campaign positions**
-
-| # | Size | longest jump | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 2 | Reference |
-| 02 | 4 × 4 | 3 | Seeded board |
-| 03 | 4 × 4 | 2 | Reference |
-| 04 | 4 × 4 | 3 | Seeded board |
-| 05 | 5 × 5 | 2 | Reference |
-| 06 | 6 × 6 | 4 | Seeded board |
-| 07 | 6 × 6 | 3 | Reference |
-| 08 | 7 × 7 | 6 | Seeded board |
-| 09 | 7 × 7 | 4 | Reference |
-| 10 | 8 × 8 | 7 | Seeded board |
-
-**Sample seed 2026**
-
-| # | Size | longest jump | |
-|---|---|---:|---|
-| Easy | 4 × 4 | 2 |  |
-| Medium | 5 × 5 | 3 |  |
-| Hard | 7 × 7 | 6 |  |
-
-[Manual PDF](docs/edition/23-stride/manual.pdf) · [README](docs/edition/23-stride/README.md) · [Code](src/logic/paired-routes.mjs)
 
 </details>
 
@@ -1005,9 +852,11 @@ Retired from the live catalogue; preserved with rules, strategy and level design
 
 [Illustrated legacy PDF](docs/legacy/dot-and-rule-jogos-legados.pdf) · [Índice](docs/legacy/README.md)
 
+- [Blackout](docs/legacy/02-blackout/README.md)
 - [Rigid Line](docs/legacy/04-rigid-line/README.md)
 - [Beacon Run](docs/legacy/05-beacon-run/README.md)
 - [Offset](docs/legacy/09-offset/README.md)
+- [Misprint](docs/legacy/10-misprint/README.md)
 - [Skip Turn](docs/legacy/11-skip-turn/README.md)
 - [Pulse Ring](docs/legacy/12-pulse-ring/README.md)
 - [Quarter Turn](docs/legacy/14-quarter-turn/README.md)
@@ -1016,6 +865,7 @@ Retired from the live catalogue; preserved with rules, strategy and level design
 - [Margin](docs/legacy/17-margin/README.md)
 - [Reverse](docs/legacy/18-reverse/README.md)
 - [Core](docs/legacy/19-core/README.md)
+- [Stride](docs/legacy/23-stride/README.md)
 
 </details>
 

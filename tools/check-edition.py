@@ -19,7 +19,7 @@ legacy_dir=ROOT/'docs'/'legacy'
 legacy=json.loads((legacy_dir/'index.json').read_text())
 archived_ids={entry['slug'][:2] for entry in legacy}
 archived_titles={entry['title'] for entry in legacy}
-assert len(archived_ids)==len(archived_titles)==11
+assert len(archived_ids)==len(archived_titles)==14
 assert ids.isdisjoint(archived_ids)
 assert {p.parent.name[:2] for p in manuals}==ids and len(books)==6
 with fitz.open(legacy_dir/'dot-and-rule-jogos-legados.pdf') as archive:
@@ -27,7 +27,7 @@ with fitz.open(legacy_dir/'dot-and-rule-jogos-legados.pdf') as archive:
     assert {name for depth,name,_ in toc if depth==1}==archived_titles
     languages=[name for depth,name,_ in toc if depth==2]
     assert languages==['English','Português brasileiro','Español','Français']*len(archived_ids)
-    assert len(archive[0].get_links())==11
+    assert len(archive[0].get_links())==14
     for depth,name,page in toc:
         if depth==1:
             assert name in archive[page-1].get_text(), (name,page)

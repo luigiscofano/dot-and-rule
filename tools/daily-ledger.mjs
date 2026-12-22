@@ -11,14 +11,17 @@ const dayMs=86_400_000;
 const start=Date.parse(dailyV3Start+'T00:00:00Z');
 const stamp=time=>new Date(time).toISOString().slice(0,10);
 export function writeDailyModule(ledger,path='src/app/daily-stock.mjs'){
-  const stock=Object.fromEntries(games.map(({id})=>[id,Object.fromEntries(
+  const stock=Object.fromEntries(Object.keys(ledger.games).sort().map(id=>[id,Object.fromEntries(
     Object.entries(ledger.games[id]).sort(([a],[b])=>a.localeCompare(b))
       .map(([date,entry])=>[date,[entry.difficulty,entry.level]]))]));
   writeFileSync(path,'// Gerado pela preparação do calendário; não inclui respostas.\nexport const dailyStock='+JSON.stringify(stock)+';\n');
 }
 
 export function validateDailyLedger(ledger){
-  if(ledger.version!==1||Object.keys(ledger.games).length!==games.length)
+  const activeIds=new Set(games.map(game=>game.id));
+  const allowedArchive=new Set(['02','10','23']);
+  if(ledger.version!==1||Object.keys(ledger.games).some(id=>!activeIds.has(id)&&!allowedArchive.has(id))||
+     games.some(({id})=>!Object.hasOwn(ledger.games,id)))
     throw new Error('O acervo não corresponde ao catálogo.');
   let end;
   for(const {id} of games){

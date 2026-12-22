@@ -11,7 +11,7 @@ Use Node.js 22 or later. Run `node --test tests/logic.test.mjs` for the independ
 
 `entrance.test.mjs` cobre a rota inicial, a ordem editorial do catálogo, o catálogo completo sem faixa de filtros e o agrupamento por estilo, e os quatro idiomas. O roteiro de navegador confirma o catálogo antes do primeiro tabuleiro, mostra as três categorias e só então inicia uma partida; no Chromium também verifica a evolução dos dois traços, a pausa antes do ponto e a saída da abertura pelo teclado.
 
-O navegador verifica a confirmação de reinício no próprio jogo, com foco inicial na opção segura, cancelamento, Escape, confirmação e temas claro/escuro. O controle é exercitado nos 19 jogos.
+O navegador verifica a confirmação de reinício no próprio jogo, com foco inicial na opção segura, cancelamento, Escape, confirmação e temas claro/escuro. O controle é exercitado nos 16 jogos.
 
 O navegador verifica o rodapé de autoria e a seção Sobre nos quatro idiomas, em celular e desktop, sem mostrar Sobre na área de jogo. No catálogo regular e no compacto, os créditos aparecem logo após o último jogo, sem ficar atrás da barra fixa do celular.
 
@@ -19,13 +19,13 @@ O navegador verifica o rodapé de autoria e a seção Sobre nos quatro idiomas, 
 
 A regressão da margem segura superior verifica uma superfície opaca sem sobreposição da marca nos tamanhos móveis; o efeito nativo de desfoque do iOS requer validação em um iPhone real.
 
-`campaign-badges-browser.mjs` usa progresso sintético em contexto isolado para verificar os dois selos, o caso legado, campanhas incompletas, os atalhos livres e a posição nos dois temas e modos de grade em quatro larguras, além dos contadores 0/50, 49/50 e 50/50. `entrance.test.mjs` verifica a regra nos 19 jogos, incluindo registros de desafios diários que não contam para a campanha. `editorial-browser.mjs` abre os 19 jogos em 320, 390, 844 e 1440 px nos dois temas, verifica a grade normal e compacta e a ausência de rolagem horizontal. A interface editorial compartilha a paleta de papel e cores de categoria em `src/app/editorial.css`; o navegador verifica cartões regulares e compactos, contraste, dimensões de controles, navegação, ações, jogabilidade e espaçamento dos 19 contadores de progresso. O mesmo roteiro verifica o pop dos cartões nos modos regular e compacto, tanto com mouse quanto com toque prolongado, sem alteração da cor de texto, ícones ou fundo, inclusive em movimento reduzido.
+`campaign-badges-browser.mjs` usa progresso sintético em contexto isolado para verificar os dois selos, o caso legado, campanhas incompletas, os atalhos livres e a posição nos dois temas e modos de grade em quatro larguras, além dos contadores 0/50, 49/50 e 50/50. `entrance.test.mjs` verifica a regra nos 16 jogos, incluindo registros de desafios diários que não contam para a campanha. `editorial-browser.mjs` abre os 16 jogos em 320, 390, 844 e 1440 px nos dois temas, verifica a grade normal e compacta e a ausência de rolagem horizontal. A interface editorial compartilha a paleta de papel e cores de categoria em `src/app/editorial.css`; o navegador verifica cartões regulares e compactos, contraste, dimensões de controles, navegação, ações, jogabilidade e espaçamento dos 16 contadores de progresso. O mesmo roteiro verifica o pop dos cartões nos modos regular e compacto, tanto com mouse quanto com toque prolongado, sem alteração da cor de texto, ícones ou fundo, inclusive em movimento reduzido.
 
 O navegador testa a grade compacta em 320, 390 e 1440 px, a vista regular, os filtros e a navegação por teclado e toque, o foco na página de configurações, o tema e o idioma sincronizados e a persistência após recarga.
 
-A regressão de navegação abre os 19 jogos por toque, clique e teclado, partindo do catálogo rolado, e verifica o topo e o título visível ao abrir um jogo, retornar ao catálogo e navegar pelo histórico. Os endereços dos onze legados voltam ao catálogo sem abrir um tabuleiro.
+A regressão de navegação abre os 16 jogos por toque, clique e teclado, partindo do catálogo rolado, e verifica o topo e o título visível ao abrir um jogo, retornar ao catálogo e navegar pelo histórico. Os endereços dos quatorze legados voltam ao catálogo sem abrir um tabuleiro.
 
-- `node --test tests/board-hints.test.mjs`: segue as dicas nas 950 fases oficiais e em amostras aleatórias dos 19 jogos nas quatro dificuldades; verifica correções, traduções, desenhos das peças, escolha de uma dedução local, soluções alternativas e que o histórico não muda.
+- `node --test tests/board-hints.test.mjs`: segue as dicas nas 800 fases oficiais e em amostras aleatórias dos 16 jogos nas quatro dificuldades; verifica correções, traduções, desenhos das peças, escolha de uma dedução local, soluções alternativas e que o histórico não muda.
 - `node --test tests/*.test.mjs`: ações, vitória, desfazer/refazer, anotações,
   retomada, geração por semente e chaves de dicas nos quatro idiomas.
 - `tests/browser.mjs`: navega com Chromium em 320×640, 390×844, 844×390 e
@@ -120,7 +120,7 @@ recupera o progresso e testa a navegação após a vitória.
 
 ## Área de jogo e regras rápidas
 
-`node --test tests/quick-rules.test.mjs` verifica os 19 cartões nos quatro idiomas e garante que as figuras não contenham controles de jogo. `node tests/browser.mjs` verifica as posições do tabuleiro e das ações, a ordem no celular e as interações com os painéis de fase e opções.
+`node --test tests/quick-rules.test.mjs` verifica os 16 cartões nos quatro idiomas e garante que as figuras não contenham controles de jogo. `node tests/browser.mjs` verifica as posições do tabuleiro e das ações, a ordem no celular e as interações com os painéis de fase e opções.
 
 O teste de vitória confere a ordem dos três efeitos, os botões disponíveis durante a animação e a conclusão estática após recarregar ou com movimento reduzido.
 
@@ -132,10 +132,10 @@ A suíte de navegador cobre as três páginas do hub, a persistência de idioma/
 
 - `node --test tests/daily-*.test.mjs`: valida a virada em Brasília, a continuidade do calendário, as cinco dificuldades, o reconhecimento de tabuleiros repetidos e a preservação das partidas antigas.
 
-- `node --test tests/campaign-expansion.test.mjs`: prova a composição das 19 campanhas e a estabilidade de chaves, rascunhos e vizinhança na ordem de exibição.
+- `node --test tests/campaign-expansion.test.mjs`: prova a composição das 16 campanhas e a estabilidade de chaves, rascunhos e vizinhança na ordem de exibição.
 
 - `node tests/hub-navigation-browser.mjs` verifica as quatro páginas por clique, URL e histórico em desktop e celular, incluindo a barra em 320 px nos quatro idiomas e o redirecionamento da antiga rota Coleções.
 
-- Os testes de impressão validam as 950 folhas e a composição dos cadernos. Os testes verificam também seleção, cancelamento da exclusão, exclusão isolada e a persistência da biblioteca vazia. No Chromium, monte um caderno com a 50ª fase dos 19 jogos e exporte A4 para conferir que os gabaritos ficam em folhas próprias.
+- Os testes de impressão validam as 800 folhas e a composição dos cadernos. Os testes verificam também seleção, cancelamento da exclusão, exclusão isolada e a persistência da biblioteca vazia. No Chromium, monte um caderno com a 50ª fase dos 16 jogos e exporte A4 para conferir que os gabaritos ficam em folhas próprias.
 
 `click-reversal.test.mjs` audita os ciclos, interruptores, canais e pares dos 16 jogos mantidos; verifica remoção por ambas as pontas, modo assistido, histórico e preservação de outras ligações. `click-reversal-browser.mjs` repete as ações pelo tabuleiro publicado localmente, com cliques e toques reais em 16 jogos.

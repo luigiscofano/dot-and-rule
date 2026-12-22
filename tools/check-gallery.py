@@ -19,7 +19,7 @@ variants = {("light", "initial"), ("dark", "interaction")}
 
 def check(root):
     # A galeria versionada guarda a edição anterior; a CI cobre o catálogo completo.
-    edition_ids = (expected_games - {'30'}) | {'04','11','12','17'} if root.resolve() == repository/'docs'/'galeria' else expected_games
+    edition_ids = (expected_games - {'30'}) | {'02','04','10','11','12','17','23'} if root.resolve() == repository/'docs'/'galeria' else expected_games
     manifest = json.loads((root / "capturas.json").read_text(encoding="utf-8"))
     readme = (root / "README.md").read_text(encoding="utf-8")
     records = manifest["records"]

@@ -7,9 +7,9 @@
 
 - `node tools/build-campaign.mjs --check` confronta as fases versionadas com as âncoras e as sementes da campanha.
 - `node tools/build-tutorials.mjs --check` valida a reprodução das demonstrações independentes.
-- `node tools/campaign-audit.mjs` emite solvabilidade e métricas das 190 fases.
+- `node tools/campaign-audit.mjs` emite solvabilidade e métricas das 160 fases originais.
 - `node tools/generator-audit.mjs --seeds=100` mede diversidade e custo da geração original.
-- `node tools/random-calibration-audit.mjs --seeds=100` valida as 76 combinações na experiência de novos jogos, com unicidade e reabertura da semente.
+- `node tools/random-calibration-audit.mjs --seeds=100` valida as 64 combinações na experiência de novos jogos, com unicidade e reabertura da semente.
 - `node tools/build-offline.mjs --check` verifica a lista e versão do cache.
 - `python3 tools/build-preview.py Dot-and-Rule-Previa.zip` empacota a aplicação sem gabaritos da referência.
 

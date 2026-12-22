@@ -27,7 +27,7 @@ try{
     await page.locator('#menu-compact').setChecked(compact);
     await page.locator('[data-action="view-menu"]').click();
     assert.equal(await page.locator('.campaign-badge').count(),3);
-    assert.equal(await page.locator('.guide-progress').count(),19);
+    assert.equal(await page.locator('.guide-progress').count(),16);
     assert.equal(await page.locator('[data-action="g28"] .guide-progress').textContent(),'50/50');
     assert.equal(await page.locator('[data-action="g07"] .guide-progress').textContent(),'49/50');
     assert.equal(await page.locator('[data-action="g01"] .guide-progress').textContent(),'0/50');
@@ -58,5 +58,5 @@ try{
   }
   await page.close();
  }
- console.log('Selos: 19 jogos por regra e geometria em 4 larguras, 2 temas, 2 modos.');
+ console.log('Selos: 16 jogos por regra e geometria em 4 larguras, 2 temas, 2 modos.');
 } finally{await b.close()}

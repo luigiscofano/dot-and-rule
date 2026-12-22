@@ -36,7 +36,7 @@ def assemble(source_dir, destination):
                 volume.insert_pdf(manual)
             outline += [[1, title, start + 1]]
             outline += [[2, name, start + number] for _, name, number in languages]
-            y = 302 + 39 * position
+            y = 302 + min(39, 398 / max(1, len(catalogue) - 1)) * position
             cover = volume[0]  # Inserir páginas invalida referências anteriores.
             cover.draw_line((54, y + 13), (541, y + 13), color=(.82, .82, .79), width=.5)
             cover.insert_text((54, y), slug[:2], fontsize=10, fontname='cour', color=accent)

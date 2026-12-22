@@ -1,7 +1,11 @@
 import {canPrintPhase,printGameIds} from './print-phase.mjs';
+import {campaignEntry} from './campaign-order.mjs';
 
 export const paperIds=printGameIds;
 const storageKey='dot-and-rule:paper-booklets:v1';
+const historicalIds=new Set(['02','10','23']);
+// Guarda as referências históricas do caderno sem voltar a oferecer o jogo no app.
+const storedPhase=key=>canPrintPhase(key)||typeof key==='string'&&/^\d{2}:\d+$/.test(key)&&historicalIds.has(key.split(':')[0])&&Boolean(campaignEntry(key.split(':')[0],Number(key.split(':')[1])));
 const defaultPhases=['25:1','28:4','27:7'];
 export const paperName=name=>typeof name==='string'?name.trim().slice(0,72):'';
 const saneLayout=value=>[2,4].includes(Number(value))?Number(value):1;
@@ -16,7 +20,7 @@ export function readBooklets(storage){
       return [{
         id:book.id,name:paperName(book.name),layout:saneLayout(book.layout),
         filter:paperIds.includes(book.filter)?book.filter:'',
-        keys:[...new Set(Array.isArray(book.keys)?book.keys.filter(canPrintPhase):[])],
+        keys:[...new Set(Array.isArray(book.keys)?book.keys.filter(storedPhase):[])],
       }];
     });
     // Uma biblioteca vazia é uma escolha válida, não um erro de armazenamento.
@@ -60,5 +64,6 @@ export function addPaperPhase(book,key){
 
 // O filtro só muda as folhas exportadas; fases dos outros jogos continuam salvas.
 export function includedPhases(book){
-  return book.filter?book.keys.filter(key=>key.split(':')[0]===book.filter):[...book.keys];
+  const current=book.keys.filter(canPrintPhase);
+  return book.filter?current.filter(key=>key.split(':')[0]===book.filter):current;
 }

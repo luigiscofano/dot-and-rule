@@ -6,7 +6,7 @@ import {moveProgressGame,normalizeProgressOrder,readProgressOrder,writeProgressO
 
 test('ordem editorial, personalização e persistência não alteram o catálogo',()=>{
   const defaults=[...catalogNumbers(['position','lines','patterns'],games).keys()];
-  assert.deepEqual(defaults,['28','27','24','01','03','02','25','07','06','13','22','23','26','30','21','29','08','20','10']);
+  assert.deepEqual(defaults,['28','27','24','01','03','25','07','06','13','22','26','30','21','29','08','20']);
   let raw=null;
   const storage={getItem:()=>raw,setItem:(_,value)=>{raw=value;}};
   assert.deepEqual(readProgressOrder(storage,defaults),defaults);
@@ -14,7 +14,7 @@ test('ordem editorial, personalização e persistência não alteram o catálogo
   assert.deepEqual(reorder.slice(0,4),['27','24','28','01']);
   assert.equal(writeProgressOrder(storage,reorder),true);
   assert.deepEqual(readProgressOrder(storage,defaults),reorder);
-  assert.deepEqual(normalizeProgressOrder(['10','10','11'],defaults),['10',...defaults.filter(id=>id!=='10')]);
+  assert.deepEqual(normalizeProgressOrder(['20','20','11','10','02','23'],defaults),['20',...defaults.filter(id=>id!=='20')]);
   assert.deepEqual(moveProgressGame(defaults,'28',-1),defaults);
   assert.deepEqual([...catalogNumbers(['position','lines','patterns'],games).keys()],defaults);
   assert.equal(writeProgressOrder({setItem(){throw Error();}},defaults),false);

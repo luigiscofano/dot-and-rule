@@ -1,6 +1,6 @@
 **[Jouer sur mobile](https://luigiscofano.github.io/dot-and-rule/)** · **[Jouer sur ordinateur](https://luigiscofano.github.io/dot-and-rule/)**
 
-**Progression** affiche les niveaux de campagne terminés par jeu, avec aide, sans aide ou sans précision pour les anciens résultats. **Sur papier** permet d’enregistrer plusieurs carnets nommés sur cet appareil, d’ajouter les 950 niveaux de campagne des 19 jeux actifs et d’imprimer une, deux ou quatre grilles par page A4, avec les solutions à la fin. Filtrer l’aperçu et le PDF sur un seul jeu ne modifie pas le carnet enregistré. Dans Mes carnets, sélectionnez, créez ou supprimez des carnets individuellement avec confirmation, sans modifier la progression des jeux. Le sous-titre « Pencil Puzzles » apparaît dans l’en-tête de toutes les pages et écrans de jeu. La progression suit par défaut l’ordre du catalogue ; ouvrez Réorganiser via l’icône à deux chevrons ; déplacez la carte surélevée par glissement ou par flèches, enregistrez votre ordre ou restaurez celui du menu. L’interface éditoriale propose des emblèmes agrandis, des cartes de papier arrondies, des blocs compacts colorés et des barres de progression par catégorie ; les plateaux, règles, niveaux et impressions sont conservés. Les cartes se soulèvent légèrement au survol ou lors d’un appui prolongé, sans changer la couleur du texte ni des icônes ; la préférence de mouvement réduit est respectée. Un sceau en haut à droite de la carte indique que tous les niveaux officiels sont terminés : une coche en pointillés si une aide a été utilisée (ou si des anciens enregistrements ne précisent pas le mode) et une couronne impériale dorée si tous sont enregistrés sans aide. Demander un indice compte désormais comme une aide ; les anciens enregistrements sont conservés. Toutes les cartes affichent le nombre de niveaux de campagne résolus, y compris 0/50 avant la première victoire.
+**Progression** affiche les niveaux de campagne terminés par jeu, avec aide, sans aide ou sans précision pour les anciens résultats. **Sur papier** permet d’enregistrer plusieurs carnets nommés sur cet appareil, d’ajouter les 800 niveaux de campagne des 16 jeux actifs et d’imprimer une, deux ou quatre grilles par page A4, avec les solutions à la fin. Filtrer l’aperçu et le PDF sur un seul jeu ne modifie pas le carnet enregistré. Dans Mes carnets, sélectionnez, créez ou supprimez des carnets individuellement avec confirmation, sans modifier la progression des jeux. Le sous-titre « Pencil Puzzles » apparaît dans l’en-tête de toutes les pages et écrans de jeu. La progression suit par défaut l’ordre du catalogue ; ouvrez Réorganiser via l’icône à deux chevrons ; déplacez la carte surélevée par glissement ou par flèches, enregistrez votre ordre ou restaurez celui du menu. L’interface éditoriale propose des emblèmes agrandis, des cartes de papier arrondies, des blocs compacts colorés et des barres de progression par catégorie ; les plateaux, règles, niveaux et impressions sont conservés. Les cartes se soulèvent légèrement au survol ou lors d’un appui prolongé, sans changer la couleur du texte ni des icônes ; la préférence de mouvement réduit est respectée. Un sceau en haut à droite de la carte indique que tous les niveaux officiels sont terminés : une coche en pointillés si une aide a été utilisée (ou si des anciens enregistrements ne précisent pas le mode) et une couronne impériale dorée si tous sont enregistrés sans aide. Demander un indice compte désormais comme une aide ; les anciens enregistrements sont conservés. Toutes les cartes affichent le nombre de niveaux de campagne résolus, y compris 0/50 avant la première victoire.
 
 Si l’ancien menu s’affiche encore, [ouvrez l’édition actuelle](https://luigiscofano.github.io/dot-and-rule/jogar/) dans le même navigateur. Ne supprimez pas les données du site : elles contiennent votre progression.
 
@@ -29,7 +29,7 @@ Collection éditoriale de jeux de logique sur papier, axés sur la déduction vi
 
 [![Tandem · Captures réelles](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-La référence approuvée contient 145 plateaux. L’application relie 19 moteurs à 50 plateaux de campagne par jeu et quatre niveaux avec graine (Facile, Moyen, Difficile et Très difficile ; [comment la difficulté est vérifiée](docs/engenharia/dificuldade-muito-dificil.md)). Un plateau jouable peut rester candidat pour la difficulté.
+La référence approuvée contient 145 plateaux. L’application relie 16 moteurs à 50 plateaux de campagne par jeu et quatre niveaux avec graine (Facile, Moyen, Difficile et Très difficile ; [comment la difficulté est vérifiée](docs/engenharia/dificuldade-muito-dificil.md)). Un plateau jouable peut rester candidat pour la difficulté.
 
 Les nouvelles parties Très difficile sont comparées au ancien niveau 10 de chaque jeu selon la taille du plateau et la complexité des indices ou des trajets.
 
@@ -63,7 +63,7 @@ L’anglais est la langue initiale ; le portugais brésilien, l’espagnol et le
 
 L’application affiche les jeux juste sous la marque, regroupés par catégorie. La vue par défaut présente une colonne sur mobile et quatre cartes par rangée sur ordinateur. Sélectionnez un titre dans le catalogue, qui affiche tous les jeux regroupés par style. Le bouton Menu revient au catalogue sans effacer la progression. Ouvrir un jeu, changer de niveau ou revenir au catalogue ramène en haut de l’écran. L’ouverture respecte la préférence de réduction des animations. Le logo complet reste visible un instant avant de laisser place au menu. Dans chaque jeu, l’en-tête indique le niveau ou la difficulté et la graine du niveau aléatoire. Dans l’en-tête, la lune active le mode sombre et le soleil active le mode clair, avec des icônes monochromes. Aucun panneau de tour n’apparaît par défaut ; sélectionnez Aide pour afficher le panneau de raisonnement.
 
-La catégorie bleue Lignes présente, dans cet ordre, Slantwise, Underpass, Inflow, Seams, Perforate et Stride. Halfway est troisième dans la catégorie rouge Position, et Misprint clôt la catégorie jaune Motifs. Dans les paramètres, la grille compacte utilise des cartes légères : Calendrier et Niveaux partagent une rangée sous le nom sur tous les écrans. Vous pouvez aussi régler la langue ou l’apparence. Le navigateur retient ces préférences. La section À propos du projet se trouve à côté de la carte Préférences sur ordinateur et en dessous sur mobile.
+La catégorie bleue Lignes présente, dans cet ordre, Slantwise, Underpass, Inflow, Seams et Perforate. Halfway est troisième dans la catégorie rouge Position, et Dial clôt la catégorie jaune Motifs. Dans les paramètres, la grille compacte utilise des cartes légères : Calendrier et Niveaux partagent une rangée sous le nom sur tous les écrans. Vous pouvez aussi régler la langue ou l’apparence. Le navigateur retient ces préférences. La section À propos du projet se trouve à côté de la carte Préférences sur ordinateur et en dessous sur mobile.
 
 Le mode libre est le mode par défaut. Activez Mode assisté dans le jeu pour bloquer un coup qui rend le plateau impossible à résoudre, sans révéler la solution. Si la vérification ne permet pas de conclure, le jeu le signale. Indice, Annuler et Recommencer restent des commandes distinctes. Recommencer demande une confirmation dans le jeu sans effacer les niveaux terminés. L’Indice analyse la grille actuelle : il propose le premier coup, montre un coup qui permet de continuer ou signale un coup incompatible à revoir. Il ne joue pas à votre place et ne montre pas la solution complète. L’indice affiche la même figure que sur la grille pour indiquer la pièce, avec un nom accessible. Le × est une annotation, pas une contrainte.
 
@@ -128,57 +128,6 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 | Difficile | 8 × 8 | 16 |  |
 
 [Manuel PDF](docs/edition/01-mirror-line/manual.pdf) · [README](docs/edition/01-mirror-line/README.md) · [Code](src/logic/prints.mjs)
-
-</details>
-
-<details>
-<summary>02 · Blackout</summary>
-
-**Position. Comparaison et annulation**
-
-**Règles et objectif:** Marquez les cases qui portent un point sur une seule des deux impressions. Deux points qui coïncident s’annulent.
-
-**Symboles et indices:** Feuilles supérieures : entrées ; feuille du bas : cases qui diffèrent.
-
-**Commandes:** Touchez plusieurs fois : marque → × (note) → vide. Comparez les impressions ligne par ligne, puis touchez les cases différentes sur la grille du bas. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
-
-**Première approche:** Comparez la même position sur les deux feuilles. Deux marques s’annulent ; seule une différence laisse une trace.
-
-**Erreur courante:** Un point sur les deux feuilles laisse la case correspondante vide.
-
-**Stratégie avancée:** Si les impressions se ressemblent, examinez une bande horizontale à la fois. Ne comptez les marques de la bande qu’après avoir annulé les coïncidences par paires.
-
-**Progression:** Des impressions plus grandes et davantage de coïncidences compliquent la comparaison d’un coup d’œil.
-
-[![Diagramme indépendant d’entraînement: Blackout](docs/edition/02-blackout/practice.png)](docs/edition/02-blackout/practice.png)
-
-<a href="docs/galeria/jogos/02-desktop-light.webp"><img src="docs/galeria/jogos/02-desktop-light.webp" width="225" alt="Blackout · Captures réelles"></a>
-<a href="docs/galeria/jogos/02-mobile-dark.webp"><img src="docs/galeria/jogos/02-mobile-dark.webp" width="225" alt="Blackout · Captures réelles"></a>
-
-**Dix positions de campagne**
-
-| # | Taille | marques communes | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 2 | Référence |
-| 02 | 4 × 4 | 2 | Plateau avec graine |
-| 03 | 4 × 4 | 4 | Référence |
-| 04 | 4 × 4 | 4 | Plateau avec graine |
-| 05 | 5 × 5 | 7 | Référence |
-| 06 | 6 × 6 | 9 | Plateau avec graine |
-| 07 | 6 × 6 | 11 | Référence |
-| 08 | 6 × 6 | 11 | Plateau avec graine |
-| 09 | 7 × 7 | 14 | Référence |
-| 10 | 8 × 8 | 23 | Plateau avec graine |
-
-**Exemple avec la graine 2026**
-
-| # | Taille | marques communes | |
-|---|---|---:|---|
-| Facile | 4 × 4 | 4 |  |
-| Moyen | 6 × 6 | 11 |  |
-| Difficile | 8 × 8 | 25 |  |
-
-[Manuel PDF](docs/edition/02-blackout/manual.pdf) · [README](docs/edition/02-blackout/README.md) · [Code](src/logic/prints.mjs)
 
 </details>
 
@@ -387,57 +336,6 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 </details>
 
 <details>
-<summary>10 · Misprint</summary>
-
-**Motifs. Identifiez une exception après rotation**
-
-**Règles et objectif:** Chaque tirage tourné a gagné ou perdu un point. Marquez l’erreur de chacun.
-
-**Symboles et indices:** Quatre impressions tournées ; les angles distinguent les copies ; un contour marque une erreur.
-
-**Commandes:** Touchez plusieurs fois : marque → × (note) → vide. Utilisez l’angle sous chaque tirage pour comparer les cases correspondantes. Touchez le point en trop ou la case vide. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
-
-**Première approche:** Comparez les mêmes positions dans les quatre impressions. Distinguez le motif commun d’une marque isolée d’une impression.
-
-**Erreur courante:** La position divergente peut être vide ; ne cherchez pas seulement parmi les points imprimés.
-
-**Stratégie avancée:** Alignez les impressions avant de juger un dessin presque symétrique. Une marque manquante est aussi une erreur : sélectionnez sa case vide sur cette copie, pas un point voisin.
-
-**Progression:** Davantage d’encre et de quasi-symétries compliquent la comparaison avant l’alignement.
-
-[![Diagramme indépendant d’entraînement: Misprint](docs/edition/10-misprint/practice.png)](docs/edition/10-misprint/practice.png)
-
-<a href="docs/galeria/jogos/10-desktop-light.webp"><img src="docs/galeria/jogos/10-desktop-light.webp" width="225" alt="Misprint · Captures réelles"></a>
-<a href="docs/galeria/jogos/10-mobile-dark.webp"><img src="docs/galeria/jogos/10-mobile-dark.webp" width="225" alt="Misprint · Captures réelles"></a>
-
-**Dix positions de campagne**
-
-| # | Taille | marques visibles | |
-|---|---|---:|---|
-| 01 | 2 × 2 | 8 | Référence |
-| 02 | 3 × 3 | 10 | Plateau avec graine |
-| 03 | 3 × 3 | 16 | Référence |
-| 04 | 3 × 3 | 20 | Plateau avec graine |
-| 05 | 4 × 4 | 28 | Référence |
-| 06 | 5 × 5 | 34 | Plateau avec graine |
-| 07 | 5 × 5 | 52 | Référence |
-| 08 | 6 × 6 | 54 | Plateau avec graine |
-| 09 | 6 × 6 | 72 | Référence |
-| 10 | 7 × 7 | 64 | Plateau avec graine |
-
-**Exemple avec la graine 2026**
-
-| # | Taille | marques visibles | |
-|---|---|---:|---|
-| Facile | 3 × 3 | 14 |  |
-| Moyen | 5 × 5 | 38 |  |
-| Difficile | 7 × 7 | 68 |  |
-
-[Manuel PDF](docs/edition/10-misprint/manual.pdf) · [README](docs/edition/10-misprint/README.md) · [Code](src/logic/rotation-prints.mjs)
-
-</details>
-
-<details>
 <summary>13 · Seams</summary>
 
 **Lignes. Associez les voisins en conciliant des comptages locaux superposés.**
@@ -638,57 +536,6 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 | Difficile | 8 × 8 | 10 |  |
 
 [Manuel PDF](docs/edition/22-perforate/manual.pdf) · [README](docs/edition/22-perforate/README.md) · [Code](src/logic/covers.mjs)
-
-</details>
-
-<details>
-<summary>23 · Stride</summary>
-
-**Lignes. Suivez une suite ordonnée en anticipant les issues.**
-
-**Règles et objectif:** Partez du cercle vide. Visitez chaque point une fois en suivant les distances indiquées. Avancez en ligne ou en colonne sans sauter de point.
-
-**Symboles et indices:** Le cercle vide est le départ ; les points pleins sont les arrêts ; la liste imprimée fixe l’ordre des distances.
-
-**Commandes:** Touchez le prochain point et comptez les écarts entre centres de cases. Les points déjà visités bloquent aussi le passage. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
-
-**Première approche:** Comptez les intervalles de centre à centre, dans l’ordre. Un point déjà visité bloque encore le saut.
-
-**Erreur courante:** Comptez la distance entre centres, pas les cases vides intermédiaires. Les points déjà visités bloquent encore un segment.
-
-**Stratégie avancée:** Comparez deux distances successives avant de choisir entre plusieurs arrivées autorisées. Examinez aussi les dernières distances à rebours : un point avec peu de voisins accessibles devra parfois être visité tôt ou gardé pour la fin. Il est interdit de franchir un point intermédiaire, même déjà visité.
-
-**Progression:** Les parcours courts enseignent la distance et le passage libre. Les listes plus longues répètent des distances et rendent plusieurs arrivées plausibles jusqu’à l’examen des pas suivants.
-
-[![Diagramme indépendant d’entraînement: Stride](docs/edition/23-stride/practice.png)](docs/edition/23-stride/practice.png)
-
-<a href="docs/galeria/jogos/23-desktop-light.webp"><img src="docs/galeria/jogos/23-desktop-light.webp" width="225" alt="Stride · Captures réelles"></a>
-<a href="docs/galeria/jogos/23-mobile-dark.webp"><img src="docs/galeria/jogos/23-mobile-dark.webp" width="225" alt="Stride · Captures réelles"></a>
-
-**Dix positions de campagne**
-
-| # | Taille | plus grand saut | |
-|---|---|---:|---|
-| 01 | 3 × 3 | 2 | Référence |
-| 02 | 4 × 4 | 3 | Plateau avec graine |
-| 03 | 4 × 4 | 2 | Référence |
-| 04 | 4 × 4 | 3 | Plateau avec graine |
-| 05 | 5 × 5 | 2 | Référence |
-| 06 | 6 × 6 | 4 | Plateau avec graine |
-| 07 | 6 × 6 | 3 | Référence |
-| 08 | 7 × 7 | 6 | Plateau avec graine |
-| 09 | 7 × 7 | 4 | Référence |
-| 10 | 8 × 8 | 7 | Plateau avec graine |
-
-**Exemple avec la graine 2026**
-
-| # | Taille | plus grand saut | |
-|---|---|---:|---|
-| Facile | 4 × 4 | 2 |  |
-| Moyen | 5 × 5 | 3 |  |
-| Difficile | 7 × 7 | 6 |  |
-
-[Manuel PDF](docs/edition/23-stride/manual.pdf) · [README](docs/edition/23-stride/README.md) · [Code](src/logic/paired-routes.mjs)
 
 </details>
 
@@ -1005,9 +852,11 @@ Retirés du catalogue jouable ; règles, stratégies et conception des niveaux s
 
 [PDF illustré des jeux historiques](docs/legacy/dot-and-rule-jogos-legados.pdf) · [Índice](docs/legacy/README.md)
 
+- [Blackout](docs/legacy/02-blackout/README.md)
 - [Rigid Line](docs/legacy/04-rigid-line/README.md)
 - [Beacon Run](docs/legacy/05-beacon-run/README.md)
 - [Offset](docs/legacy/09-offset/README.md)
+- [Misprint](docs/legacy/10-misprint/README.md)
 - [Skip Turn](docs/legacy/11-skip-turn/README.md)
 - [Pulse Ring](docs/legacy/12-pulse-ring/README.md)
 - [Quarter Turn](docs/legacy/14-quarter-turn/README.md)
@@ -1016,6 +865,7 @@ Retirés du catalogue jouable ; règles, stratégies et conception des niveaux s
 - [Margin](docs/legacy/17-margin/README.md)
 - [Reverse](docs/legacy/18-reverse/README.md)
 - [Core](docs/legacy/19-core/README.md)
+- [Stride](docs/legacy/23-stride/README.md)
 
 </details>
 

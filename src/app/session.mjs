@@ -57,7 +57,7 @@ const gameDefinitions = [
     game.generate(seed,'hard',expertOptions[game.id]),
 }));
 // Preserva IDs e partidas antigas sem expor jogos arquivados no catálogo.
-const archivedIds = new Set(['04', '11', '12', '17']);
+const archivedIds = new Set(['02','04','10','11','12','17','23']);
 export const games = gameDefinitions.filter(game => !archivedIds.has(game.id));
 export const legacyDifficulties = Object.freeze(['easy', 'medium', 'hard']);
 export const difficulties = dailyDifficulties;
