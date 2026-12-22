@@ -21,7 +21,7 @@ import {makeTutorialFrames} from './tutorial-frames.mjs';
 import {openTutorial} from './tutorial-dialog.mjs';
 import {settingsPage} from './menu-settings.mjs';
 import {quickRules} from './quick-rules.mjs';
-import {canPrintPhase,printPhase,printPhaseLabel,printableBooklet,printSheets} from './print-phase.mjs';
+import {canPrintFromBoard,printPhase,printPhaseLabel,printableBooklet,printSheets} from './print-phase.mjs';
 import {revealHintMark,revealHintNotice} from './hint-viewport.mjs';
 import {boardKeydown,focusAfterAction} from './keyboard.mjs';
 import {catalogNumbers,entranceCopy,gameFromHash,gameMenu,showOpening,themeIcon,wordmark} from './entrance.mjs';
@@ -357,7 +357,7 @@ function openCampaign(game,openerAction){
 }
 // Os IDs dos tabuleiros seguem a campanha; editar o caderno não altera partidas.
 const booklets=readBooklets(storage);
-let paperAddGame=paperIds[0];
+let paperAddGame='25';
 let paperDialog;
 let progressTier='all';
 function previewPaper(){
@@ -483,7 +483,7 @@ function render() {
       `<nav class="phase-nav" aria-label="${t('campaign')}">${action('back-level','<span aria-hidden="true">←</span> '+t('previousLevel'),{off:campaignNeighbor(game.id,Number(value),-1)===undefined})}${action('advance',t('nextLevel')+' <span aria-hidden="true">→</span>',{off:campaignNeighbor(game.id,Number(value),1)===undefined,className:'primary'})}</nav>`}
   </section>`:'';
   const controls=`<footer class="play-actions">${action('undo','↶ '+t('undo'),{off:!s.undo.length && s.selected===null})}${done?'':renderHint(s)}${action('restart',restartIcon,{label:t('restart'),className:'restart-control',attrs:`title="${t('restart')}" aria-haspopup="dialog"`})}</footer>`;
-  const paper=canPrintPhase(save.active)?action('print-phase',printPhaseLabel(language),{className:'print-phase-control'}):'';
+  const paper=canPrintFromBoard(save.active)?action('print-phase',printPhaseLabel(language),{className:'print-phase-control'}):'';
   const sidebar=`<div class="play-sidebar">${controls}${note}${wideGame.matches?'':help}${quickRules(game.id,save.lang,t)}${paper}</div>`;
   root.innerHTML=mast+`<main class="play-layout layout${notice?' has-notice':''}">${intro}${wideGame.matches?`<div class="play-help-slot">${help}</div>`:''}<div class="field" role="group" aria-label="${game.title}">${renderBoard(id(),level,{...s,unassisted:!save.assisted},t,done)}${victory}</div>${sidebar}${!stored?`<p class="play-save-error" role="status">${t('saveError')}</p>`:''}</main>`;
   root.insertAdjacentHTML('beforeend',options);

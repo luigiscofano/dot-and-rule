@@ -1,6 +1,6 @@
 **[Jogar no celular](https://luigiscofano.github.io/dot-and-rule/)** · **[Jogar no computador](https://luigiscofano.github.io/dot-and-rule/)**
 
-**Progresso** reúne as conclusões da campanha por jogo, distinguindo partidas com ajuda, sem ajuda e registros antigos. **No Papel** permite salvar vários cadernos nomeados neste dispositivo, adicionar fases de Slantwise, Tandem e Sight Line e imprimir um, dois ou quatro jogos por página A4, com os gabaritos no fim. Filtre a prévia e o PDF para um só jogo sem alterar o caderno salvo. **Coleções** reúne jogos em Por onde começar, Raciocine em rotas e Olho nos padrões. Abra uma coleção para jogar com as mesmas regras e o mesmo progresso.
+**Progresso** reúne as conclusões da campanha por jogo, distinguindo partidas com ajuda, sem ajuda e registros antigos. **No Papel** permite salvar vários cadernos nomeados neste dispositivo, adicionar qualquer uma das 950 fases dos 19 jogos ativos e imprimir um, dois ou quatro jogos por página A4, com os gabaritos no fim. Filtre a prévia e o PDF para um só jogo sem alterar o caderno salvo. **Coleções** reúne jogos em Por onde começar, Raciocine em rotas e Olho nos padrões. Abra uma coleção para jogar com as mesmas regras e o mesmo progresso.
 
 Se ainda aparecer um menu antigo, [abra a edição atual](https://luigiscofano.github.io/dot-and-rule/jogar/) no mesmo navegador. Não apague os dados do site: é ali que o progresso fica salvo.
 

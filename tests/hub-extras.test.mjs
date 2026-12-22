@@ -34,7 +34,8 @@ test('cada caderno mantém suas fases, filtro e diagramação ao recarregar',asy
   assert.equal(addPaperPhase(other,'25:2'),true);
   assert.equal(addPaperPhase(other,'28:3'),true);
   assert.equal(addPaperPhase(other,'25:2'),false);
-  assert.equal(addPaperPhase(other,'06:1'),false);
+  assert.equal(addPaperPhase(other,'06:1'),true);
+  assert.equal(addPaperPhase(other,'04:1'),false);
   other.filter='25';
   assert.deepEqual(includedPhases(other),['25:1','25:2']);
   assert.equal(writeBooklets(storage,state),true);

@@ -1,6 +1,6 @@
 **[Play on mobile](https://luigiscofano.github.io/dot-and-rule/)** · **[Play on desktop](https://luigiscofano.github.io/dot-and-rule/)**
 
-**Progress** shows campaign completions by game, distinguishing assisted, unassisted and older completions. **On Paper** lets you save several named booklets on this device, add levels from Slantwise, Tandem and Sight Line, and print one, two or four puzzles per A4 page, with answers at the end. Filter the preview and PDF to one game without changing the saved booklet. **Collections** groups games into Where to start, Think in routes and Spot the pattern. Open a collection to play a game with the usual rules and shared progress.
+**Progress** shows campaign completions by game, distinguishing assisted, unassisted and older completions. **On Paper** lets you save several named booklets on this device, add any of the 950 campaign levels across all 19 active games, and print one, two or four puzzles per A4 page, with answers at the end. Filter the preview and PDF to one game without changing the saved booklet. **Collections** groups games into Where to start, Think in routes and Spot the pattern. Open a collection to play a game with the usual rules and shared progress.
 
 If an older menu is still showing, [open the current build](https://luigiscofano.github.io/dot-and-rule/jogar/) in the same browser. Do not clear site data: it stores your progress.
 

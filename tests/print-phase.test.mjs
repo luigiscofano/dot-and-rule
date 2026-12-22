@@ -2,43 +2,59 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { campaign } from '../src/app/campaign.mjs';
 import { campaignLevels } from '../src/app/campaign-order.mjs';
-import { getLevel } from '../src/app/session.mjs';
+import { games, getLevel, newSession, won } from '../src/app/session.mjs';
 import { canPrintPhase, printablePhase, printPhase, printPhaseLabel, solutionForPrint } from '../src/app/print-phase.mjs';
-import { deductionStatus } from '../src/logic/deductions.mjs';
-import { tandemVictory } from '../src/logic/tandem.mjs';
 
-test('somente a campanha dos três jogos selecionados oferece impressão',()=>{
+test('o catálogo No Papel inclui as campanhas ativas e exclui diário, aleatório e legado',()=>{
   for(const {id} of campaign){
-    assert.equal(canPrintPhase(id+':1'),['25','27','28'].includes(id));
+    assert.equal(canPrintPhase(id+':1'),games.some(game=>game.id===id));
     assert.equal(canPrintPhase(id+':hard:123'),false);
+    assert.equal(canPrintPhase(id+':daily-v3:2026-12-22'),false);
   }
-  for(const id of ['25','27','28']){
+  for(const {id} of games){
     assert.equal(canPrintPhase(id+':11'),true);
     assert.equal(canPrintPhase(id+':50'),true);
   }
   for(const key of [null, '', '25:0', '27:51', '28:01']) assert.equal(canPrintPhase(key),false);
 });
 
-test('as 150 fases imprimíveis usam o tabuleiro canônico e têm solução válida separada',()=>{
-  for(const {id} of campaign.filter(g=>canPrintPhase(g.id+':1'))){
+function winningBoard(id,level,solution){
+  const session=newSession(level);
+  if(id==='06')session.board.links=solution;
+  else if(id==='24')session.board.shapes=Object.fromEntries(solution);
+  else if(id==='28')session.board.dots=solution.flat().filter(i=>!level.g.includes(i));
+  else if(id==='03'||id==='27')session.board.dots=solution.flatMap((v,i)=>v===1?[i]:[]);
+  else if(id==='23')session.board.dots=solution.slice(1);
+  else if(['01','02','26'].includes(id))session.board.dots=solution;
+  else if(['08','21','29','30'].includes(id))session.board.shapes=Object.fromEntries(Object.entries(solution).filter(([cell])=>!Object.hasOwn(level.givens,cell)));
+  else session.board.shapes={...solution};
+  return session;
+}
+
+test('as 950 fases têm tabuleiro, texto legível e gabarito separado',()=>{
+  let checked=0;
+  for(const {id,title} of games){
     for(const [index,{number}] of campaignLevels(id).entries()){
       const key=id+':'+number;
       const level=getLevel(key);
       const solution=solutionForPrint(id,level);
-      const state=id==='25'?{shapes:{...solution}}:{dots:solution.flatMap((v,i)=>v===1?[i]:[])};
-      if(id==='28') assert.equal(tandemVictory(level,solution.flat().filter(i=>!level.g.includes(i))),true);
-      else assert.equal(deductionStatus(id,level,state),'complete');
+      assert.notEqual(solution,null,key+' sem gabarito');
+      assert.notEqual(solution,undefined,key+' sem gabarito');
+      assert.equal(won(id,level,winningBoard(id,level,solution)),true,key+' gabarito inválido');
       for(let language=0;language<4;language++){
         const html=printablePhase(key,level,language);
-        const sheets=html.match(/<article class="paper-print-sheet">.*?<\/article>/g);
-        assert.equal(sheets.length,2);
-        assert.match(sheets[0],new RegExp(' '+(index+1)+'</h1>'));
-        assert.equal((html.match(/<svg /g)??[]).length,2);
-        assert.doesNotMatch(html,/\{count\}|undefined|<button|<script|data-action|#a52f1b/);
-        assert.notEqual(sheets[0].split('<svg ')[1],sheets[1].split('<svg ')[1]);
+        assert.ok(html,key+' / '+language);
+        const sheets=html.match(/<article class="paper-print-sheet">[\s\S]*?<\/article>/g);
+        assert.equal(sheets.length,2,key);
+        assert.match(sheets[0],new RegExp(title+' · .+ '+(index+1)+'</h1>'));
+        assert.equal((html.match(/<svg /g)??[]).length,2,key);
+        assert.doesNotMatch(html,/\{count\}|undefined|NaN|<button|<script|data-action|#a52f1b/,key);
+        assert.notEqual(sheets[0].split('<svg ')[1],sheets[1].split('<svg ')[1],key+' mostra gabarito no desafio');
       }
+      checked++;
     }
   }
+  assert.equal(checked,950);
 });
 
 test('a ação e os títulos da folha são traduzidos',()=>{
@@ -66,7 +82,7 @@ test('a ação imprime no próprio navegador e limpa a folha temporária',()=>{
     print(){printed=true;assert.ok(paper.innerHTML.includes('break-before:page'));assert.ok(classes.has('paper-print-active'));},
   };
   try{
-    assert.equal(printPhase('30:1',level,1),false);
+    assert.equal(printPhase('04:1',level,1),false);
     assert.ok(!printed);
     assert.equal(printPhase('25:1',level,1),true);
     assert.ok(printed);
