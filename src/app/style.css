@@ -863,17 +863,22 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
 .progress-tools { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
 .progress-tools .extra-filter { margin:0; }
 .progress-tools button { min-height:44px; }
+.progress-tools .progress-reorder-trigger { width:44px; display:grid; place-items:center; }
+.progress-reorder-trigger svg { width:22px; height:22px; }
 .progress-order-dialog { width:min(460px,calc(100% - 24px)); max-height:calc(100dvh - 24px); color:var(--ink); background:var(--paper); border:1px solid var(--fine); border-radius:12px; padding:16px; overflow:hidden; }
 .progress-order-dialog[open] { display:flex; flex-direction:column; gap:10px; }
 .progress-order-dialog::backdrop { background:#151410a0; }
 .progress-order-dialog header { border:0; padding:0; }
 .progress-order-dialog h2 { font:700 23px/1.15 var(--serif); margin:0; }
 .progress-order-dialog p { margin:0; font-size:.85rem; color:var(--fade); }
-.progress-order-list { list-style:none; overflow:auto; min-height:0; margin:0; padding:0 2px; display:grid; gap:5px; }
-.progress-order-list li { display:flex; align-items:center; gap:6px; padding:6px; border:1px solid var(--fine); border-radius:8px; background:var(--paper); }
-.progress-order-list li.is-dragging { background:var(--wash); border-color:var(--fade); }
-.progress-order-list strong { flex:1; min-width:0; font:700 15px/1.15 var(--serif); overflow-wrap:anywhere; }
-.progress-order-list button { flex:none; width:44px; height:44px; padding:0; display:grid; place-items:center; }
+.progress-order-list { position:relative; list-style:none; overflow:auto; min-height:0; margin:0; padding:0 2px; display:grid; gap:5px; }
+.progress-order-list li,.progress-order-float { display:flex; align-items:center; gap:6px; padding:6px; border:1px solid var(--fine); border-radius:8px; background:var(--paper); }
+.progress-order-list li.is-dragging { background:var(--wash); border:1px dashed var(--fine); }
+.progress-order-list li.is-dragging > * { visibility:hidden; }
+.progress-order-float { position:fixed; z-index:2; pointer-events:none; list-style:none; transform:scale(1.025); border-color:var(--fade); box-shadow:0 6px 18px #0003; }
+@media (prefers-reduced-motion:reduce) { .progress-order-float { transform:none; } }
+.progress-order-list strong,.progress-order-float strong { flex:1; min-width:0; font:700 15px/1.15 var(--serif); overflow-wrap:anywhere; }
+.progress-order-list button,.progress-order-float button { flex:none; width:44px; height:44px; padding:0; display:grid; place-items:center; }
 .progress-order-grip { cursor:grab; touch-action:none; }
 .progress-order-grip:active { cursor:grabbing; }
 .progress-order-grip svg { width:20px; height:20px; }

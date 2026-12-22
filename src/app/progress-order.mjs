@@ -41,6 +41,8 @@ export function openProgressOrder({order,defaults,games,t,onSave,onClose}){
     <footer><button type="button" data-order-reset>${t('progress-order-reset')}</button><button type="button" class="primary" data-order-save>${t('progress-order-save')}</button></footer>`;
   const list=dialog.querySelector('ol');
   const status=dialog.querySelector('[role="status"]');
+  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  const animations=new Map();
   const rows=new Map(games.map(game=>{
     const row=document.createElement('li');
     row.dataset.orderId=game.id;
@@ -61,41 +63,86 @@ export function openProgressOrder({order,defaults,games,t,onSave,onClose}){
     });
     if(focused?.isConnected&&!focused.disabled&&dialog.contains(focused))focused.focus({preventScroll:true});
   }
+  // FLIP: mantém a posição visível anterior e anima até o novo espaço na lista.
+  function animateRows(before,skip){
+    if(reducedMotion.matches)return;
+    for(const [id,oldTop] of before){
+      if(id===skip)continue;
+      const row=rows.get(id);
+      animations.get(id)?.cancel();
+      const delta=oldTop-row.getBoundingClientRect().top;
+      if(Math.abs(delta)<.5)continue;
+      const animation=row.animate([{transform:`translateY(${delta}px)`},{transform:'translateY(0)'}],{duration:160,easing:'cubic-bezier(.2,.75,.25,1)'});
+      animations.set(id,animation);
+      animation.finished.catch(()=>{}).finally(()=>{if(animations.get(id)===animation)animations.delete(id);});
+    }
+  }
   function move(id,target){
+    const before=new Map(draft.map(key=>[key,rows.get(key).getBoundingClientRect().top]));
     draft=moveProgressGame(draft,id,target);
     showOrder();
+    animateRows(before,drag?.id);
     status.textContent=games.find(game=>game.id===id).title+' · '+(draft.indexOf(id)+1)+' / '+draft.length;
+  }
+  function placeDrag(){
+    if(!drag)return;
+    const bounds=list.getBoundingClientRect(),y=drag.y;
+    const top=Math.max(bounds.top,Math.min(y-drag.offset,bounds.bottom-drag.height));
+    drag.ghost.style.top=top+'px';
+    // As posições de layout, e não as transformações animadas, definem os cruzamentos.
+    const center=top+drag.height/2;
+    const rowCenter=id=>bounds.top+rows.get(id).offsetTop-list.scrollTop+rows.get(id).offsetHeight/2;
+    let index=draft.indexOf(drag.id);
+    while(index<draft.length-1&&center>=rowCenter(draft[index+1])-.5)index++;
+    while(index>0&&center<=rowCenter(draft[index-1])+.5)index--;
+    if(index!==draft.indexOf(drag.id))move(drag.id,index);
   }
   function updateDrag(){
     if(!drag)return;
     const bounds=list.getBoundingClientRect(),y=drag.y;
     const delta=y<bounds.top+32?-9:y>bounds.bottom-32?9:0;
     if(delta)list.scrollTop+=delta;
-    const target=draft.findIndex(id=>y<rows.get(id).getBoundingClientRect().bottom);
-    const index=target<0?draft.length-1:target;
-    if(index!==draft.indexOf(drag.id))move(drag.id,index);
+    placeDrag();
     frame=requestAnimationFrame(updateDrag);
   }
-  function stopDrag(){
-    if(!drag)return;
-    rows.get(drag.id).classList.remove('is-dragging');
-    if(dialog.hasPointerCapture(drag.pointer))dialog.releasePointerCapture(drag.pointer);
+  function stopDrag(event,cancel=false){
+    if(!drag||(event?.pointerId!=null&&drag.pointer!==event.pointerId))return;
+    if(!cancel&&event?.type==='pointerup'){drag.y=event.clientY;placeDrag();}
+    const current=drag;
     drag=null;
     cancelAnimationFrame(frame);
+    if(cancel){draft=current.original;showOrder();}
+    const row=rows.get(current.id),oldTop=current.ghost.getBoundingClientRect().top;
+    current.ghost.remove();
+    row.classList.remove('is-dragging');
+    if(!cancel&&!reducedMotion.matches&&dialog.open){
+      const delta=oldTop-row.getBoundingClientRect().top;
+      row.animate([{transform:`translateY(${delta}px) scale(1.025)`},{transform:'translateY(0) scale(1)'}],{duration:140,easing:'ease-out'});
+    }
+    if(dialog.hasPointerCapture(current.pointer))dialog.releasePointerCapture(current.pointer);
   }
   dialog.addEventListener('pointerdown',event=>{
     const handle=event.target.closest('.progress-order-grip');
     if(!handle||event.button!==0||drag)return;
     event.preventDefault();
-    const id=handle.closest('li').dataset.orderId;
-    drag={id,pointer:event.pointerId,y:event.clientY};
-    rows.get(id).classList.add('is-dragging');
+    const row=handle.closest('li'),id=row.dataset.orderId;
+    for(const animation of row.getAnimations())animation.cancel();
+    const rect=row.getBoundingClientRect(),ghost=row.cloneNode(true);
+    ghost.removeAttribute('data-order-id');
+    ghost.className='progress-order-float';
+    ghost.setAttribute('aria-hidden','true');
+    ghost.inert=true;
+    Object.assign(ghost.style,{left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px'});
+    drag={id,pointer:event.pointerId,y:event.clientY,offset:event.clientY-rect.top,height:rect.height,ghost,original:[...draft]};
+    row.classList.add('is-dragging');
+    dialog.append(ghost);
     dialog.setPointerCapture(event.pointerId);
     frame=requestAnimationFrame(updateDrag);
   });
   dialog.addEventListener('pointermove',event=>{if(drag?.pointer===event.pointerId)drag.y=event.clientY;});
-  dialog.addEventListener('pointerup',stopDrag);
-  dialog.addEventListener('pointercancel',stopDrag);
+  dialog.addEventListener('pointerup',event=>stopDrag(event));
+  dialog.addEventListener('pointercancel',event=>stopDrag(event,true));
+  dialog.addEventListener('lostpointercapture',event=>stopDrag(event,true));
   dialog.addEventListener('click',event=>{
     const button=event.target.closest('button');
     if(!button)return;
@@ -111,7 +158,7 @@ export function openProgressOrder({order,defaults,games,t,onSave,onClose}){
       }
     }
   });
-  dialog.addEventListener('close',()=>{stopDrag();dialog.remove();onClose();},{once:true});
+  dialog.addEventListener('close',()=>{stopDrag(null,true);for(const animation of animations.values())animation.cancel();dialog.remove();onClose();},{once:true});
   showOrder();
   document.body.append(dialog);
   dialog.showModal();
