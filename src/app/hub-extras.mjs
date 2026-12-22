@@ -10,7 +10,7 @@ const labels={
   'progress-help':['With help','Com ajuda','Con ayuda','Avec aide'],
   'progress-legacy':['Help not recorded','Assistência não registrada','Ayuda no registrada','Aide non enregistrée'],
   'progress-all':['All difficulties','Todas as dificuldades','Todas las dificultades','Toutes les difficultés'],
-  'paper-intro':['Build a booklet of puzzles to solve in pencil.','Monte seu caderno de puzzles para resolver a lápis.','Prepara un cuaderno de puzzles para resolver con lápiz.','Composez un carnet de grilles à résoudre au crayon.'],
+  'paper-intro':['Build a puzzle booklet to print and solve in pencil.','Monte seu caderno de puzzles para imprimir e resolver a lápis.','Prepara un cuaderno de puzzles para imprimir y resolver con lápiz.','Composez un carnet de grilles à imprimer et à résoudre au crayon.'],
   'paper-answers':['Answers on separate pages','Gabaritos em páginas separadas','Soluciones en páginas separadas','Solutions sur des pages séparées'],
   'paper-booklet':['Your booklet','Seu caderno','Tu cuaderno','Votre carnet'],
   'paper-preview':['Preview sheets','Visualizar folhas','Vista previa','Aperçu des grilles'],
