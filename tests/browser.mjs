@@ -370,6 +370,25 @@ async function checkDailyPage(){
       await orderEditor.locator('[data-order-reset]').click();
       await orderEditor.locator('[data-order-save]').click();
       assert.deepEqual(await progressIds(),originalOrder);
+      const orderTrigger=page.locator('[data-action="progress-reorder"]');
+      assert.equal(await orderTrigger.locator('svg').count(),1);
+      assert.equal(await orderTrigger.textContent(),'');
+      assert.ok(await orderTrigger.getAttribute('aria-label'));
+      if(browserName==='chromium'){
+        await orderTrigger.click();
+        const grip=await orderEditor.locator('li').first().locator('.progress-order-grip').boundingBox();
+        const third=await orderEditor.locator('li').nth(2).boundingBox();
+        await page.mouse.move(grip.x+grip.width/2,grip.y+grip.height/2);
+        await page.mouse.down();
+        await orderEditor.locator('.progress-order-float').waitFor();
+        assert.equal(await orderEditor.locator('li.is-dragging').count(),1);
+        await page.mouse.move(grip.x+grip.width/2,third.y+third.height*.8,{steps:8});
+        await page.mouse.up();
+        await orderEditor.locator('.progress-order-float').waitFor({state:'detached'});
+        assert.deepEqual(await orderEditor.locator('.progress-order-list > li').evaluateAll(rows=>rows.slice(0,3).map(row=>row.dataset.orderId)),['27','24','28']);
+        await orderEditor.locator('[data-order-reset]').click();
+        await orderEditor.locator('[data-order-save]').click();
+      }
       const tandemProgress=progress.locator('[data-action="catalog-levels-28"]');
       assert.match(await tandemProgress.textContent(), /\/ 50/);
       await page.locator('#progress-tier').selectOption('expert');

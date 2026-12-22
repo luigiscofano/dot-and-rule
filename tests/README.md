@@ -15,7 +15,7 @@ O navegador verifica a confirmação de reinício no próprio jogo, com foco ini
 
 O navegador verifica o rodapé de autoria e a seção Sobre nos quatro idiomas, em celular e desktop, sem mostrar Sobre na área de jogo. No catálogo regular e no compacto, os créditos aparecem logo após o último jogo, sem ficar atrás da barra fixa do celular.
 
-`progress-order.test.mjs` valida a ordem inicial do catálogo, movimentos, a preferência persistida e a filtragem de IDs antigos.
+`progress-order.test.mjs` valida a ordem inicial do catálogo, movimentos, a preferência persistida e a filtragem de IDs antigos. O navegador verifica o ícone de reorganização, o cartão flutuante durante o arrasto e a posição final dos jogos.
 
 A regressão da margem segura superior verifica uma superfície opaca sem sobreposição da marca nos tamanhos móveis; o efeito nativo de desfoque do iOS requer validação em um iPhone real.
 
