@@ -306,6 +306,13 @@ async function checkDailyPage(){
         el.dispatchEvent(start);
         el.dispatchEvent(end);
       },delta);
+      const topSafe=page.locator('.safe-top');
+      if(touch){
+        assert.equal(await topSafe.evaluate(el=>getComputedStyle(el).position),'fixed');
+        const [safeBox,mastBox]=await Promise.all([topSafe.boundingBox(),page.locator('.menu-mast').boundingBox()]);
+        assert.ok(safeBox.y+safeBox.height<=mastBox.y,'A margem sólida não cobre a marca');
+        assert.equal(await topSafe.evaluate(el=>getComputedStyle(el).backgroundColor),paper.light);
+      }else assert.equal(await topSafe.isVisible(),false);
       assert.equal(await navigation.locator('button').count(),4);
       assert.equal(await navigation.locator('[data-action="view-collections"]').count(),0);
       assert.equal(await navigation.locator('[aria-current="page"]').getAttribute('data-action'),'view-menu');
