@@ -33,8 +33,8 @@ try{
     await page.locator('.field').waitFor();
     assert.equal(await page.locator('[data-action="print-phase"]').count(),0);
     await page.goto(origin+'/#paper');
-    assert.equal(await page.locator('#paper-add-game option').count(),19);
-    assert.equal(await page.locator('#paper-filter option').count(),20);
+    assert.equal(await page.locator('#paper-add-game option').count(),16);
+    assert.equal(await page.locator('#paper-filter option').count(),17);
     await page.locator('[data-action="paper-new"]').click();
     await page.locator('#paper-name').fill('Training <puzzles>');
     await page.locator('#paper-add-level').selectOption('1');
@@ -79,7 +79,7 @@ try{
       await page.locator('#paper-add-game').selectOption('28');
       await page.locator('#paper-add-level').selectOption('2');
       await page.locator('[data-action="paper-add"]').click();
-      await page.locator('#paper-add-game').selectOption('10');
+      await page.locator('#paper-add-game').selectOption('08');
       await page.locator('#paper-add-level').selectOption({index:49});
       await page.locator('[data-action="paper-add"]').click();
       await page.locator('#language').selectOption('fr');
@@ -106,14 +106,14 @@ try{
       }
       await page.locator('#paper-layout').selectOption('4');
       await previewButton.click();
-      assert.equal(await preview.locator('article').count(),19);
+      assert.equal(await preview.locator('article').count(),16);
       assert.ok(await preview.locator('article svg').evaluateAll(boards=>boards.every(board=>{
         const bounds=board.getBoundingClientRect(),page=board.closest('article').getBoundingClientRect();
         return bounds.width>0&&bounds.height>0&&bounds.left>=page.left-1&&bounds.right<=page.right+1;
       })));
       await preview.locator('[data-print-booklet]').click();
       const bookPdf=await page.pdf({format:'A4'});
-      assert.equal((bookPdf.toString('latin1').match(/\/Type\s*\/Page\b/g)??[]).length,10);
+      assert.equal((bookPdf.toString('latin1').match(/\/Type\s*\/Page\b/g)??[]).length,8);
       await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
       await preview.locator('form button').click();
     }

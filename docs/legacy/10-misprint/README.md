@@ -1,6 +1,10 @@
 # 10 · Misprint
 
-[Dot & Rule.](../../../README.md) · [PDF](manual.pdf) · [Code](../../../src/logic/rotation-prints.mjs)
+> **Jogo legado.** Esta ficha descreve a edição histórica, não o catálogo jogável atual. A campanha posterior de 50 fases permanece integralmente no histórico e em [campaign-expansion.mjs](../../../src/app/campaign-expansion.mjs).
+
+[Voltar ao acervo de jogos legados](../README.md)
+
+[Dot & Rule.](../../../README.md) · [PDF da ficha](manual.pdf) · [PDF do acervo](../dot-and-rule-jogos-legados.pdf) · [Code](../../../src/logic/rotation-prints.mjs)
 
 [![Practice board: before and after](practice.png)](practice.png)
 

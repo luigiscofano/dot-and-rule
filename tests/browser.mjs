@@ -262,8 +262,8 @@ async function checkHubAndVictoryMotion(){
       }
       await control('view-menu').tap();
       await page.locator('.home-menu').waitFor();
-      await page.goto(new URL('#game-23',appUrl).href);
-      for(const action of ['c6','c8','c5']) await control(action).tap();
+      await page.goto(new URL('#game-01',appUrl).href);
+      for(const action of ['c3','c6','c11']) await control(action).tap();
       const fresh=page.locator('.victory-fresh');
       await fresh.waitFor();
       assert.equal(await fresh.locator('.victory-ring').evaluate(el=>getComputedStyle(el).animationName),
@@ -358,7 +358,7 @@ async function checkDailyPage(){
       await progress.waitFor();
       const progressIds=()=>progress.locator('.extra-progress-card').evaluateAll(cards=>cards.map(card=>card.dataset.action.slice(-2)));
       const originalOrder=await progressIds();
-      assert.deepEqual(originalOrder,['28','27','24','01','03','02','25','07','06','13','22','23','26','30','21','29','08','20','10']);
+      assert.deepEqual(originalOrder,['28','27','24','01','03','25','07','06','13','22','26','30','21','29','08','20']);
       await page.locator('[data-action="progress-reorder"]').click();
       const orderEditor=page.locator('.progress-order-dialog');
       await orderEditor.locator('li').first().locator('[data-order-down]').click();
@@ -616,7 +616,7 @@ async function checkMenuPresentation(){
       await catalog.waitFor();
       const cards=page.locator('.catalog .catalog-guide-card');
       const total=await cards.count();
-      assert.equal(total,19);
+      assert.equal(total,16);
       assert.equal(await page.locator('.catalog--compact').count(),0);
       assert.equal(await catalog.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),columns);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
@@ -712,7 +712,7 @@ async function checkGameOptions(){
       isMobile:touch&&browserName!=='firefox',reducedMotion:'reduce',serviceWorkers:'block'});
     const page=await context.newPage();
     try{
-      await page.goto(appUrl.replace(/\/?$/,'/')+'#game-10');
+      await page.goto(appUrl.replace(/\/?$/,'/')+'#game-28');
       const menu=page.locator('.play-heading [data-action="menu"]');
       const options=page.locator('.play-heading [data-action="options"]');
       const dialog=page.locator('#game-options');
@@ -784,7 +784,7 @@ async function checkScreenScroll(){
     try{
       await page.goto(appUrl);
       const cards=await page.locator('.catalog .catalog-guide-card').evaluateAll(buttons=>buttons.map(button=>button.dataset.action));
-      assert.equal(cards.length,19);
+      assert.equal(cards.length,16);
       await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
       assert.ok(await page.evaluate(()=>window.scrollY)>0,'Catálogo precisa ter rolagem no teste');
       for(const action of cards.toReversed()){
@@ -1067,9 +1067,9 @@ try {
       }
     };
     await page.goto(process.env.APP_URL ?? 'http://127.0.0.1:8765');
-    assert.equal(await page.locator('.catalog .catalog-guide-card').count(),19);
+    assert.equal(await page.locator('.catalog .catalog-guide-card').count(),16);
     assert.equal(await page.locator('.field').count(),0);
-    assert.equal(await page.locator('.catalog .catalog-guide-card .guide-emblem svg[aria-hidden="true"]').count(),19);
+    assert.equal(await page.locator('.catalog .catalog-guide-card .guide-emblem svg[aria-hidden="true"]').count(),16);
     assert.equal(await page.locator('.catalog .catalog-guide-card img').count(),0);
     const catalogFits=()=>page.locator('.catalog .catalog-guide-card').evaluateAll(cards=>cards.every(card=>{
       const title=card.querySelector('.catalog-title');
@@ -1081,7 +1081,7 @@ try {
     }));
     assert.ok(await catalogFits(),'Emblema, título e frase cabem em cada cartão');
 
-    assert.deepEqual(await page.locator('.catalog .catalog-guide-card').evaluateAll(cards=>cards.map(card=>card.dataset.catalogIndex)),Array.from({length:19},(_,i)=>String(i+1).padStart(2,'0')));
+    assert.deepEqual(await page.locator('.catalog .catalog-guide-card').evaluateAll(cards=>cards.map(card=>card.dataset.catalogIndex)),Array.from({length:16},(_,i)=>String(i+1).padStart(2,'0')));
     assert.equal(await page.locator('.menu-mast').evaluate(el=>getComputedStyle(el).borderBottomStyle),'double');
     assert.equal(await page.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width>=1020?3:width>600?2:1);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -1191,75 +1191,16 @@ try {
     await checkCountsAligned(9);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Backbeat cabe na largura disponível');
     await press('menu');
-    // O exemplo aprovado foi Misprint, na terceira fase, com as duas variantes de assistência.
-    await press('g10');
+    // Exercita regras, dicas e assistência no Tandem, que permanece ativo.
+    await press('g28');
     await press('l3');
     const tutorial=el('tutorial'), assist=el('assist');
-    const captionsByLanguage={
-      'pt-BR':['Original','Giro de 90°','Giro de 180°','Giro de 270°'],
-      es:['Original','Giro de 90°','Giro de 180°','Giro de 270°'],
-      fr:['Original','Rotation de 90°','Rotation de 180°','Rotation de 270°'],
-      en:['Original','90° turn','180° turn','270° turn'],
-    };
-    const levelLabels={'pt-BR':'Fase',es:'Nivel',fr:'Niveau',en:'Level'};
-    const assertPrintsVisible=async()=>{
-      assert.deepEqual(await page.locator('.field .rot-copies [role="group"]').evaluateAll(
-        copies=>copies.filter(copy=>copy.getBoundingClientRect().width>0)
-          .map(copy=>copy.getAttribute('aria-label'))),['0°','90°','180°','270°']);
-      assert.equal(await page.locator('.field .rot-copies button:not(.cell)').count(),0);
-    };
-    await assertPrintsVisible();
-    assert.equal(await el('align-prints').count(),0);
-    const printGrid=await page.locator('.field .rot-copies').first().evaluate(grid=>{
-      const width=grid.getBoundingClientRect().width;
-      const maxWidth=15*parseFloat(getComputedStyle(document.documentElement).fontSize);
-      const fieldWidth=grid.closest('.field').clientWidth;
-      const boards=[...grid.querySelectorAll('.board')].map(board=>board.getBoundingClientRect().width);
-      return {width, expected:Math.min(fieldWidth,maxWidth), gap:parseFloat(getComputedStyle(grid).columnGap), boards};
-    });
-    assert.ok(Math.abs(printGrid.width-printGrid.expected)<=1,'Misprint mantém a largura da grade');
-    assert.ok(printGrid.boards.every(w=>Math.abs(w-(printGrid.width-printGrid.gap)/2)<=1),'As quatro cópias ocupam as duas colunas');
-    assert.equal(await page.evaluate(()=>{
-      const save=JSON.parse(localStorage.getItem('dot-and-rule.save.v1'));
-      return save.sessions[save.active].aligned;
-    }),false);
-    for (const language of ['pt-BR','es','fr','en']) {
-      await selectPlayLanguage(page,language);
-      assert.equal(await page.locator('.eyebrow').textContent(),levelLabels[language]+' '+campaignPosition('10',3));
-      const captions=page.locator('.field .rot-copies figcaption');
-      assert.deepEqual(await captions.allTextContents(),captionsByLanguage[language]);
-      assert.ok(await captions.evaluateAll(nodes=>nodes.every(caption=>{
-        const board=caption.previousElementSibling.getBoundingClientRect();
-        const label=caption.getBoundingClientRect();
-        return label.width>0&&label.top>=board.bottom;
-      })));
-      await revealPlayControl(page,'assist');
-      for (const button of [tutorial,assist]) {
-        const box=await button.boundingBox();
-        const insets=await button.evaluate(node=>{
-          const face=getComputedStyle(node,'::before');
-          return [parseFloat(face.top),parseFloat(face.bottom)];
-        });
-        assert.ok(box.width>=44 && box.height>=44,language+' touch target');
-        assert.ok(Math.abs(box.height-insets[0]-insets[1]-32)<.05,language+' visible face');
-        assert.ok(await button.evaluate(node=>node.scrollWidth<=node.clientWidth),language+' control fits');
-      }
-      assert.equal(await page.locator('.notice').count(),0);
-      assert.equal(await page.locator('.layout.has-notice').count(),0);
-      const overflow=await page.evaluate(()=>{
-        const edge=document.documentElement.clientWidth;
-        if(document.documentElement.scrollWidth<=edge) return [];
-        return [...document.querySelectorAll('.layout, .layout *')].filter(n=>n.getBoundingClientRect().right>edge+1)
-          .slice(0,8).map(n=>[n.tagName,n.getAttribute('class'),Math.round(n.getBoundingClientRect().right),edge]);
-      });
-      assert.deepEqual(overflow,[], `Misprint · ${language} · ${width}px`);
-    }
     await press('hint');
     const hintPanel=page.locator('.notice');
     assert.match(await hintPanel.textContent(),/^Reasoning.+/s);
     await hintPanel.locator('.hint-icon[aria-hidden="true"]').waitFor({state:'visible'});
     assert.equal(await hintPanel.evaluate(panel=>getComputedStyle(panel).gridArea),'auto');
-    await press('l3');
+    await press('l2');
     assert.equal(await hintPanel.count(),0);
     assert.equal(await tutorial.getAttribute('aria-haspopup'),'dialog');
     await press('tutorial');
@@ -1274,7 +1215,6 @@ try {
     await press('assist');
     assert.equal(await assist.getAttribute('aria-pressed'),'false');
     await press('theme');
-    // Os fluxos de vitória abaixo usam a primeira fase persistida.
     await press('l1');
     await press('menu');
     if(width===390 || width===1440) {
@@ -1304,11 +1244,11 @@ try {
         await press('menu');
       }
     }
-    for (const removed of ['04','05','09','11','12','14','15','16','17','18','19']){
+    for (const removed of ['02','04','05','09','10','11','12','14','15','16','17','18','19','23']){
       assert.equal(await el('g'+removed).count(),0,removed);
       await page.goto(appUrl+'#game-'+removed);
       await page.waitForURL(url=>url.hash==='');
-      assert.equal(await page.locator('.catalog .catalog-guide-card').count(),19);
+      assert.equal(await page.locator('.catalog .catalog-guide-card').count(),16);
       assert.equal(await page.locator('.field').count(),0);
     }
     await page.goto(appUrl+'#game-06');
@@ -1388,11 +1328,6 @@ try {
     const editable=await page.locator('.cell:not([disabled])').first().getAttribute('data-action');
     await press(editable);
     assert.match(await el(editable).getAttribute('class'),/played/);
-    await press('menu');
-    await press('g02');
-    await page.getByRole('heading',{name:'Blackout',exact:true}).waitFor();
-    assert.equal(await page.locator('.field .print-comparison [role=img]').count(),2);
-    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     for (const [id,name,actions] of [
       ['03','Ripple',['c4','c5']],
       ['08','Cascade',['c3','c3','c3','c4','c4','c4','c5']],
@@ -1480,7 +1415,6 @@ try {
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
     }
     for(const [id,name,moves] of [
-      ['23','Stride',['c6','c8','c5']],
       ['24','Halfway',['c7','c1','c3','c2']],
     ]) {
       await press('menu');
@@ -1523,40 +1457,6 @@ try {
         await assertShared(1);
         await press('theme');
       }
-    }
-    for(const [id,name,moves] of [
-      ['10','Misprint',['c0','c6','c10','c15']],
-    ]) {
-      await press('menu');
-      await press('g'+id);
-      await page.getByRole('heading',{name,exact:true}).waitFor();
-      if(id==='10'){
-        assert.deepEqual(await page.locator('.field .rot-copies [role="group"]').evaluateAll(groups=>
-          groups.map(group=>[...group.querySelectorAll('.cell')].flatMap((cell,i)=>
-            cell.querySelector('.symbol.dot')?[i]:[]))),[[2],[0,1,2],[1,2,3],[2]]);
-        await press('c7');
-        await press('c7');
-        assert.equal(await el('c7').locator('.exclusion-mark').count(),1);
-        // Uma sessão salva antes da correção volta a exibir a rotação sem perder a anotação.
-        await page.evaluate(()=>{
-          const key='dot-and-rule.save.v1', save=JSON.parse(localStorage.getItem(key));
-          save.sessions[save.active].aligned=true;
-          localStorage.setItem(key,JSON.stringify(save));
-        });
-        await page.reload();
-        await el('c7').locator('.exclusion-mark').waitFor({state:'visible'});
-        assert.equal(await el('align-prints').count(),0);
-        await press('c7');
-        assert.equal(await page.locator('.field .rot-copies .exclusion-mark').count(),0);
-      }
-      await press('hint');
-      assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
-      for(const move of moves) await press(move);
-      await el('advance').waitFor({state:'visible'});
-      await page.reload();
-      await el('advance').waitFor({state:'visible'});
-      await press('l10');
-      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
     }
     for(const [id,name,moves] of [
       ['07','Underpass',['c1','c3','c5','c7','c7']],

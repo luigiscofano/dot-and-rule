@@ -1,5 +1,9 @@
 [
   {
+    "slug": "02-blackout",
+    "title": "Blackout"
+  },
+  {
     "slug": "04-rigid-line",
     "title": "Rigid Line"
   },
@@ -10,6 +14,10 @@
   {
     "slug": "09-offset",
     "title": "Offset"
+  },
+  {
+    "slug": "10-misprint",
+    "title": "Misprint"
   },
   {
     "slug": "11-skip-turn",
@@ -42,5 +50,9 @@
   {
     "slug": "19-core",
     "title": "Core"
+  },
+  {
+    "slug": "23-stride",
+    "title": "Stride"
   }
 ]
