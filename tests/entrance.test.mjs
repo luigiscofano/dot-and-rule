@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {catalogNumbers,entranceCopy,gameFromHash,gameMenu,themeIcon,wordmark} from '../src/app/entrance.mjs';
+import {campaignSeal,catalogNumbers,entranceCopy,gameFromHash,gameMenu,themeIcon,wordmark} from '../src/app/entrance.mjs';
 import {campaignKey,games,getLevel,newSession,readSave} from '../src/app/session.mjs';
+import {campaignLevels} from '../src/app/campaign-order.mjs';
+import {progressCount} from '../src/app/hub-extras.mjs';
 import {renderBoard} from '../src/app/boards.mjs';
 
 test('menu é a rota padrão e só aceita rotas de jogos do catálogo',()=>{
@@ -102,5 +104,38 @@ test('o título acessível continua localizado sem criar um bloco acima dos jogo
       t:key=>entranceCopy(key,language)??key,action:()=>'',completed:()=>0,language});
     assert.ok(html.includes(`<h1 class="visually-hidden" tabindex="-1">${label}</h1>`));
     assert.doesNotMatch(html,/catalog-overline|catalog-intro|catalog-filters/);
+  }
+});
+
+
+test('selos dependem das 50 fases oficiais, da melhor conclusão e não de desafios diários',()=>{
+  for(const {id} of games){
+    const levels=campaignLevels(id);
+    const complete=Object.fromEntries(levels.map(({number})=>[campaignKey(id,number),'unassisted']));
+    const first=campaignKey(id,levels[0].number);
+    const records={...complete,[id+':daily-v3:2026-12-22']:'assisted'};
+    assert.equal(campaignSeal(progressCount(records,id,levels)),'solo');
+    records[first]='assisted';
+    assert.equal(campaignSeal(progressCount(records,id,levels)),'help');
+    records[first]=true;
+    assert.equal(campaignSeal(progressCount(records,id,levels)),'legacy');
+    delete records[first];
+    assert.equal(campaignSeal(progressCount(records,id,levels)),null);
+  }
+  assert.equal(campaignSeal({total:0,solved:0,solo:0,help:0}),null);
+});
+
+test('os dois selos são decorativos e anunciam a conclusão nos quatro idiomas',()=>{
+  const groups=['position','lines','patterns'];
+  for(const compact of [false,true]) for(let language=0;language<4;language++){
+    const html=gameMenu({groups,games,numbers:catalogNumbers(groups,games),language,compact,
+      t:key=>entranceCopy(key,language)??key,
+      action:(id,label,options)=>`<button id="${id}" aria-label="${options.label??''}">${label}</button>`,
+      campaignProgress:id=>({solved:id==='28'||id==='25'||id==='26'?50:49,total:50,solo:id==='28'?50:49,help:id==='25'?1:0})});
+    for(const kind of ['solo','help','legacy']){
+      assert.equal((html.match(new RegExp('campaign-badge--'+kind,'g'))||[]).length,1);
+      assert.ok(html.includes(entranceCopy('campaign-complete-'+kind,language)));
+      assert.match(html,new RegExp('campaign-badge--'+kind+'" aria-hidden="true"'));
+    }
   }
 });

@@ -155,3 +155,23 @@
     .catalog .guide-card:hover { transform:translateY(-2px) scale(1.025); z-index:1; }
   }
 }
+
+/* Selos da campanha: sobre o cartão completo, sem interceptar nenhum dos três botões. */
+.catalog .guide-card { position:relative; }
+.catalog.catalog--compact .guide-card { overflow:visible; }
+.campaign-badge {
+  position:absolute; top:-9px; right:-7px; width:34px; height:34px;
+  z-index:2; pointer-events:none; border-radius:50%; display:grid; place-items:center;
+  background:#fffdf6; color:var(--emblem); border:1.5px dashed currentColor;
+}
+.campaign-badge svg { width:23px; height:23px; }
+.guide-shelf[data-category=patterns] .campaign-badge:not(.campaign-badge--solo) { color:#87600e; }
+.campaign-badge--solo {
+  width:39px; height:39px; border:1.5px solid #b78318;
+  box-shadow:0 2px 4px #1d1e1a15;
+}
+.campaign-badge--solo svg { width:31px; height:31px; }
+/* A fileira de atalhos permanece livre, inclusive nas telas estreitas. */
+.catalog:not(.catalog--compact) .guide-card:has(.campaign-badge) > :is(.daily-calendar-trigger,.catalog-levels-trigger) {
+  align-self:end;
+}

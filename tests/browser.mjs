@@ -839,7 +839,10 @@ async function checkContextualHints(){
       assert.equal(await art.locator('.symbol.dot').count(),1);
       assert.ok(await art.evaluate(el=>el.getBoundingClientRect().width>0));
       const first=await next.getAttribute('data-action');
-      assert.deepEqual(JSON.parse(await save()).sessions,JSON.parse(initial??'{}').sessions??{});
+      // A dica não altera o tabuleiro nem outras sessões; registra apenas a ajuda usada.
+      const expectedSessions=JSON.parse(initial).sessions;
+      expectedSessions['01:1'].assistanceUsed=true;
+      assert.deepEqual(JSON.parse(await save()).sessions,expectedSessions);
       await act(next);
       assert.equal(await notice.count(),0);
       await press('hint');

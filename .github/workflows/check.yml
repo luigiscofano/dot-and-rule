@@ -37,6 +37,7 @@ jobs:
           done
           node tests/browser.mjs
           node tests/editorial-browser.mjs
+          node tests/campaign-badges-browser.mjs
           node tests/expert-browser.mjs
           node tests/pwa-browser.mjs
           node tests/print-browser.mjs

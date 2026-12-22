@@ -1,5 +1,5 @@
 import {readProgressOrder,writeProgressOrder,openProgressOrder} from './progress-order.mjs';
-import {hubExtraCopy,paperPage,progressPage} from './hub-extras.mjs';
+import {hubExtraCopy,paperPage,progressPage,progressCount} from './hub-extras.mjs';
 import {activeBook,addPaperPhase,createBooklet,deleteBooklet,includedPhases,paperIds,paperName,readBooklets,writeBooklets} from './paper-booklets.mjs';
 import {campaignLevels,campaignEntry,campaignPosition,campaignNeighbor} from './campaign-order.mjs';
 import {boardHint} from '../logic/board-hints.mjs';
@@ -437,8 +437,7 @@ function render() {
       :hub==='paper'?paperPage({t,action,gameFor,levelsFor:campaignLevels,books:booklets.books,book:activeBook(booklets),addGame:paperAddGame})
       :gameMenu({groups,games,numbers,t,action,compact:save.compact,language,lang:save.lang,
         dailyStatus:id=>dailyStreak(save.completed,dailyPuzzle(date,id)),
-        limit:id=>campaignLevels(id).length,
-        completed:id=>campaignLevels(id).map(({number})=>save.completed[campaignKey(id,number)]).filter(Boolean).length});
+        campaignProgress:id=>progressCount(save.completed,id,campaignLevels(id))});
     root.innerHTML=mast+hubNavigation(action,t,hub)+view+
       (!stored?`<p role="status">${t('saveError')}</p>`:'');
     return;
@@ -677,6 +676,8 @@ root.addEventListener('click',event=>{
   else if (a==='undo') undo(s);
   else if (a==='hint'&&!won(game,level,s)) {
     message = ['reasoning',boardHint(game,level,s)];
+    // Pedir uma orientação também conta como ajuda; desfazer não apaga esse histórico.
+    s.assistanceUsed=true;
     startHintCooldown(s);
   }
   else if (game==='14' && /^rotate-[0-3]$/.test(a)) moved=applyMove(game,s,'cell',Number(a.at(-1)));
