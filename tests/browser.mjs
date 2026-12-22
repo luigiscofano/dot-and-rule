@@ -739,9 +739,19 @@ async function checkGameOptions(){
       assert.equal(await options.evaluate(el=>document.activeElement===el),true);
       // Um toque fora fecha o diálogo sem também jogar na célula abaixo dele.
       await open();
-      const pos=await board.locator('.cell').last().boundingBox();
+      // O tamanho do diálogo e das células varia conforme o navegador.
+      // Escolha uma célula realmente exposta no fundo, nunca dentro do próprio diálogo.
+      const pos=await board.locator('.cell').evaluateAll(cells=>{
+        const bounds=document.querySelector('#game-options').getBoundingClientRect();
+        return cells.map(cell=>{
+          const r=cell.getBoundingClientRect();
+          return {x:r.x+r.width/2,y:r.y+r.height/2};
+        }).find(({x,y})=>x>0&&x<innerWidth&&y>0&&y<innerHeight&&
+          (x<bounds.left||x>bounds.right||y<bounds.top||y>bounds.bottom));
+      });
+      assert.ok(pos,'Uma célula deve estar visível fora do diálogo');
       const pointer=touch?page.touchscreen:page.mouse;
-      await (touch?pointer.tap(pos.x+pos.width/2,pos.y+pos.height/2):pointer.click(pos.x+pos.width/2,pos.y+pos.height/2));
+      await (touch?pointer.tap(pos.x,pos.y):pointer.click(pos.x,pos.y));
       await dialog.waitFor({state:'hidden'});
       assert.deepEqual(await session(),initial);
       const levels=page.locator('[data-action="levels"]');
