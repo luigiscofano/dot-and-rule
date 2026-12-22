@@ -139,3 +139,14 @@ test('os dois selos são decorativos e anunciam a conclusão nos quatro idiomas'
     }
   }
 });
+
+test('o contador de todas as fases aparece em todos os cartões, inclusive com zero',()=>{
+  const groups=['position','lines','patterns'];
+  for(const compact of [false,true]){
+    const html=gameMenu({groups,games,numbers:catalogNumbers(groups,games),t:k=>k,compact,
+      action:(id,label)=>`<button id="${id}">${label}</button>`,
+      campaignProgress:id=>({total:campaignLevels(id).length,solved:id==='28'?2:0,solo:id==='28'?2:0,help:0})});
+    assert.equal((html.match(/class="guide-progress">0\/50<\/small>/g)||[]).length,18);
+    assert.equal((html.match(/class="guide-progress">2\/50<\/small>/g)||[]).length,1);
+  }
+});
