@@ -849,3 +849,26 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
 .paper-preview-dialog .paper-print-page article { min-width:0; margin:0; overflow-wrap:anywhere; }
 .paper-preview-dialog [data-per-page="4"] :is(h1,p) { font-size:.8rem; }
 .paper-preview-dialog .paper-print-rules { line-height:1.35; }
+
+
+/* A lista de edição mantém alças de toque e setas acessíveis, sem mudar a grade normal. */
+.progress-tools { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+.progress-tools .extra-filter { margin:0; }
+.progress-tools button { min-height:44px; }
+.progress-order-dialog { width:min(460px,calc(100% - 24px)); max-height:calc(100dvh - 24px); color:var(--ink); background:var(--paper); border:1px solid var(--fine); border-radius:12px; padding:16px; overflow:hidden; }
+.progress-order-dialog[open] { display:flex; flex-direction:column; gap:10px; }
+.progress-order-dialog::backdrop { background:#151410a0; }
+.progress-order-dialog header { border:0; padding:0; }
+.progress-order-dialog h2 { font:700 23px/1.15 var(--serif); margin:0; }
+.progress-order-dialog p { margin:0; font-size:.85rem; color:var(--fade); }
+.progress-order-list { list-style:none; overflow:auto; min-height:0; margin:0; padding:0 2px; display:grid; gap:5px; }
+.progress-order-list li { display:flex; align-items:center; gap:6px; padding:6px; border:1px solid var(--fine); border-radius:8px; background:var(--paper); }
+.progress-order-list li.is-dragging { background:var(--wash); border-color:var(--fade); }
+.progress-order-list strong { flex:1; min-width:0; font:700 15px/1.15 var(--serif); overflow-wrap:anywhere; }
+.progress-order-list button { flex:none; width:44px; height:44px; padding:0; display:grid; place-items:center; }
+.progress-order-grip { cursor:grab; touch-action:none; }
+.progress-order-grip:active { cursor:grabbing; }
+.progress-order-grip svg { width:20px; height:20px; }
+.progress-order-dialog footer { justify-content:space-between; flex-wrap:wrap; }
+.progress-order-dialog footer button,.progress-order-dialog header button { min-height:44px; }
+.progress-order-status { min-height:1em; }

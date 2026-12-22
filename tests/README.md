@@ -15,6 +15,8 @@ O navegador verifica a confirmação de reinício no próprio jogo, com foco ini
 
 O navegador verifica o rodapé de autoria e a seção Sobre nos quatro idiomas, em celular e desktop, sem mostrar Sobre na área de jogo. No catálogo regular e no compacto, os créditos aparecem logo após o último jogo, sem ficar atrás da barra fixa do celular.
 
+`progress-order.test.mjs` valida a ordem inicial do catálogo, movimentos, a preferência persistida e a filtragem de IDs antigos.
+
 O navegador testa a grade compacta em 320, 390 e 1440 px, a vista regular, os filtros e a navegação por teclado e toque, o foco na página de configurações, o tema e o idioma sincronizados e a persistência após recarga.
 
 A regressão de navegação abre os 19 jogos por toque, clique e teclado, partindo do catálogo rolado, e verifica o topo e o título visível ao abrir um jogo, retornar ao catálogo e navegar pelo histórico. Os endereços dos onze legados voltam ao catálogo sem abrir um tabuleiro.
