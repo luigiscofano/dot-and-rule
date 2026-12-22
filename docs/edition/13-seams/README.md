@@ -11,7 +11,7 @@
 Pair every dot with a side neighbour. Each clue counts complete pairs in the four surrounding cells.
 
 ### Controls
-Tap two side neighbours to connect them. Tap the first one again to cancel. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+Tap two side neighbours to connect them. Tap the first one again to cancel. Tap either linked endpoint to remove the connection. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 ### First approach
 A clue counts whole pairs inside its four cells, not single endpoints. Check that your pair does not take away space needed by another seam.
@@ -74,7 +74,7 @@ A fixed seed makes the example reproducible. Difficulty is selected by the engin
 Una cada ponto a um vizinho pelo lado. Cada pista conta pares inteiros nas quatro casas ao redor.
 
 ### Controles
-Toque em dois vizinhos pelo lado para ligá-los. Toque de novo no primeiro para cancelar. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+Toque em dois vizinhos pelo lado para ligá-los. Toque de novo no primeiro para cancelar. Toque em qualquer ponta ligada para remover a ligação. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 ### Primeira abordagem
 A pista conta pares inteiros nas quatro casas, não pontas soltas. Confira se o par não tira espaço de outra emenda necessária.
@@ -137,7 +137,7 @@ Uma semente fixa torna a amostra reproduzível. O motor seleciona a faixa; a mé
 Une cada punto con un vecino por un lado. Cada pista cuenta parejas enteras en las cuatro casillas vecinas.
 
 ### Controles
-Toca dos vecinos por un lado para unirlos. Vuelve a tocar el primero para cancelar. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+Toca dos vecinos por un lado para unirlos. Vuelve a tocar el primero para cancelar. Toca cualquiera de los extremos unidos para eliminar la conexión. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 ### Primer enfoque
 La pista cuenta parejas enteras dentro de sus cuatro casillas, no extremos sueltos. Verifica que la pareja no quite espacio a otra unión necesaria.
@@ -200,7 +200,7 @@ Una semilla fija hace reproducible la muestra. El motor elige la franja; el indi
 Reliez chaque point à un voisin par un côté. Chaque indice compte les paires entières dans les quatre cases voisines.
 
 ### Commandes
-Touchez deux voisins par un côté pour les relier. Touchez le premier à nouveau pour annuler. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+Touchez deux voisins par un côté pour les relier. Touchez le premier à nouveau pour annuler. Touchez l’une des extrémités reliées pour supprimer la liaison. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 ### Première approche
 L’indice compte les paires entières dans ses quatre cases, pas les extrémités seules. Vérifiez que votre paire ne bloque pas une autre jointure nécessaire.

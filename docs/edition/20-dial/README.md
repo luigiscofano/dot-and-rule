@@ -11,7 +11,7 @@
 Pair the numbers to make the listed sums without crossing any lines.
 
 ### Controls
-Tap two positions to join them. Tap your first choice again to cancel. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+Tap two positions to join them. Tap your first choice again to cancel. Tap either linked endpoint to remove the connection. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 ### First approach
 Subtract a chosen end value from a pending target to find its partner. Check whether that chord would cross another.
@@ -74,7 +74,7 @@ A fixed seed makes the example reproducible. Difficulty is selected by the engin
 Una os números em pares para obter as somas da lista, sem cruzar linhas.
 
 ### Controles
-Toque em duas posições para ligá-las. Toque de novo na primeira para cancelar. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+Toque em duas posições para ligá-las. Toque de novo na primeira para cancelar. Toque em qualquer ponta ligada para remover a ligação. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 ### Primeira abordagem
 Subtraia o valor de uma ponta do alvo pendente para encontrar a outra. Confira se a corda cruzaria outra.
@@ -137,7 +137,7 @@ Uma semente fixa torna a amostra reproduzível. O motor seleciona a faixa; a mé
 Une los números por parejas para obtener las sumas de la lista sin cruzar líneas.
 
 ### Controles
-Toca dos posiciones para unirlas. Vuelve a tocar la primera para cancelar. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+Toca dos posiciones para unirlas. Vuelve a tocar la primera para cancelar. Toca cualquiera de los extremos unidos para eliminar la conexión. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 ### Primer enfoque
 Resta al objetivo el valor de un extremo para hallar el otro. Comprueba si la cuerda cruzaría otra.
@@ -200,7 +200,7 @@ Una semilla fija hace reproducible la muestra. El motor elige la franja; el indi
 Reliez les nombres par paires pour obtenir les sommes de la liste sans croiser de lignes.
 
 ### Commandes
-Touchez deux positions pour les relier. Touchez à nouveau la première pour annuler. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+Touchez deux positions pour les relier. Touchez à nouveau la première pour annuler. Touchez l’une des extrémités reliées pour supprimer la liaison. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 ### Première approche
 Soustrayez la valeur d’une extrémité de la cible pour trouver l’autre. Vérifiez si la corde en croiserait une autre.

@@ -137,3 +137,5 @@ A suíte de navegador cobre as três páginas do hub, a persistência de idioma/
 - `node tests/hub-navigation-browser.mjs` verifica as quatro páginas por clique, URL e histórico em desktop e celular, incluindo a barra em 320 px nos quatro idiomas e o redirecionamento da antiga rota Coleções.
 
 - Os testes de impressão validam as 950 folhas e a composição dos cadernos. Os testes verificam também seleção, cancelamento da exclusão, exclusão isolada e a persistência da biblioteca vazia. No Chromium, monte um caderno com a 50ª fase dos 19 jogos e exporte A4 para conferir que os gabaritos ficam em folhas próprias.
+
+`click-reversal.test.mjs` audita os ciclos, interruptores, canais e pares dos 16 jogos mantidos; verifica remoção por ambas as pontas, modo assistido, histórico e preservação de outras ligações. `click-reversal-browser.mjs` repete as ações pelo tabuleiro publicado localmente, com cliques e toques reais em 16 jogos.

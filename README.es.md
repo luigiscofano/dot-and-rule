@@ -446,7 +446,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 
 **Símbolos y pistas:** Los puntos son extremos; una línea es una pareja; cada número de cruce corresponde a las cuatro casillas alrededor.
 
-**Controles:** Toca dos vecinos por un lado para unirlos. Vuelve a tocar el primero para cancelar. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+**Controles:** Toca dos vecinos por un lado para unirlos. Vuelve a tocar el primero para cancelar. Toca cualquiera de los extremos unidos para eliminar la conexión. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 **Primer enfoque:** La pista cuenta parejas enteras dentro de sus cuatro casillas, no extremos sueltos. Verifica que la pareja no quite espacio a otra unión necesaria.
 
@@ -497,7 +497,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 
 **Símbolos y pistas:** Los números del círculo son extremos, las líneas son parejas y la lista separada da las sumas.
 
-**Controles:** Toca dos posiciones para unirlas. Vuelve a tocar la primera para cancelar. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+**Controles:** Toca dos posiciones para unirlas. Vuelve a tocar la primera para cancelar. Toca cualquiera de los extremos unidos para eliminar la conexión. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 **Primer enfoque:** Resta al objetivo el valor de un extremo para hallar el otro. Comprueba si la cuerda cruzaría otra.
 
@@ -599,7 +599,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 
 **Símbolos y pistas:** Punto lleno y círculo vacío forman esquinas opuestas; el sombreado señala las casillas ocupadas.
 
-**Controles:** Toca las marcas opuestas en cualquier orden. Un rectángulo puede medir una sola casilla de ancho o de alto. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+**Controles:** Toca las marcas opuestas en cualquier orden. Un rectángulo puede medir una sola casilla de ancho o de alto. Vuelve a tocar la primera elección para cancelar. Toca cualquiera de los extremos unidos para eliminar la conexión. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 **Primer enfoque:** Lee cada pareja propuesta como parte de un rectángulo. Comprueba el espacio que reserva antes de elegir otra.
 
@@ -701,7 +701,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 
 **Símbolos y pistas:** Los puntos llenos y los círculos vacíos son extremos; los rombos son puntos medios obligatorios, no paradas. Cuando un punto medio comparte casilla con un extremo, un rombo más grande rodea el punto o el círculo sin taparlo. El contorno discontinuo indica un punto medio usado.
 
-**Controles:** Selecciona un extremo y luego otro del tipo opuesto. La conexión puede tener cualquier inclinación. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+**Controles:** Selecciona un extremo y luego otro del tipo opuesto. La conexión puede tener cualquier inclinación. Vuelve a tocar la primera elección para cancelar. Toca cualquiera de los extremos unidos para eliminar la conexión. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 **Primer enfoque:** El rombo debe estar en el centro exacto del segmento, no solo sobre él. La conexión puede ser diagonal.
 

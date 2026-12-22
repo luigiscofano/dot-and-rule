@@ -216,6 +216,18 @@ export function setDotMark(id,level,s,i,mark){
   return null;
 }
 
+// Remover uma ligação por qualquer ponta preserva as outras ligações e é
+// sempre uma jogada de relaxamento, inclusive no modo assistido.
+function removePair(s,i){
+  const pair=Object.entries(s.board.shapes).find(([a,b])=>+a===i||b===i);
+  if(!pair)return false;
+  const shapes={...s.board.shapes};
+  delete shapes[pair[0]];
+  commit(s,{shapes});
+  s.selected=null;
+  return true;
+}
+
 export function chooseCell(id, level, s, i, {free=false, priorCycle}={}) {
   if(ringIds.includes(id)){
     if(!Number.isInteger(i)||i<0||i>=level.w) return null;
@@ -225,7 +237,7 @@ export function chooseCell(id, level, s, i, {free=false, priorCycle}={}) {
       commit(s,{dots:active?s.board.dots.filter(x=>x!==i):[...s.board.dots,i]});
       return null;
     }
-    if(Object.entries(s.board.shapes).some(([x,y])=>+x===i||y===i)) return null;
+    if(removePair(s,i)) return null;
     if(s.selected===i) {s.selected=null;return null;}
     if(s.selected===null) {s.selected=i;return null;}
     const {next,error}=dialPair(level,s.board.shapes,s.selected,i,{free});
@@ -240,7 +252,7 @@ export function chooseCell(id, level, s, i, {free=false, priorCycle}={}) {
       return null;
     }
     if(id==='22'&&!level.solid.includes(i)&&!level.hollow.includes(i)) return null;
-    if(Object.entries(s.board.shapes).some(([a,b])=>+a===i||b===i)) return null;
+    if(removePair(s,i)) return null;
     if(s.selected===i) {s.selected=null;return null;}
     if(s.selected===null) {s.selected=i;return null;}
     const {error,next}=chooseCoverPair(id,level,s.selected,i,s.board.shapes,{free});
@@ -314,9 +326,9 @@ export function chooseCell(id, level, s, i, {free=false, priorCycle}={}) {
   }
   if(id==='24'){
     if(!level.solid.includes(i)&&!level.hollow.includes(i)) return null;
+    if(removePair(s,i)) return null;
     const pairs=Object.entries(s.board.shapes).map(([a,b])=>[+a,b]);
-    const occupied=pairs.some(p=>p.includes(i));
-    if(occupied||s.selected===i){s.selected=null;return null;}
+    if(s.selected===i){s.selected=null;return null;}
     if(s.selected===null){s.selected=i;return null;}
     if(level.solid.includes(i)===level.solid.includes(s.selected)){s.selected=i;return null;}
     const [a,b]=level.solid.includes(i)?[i,s.selected]:[s.selected,i];
