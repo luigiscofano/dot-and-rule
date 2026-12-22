@@ -18,10 +18,17 @@ const labels={
   'paper-error':['Could not prepare the booklet.','Não foi possível preparar o caderno.','No se pudo preparar el cuaderno.','Impossible de préparer le carnet.'],
   'paper-name':['Booklet name','Nome do caderno','Nombre del cuaderno','Nom du carnet'],
   'paper-books':['My booklets','Meus cadernos','Mis cuadernos','Mes carnets'],
+  'paper-no-books':['No booklets yet. Create one to start.','Nenhum caderno ainda. Crie um para começar.','Todavía no hay cuadernos. Crea uno para empezar.','Aucun carnet pour le moment. Créez-en un pour commencer.'],
+  'paper-cancel':['Cancel','Cancelar','Cancelar','Annuler'],
+  'paper-delete':['Delete booklet','Excluir caderno','Eliminar cuaderno','Supprimer le carnet'],
+  'paper-delete-detail':['This will delete this booklet and its saved levels. Your game progress will not change.','Isso exclui este caderno e as fases nele guardadas. Seu progresso nos jogos não será alterado.','Esto eliminará el cuaderno y sus niveles guardados. Tu progreso no cambiará.','Ce carnet et ses niveaux enregistrés seront supprimés. Votre progression restera intacte.'],
+  'paper-content':['Booklet contents','Conteúdo do caderno','Contenido del cuaderno','Contenu du carnet'],
+  'paper-print-options':['Print settings','Opções de impressão','Opciones de impresión','Options d’impression'],
+  'paper-level-count':['Levels','Fases','Niveles','Niveaux'],
   'paper-new':['New booklet','Novo caderno','Nuevo cuaderno','Nouveau carnet'],
   'paper-layout':['Puzzles per page','Jogos por página','Juegos por página','Grilles par page'],
   'paper-filter':['Include in preview and PDF','Incluir na prévia e no PDF','Incluir en la vista previa y el PDF','Inclure dans l’aperçu et le PDF'],
-  'paper-all':['All games in this booklet','Todos os jogos deste caderno','Todos los juegos de este cuaderno','Tous les jeux de ce carnet'],
+  'paper-all':['All games','Todos os jogos','Todos los juegos','Tous les jeux'],
   'paper-game':['Game','Jogo','Juego','Jeu'],
   'paper-add':['Add level','Adicionar fase','Añadir nivel','Ajouter un niveau'],
   'paper-remove':['Remove level','Remover fase','Quitar nivel','Retirer le niveau'],
@@ -70,8 +77,17 @@ export function progressPage({t,action,games,levelsFor,completed,tier}){
 }
 
 export function paperPage({t,action,gameFor,levelsFor,books,book,addGame}){
-  const count=includedPhases(book).length;
   const name=entry=>entry.name||t('paper-booklet')+' '+entry.id;
+  const trash='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12M8 6V3.5h4V6m-6 0 .8 11h6.4L14 6M9 9v5m2-5v5"/></svg>';
+  const library=`<section class="paper-library paper-panel" aria-labelledby="paper-library-title">
+    <header><h2 id="paper-library-title">${t('paper-books')}</h2>${action('paper-new','+ '+t('paper-new'))}</header>
+    ${books.length?`<ul class="paper-library-list">${books.map(entry=>`<li class="paper-library-row" data-book-id="${entry.id}">
+      ${action('paper-open-'+entry.id,`<span class="paper-library-name">${escapeText(name(entry))}</span><small>${t('paper-level-count')}: ${entry.keys.length}</small>`,{className:'paper-library-open',attrs:`aria-pressed="${entry.id===book?.id}"`})}
+      ${action('paper-delete-'+entry.id,trash,{label:escapeText(t('paper-delete')+' · '+name(entry)),className:'paper-library-delete',attrs:'aria-haspopup="dialog"'})}
+    </li>`).join('')}</ul>`:`<p class="paper-empty">${t('paper-no-books')}</p>`}
+  </section>`;
+  if(!book)return `<main class="hub-extra paper-hub">${heading(t('hub-paper'),t('paper-intro'))}${library}<p id="paper-status" role="status"></p></main>`;
+  const count=includedPhases(book).length;
   const gameOptions=paperIds.map(id=>`<option value="${id}" ${id===addGame?'selected':''}>${gameFor(id).title}</option>`).join('');
   const levelOptions=levelsFor(addGame).map(({number,difficulty},i)=>`<option value="${number}">${t('level')} ${i+1}${difficulty?' · '+t(difficulty):''}</option>`).join('');
   const rows=book.keys.map(key=>{
@@ -81,18 +97,24 @@ export function paperPage({t,action,gameFor,levelsFor,books,book,addGame}){
     const game=gameFor(id),excluded=book.filter&&book.filter!==id;
     return `<li class="extra-paper-row">${emblem(game)}<strong>${game.title}<small>${t('level')} ${phase}${excluded?' · '+t('paper-excluded'):''}</small></strong>${action('paper-remove-'+key,'×',{label:t('paper-remove')+' · '+game.title+' '+phase})}</li>`;
   }).join('');
-  return `<main class="hub-extra">${heading(t('hub-paper'),t('paper-intro'))}
-    <div class="paper-booklet-selector"><label>${t('paper-books')}<select id="paper-book">${books.map(entry=>`<option value="${entry.id}" ${entry.id===book.id?'selected':''}>${escapeText(name(entry))}</option>`).join('')}</select></label>
-    ${action('paper-new',t('paper-new'))}</div>
-    <section class="extra-summary paper-booklet-settings"><label>${t('paper-name')}<input id="paper-name" maxlength="72" value="${escapeText(book.name)}" placeholder="${escapeText(name(book))}"></label>
-    <div class="paper-booklet-fields"><label>${t('paper-layout')}<select id="paper-layout">${[1,2,4].map(n=>`<option value="${n}" ${book.layout===n?'selected':''}>${n}</option>`).join('')}</select></label>
-    <label>${t('paper-filter')}<select id="paper-filter"><option value="">${t('paper-all')}</option>${paperIds.map(id=>`<option value="${id}" ${id===book.filter?'selected':''}>${gameFor(id).title}</option>`).join('')}</select></label></div>
-    <p>${t('paper-answers')} · A4</p></section>
-    <div class="paper-booklet-add"><div class="paper-booklet-fields">
-      <label>${t('paper-game')}<select id="paper-add-game">${gameOptions}</select></label>
-      <label>${t('level')}<select id="paper-add-level">${levelOptions}</select></label>
-    </div>${action('paper-add',t('paper-add'))}</div>
-    ${rows?`<ul class="extra-paper-list">${rows}</ul>`:`<p>${t('paper-empty')}</p>`}
-    ${action('preview-paper',t('paper-preview')+' ('+count+')',{off:count===0,className:'primary extra-preview'})}
-    <p id="paper-status" role="status"></p></main>`;
+  return `<main class="hub-extra paper-hub">${heading(t('hub-paper'),t('paper-intro'))}
+    <div class="paper-workspace">${library}<div class="paper-editor">
+      <section class="paper-panel paper-booklet-settings"><h2>${t('paper-booklet')}</h2>
+        <label>${t('paper-name')}<input id="paper-name" maxlength="72" value="${escapeText(book.name)}" placeholder="${escapeText(name(book))}"></label>
+      </section>
+      <section class="paper-panel paper-contents"><header><h2>${t('paper-content')}</h2><span class="paper-count">${book.keys.length}</span></header>
+        <div class="paper-booklet-add"><div class="paper-booklet-fields">
+          <label>${t('paper-game')}<select id="paper-add-game">${gameOptions}</select></label>
+          <label>${t('level')}<select id="paper-add-level">${levelOptions}</select></label>
+        </div>${action('paper-add','+ '+t('paper-add'))}</div>
+        <p id="paper-status" role="status"></p>
+        <ul class="extra-paper-list">${rows||`<li class="paper-empty">${t('paper-empty')}</li>`}</ul>
+      </section>
+      <section class="paper-panel paper-booklet-settings"><h2>${t('paper-print-options')}</h2>
+        <div class="paper-booklet-fields"><label>${t('paper-layout')}<select id="paper-layout">${[1,2,4].map(n=>`<option value="${n}" ${book.layout===n?'selected':''}>${n}</option>`).join('')}</select></label>
+        <label>${t('paper-filter')}<select id="paper-filter"><option value="">${t('paper-all')}</option>${paperIds.map(id=>`<option value="${id}" ${id===book.filter?'selected':''}>${gameFor(id).title}</option>`).join('')}</select></label></div>
+        <p class="paper-print-note">A4 · ${t('paper-answers')}</p>
+        ${action('preview-paper',t('paper-preview')+' ('+count+')',{off:count===0,className:'primary extra-preview'})}
+      </section>
+    </div></div></main>`;
 }

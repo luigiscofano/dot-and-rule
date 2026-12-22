@@ -48,10 +48,10 @@ try{
     await page.locator('[data-action="paper-add"]').click();
     await page.locator('#paper-layout').selectOption('4');
     await page.locator('#paper-filter').selectOption('25');
-    const books=page.locator('#paper-book');
-    await books.selectOption('1');
+    const openBook=id=>page.locator(`[data-action=paper-open-${id}]`).click();
+    await openBook(1);
     assert.equal(await page.locator('.extra-paper-row').count(),3);
-    await books.selectOption('2');
+    await openBook(2);
     await page.reload();
     assert.equal(await page.locator('#paper-name').inputValue(),'Training <puzzles>');
     assert.equal(await page.locator('#paper-layout').inputValue(),'4');
@@ -117,6 +117,36 @@ try{
       await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
       await preview.locator('form button').click();
     }
+    // Cancelar mantém os cadernos; excluir um caderno não mexe nos demais.
+    const deleteDialog=page.locator('.paper-delete-dialog');
+    const deleteButton=id=>page.locator(`[data-action=paper-delete-${id}]`);
+    const initial=await page.locator('.paper-library-row').count();
+    await deleteButton(1).click();
+    await deleteDialog.locator('[value=cancel]').click();
+    await deleteDialog.waitFor({state:'detached'});
+    assert.equal(await page.locator('.paper-library-row').count(),initial);
+    await deleteButton(1).click();
+    await deleteDialog.locator('[value=delete]').click();
+    await deleteDialog.waitFor({state:'detached'});
+    assert.equal(await page.locator('.paper-library-row').count(),initial-1);
+    assert.equal(await deleteButton(1).count(),0);
+    await openBook(2);
+    assert.equal(await page.locator('#paper-name').inputValue(),'Training <puzzles>');
+    await deleteButton(2).click();
+    await deleteDialog.locator('[value=delete]').click();
+    await deleteDialog.waitFor({state:'detached'});
+    if(initial===3){
+      assert.equal(await page.locator('[data-action=paper-open-3]').getAttribute('aria-pressed'),'true');
+      await deleteButton(3).click();
+      await deleteDialog.locator('[value=delete]').click();
+      await deleteDialog.waitFor({state:'detached'});
+    }
+    await page.reload();
+    assert.equal(await page.locator('.paper-library-row').count(),0);
+    assert.equal(await page.locator('#paper-name').count(),0);
+    await page.locator('[data-action="paper-new"]').click();
+    assert.equal(await page.locator('.paper-library-row').count(),1);
+    assert.equal(await page.locator('.extra-paper-row').count(),0);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.close();
   }
