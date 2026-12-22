@@ -686,7 +686,7 @@ root.addEventListener('change',e=>{
   if(menu&&hub==='progress'&&e.target.id==='progress-tier'){
     progressTier=e.target.value;render();root.querySelector('#progress-tier')?.focus({preventScroll:true});return;
   }
-  if(menu&&hub==='paper'){
+  if(menu&&hub==='paper'&&e.target.id.startsWith('paper-')){
     const {id,value}=e.target;
     const book=activeBook(booklets);
     if(id==='paper-add-game'&&paperIds.includes(value)){
