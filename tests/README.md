@@ -127,3 +127,6 @@ A suíte de navegador cobre as três páginas do hub, a persistência de idioma/
 - `node --test tests/daily-*.test.mjs`: valida a virada em Brasília, a continuidade do calendário, as cinco dificuldades, o reconhecimento de tabuleiros repetidos e a preservação das partidas antigas.
 
 - `node --test tests/campaign-expansion.test.mjs`: prova a composição das 19 campanhas e a estabilidade de chaves, rascunhos e vizinhança na ordem de exibição.
+
+- `node --test tests/collections.test.mjs` verifica a curadoria, os quatro idiomas e a remoção automática de jogos arquivados.
+- `node tests/collections-browser.mjs` verifica Coleções por clique, URL e histórico em desktop e celular, incluindo a barra de cinco páginas em 320 px nos quatro idiomas.

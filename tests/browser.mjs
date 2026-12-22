@@ -168,6 +168,8 @@ async function checkHubSwipeSurface(){
       await swipe(from,y,to,y);
     };
     await swipe(290,230,105,230);
+    await page.waitForURL('**/#collections',{timeout:3000});
+    await swipeFromHeading(290,105);
     await page.waitForURL('**/#progress',{timeout:3000});
     await swipeFromHeading(290,105);
     await page.waitForURL('**/#paper',{timeout:3000});
@@ -181,6 +183,8 @@ async function checkHubSwipeSurface(){
     await page.waitForURL('**/#paper',{timeout:3000});
     await swipeFromHeading(105,290);
     await page.waitForURL('**/#progress',{timeout:3000});
+    await swipeFromHeading(105,290);
+    await page.waitForURL('**/#collections',{timeout:3000});
     await swipeFromHeading(105,290);
     await page.waitForURL(url=>url.hash==='',{timeout:3000});
     await swipe(195,620,200,320);
@@ -243,7 +247,7 @@ async function checkHubAndVictoryMotion(){
       else assert.ok(parseFloat(drag)<0);
       assert.equal(new URL(page.url()).hash,'');
       // Depois de soltar, só a nova página se move: nenhuma camada antiga ou transparência.
-      for(const [dx,target,sign] of [[-95,'.extra-progress-grid',1],[95,'.home-menu',-1]]){
+      for(const [dx,target,sign] of [[-95,'.collections-page',1],[95,'.home-menu',-1]]){
         await page.evaluate(()=>{window.hubMotions.length=0;});
         await move(dx,4,false);
         await page.locator(target).waitFor();
@@ -306,7 +310,7 @@ async function checkDailyPage(){
         el.dispatchEvent(start);
         el.dispatchEvent(end);
       },delta);
-      assert.equal(await navigation.locator('button').count(),4);
+      assert.equal(await navigation.locator('button').count(),5);
       assert.equal(await navigation.locator('[aria-current="page"]').getAttribute('data-action'),'view-menu');
       if(touch){
         assert.equal(await navigation.evaluate(el=>getComputedStyle(el).position),'fixed');
@@ -314,6 +318,8 @@ async function checkDailyPage(){
         await swipe('.home-menu',[-11,135]);
         assert.equal(new URL(page.url()).hash,'');
         await swipe('.home-menu',[-95,4]);
+        await page.locator('.collections-page').waitFor();
+        await swipe('.collections-page',[-95,4]);
         await page.locator('.extra-progress-grid').waitFor();
         await swipe('.hub-extra',[-95,4]);
         await page.locator('.extra-paper-list').waitFor();
@@ -334,6 +340,15 @@ async function checkDailyPage(){
       const heading=page.locator('#settings-page h1');
       assert.equal(await heading.evaluate(el=>el===document.activeElement),true);
       assert.equal(await heading.evaluate(el=>getComputedStyle(el).outlineStyle),'none');
+      const checkHubTitleSpacing=async()=>{
+        const [mast,title,intro]=await Promise.all([
+          page.locator('.menu-mast').boundingBox(),
+          page.locator('.hub-extra > h1').boundingBox(),
+          page.locator('.hub-extra > .extra-intro').boundingBox(),
+        ]);
+        assert.ok(title.y-(mast.y+mast.height)>=17,'O título não fica colado à marca');
+        assert.ok(intro.y-(title.y+title.height)>=9,'O subtítulo tem respiro abaixo do título');
+      };
       await navigation.locator('[data-action="view-progress"]').click();
       const progress=page.locator('.extra-progress-grid');
       await progress.waitFor();
@@ -342,19 +357,23 @@ async function checkDailyPage(){
       await page.locator('#progress-tier').selectOption('expert');
       assert.match(await tandemProgress.textContent(), /\/ 12/);
       await page.locator('#progress-tier').selectOption('all');
+      await checkHubTitleSpacing();
       await progress.locator('[data-action="catalog-levels-28"]').click();
       const phases=page.locator('.catalog-campaign-dialog');
       await phases.waitFor();
       await phases.locator('[data-campaign-close]').click();
       await navigation.locator('[data-action="view-paper"]').click();
-      const paperSlantwise=page.locator('[data-paper-game="25"]');
-      assert.equal(await paperSlantwise.locator('option').count(),51);
-      await paperSlantwise.selectOption({index:50});
-      await page.locator('[data-paper-game="27"]').selectOption('');
+      await page.locator('.extra-paper-list').waitFor();
+      await checkHubTitleSpacing();
+      await page.locator('[data-action="paper-remove-27:7"]').click();
+      const paperSlantwise=page.locator('#paper-add-level');
+      assert.equal(await paperSlantwise.locator('option').count(),50);
+      await paperSlantwise.selectOption({index:49});
+      await page.locator('[data-action="paper-add"]').click();
       await page.locator('[data-action="preview-paper"]').click();
       const paper=page.locator('.paper-preview-dialog');
-      assert.equal(await paper.locator('article').count(),2);
-      assert.match(await paper.locator('article').first().textContent(), /Slantwise.*50/);
+      assert.equal(await paper.locator('article').count(),3);
+      assert.match(await paper.locator('article').last().textContent(), /Slantwise.*50/);
       await paper.locator('form button').click();
       await navigation.locator('[data-action="view-menu"]').click();
       await page.locator('.home-menu').waitFor();
@@ -366,6 +385,11 @@ async function checkDailyPage(){
         });
         assert.deepEqual(focus,['solid',ink.light]);
       }
+      const subtitle=page.locator('.catalog-mast-subtitle');
+      assert.equal(await subtitle.textContent(),'Pencil Puzzles');
+      const [subtitleBox,brandBox]=await Promise.all([subtitle.boundingBox(),page.locator('.menu-mast .brand').boundingBox()]);
+      assert.ok(subtitleBox.y>=brandBox.y+brandBox.height);
+      assert.ok(subtitleBox.height<brandBox.height);
       assert.equal(await page.locator('.catalog-guide-card').count(),games.length);
       assert.equal(await page.locator('.catalog-daily-mark').count(),2);
       assert.match(await page.locator('[data-action="daily-calendar-28"]').getAttribute('aria-label'),/3 days in a row/);

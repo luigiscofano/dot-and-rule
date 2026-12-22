@@ -1,6 +1,6 @@
 **[Jugar en el móvil](https://luigiscofano.github.io/dot-and-rule/)** · **[Jugar en el ordenador](https://luigiscofano.github.io/dot-and-rule/)**
 
-**Progreso** muestra los niveles de campaña resueltos por juego, distinguiendo los resultados con ayuda, sin ayuda y antiguos. **En papel** reúne niveles de Slantwise, Tandem y Sight Line en un cuaderno A4 con soluciones al final.
+**Progreso** muestra los niveles de campaña resueltos por juego, distinguiendo los resultados con ayuda, sin ayuda y antiguos. **En papel** permite guardar varios cuadernos con nombre en este dispositivo, añadir niveles de Slantwise, Tandem y Sight Line e imprimir uno, dos o cuatro juegos por página A4, con soluciones al final. Puedes filtrar la vista previa y el PDF a un solo juego sin cambiar el cuaderno guardado. **Colecciones** agrupa juegos en Por dónde empezar, Piensa en rutas y Detecta el patrón. Abre una colección para jugar con las mismas reglas y el mismo progreso.
 
 Si aún aparece el menú antiguo, [abre la edición actual](https://luigiscofano.github.io/dot-and-rule/jogar/) en el mismo navegador. No borres los datos del sitio: allí se guarda tu progreso.
 

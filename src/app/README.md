@@ -101,6 +101,12 @@ por gestos, sem animação.
 
 ### Páginas Progresso e No Papel
 
-`hub-extras.mjs` lê conclusões da campanha, sem contar desafios diários ou fases aleatórias; registros antigos não são tratados como vitórias sem ajuda. O caderno entrega uma folha por fase, com todos os gabaritos ao final via `print-phase.mjs`.
+`hub-extras.mjs` lê conclusões da campanha, sem contar desafios diários ou fases aleatórias; registros antigos não são tratados como vitórias sem ajuda. A página No Papel salva cadernos por dispositivo em `paper-booklets.mjs`. A prévia e a impressão usam o mesmo agrupamento (1, 2 ou 4 tabuleiros por página A4), com filtro por jogo sem alterar o conteúdo salvo e gabaritos em folhas separadas via `print-phase.mjs`.
 
 A [campanha ampliada](../../docs/engenharia/campanha-50.md) separa a posição de exibição, usada pelos botões e pelo avanço, da chave que guarda o tabuleiro e o progresso no navegador. A ordem está em `campaign-expansion.mjs`; `campaign-order.mjs` resolve as duas representações sem migrar conteúdos antigos.
+
+### Coleções
+
+A rota `#collections` tem três listas temáticas montadas em `collections.mjs` com os jogos ativos, nos quatro idiomas. Abrir a lista não muda a fase; selecionar um jogo reutiliza a entrada do catálogo e o progresso existente. As regras, o calendário e os tabuleiros permanecem os mesmos.
+Os títulos de Progresso e No Papel têm respiro próprio abaixo da marca, sem alterar o topo compacto do catálogo.
+O subtítulo tipográfico `Pencil Puzzles` aparece apenas no catálogo, separado da marca e da abertura animada.
