@@ -88,7 +88,7 @@ export const backbeatPressure=x=>4*x.unresolved+2*x.nodes+x.open;
 
 export function generateBackbeat(seed,difficulty,options={}){
   const band=options.expert?3:difficultyIndex(difficulty),random=seeded(seed);
-  const w=[5,6,8,11][band],h=[3,4,5,7][band],target=[8,16,32,65][band];
+  const w=options.width??[5,6,8,11][band],h=options.height??[3,4,5,7][band],target=options.targetOpen??[8,16,32,65][band];
   const patterns=beatPatterns(w),count=w*h;
   for(let attempt=0;attempt<28;attempt++){
     const answer=range(h).flatMap(()=>patterns[random(patterns.length)]);
@@ -103,7 +103,7 @@ export function generateBackbeat(seed,difficulty,options={}){
       else if(++open===target)break;
     }
     const proof=solveBackbeat(level);
-    if(open<target-2||(band===3&&proof.unresolved<3))continue;
+    if(open<(options.minimumOpen??target-2)||(band===3&&proof.unresolved<3))continue;
     return {level,evidence:backbeatMetrics(level,proof)};
   }
   throw new Error('Não foi possível provar uma fase Backbeat única na faixa solicitada.');

@@ -34,7 +34,7 @@ For each candidate chord, count the free endpoints in the two arcs it separates;
 ### Practice board
 Before and after · 347863
 
-### Ten campaign positions
+### Ten original boards (stable IDs)
 
 | # | Size | pairs matching a total | |
 |---|---|---:|---|
@@ -97,7 +97,7 @@ Para cada segmento candidato, conte as pontas livres nos dois arcos: ambos preci
 ### Tabuleiro de prática
 Antes e depois · 347863
 
-### Dez posições da campanha
+### Dez tabuleiros originais (IDs estáveis)
 
 | # | Tamanho | pares que atingem um total | |
 |---|---|---:|---|
@@ -160,7 +160,7 @@ En cada segmento candidato, cuenta los extremos libres de ambos arcos: los dos d
 ### Tablero de práctica
 Antes y después · 347863
 
-### Diez posiciones de la campaña
+### Diez tableros originales (ID estables)
 
 | # | Tamaño | parejas que alcanzan un total | |
 |---|---|---:|---|
@@ -223,7 +223,7 @@ Pour chaque segment candidat, comptez les extrémités libres sur les deux arcs 
 ### Plateau d’entraînement
 Avant et après · 347863
 
-### Dix positions de campagne
+### Dix plateaux d’origine (identifiants stables)
 
 | # | Taille | paires atteignant un total | |
 |---|---|---:|---|

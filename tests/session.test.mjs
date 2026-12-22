@@ -6,7 +6,7 @@ import { solveInflow } from '../src/logic/inflow.mjs';
 import { solveTandem } from '../src/logic/tandem.mjs';
 import { solveSplitVote } from '../src/logic/split-vote.mjs';
 import {
-  getLevel, newSession, chooseCell, chooseShape, undo, redo, hint, won,
+  getLevel, newSession, chooseCell, chooseShape, undo, redo, hint, won, campaignRevision,
   readSave, writeSave,
 } from '../src/app/session.mjs';
 
@@ -111,4 +111,17 @@ test('retirar jogos do catálogo não renumera fases nem descarta progresso dos 
   assert.equal(saved.theme,'dark');
   assert.equal(saved.lang,'pt-BR');
   assert.equal(saved.assisted,true);
+});
+
+
+test('sessões e conclusões podem usar o ID estável 100 sem aceitar chaves inválidas',()=>{
+  const keys=['25:50','25:51','25:100','25:101','25:010','02:100'];
+  const sessions=Object.fromEntries(keys.map(key=>[key,{...newSession(getLevel('25:1')),campaignRevision:campaignRevision(key)}]));
+  const completed=Object.fromEntries(keys.map(key=>[key,'unassisted']));
+  const storage={getItem:()=>JSON.stringify({version:1,active:'25:100',sessions,completed,lastCampaign:{'25':100}})};
+  const save=readSave(storage);
+  assert.equal(save.active,'25:100');
+  assert.equal(save.lastCampaign['25'],100);
+  assert.deepEqual(Object.keys(save.sessions),keys.slice(0,3));
+  assert.deepEqual(Object.keys(save.completed),keys.slice(0,3));
 });

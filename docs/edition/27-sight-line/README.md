@@ -34,7 +34,7 @@ When a ray is already satisfied, its other squares cannot hold a dot. Remove the
 ### Practice board
 Before and after · 347870
 
-### Ten campaign positions
+### Ten original boards (stable IDs)
 
 | # | Size | directions | |
 |---|---|---:|---|
@@ -97,7 +97,7 @@ Quando um raio já estiver satisfeito, suas outras casas não podem conter ponto
 ### Tabuleiro de prática
 Antes e depois · 347870
 
-### Dez posições da campanha
+### Dez tabuleiros originais (IDs estáveis)
 
 | # | Tamanho | direções | |
 |---|---|---:|---|
@@ -160,7 +160,7 @@ Cuando un rayo ya cumpla su pista, sus otras casillas no pueden tener un punto. 
 ### Tablero de práctica
 Antes y después · 347870
 
-### Diez posiciones de la campaña
+### Diez tableros originales (ID estables)
 
 | # | Tamaño | direcciones | |
 |---|---|---:|---|
@@ -223,7 +223,7 @@ Lorsqu’un rayon satisfait déjà son indice, ses autres cases ne peuvent pas c
 ### Plateau d’entraînement
 Avant et après · 347870
 
-### Dix positions de campagne
+### Dix plateaux d’origine (identifiants stables)
 
 | # | Taille | directions | |
 |---|---|---:|---|

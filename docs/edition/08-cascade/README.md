@@ -34,7 +34,7 @@ When a lower symbol is fixed, list the pairs that produce it. Intersect this set
 ### Practice board
 Before and after · 347851
 
-### Ten campaign positions
+### Ten original boards (stable IDs)
 
 | # | Size | empty cells | |
 |---|---|---:|---|
@@ -97,7 +97,7 @@ Quando um símbolo de baixo está fixo, liste os pares que o produzem. Cruze ess
 ### Tabuleiro de prática
 Antes e depois · 347851
 
-### Dez posições da campanha
+### Dez tabuleiros originais (IDs estáveis)
 
 | # | Tamanho | casas vazias | |
 |---|---|---:|---|
@@ -160,7 +160,7 @@ Cuando un símbolo inferior está fijado, enumera los pares que lo producen. Cru
 ### Tablero de práctica
 Antes y después · 347851
 
-### Diez posiciones de la campaña
+### Diez tableros originales (ID estables)
 
 | # | Tamaño | casillas vacías | |
 |---|---|---:|---|
@@ -223,7 +223,7 @@ Lorsqu’un symbole inférieur est fixé, listez les paires qui le produisent. C
 ### Plateau d’entraînement
 Avant et après · 347851
 
-### Dix positions de campagne
+### Dix plateaux d’origine (identifiants stables)
 
 | # | Taille | cases vides | |
 |---|---|---:|---|

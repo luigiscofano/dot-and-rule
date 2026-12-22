@@ -34,7 +34,7 @@ A circle reached by one track alone fixes whether that track is active. Where se
 ### Practice board
 Before and after · 347869
 
-### Ten campaign positions
+### Ten original boards (stable IDs)
 
 | # | Size | intersections | |
 |---|---|---:|---|
@@ -97,7 +97,7 @@ Um círculo alcançado por uma única faixa determina se essa faixa deve ser ati
 ### Tabuleiro de prática
 Antes e depois · 347869
 
-### Dez posições da campanha
+### Dez tabuleiros originais (IDs estáveis)
 
 | # | Tamanho | cruzamentos | |
 |---|---|---:|---|
@@ -160,7 +160,7 @@ Un círculo alcanzado por un solo recorrido determina si ese recorrido debe acti
 ### Tablero de práctica
 Antes y después · 347869
 
-### Diez posiciones de la campaña
+### Diez tableros originales (ID estables)
 
 | # | Tamaño | cruces | |
 |---|---|---:|---|
@@ -223,7 +223,7 @@ Un cercle atteint par une seule piste fixe l’état de cette piste. Aux croisem
 ### Plateau d’entraînement
 Avant et après · 347869
 
-### Dix positions de campagne
+### Dix plateaux d’origine (identifiants stables)
 
 | # | Taille | intersections | |
 |---|---|---:|---|

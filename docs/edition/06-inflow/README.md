@@ -34,7 +34,7 @@ At a junction work backwards from zero. After two routes merge, their remaining 
 ### Practice board
 Before and after · 347849
 
-### Ten campaign positions
+### Ten original boards (stable IDs)
 
 | # | Size | junctions | |
 |---|---|---:|---|
@@ -97,7 +97,7 @@ Numa junção, raciocine de trás para a frente, a partir do zero. Depois que du
 ### Tabuleiro de prática
 Antes e depois · 347849
 
-### Dez posições da campanha
+### Dez tabuleiros originais (IDs estáveis)
 
 | # | Tamanho | junções | |
 |---|---|---:|---|
@@ -160,7 +160,7 @@ En un cruce, razona hacia atrás desde el cero. Cuando dos rutas se unen, la dis
 ### Tablero de práctica
 Antes y después · 347849
 
-### Diez posiciones de la campaña
+### Diez tableros originales (ID estables)
 
 | # | Tamaño | cruces | |
 |---|---|---:|---|
@@ -223,7 +223,7 @@ Davantage de jonctions couplent des longueurs de trajet apparemment indépendant
 ### Plateau d’entraînement
 Avant et après · 347849
 
-### Dix positions de campagne
+### Dix plateaux d’origine (identifiants stables)
 
 | # | Taille | jonctions | |
 |---|---|---:|---|

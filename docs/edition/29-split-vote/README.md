@@ -34,7 +34,7 @@ Express every clue as a count of filled circles out of four: a circle means thre
 ### Practice board
 Before and after · 347872
 
-### Ten campaign positions
+### Ten original boards (stable IDs)
 
 | # | Size | empty cells | |
 |---|---|---:|---|
@@ -97,7 +97,7 @@ Converta cada pista em uma contagem de círculos cheios entre quatro casas: cír
 ### Tabuleiro de prática
 Antes e depois · 347872
 
-### Dez posições da campanha
+### Dez tabuleiros originais (IDs estáveis)
 
 | # | Tamanho | casas vazias | |
 |---|---|---:|---|
@@ -160,7 +160,7 @@ Convierte cada pista en una cuenta de círculos llenos entre cuatro casillas: c�
 ### Tablero de práctica
 Antes y después · 347872
 
-### Diez posiciones de la campaña
+### Diez tableros originales (ID estables)
 
 | # | Tamaño | casillas vacías | |
 |---|---|---:|---|
@@ -223,7 +223,7 @@ Exprimez chaque indice en nombre de cercles pleins parmi quatre cases : cercle s
 ### Plateau d’entraînement
 Avant et après · 347872
 
-### Dix positions de campagne
+### Dix plateaux d’origine (identifiants stables)
 
 | # | Taille | cases vides | |
 |---|---|---:|---|

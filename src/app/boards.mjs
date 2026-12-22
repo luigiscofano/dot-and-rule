@@ -372,7 +372,7 @@ function circularBoard(id,l,s,t,done){
     const completed=l.c.slice(0,i+1).filter(k=>k===n).length<=matched.filter(k=>k===n).length;
     return `<span role="listitem" aria-label="${n}${completed?', '+t('paired'):''}" class="${completed?'matching':''}">${n}</span>`;
   }).join('')}</div>`;
-  return `<div class="game-ring">${lineLayer(100,100,lines)}${display}${pegs}</div>`+targets;
+  return `<div class="game-ring" style="--ring-limit:${240/l.w}cqi">${lineLayer(100,100,lines)}${display}${pegs}</div>`+targets;
 }
 
 function backbeatBoard({w,h,givens,quotas},s,t,done){

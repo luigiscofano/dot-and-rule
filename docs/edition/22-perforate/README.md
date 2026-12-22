@@ -34,7 +34,7 @@ Check the board corners and narrow uncovered strips before filling the middle. L
 ### Practice board
 Before and after · 347865
 
-### Ten campaign positions
+### Ten original boards (stable IDs)
 
 | # | Size | rectangles | |
 |---|---|---:|---|
@@ -97,7 +97,7 @@ Confira os cantos do tabuleiro e as faixas descobertas estreitas antes de preenc
 ### Tabuleiro de prática
 Antes e depois · 347865
 
-### Dez posições da campanha
+### Dez tabuleiros originais (IDs estáveis)
 
 | # | Tamanho | retângulos | |
 |---|---|---:|---|
@@ -160,7 +160,7 @@ Revisa las esquinas del tablero y las franjas estrechas sin cubrir antes de rell
 ### Tablero de práctica
 Antes y después · 347865
 
-### Diez posiciones de la campaña
+### Diez tableros originales (ID estables)
 
 | # | Tamaño | rectángulos | |
 |---|---|---:|---|
@@ -223,7 +223,7 @@ Examinez les coins du plateau et les bandes étroites encore libres avant le cen
 ### Plateau d’entraînement
 Avant et après · 347865
 
-### Dix positions de campagne
+### Dix plateaux d’origine (identifiants stables)
 
 | # | Taille | rectangles | |
 |---|---|---:|---|

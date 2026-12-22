@@ -78,7 +78,7 @@ export function progressPage({t,action,games,levelsFor,completed,tier}){
       className:'extra-progress-card',attrs:'aria-haspopup="dialog"',
     });
   }).join('');
-  const filter=hasTiers?`<label class="extra-filter"><span>${t('difficulty')}</span><select id="progress-tier">${['all','easy','medium','hard','expert'].map(key=>`<option value="${key}" ${key===tier?'selected':''}>${t(key==='all'?'progress-all':key)}</option>`).join('')}</select></label>`:'';
+  const filter=hasTiers?`<label class="extra-filter"><span>${t('difficulty')}</span><select id="progress-tier">${['all','easy','medium','hard','expert','extreme'].map(key=>`<option value="${key}" ${key===tier?'selected':''}>${t(key==='all'?'progress-all':key)}</option>`).join('')}</select></label>`:'';
   return `<main class="hub-extra">${heading(t('hub-progress'),t('progress-intro'))}
     <section class="extra-summary"><strong><b>${totals.solved}</b> ${t('progress-solved')}</strong><div class="extra-counts">${countLine(t,totals)}</div></section>
     <div class="progress-tools">${filter}${action('progress-reorder','<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5-5 5 5M5 12l5 5 5-5"/></svg>',{className:'progress-reorder-trigger',label:t('progress-reorder'),attrs:'aria-haspopup="dialog"'})}</div><div class="extra-progress-grid">${rows}</div></main>`;

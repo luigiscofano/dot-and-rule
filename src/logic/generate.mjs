@@ -109,6 +109,23 @@ function regionMap(w, pairs, random) {
   return z;
 }
 
+// Semente de alta densidade: pares em faixas alternadas, sem contato
+// ortogonal entre pares. Sorteio de orientação e expansão de regiões
+// mantêm mapas distintos; o mesmo solucionador prova a remoção de pistas.
+function denseTandemPairs(w, random) {
+  const offset=random(4), orientation=random(8);
+  const transform=i=>{
+    let r=Math.floor(i/w),c=i%w;
+    if(orientation&1)[r,c]=[c,r];
+    if(orientation&2)r=w-1-r;
+    if(orientation&4)c=w-1-c;
+    return r*w+c;
+  };
+  const pairs=range(w).flatMap(r=>range(w-1).filter(c=>(c+2*r)%4===offset)
+    .map(c=>[transform(r*w+c),transform(r*w+c+1)]));
+  return shuffle(pairs,random);
+}
+
 export function generateTandem(seed, difficulty, options={}) {
   const rank = difficultyIndex(difficulty), random = seeded(seed), w = options.width??[4, 5, 7][rank];
   const cells = range(w * w), count = options.regions??[3, 4, 7][rank];
@@ -116,7 +133,7 @@ export function generateTandem(seed, difficulty, options={}) {
   const allPairs = cells.flatMap(a => neighbors(a, w).filter(b => b > a).map(b => [a, b]));
   for (let attempt = 0; attempt < 240; attempt++) {
     const pairs = [];
-    for (const pair of shuffle(allPairs, random)) {
+    for (const pair of (options.dense?denseTandemPairs(w,random):shuffle(allPairs, random))) {
       if (pairs.some(prior => prior.some(a => pair.some(b => a === b || orthogonal(a, b, w))))) continue;
       pairs.push(pair);
       if (pairs.length === count) break;

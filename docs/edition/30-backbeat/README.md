@@ -8,7 +8,7 @@
 
 Backbeat preserva as regras de [Pulso, jogo legado do Intuição](https://github.com/luigiscofano/intuicao/blob/35ca41c29076eb96494786a36566fdb8e9607dd6/docs/jogos/pulso/README.md). Não reativa Pulso no Intuição.
 
-As dez fases usam os enunciados originais **1, 3, 8, 23, 34, 46, 50, 55, 56 e 73**, respectivamente. A [tabela de adaptação](campaign-source.json) registra o ID histórico, dimensões, cotas e pistas. O motor prova a unicidade sem importar o gabarito original.
+Os dez tabuleiros originais usam os enunciados originais **1, 3, 8, 23, 34, 46, 50, 55, 56 e 73**, respectivamente. A [tabela de adaptação](campaign-source.json) registra o ID histórico, dimensões, cotas e pistas. O motor prova a unicidade sem importar o gabarito original.
 
 As fases aleatórias partem de trios válidos e removem pistas enquanto mantêm a solução única. As faixas usam grades de 5×3, 6×4, 8×5 e 11×7. Muito difícil exige pressão de dependências pelo menos igual à da fase 10, segundo métrica automatizada, não teste humano.
 
@@ -44,7 +44,7 @@ Compare the capacity of two or three columns together before choosing the row’
 ### Practice board
 Before and after · 347873
 
-### Ten campaign positions
+### Ten original boards (stable IDs)
 
 | # | Size | unfilled cells | |
 |---|---|---:|---|
@@ -107,7 +107,7 @@ Compare a capacidade de duas ou três colunas juntas antes de escolher o interva
 ### Tabuleiro de prática
 Antes e depois · 347873
 
-### Dez posições da campanha
+### Dez tabuleiros originais (IDs estáveis)
 
 | # | Tamanho | casas a preencher | |
 |---|---|---:|---|
@@ -170,7 +170,7 @@ Compara la capacidad conjunta de dos o tres columnas antes de elegir un interval
 ### Tablero de práctica
 Antes y después · 347873
 
-### Diez posiciones de la campaña
+### Diez tableros originales (ID estables)
 
 | # | Tamaño | casillas por rellenar | |
 |---|---|---:|---|
@@ -233,7 +233,7 @@ Comparez la capacité de deux ou trois colonnes avant de choisir l’écart dans
 ### Plateau d’entraînement
 Avant et après · 347873
 
-### Dix positions de campagne
+### Dix plateaux d’origine (identifiants stables)
 
 | # | Taille | cases à remplir | |
 |---|---|---:|---|

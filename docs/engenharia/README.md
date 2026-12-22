@@ -8,7 +8,7 @@
 
 [A calibração do quarto patamar: Muito difícil](dificuldade-muito-dificil.md).
 
-A [matriz de aceitação atual](matriz.csv) reúne as 16 campanhas de cinquenta níveis, as 64 combinações de jogo e dificuldade no modo aleatório, tutoriais, dicas, traduções, testes e evidências editoriais. Consulte também as [faixas medidas](faixas-aleatorias.md) e a [edição documentada](../edition/README.md).
+A [matriz de aceitação atual](matriz.csv) reúne as 16 campanhas de cem níveis, as 64 combinações de jogo e dificuldade no modo aleatório, tutoriais, dicas, traduções, testes e evidências editoriais. Consulte também as [faixas medidas](faixas-aleatorias.md) e a [edição documentada](../edition/README.md).
 
 As seções a seguir são registros cronológicos de etapas anteriores. Menções a jogos ainda não portados ou verificações que ainda não existiam descrevem aquelas etapas, não a edição atual.
 
@@ -55,7 +55,7 @@ A tabela é de uma execução local de 100 sementes por combinação. “Distint
 | Split Vote | medium | 100 | 0 | 0.17 | 0.96 |
 | Split Vote | hard | 100 | 0 | 0.22 | 0.64 |
 
-[Campanha de 50 fases por jogo](campanha-50.md) · progressão, preservação de partidas e auditoria dos tabuleiros.
+[Campanha de 100 fases por jogo](campanha-50.md) · progressão, preservação de partidas e auditoria dos tabuleiros.
 
 <details>
 <summary>Integração inicial dos três jogos</summary>

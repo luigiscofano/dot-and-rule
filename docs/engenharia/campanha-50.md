@@ -1,41 +1,74 @@
-# Campanha de 50 fases por jogo
+# Campanha de 100 fases por jogo
 
-Nos 16 jogos ativos, cada campanha tem 13 fases fáceis (1–13), 13 médias
-(14–26), 12 difíceis (27–38) e 12 muito difíceis (39–50).
-São 160 tabuleiros originais e 640 novos no catálogo oficial (800 no total). As 150 fases de Blackout, Misprint e Stride permanecem preservadas no acervo legado, com chaves e revisões intactas.
+Nos 16 jogos ativos há 1.600 tabuleiros oficiais. A divisão é a mesma em cada
+jogo, com a posição crescente na lista:
+
+| Faixa | Posições | Quantidade por jogo |
+|---|---:|---:|
+| Fácil | 1–10 | 10 |
+| Médio | 11–25 | 15 |
+| Difícil | 26–50 | 25 |
+| Muito difícil | 51–75 | 25 |
+| Extremamente difícil | 76–100 | 25 |
+
+Dos 800 tabuleiros anteriores, 795 permanecem inalterados e cinco de
+Inflow foram corrigidos para eliminar soluções alternativas. Todos mantêm
+IDs estáveis e crédito de conclusão; são acrescentados 800 novos. As
+150 fases de Blackout, Misprint e Stride permanecem no acervo legado, com
+chaves e revisões intactas.
 
 ## Progressão e limites
 
-Os perfis dos motores classificam os tabuleiros, não as sementes. A
-ordem combina pontuação editorial, pressão específica à regra,
-área e características das pistas ou rotas. A auditoria exige que a
-medida suba em cada par de fases adjacentes, inclusive entre faixas. É
-uma medida reproduzível por jogo, não uma garantia de dificuldade
-percebida nem uma escala comparável entre jogos.
+Os perfis dos motores classificam os tabuleiros, não as sementes.
+A avaliação é local a cada jogo e combina carga do tabuleiro, pressão
+específica da regra e características das pistas ou rotas. Aumentar
+a complexidade pode exigir ampliar a grade, reduzir a densidade de
+pistas ou aumentar as interdependências entre decisões. Nem todos os
+sinais precisam subir juntos: duas grades de mesma área podem exigir
+raciocínios diferentes.
 
-Slantwise passa de 3 × 3 a 9 × 9; Tandem, de 4 × 4 a 9 × 9;
-Inflow, de 3 × 3 a 7 × 6. Onde a regra é de comparação visual,
-como Mirror Line, aumenta o trabalho de localizar
-e comparar marcas; não se atribui a esses jogos uma busca de três passos
-que suas regras não exigem. Nem todos os sinais precisam subir juntos:
-em fases de mesma área, as pistas podem exigir mais dedução.
+O objetivo é reduzir pistas explícitas nos patamares mais difíceis
+quando a regra e a unicidade permitem. Não são retiradas pistas
+essenciais às próprias regras. Jogos de comparação visual, como Mirror
+Line, têm aumento de carga estrutural e de observação, sem atribuir-lhes
+uma necessidade fictícia de antecipar três jogadas. Por exemplo, no
+nível 100, Split Vote usa uma grade 10 × 10 sem valores de célula
+pré-preenchidos, mas conserva 78 pistas numéricas de restrição; Tandem
+usa uma grade 11 × 11 com cinco pontos fixos na faixa extrema. Em
+Mirror Line os pontos impressos são parte essencial da regra. As medidas são
+reproduzíveis, mas não comprovam que cada fase seja percebida como mais
+difícil por todas as pessoas; não constituem escala entre jogos nem
+previsão de tempo de resolução humano.
 
 ## Compatibilidade e verificação
 
-As fases antigas mantêm os mesmos dados, chaves e revisões. A posição
-visível pode mudar para encaixá-las na ordem de dificuldade. Isso
-preserva as vitórias e o tabuleiro salvo sem copiar progresso para uma
-fase diferente. A geração aleatória e os diários históricos preservam
-as referências e as sementes anteriores. A expansão não altera o
-motor de dicas: ele continua a ler a posição do tabuleiro.
+Cada tabuleiro anterior mantém chave e revisão, e 795 mantêm os dados
+sem alteração. Os novos identificadores ocupam a série 51–100; as faixas
+são reclassificadas e algumas posições iniciais de Inflow podem mudar
+para manter a ordem medida. Isso preserva vitórias, cadernos e rascunhos
+compatíveis, sem transferir o progresso a outra fase. As setas em canais
+removidos durante a correção são limpas na retomada (também no histórico
+da partida); as demais jogadas permanecem utilizáveis.
+O motor de dicas continua a ler o estado do tabuleiro, sem importar um
+gabarito fixo da campanha.
 
-Cada novo tabuleiro tem prova automatizada de solução única. Cinco
-tabuleiros históricos de Inflow (IDs antigos 2, 4, 6, 8 e 10)
-continuam com mais de uma solução demonstrada, pois não foram
-alterados nesta expansão. As pistas dos novos mapas são comparadas às
-da campanha original, aos diários históricos visíveis e ao estoque
-diário versionado. A reposição futura verifica a campanha ampliada
-contra o acervo antes de aceitar uma nova data.
+A auditoria verifica solução única dos tabuleiros ativos, ausência de
+repetição e progressão pela medida correspondente. Os cinco tabuleiros
+históricos de Inflow (IDs internos 2, 4, 6, 8 e 10), antes ambíguos,
+receberam pistas direcionadas ou tiveram canais ambíguos removidos.
+A demonstração de unicidade encontrou uma solução e esgotou a busca
+dentro do orçamento de 14.000 nós para essas correções. As dimensões,
+a raiz e as pistas anteriores permanecem; as versões originais canônicas
+continuam preservadas para os desafios diários históricos da versão 1.
+
+Os diários históricos preservam suas referências e sementes; os mapas
+novos são comparados com a campanha anterior, os diários históricos e
+o estoque diário versionado. A reposição futura verifica a campanha ampliada.
+
+A edição dos manuais ilustrados e o caderno de level design documentam
+os dez tabuleiros originais de cada jogo por ID estável. Eles não são a
+listagem de todas as fases atuais. Para compor uma revista com qualquer
+fase da campanha presente, use a página No Papel no aplicativo.
 
 ```sh
 node tools/audit-campaign-expansion.mjs

@@ -327,7 +327,7 @@ function campaignButtons(gameId,current=0){
       });
     }).join('');
     const grid=`<div class="levels" role="group" aria-label="${label}">${buttons}</div>`;
-    return difficulty?`<details class="campaign-tier" ${entries.includes(current)||(!current&&difficulty==='easy')?'open':''}><summary>${label} <span>${campaignPosition(gameId,entries[0])}–${campaignPosition(gameId,entries.at(-1))}</span></summary>${grid}</details>`:grid;
+    return difficulty?`<details class="campaign-tier" ${entries.includes(current)||(!current&&difficulty==='easy')?'open':''}><summary><span class="campaign-tier-label">${label}</span><span class="campaign-tier-range">${campaignPosition(gameId,entries[0])}–${campaignPosition(gameId,entries.at(-1))}</span></summary>${grid}</details>`:grid;
   }).join('');
 }
 function openCampaign(game,openerAction){
@@ -342,7 +342,7 @@ function openCampaign(game,openerAction){
   document.body.append(dialog);
   dialog.addEventListener('click',event=>{
     if(event.target===dialog||event.target.closest('[data-campaign-close]')){dialog.close();return;}
-    const selected=/^l([1-9]|[1-4]\d|50)$/.exec(event.target.closest('[data-action]')?.dataset.action??'');
+    const selected=/^l([1-9]\d*)$/.exec(event.target.closest('[data-action]')?.dataset.action??'');
     if(!selected)return;
     const n=Number(selected[1]);
     if(!campaignEntry(game.id,n))return;

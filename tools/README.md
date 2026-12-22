@@ -49,17 +49,19 @@ O roteiro da galeria captura o catálogo diretamente na abertura, sem abrir uma 
   as fases novas com as sementes editoriais e o acervo inicial. Passe
   `--ledger=ACERVO.json` para evitar também os mapas acrescentados ao acervo
   depois da estreia. Para iterar em um jogo, use `--game=06`.
-- `node tools/audit-campaign-expansion.mjs` confere quatro faixas, ordem
-  crescente, unicidade dos mapas e das soluções novas, campanhas que começam
+- `node tools/audit-campaign-expansion.mjs` confere cinco faixas, ordem
+  crescente, unicidade dos mapas e das soluções de todas as fases ativas, campanhas que começam
   em aberto e dicas iniciais. Para verificar outro manifesto, passe o caminho
   absoluto como primeiro argumento; para verificar o acervo completo, passe
   o JSON como segundo argumento.
-- Cada jogo tem 13 fases fáceis, 13 médias, 12 difíceis e 12 muito difíceis.
-  Os números exibidos são posições editoriais; as chaves internas 1 a 10
-  continuam apontando para os mapas de origem. As chaves 11 a 50 pertencem
-  aos 40 mapas novos.
+- Cada jogo tem 10 fases fáceis, 15 médias, 25 difíceis, 25 muito difíceis
+  e 25 extremamente difíceis. Os números exibidos são posições editoriais;
+  as chaves internas 1 a 50 continuam identificando os mapas anteriores,
+  com cinco correções localizadas em Inflow.
+  As chaves 51 a 100 identificam os novos mapas.
 - A comparação é local a cada jogo: carga do tabuleiro, pressão da própria
   mecânica e, se necessário, suas métricas de estrutura. Ela não estima
   tempo humano nem promete que uma mecânica de comparação visual passe a
-  exigir busca em profundidade. As cinco âncoras históricas de Inflow com
-  múltiplas soluções são preservadas e registradas na auditoria.
+  exigir busca em profundidade. As cinco âncoras históricas de Inflow antes ambíguas foram corrigidas;
+  suas chaves e crédito de conclusão permanecem. Os mapas originais
+  continuam disponíveis para o arquivo diário antigo.

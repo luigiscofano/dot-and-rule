@@ -80,7 +80,7 @@ try{
       await page.locator('#paper-add-level').selectOption('2');
       await page.locator('[data-action="paper-add"]').click();
       await page.locator('#paper-add-game').selectOption('08');
-      await page.locator('#paper-add-level').selectOption({index:49});
+      await page.locator('#paper-add-level').selectOption({index:99});
       await page.locator('[data-action="paper-add"]').click();
       await page.locator('#language').selectOption('fr');
       await page.locator('#paper-layout').selectOption('4');
@@ -101,7 +101,7 @@ try{
       const ids=await selector.locator('option').evaluateAll(options=>options.map(option=>option.value));
       for(const id of ids){
         await selector.selectOption(id);
-        await page.locator('#paper-add-level').selectOption({index:49});
+        await page.locator('#paper-add-level').selectOption({index:99});
         await page.locator('[data-action="paper-add"]').click();
       }
       await page.locator('#paper-layout').selectOption('4');

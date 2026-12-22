@@ -23,10 +23,10 @@ FONT_DIR = Path(os.environ.get('DAR_FONTS','/usr/share/fonts/truetype/dejavu'))
 for short, file in [('DRBody','DejaVuSans.ttf'),('DRBold','DejaVuSans-Bold.ttf'),('DRHead','DejaVuSerif-Bold.ttf'),('DRAmp','DejaVuSerif-Italic.ttf')]:
     pdfmetrics.registerFont(TTFont(short,str(FONT_DIR/file)))
 LABELS = [
- ('English', 'Rules and goal', 'Controls', 'First approach', 'Advanced approach', 'Practice board', 'Before and after', 'Ten campaign positions', 'Reference', 'Seeded board', 'Sample seed 2026', 'Easy', 'Medium', 'Hard', 'Manual PDF', 'Contents'),
- ('Português brasileiro', 'Regras e objetivo', 'Controles', 'Primeira abordagem', 'Estratégia avançada', 'Tabuleiro de prática', 'Antes e depois', 'Dez posições da campanha', 'Referência', 'Tabuleiro semeado', 'Amostra com semente 2026', 'Fácil', 'Médio', 'Difícil', 'Manual PDF', 'Sumário'),
- ('Español', 'Reglas y objetivo', 'Controles', 'Primer enfoque', 'Estrategia avanzada', 'Tablero de práctica', 'Antes y después', 'Diez posiciones de la campaña', 'Referencia', 'Tablero con semilla', 'Muestra con semilla 2026', 'Fácil', 'Medio', 'Difícil', 'Manual PDF', 'Índice'),
- ('Français', 'Règles et objectif', 'Commandes', 'Première approche', 'Stratégie avancée', 'Plateau d’entraînement', 'Avant et après', 'Dix positions de campagne', 'Référence', 'Plateau avec graine', 'Exemple avec la graine 2026', 'Facile', 'Moyen', 'Difficile', 'Manuel PDF', 'Sommaire'),
+ ('English', 'Rules and goal', 'Controls', 'First approach', 'Advanced approach', 'Practice board', 'Before and after', 'Ten original boards (stable IDs)', 'Reference', 'Seeded board', 'Sample seed 2026', 'Easy', 'Medium', 'Hard', 'Manual PDF', 'Contents'),
+ ('Português brasileiro', 'Regras e objetivo', 'Controles', 'Primeira abordagem', 'Estratégia avançada', 'Tabuleiro de prática', 'Antes e depois', 'Dez tabuleiros originais (IDs estáveis)', 'Referência', 'Tabuleiro semeado', 'Amostra com semente 2026', 'Fácil', 'Médio', 'Difícil', 'Manual PDF', 'Sumário'),
+ ('Español', 'Reglas y objetivo', 'Controles', 'Primer enfoque', 'Estrategia avanzada', 'Tablero de práctica', 'Antes y después', 'Diez tableros originales (ID estables)', 'Referencia', 'Tablero con semilla', 'Muestra con semilla 2026', 'Fácil', 'Medio', 'Difícil', 'Manual PDF', 'Índice'),
+ ('Français', 'Règles et objectif', 'Commandes', 'Première approche', 'Stratégie avancée', 'Plateau d’entraînement', 'Avant et après', 'Dix plateaux d’origine (identifiants stables)', 'Référence', 'Plateau avec graine', 'Exemple avec la graine 2026', 'Facile', 'Moyen', 'Difficile', 'Manuel PDF', 'Sommaire'),
 ]
 TECH = [
  'On a computer, click or focus a control and press Enter; on touchscreens, tap it.',
@@ -35,10 +35,10 @@ TECH = [
  'Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.',
 ]
 LIMIT = [
- 'These are snapshots of the current campaign and a fixed random sample, not a human difficulty rating.',
- 'São retratos da campanha atual e de uma amostra aleatória fixa, não uma medição da dificuldade humana.',
- 'Son retratos de la campaña actual y de una muestra aleatoria fija, no una medida de dificultad humana.',
- 'Il s’agit d’un état de la campagne et d’un échantillon fixe, non d’une mesure de la difficulté humaine.',
+ 'These are snapshots of the original boards and a fixed random sample, not a human difficulty rating.',
+ 'São retratos dos tabuleiros originais e de uma amostra aleatória fixa, não uma medição da dificuldade humana.',
+ 'Son retratos de los tableros originales y de una muestra aleatoria fija, no una medida de dificultad humana.',
+ 'Il s’agit des plateaux d’origine et d’un échantillon fixe, non d’une mesure de la difficulté humaine.',
 ]
 EXTRA = [
  ('Reasoning skill','Symbols and clues','Common mistake','Progression'),

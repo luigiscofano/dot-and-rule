@@ -34,7 +34,7 @@ When two clues share a choice, check what each stroke does at both ends. If a cl
 ### Practice board
 Before and after · 347850
 
-### Ten campaign positions
+### Ten original boards (stable IDs)
 
 | # | Size | cells touching multiple clues | |
 |---|---|---:|---|
@@ -97,7 +97,7 @@ Quando duas pistas dividem uma escolha, confira o efeito do traço nas duas pont
 ### Tabuleiro de prática
 Antes e depois · 347850
 
-### Dez posições da campanha
+### Dez tabuleiros originais (IDs estáveis)
 
 | # | Tamanho | casas ligadas a várias pistas | |
 |---|---|---:|---|
@@ -160,7 +160,7 @@ Cuando dos pistas comparten una elección, comprueba el efecto del trazo en ambo
 ### Tablero de práctica
 Antes y después · 347850
 
-### Diez posiciones de la campaña
+### Diez tableros originales (ID estables)
 
 | # | Tamaño | casillas ligadas a varias pistas | |
 |---|---|---:|---|
@@ -223,7 +223,7 @@ Lorsque deux indices partagent un choix, vérifiez l’effet du trait à ses deu
 ### Plateau d’entraînement
 Avant et après · 347850
 
-### Dix positions de campagne
+### Dix plateaux d’origine (identifiants stables)
 
 | # | Taille | cases liées à plusieurs indices | |
 |---|---|---:|---|

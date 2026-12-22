@@ -108,11 +108,15 @@ test('o título acessível continua localizado sem criar um bloco acima dos jogo
 });
 
 
-test('selos dependem das 50 fases oficiais, da melhor conclusão e não de desafios diários',()=>{
+test('selos dependem das 100 fases oficiais, da melhor conclusão e não de desafios diários',()=>{
   for(const {id} of games){
     const levels=campaignLevels(id);
     const complete=Object.fromEntries(levels.map(({number})=>[campaignKey(id,number),'unassisted']));
     const first=campaignKey(id,levels[0].number);
+    // A antiga coroa de 50 conclusões deve ceder lugar ao progresso parcial.
+    const former=Object.fromEntries(levels.filter(({number})=>number<=50).map(({number})=>[campaignKey(id,number),'unassisted']));
+    assert.equal(progressCount(former,id,levels).solved,50);
+    assert.equal(campaignSeal(progressCount(former,id,levels)),null);
     const records={...complete,[id+':daily-v3:2026-12-22']:'assisted'};
     assert.equal(campaignSeal(progressCount(records,id,levels)),'solo');
     records[first]='assisted';
@@ -131,7 +135,7 @@ test('os dois selos são decorativos e anunciam a conclusão nos quatro idiomas'
     const html=gameMenu({groups,games,numbers:catalogNumbers(groups,games),language,compact,
       t:key=>entranceCopy(key,language)??key,
       action:(id,label,options)=>`<button id="${id}" aria-label="${options.label??''}">${label}</button>`,
-      campaignProgress:id=>({solved:id==='28'||id==='25'||id==='26'?50:49,total:50,solo:id==='28'?50:49,help:id==='25'?1:0})});
+      campaignProgress:id=>({solved:id==='28'||id==='25'||id==='26'?100:99,total:100,solo:id==='28'?100:99,help:id==='25'?1:0})});
     for(const kind of ['solo','help','legacy']){
       assert.equal((html.match(new RegExp('campaign-badge--'+kind,'g'))||[]).length,1);
       assert.ok(html.includes(entranceCopy('campaign-complete-'+kind,language)));
@@ -146,7 +150,7 @@ test('o contador de todas as fases aparece em todos os cartões, inclusive com z
     const html=gameMenu({groups,games,numbers:catalogNumbers(groups,games),t:k=>k,compact,
       action:(id,label)=>`<button id="${id}">${label}</button>`,
       campaignProgress:id=>({total:campaignLevels(id).length,solved:id==='28'?2:0,solo:id==='28'?2:0,help:0})});
-    assert.equal((html.match(/class="guide-progress">0\/50<\/small>/g)||[]).length,15);
-    assert.equal((html.match(/class="guide-progress">2\/50<\/small>/g)||[]).length,1);
+    assert.equal((html.match(/class="guide-progress">0\/100<\/small>/g)||[]).length,15);
+    assert.equal((html.match(/class="guide-progress">2\/100<\/small>/g)||[]).length,1);
   }
 });
