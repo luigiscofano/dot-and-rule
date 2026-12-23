@@ -71,9 +71,8 @@ test('recalibração conserva créditos e diários, mas não carrega jogadas de 
   assert.equal(save.completed[a],'assisted');
   assert.equal(save.completed[b],'unassisted');
   assert.equal(save.active,b);
-  assert.deepEqual(save.sessions[b].board,newSession(changed.data).board);
-  assert.deepEqual(save.sessions[b].undo,[]);
-  assert.equal(save.sessions[b].campaignRevision,changed.revision);
+  assert.equal(save.sessions[b],undefined);
+  assert.equal(campaignRevision(b),changed.revision);
   writeSave(storage,save);assert.deepEqual(readSave(storage),save);
   for(let t=Date.UTC(2026,0,1);t<Date.UTC(2027,0,1);t+=86400000){
     const key='28:daily:'+new Date(t).toISOString().slice(0,10),daily=dailyFromKey(key);

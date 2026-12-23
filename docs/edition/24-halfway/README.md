@@ -28,6 +28,8 @@ A segment passing through a diamond does not count if the diamond is off centre.
 ### Progression
 Start by reflecting endpoints around isolated diamonds. Later, several pairs can share a potential midpoint; preserving unique endpoints and unused diamonds becomes decisive.
 
+The current 100-level Halfway campaign keeps the ten introductory boards and reduces visual crowding: later boards never exceed 8 × 8 or 12 pairs. Every phase has a unique solution and a chain of forced matches; completion credit and historical daily puzzles are retained. An incompatible draft of a replaced board starts fresh.
+
 ### Advanced approach
 For each diamond, imagine reflecting a filled dot across it and check whether the image is an unused hollow circle. If two links contend for a diamond or an endpoint, see whether one of them has another option. Crossing lines are allowed; shared endpoints or midpoints are not.
 
@@ -57,7 +59,7 @@ Before and after · 347867
 | Medium | 6 × 6 | 6 |  |
 | Hard | 7 × 7 | 10 |  |
 
-These are snapshots of the current campaign and a fixed random sample, not a human difficulty rating.
+These are historical original board snapshots and a fixed random sample, not the current revised campaign or a human difficulty rating.
 
 ### Strategy in action
 [Manual PDF](manual.pdf) · These moves solve a separate practice board, not a campaign level.
@@ -90,6 +92,8 @@ Passar por um losango não vale se ele estiver fora do centro do segmento. Cruza
 
 ### Progressão
 Comece refletindo pontas em torno de losangos isolados. Depois, vários pares podem disputar o mesmo ponto médio; preservar pontas e losangos ainda livres passa a decidir o jogo.
+
+A campanha atual de 100 fases de Halfway preserva os dez tabuleiros introdutórios e reduz proporcionalmente a sobrecarga visual: as fases avançadas não ultrapassam 8 × 8 nem 12 pares. Todas têm solução única e uma cadeia de ligações forçadas, sem adivinhação. O crédito de conclusão e os diários históricos são preservados; rascunhos incompatíveis de tabuleiros substituídos recomeçam.
 
 ### Estratégia avançada
 Para cada losango, imagine o reflexo de um ponto cheio em relação a ele e confira se a imagem é um círculo vazio ainda livre. Se dois segmentos disputam um losango ou uma ponta, veja se algum deles tem outra opção. As linhas podem cruzar; compartilhar pontas ou pontos médios, não.
@@ -154,6 +158,8 @@ Pasar por un rombo no basta si no está en el centro del segmento. Cruzar otro s
 ### Progresión
 Empieza reflejando extremos alrededor de rombos aislados. Después, varias parejas pueden disputar un mismo punto medio; reservar extremos y rombos libres resulta decisivo.
 
+La campaña actual de 100 fases de Halfway conserva los diez tableros introductorios y reduce la saturación visual: las fases avanzadas no superan 8 × 8 ni 12 parejas. Todas tienen solución única y una cadena de conexiones forzadas. El crédito de finalización y los desafíos diarios históricos se conservan; los borradores incompatibles de tableros sustituidos se reinician.
+
 ### Estrategia avanzada
 Para cada rombo, imagina el reflejo de un punto lleno respecto a él y comprueba si la imagen es un círculo vacío libre. Si dos segmentos se disputan un rombo o un extremo, mira si alguno tiene otra opción. Las líneas pueden cruzarse, pero no compartir extremos ni centros.
 
@@ -216,6 +222,8 @@ Traverser un losange ne suffit pas s’il est décentré. Croiser un autre segme
 
 ### Progression
 Commencez par réfléchir les extrémités autour de losanges isolés. Ensuite, plusieurs paires convoitent le même milieu ; réserver des extrémités et des losanges libres devient déterminant.
+
+La campagne actuelle de 100 niveaux de Halfway conserve les dix plateaux introductifs et réduit la surcharge visuelle : les niveaux avancés ne dépassent pas 8 × 8 ou 12 paires. Tous ont une solution unique et une chaîne de correspondances forcées. Le crédit de réussite et les défis quotidiens historiques sont conservés ; les brouillons incompatibles sont réinitialisés.
 
 ### Stratégie avancée
 Pour chaque losange, imaginez le symétrique d’un point plein par rapport à lui et vérifiez si son image est un cercle vide encore libre. Si deux segments convoitent un losange ou une extrémité, voyez si l’un possède une autre possibilité. Les segments peuvent se croiser, mais pas partager d’extrémité ni de milieu.

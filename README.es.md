@@ -558,6 +558,8 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 
 **Progresión:** Empieza reflejando extremos alrededor de rombos aislados. Después, varias parejas pueden disputar un mismo punto medio; reservar extremos y rombos libres resulta decisivo.
 
+La campaña actual de 100 fases de Halfway conserva los diez tableros introductorios y reduce la saturación visual: las fases avanzadas no superan 8 × 8 ni 12 parejas. Todas tienen solución única y una cadena de conexiones forzadas. El crédito de finalización y los desafíos diarios históricos se conservan; los borradores incompatibles de tableros sustituidos se reinician.
+
 [![Diagrama independiente de práctica: Halfway](docs/edition/24-halfway/practice.png)](docs/edition/24-halfway/practice.png)
 
 <a href="docs/galeria/jogos/24-desktop-light.webp"><img src="docs/galeria/jogos/24-desktop-light.webp" width="225" alt="Halfway · Capturas reales"></a>

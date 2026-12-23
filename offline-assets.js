@@ -1,6 +1,6 @@
 // Gerado por tools/build-offline.mjs.
 self.DOT_AND_RULE_ASSETS = {
-  "version": "9ad14f5226f667ed",
+  "version": "9584c57ede630650",
   "entries": [
     "./",
     "./assets/ampersand.svg",
@@ -18,6 +18,7 @@ self.DOT_AND_RULE_ASSETS = {
     "./src/app/boards.mjs",
     "./src/app/button-motion.mjs",
     "./src/app/campaign-expansion.mjs",
+    "./src/app/campaign-halfway-calibration.mjs",
     "./src/app/campaign-inflow-repairs.mjs",
     "./src/app/campaign-order.mjs",
     "./src/app/campaign-tandem-calibration.mjs",

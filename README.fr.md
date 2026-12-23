@@ -558,6 +558,8 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 
 **Progression:** Commencez par réfléchir les extrémités autour de losanges isolés. Ensuite, plusieurs paires convoitent le même milieu ; réserver des extrémités et des losanges libres devient déterminant.
 
+La campagne actuelle de 100 niveaux de Halfway conserve les dix plateaux introductifs et réduit la surcharge visuelle : les niveaux avancés ne dépassent pas 8 × 8 ou 12 paires. Tous ont une solution unique et une chaîne de correspondances forcées. Le crédit de réussite et les défis quotidiens historiques sont conservés ; les brouillons incompatibles sont réinitialisés.
+
 [![Diagramme indépendant d’entraînement: Halfway](docs/edition/24-halfway/practice.png)](docs/edition/24-halfway/practice.png)
 
 <a href="docs/galeria/jogos/24-desktop-light.webp"><img src="docs/galeria/jogos/24-desktop-light.webp" width="225" alt="Halfway · Captures réelles"></a>

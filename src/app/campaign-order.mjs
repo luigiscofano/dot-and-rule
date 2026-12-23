@@ -1,6 +1,7 @@
 import {campaign} from './campaign.mjs';
 import {campaignExpansion} from './campaign-expansion.mjs';
 import {repairInflowCampaign} from './campaign-inflow-repairs.mjs';
+import {halfwayCalibration} from './campaign-halfway-calibration.mjs';
 import {tandemCalibration} from './campaign-tandem-calibration.mjs';
 
 // O número salvo continua identificando o mesmo tabuleiro, mesmo quando
@@ -11,7 +12,8 @@ const definitions=new Map(campaign.map(({id,levels})=>{
     const entry=entries.get(number)??{number,data,revision:1};
     return {...entry,difficulty,data:id==='06'?repairInflowCampaign(number,entry.data):entry.data};
   })??levels;
-  const calibration=id==='28'?tandemCalibration:null;
+  // Os mapas históricos continuam disponíveis para auditar e reabrir os diários.
+  const calibration=id==='24'?halfwayCalibration:id==='28'?tandemCalibration:null;
   const ordered=original.map(entry=>calibration?.[entry.number]?{
     ...entry,data:calibration[entry.number],rebalance:true,revision:(entry.revision??1)+1,
   }:entry);

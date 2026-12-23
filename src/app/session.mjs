@@ -9,7 +9,7 @@ import {dialPair, generateRings, ringIds, ringsWon} from '../logic/rings.mjs';
 import {chooseCoverPair, coverIds, coversWon, generateCovers, underpassClue} from '../logic/covers.mjs';
 import {generateRotation, rotate, rotationIds, rotationWon, unionInk} from '../logic/rotation-prints.mjs';
 import { campaign } from './campaign.mjs';
-import {campaignEntry,originalCampaignEntry} from './campaign-order.mjs';
+import {campaignEntry} from './campaign-order.mjs';
 import {migrateInflowDraft} from './campaign-inflow-repairs.mjs';
 import {archivedDailyLevel,dailyDifficulties,dailyFromKey} from './daily-menu.mjs';
 import { checkInflow, flowChannels } from '../logic/inflow.mjs';
@@ -70,7 +70,7 @@ export const campaignKey = (id, n) => id + ':' + n;
 export function campaignRevision(k) {
   const [id,n,seed]=k.split(':');
   const daily=dailyFromKey(k);
-  if(daily) return daily.phase ? (originalCampaignEntry(daily.id,daily.phase)?.revision??1) : 1;
+  if(daily) return daily.phase ? campaign.find(game=>game.id===daily.id).levels.find(entry=>entry.number===daily.phase)?.revision??1 : 1;
   if(seed!==undefined) return 1;
   return campaignEntry(id,Number(n))?.revision??1;
 }
@@ -105,27 +105,19 @@ export function readSave(storage) {
       if (!validKey(k) || !s?.board || !Array.isArray(s.board.links) ||
           !Array.isArray(s.board.dots) || !Array.isArray(s.board.notes) ||
           !s.board.shapes || !Array.isArray(s.undo) || !Array.isArray(s.redo)) continue;
+      // Fases de desenvolvimento substituídas não podem carregar jogadas de outra grade.
+      if ((s.campaignRevision??1) !== campaignRevision(k)) continue;
       const [gameId,phase,seed]=k.split(':');
-      const revision=campaignRevision(k);
-      const rebalanced=seed===undefined&&campaignEntry(gameId,Number(phase))?.rebalance;
-      // Uma grade recalibrada substitui apenas o rascunho incompatível.
-      // O crédito de uma fase já vencida continua associado ao seu ID.
-      if ((s.campaignRevision??1) !== revision){
-        if(!rebalanced) continue;
-        save.sessions[k]={...newSession(getLevel(k)),campaignRevision:revision};
-      } else {
-        save.sessions[k]=gameId==='06'&&seed===undefined?migrateInflowDraft(Number(phase),s):s;
-      }
+      save.sessions[k] = gameId==='06'&&seed===undefined?migrateInflowDraft(Number(phase),s):s;
       const completion=raw.completed?.[k];
       if (completion===true||completion==='assisted'||completion==='unassisted') save.completed[k]=completion;
     }
-    // A conclusão também pode existir sem um rascunho local (importação, por exemplo).
+    // O crédito histórico sobrevive à revisão da grade e à limpeza do
+    // rascunho incompatível, inclusive depois de salvar novamente.
     for(const [k,completion] of Object.entries(raw.completed??{})){
-      const [id,phase,seed]=k.split(':');
-      if(seed!==undefined||!validKey(k)||!campaignEntry(id,Number(phase))?.rebalance)continue;
-      if(completion!==true&&completion!=='assisted'&&completion!=='unassisted')continue;
-      save.completed[k]=completion;
-      save.sessions[k]??={...newSession(getLevel(k)),campaignRevision:campaignRevision(k)};
+      const [id,n,seed]=k.split(':');
+      if(seed===undefined&&validKey(k)&&campaignEntry(id,Number(n))?.rebalance&&
+        (completion===true||completion==='assisted'||completion==='unassisted'))save.completed[k]=completion;
     }
     if (typeof raw.active === 'string' && validKey(raw.active) && gameFor(raw.active.split(':')[0])) {
       save.active = raw.active;

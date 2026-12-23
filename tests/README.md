@@ -139,3 +139,7 @@ A suíte de navegador cobre as três páginas do hub, a persistência de idioma/
 - Os testes de impressão validam as 1600 folhas e a composição dos cadernos. Os testes verificam também seleção, cancelamento da exclusão, exclusão isolada e a persistência da biblioteca vazia. No Chromium, monte um caderno com a 100ª fase dos 16 jogos e exporte A4 para conferir que os gabaritos ficam em folhas próprias.
 
 `click-reversal.test.mjs` audita os ciclos, interruptores, canais e pares dos 16 jogos mantidos; verifica remoção por ambas as pontas, modo assistido, histórico e preservação de outras ligações. `click-reversal-browser.mjs` repete as ações pelo tabuleiro publicado localmente, com cliques e toques reais em 16 jogos.
+
+- `node --test tests/halfway-calibration.test.mjs`: verifica a redução de carga por faixa de Halfway, solução única por dedução, ausência de simetrias repetidas, impressão e migração de créditos de conclusão.
+
+- `node --test tests/tandem-calibration.test.mjs`: verifica solução única, ordem crescente, aumento da carga em cada fase média a extrema, camadas de dedução, migração do progresso e impressão. O teste editorial de navegador verifica a fase final em 320 e 1440 px, com toque/clique reversível.

@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {getLevel,hint,languages,newSession} from '../src/app/session.mjs';
 import {copy} from '../src/app/strings.mjs';
+import {originalCampaignEntry} from '../src/app/campaign-order.mjs';
 
 function check(id,l,key,board={}){
   const s=newSession(l);
@@ -50,7 +51,7 @@ test('Halfway usa círculos e pontos médios livres e não revela pares',()=>{
   check('24',l,'halfway-conflict',{shapes:{0:3}});
   check('24',{w:4,solid:[4,10,13],hollow:[2,9,11],c:[[1,3],[3,3],[5,4]]},'halfway-no-domain',{shapes:{4:11}});
   check('24',l,'halfway-single-free',{shapes:{0:2}});
-  check('24',getLevel('24:7'),'halfway-single-midpoint',{shapes:{13:18}});
+  check('24',originalCampaignEntry('24',7).data,'halfway-single-midpoint',{shapes:{13:18}});
   check('24',{w:4,solid:[15,0,4,7],hollow:[2,6,10,14],c:[[5,3],[2,1],[2,3],[5,4]]},'halfway-center');
   check('24',{w:4,solid:[2,8,0,4],hollow:[13,9,11,15],c:[[3,3],[1,4],[3,2],[3,4]]},'halfway-compare');
 });

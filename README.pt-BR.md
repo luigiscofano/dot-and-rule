@@ -558,6 +558,8 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 
 **Progressão:** Comece refletindo pontas em torno de losangos isolados. Depois, vários pares podem disputar o mesmo ponto médio; preservar pontas e losangos ainda livres passa a decidir o jogo.
 
+A campanha atual de 100 fases de Halfway preserva os dez tabuleiros introdutórios e reduz proporcionalmente a sobrecarga visual: as fases avançadas não ultrapassam 8 × 8 nem 12 pares. Todas têm solução única e uma cadeia de ligações forçadas, sem adivinhação. O crédito de conclusão e os diários históricos são preservados; rascunhos incompatíveis de tabuleiros substituídos recomeçam.
+
 [![Diagrama independente de prática: Halfway](docs/edition/24-halfway/practice.png)](docs/edition/24-halfway/practice.png)
 
 <a href="docs/galeria/jogos/24-desktop-light.webp"><img src="docs/galeria/jogos/24-desktop-light.webp" width="225" alt="Halfway · Capturas reais"></a>
