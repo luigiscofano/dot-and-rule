@@ -35,7 +35,8 @@ try{
     await page.goto(origin+'/#paper');
     assert.equal(await page.locator('#paper-add-game option').count(),16);
     assert.equal(await page.locator('#paper-filter option').count(),17);
-    assert.equal(await page.locator('.paper-magazine-card').count(),16);
+    assert.equal(await page.locator('.paper-magazine-grid .paper-magazine-card').count(),16);
+    assert.equal(await page.locator('.paper-mixed-grid .paper-magazine-card').count(),3);
     await page.locator('[data-action="paper-magazine-28"]').click();
     const magazine=page.locator('.paper-preview-dialog');
     assert.equal(await magazine.locator('article').count(),40);

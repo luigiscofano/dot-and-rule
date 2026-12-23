@@ -174,11 +174,9 @@ async function checkHubSwipeSurface(){
     await page.waitForURL('**/#paper',{timeout:3000});
     await swipeFromHeading(290,105);
     await page.waitForURL('**/#settings',{timeout:3000});
-    const bar=await page.locator('.hub-navigation').boundingBox();
-    const blankY=Math.round(bar.y-32);
-    const settings=await page.locator('#settings-page').boundingBox();
-    assert.ok(blankY>settings.y+settings.height,'o gesto deve nascer fora do conteúdo de Configurações');
-    await swipe(100,blankY,285,blankY);
+    // As novas preferências ocupam mais altura: a área vazia inferior não é garantida.
+    // Verifique um gesto real no título sem acionar nenhum controle.
+    await swipeFromHeading(100,285);
     await page.waitForURL('**/#paper',{timeout:3000});
     await swipeFromHeading(105,290);
     await page.waitForURL('**/#progress',{timeout:3000});
@@ -649,9 +647,9 @@ async function checkMenuPresentation(){
       await checkEmblems();
       assert.equal(await cards.locator('.guide-emblem svg[aria-hidden="true"]').count(),total);
       assert.equal(await cards.locator('img').count(),0);
-      assert.equal(await cards.first().evaluate(el=>getComputedStyle(el.closest('.guide-card')).backgroundColor),'rgb(245, 241, 231)');
+      assert.equal(await cards.first().evaluate(el=>getComputedStyle(el.closest('.guide-card')).backgroundColor),'rgb(255, 250, 240)');
       for(const badge of await cards.locator('.guide-emblem').all()){
-        assert.equal(await badge.evaluate(el=>el.getBoundingClientRect().width),width>=1020?56:48);
+        assert.equal(await badge.evaluate(el=>el.getBoundingClientRect().width),width>=1020?58:54);
       }
       assert.equal(await page.locator('.catalog-tagline,.catalog-intro,.catalog-filters').count(),0);
       assert.deepEqual(await page.locator('.guide-shelf:visible').evaluateAll(shelves=>
@@ -676,7 +674,7 @@ async function checkMenuPresentation(){
       assert.equal(await mainLang.inputValue(),'pt-BR');
       assert.equal(await preferences.locator('h1').textContent(),'Configurações');
       const [card,about,selector,light,dark]=await Promise.all([
-        preferences.locator('.settings-preferences'),preferences.locator('.project-about'),panelLang,
+        preferences.locator('.settings-column').first(),preferences.locator('.project-about'),panelLang,
         preferences.getByRole('button',{name:'Modo claro'}),preferences.getByRole('button',{name:'Modo escuro'}),
       ].map(locator=>locator.boundingBox()));
       assert.ok(selector.height>=44 && light.height>=44 && dark.height>=44);
@@ -986,7 +984,8 @@ async function checkProjectCredits(){
         const about=page.locator('#settings-page .project-about');
         assert.equal(await about.locator('h2').textContent(),heading);
         assert.match(await about.locator('p').first().textContent(),/Luigi Scofano de Araujo.*sudoku/i);
-        assert.equal(await about.locator('p').count(),2);
+        assert.equal(await about.locator(':scope > p').count(),2);
+        assert.equal(await about.locator('.settings-install p').count(),2);
         assert.equal(await about.isVisible(),true);
         assert.equal(await footer.locator('a').textContent(),label);
         assert.match(await footer.locator('a').getAttribute('href'),/COPYRIGHT\.md$/);
@@ -1313,8 +1312,9 @@ try {
     await selectPlayLanguage(page,'fr');
     await page.reload();
     assert.equal(await page.locator('html').getAttribute('lang'),'fr');
-    assert.ok((await el(start).getAttribute('class')).includes('crossed'));
-    await press('undo');
+    // Consultar Configurações no celular encerra a tentativa; no desktop o idioma fica no jogo.
+    assert.equal((await el(start).getAttribute('class')).includes('crossed'),!touch);
+    if(!touch) await press('undo');
     await press('random');
     await page.locator('#difficulty').selectOption('hard');
     await press('generate');

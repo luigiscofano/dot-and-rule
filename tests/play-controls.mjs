@@ -27,7 +27,7 @@ async function usePreferences(page,update){
   const game=new URL(page.url());
   const difficulty=page.locator('#difficulty');
   const random=await difficulty.isVisible()?await difficulty.inputValue():null;
-  if(await page.locator('#game-options[open]').count())await page.keyboard.press('Escape');
+  if(await page.locator('#game-options[open],.catalog-campaign-dialog[open]').count())await page.keyboard.press('Escape');
   await page.locator('.play-heading [data-action="menu"]').click();
   await page.locator('[data-action="view-settings"]').click();
   await update(page.locator('#settings-page'));
@@ -55,5 +55,6 @@ export async function togglePlayTheme(page,activate){
     await activate(await revealPlayControl(page,'theme'));
     return;
   }
-  await usePreferences(page,panel=>activate(panel.locator('[data-action^="preference-theme-"][aria-pressed="false"]')));
+  const dark=await page.evaluate(()=>document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches));
+  await usePreferences(page,panel=>activate(panel.locator('[data-action="preference-theme-'+(dark?'light':'dark')+'"]')));
 }

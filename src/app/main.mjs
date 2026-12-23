@@ -68,7 +68,16 @@ const clock=attemptClock();
 let clockKey=null;
 function startFresh(key){resetAttempt(save,key);clock.reset();clockKey=null;victoryFrame=null;}
 function syncAttemptTimer(){const el=root.querySelector('[data-attempt-timer]');if(!el)return;el.textContent=timerText(clock.value());}
-function persistTimer(){if(clockKey&&save.sessions[clockKey]){save.sessions[clockKey].elapsedMs=clock.value();writeSave(storage,save);}}
+function persistTimer(){
+  if(!save.timer||!clockKey||!save.sessions[clockKey])return;
+  const elapsed=clock.value(),session=save.sessions[clockKey];
+  // Uma aba encerrada não pode sobrescrever créditos ou jogadas mais recentes de outra aba.
+  const latest=readSave(storage),stored=latest.sessions[clockKey];
+  if(latest.timer&&latest.active===clockKey&&stored&&JSON.stringify(stored.board)===JSON.stringify(session.board)&&JSON.stringify(stored.undo)===JSON.stringify(session.undo)){
+    stored.elapsedMs=elapsed;writeSave(storage,latest);
+  }
+  session.elapsedMs=elapsed;
+}
 setInterval(syncAttemptTimer,250);
 window.addEventListener('pagehide',()=>{clock.pause();persistTimer();});
 // Voltar a um documento preservado pelo navegador inicia outra tentativa.
@@ -490,8 +499,8 @@ function render() {
   }
   const s = gameState(), game = gameFor(id()), done = won(id(),level,s);
   if(clockKey!==save.active){clock.reset(s.elapsedMs??0);clockKey=save.active;}
-  if(done||document.hidden)clock.pause();else clock.resume();
-  s.elapsedMs=clock.value();
+  if(!save.timer||done||document.hidden)clock.pause();else clock.resume();
+  if(save.timer)s.elapsedMs=clock.value();
   const [,value,seed] = save.active.split(':');
   const round=dailyFromKey(save.active);
   const daily=Boolean(round);
@@ -903,7 +912,7 @@ function refreshDailyMenu(){
 }
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){clock.pause();persistTimer();}
-  else{if(!menu&&!won(id(),level,gameState()))clock.resume();refreshDailyMenu();}
+  else{if(save.timer&&!menu&&!won(id(),level,gameState()))clock.resume();refreshDailyMenu();}
 });
 function scheduleDailyRefresh(){
   const now=new Date();

@@ -151,4 +151,4 @@ As edições temáticas também incluem Primeiros passos (32), Desafio da semana
 
 ### Tentativas e cronômetro
 
-Ao abrir uma fase pelo catálogo, pelo seletor ou pelo histórico, limpa-se exclusivamente a sessão de tentativa. As conclusões históricas são independentes; o relógio monotônico opcional começa em zero, pausa em uma aba oculta e congela na vitória. O mesmo tabuleiro diário/aleatório mantém a semente. Recarregar uma aba ainda aberta não equivale a sair da fase.
+Ao abrir uma fase pelo catálogo, pelo seletor ou pelo histórico, limpa-se exclusivamente a sessão de tentativa. As conclusões históricas são independentes; o relógio monotônico opcional começa em zero, pausa em uma aba oculta e congela na vitória. O mesmo tabuleiro diário/aleatório mantém a semente. Recarregar uma aba ainda aberta não equivale a sair da fase. Com o cronômetro desativado, não se grava tempo; ao ocultar a aba, a gravação do tempo ativo não substitui as conclusões nem as jogadas de outra aba.

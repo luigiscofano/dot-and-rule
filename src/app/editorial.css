@@ -12,7 +12,7 @@
   :root[data-theme=auto] { --card:#302e28; --surface:#2b2924; --divider:#4f4a41; --raised-shadow:0 2px 0 #1b1a17; }
 }
 .menu-mast :is(.theme-toggle,.picker) { background:var(--card);border:0;border-radius:11px; }
-.catalog { gap:26px;padding-top:17px; }
+.catalog { gap:26px;padding-top:12px; }
 .guide-shelf h2 { font-size:23px; gap:9px; margin-bottom:12px; }
 .catalog-dot { width:10px;height:10px; }
 .guide-shelf h2::after { content:"";height:1px;flex:1;background:var(--divider);margin-left:4px; }

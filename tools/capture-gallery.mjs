@@ -30,7 +30,7 @@ const seed=872761;
 const records=[];
 const screens=[
   ['menu','Catálogo dos jogos'],
-  ['levels','Seleção das dez fases'],
+  ['levels','Seleção das cem fases'],
   ['random','Tabuleiro gerado em dificuldade média'],
   ['theme','Alternância para o tema escuro'],
   ['hint','Dica de raciocínio durante a partida'],
@@ -152,14 +152,14 @@ try{
     await record(page,'interface','01-menu-'+device,{screen:'menu',theme:'light'});
     await press('g06');
     await press('l5');
-    assert.equal(await el('l5').getAttribute('aria-pressed'),'true');
     await press('levels');
+    assert.equal(await (await revealPlayControl(page,'l5')).getAttribute('aria-pressed'),'true');
     await record(page,'interface','02-levels-'+device,{screen:'levels',theme:'light'});
     await press('random');
     await page.locator('#difficulty').selectOption('medium');
     await press('generate');
     await el('campaign').waitFor({state:'attached'});
-    assert.match(await page.locator('.eyebrow').innerText(),new RegExp(String(seed)));
+    assert.match(await page.locator('.eyebrow').textContent(),new RegExp(String(seed)));
     await record(page,'interface','03-random-'+device,{screen:'random',theme:'light',seed});
     await press('campaign');
     await press('theme');

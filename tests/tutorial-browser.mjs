@@ -24,7 +24,8 @@ try {
       const dialog=page.getByRole('dialog',{name:new RegExp(title)});
       await dialog.waitFor();
       assert.ok(await dialog.evaluate(node=>node.scrollWidth<=node.clientWidth+1),title);
-      assert.equal(await dialog.getByRole('heading',{level:3}).count(),3);
+      assert.equal(await dialog.getByRole('heading',{level:3}).count(),4);
+      assert.ok((await dialog.locator('.tutorial-cases p').textContent()).length>30,title);
       assert.equal(await dialog.locator('.tutorial-comparison > figure').count(),2);
       assert.equal(await dialog.locator('.tutorial-picture[inert]').count(),2);
       assert.ok(await dialog.locator('.tutorial-comparison > figure').last().locator('[data-tutorial-focus]').count(),title);
@@ -39,5 +40,5 @@ try {
     assert.deepEqual(errors,[]);
     await page.close();
   }
-  console.log('19 tutoriais: desktop e celular, figuras, sem reprodução final, isolamento do progresso e foco.');
+  console.log('16 tutoriais: desktop e celular, figuras, sem reprodução final, isolamento do progresso e foco.');
 }finally{await browser.close();}
