@@ -352,3 +352,8 @@
 
 :root[data-theme=dark] .rule-example-good { --rule-mark:#83cecb; }
 @media(prefers-color-scheme:dark){ :root[data-theme=auto] .rule-example-good { --rule-mark:#83cecb; } }
+
+/* Impede que a pinça corte o tabuleiro; não bloqueia a rolagem com um dedo. */
+@media (pointer:coarse), (max-width:919px) and (any-pointer:coarse) {
+  html:has(.play-layout) { touch-action:pan-y; }
+}

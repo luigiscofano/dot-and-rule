@@ -981,7 +981,7 @@ python3 tools/check-edition.py
 <details>
 <summary>Playing, keyboard and sharing</summary>
 
-New players can try the first campaign puzzle from the daily board. On desktop, small boards scale down and larger boards retain more space. On phones, boards fit the available width without a separate enlargement control. The arrow keys move focus, Enter cycles the mark; U/H/R undo, hint, restart. In cell-cycle games, 1–3 select the available marks and 0 erases. The victory panel next to the controls keeps the solved board visible and offers a shareable card without the solution or private saved data.
+New players can try the first campaign puzzle from the daily board. On desktop, small boards scale down and larger boards retain more space. On phones, boards fit the available width without a separate enlargement control. Pinch zoom is disabled during touch play; ordinary scrolling and zoom outside play remain available. The arrow keys move focus, Enter cycles the mark; U/H/R undo, hint, restart. In cell-cycle games, 1–3 select the available marks and 0 erases. The victory panel next to the controls keeps the solved board visible and offers a shareable card without the solution or private saved data.
 
 </details>
 

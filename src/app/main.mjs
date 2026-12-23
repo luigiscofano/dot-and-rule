@@ -62,6 +62,16 @@ const defaultProgressOrder=[...numbers.keys()];
 let progressOrder=readProgressOrder(storage,defaultProgressOrder),progressOrderDialog;
 let menu = true, randomOpen = false, randomDifficulty = difficulties[0], message = null;
 const wideGame=matchMedia('(min-width: 920px)');
+// Bloqueia a pinça apenas durante partidas em telas de toque. Um dedo continua
+// rolando a tela normalmente; fora do jogo, a ampliação acessível é preservada.
+const touchPlay=()=>!menu&&(matchMedia('(pointer: coarse)').matches||(!wideGame.matches&&navigator.maxTouchPoints>0));
+const blockPinch=event=>{
+  if(touchPlay()&&event.cancelable&&(!event.touches||event.touches.length>1))event.preventDefault();
+};
+for(const name of ['touchstart','touchmove','gesturestart','gesturechange']){
+  document.addEventListener(name,blockPinch,{capture:true,passive:false});
+}
+
 let hub='menu';
 const motion=hubMotion(root,()=>menu&&!dailyCalendar?.dialog.open&&!campaignDialog?.open?hub:null,switchHub);
 let loadedKey, level, generation, rejectedCycle, victoryFrame, openPanel, restartDialog, catalogDate, dailyCalendar, campaignDialog;
