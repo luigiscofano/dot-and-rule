@@ -6,6 +6,7 @@ import {checkVictoryStamp} from './victory-browser.mjs';
 import {checkQuickRulesFit} from './quick-rules-browser.mjs';
 import {dailyPuzzle,dailyPuzzleForStamp} from '../src/app/daily-menu.mjs';
 import {completeBoard} from '../src/logic/completion.mjs';
+import {midpoint,solveHalfway} from '../src/logic/paired-routes.mjs';
 import { chromium, firefox, webkit } from 'playwright';
 
 const browserName=process.env.DAR_BROWSER??'chromium';
@@ -1453,7 +1454,19 @@ try {
       await press('l10');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
       if(id==='24'){
-        await press('l4');
+        // Usa mapas atuais com centros compartilhados (a recalibração pode
+        // alterar a geometria de um ID sem modificar o comportamento visual).
+        const sharedDiamonds=level=>level.c.filter(([x,y])=>x%2===0&&y%2===0&&
+          [...level.solid,...level.hollow].includes(y/2*level.w+x/2));
+        const fixture=count=>campaignLevels('24')
+          .filter(({data})=>sharedDiamonds(data).length===count)
+          .sort((a,b)=>a.data.w-b.data.w)[0];
+        const double=fixture(2),single=fixture(1);
+        assert.ok(double&&single,'Halfway ainda possui mapas com um e dois centros compartilhados');
+        const pair=solveHalfway(double.data).solutions[0]?.find(([a,b])=>
+          sharedDiamonds(double.data).some(([x,y])=>midpoint(a,b,double.data.w).join(',')===[x,y].join(',')));
+        assert.ok(pair,'Halfway: uma ligação válida consome um losango compartilhado');
+        await press('l'+double.number);
         const board=page.locator('.field .halfway-board');
         const assertShared=async(symbols)=>{
           assert.equal(await board.locator('.pair-diamond.shared').count(),symbols);
@@ -1469,15 +1482,14 @@ try {
         await assertShared(2);
         await press('theme');
         await assertShared(2);
-        await press('c4');
-        await press('c12');
+        for(const cell of pair)await press('c'+cell);
         const used=board.locator('.pair-diamond.shared.used');
         assert.equal(await used.count(),1);
         assert.notEqual(await used.locator('.diamond-rim').evaluate(node=>getComputedStyle(node).strokeDasharray),'none');
         await assertShared(2);
         await press('undo');
         assert.equal(await used.count(),0);
-        await press('l6');
+        await press('l'+single.number);
         await assertShared(1);
         await press('theme');
       }
