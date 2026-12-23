@@ -4,6 +4,7 @@ import {revealPlayControl,selectPlayLanguage,togglePlayTheme,reloadDocument} fro
 import {campaignRevision,chooseCell,gameFor,games,getLevel,newSession} from '../src/app/session.mjs';
 import {checkVictoryStamp} from './victory-browser.mjs';
 import {checkQuickRulesFit} from './quick-rules-browser.mjs';
+import {checkCatalogControls} from './catalog-controls-browser.mjs';
 import {dailyPuzzle,dailyPuzzleForStamp} from '../src/app/daily-menu.mjs';
 import {completeBoard} from '../src/logic/completion.mjs';
 import {midpoint,solveHalfway} from '../src/logic/paired-routes.mjs';
@@ -1026,6 +1027,8 @@ async function checkProjectCredits(){
       const shelf=page.locator('.catalog--compact .guide-entries').first();
       const columns=await shelf.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
       assert.equal(columns,touch?2:6);
+      // Os IDs do degradê são únicos por SVG; compare a geometria e o estilo, não os IDs de cada renderização.
+      const readIcon=control=>control.locator(':scope > svg').evaluate(svg=>svg.outerHTML.replace(/catalog-control-gradient-\d+/g,'catalog-control-gradient'));
       const compactIcons=[];
       for(const row of await shelf.locator('.guide-card').all()){
         const [game,calendar,levels]=await row.locator('button').all();
@@ -1036,7 +1039,7 @@ async function checkProjectCredits(){
         assert.ok(g.x<=c.x+1&&g.x+g.width>=l.x+l.width-1);
         for(const control of [calendar,levels])compactIcons.push({
           action:await control.getAttribute('data-action'),
-          icon:await control.locator(':scope > svg').evaluate(svg=>svg.outerHTML),
+          icon:await readIcon(control),
           width:(await control.locator(':scope > svg').boundingBox()).width,
           label:await control.getAttribute('aria-label'),
         });
@@ -1046,7 +1049,7 @@ async function checkProjectCredits(){
       await menu.click();
       for(const {action,icon,width,label} of compactIcons){
         const control=page.locator(`.guide-card [data-action="${action}"]`);
-        assert.equal(await control.locator(':scope > svg').evaluate(svg=>svg.outerHTML),icon);
+        assert.equal(await readIcon(control),icon);
         assert.equal((await control.locator(':scope > svg').boundingBox()).width,width);
         assert.equal(await control.getAttribute('aria-label'),label);
       }
@@ -1074,6 +1077,7 @@ try {
   await checkGameOptions();
   await checkStartupPaper();
   await checkMenuPresentation();
+  if(browserName==='chromium')await checkCatalogControls(browser,appUrl);
   await checkDailyMenu();
   await checkDailyPage();
   await checkHubSwipeSurface();

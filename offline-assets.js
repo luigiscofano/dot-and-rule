@@ -1,6 +1,6 @@
 // Gerado por tools/build-offline.mjs.
 self.DOT_AND_RULE_ASSETS = {
-  "version": "459b17c0d5d978b3",
+  "version": "489797797369da85",
   "entries": [
     "./",
     "./assets/ampersand.svg",
@@ -25,6 +25,7 @@ self.DOT_AND_RULE_ASSETS = {
     "./src/app/campaign-order.mjs",
     "./src/app/campaign-tandem-calibration.mjs",
     "./src/app/campaign.mjs",
+    "./src/app/catalog-controls.mjs",
     "./src/app/catalog-description.mjs",
     "./src/app/catalog-icons.mjs",
     "./src/app/cell-cycles.mjs",

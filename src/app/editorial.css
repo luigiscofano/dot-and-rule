@@ -442,3 +442,18 @@
 @media(max-width:370px) { .quick-rule-diagrams figure { padding:5px 3px; } .quick-rule-diagrams .quick-example-label { font-size:11px; } }
 
 @media(max-width:480px){.paper-preview-dialog .magazine-puzzles[data-per-page="4"] article{padding:4px}.paper-preview-dialog .magazine-puzzles[data-per-page="4"] article h1{overflow-wrap:anywhere}}
+
+/* Acabamento A aprovado: degradê de traço, sem preenchimento, na cor da
+   categoria. Os indicadores de check e Brasa continuam independentes. */
+.catalog-control-icon[data-control-category="position"] { --control-start:#a52f1b; --control-end:#cc6845; }
+.catalog-control-icon[data-control-category="lines"] { --control-start:#346bac; --control-end:#6a9dd0; }
+.catalog-control-icon[data-control-category="patterns"] { --control-start:#956815; --control-end:#d5a52f; }
+:root[data-theme=dark] .catalog-control-icon[data-control-category="position"] { --control-start:#e57655; --control-end:#ffb887; }
+:root[data-theme=dark] .catalog-control-icon[data-control-category="lines"] { --control-start:#70a8ed; --control-end:#a9d2fa; }
+:root[data-theme=dark] .catalog-control-icon[data-control-category="patterns"] { --control-start:#d8a72d; --control-end:#ffdf83; }
+@media(prefers-color-scheme:dark) {
+  :root[data-theme=auto] .catalog-control-icon[data-control-category="position"] { --control-start:#e57655; --control-end:#ffb887; }
+  :root[data-theme=auto] .catalog-control-icon[data-control-category="lines"] { --control-start:#70a8ed; --control-end:#a9d2fa; }
+  :root[data-theme=auto] .catalog-control-icon[data-control-category="patterns"] { --control-start:#d8a72d; --control-end:#ffdf83; }
+}
+@media(forced-colors:active) { .catalog-control-icon { stroke:ButtonText; } }

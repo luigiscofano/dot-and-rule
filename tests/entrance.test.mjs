@@ -156,3 +156,26 @@ test('o contador de todas as fases aparece em todos os cartões, inclusive com z
     assert.equal((html.match(/class="guide-progress">2\/100<\/small>/g)||[]).length,1);
   }
 });
+
+test('calendário e fases conservam geometria e referência de degradê exclusiva por categoria',()=>{
+  const groups=['position','lines','patterns'],numbers=catalogNumbers(groups,games);
+  const render=compact=>gameMenu({groups,games,numbers,t:key=>key,compact,
+    action:(id,body,options)=>`<button id="${id}" aria-label="${options.label??''}">${body}</button>`,
+    completed:()=>0,dailyStatus:()=>({solved:true,streak:2})});
+  const both=render(false)+render(true),ids=[...both.matchAll(/<linearGradient id="(catalog-control-gradient-\d+)"/g)].map(match=>match[1]);
+  assert.equal(ids.length,64);
+  assert.equal(new Set(ids).size,64);
+  for(const id of ids)assert.ok(both.includes('stroke="url(#'+id+')"'));
+  for(const game of games){
+    for(const [action,shape,width] of [['daily-calendar-','M3 9h14M7 3v4m6-4v4m-5 5h4','1.5'],['catalog-levels-','M4 14.5h4v-4h4v-4h4M4 17h12','1.45']]){
+      const button=both.split('id="'+action+game.id+'"')[1].split('</button>')[0];
+      assert.ok(button.includes('data-control-category="'+game.group+'"'));
+      assert.ok(button.includes('stroke-width="'+width+'"'));
+      assert.ok(button.includes('viewBox="0 0 20 20"'));
+      assert.ok(button.includes('fill="none"'));
+      assert.ok(button.includes(shape));
+      assert.ok(button.includes('aria-hidden="true"'));
+      if(action==='daily-calendar-') assert.ok(button.includes('catalog-daily-mark')&&button.includes('streak-flame'));
+    }
+  }
+});
