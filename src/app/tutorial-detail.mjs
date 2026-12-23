@@ -11,10 +11,10 @@ export const tutorialDetail={
   'En la misma posición de las dos copias, marca la cuadrícula de respuesta si hay un punto solo en la primera o solo en la segunda. Dos puntos o dos casillas vacías dejan la respuesta en blanco. Las casillas vecinas no cuentan.',
   'À la même position sur les deux tirages, marquez la grille de réponse s’il y a un point sur un seul des deux. Deux points ou deux cases vides donnent une case vide. Les cases voisines n’interviennent pas.'],
  '03':[
-  'A clue of 2 forbids dots in the four side-adjacent cells and requires at least one dot exactly two steps away. One step right plus one down is two steps, not one. Repeat for every clue and respect the total number of dots.',
-  'Uma pista 2 proíbe pontos nas quatro vizinhas de lado e exige pelo menos um ponto a dois passos. Andar uma casa à direita e uma para baixo conta como dois passos, não um. Confira todas as pistas e o total de pontos.',
-  'Una pista 2 prohíbe puntos en las cuatro vecinas laterales y exige al menos uno a dos pasos. Una casilla a la derecha y otra hacia abajo son dos pasos, no uno. Comprueba todas las pistas y el total de puntos.',
-  'Un indice 2 interdit les points dans les quatre cases voisines par un côté et exige au moins un point à deux pas. Une case à droite puis une en bas font deux pas, pas un. Vérifiez tous les indices et le total de points.'],
+  'A clue of 2 forbids dots in the four side-adjacent cells and requires at least one dot exactly two steps away. One step right plus one down is two steps, not one. Repeat for every clue and use the minimum number of dots shown.',
+  'Uma pista 2 proíbe pontos nas quatro vizinhas de lado e exige pelo menos um ponto a dois passos. Andar uma casa à direita e uma para baixo conta como dois passos, não um. Confira todas as pistas e use o mínimo de pontos indicado.',
+  'Una pista 2 prohíbe puntos en las cuatro vecinas laterales y exige al menos uno a dos pasos. Una casilla a la derecha y otra hacia abajo son dos pasos, no uno. Comprueba todas las pistas y usa el mínimo de puntos indicado.',
+  'Un indice 2 interdit les points dans les quatre cases voisines par un côté et exige au moins un point à deux pas. Une case à droite puis une en bas font deux pas, pas un. Vérifiez tous les indices et utilisez le minimum de points indiqué.'],
  '04':[
   'A 1 above a gap means the next dot can be one row higher or lower. Cross out blocked cells mentally, then check the row quotas: a row labelled 0 accepts no dots, even when the height change would fit.',
   'Um 1 acima de um intervalo permite que o próximo ponto fique uma linha acima ou abaixo. Descarte as casas bloqueadas e confira os totais das linhas: uma linha com 0 não aceita pontos, mesmo se o desnível servir.',

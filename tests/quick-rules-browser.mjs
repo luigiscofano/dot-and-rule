@@ -27,11 +27,18 @@ export async function checkQuickRulesFit(browser, appUrl, browserName){
             for(const illustration of illustrations){
               const box=illustration.getBoundingClientRect();
               if(id==='08'){
-                const symbols=[...illustration.querySelectorAll('.cycle .symbol')];
+                const symbols=[...illustration.querySelectorAll('.quick-cycle > :is(circle,path,rect)')];
                 if(symbols.length!==4||symbols.some(symbol=>{
                   const bounds=symbol.getBoundingClientRect();
-                  return bounds.width<6||bounds.height<6||!fits(bounds,box);
+                  return bounds.width<4||bounds.height<4||!fits(bounds,box);
                 })) errors.push([id,lang,'símbolos do ciclo invisíveis ou cortados']);
+              }
+              const svg=illustration.querySelector('.quick-rule-plate');
+              if(!svg)errors.push([id,lang,'SVG ausente']);
+              else {
+                const v=svg.viewBox.baseVal,b=svg.getBBox();
+                if(b.x<v.x||b.y<v.y||b.x+b.width>v.x+v.width||b.y+b.height>v.y+v.height)
+                  errors.push([id,lang,'SVG cortado',...['x','y','width','height'].map(k=>b[k])]);
               }
               const parts=illustration.querySelectorAll('.board,.cell,.rim-mark,.track-switch,.ring-peg,.ring-targets,.vote,.seam-mark,.node,.pair-diamond,figcaption,.dot-total,svg');
               for(const el of parts){

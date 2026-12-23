@@ -1,4 +1,5 @@
 import {campaignEntry,campaignPosition} from './campaign-order.mjs';
+import {getLevel} from './session.mjs';
 import {dailyFromKey} from './daily-menu.mjs';
 import {timerText} from './attempt-clock.mjs';
 import {dailyFingerprint} from '../logic/level-fingerprint.mjs';
@@ -27,7 +28,12 @@ export function timedBoardFingerprint(id,level){
 const campaignNumber=key=>key.split(':').length===2?Number(key.split(':')[1]):null;
 export function priorEdition(record){
   const number=campaignNumber(record.key);
-  if(number===null)return false;
+  if(number===null){
+    // O Ripple também recalibra diários e sementes; não atribua um tempo
+    // histórico às pistas ou à cardinalidade de uma versão nova.
+    if(!record.key.startsWith('03:'))return false;
+    try{return timedBoardFingerprint('03',getLevel(record.key))!==record.fingerprint;}catch{return true;}
+  }
   const id=record.key.split(':')[0],entry=campaignEntry(id,number);
   if(!entry)return false;
   return (entry.revision??1)!==record.revision||record.difficulty!==entry.difficulty||

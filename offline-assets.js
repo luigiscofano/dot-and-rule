@@ -1,6 +1,6 @@
 // Gerado por tools/build-offline.mjs.
 self.DOT_AND_RULE_ASSETS = {
-  "version": "d2aaf050dbcd9e01",
+  "version": "c6dce7dc87fb03e2",
   "entries": [
     "./",
     "./assets/ampersand.svg",
@@ -47,6 +47,8 @@ self.DOT_AND_RULE_ASSETS = {
     "./src/app/link-hint-copy.mjs",
     "./src/app/main.mjs",
     "./src/app/menu-settings.mjs",
+    "./src/app/mobile-viewport.css",
+    "./src/app/mobile-viewport.mjs",
     "./src/app/opening-ink.mjs",
     "./src/app/paper-booklets.mjs",
     "./src/app/pattern-hint-copy.mjs",
@@ -60,9 +62,12 @@ self.DOT_AND_RULE_ASSETS = {
     "./src/app/print-phase.mjs",
     "./src/app/print-routes.mjs",
     "./src/app/progress-order.mjs",
+    "./src/app/quick-rule-data.mjs",
+    "./src/app/quick-rule-plates.mjs",
     "./src/app/quick-rules.mjs",
     "./src/app/random-worker.mjs",
     "./src/app/ring-hint-copy.mjs",
+    "./src/app/ripple-calibration.mjs",
     "./src/app/rule-examples.mjs",
     "./src/app/session.mjs",
     "./src/app/settings-data.mjs",
@@ -105,6 +110,7 @@ self.DOT_AND_RULE_ASSETS = {
     "./src/logic/rigid-line.mjs",
     "./src/logic/ring-hints.mjs",
     "./src/logic/rings.mjs",
+    "./src/logic/ripple-minimum.mjs",
     "./src/logic/rotation-prints.mjs",
     "./src/logic/round-difficulty.mjs",
     "./src/logic/route-hints.mjs",

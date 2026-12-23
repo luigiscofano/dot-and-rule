@@ -21,6 +21,7 @@ Sur ordinateur, le plateau est à gauche d’Annuler, d’Indice et des Règles 
 
 
 Le guide illustré intègre chaque règle à une comparaison de plateaux corrects et incorrects, avec les cases mises en évidence et un exemple résolu dans les règles rapides. Ces exemples sont indépendants de la partie et vérifiés par le moteur.
+Les cartes de règles rapides utilisent deux petits dessins vectoriels légendés, montrant une configuration permise et une interdite avec un bref rappel.
 Dans Slantwise, Sight Line et Tandem, **Imprimer le niveau** ouvre une fiche en noir et blanc avec les indices et la solution sur une page séparée. Utilisez la boîte de dialogue d’impression du navigateur pour imprimer ou enregistrer un PDF.
 
 [Carnet papier expérimental · 9 niveaux à imprimer](docs/caderno-de-papel/README.md) (en portugais, hors du catalogue principal).
@@ -46,6 +47,8 @@ Le dépôt n’est pas déployé publiquement.
 [Jouez en local](#play) · [Collection de jeux](#games) · [Livres](#books) · [Guides et vérification](#verification)
 
 <a id="play"></a>
+La bibliothèque de carnets personnels, le nom, le contenu et les options d’impression partagent une même surface, avec des séparateurs discrets. Les revues prêtes restent sur leur propre étagère.
+
 ## Jouez en local
 
 Exécutez la commande depuis une copie du dépôt et ouvrez l’adresse locale. Sous Windows, utilisez `py` au lieu de `python3`. Jouez sans compte, configuration ni données personnelles.
@@ -71,7 +74,7 @@ L’anglais est la langue initiale ; le portugais brésilien, l’espagnol et le
 
 L’application affiche les jeux juste sous la marque, regroupés par catégorie. La vue par défaut présente une colonne sur mobile et quatre cartes par rangée sur ordinateur. Sélectionnez un titre dans le catalogue, qui affiche tous les jeux regroupés par style. Le bouton Menu revient au catalogue sans effacer la progression. Ouvrir un jeu, changer de niveau ou revenir au catalogue ramène en haut de l’écran. L’ouverture respecte la préférence de réduction des animations. Le logo complet reste visible un instant avant de laisser place au menu. Dans chaque jeu, l’en-tête indique le niveau ou la difficulté du niveau aléatoire ; la graine reste interne. Dans l’en-tête, la lune active le mode sombre et le soleil active le mode clair, avec des icônes monochromes. Aucun panneau de tour n’apparaît par défaut ; sélectionnez Aide pour afficher le panneau de raisonnement.
 
-La catégorie bleue Lignes présente, dans cet ordre, Slantwise, Underpass, Inflow, Seams et Perforate. Halfway est troisième dans la catégorie rouge Position, et Dial clôt la catégorie jaune Motifs. Dans les paramètres, la grille compacte utilise des cartes légères : Calendrier et Niveaux partagent une rangée sous le nom sur tous les écrans. Vous pouvez aussi régler la langue ou l’apparence. Le navigateur retient ces préférences. La section À propos du projet se trouve à côté de la carte Préférences sur ordinateur et en dessous sur mobile.
+La catégorie bleue Lignes présente, dans cet ordre, Slantwise, Underpass, Inflow, Seams et Wave. Perforate occupe la troisième place dans la catégorie jaune Motifs. L’ordre par défaut de Progression et les listes de jeux Sur papier suivent le menu, sans modifier les ordres personnalisés ni les carnets enregistrés. Halfway est troisième dans la catégorie rouge Position, et Dial clôt la catégorie jaune Motifs. Dans les paramètres, la grille compacte utilise des cartes légères : Calendrier et Niveaux partagent une rangée sous le nom sur tous les écrans. Vous pouvez aussi régler la langue ou l’apparence. Le navigateur retient ces préférences. La section À propos du projet se trouve à côté de la carte Préférences sur ordinateur et en dessous sur mobile.
 
 Le mode libre est le mode par défaut. Activez Mode assisté dans le jeu pour bloquer un coup qui rend le plateau impossible à résoudre, sans révéler la solution. Si la vérification ne permet pas de conclure, le jeu le signale. Indice, Annuler et Recommencer restent des commandes distinctes. Recommencer demande une confirmation dans le jeu sans effacer les niveaux terminés. L’Indice analyse la grille actuelle : il propose le premier coup, montre un coup qui permet de continuer ou signale un coup incompatible à revoir. Avec au moins trois décisions dont l’incompatibilité est prouvée, l’Indice peut restaurer la dernière position atteinte qui avait encore une solution, même si la grille était vide. Annuler rétablit la position précédant cette restauration. L’Indice n’ajoute pas de pièces de la solution et ne révèle pas la réponse complète. L’indice affiche la même figure que sur la grille pour indiquer la pièce, avec un nom accessible. Le × est une annotation, pas une contrainte.
 
@@ -146,7 +149,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 
 **Position. Distance et exclusion**
 
-**Règles et objectif:** Trouvez les points cachés. Chaque indice donne la distance jusqu’au point le plus proche, en passant par les côtés, même sur les indices.
+**Règles et objectif:** Utilisez le moins de points cachés possible (le compteur affiche le minimum démontré). Chaque indice donne la distance jusqu’au point le plus proche, en passant par les côtés, même sur les indices.
 
 **Symboles et indices:** Nombres : distances au point le plus proche ; croix : cases impossibles ; compteur : points trouvés.
 
@@ -615,6 +618,8 @@ La campagne actuelle de 100 niveaux de Halfway conserve les dix plateaux introdu
 
 **Première approche:** Un sommet à zéro exclut toute diagonale qui le toucherait. Vérifiez les deux extrémités de chaque nouveau trait.
 
+**Indice :** privilégie une diagonale forcée par un zéro, un sommet de coin/bord/intérieur au quota maximal ou un compte restant qui détermine toutes les cases libres voisines. Il signale une case et le sommet numéroté, explique pourquoi et ne trace jamais la diagonale à votre place.
+
 **Erreur courante:** Une diagonale touche deux sommets, pas quatre. N’écartez pas une boucle pour elle-même : les règles exigent un trait par case et le respect des comptes affichés.
 
 **Stratégie avancée:** À un sommet numéroté, retranchez de l’indice les extrémités déjà tracées et comptez les cases indécises encore capables de l’atteindre. Si les deux nombres coïncident, toutes doivent contribuer ; s’il ne manque aucune extrémité, écartez toutes les diagonales restantes du sommet. Vérifiez ensuite l’autre extrémité de chaque trait imposé.
@@ -983,7 +988,7 @@ python3 tools/check-edition.py
 <details>
 <summary>Jeu, clavier et résultats</summary>
 
-Le défi quotidien propose un accès au premier niveau. Sur ordinateur, la grille s’adapte à sa taille ; sur mobile, la grille s’adapte à la largeur disponible sans commande d’agrandissement. Le pincement est bloqué pendant le jeu, sans empêcher le défilement ni le zoom hors jeu. Les flèches déplacent le focus, Entrée alterne les marques, U/H/R annulent, demandent un indice et recommencent. Pour les jeux à cycle, 1–3 sélectionnent les marques et 0 efface. La carte de victoire ne révèle ni la solution ni les données sauvegardées.
+Le défi quotidien propose un accès au premier niveau. Sur ordinateur, la grille s’adapte à sa taille ; sur mobile, la grille s’adapte à la largeur disponible sans commande d’agrandissement. Pendant le jeu tactile, y compris sur Safari iPhone/iPad et dans l’application installée, le viewport demande une échelle de 1 et bloque le pincement dans tout le document. Le défilement à un doigt et le zoom hors jeu sont préservés ; le navigateur garde le contrôle du zoom d’accessibilité. Les flèches déplacent le focus, Entrée alterne les marques, U/H/R annulent, demandent un indice et recommencent. Pour les jeux à cycle, 1–3 sélectionnent les marques et 0 efface. La carte de victoire ne révèle ni la solution ni les données sauvegardées.
 
 </details>
 

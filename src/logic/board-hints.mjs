@@ -36,6 +36,12 @@ function nextMove(id,level,s,solution,evidence){
   });
   if(pairGame(id)&&selected!==null)
     return open.find(({cell,value})=>cell===selected||value===selected)??open[0]??null;
+  // Vértices de zero ou totalmente preenchidos são deduções visíveis de
+  // um único passo; o movimento continua vindo da solução compatível atual.
+  if(id==='25'){
+    const direct=open.find(move=>['slant-zero','slant-full'].includes(evidence(move)?.key));
+    if(direct)return direct;
+  }
   return open.find(move=>evidence(move)?.key==='backbeat-column')??open.find(evidence)??open[0]??null;
 }
 

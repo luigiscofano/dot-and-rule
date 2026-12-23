@@ -4,13 +4,41 @@ import {flowChannels} from './inflow.mjs';
 import {tandemDomains} from './tandem.mjs';
 import {trailNext} from './trails.mjs';
 import {strideOptions} from './paired-routes.mjs';
+import {cornerTerms} from './deductions.mjs';
 
 const sameRow=(a,b,w)=>Math.floor(a/w)===Math.floor(b/w);
+
+// Em Slantwise, cornerTerms usa a mesma geometria que o motor: cada par
+// (casa, orientação) descreve a diagonal que toca um vértice. A borda e os
+// cantos têm menos casas possíveis. A contagem já colocada reduz a cota.
+function slantEvidence(level,board){
+  const forced=new Map(),shapes=board.shapes;
+  for(const [index,n] of Object.entries(level.c)){
+    const vertex=Number(index),terms=cornerTerms(level.w,vertex);
+    const free=terms.filter(([cell])=>!Object.hasOwn(shapes,cell));
+    const placed=terms.filter(([cell,touch])=>shapes[cell]===touch).length;
+    const missing=n-placed;
+    if(!free.length||(missing!==0&&missing!==free.length))continue;
+    const key=n===0?'slant-zero':n===terms.length?'slant-full':missing===0?'slant-saturated':
+      missing===1?'slant-last':'slant-fill';
+    const priority=n===0||n===terms.length?0:1;
+    for(const [cell,touch] of free){
+      const value=missing===0?1-touch:touch,id=`${cell}:${value}`;
+      if(!forced.has(id)||forced.get(id).priority>priority)
+        forced.set(id,{key,vertex,n,placed,missing,available:free.length,priority});
+    }
+  }
+  // Só a orientação efetivamente proposta recebe a justificativa. Uma
+  // diagonal que não atende a contagem nunca herda a explicação da outra.
+  return ({cell,value})=>forced.get(`${cell}:${value}`);
+}
+
 
 export function hintEvidence(id,level,board){
   // Use primeiro uma pista que o jogador consegue conferir sem completar a fase.
   // Só chamamos o movimento de obrigatório quando a regra local o demonstra.
   const {w}=level;
+  if(id==='25')return slantEvidence(level,board);
   if(id==='07'){
     const clues=Object.entries(level.c).map(([key,count])=>{
       const cell=+key;

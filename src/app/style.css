@@ -787,9 +787,29 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
   .hub-label-short { display:inline; }
 }
 
-/* Biblioteca e editor têm hierarquias independentes; no celular, ficam empilhados. */
-.paper-workspace { display:grid; grid-template-columns:minmax(215px, .75fr) minmax(0, 1.6fr); gap:16px; align-items:start; }
-.paper-editor { display:grid; gap:12px; min-width:0; }
+/* O caderno é uma única superfície: a biblioteca é a margem da folha e
+   os três passos do editor são seções, não cartões independentes. */
+.paper-workspace.paper-panel { display:grid; grid-template-columns:minmax(215px,.75fr) minmax(0,1.6fr); gap:0; align-items:stretch; padding:0; }
+.paper-workspace.paper-workspace--empty { grid-template-columns:minmax(0,1fr); }
+.paper-workspace .paper-library { min-width:0; padding:clamp(12px,2.5vw,22px); border-inline-end:1px solid var(--divider,var(--fine)); }
+.paper-workspace--empty .paper-library { border:0; }
+.paper-workspace--empty #paper-status:not(:empty) { padding-inline:clamp(12px,2.5vw,22px); }
+.paper-editor { display:grid; gap:0; min-width:0; align-content:start; }
+.paper-block { min-width:0; padding:clamp(12px,2.5vw,22px); background:transparent; }
+.paper-block+.paper-block { border-block-start:1px solid var(--divider,var(--fine)); }
+.paper-block h3 { margin:0; font:700 clamp(17px,2vw,20px)/1.2 var(--serif); }
+.paper-workspace .paper-library-list,.paper-workspace .extra-paper-list { gap:0; }
+.paper-workspace .paper-library-row,.paper-workspace .extra-paper-row { background:transparent; border:0; border-radius:0; }
+.paper-workspace .paper-library-row+.paper-library-row,.paper-workspace .extra-paper-row+.extra-paper-row { border-block-start:1px solid var(--divider,var(--fine)); }
+.paper-workspace .paper-library-row:has([aria-pressed=true]) { background:var(--surface,var(--wash)); border-radius:6px; box-shadow:inset 3px 0 var(--red); }
+.paper-workspace .paper-library-open { padding-inline:10px 3px; }
+.paper-workspace .extra-paper-row { padding-inline:0; }
+.paper-workspace .extra-paper-row strong { min-width:0; overflow-wrap:anywhere; }
+.paper-workspace .paper-row-controls button { min-width:44px; }
+.paper-workspace .paper-booklet-settings .extra-preview { width:auto; min-height:44px; justify-self:end; padding-inline:18px; }
+.paper-workspace .paper-booklet-add { grid-template-columns:minmax(0,1fr) auto; align-items:end; margin-bottom:12px; }
+.paper-workspace .paper-booklet-add [data-action=paper-add] { white-space:normal; }
+
 .paper-panel { border:1px solid var(--fine); border-radius:10px; background:var(--paper); padding:14px; min-width:0; }
 .paper-panel h2 { margin:0; font:700 19px/1.2 var(--serif); }
 .paper-panel header { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:12px; border:0; padding:0; }
@@ -822,10 +842,17 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
 .paper-delete-name { display:block; margin-top:12px; overflow-wrap:anywhere; }
 .paper-delete-dialog .restart-options [value=delete] { border-color:var(--red); background:var(--rose); }
 @media(max-width:700px) {
-  .paper-workspace { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .paper-workspace.paper-panel { grid-template-columns:minmax(0,1fr); }
+  .paper-workspace .paper-library { border-inline-end:0; border-block-end:1px solid var(--divider,var(--fine)); }
+  .paper-workspace--empty .paper-library { border:0; }
+  .paper-workspace .paper-booklet-add { grid-template-columns:minmax(0,1fr); justify-items:start; }
+  .paper-workspace .paper-booklet-settings .extra-preview { width:100%; justify-self:stretch; }
+  .paper-workspace .paper-row-controls button { min-width:36px; }
 }
 @media(max-width:360px) {
   .paper-panel { padding:11px; }
+  .paper-workspace.paper-panel { padding:0; }
+  .paper-workspace .paper-row-controls button { min-width:36px; }
   .paper-booklet-fields { grid-template-columns:minmax(0,1fr); }
 }
 .paper-preview-dialog .paper-print-page { display:grid; gap:6px; margin-top:10px; }
@@ -937,4 +964,12 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
 @media(max-width:919px){
   .play-layout.hint-near-board { grid-template-areas:"intro" "hint" "field" "sidebar" "save"; }
   .play-layout.hint-near-board > [data-active-hint] { grid-area:hint; width:min(100%,530px); margin-inline:auto; }
+}
+
+/* Slantwise: um círculo fino no vértice explica a origem da dedução; a
+   orientação fica no cartão e na casa tracejada, sem revelar outra barra. */
+.play-layout .field .slant [data-vertex-hint] {
+  outline:2px solid var(--hint-mark); outline-offset:1px;
+  border-color:var(--hint-mark); color:var(--ink); background:var(--paper);
+  font-weight:700;
 }

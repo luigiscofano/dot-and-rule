@@ -1,3 +1,4 @@
+import {rippleCalibration} from './ripple-calibration.mjs';
 import {campaign} from './campaign.mjs';
 import {campaignExpansion} from './campaign-expansion.mjs';
 import {repairInflowCampaign} from './campaign-inflow-repairs.mjs';
@@ -13,10 +14,15 @@ const definitions=new Map(campaign.map(({id,levels})=>{
     return {...entry,difficulty,data:id==='06'?repairInflowCampaign(number,entry.data):entry.data};
   })??levels;
   // Os mapas históricos continuam disponíveis para auditar e reabrir os diários.
-  const calibration=id==='24'?halfwayCalibration:id==='28'?tandemCalibration:null;
-  const ordered=original.map(entry=>calibration?.[entry.number]?{
+  const calibration=id==='24'?halfwayCalibration:id==='28'?tandemCalibration:id==='03'?rippleCalibration.levels:null;
+  let ordered=original.map(entry=>calibration?.[entry.number]?{
     ...entry,data:calibration[entry.number],rebalance:true,revision:(entry.revision??1)+1,
   }:entry);
+  if(id==='03'){
+    const byNumber=new Map(ordered.map(entry=>[entry.number,entry]));
+    ordered=rippleCalibration.order.map((number,i)=>({...byNumber.get(number),
+      difficulty:i<10?'easy':i<25?'medium':i<50?'hard':i<75?'expert':'extreme'}));
+  }
   return [id,{ordered,byNumber:new Map(ordered.map(entry=>[entry.number,entry])),
     originalByNumber:new Map(original.map(entry=>[entry.number,entry]))}];
 }));

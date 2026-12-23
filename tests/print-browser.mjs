@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH});
 const origin=process.env.APP_URL??'http://127.0.0.1:8765';
 try{
   for(const width of [390,1440]){
@@ -36,6 +36,13 @@ try{
     assert.equal(await page.locator('#paper-add-game option').count(),16);
     assert.equal(await page.locator('#paper-filter option').count(),17);
     assert.equal(await page.locator('.paper-magazine-grid .paper-magazine-card').count(),16);
+    const displayOrder=['28','27','24','01','03','25','07','06','13','21','26','30','22','29','08','20'];
+    assert.deepEqual(await page.locator('#paper-add-game option').evaluateAll(options=>options.map(o=>o.value)),displayOrder);
+    assert.deepEqual(await page.locator('#paper-filter option').evaluateAll(options=>options.map(o=>o.value).filter(Boolean)),displayOrder);
+    assert.deepEqual(await page.locator('.paper-magazine-grid .paper-magazine-card').evaluateAll(cards=>cards.map(c=>c.dataset.action.slice(-2))),displayOrder);
+    for(const [id,category] of [['21','lines'],['22','patterns']]){
+      assert.equal(await page.locator('[data-action=paper-magazine-'+id+'] .extra-emblem').getAttribute('data-category'),category);
+    }
     assert.equal(await page.locator('.paper-mixed-grid .paper-magazine-card').count(),3);
     await page.locator('[data-action="paper-magazine-28"]').click();
     const magazine=page.locator('.paper-preview-dialog');
@@ -165,5 +172,72 @@ try{
     assert.equal(await page.locator('.extra-paper-row').count(),0);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.close();
+  }
+  // A estante de revistas é separada; cada caderno personalizado é uma
+  // única superfície contínua, mesmo em 320px, no tema escuro e com textos longos.
+  for(const width of [320,390,1440]){
+    for(const lang of ['en','pt-BR','es','fr']){
+      for(const theme of ['light','dark']){
+        const page=await browser.newPage({viewport:{width,height:844},hasTouch:width<500,
+          reducedMotion:'reduce',serviceWorkers:'block',colorScheme:theme});
+        await page.addInitScript(lang=>localStorage.setItem('dot-and-rule.save.v1',JSON.stringify({version:1,lang})),lang);
+        await page.goto(origin+'/#paper');
+        const workspace=page.locator('.paper-workspace');
+        const geometry=()=>workspace.evaluate(el=>{
+          const bounds=el.getBoundingClientRect(),lib=el.querySelector('.paper-library'),editor=el.querySelector('.paper-editor');
+          const l=lib.getBoundingClientRect(),e=editor.getBoundingClientRect();
+          const blocks=[...editor.querySelectorAll(':scope > .paper-block')];
+          const rects=blocks.map(block=>block.getBoundingClientRect());
+          const transparent=blocks.every(block=>getComputedStyle(block).backgroundColor==='rgba(0, 0, 0, 0)');
+          const separators=blocks.slice(1).every(block=>parseFloat(getComputedStyle(block).borderBlockStartWidth)===1);
+          const contiguous=rects.slice(1).every((r,i)=>Math.abs(r.top-rects[i].bottom)<=1);
+          const relation=innerWidth<=700?Math.abs(l.bottom-e.top)<=1:Math.abs(l.right-e.left)<=1;
+          return transparent&&separators&&contiguous&&relation&&!el.querySelector('.paper-panel')&&
+            [...el.querySelectorAll('button,input,select')].every(control=>{
+              const c=control.getBoundingClientRect();
+              return c.left>=bounds.left-1&&c.right<=bounds.right+1&&c.width>0&&c.height>=43;
+            })&&document.documentElement.scrollWidth<=innerWidth+1;
+        });
+        assert.equal(await page.locator('.paper-magazines .paper-magazine-card').count(),19);
+        assert.equal(await workspace.locator('.paper-magazines').count(),0);
+        assert.ok(await geometry(),`${width}px ${lang} ${theme}: folha contínua`);
+        await page.locator('[data-action=paper-new]').click();
+        await page.locator('#paper-name').fill('Caderno pessoal · 0123456789 ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+        await page.locator('#paper-add-game').selectOption('28');
+        await page.locator('#paper-add-level').selectOption('1');
+        await page.locator('[data-action=paper-add]').click();
+        await page.locator('#paper-add-level').selectOption('2');
+        await page.locator('[data-action=paper-add]').click();
+        assert.equal(await workspace.locator('.extra-paper-row').count(),2);
+        await workspace.locator('[data-action="paper-up-28:2"]').click();
+        assert.ok(await workspace.locator('.extra-paper-row').first().locator('[data-action="paper-remove-28:2"]').count());
+        assert.ok(await geometry(),`${width}px ${lang} ${theme}: conteúdo e controles sem corte`);
+        for(const layout of ['1','2','4']){
+          await page.locator('#paper-layout').selectOption(layout);
+          await workspace.locator('[data-action=preview-paper]').click();
+          const preview=page.locator('.paper-preview-dialog');
+          assert.equal(await preview.locator('article').count(),2);
+          await preview.locator('form button').click();
+        }
+        await workspace.locator('[data-action=paper-open-1]').click();
+        assert.equal(await workspace.locator('.extra-paper-row').count(),3);
+        await workspace.locator('[data-action=paper-open-2]').click();
+        assert.equal(await page.locator('#paper-layout').inputValue(),'4');
+        await workspace.locator('[data-action=paper-delete-2]').click();
+        await page.locator('.paper-delete-dialog [value=delete]').click();
+        await page.locator('.paper-delete-dialog').waitFor({state:'detached'});
+        assert.equal(await workspace.locator('.paper-library-row').count(),1);
+        await workspace.locator('[data-action=paper-delete-1]').click();
+        await page.locator('.paper-delete-dialog [value=delete]').click();
+        await page.locator('.paper-delete-dialog').waitFor({state:'detached'});
+        await workspace.locator('.paper-editor').waitFor({state:'detached'});
+        assert.equal(await workspace.locator('.paper-editor').count(),0);
+        assert.ok(await workspace.evaluate(el=>el.classList.contains('paper-workspace--empty')));
+        await workspace.locator('[data-action=paper-new]').click();
+        assert.ok(await geometry(),`${width}px ${lang} ${theme}: recriação`);
+        await page.close();
+        console.log(`Caderno unificado: ${width}px · ${lang} · ${theme}`);
+      }
+    }
   }
 }finally{await browser.close();}

@@ -19,6 +19,7 @@ On desktop, the board sits to the left of Undo, Hint and illustrated Quick rules
 
 
 The illustrated guide integrates each rule into a side-by-side correct/incorrect board comparison, with marked cells and a fully solved quick-rule example. These examples are separate from the currently played puzzle and checked by the game engine.
+The quick-rule cards use two small, labelled vector examples that explain a specific allowed and forbidden configuration, with one short reminder.
 For Slantwise, Sight Line and Tandem, **Print level** opens a black-and-white worksheet with the clues and a solution on a separate page. Use the browser print dialog to print or save a PDF.
 
 [Experimental paper puzzle booklet · 9 printable levels](docs/caderno-de-papel/README.md) (Portuguese; separate from the main catalogue).
@@ -44,6 +45,8 @@ The playable edition is published on GitHub Pages.
 [Play locally](#play) · [Game collection](#games) · [Books](#books) · [Guides and verification](#verification)
 
 <a id="play"></a>
+The personal booklet library, name, contents and print settings now share one continuous workspace, with dividers rather than independent cards. Ready-made magazines remain on their own shelf.
+
 ## Play locally
 
 Run the command below from a checkout and open the local address. On Windows, use `py` instead of `python3`. Start immediately; no account, setup or personal data is required.
@@ -69,7 +72,7 @@ English is the default; Brazilian Portuguese, Spanish and French are available. 
 
 The app opens directly below the wordmark with games grouped by category. On phones the default view is a single list; on desktops the first row has four games. Select a title from the catalogue, which displays all games grouped by style. The Menu button returns to the catalogue without losing your progress. Opening a game, switching levels and returning to the catalogue always start at the top. The opening respects reduced motion. The finished logo holds briefly before the menu appears. In a game, the header shows the level or the random difficulty; the seed stays internal. The header uses line-drawn moon and sun icons to switch to dark and light mode. The game does not show a turn panel by default; select Hint to open the reasoning panel.
 
-The blue Lines category lists Slantwise, Underpass, Inflow, Seams and Perforate, in that order. Halfway is third in the red Position category, and Dial closes the yellow Patterns category. Settings has a compact view with light cards: Calendar and Levels sit side by side below the game name on every screen. Settings also lets you change the language or appearance. The browser remembers those preferences. About the project sits alongside the Preferences card on desktop and below it on phones.
+The blue Lines category lists Slantwise, Underpass, Inflow, Seams and Wave, in that order. Perforate is third in the yellow Patterns category. The default Progress order and On Paper game lists follow the menu, while custom orders and saved booklets remain unchanged. Halfway is third in the red Position category, and Dial closes the yellow Patterns category. Settings has a compact view with light cards: Calendar and Levels sit side by side below the game name on every screen. Settings also lets you change the language or appearance. The browser remembers those preferences. About the project sits alongside the Preferences card on desktop and below it on phones.
 
 Free play is the default. Turn on Assisted mode inside any game to reject a move when it proves impossible to finish the puzzle; no solution is shown. If a difficult search cannot decide, the game says it could not verify the move. Hint, Undo and Restart are separate controls. Restart asks for confirmation inside the game and leaves completed levels intact. Hint uses the current board: it shows an opening move, highlights one valid continuation after you play, or points to a conflicting move you can review. With at least three proven incompatible decisions, Hint can restore the most recent position you reached that still had a solution (even an empty board). Undo reverses the restoration. It never adds solution pieces or reveals the full solution. The hint card shows the piece to place using the same shape as the board, with accessible text. Pencil-mark × entries are notes, not constraints.
 
@@ -144,7 +147,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 
 **Position. Distance and exclusion**
 
-**Rules and goal:** Find the hidden dots. A clue is its distance to the nearest dot, counting side steps even across clues.
+**Rules and goal:** Use the fewest hidden dots possible (the counter shows the proven minimum). A clue is its distance to the nearest dot, counting side steps even across clues.
 
 **Symbols and clues:** Numbers: nearest-dot distances; crosses: impossible cells; counter: dots found.
 
@@ -615,6 +618,8 @@ The current 100-level Halfway campaign keeps the ten introductory boards and red
 
 **First approach:** A zero corner excludes every diagonal that would touch it. Check each new slash against both endpoints.
 
+**Hint:** The game prefers a forced diagonal from a zero, a full corner/edge/interior vertex, or a clue whose remaining quota determines all adjacent open cells. It highlights one cell and the relevant numbered vertex, explains why, and never places the diagonal for you.
+
 **Common mistake:** A diagonal touches two corners, not four. Do not reject a loop simply because it is a loop; the rules only prescribe one stroke per cell and the numbered counts.
 
 **Advanced approach:** At a numbered vertex, subtract the ends already drawn from the clue, then count the undecided cells that can still reach it. If the counts match, all those cells must contribute; if none are needed, every remaining diagonal must turn away. Check the other end of each forced stroke next.
@@ -983,7 +988,7 @@ python3 tools/check-edition.py
 <details>
 <summary>Playing, keyboard and sharing</summary>
 
-New players can try the first campaign puzzle from the daily board. On desktop, small boards scale down and larger boards retain more space. On phones, boards fit the available width without a separate enlargement control. Pinch zoom is disabled during touch play; ordinary scrolling and zoom outside play remain available. The arrow keys move focus, Enter cycles the mark; U/H/R undo, hint, restart. In cell-cycle games, 1–3 select the available marks and 0 erases. The victory panel next to the controls keeps the solved board visible and offers a shareable card without the solution or private saved data.
+New players can try the first campaign puzzle from the daily board. On desktop, small boards scale down and larger boards retain more space. On phones, boards fit the available width without a separate enlargement control. During touch play, including Safari on iPhone/iPad and the installed app, the viewport requests scale 1 and blocks pinch gestures at the document level. One-finger scrolling and zoom outside play remain available; the browser retains control of its accessibility zoom. The arrow keys move focus, Enter cycles the mark; U/H/R undo, hint, restart. In cell-cycle games, 1–3 select the available marks and 0 erases. The victory panel next to the controls keeps the solved board visible and offers a shareable card without the solution or private saved data.
 
 </details>
 

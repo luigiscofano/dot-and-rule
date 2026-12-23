@@ -42,10 +42,11 @@ export function gameFromHash(hash) {
 }
 
 // A vitrine começa por mecânicas distintas que são fáceis de reconhecer pelo ícone.
+export const catalogGroups=Object.freeze(['position','lines','patterns']);
 const editorialOrder = {
   position: ['28','27','24','01','03'],
-  lines: ['25','07','06','13','22'],
-  patterns: ['26','30','21','29','08','20'],
+  lines: ['25','07','06','13','21'],
+  patterns: ['26','30','22','29','08','20'],
 };
 
 function gamesInGroup(games,group) {

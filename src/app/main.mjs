@@ -31,8 +31,9 @@ import {preferenceCopy,parseBackup,mergeBackup,downloadBackup,moveFeedback} from
 import {quickRules} from './quick-rules.mjs';
 import {canPrintFromBoard,printPhase,printPhaseLabel,printableBooklet,printSheets,printableMagazine,magazineKeys,magazineLabels,mixedMagazine,mixedMagazineIds} from './print-phase.mjs';
 import {revealHintNotice} from './hint-viewport.mjs';
+import {installPlayViewport} from './mobile-viewport.mjs';
 import {boardKeydown,focusAfterAction} from './keyboard.mjs';
-import {catalogNumbers,entranceCopy,gameFromHash,gameMenu,showOpening,themeIcon,wordmark} from './entrance.mjs';
+import {catalogGroups,catalogNumbers,entranceCopy,gameFromHash,gameMenu,showOpening,themeIcon,wordmark} from './entrance.mjs';
 import {enableButtonMotion} from './button-motion.mjs';
 import {archiveRound,archiveStartFor,openDailyCalendar} from './daily-calendar.mjs';
 import {dailyFromKey,dailyPuzzle,dailyStamp,dailyStreak,nextDailyRollover} from './daily-menu.mjs';
@@ -59,21 +60,13 @@ function renderAppUpdate(state=appInstall.state){
 panel?.addEventListener('click',event=>{
   if(event.target.closest('[data-pwa="update"]')) appInstall.update();
 });
-const groups = ['position','lines','patterns'];
+const groups = catalogGroups;
 const numbers = catalogNumbers(groups,games);
 const defaultProgressOrder=[...numbers.keys()];
 let progressOrder=readProgressOrder(storage,defaultProgressOrder),progressOrderDialog;
 let menu = true, randomOpen = false, randomDifficulty = difficulties[0], message = null;
 const wideGame=matchMedia('(min-width: 920px)');
-// Bloqueia a pinça apenas durante partidas em telas de toque. Um dedo continua
-// rolando a tela normalmente; fora do jogo, a ampliação acessível é preservada.
-const touchPlay=()=>!menu&&(matchMedia('(pointer: coarse)').matches||(!wideGame.matches&&navigator.maxTouchPoints>0));
-const blockPinch=event=>{
-  if(touchPlay()&&event.cancelable&&(!event.touches||event.touches.length>1))event.preventDefault();
-};
-for(const name of ['touchstart','touchmove','gesturestart','gesturechange']){
-  document.addEventListener(name,blockPinch,{capture:true,passive:false});
-}
+const syncPlayViewport=installPlayViewport(window,document,()=>!menu);
 
 let hub='menu';
 const motion=hubMotion(root,()=>menu&&!dailyCalendar?.dialog.open&&!campaignDialog?.open?hub:null,switchHub);
@@ -484,6 +477,7 @@ function previewPaper(magazineId){
   dialog.showModal();
 }
 function render() {
+  syncPlayViewport();
   document.documentElement.lang = save.lang;
   document.querySelector("#copyright-link").textContent=t("copyright");
   renderAppUpdate();
@@ -605,6 +599,11 @@ function render() {
     if(!mark)continue;
     mark.setAttribute('data-board-hint',guided.wrong?'error':detail.status==='next'?'next':'review');
     if(index===0){mark.setAttribute('data-board-hint-primary','');mark.setAttribute('aria-describedby','active-hint-description');}
+  }
+  for(const vertex of guided?.vertices??[]){
+    const clue=root.querySelector('.field [data-slant-vertex="'+vertex+'"]');
+    clue?.setAttribute('data-vertex-hint','');
+    clue?.setAttribute('aria-describedby','active-hint-description');
   }
   if(celebrate)celebrateVictory(root,{reducedMotion:save.reduceMotion});
 }

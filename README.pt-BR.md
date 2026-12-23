@@ -19,6 +19,7 @@ Em Slantwise, Sight Line e Tandem, **Imprimir fase** abre uma folha em preto e b
 
 
 O guia ilustrado integra cada regra à comparação de tabuleiros corretos e incorretos, com casas destacadas e uma solução completa nas regras rápidas. Os exemplos são separados da fase em jogo e validados pelo motor.
+Os cartões de regras rápidas usam dois desenhos vetoriais pequenos e legendados, com uma configuração permitida e outra proibida e um lembrete curto.
 [Caderno de papel experimental · 9 fases para imprimir](docs/caderno-de-papel/README.md), à parte do catálogo principal.
 
 No celular, a dica e a casa realçada entram em vista sem outro toque; em tabuleiros altos, o cartão pode subir para junto do tabuleiro, sem sobreposição. As coordenadas visíveis são curtas (L/C), com os nomes completos no anúncio acessível. A dica informa uma ação e seu motivo lógico breve, sem repetir as regras completas. O cartão mantém o fundo de papel e o azul calmo; contorno tracejado indica próximo passo e contorno duplo hachurado indica revisão, sem alerta vermelho de derrota.
@@ -42,6 +43,8 @@ A edição jogável está publicada no GitHub Pages.
 [Jogue localmente](#play) · [Coleção de jogos](#games) · [Livros](#books) · [Guias e verificação](#verification)
 
 <a id="play"></a>
+A biblioteca de cadernos pessoais, o nome, o conteúdo e as opções de impressão compartilham uma mesma superfície, com divisórias discretas. As revistas prontas permanecem em uma estante separada.
+
 ## Jogue localmente
 
 Execute o comando abaixo a partir de um clone e abra o endereço local. No Windows, use `py` em vez de `python3`. Não é preciso criar conta, configurar ou fornecer dados pessoais.
@@ -67,7 +70,7 @@ Inglês é o padrão; também há português brasileiro, espanhol e francês. A 
 
 O app abre com os jogos logo abaixo da marca, agrupados por categoria. A visualização padrão tem uma coluna no celular e quatro cartões por linha no computador. Selecione um título no catálogo, que exibe todos os jogos agrupados por estilo. O botão Menu volta ao catálogo sem perder o progresso. Abrir um jogo, mudar de fase e voltar ao catálogo sempre leva ao topo da tela. A abertura respeita a preferência por movimento reduzido. A marca completa fica visível por um instante antes de dar lugar ao menu. Dentro de cada jogo, o cabeçalho mostra a fase ou a dificuldade da fase aleatória; a semente permanece interna. No cabeçalho, a lua ativa o modo escuro e o sol ativa o claro, com ícones de traço monocromático. A aba “Sua vez” não aparece; selecione Dica para abrir o quadro de raciocínio.
 
-Na seção azul (Linhas), a ordem é Slantwise, Underpass, Inflow, Seams e Perforate. Halfway é o terceiro em Posição (vermelha), e Dial fecha Padrões (amarela). Em Configurações, a Grade compacta usa cartões leves: Calendário e Fases ficam lado a lado em uma faixa abaixo do nome em todas as telas. Você também pode ajustar idioma e aparência. O navegador lembra essas preferências. A seção Sobre o projeto fica ao lado do cartão de Preferências no computador e abaixo dele no celular.
+Na seção azul (Linhas), a ordem é Slantwise, Underpass, Inflow, Seams e Wave. Perforate é o terceiro em Padrões (amarela). A ordem padrão de Progresso e as listas de jogos em No Papel seguem o menu, preservando as ordens personalizadas e os cadernos salvos. Halfway é o terceiro em Posição (vermelha), e Dial fecha Padrões (amarela). Em Configurações, a Grade compacta usa cartões leves: Calendário e Fases ficam lado a lado em uma faixa abaixo do nome em todas as telas. Você também pode ajustar idioma e aparência. O navegador lembra essas preferências. A seção Sobre o projeto fica ao lado do cartão de Preferências no computador e abaixo dele no celular.
 
 O modo livre é o padrão. Ative Modo assistido dentro de qualquer jogo para bloquear uma jogada que torna o tabuleiro impossível de resolver, sem revelar a solução. Se a verificação não for conclusiva, o jogo informa isso. Dica, Desfazer e Reiniciar são controles separados. O reinício pede confirmação dentro do jogo e não apaga fases concluídas. A Dica lê o tabuleiro atual: indica o primeiro movimento, destaca uma jogada que permite continuar ou aponta uma jogada conflitante para revisar. Com pelo menos três decisões comprovadamente incompatíveis, a Dica pode restaurar a última posição que você alcançou e ainda tinha solução, mesmo que o tabuleiro estivesse vazio. Desfazer reverte essa recuperação. A Dica não acrescenta peças da solução nem mostra a resposta inteira. O cartão mostra a mesma figura do tabuleiro para indicar a peça, com nome acessível. O × é uma anotação, não uma restrição.
 
@@ -142,7 +145,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 
 **Posição. Distância e exclusão**
 
-**Regras e objetivo:** Encontre os pontos ocultos. Cada pista indica a distância ao ponto mais próximo; conte passos pelos lados, inclusive sobre pistas.
+**Regras e objetivo:** Use o menor número possível de pontos ocultos (o contador mostra o mínimo comprovado). Cada pista indica a distância ao ponto mais próximo; conte passos pelos lados, inclusive sobre pistas.
 
 **Símbolos e pistas:** Números: distâncias ao ponto mais próximo; cruzes: casas impossíveis; contador: pontos encontrados.
 
@@ -611,6 +614,8 @@ A campanha atual de 100 fases de Halfway preserva os dez tabuleiros introdutóri
 
 **Primeira abordagem:** Um vértice com zero elimina toda diagonal que o tocaria. Confira as duas pontas de cada novo traço.
 
+**Dica:** prioriza uma diagonal forçada por zero, cota máxima do canto/borda/interior ou contagem restante que determina todas as casas livres vizinhas. Destaca uma casa e o vértice numerado correspondente, explica o motivo e não coloca a barra automaticamente.
+
 **Erro comum:** Uma diagonal toca dois vértices, não quatro. Não descarte um ciclo só por ser um ciclo: as regras exigem um traço por casa e o cumprimento das contagens numeradas.
 
 **Estratégia avançada:** Num vértice numerado, subtraia da pista as pontas já desenhadas e conte as casas indecisas que ainda podem tocá-lo. Se os números coincidirem, todas elas precisam contribuir; se não faltar nenhuma ponta, todas as diagonais restantes devem se afastar. Depois, confira a outra ponta de cada traço forçado.
@@ -979,7 +984,7 @@ python3 tools/check-edition.py
 <details>
 <summary>Jogabilidade, teclado e compartilhamento</summary>
 
-Quem começa pelo desafio diário pode experimentar a fase 1 sem perder o desafio. No computador, grades pequenas têm escala menor; nas grandes, o tabuleiro ganha espaço. No celular, os tabuleiros se ajustam à largura disponível, sem botão de ampliação. O gesto de pinça é bloqueado durante as partidas; a rolagem com um dedo e a ampliação fora do jogo continuam disponíveis. As setas movem o foco e Enter alterna a marca; U/H/R desfazem, pedem dica e reiniciam. Nos jogos de ciclo, 1–3 escolhem as marcas disponíveis e 0 apaga. O painel de vitória conserva o tabuleiro visível e permite compartilhar um cartão de resultado sem revelar a solução nem dados salvos.
+Quem começa pelo desafio diário pode experimentar a fase 1 sem perder o desafio. No computador, grades pequenas têm escala menor; nas grandes, o tabuleiro ganha espaço. No celular, os tabuleiros se ajustam à largura disponível, sem botão de ampliação. Durante partidas por toque, inclusive no Safari de iPhone/iPad e no app instalado, o viewport solicita escala 1 e bloqueia o gesto de pinça no documento inteiro. A rolagem com um dedo e a ampliação fora do jogo continuam disponíveis; a ampliação de acessibilidade é controlada pelo navegador. As setas movem o foco e Enter alterna a marca; U/H/R desfazem, pedem dica e reiniciam. Nos jogos de ciclo, 1–3 escolhem as marcas disponíveis e 0 apaga. O painel de vitória conserva o tabuleiro visível e permite compartilhar um cartão de resultado sem revelar a solução nem dados salvos.
 
 </details>
 
