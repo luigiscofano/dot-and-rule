@@ -79,6 +79,8 @@ Les commandes compactes Comment jouer et Mode assisté ont des pictogrammes, une
 
 Utilisez **Menu** pour revenir au catalogue. Le bouton **⋯**, sur la même ligne, ouvre les options du jeu, dont le niveau aléatoire, et assombrit l’arrière-plan. Pour changer la langue, le thème ou la vue du catalogue, revenez au Menu et ouvrez Paramètres. Une animation discrète confirme la victoire et révèle les flèches du niveau précédent et suivant.
 
+Une nouvelle victoire réunit trois points colorés autour de la marque cursive authentique au centre du plateau. Le point final tombe, de petites formes célèbrent puis disparaissent ; le résultat et la navigation restent visibles. La réduction des animations désactive cette célébration.
+
 Dans la campagne, un contour plein signale une victoire sans mode assisté, un contour pointillé son utilisation, et une simple coche une victoire ancienne dont le mode est inconnu. L’état de réussite figure sur le bouton du niveau, sans légende séparée dans le jeu.
 
 </details>

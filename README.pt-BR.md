@@ -77,6 +77,8 @@ Os controles compactos Como jogar e Modo assistido usam ícones desenhados e tê
 
 Use **Menu** para voltar ao catálogo. O botão **⋯**, na mesma linha, abre as opções do jogo, incluindo a fase aleatória, e escurece o fundo. Para mudar idioma, tema ou visualização do catálogo, volte ao Menu e abra Configurações. Ao concluir, uma animação discreta indica a vitória e aparecem as setas de fase anterior e próxima fase.
 
+Uma vitória nova reúne três pontos coloridos ao redor da marca cursiva autêntica no centro do tabuleiro. O ponto final pinga, pequenas formas celebram e a animação desaparece; o resultado e a navegação permanecem visíveis. O movimento reduzido desativa a celebração.
+
 As fases da campanha ganham contorno contínuo quando concluídas sem usar o modo assistido, pontilhado quando houve assistência; vitórias antigas sem modo registrado exibem apenas o ✓. O estado de conclusão fica no botão da fase, sem uma legenda separada no jogo.
 
 </details>

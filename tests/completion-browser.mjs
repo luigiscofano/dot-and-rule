@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {revealPlayControl,selectPlayLanguage,togglePlayTheme} from './play-controls.mjs';
+import {revealPlayControl,selectPlayLanguage,togglePlayTheme,reloadDocument} from './play-controls.mjs';
 import {campaignLevels} from '../src/app/campaign-order.mjs';
 import {chromium} from 'playwright';
 
@@ -40,7 +40,7 @@ try {
     assert.equal(await (await revealPlayControl(page,'l2')).getAttribute('data-completion'),'unassisted');
     assert.equal(await style('l2'),'solid');
     await press('assist');
-    await page.reload();
+    await reloadDocument(page);
     assert.equal(await (await revealPlayControl(page,'l2')).getAttribute('data-completion'),'unassisted');
     assert.equal(await page.locator('.victory-fresh').count(),0);
     await press('back-level');
@@ -56,7 +56,10 @@ try {
     assert.equal(await style('l1'),'dotted');
     // Uma dica explícita impede que a tentativa seja registrada como sem ajuda.
     await press('hint');
-    await page.reload();
+    const assistance=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('dot-and-rule.save.v1')).sessions['01:1']?.assistanceUsed);
+    assert.equal(await assistance(),true,'A dica é registrada antes de recarregar');
+    await reloadDocument(page);
+    assert.equal(await assistance(),true,'A recarga do documento preserva a dica');
     for(const i of [3,6,11]) await press('c'+i);
     assert.equal(await style('l1'),'dotted');
     await press('restart');
@@ -72,7 +75,7 @@ try {
       save.completed['01:10']='assisted';
       localStorage.setItem(key,JSON.stringify(save));
     });
-    await page.reload();
+    await reloadDocument(page);
     assert.equal(await style('l1'),'none');
     assert.equal(await el('l1').locator('.phase-check').count(),1);
     assert.match(await (await revealPlayControl(page,'l1')).getAttribute('aria-label'),/modo não registrado/);

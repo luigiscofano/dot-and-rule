@@ -79,6 +79,8 @@ The compact, illustrated How to play and Assisted mode controls stay easy to tap
 
 Use **Menu** to return to the catalogue. The **⋯** button on the same row opens game options, including random levels, and dims the background. For language, theme or catalogue layout, return to Menu and open Settings. Finish a board to reveal a brief victory animation and navigate between levels of the same game.
 
+A fresh victory briefly gathers three colored dots around the authentic cursive brand mark at the center of the board. The final period lands, small puzzle shapes celebrate, and the animation disappears; the result and navigation remain visible. Reduced motion skips the celebration.
+
 Campaign levels have a solid outline after an unassisted-mode win and a dotted outline if assisted mode was used; older wins without a recorded mode show a checkmark only. The completion status is on the level button, without a separate in-game legend.
 
 </details>

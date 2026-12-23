@@ -19,6 +19,7 @@ import {playPolishCopy,firstCampaign,boardWidth,directKey,shareIcon,openShareRes
 import {attemptClock,timerText,resetAttempt} from './attempt-clock.mjs';
 import {recordTimedCompletion} from './personal-bests.mjs';
 import {personalBestNotice} from './personal-best-ui.mjs';
+import {celebrateVictory,victoryBadge} from './victory-celebration.mjs';
 import { assistCopy } from './assist-copy.mjs';
 import {technique,tutorialCopy} from './tutorial-copy.mjs';
 import {tutorials} from './tutorial-data.mjs';
@@ -584,11 +585,7 @@ function render() {
   const announcement=done?t('levelComplete')+(recordNotice.announcement?' '+recordNotice.announcement:''):notice?t(kind)+': '+(guided?.accessibleText??detailText):'';
   // Mantenha a região viva fora da área re-renderizada para que sua alteração seja anunciável.
   if(liveStatus.textContent!==announcement) liveStatus.textContent=announcement;
-  const check=`<svg class="victory-mark" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
-    <circle class="victory-ring" cx="18" cy="18" r="11" pathLength="1"/>
-    <path class="victory-tick" d="m12.8 18 3.5 3.5 7-7" pathLength="1"/>
-    ${celebrate?'<path class="victory-flourish" d="m18 4v-2m10 6 2-2m2 12h2m-6 10 2 2M18 32v2m-10-6-2 2M4 18H2M8 8 6 6"/>':''}
-  </svg>`;
+  const check=victoryBadge();
   const completedMode=s.assistanceUsed===true?'share-help':save.completed[save.active]==='unassisted'?'share-solo':save.completed[save.active]==='assisted'?'share-help':'share-legacy';
   const victory=done?`<section class="victory ${celebrate?'victory-fresh':''}" aria-labelledby="victory-heading">
     <h2 id="victory-heading">${check}${t('levelComplete')}</h2><p class="victory-result">${t(completedMode)}</p>${recordNotice.html}
@@ -609,7 +606,7 @@ function render() {
     mark.setAttribute('data-board-hint',guided.wrong?'error':detail.status==='next'?'next':'review');
     if(index===0){mark.setAttribute('data-board-hint-primary','');mark.setAttribute('aria-describedby','active-hint-description');}
   }
-  if(celebrate&&wideGame.matches)root.querySelector('.victory-fresh')?.setAttribute('data-celebration','');
+  if(celebrate)celebrateVictory(root,{reducedMotion:save.reduceMotion});
 }
 root.addEventListener('click',event=>{
   const pressed = event.target.closest('button[data-action]');
