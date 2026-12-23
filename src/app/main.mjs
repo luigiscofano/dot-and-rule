@@ -31,8 +31,9 @@ import {preferenceCopy,parseBackup,mergeBackup,downloadBackup,moveFeedback} from
 import {quickRules} from './quick-rules.mjs';
 import {canPrintFromBoard,printPhase,printPhaseLabel,printableBooklet,printSheets,printableMagazine,magazineKeys,magazineLabels,mixedMagazine,mixedMagazineIds} from './print-phase.mjs';
 import {revealHintNotice} from './hint-viewport.mjs';
+import {installPlayViewport} from './mobile-viewport.mjs';
 import {boardKeydown,focusAfterAction} from './keyboard.mjs';
-import {catalogNumbers,entranceCopy,gameFromHash,gameMenu,showOpening,themeIcon,wordmark} from './entrance.mjs';
+import {catalogGroups,catalogNumbers,entranceCopy,gameFromHash,gameMenu,showOpening,themeIcon,wordmark} from './entrance.mjs';
 import {enableButtonMotion} from './button-motion.mjs';
 import {archiveRound,archiveStartFor,openDailyCalendar} from './daily-calendar.mjs';
 import {dailyFromKey,dailyPuzzle,dailyStamp,dailyStreak,nextDailyRollover} from './daily-menu.mjs';
@@ -59,21 +60,13 @@ function renderAppUpdate(state=appInstall.state){
 panel?.addEventListener('click',event=>{
   if(event.target.closest('[data-pwa="update"]')) appInstall.update();
 });
-const groups = ['position','lines','patterns'];
+const groups = catalogGroups;
 const numbers = catalogNumbers(groups,games);
 const defaultProgressOrder=[...numbers.keys()];
 let progressOrder=readProgressOrder(storage,defaultProgressOrder),progressOrderDialog;
 let menu = true, randomOpen = false, randomDifficulty = difficulties[0], message = null;
 const wideGame=matchMedia('(min-width: 920px)');
-// Bloqueia a pinça apenas durante partidas em telas de toque. Um dedo continua
-// rolando a tela normalmente; fora do jogo, a ampliação acessível é preservada.
-const touchPlay=()=>!menu&&(matchMedia('(pointer: coarse)').matches||(!wideGame.matches&&navigator.maxTouchPoints>0));
-const blockPinch=event=>{
-  if(touchPlay()&&event.cancelable&&(!event.touches||event.touches.length>1))event.preventDefault();
-};
-for(const name of ['touchstart','touchmove','gesturestart','gesturechange']){
-  document.addEventListener(name,blockPinch,{capture:true,passive:false});
-}
+const syncPlayViewport=installPlayViewport(window,document,()=>!menu);
 
 let hub='menu';
 const motion=hubMotion(root,()=>menu&&!dailyCalendar?.dialog.open&&!campaignDialog?.open?hub:null,switchHub);
@@ -421,7 +414,7 @@ function openCampaign(game,openerAction){
 const booklets=readBooklets(storage);
 let paperAddGame='25';
 let paperDialog;
-let progressTier='all',recordGame='all',recordMode='all',recordExpanded=false;
+let progressTier='all',recordGame='all',recordMode='all',recordExpanded=false,progressExpanded=false;
 function confirmDeleteBooklet(id){
   const book=booklets.books.find(entry=>entry.id===id);
   if(!book||paperDialog?.open)return;
@@ -458,7 +451,8 @@ function previewPaper(magazineId){
   const keys=isMagazine?(edition?.keys??magazineKeys(magazineId,campaignLevels(magazineId))):includedPhases(book);
   const entries=keys.map(key=>({key,level:getLevel(key)}));
   let layout=isMagazine?1:book.layout;
-  const renderSheets=onlyPuzzle=>(isMagazine?printableMagazine:printableBooklet)(entries,lang,onlyPuzzle,layout,edition);
+  const bookTitle=book?.name||t('paper-booklet')+' '+book?.id;
+  const renderSheets=onlyPuzzle=>isMagazine?printableMagazine(entries,lang,onlyPuzzle,layout,edition):printableBooklet(entries,lang,onlyPuzzle,layout,bookTitle);
   const sheets=renderSheets(true);
   if(!sheets){if(status)status.textContent=t('paper-error');return;}
   const dialog=document.createElement('dialog');
@@ -484,6 +478,7 @@ function previewPaper(magazineId){
   dialog.showModal();
 }
 function render() {
+  syncPlayViewport();
   document.documentElement.lang = save.lang;
   document.querySelector("#copyright-link").textContent=t("copyright");
   renderAppUpdate();
@@ -501,9 +496,9 @@ function render() {
     liveStatus.textContent='';
     const stored=writeSave(storage,save);
     const date=new Date();
-    catalogDate=hub==='menu'?dailyStamp(date):null;
+    catalogDate=hub==='menu'||hub==='progress'?dailyStamp(date):null;
     const view=hub==='settings'?settingsPage({t,options:languageOptions(save.lang),save,action})
-      :hub==='progress'?progressPage({t,action,games:progressOrder.map(gameFor),levelsFor:campaignLevels,completed:save.completed,tier:progressTier,date,records:save.personalBests,recordGame,recordMode,recordExpanded,lang:save.lang,language})
+      :hub==='progress'?progressPage({t,action,games:progressOrder.map(gameFor),levelsFor:campaignLevels,completed:save.completed,activityDays:save.activityDays,tier:progressTier,date,progressExpanded,records:save.personalBests,recordGame,recordMode,recordExpanded,lang:save.lang,language})
       :hub==='paper'?paperPage({t,action,gameFor,levelsFor:campaignLevels,books:booklets.books,book:activeBook(booklets),addGame:paperAddGame,language:languages.indexOf(save.lang)})
       :gameMenu({groups,games,numbers,t,action,compact:save.compact,language,lang:save.lang,
         dailyStatus:id=>{const round=dailyPuzzle(date,id);return {...dailyStreak(save.completed,round),difficulty:round?.difficulty};},
@@ -606,6 +601,22 @@ function render() {
     mark.setAttribute('data-board-hint',guided.wrong?'error':detail.status==='next'?'next':'review');
     if(index===0){mark.setAttribute('data-board-hint-primary','');mark.setAttribute('aria-describedby','active-hint-description');}
   }
+  for(const vertex of guided?.vertices??[]){
+    const clue=root.querySelector('.field [data-slant-vertex="'+vertex+'"]');
+    clue?.setAttribute('data-vertex-hint','');
+    clue?.setAttribute('aria-describedby','active-hint-description');
+  }
+  // O retângulo é a jogada de Perforate: pinte o perímetro inteiro da
+  // peça comprovadamente incompatível, não dois quadrados independentes.
+  if(game.id==='22'&&guided?.wrong){
+    for(const move of detail.conflictMoves??[detail.move]){
+      if(move?.kind!=='shapes')continue;
+      const region=root.querySelector('.field [data-cover-from="'+move.cell+'"][data-cover-to="'+move.value+'"]');
+      if(!region)continue;
+      region.classList.add('cover-error');
+      for(const cell of [move.cell,move.value])root.querySelector('.field [data-action="c'+cell+'"]')?.classList.add('cover-error-pin');
+    }
+  }
   if(celebrate)celebrateVictory(root,{reducedMotion:save.reduceMotion});
 }
 root.addEventListener('click',event=>{
@@ -635,7 +646,7 @@ root.addEventListener('click',event=>{
     progressOrderDialog=openProgressOrder({order:progressOrder,defaults:defaultProgressOrder,games,t,
       onSave:order=>{
         if(!writeProgressOrder(storage,order))return false;
-        progressOrder=order;render();return true;
+        progressOrder=order;progressExpanded=true;render();return true;
       },
       onClose:()=>{progressOrderDialog=null;root.querySelector('[data-action="progress-reorder"]')?.focus({preventScroll:true});}});
     return;
@@ -865,11 +876,11 @@ async function importPlayerBackup(file){
     dialog.remove();
     if(dialog.returnValue!=='import')return;
     mergeLatestPersonalBests(storage,save);
-    const oldCompleted=save.completed,oldRecords=save.personalBests,oldBooks={active:booklets.active,books:booklets.books};
+    const oldCompleted=save.completed,oldRecords=save.personalBests,oldDays=save.activityDays,oldBooks={active:booklets.active,books:booklets.books};
     const merged=mergeBackup(save,booklets,backup);
-    save.completed=merged.completed;save.personalBests=merged.personalBests;Object.assign(booklets,merged.booklets);
+    save.completed=merged.completed;save.personalBests=merged.personalBests;save.activityDays=merged.activityDays;Object.assign(booklets,merged.booklets);
     if(!writeBooklets(storage,booklets)||!writeSave(storage,save)){
-      save.completed=oldCompleted;save.personalBests=oldRecords;Object.assign(booklets,oldBooks);
+      save.completed=oldCompleted;save.personalBests=oldRecords;save.activityDays=oldDays;Object.assign(booklets,oldBooks);
       writeSave(storage,save);writeBooklets(storage,booklets);
       explain('settings-backup-save-error');return;
     }
@@ -879,6 +890,7 @@ async function importPlayerBackup(file){
 }
 root.addEventListener('toggle',e=>{
   if(menu&&hub==='progress'&&e.target.id==='personal-best-details')recordExpanded=e.target.open;
+  if(menu&&hub==='progress'&&e.target.id==='game-progress-details')progressExpanded=e.target.open;
 },true);
 root.addEventListener('change',e=>{
   if(menu&&hub==='progress'&&['record-game','record-mode'].includes(e.target.id)){
@@ -889,7 +901,7 @@ root.addEventListener('change',e=>{
     render();root.querySelector('#'+id)?.focus({preventScroll:true});return;
   }
   if(menu&&hub==='progress'&&e.target.id==='progress-tier'){
-    progressTier=e.target.value;render();root.querySelector('#progress-tier')?.focus({preventScroll:true});return;
+    progressTier=e.target.value;progressExpanded=true;render();root.querySelector('#progress-tier')?.focus({preventScroll:true});return;
   }
   if(menu&&hub==='paper'&&e.target.id.startsWith('paper-')){
     const {id,value}=e.target;
@@ -935,7 +947,7 @@ window.addEventListener('popstate',()=>{
 });
 function refreshDailyMenu(){
   if(dailyCalendar?.dialog.open){dailyCalendar.refresh();return;}
-  if(!menu||(hub==='menu'&&catalogDate!==dailyStamp())){
+  if(!menu||((hub==='menu'||hub==='progress')&&catalogDate!==dailyStamp())){
     const focused=document.activeElement?.dataset.action;
     render();
     if(focused)root.querySelector(`[data-action="${CSS.escape(focused)}"]`)?.focus({preventScroll:true});

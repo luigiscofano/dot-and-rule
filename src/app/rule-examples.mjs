@@ -30,16 +30,16 @@ const cases={
    'Le même reflet s’applique à un axe diagonal ; ne décalez ni ne tournez le motif.'],{fixture:{level:{w:3,axis:'d',g:[1]},board:{dots:[3]}}})
  ],
  '03':[
-  c([1,2,3,6],dots([1],[2]),[
+  c([2,3,7],dots([2],[3]),[
    'Clue 2 requires a nearest dot exactly two orthogonal steps away, not one.',
    'A pista 2 exige ponto mais próximo a dois passos ortogonais, não a um.',
    'El 2 exige un punto más cercano a dos pasos ortogonales, no a uno.',
    'L’indice 2 exige un point le plus proche à deux pas orthogonaux, et non un.']),
-  c([1,6,11],dots([11],[]),[
-   'All clues must match and the board needs exactly the stated number of dots (3 here).',
-   'Todas as pistas precisam bater e a grade exige o total indicado de pontos (aqui, 3).',
-   'Todas las pistas deben coincidir y la cuadrícula exige el total de puntos indicado (3 aquí).',
-   'Tous les indices doivent correspondre et le plateau exige le total indiqué (3 ici).'])
+  c([2,9,10],dots([10],[]),[
+   'All clues must match and the board needs the minimum number of dots (3 here).',
+   'Todas as pistas precisam bater e a grade exige o mínimo indicado de pontos (aqui, 3).',
+   'Todas las pistas deben coincidir y la cuadrícula exige el mínimo de puntos indicado (3 aquí).',
+   'Tous les indices doivent correspondre et le plateau exige le minimum indiqué (3 ici).'])
  ],
  '06':[
   c([0,1,4,5],links({5:8,8:5}),[
@@ -322,5 +322,5 @@ export function ruleBoard(id,level,session,t,{focus=[],kind='good',tracks=[]}={}
   const selectors=cells.map(i=>'[data-rule-plate="'+scope+'"] .board > .cell:nth-child('+(i+1)+')').join(',');
   const arrows=id==='06'?focus.map(i=>'[data-rule-plate="'+scope+'"] [data-arrow-from="'+i+'"]').join(','):'';
   const rays=id==='27'?focus.filter(i=>Object.hasOwn(level.c,i)).map(i=>'[data-rule-plate="'+scope+'"] .sight-clue:nth-child('+(i+1)+') .sight-ray-cell').join(','):'';
-  return '<div class="rule-plate" data-rule-plate="'+scope+'">'+'<style>'+(selectors?selectors+'{box-shadow:inset 0 0 0 2px var(--rule-mark);}':'')+(arrows?arrows+'{stroke:var(--rule-mark);stroke-width:.085;}':'')+(rays?rays+'{display:block;background:color-mix(in srgb,var(--rule-mark) 9%,transparent);}':'')+'</style>'+markup+'</div>';
+  return '<div class="rule-plate" data-rule-plate="'+scope+'">'+'<style>'+(selectors?selectors+'{box-shadow:inset 0 0 0 2px var(--rule-mark);}':'')+(arrows?arrows+'{stroke:var(--rule-mark);stroke-width:.075;}':'')+(rays?rays+'{display:block;background:color-mix(in srgb,var(--rule-mark) 9%,transparent);}':'')+'</style>'+markup+'</div>';
 }

@@ -47,8 +47,11 @@ jobs:
           node tests/accessibility-browser.mjs
           node tests/attempt-browser.mjs
           node tests/personal-bests-browser.mjs
+          node tests/app-streak-browser.mjs
           node tests/compact-hints-browser.mjs
           node tests/hint-recovery-browser.mjs
+          node tests/slantwise-hints-browser.mjs
+          node tests/mobile-viewport-browser.mjs
   cross-browser:
     runs-on: ubuntu-24.04
     strategy:
@@ -72,3 +75,4 @@ jobs:
           done
           node tests/browser.mjs
           node tests/click-reversal-browser.mjs
+          if [ "$DAR_BROWSER" = webkit ]; then node tests/mobile-viewport-browser.mjs; fi

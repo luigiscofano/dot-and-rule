@@ -11,6 +11,12 @@ Use Node.js 22 or later. Run `node --test tests/logic.test.mjs` for the independ
 
 `entrance.test.mjs` cobre a rota inicial, a ordem editorial do catálogo, o catálogo completo sem faixa de filtros e o agrupamento por estilo, e os quatro idiomas. O roteiro de navegador confirma o catálogo antes do primeiro tabuleiro, mostra as três categorias e só então inicia uma partida; no Chromium também verifica a evolução dos dois traços, a pausa antes do ponto e a saída da abertura pelo teclado.
 
+`print-browser.mjs` também verifica a superfície unificada dos cadernos pessoais em 320, 390 e 1440 px, nos quatro idiomas e dois temas, com criação, edição, reordenação, prévia de 1/2/4 fases, exclusão e recriação.
+
+`print-phase.test.mjs` e `print-browser.mjs` verificam a capa e as duas folhas de regras das revistas e cadernos, os 16 contrastes, o fundo branco, os desafios sem parágrafos repetidos, a paginação A4 real e a separação de quatro gabaritos por folha.
+
+`compact-hints-browser.mjs` audita os contornos internos das 16 peças, níveis iniciais e finais, celular e computador, claro e escuro; verifica também a região incompatível real de Perforate e a geometria das setas de Inflow.
+
 O navegador verifica a confirmação de reinício no próprio jogo, com foco inicial na opção segura, cancelamento, Escape, confirmação e temas claro/escuro. O controle é exercitado nos 16 jogos.
 
 O navegador verifica o rodapé de autoria e a seção Sobre nos quatro idiomas, em celular e desktop, sem mostrar Sobre na área de jogo. No catálogo regular e no compacto, os créditos aparecem logo após o último jogo, sem ficar atrás da barra fixa do celular.
@@ -155,3 +161,10 @@ A suíte de navegador cobre as três páginas do hub, a persistência de idioma/
 Os testes de regras ilustradas conferem que todos os jogos possuem pelo menos dois contrastes (solução correta e configuração que viola uma regra), verificados pelo validador real, textos nos quatro idiomas e figuras inertes. A validação visual cobre regras rápidas e Como jogar em diferentes larguras.
 
 A validação de vitória E2 em `victory-browser.mjs` conclui os 16 jogos com clique real no celular e computador. Verifica o centro da grade, assinatura autêntica, camada inerte, remoção após o efeito ou navegação, ausência de repetição após recarga, e movimento reduzido do sistema e das configurações.
+
+`node --test tests/app-streak.test.mjs` verifica datas reais de vitória, múltiplos jogos, repetições, virada de Brasília, backups antigos e barra geral independente de filtro. `node tests/app-streak-browser.mjs` verifica a vitória real sem cronômetro, acordeão, filtros, total e sequência nos quatro idiomas, dois temas e duas larguras.
+
+`node --test tests/slantwise-hints.test.mjs` verifica zero, quatro interno, dois na borda, cota satisfeita, cota restante e última casa, a orientação contrária e a ausência de falsa dedução local. Percorre as 100 fases até a vitória sem repetir casas e confere as cinco faixas geradas e os quatro idiomas. `node tests/slantwise-hints-browser.mjs` reproduz os três exemplos nas fases oficiais em celular e computador, valida realces e anúncio acessível, e confere que a barra só entra pelo clique do jogador.
+
+
+`mobile-viewport.test.mjs` testa detecção por toque/iPad, alternância do viewport, gestos múltiplos e preservação de um dedo. `mobile-viewport-browser.mjs` valida a regra em Chromium e WebKit em dispositivos emulados, incluindo entrada direta, menu e rolagem; não substitui um teste físico no iPhone.

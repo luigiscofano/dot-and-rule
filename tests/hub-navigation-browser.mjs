@@ -31,7 +31,7 @@ try{
           return size.left>=0&&size.right<=window.innerWidth+1&&size.right<=bounds.right+1&&size.height>=44;
         })&&document.documentElement.scrollWidth<=window.innerWidth;
       }),lang+' barra e página sem corte');
-      for(const [name,selector] of [['progress','.extra-progress-grid'],['paper','.extra-paper-list'],['settings','#settings-page']]){
+      for(const [name,selector] of [['progress','.progress-overall'],['paper','.extra-paper-list'],['settings','#settings-page']]){
         await nav.locator('[data-action="view-'+name+'"]').click();
         await page.locator(selector).waitFor();
         assert.equal(new URL(page.url()).hash,'#'+name);
@@ -44,7 +44,7 @@ try{
       await page.goBack();
       await page.locator('.extra-paper-list').waitFor();
       await page.goBack();
-      await page.locator('.extra-progress-grid').waitFor();
+      await page.locator('.progress-overall').waitFor();
       await page.goBack();
       await page.locator('.home-menu').waitFor();
       await context.close();

@@ -1,4 +1,6 @@
+import {normalizeRipple} from '../logic/ripple-minimum.mjs';
 import {normalizePersonalBests,mergePersonalBests} from './personal-bests.mjs';
+import {normalizeActivityDays,mergeActivityDays} from './activity-streak.mjs';
 import {backbeatHint,backbeatWon,generateBackbeat} from '../logic/backbeat.mjs';
 import {extremeCalibration,extremeSeedPrefix} from '../logic/extreme-random.mjs';
 import {dailyFingerprint} from '../logic/level-fingerprint.mjs';
@@ -15,7 +17,7 @@ import {generateRotation, rotate, rotationIds, rotationWon, unionInk} from '../l
 import { campaign } from './campaign.mjs';
 import {campaignEntry,campaignLevels} from './campaign-order.mjs';
 import {migrateInflowDraft} from './campaign-inflow-repairs.mjs';
-import {archivedDailyLevel,dailyArchiveStart,dailyDifficulties,dailyFromKey,dailyV3Start,legacyDailyPuzzle} from './daily-menu.mjs';
+import {archivedDailyLevel,dailyArchiveStart,dailyDifficulties,dailyFromKey,dailyV3Start,legacyDailyPuzzle,dailyStamp,rippleV2} from './daily-menu.mjs';
 import { checkInflow, flowChannels } from '../logic/inflow.mjs';
 import { tandemDomains, tandemHint, tandemVictory } from '../logic/tandem.mjs';
 import { splitVoteHint, splitVoteVictory } from '../logic/split-vote.mjs';
@@ -34,7 +36,7 @@ import { orthogonal } from '../logic/search.mjs';
 const publishedFingerprints=new Map();
 function isPublishedLevel(id,level){
   if(!publishedFingerprints.has(id)){
-    const published=[...campaignLevels(id).map(entry=>entry.data),...Object.values(dailyStock[id]??{}).map(entry=>entry[1])];
+    const published=[...campaignLevels(id).map(entry=>entry.data),...Object.keys(dailyStock[id]??{}).map(stamp=>archivedDailyLevel(id,stamp))];
     // Os dois dias da edição v2 também pertencem ao calendário público.
     for(let date=Date.parse(dailyArchiveStart);date<Date.parse(dailyV3Start);date+=86400000){
       published.push(getLevel(legacyDailyPuzzle(new Date(date),id).key));
@@ -58,8 +60,8 @@ const gameDefinitions = [
   { id: '13', title: 'Seams', group: 'lines', generate:(...a)=>generateCovers('13',...a) },
   { id: '17', title: 'Margin', group: 'position', generate: (...args) => generatePlacement('17',...args) },
   { id: '20', title: 'Dial', group: 'patterns', generate:(...a)=>generateRings('20',...a) },
-  { id: '21', title: 'Wave', group: 'patterns', generate: (...a) => generatePattern('21',...a) },
-  { id: '22', title: 'Perforate', group: 'lines', generate:(...a)=>generateCovers('22',...a) },
+  { id: '21', title: 'Wave', group: 'lines', generate: (...a) => generatePattern('21',...a) },
+  { id: '22', title: 'Perforate', group: 'patterns', generate:(...a)=>generateCovers('22',...a) },
   { id: '23', title: 'Stride', group: 'lines', generate:generateStride },
   { id: '24', title: 'Halfway', group: 'position', generate:generateHalfway },
   { id: '25', title: 'Slantwise', group: 'lines', generate: (...args) => generateDeduction('25',...args) },
@@ -101,7 +103,7 @@ export function campaignRevision(k) {
 const defaults = () => ({
   version: 1,
   lang: 'en', theme: 'auto', compact: false, assisted: false, sound: false, vibration: false, reduceMotion: false, timer: false, active: '28:1',
-  sessions: {}, completed: {}, personalBests: [], lastCampaign: Object.fromEntries(games.map(g=>[g.id,1])),
+  sessions: {}, completed: {}, personalBests: [], activityDays: [], lastCampaign: Object.fromEntries(games.map(g=>[g.id,1])),
   lastGroup: {position:'28',lines:'06',patterns:'29'},
 });
 export const validSavedKey = k => {
@@ -129,6 +131,7 @@ export function readSave(storage) {
     if (['light', 'dark', 'auto'].includes(raw.theme)) save.theme = raw.theme;
     const validKey=validSavedKey;
     save.personalBests=normalizePersonalBests(raw.personalBests,validKey);
+    save.activityDays=normalizeActivityDays(raw.activityDays);
     for (const [k, s] of Object.entries(raw.sessions ?? {})) {
       if (!validKey(k) || !s?.board || !Array.isArray(s.board.links) ||
           !Array.isArray(s.board.dots) || !Array.isArray(s.board.notes) ||
@@ -165,7 +168,9 @@ export function readSave(storage) {
     return save;
   } catch { return defaults(); }
 }
-export function recordCompletion(save, key, assistanceUsed) {
+export function recordCompletion(save, key, assistanceUsed, date=new Date()) {
+  // Uma fase repetida em outra data também representa um dia de jogo real.
+  save.activityDays=mergeActivityDays(save.activityDays,[dailyStamp(date)]);
   // Uma conclusão sem assistência não é rebaixada por uma nova tentativa assistida.
   if (save.completed[key] !== 'unassisted')
     save.completed[key] = assistanceUsed ? 'assisted' : 'unassisted';
@@ -177,7 +182,12 @@ export function mergeLatestPersonalBests(storage,save) {
   save.personalBests=mergePersonalBests(save.personalBests,other,validSavedKey);
 }
 export function writeSave(storage, save) {
-  try { mergeLatestPersonalBests(storage,save);storage.setItem(key, JSON.stringify(save)); return true; }
+  try {
+    mergeLatestPersonalBests(storage,save);
+    let other;try{other=JSON.parse(storage.getItem(key))?.activityDays;}catch{}
+    save.activityDays=mergeActivityDays(save.activityDays,other);
+    storage.setItem(key, JSON.stringify(save)); return true;
+  }
   catch { return false; }
 }
 
@@ -189,8 +199,12 @@ export function getLevel(k) {
     const game=gameFor(id);
     if(!daily||!game) throw new Error('Invalid daily puzzle');
     // A campanha pode corrigir pistas sem reescrever o desafio v1 de um dia passado.
-    if(daily.phase) return campaign.find(game=>game.id===daily.id).levels.find(entry=>entry.number===daily.phase).data;
+    if(daily.phase){
+      const level=campaign.find(game=>game.id===daily.id).levels.find(entry=>entry.number===daily.phase).data;
+      return id==='03'?normalizeRipple(level):level;
+    }
     if(value==='daily-v3')return archivedDailyLevel(id,daily.date);
+    if(id==='03'&&rippleV2[daily.date])return rippleV2[daily.date];
     if(dailyLevels.has(k)) return dailyLevels.get(k);
     const result=pickCalibrated(game,daily.difficulty,daily.seed,l=>won(id,l,newSession(l)));
     if(!result) throw new Error('Could not generate the daily puzzle');

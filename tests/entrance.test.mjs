@@ -18,8 +18,10 @@ test('o menu exibe todos os jogos em ordem editorial, em três seções de categ
     action:(id,label,options)=>`<button id="${id}" ${options.attrs??''}>${label}</button>`,completed:()=>0});
   assert.equal((html.match(/id="g\d+"/g)??[]).length,games.length);
   assert.deepEqual([...html.matchAll(/id="g(\d+)"/g)].map(match=>match[1]),[
-    '28','27','24','01','03','25','07','06','13','22','26','30','21','29','08','20',
+    '28','27','24','01','03','25','07','06','13','21','26','30','22','29','08','20',
   ]);
+  assert.equal(games.find(game=>game.id==='21').group,'lines');
+  assert.equal(games.find(game=>game.id==='22').group,'patterns');
   assert.doesNotMatch(html,/catalog-intro|catalog-filters|catalog-tagline/);
   for(const group of groups){
     assert.ok(html.includes(`class="guide-shelf" data-category="${group}"`));

@@ -1,5 +1,10 @@
 // EN, PT-BR, ES e FR: uma dedução local verificável, ou o foco da prova global.
 export const hintEvidenceCopy = {
+  'slant-zero':['The highlighted 0 cannot receive any diagonal.','O vértice 0 não pode receber nenhuma barra.','El vértice 0 no puede recibir ninguna diagonal.','Le sommet 0 ne peut recevoir aucun trait.'],
+  'slant-full':['Vertex {n} needs a diagonal from every adjacent cell.','O vértice {n} exige uma barra de cada casa vizinha.','El vértice {n} exige una diagonal de cada casilla vecina.','Le sommet {n} exige un trait de chaque case voisine.'],
+  'slant-saturated':['Vertex {n} already has {placed} ends; this diagonal must point away.','O vértice {n} já tem {placed} pontas; esta barra fica de fora.','El vértice {n} ya tiene {placed} extremos; esta diagonal no debe tocarlo.','Le sommet {n} a déjà {placed} extrémités ; ce trait ne doit pas le toucher.'],
+  'slant-last':['Vertex {n} needs one more end and only this cell remains.','Falta uma ponta no vértice {n}; só resta esta casa.','Falta un extremo en el vértice {n}; solo queda esta casilla.','Il manque une extrémité au sommet {n} ; seule cette case reste libre.'],
+  'slant-fill':['Vertex {n} still needs {missing} ends, one from each free cell.','Faltam {missing} pontas no vértice {n}, uma por casa livre.','Faltan {missing} extremos en el vértice {n}, uno por casilla libre.','Il manque {missing} extrémités au sommet {n}, une par case libre.'],
   'underpass-full':['The clue at {at} already has {n} ends.','A pista em {at} já tem {n} pontas.','La pista en {at} ya tiene {n} extremos.','L’indice en {at} a déjà {n} extrémités.'],
   'underpass-all':['The clue at {at} needs every remaining end to reach {n}.','A pista em {at} precisa de todas as pontas restantes para chegar a {n}.','La pista en {at} necesita todos los extremos restantes para llegar a {n}.','L’indice en {at} a besoin de toutes les extrémités restantes pour atteindre {n}.'],
   'backbeat-column':['Column {col} already has all {n} beats.','A coluna {col} já tem o total de batidas ({n}).','La columna {col} ya tiene sus {n} pulsos.','La colonne {col} a déjà ses {n} points.'],

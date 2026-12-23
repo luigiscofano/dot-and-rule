@@ -20,10 +20,16 @@ try{
       const style=()=>panel.evaluate(el=>{
         const css=getComputedStyle(el),heading=getComputedStyle(el.querySelector('b'));
         const mark=el.closest('.play-layout').querySelector('[data-board-hint]');
-        const marked=mark?getComputedStyle(mark):null;
+        const marked=mark?getComputedStyle(mark,"::after"):null;
         return {bg:css.backgroundColor,heading:heading.color,width:el.clientWidth,scroll:el.scrollWidth,height:el.getBoundingClientRect().height,
-          outline:marked?.outlineColor,kind:marked?.outlineStyle,pattern:marked?.backgroundImage};
+          outline:marked?.borderTopColor,kind:marked?.borderTopStyle,pattern:mark?getComputedStyle(mark).backgroundImage:null};
       });
+      const verifyInset=selector=>page.locator(selector).evaluateAll(marks=>marks.every(el=>{
+        if(el.classList.contains('on-mirror-axis'))return getComputedStyle(el.querySelector('.mirror-axis-mark')).display!=='none';
+        const rect=el.getBoundingClientRect(),css=getComputedStyle(el,'::after');
+        const inset=['top','left','right','bottom'].map(key=>parseFloat(css[key]));
+        return css.display!=='none'&&inset.every(n=>n>=1)&&rect.width>inset[1]+inset[2]&&rect.height>inset[0]+inset[3];
+      }));
       const expected=theme==='light'?'rgb(65, 103, 130)':'rgb(168, 198, 221)';
       for(const game of games){
         await page.goto(url+'#game-'+game.id);
@@ -37,6 +43,7 @@ try{
         assert.ok(actual.scroll<=actual.width+1,`${game.id} · ${lang}: texto cortado`);
         assert.ok(actual.height<=175,`${game.id} · ${lang}: ${actual.height}px`);
         assert.equal(actual.heading,expected);assert.equal(actual.outline,expected);assert.equal(actual.kind,'dashed');
+        assert.ok(await verifyInset('[data-board-hint]'),game.id+': contorno integralmente dentro da peça');
         const after=await stores();
         const key=Object.keys(after).find(k=>k.startsWith(game.id+':'));
         assert.deepEqual(after[key].board,before[key].board,'pedir dica não joga automaticamente');
@@ -49,20 +56,21 @@ try{
         // Confere a aparência de uma única marca incompatível sem fabricar uma jogada.
         const marked=page.locator('[data-board-hint-primary]');
         await marked.evaluate(el=>el.setAttribute('data-board-hint','error'));
-        const hatch=await marked.evaluate(el=>{const css=getComputedStyle(el);return {pattern:css.backgroundImage,outline:css.outlineStyle,color:css.outlineColor};});
+        const hatch=await marked.evaluate(el=>{const css=getComputedStyle(el,"::after");return {pattern:getComputedStyle(el).backgroundImage,outline:css.borderTopStyle,color:css.borderTopColor};});
         assert.match(hatch.pattern,/repeating-linear-gradient/,`${game.id}: hachura visível`);
         assert.equal(hatch.outline,'double');assert.equal(hatch.color,expected);
         await marked.evaluate(el=>el.setAttribute('data-board-hint','next'));
       }
-      if(mobile&&lang==='pt-BR'){
+      if(lang==='en'||lang==='pt-BR'){
         for(const game of games){
           await page.goto(url+'#game-'+game.id);await page.getByRole('heading',{name:game.title,exact:true}).waitFor();
           const last=campaignLevels(game.id).at(-1).number;
-          await (await revealPlayControl(page,'l'+last)).tap();
+          await (await revealPlayControl(page,'l'+last))[mobile?'tap':'click']();
           await act('[data-action="hint"]');await panel.waitFor();
           const visible=el=>{const r=el.getBoundingClientRect();return r.top>=-1&&r.bottom<=innerHeight+1;};
-          assert.ok(await panel.evaluate(visible),`${game.id}: dica da fase 100 visível`);
-          assert.ok(await page.locator('[data-board-hint-primary]').evaluate(visible),`${game.id}: marca da fase 100 visível`);
+          if(mobile)assert.ok(await panel.evaluate(visible),`${game.id}: dica da fase 100 visível`);
+          if(mobile)assert.ok(await page.locator('[data-board-hint-primary]').evaluate(visible),`${game.id}: marca da fase 100 visível`);
+          assert.ok(await verifyInset('[data-board-hint]'),game.id+': contornos da fase 100 dentro da peça');
           assert.equal(await panel.locator('button').count(),0);
           console.log(`Fase 100 · ${game.title}: texto e marca visíveis`);
         }
@@ -85,10 +93,27 @@ try{
       assert.match(wrong.pattern,/repeating-linear-gradient/);
       assert.ok(await page.locator(`[data-board-hint="error"][data-action="c${bad}"]`).count());
       assert.ok((await panel.textContent()).length<260);
-      if(lang==='en'){
+      if(lang==='en'||lang==='pt-BR'){
+        // Uma peça geometricamente admissível mas incompatível com a cobertura.
+        await page.goto(url+'#game-22');await page.getByRole('heading',{name:'Perforate',exact:true}).waitFor();
+        await (await revealPlayControl(page,'l1'))[mobile?'tap':'click']();
+        await act('.field [data-action="c0"]');await act('.field [data-action="c1"]');
+        await act('[data-action="hint"]');await panel.waitFor();
+        const region=page.locator('.field .covered-area.cover-error');
+        assert.equal(await region.count(),1);
+        assert.ok(await region.evaluate(el=>{
+          const css=getComputedStyle(el),b=el.getBBox(),svg=el.ownerSVGElement.viewBox.baseVal;
+          const specimen=document.createElement('span');specimen.style.color='var(--red)';el.closest('.field').append(specimen);
+          const red=getComputedStyle(specimen).color;specimen.remove();
+          return css.stroke===red&&css.fill.includes('cover-error-hatch')&&b.x>0&&b.y>0&&b.x+b.width<svg.width&&b.y+b.height<svg.height;
+        }));
+        assert.equal(await page.locator('.cover-error-pin').count(),2);
+        assert.ok(await page.locator('.cover-error-pin').evaluateAll(els=>els.every(el=>getComputedStyle(el,'::after').display==='none')));
+        assert.equal((await style()).bg,next.bg);
         // Inflow: uma seta realmente incompatível mantém sua geometria e cor
         // durante a revisão; hachuras são o fundo dos nós, não uma camada sobre o desenho.
         await page.goto(url+'#game-06');await page.getByRole('heading',{name:'Inflow',exact:true}).waitFor();
+        await (await revealPlayControl(page,'l1'))[mobile?'tap':'click']();
         const badArrow=page.locator('.field .arrow[data-arrow-from="0"][data-arrow-to="1"]');
         for(let i=0;i<4&&!await badArrow.count();i++)await act('.field [data-action="c0"]');
         await badArrow.waitFor();
@@ -97,7 +122,20 @@ try{
         await act('[data-action="hint"]');await panel.waitFor();
         assert.ok(await page.locator('.field [data-action="c0"][data-board-hint="error"]').count());
         assert.deepEqual(await badArrow.evaluate(arrowStyle),original,'A sugestão não encobre nem muda a seta desenhada.');
-        console.log(`Inflow · ${viewport.width}px: seta intacta na revisão`);
+        // Em modo livre, a direção oposta também precisa aparecer.
+        const opposite=page.locator('.field .arrow[data-arrow-from="1"][data-arrow-to="0"]');
+        for(let i=0;i<5&&!await opposite.count();i++)await act('.field [data-action="c1"]');
+        await opposite.waitFor();
+        assert.ok(await badArrow.count());
+        assert.ok(await badArrow.evaluate(el=>{
+          const layer=el.ownerSVGElement,other=layer.querySelector('[data-arrow-from="1"][data-arrow-to="0"]');
+          const shaft=el.previousElementSibling,reverse=other.previousElementSibling;
+          const a=shaft.getPointAtLength(shaft.getTotalLength()/2),b=reverse.getPointAtLength(reverse.getTotalLength()/2);
+          const paths=[el,other];
+          return Math.hypot(a.x-b.x,a.y-b.y)>.15&&paths.every(p=>getComputedStyle(p).stroke===getComputedStyle(p.previousElementSibling).stroke)&&
+            ![...layer.querySelectorAll('.channel')].some(line=>+line.getAttribute('x1')===.5&&+line.getAttribute('x2')===1.5&&+line.getAttribute('y1')===.5&&+line.getAttribute('y2')===.5);
+        }), 'Duas pistas azuis até os nós, sem trecho cinza intermediário');
+        console.log(`Inflow · ${viewport.width}px: setas opostas e revisão intactas`);
       }
       await page.close();
       console.log(`Dicas e revisão neutra: ${viewport.width}px · ${lang} · ${theme} · 16 jogos OK`);

@@ -1,3 +1,4 @@
+import {rippleMinimum,normalizeRipple} from './ripple-minimum.mjs';
 import { search } from './search.mjs';
 import { difficultyIndex, range, seeded, shuffle } from './generate.mjs';
 
@@ -29,17 +30,19 @@ export function sightRay(w,q,k,clues) {
   return ray;
 }
 const sum = (cells,n) => ({terms:cells.map(i=>[i,1]),lo:n,hi:n});
-const cache = new WeakMap();
-function constraints(id,l) {
-  if(cache.has(l)) return cache.get(l);
+const cache = new WeakMap(), legacyCache=new WeakMap();
+function constraints(id,l,legacy=false) {
+  const modelCache=legacy&&id==='03'?legacyCache:cache;
+  if(modelCache.has(l)) return modelCache.get(l);
   const w=l.w, count=id==='08'?w*(w+1)/2:w*w, dots=dotGames.includes(id);
   const positions=range(count).filter(i=>!dots||!Object.hasOwn(l.c,i));
   const givens = id==='08' ? l.givens : {};
   const tables = id==='08' ? cascadeTrios(w) : [];
   const sums=[], blocked=new Set();
+  const target=id==='03'&&!legacy?rippleMinimum(l).count:l.count;
   if (id==='25') for(const [q,n] of Object.entries(l.c)) sums.push({terms:cornerTerms(w,+q),lo:n,hi:n});
   if (dots) {
-    sums.push({...sum(positions,l.count),total:true});
+    sums.push({...sum(positions,target),total:true});
     for(const [q,clue] of Object.entries(l.c)) {
       if (id==='03') {
         positions.filter(i=>distance(i,+q,w)<clue).forEach(i=>blocked.add(i));
@@ -47,8 +50,8 @@ function constraints(id,l) {
       } else sums.push(sum(sightRay(w,+q,clue[0],l.c),clue[1]));
     }
   }
-  const result={count,positions,givens,tables,sums,blocked};
-  cache.set(l,result);
+  const result={count,positions,givens,tables,sums,blocked,target};
+  modelCache.set(l,result);
   return result;
 }
 
@@ -128,15 +131,32 @@ export function deductionWaves(id,l) {
   }
   return {rounds,immediate,remaining:anyOpen(state)};
 }
-export function solveDeduction(id,l,board={dots:[],shapes:{}},options={}) {
-  const m=constraints(id,l);
+function solveModel(id,l,board={dots:[],shapes:{}},options={},legacy=false) {
+  const m=constraints(id,l,legacy);
   if(!validInput(id,m,board)) return {solutions:[],exhaustive:true};
   return search(domainsFor(id,m,board),d=>iterate(d,m,new Set()),{budget:16000,...options});
+}
+export function solveDeduction(id,l,board,options){return solveModel(id,l,board,options);}
+// Uma pista separadora mantém a solução mínima escolhida e elimina pelo
+// menos uma alternativa. Nunca retiramos uma pista existente nem elevamos o total.
+export function certifyRipple(input){
+  let level=normalizeRipple(input);
+  for(;;){
+    const proof=solveDeduction('03',level,undefined,{limit:2,budget:240000});
+    if(proof.exhaustive&&proof.solutions.length===1)return {level,proof};
+    if(proof.solutions.length!==2)throw new Error('Prova de unicidade inconclusiva');
+    const [a,b]=proof.solutions.map(s=>s.flatMap((v,i)=>v?[i]:[]));
+    const clue=b.find(i=>!a.includes(i)&&!Object.hasOwn(level.c,i));
+    if(clue===undefined)throw new Error('Não há pista separadora');
+    const next={...level,c:{...level.c,[clue]:Math.min(...a.map(i=>distance(i,clue,level.w)))}};
+    if(rippleMinimum(next).count!==level.count)throw new Error('Pista separadora alterou o mínimo');
+    level=next;
+  }
 }
 export function deductionStatus(id,l,board) {
   const m=constraints(id,l);
   if(!validInput(id,m,board)) return 'conflict';
-  const full=dotGames.includes(id)?(board.dots?.length??0)>=l.count:
+  const full=dotGames.includes(id)?(board.dots?.length??0)>=m.target:
     m.positions.every(i=>Object.hasOwn(m.givens,i)||Object.hasOwn(board.shapes??{},i));
   return !iterate(domainsFor(id,m,board,full),m,new Set())?'conflict':full?'complete':'pending';
 }
@@ -187,17 +207,18 @@ export function generateDeduction(id,seed,difficulty,{width,minClues,dotsCount}=
     const candidate=makeCandidate(id,w,random,rank,dotsCount), key=id==='08'?'givens':'c';
     const clues=candidate[key], indices=shuffle(Object.keys(clues),random);
     const minimum=minClues??(id==='08'?[5,6,8]:id==='25'?[7,11,16]:[5,8,11])[rank];
-    let result=solveDeduction(id,candidate);
+    let result=solveModel(id,candidate,undefined,undefined,true);
     if(!result.exhaustive||result.solutions.length!==1) continue;
     let level=candidate;
     for(const i of indices) {
       if(Object.keys(level[key]).length<=minimum) break;
       const next={...level,[key]:{...level[key]}};
       delete next[key][i];
-      const tested=solveDeduction(id,next);
+      const tested=solveModel(id,next,undefined,undefined,true);
       if(tested.exhaustive&&tested.solutions.length===1){level=next;result=tested;}
     }
-    return {level,evidence:{clues:Object.keys(level[key]).length,nodes:result.nodes,branches:result.branches,unique:true}};
+    if(id==='03'){const certified=certifyRipple(level);level=certified.level;result=certified.proof;}
+    return {level,evidence:{clues:Object.keys(level[key]).length,nodes:result.nodes,branches:result.branches,unique:result.exhaustive&&result.solutions.length===1}};
   }
   throw new Error('Não foi possível certificar um tabuleiro único');
 }

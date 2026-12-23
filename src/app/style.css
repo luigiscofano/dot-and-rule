@@ -164,9 +164,11 @@ p { margin:.45em 0; }
 .border-south { bottom:-1px; left:0; right:0; height:2px; }
 .vote { display:grid; place-items:center; width:clamp(15px,3.5vw,24px); aspect-ratio:1; border:1px solid var(--ink); border-radius:50%; background:var(--paper); color:var(--ink); font-size:clamp(10px,2.6vw,16px); position:absolute; transform:translate(-50%,-50%); z-index:4; pointer-events:none; }
 .drawing { width:100%; height:100%; position:absolute; inset:0; pointer-events:none; z-index:1; }
-.pair,.arrow,.channel { stroke-linecap:round; fill:none; }
+.pair,.arrow,.flow-shaft,.channel { stroke-linecap:round; fill:none; }
 .pair { stroke:var(--red); stroke-width:.045; }
-.arrow { stroke:var(--red); stroke-width:.05; }
+.graph :is(.arrow,.flow-shaft) { stroke:var(--flow-color,#346bac); stroke-width:.05; }
+:root[data-theme=dark] { --flow-color:#8db9f4; }
+@media(prefers-color-scheme:dark) { :root[data-theme=auto] { --flow-color:#8db9f4; } }
 .channel { stroke:var(--structure); stroke-width:.045; }
 .node-slot { display:grid; place-items:center; }
 .node { display:grid; place-items:center; background:var(--paper); width:56%; max-width:52px; min-width:min(44px,100%); aspect-ratio:1; border:1.5px solid var(--ink); border-radius:50%; z-index:2; font:500 clamp(14px,4vw,21px)/1 var(--mono); }
@@ -187,10 +189,27 @@ p { margin:.45em 0; }
 .hint-piece .cover-stroke { width:1em; }
 .hint-piece .diagonal { position:static; width:1.1em; }
 .notice.warning { background:var(--rose); }
-/* A marca também se distingue pelo traço, sem depender da cor ou alterar o tamanho da casa. */
-.field [data-board-hint] { outline:2px dashed currentColor; outline-offset:-4px; }
-.field [data-board-hint=review] { outline-style:double; outline-width:3px; outline-color:var(--ink); }
-.field [data-board-hint]:focus-visible { outline-offset:2px; }
+/* A marca mora dentro da peça, com espaço para divisórias, eixos e pistas.
+   Não depende do outline do navegador, que pode extrapolar ao receber foco. */
+.field [data-board-hint] { --mark-inset:clamp(2px,15%,9px); --mark-weight:clamp(1px,calc(6cqi / var(--n,8)),2px); outline:none; }
+.field [data-board-hint]::after {
+  content:""; position:absolute; inset:var(--mark-inset); border:var(--mark-weight) dashed var(--hint-mark,currentColor);
+  border-radius:22%; pointer-events:none; box-sizing:border-box;
+}
+.field [data-board-hint=review]::after,.field [data-board-hint=error]::after {
+  border-style:double; border-width:clamp(2px,calc(9cqi / var(--n,8)),3px);
+}
+.field :is(.node,.ring-peg)[data-board-hint] { position:relative; --mark-inset:1px; --mark-weight:1.5px; }
+.field :is(.node,.ring-peg)[data-board-hint]::after { border-radius:50%; border-width:1px; }
+.field :is(.node,.ring-peg):is([data-board-hint=review],[data-board-hint=error])::after { border-width:2px; }
+.field .track-switch[data-board-hint] { position:relative; --mark-inset:2px; --mark-weight:1.5px; }
+.field [data-board-hint]:focus-visible { outline:1px solid var(--ink); outline-offset:-1px; }
+.mirror-axis-mark { display:none; position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:2; }
+.mirror-axis-mark path { fill:none; stroke:var(--hint-mark,currentColor); stroke-width:4; stroke-dasharray:9 5; stroke-linejoin:round; }
+.field .on-mirror-axis[data-board-hint]::after { display:none; }
+.field .on-mirror-axis[data-board-hint] .mirror-axis-mark { display:block; }
+.field .on-mirror-axis:is([data-board-hint=review],[data-board-hint=error]) .mirror-axis-mark path { stroke-width:6; stroke-dasharray:7 3; }
+.field .cell.selected:not([data-board-hint]) { outline-offset:calc(-1 * clamp(3px,calc(15cqi / var(--n,8)),8px)); }
 .notice b { display:flex; align-items:center; gap:6px; margin-bottom:7px; }
 footer { border-top:1px solid var(--fine); padding-top:8px; justify-content:space-between; }
 footer button { min-height:44px; padding:5px 9px; }
@@ -787,9 +806,29 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
   .hub-label-short { display:inline; }
 }
 
-/* Biblioteca e editor têm hierarquias independentes; no celular, ficam empilhados. */
-.paper-workspace { display:grid; grid-template-columns:minmax(215px, .75fr) minmax(0, 1.6fr); gap:16px; align-items:start; }
-.paper-editor { display:grid; gap:12px; min-width:0; }
+/* O caderno é uma única superfície: a biblioteca é a margem da folha e
+   os três passos do editor são seções, não cartões independentes. */
+.paper-workspace.paper-panel { display:grid; grid-template-columns:minmax(215px,.75fr) minmax(0,1.6fr); gap:0; align-items:stretch; padding:0; }
+.paper-workspace.paper-workspace--empty { grid-template-columns:minmax(0,1fr); }
+.paper-workspace .paper-library { min-width:0; padding:clamp(12px,2.5vw,22px); border-inline-end:1px solid var(--divider,var(--fine)); }
+.paper-workspace--empty .paper-library { border:0; }
+.paper-workspace--empty #paper-status:not(:empty) { padding-inline:clamp(12px,2.5vw,22px); }
+.paper-editor { display:grid; gap:0; min-width:0; align-content:start; }
+.paper-block { min-width:0; padding:clamp(12px,2.5vw,22px); background:transparent; }
+.paper-block+.paper-block { border-block-start:1px solid var(--divider,var(--fine)); }
+.paper-block h3 { margin:0; font:700 clamp(17px,2vw,20px)/1.2 var(--serif); }
+.paper-workspace .paper-library-list,.paper-workspace .extra-paper-list { gap:0; }
+.paper-workspace .paper-library-row,.paper-workspace .extra-paper-row { background:transparent; border:0; border-radius:0; }
+.paper-workspace .paper-library-row+.paper-library-row,.paper-workspace .extra-paper-row+.extra-paper-row { border-block-start:1px solid var(--divider,var(--fine)); }
+.paper-workspace .paper-library-row:has([aria-pressed=true]) { background:var(--surface,var(--wash)); border-radius:6px; box-shadow:inset 3px 0 var(--red); }
+.paper-workspace .paper-library-open { padding-inline:10px 3px; }
+.paper-workspace .extra-paper-row { padding-inline:0; }
+.paper-workspace .extra-paper-row strong { min-width:0; overflow-wrap:anywhere; }
+.paper-workspace .paper-row-controls button { min-width:44px; }
+.paper-workspace .paper-booklet-settings .extra-preview { width:auto; min-height:44px; justify-self:end; padding-inline:18px; }
+.paper-workspace .paper-booklet-add { grid-template-columns:minmax(0,1fr) auto; align-items:end; margin-bottom:12px; }
+.paper-workspace .paper-booklet-add [data-action=paper-add] { white-space:normal; }
+
 .paper-panel { border:1px solid var(--fine); border-radius:10px; background:var(--paper); padding:14px; min-width:0; }
 .paper-panel h2 { margin:0; font:700 19px/1.2 var(--serif); }
 .paper-panel header { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:12px; border:0; padding:0; }
@@ -822,10 +861,17 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
 .paper-delete-name { display:block; margin-top:12px; overflow-wrap:anywhere; }
 .paper-delete-dialog .restart-options [value=delete] { border-color:var(--red); background:var(--rose); }
 @media(max-width:700px) {
-  .paper-workspace { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .paper-workspace.paper-panel { grid-template-columns:minmax(0,1fr); }
+  .paper-workspace .paper-library { border-inline-end:0; border-block-end:1px solid var(--divider,var(--fine)); }
+  .paper-workspace--empty .paper-library { border:0; }
+  .paper-workspace .paper-booklet-add { grid-template-columns:minmax(0,1fr); justify-items:start; }
+  .paper-workspace .paper-booklet-settings .extra-preview { width:100%; justify-self:stretch; }
+  .paper-workspace .paper-row-controls button { min-width:36px; }
 }
 @media(max-width:360px) {
   .paper-panel { padding:11px; }
+  .paper-workspace.paper-panel { padding:0; }
+  .paper-workspace .paper-row-controls button { min-width:36px; }
   .paper-booklet-fields { grid-template-columns:minmax(0,1fr); }
 }
 .paper-preview-dialog .paper-print-page { display:grid; gap:6px; margin-top:10px; }
@@ -891,17 +937,19 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
 .play-layout .field .halfway-board .diamond-rim { stroke-width:1.55px; }
 .play-layout .field .halfway-board .route { stroke-width:.06; }
 .play-layout .field .graph .node-slot { position:relative; min-width:0; }
-.play-layout .field .graph .node, .quick-illustration .graph .node {
+.play-layout .field .graph .node, .quick-illustration .graph .node, .rule-plate .graph .node {
   width:56%; min-width:0; max-width:52px; min-height:0; padding:0;
   font-size:clamp(8px,calc(38cqi / var(--n)),21px); border-width:1.3px;
 }
 .play-layout .field .graph .node::before { content:""; position:absolute; inset:0; }
+.play-layout .field .graph .node[data-board-hint]::before { inset:50% auto auto 50%; width:calc(100cqi / var(--n)); aspect-ratio:1; transform:translate(-50%,-50%); }
 .graph .arrow { stroke-width:.062; stroke-linejoin:round; }
+.graph .flow-shaft { stroke-width:.068; }
 .graph .channel { stroke-width:.068; }
 .play-layout .field :is(.graph,.board.slant,.cover-board) { --board-blue:#346bac; }
 :root[data-theme=dark] .play-layout .field :is(.graph,.board.slant,.cover-board) { --board-blue:#8db9f4; }
 @media(prefers-color-scheme:dark) { :root[data-theme=auto] .play-layout .field :is(.graph,.board.slant,.cover-board) { --board-blue:#8db9f4; } }
-.play-layout .field .graph .arrow { stroke:var(--board-blue); }
+.play-layout .field .graph :is(.arrow,.flow-shaft) { stroke:var(--board-blue); }
 .play-layout .field .slant .played { color:var(--board-blue); }
 .play-layout .field .slant .corner { width:clamp(11px,calc(47cqi / var(--n)),27px); font-size:clamp(8px,calc(29cqi / var(--n)),16px); }
 .play-layout .field .slant .diagonal { height:clamp(1.5px,calc(8cqi / var(--n)),3px); }
@@ -910,6 +958,10 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
 .play-layout .field .cover-board .printed-pin.selected { outline:2px solid var(--board-blue); outline-offset:-3px; }
 .play-layout .field .cover-board .seam-mark { width:clamp(10px,calc(43cqi / var(--n)),23px); height:auto; aspect-ratio:1; font-size:clamp(8px,calc(30cqi / var(--n)),14px); }
 .play-layout .field .cover-board .covered-area { stroke:var(--board-blue); fill:var(--board-blue); fill-opacity:.09; }
+.play-layout .field .cover-22 .covered-area.cover-error { stroke:var(--red); stroke-width:.075; fill:url(#cover-error-hatch); fill-opacity:1; }
+.play-layout .field .cover-22 #cover-error-hatch line { stroke:var(--hint-mark); stroke-opacity:.34; stroke-width:.035; }
+.play-layout .field .cover-22 .cover-error-pin[data-board-hint]::after { display:none; }
+.play-layout .field .cover-22 .cover-error-pin[data-board-hint=error] { background-image:none!important; }
 .play-layout .field .track-board .track-switch { width:clamp(18px,calc(76cqi / var(--n)),44px); font-size:clamp(11px,calc(43cqi / var(--n)),18px); }
 .play-layout .field .wave-board .rim-mark { font-size:clamp(10px,calc(41cqi / var(--n)),19px); font-weight:700; }
 .play-layout .field .split-board .vote { width:clamp(10px,calc(43cqi / var(--n)),25px); font-size:clamp(8px,calc(30cqi / var(--n)),15px); }
@@ -925,11 +977,11 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
 @media(prefers-color-scheme:dark) { :root[data-theme=auto] .play-layout { --hint-mark:#a8c6dd; } }
 .play-layout .notice,.play-layout .notice.warning { background:var(--card); border-color:var(--fine); min-height:0; color:var(--ink); }
 .play-layout .notice b { color:var(--hint-mark); margin-bottom:5px; }
-.play-layout .field [data-board-hint] { outline-color:var(--hint-mark); }
+
 /* A hachura fica atrás do símbolo, inclusive em uma única casa. O !important
    evita que o fundo de região/casa preenchida a apague em Tandem ou outros jogos. */
-.play-layout .field [data-board-hint=error] { outline:3px double var(--hint-mark)!important; outline-offset:-3px!important; box-shadow:inset 0 0 0 1px var(--hint-mark); background-image:repeating-linear-gradient(135deg,transparent 0 5px,color-mix(in srgb,var(--hint-mark) 17%,transparent) 5px 6.5px)!important; }
-.play-layout .field [data-board-hint=error]:focus-visible { outline-offset:2px!important; }
+.play-layout .field [data-board-hint=error] { background-image:repeating-linear-gradient(135deg,transparent 0 5px,color-mix(in srgb,var(--hint-mark) 17%,transparent) 5px 6.5px)!important; background-size:calc(100% - 2 * var(--mark-inset)) calc(100% - 2 * var(--mark-inset)); background-repeat:no-repeat; background-position:center; }
+
 .tutorial-cases {border-inline-start:3px solid var(--red);padding-inline-start:12px;overflow-wrap:anywhere;}
 
 /* Em telas curtas, o mesmo cartão pode subir para junto do tabuleiro.
@@ -937,4 +989,12 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
 @media(max-width:919px){
   .play-layout.hint-near-board { grid-template-areas:"intro" "hint" "field" "sidebar" "save"; }
   .play-layout.hint-near-board > [data-active-hint] { grid-area:hint; width:min(100%,530px); margin-inline:auto; }
+}
+
+/* Slantwise: um círculo fino no vértice explica a origem da dedução; a
+   orientação fica no cartão e na casa tracejada, sem revelar outra barra. */
+.play-layout .field .slant [data-vertex-hint] {
+  outline:1.5px solid var(--hint-mark); outline-offset:-1.5px;
+  border-color:var(--hint-mark); color:var(--ink); background:var(--paper);
+  font-weight:700;
 }

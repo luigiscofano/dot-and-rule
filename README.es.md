@@ -1,10 +1,12 @@
 **[Jugar en el móvil](https://luigiscofano.github.io/dot-and-rule/)** · **[Jugar en el ordenador](https://luigiscofano.github.io/dot-and-rule/)**
 
-Al salir y volver a entrar en un nivel, la cuadrícula empieza de cero y se mantiene el progreso. El cronómetro opcional está en Ajustes, empieza desactivado, mide el tiempo activo y se detiene al ganar. Con el cronómetro activado, cada victoria puede registrar un récord personal general, por juego, por dificultad y por juego/dificultad, distinguiendo partidas con y sin ayuda. En **Progreso → Récords personales**, filtra los mejores tiempos y consulta el origen de cada nivel. Las partidas sin cronómetro y las victorias antiguas sin tiempo medido no crean récords; las copias conservan los mejores tiempos.
+**Progreso** muestra la racha de días con al menos una victoria real en cualquier juego o dificultad (campaña, diario o aleatorio). La barra global de 1.600 niveles distingue victorias con ayuda, sin ayuda y registros antiguos; abre **Progreso por juego** para las 16 barras, el filtro y el orden personalizado. Las rachas diarias permanecen en cada juego. Las fechas de victoria se registran desde esta actualización y se incluyen en las copias de seguridad. La llama Brasa, la marca azul con marco plateado y la corona original con contorno y marco dorados utilizan degradados suaves.
+
+Al salir y volver a entrar en un nivel, la cuadrícula empieza de cero y se mantiene el progreso. El cronómetro opcional está en Ajustes, empieza desactivado, mide el tiempo activo, muestra el tiempo en negrita y se detiene al ganar. Con el cronómetro activado, cada victoria puede registrar un récord personal general, por juego, por dificultad y por juego/dificultad, distinguiendo partidas con y sin ayuda. En **Progreso → Récords personales**, filtra los mejores tiempos y consulta el origen de cada nivel. Las partidas sin cronómetro y las victorias antiguas sin tiempo medido no crean récords; las copias conservan los mejores tiempos.
 
 **Revistas preparadas:** cada juego activo tiene una edición con 40 niveles oficiales (10 fáciles, 10 medios, 10 difíciles y 10 muy difíciles), portada editorial y páginas numeradas. Selecciona 1, 2 o 4 juegos por hoja A4; las 40 soluciones compactas se presentan al final, cuatro por hoja. Para cuadrículas grandes, elige 1–2 juegos por hoja. Los cuadernos personalizados se conservan separados y permiten reordenar, añadir y retirar niveles.
 
-**Progreso** muestra los niveles de campaña resueltos por juego, distinguiendo los resultados con ayuda, sin ayuda y antiguos. **En papel** permite guardar varios cuadernos con nombre en este dispositivo, añadir cualquiera de los 1.600 niveles de campaña de los 16 juegos activos e imprimir uno, dos o cuatro juegos por página A4, con soluciones al final. Puedes filtrar la vista previa y el PDF a un solo juego sin cambiar el cuaderno guardado. En Mis cuadernos, selecciona, crea o elimina cuadernos individualmente con confirmación, sin afectar el progreso de los juegos. El subtítulo «Pencil Puzzles» aparece en la cabecera de todas las páginas y pantallas de juego. Progreso usa por defecto el orden del catálogo; pulsa el icono de dos flechas para abrir Reordenar; arrastra la tarjeta elevada o usa las flechas, guarda tu orden o restaura el del menú. La interfaz editorial presenta emblemas mayores, tarjetas de papel redondeadas, bloques compactos de color y barras de progreso por categoría; conserva tableros, reglas, niveles e impresión. Las tarjetas se elevan sutilmente al pasar el ratón o mantener el toque, sin cambiar el color del texto ni de los iconos; se respeta la preferencia de movimiento reducido. Un sello en la esquina superior derecha de la tarjeta indica que se han completado todos los niveles oficiales: una marca discontinua si hubo ayuda (o existen registros antiguos sin estado conocido) y una corona imperial dorada si todos constan sin ayuda. Pedir una pista ahora también cuenta como ayuda; se conservan los registros anteriores. Todas las tarjetas muestran el contador de niveles de campaña, incluso 0/100 antes de la primera victoria.
+**Progreso** muestra los niveles de campaña resueltos por juego, distinguiendo los resultados con ayuda, sin ayuda y antiguos. **En papel** permite guardar varios cuadernos con nombre en este dispositivo, añadir cualquiera de los 1.600 niveles de campaña de los 16 juegos activos e imprimir uno, dos o cuatro juegos por página A4, con soluciones al final. Puedes filtrar la vista previa y el PDF a un solo juego sin cambiar el cuaderno guardado. En Mis cuadernos, selecciona, crea o elimina cuadernos individualmente con confirmación, sin afectar el progreso de los juegos. El subtítulo «Pencil Puzzles» aparece en la cabecera de todas las páginas y pantallas de juego. Progreso usa por defecto el orden del catálogo; pulsa el icono de dos flechas para abrir Reordenar; arrastra la tarjeta elevada o usa las flechas, guarda tu orden o restaura el del menú. La interfaz editorial presenta emblemas mayores, tarjetas de papel redondeadas, bloques compactos de color y barras de progreso por categoría; conserva tableros, reglas, niveles e impresión. Las tarjetas se elevan sutilmente al pasar el ratón o mantener el toque, sin cambiar el color del texto ni de los iconos; se respeta la preferencia de movimiento reducido. Un sello en la esquina superior derecha de la tarjeta indica que se han completado todos los niveles oficiales: una marca azul con marco plateado si hubo ayuda (o existen registros antiguos sin estado conocido) y la corona imperial original con marco y contorno dorados si todos constan sin ayuda. Pedir una pista ahora también cuenta como ayuda; se conservan los registros anteriores. Todas las tarjetas muestran el contador de niveles de campaña, incluso 0/100 antes de la primera victoria.
 
 Si aún aparece el menú antiguo, [abre la edición actual](https://luigiscofano.github.io/dot-and-rule/jogar/) en el mismo navegador. No borres los datos del sitio: allí se guarda tu progreso.
 
@@ -19,6 +21,7 @@ En el ordenador, el tablero queda a la izquierda de Deshacer, Pista y Reglas rá
 
 
 La guía ilustrada integra cada regla con una comparación de tableros correctos e incorrectos, casillas destacadas y un ejemplo resuelto en las reglas rápidas. Los ejemplos son independientes de la partida y los valida el motor.
+Las tarjetas de reglas rápidas usan dos pequeños dibujos vectoriales con títulos para mostrar una configuración permitida y otra prohibida, con un breve recordatorio.
 En Slantwise, Sight Line y Tandem, **Imprimir nivel** abre una hoja en blanco y negro con las pistas y la solución en otra página. Usa el diálogo de impresión del navegador para imprimir o guardar un PDF.
 
 [Cuaderno de papel experimental · 9 niveles imprimibles](docs/caderno-de-papel/README.md) (en portugués, aparte del catálogo principal).
@@ -44,6 +47,12 @@ El repositorio no está desplegado públicamente.
 [Juega en local](#play) · [Colección de juegos](#games) · [Libros](#books) · [Guías y verificación](#verification)
 
 <a id="play"></a>
+La biblioteca de cuadernos personales, el nombre, el contenido y las opciones de impresión comparten una misma superficie con separadores discretos. Las revistas preparadas permanecen en su propia estantería.
+
+Cada revista preparada y cuaderno personal empieza con una portada editorial blanca y dos hojas A4 de reglas rápidas, ocho juegos por hoja (los 16 activos). Ejemplos monocromáticos correctos e incorrectos acompañan las reglas. Los desafíos solo muestran título, nivel, tablero y pistas específicas sobre fondo blanco en vista previa y PDF; las soluciones compactas van al final, cuatro por hoja.
+
+Los contornos de ayuda quedan dentro de las piezas, incluso en los bordes del tablero y junto al eje del espejo. Inflow colorea todo el canal activo de azul y separa las flechas opuestas; un rectángulo incompatible de Perforate tiene perímetro rojo y rayado interior, con la tarjeta de ayuda neutra.
+
 ## Juega en local
 
 Ejecuta el comando desde un clon y abre la dirección local. En Windows, usa `py` en lugar de `python3`. Puedes comenzar sin cuenta, configuración ni datos personales.
@@ -69,7 +78,7 @@ El inglés es el idioma inicial; también hay portugués brasileño, español y 
 
 La aplicación abre con los juegos justo debajo de la marca, agrupados por categoría. La vista predeterminada tiene una columna en el móvil y cuatro tarjetas por fila en el ordenador. Selecciona un título del catálogo, que muestra todos los juegos agrupados por estilo. El botón Menu vuelve al catálogo sin perder tu progreso. Al abrir un juego, cambiar de nivel o volver al catálogo, la pantalla empieza arriba. La apertura respeta la preferencia de movimiento reducido. El logotipo completo permanece visible un instante antes de dar paso al menú. En cada juego, el encabezado indica el nivel o la dificultad del nivel aleatorio; la semilla permanece interna. En la cabecera, la luna activa el modo oscuro y el sol activa el claro, con iconos monocromos. No se muestra un panel de turno de forma predeterminada; selecciona Pista para abrir el panel de razonamiento.
 
-La categoría azul de Líneas presenta, en este orden, Slantwise, Underpass, Inflow, Seams y Perforate. Halfway ocupa el tercer lugar en Posición (roja) y Dial cierra Patrones (amarilla). En Ajustes, la cuadrícula compacta usa tarjetas ligeras: Calendario y Niveles comparten una fila debajo del nombre en todas las pantallas. También puedes cambiar el idioma y la apariencia. El navegador recuerda esas preferencias. La sección Sobre el proyecto queda al lado de la tarjeta de Preferencias en ordenador y debajo en el móvil.
+La categoría azul de Líneas presenta, en este orden, Slantwise, Underpass, Inflow, Seams y Wave. Perforate ocupa el tercer lugar en Patrones (amarilla). El orden predeterminado de Progreso y las listas de juegos de En papel siguen el menú, sin alterar los órdenes personalizados ni los cuadernos guardados. Halfway ocupa el tercer lugar en Posición (roja) y Dial cierra Patrones (amarilla). En Ajustes, la cuadrícula compacta usa tarjetas ligeras: Calendario y Niveles comparten una fila debajo del nombre en todas las pantallas. También puedes cambiar el idioma y la apariencia. El navegador recuerda esas preferencias. La sección Sobre el proyecto queda al lado de la tarjeta de Preferencias en ordenador y debajo en el móvil.
 
 El modo libre es el predeterminado. Activa Modo asistido dentro del juego para bloquear una jugada que impida resolver el tablero, sin revelar la solución. Si la comprobación no es concluyente, el juego lo indica. Pista, Deshacer y Reiniciar siguen siendo controles independientes. Reiniciar pide confirmación dentro del juego y no borra los niveles completados. La Pista analiza el tablero actual: sugiere el primer movimiento, resalta una jugada que permite continuar o señala una jugada incompatible para revisar. Con al menos tres decisiones comprobadamente incompatibles, Pista puede recuperar la última posición que alcanzaste y que aún tenía solución, incluso el tablero vacío. Deshacer revierte la recuperación. La Pista no añade piezas de la solución ni muestra la respuesta completa. La pista muestra la misma figura del tablero para indicar la pieza, con un nombre accesible. La × es una nota, no una restricción.
 
@@ -144,7 +153,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 
 **Posición. Distancia y exclusión**
 
-**Reglas y objetivo:** Encuentra los puntos ocultos. Cada pista indica la distancia al punto más cercano; cuenta pasos por los lados, incluso sobre pistas.
+**Reglas y objetivo:** Usa el menor número posible de puntos ocultos (el contador muestra el mínimo demostrado). Cada pista indica la distancia al punto más cercano; cuenta pasos por los lados, incluso sobre pistas.
 
 **Símbolos y pistas:** Números: distancias al punto más cercano; cruces: casillas imposibles; contador: puntos hallados.
 
@@ -613,6 +622,8 @@ La campaña actual de 100 fases de Halfway conserva los diez tableros introducto
 
 **Primer enfoque:** Un vértice con cero descarta toda diagonal que lo tocaría. Comprueba ambos extremos de cada trazo nuevo.
 
+**Pista:** prioriza una diagonal obligatoria por cero, un vértice de esquina/borde/interior con cuota máxima o un recuento restante que determina todas las casillas libres adyacentes. Resalta una casilla y el vértice numerado, explica el motivo y no coloca la diagonal automáticamente.
+
 **Error común:** Una diagonal toca dos vértices, no cuatro. No descartes un ciclo por ser un ciclo: las reglas solo exigen un trazo por casilla y respetar los recuentos numerados.
 
 **Estrategia avanzada:** En un vértice numerado, resta de la pista los extremos ya dibujados y cuenta las casillas sin decidir que aún podrían tocarlo. Si ambas cifras coinciden, todas deben contribuir; si no falta ningún extremo, todas las diagonales restantes deben alejarse. Luego revisa el otro extremo de cada trazo obligado.
@@ -981,7 +992,7 @@ python3 tools/check-edition.py
 <details>
 <summary>Juego, teclado y resultados</summary>
 
-Puedes probar la primera fase desde el reto diario. En ordenador, el tablero se adapta al tamaño; en móvil, el tablero se adapta al ancho disponible sin un botón de ampliación. Se bloquea el gesto de pinza durante la partida; se conserva el desplazamiento y la ampliación fuera de la partida. Las flechas mueven el foco, Intro alterna marcas, U/H/R deshacen, piden pista y reinician. En juegos de ciclo, 1–3 seleccionan marcas y 0 borra. Al ganar, puedes compartir una tarjeta sin revelar la solución ni los datos guardados.
+Puedes probar la primera fase desde el reto diario. En ordenador, el tablero se adapta al tamaño; en móvil, el tablero se adapta al ancho disponible sin un botón de ampliación. Durante las partidas táctiles, también en Safari de iPhone/iPad y en la aplicación instalada, el viewport solicita escala 1 y bloquea el gesto de pinza en todo el documento. Se conserva el desplazamiento con un dedo y la ampliación fuera de la partida; el navegador controla el zoom de accesibilidad. Las flechas mueven el foco, Intro alterna marcas, U/H/R deshacen, piden pista y reinician. En juegos de ciclo, 1–3 seleccionan marcas y 0 borra. Al ganar, puedes compartir una tarjeta sin revelar la solución ni los datos guardados.
 
 </details>
 

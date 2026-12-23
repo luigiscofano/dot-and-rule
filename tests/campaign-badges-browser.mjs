@@ -14,7 +14,7 @@ for(const [id,kind] of [['28','solo'],['25','help'],['26','legacy'],['07','incom
     state.completed[key]=i===0&&kind==='help'?'assisted':i===0&&kind==='legacy'?true:'unassisted';
   }
 }
-const b=await chromium.launch();
+const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
 try{
  for(const width of [320,390,844,1440]){
   const page=await b.newPage({viewport:{width,height:844},isMobile:width<500,hasTouch:width<500,reducedMotion:'reduce',serviceWorkers:'block'});
