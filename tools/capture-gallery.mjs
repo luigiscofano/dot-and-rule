@@ -162,47 +162,7 @@ try{
     assert.equal(await page.locator('.phase-toggle .eyebrow').textContent(),'Medium');
     // A semente continua fazendo parte da identidade interna, não do cabeçalho.
     const randomKey=await page.evaluate(()=>JSON.parse(localStorage.getItem('dot-and-rule.save.v1')).active);
-    assert.match(randomKey,new RegExp('^06:medium:.*'+seed+'
-    await record(page,'interface','03-random-'+device,{screen:'random',theme:'light',seed});
-    await press('campaign');
-    await press('theme');
-    await record(page,'interface','04-theme-'+device,{screen:'theme',theme:'dark'});
-    await press('hint');
-    await page.locator('.notice').getByText('Reasoning',{exact:true}).waitFor();
-    await record(page,'interface','05-hint-'+device,{screen:'hint',theme:'dark'});
-    await press('tutorial');
-    const tutorial=page.getByRole('dialog',{name:/Inflow/});
-    // O guia compara configurações válidas e inválidas dentro das regras, sem etapas navegáveis.
-    await tutorial.waitFor();
-    assert.ok(await tutorial.locator('.tutorial-comparison figure').count()>=4);
-    await record(page,'interface','06-tutorial-'+device,{screen:'tutorial',theme:'dark'});
-    await page.keyboard.press('Escape');
-    await tutorial.waitFor({state:'detached'});
-    for(const {id,title} of games){
-      await go(id);
-      await page.getByRole('heading',{name:title,exact:true}).waitFor();
-      await press('l1');
-      await press('theme');
-      const data={id,title,screen:'game',level:1};
-      await record(page,'jogos',id+'-'+device+'-light',{...data,theme:'light',state:'initial'});
-      await press('theme');
-      const before=await page.locator('.field').innerHTML();
-      for(const action of interactions[id]) await press(action);
-      const after=await page.locator('.field').innerHTML();
-      assert.notEqual(after,before,id+' não mudou o tabuleiro ou a ferramenta');
-      assert.equal(await el('advance').count(),0,id+' resolveu a fase na captura interativa');
-      await record(page,'jogos',id+'-'+device+'-dark',{...data,
-        level:id==='26'?3:1,theme:'dark',state:'interaction',actions:interactions[id]});
-    }
-    assert.deepEqual(errors,[]);
-    await context.close();
-  }
-  assert.equal(records.length,games.length*4+12);
-  await writeFile(resolve(output,'capturas.json'),JSON.stringify({browser:browser.version(),records},null,2)+'\n');
-  await writeFile(resolve(output,'README.md'),galleryMarkdown());
-  console.log(`${records.length} capturas e ${records.length} miniaturas geradas.`);
-}finally{await browser.close();}
-));
+    assert.ok(randomKey.startsWith('06:medium:')&&randomKey.endsWith(String(seed)),randomKey);
     await record(page,'interface','03-random-'+device,{screen:'random',theme:'light',seed});
     await press('campaign');
     await press('theme');
