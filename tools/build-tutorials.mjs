@@ -62,7 +62,8 @@ function steps(id,l) {
 }
 
 const tutorials=Object.fromEntries(games.map(({id,generate})=>{
-  const seed=347843+Number(id);
+  // Ripple precisa mostrar mais de uma marca para ensinar a cobertura mínima.
+  const seed=id==='03'?347848:347843+Number(id);
   // Exemplo muda de semente se algum tabuleiro oficial coincidir com ele.
   const level=generate(seed,'easy').level;
   for(let stage=1;stage<=10;stage++){

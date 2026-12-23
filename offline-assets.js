@@ -1,6 +1,6 @@
 // Gerado por tools/build-offline.mjs.
 self.DOT_AND_RULE_ASSETS = {
-  "version": "cc24b5a7a6c06a8f",
+  "version": "a1abc92cab067a6d",
   "entries": [
     "./",
     "./assets/ampersand.svg",
@@ -62,6 +62,7 @@ self.DOT_AND_RULE_ASSETS = {
     "./src/app/quick-rules.mjs",
     "./src/app/random-worker.mjs",
     "./src/app/ring-hint-copy.mjs",
+    "./src/app/ripple-calibration.mjs",
     "./src/app/rule-examples.mjs",
     "./src/app/session.mjs",
     "./src/app/settings-data.mjs",
@@ -104,6 +105,7 @@ self.DOT_AND_RULE_ASSETS = {
     "./src/logic/rigid-line.mjs",
     "./src/logic/ring-hints.mjs",
     "./src/logic/rings.mjs",
+    "./src/logic/ripple-minimum.mjs",
     "./src/logic/rotation-prints.mjs",
     "./src/logic/round-difficulty.mjs",
     "./src/logic/route-hints.mjs",

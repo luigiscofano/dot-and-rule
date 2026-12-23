@@ -1,9 +1,12 @@
+import {rippleMinimum} from './ripple-minimum.mjs';
+
 // A assinatura compara as pistas visíveis, não a semente nem a ordem de gravação.
 const sortedNumbers=values=>[...values].sort((a,b)=>a-b);
 const sortedRows=rows=>[...rows].sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b),'en'));
 
 export function dailyFingerprint(id,level){
   const visible={...level};
+  if(id==='03')visible.count=rippleMinimum(level).count;
   for(const key of ['g','solid','hollow','points']){
     if(Array.isArray(visible[key])) visible[key]=sortedNumbers(visible[key]);
   }

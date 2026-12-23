@@ -142,7 +142,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 
 **Posição. Distância e exclusão**
 
-**Regras e objetivo:** Encontre os pontos ocultos. Cada pista indica a distância ao ponto mais próximo; conte passos pelos lados, inclusive sobre pistas.
+**Regras e objetivo:** Use o menor número possível de pontos ocultos (o contador mostra o mínimo comprovado). Cada pista indica a distância ao ponto mais próximo; conte passos pelos lados, inclusive sobre pistas.
 
 **Símbolos e pistas:** Números: distâncias ao ponto mais próximo; cruzes: casas impossíveis; contador: pontos encontrados.
 

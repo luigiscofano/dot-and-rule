@@ -144,7 +144,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 
 **Position. Distance and exclusion**
 
-**Rules and goal:** Find the hidden dots. A clue is its distance to the nearest dot, counting side steps even across clues.
+**Rules and goal:** Use the fewest hidden dots possible (the counter shows the proven minimum). A clue is its distance to the nearest dot, counting side steps even across clues.
 
 **Symbols and clues:** Numbers: nearest-dot distances; crosses: impossible cells; counter: dots found.
 

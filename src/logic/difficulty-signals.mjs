@@ -1,3 +1,4 @@
+import {rippleMinimum} from './ripple-minimum.mjs';
 import {backbeatMetrics,backbeatScore} from './backbeat.mjs';
 import {pulseMetrics,dialMetrics,quarterMetrics,overprintMetrics,roundProfile} from './round-difficulty.mjs';
 import {solveRigid} from './rigid-line.mjs';
@@ -44,7 +45,7 @@ export function signals(id,l){
   switch(id){
     case '01': return {comparisons:n,reflections:l.g.length,axisComplexity:['a','d'].includes(l.axis)?1:0,occupiedRows:coordinateSpread(l.g,l.w)};
     case '02': return {comparisons:n,overlaps:l.v[0].filter(i=>l.v[1].includes(i)).length,inkEntries:sum(l.v.map(v=>v.length))};
-    case '03': return {grid:n,...deduce(id,l,n-entries(l.c)),hiddenDots:l.count};
+    case '03': return {grid:n,...deduce(id,l,n-entries(l.c)),hiddenDots:rippleMinimum(l).count};
     case '04': return {columns:l.w,free:n-l.blocks.length,levelChanges:l.d.filter(Boolean).length,searchNodes:solveRigid(l).nodes};
     case '05': return {...routeSignals(id,l),clues:entries(l.c)};
     case '06': {

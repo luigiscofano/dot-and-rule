@@ -1,3 +1,4 @@
+import {normalizeRipple} from '../logic/ripple-minimum.mjs';
 import {normalizePersonalBests,mergePersonalBests} from './personal-bests.mjs';
 import {backbeatHint,backbeatWon,generateBackbeat} from '../logic/backbeat.mjs';
 import {extremeCalibration,extremeSeedPrefix} from '../logic/extreme-random.mjs';
@@ -15,7 +16,7 @@ import {generateRotation, rotate, rotationIds, rotationWon, unionInk} from '../l
 import { campaign } from './campaign.mjs';
 import {campaignEntry,campaignLevels} from './campaign-order.mjs';
 import {migrateInflowDraft} from './campaign-inflow-repairs.mjs';
-import {archivedDailyLevel,dailyArchiveStart,dailyDifficulties,dailyFromKey,dailyV3Start,legacyDailyPuzzle} from './daily-menu.mjs';
+import {archivedDailyLevel,dailyArchiveStart,dailyDifficulties,dailyFromKey,dailyV3Start,legacyDailyPuzzle,rippleV2} from './daily-menu.mjs';
 import { checkInflow, flowChannels } from '../logic/inflow.mjs';
 import { tandemDomains, tandemHint, tandemVictory } from '../logic/tandem.mjs';
 import { splitVoteHint, splitVoteVictory } from '../logic/split-vote.mjs';
@@ -34,7 +35,7 @@ import { orthogonal } from '../logic/search.mjs';
 const publishedFingerprints=new Map();
 function isPublishedLevel(id,level){
   if(!publishedFingerprints.has(id)){
-    const published=[...campaignLevels(id).map(entry=>entry.data),...Object.values(dailyStock[id]??{}).map(entry=>entry[1])];
+    const published=[...campaignLevels(id).map(entry=>entry.data),...Object.keys(dailyStock[id]??{}).map(stamp=>archivedDailyLevel(id,stamp))];
     // Os dois dias da edição v2 também pertencem ao calendário público.
     for(let date=Date.parse(dailyArchiveStart);date<Date.parse(dailyV3Start);date+=86400000){
       published.push(getLevel(legacyDailyPuzzle(new Date(date),id).key));
@@ -189,8 +190,12 @@ export function getLevel(k) {
     const game=gameFor(id);
     if(!daily||!game) throw new Error('Invalid daily puzzle');
     // A campanha pode corrigir pistas sem reescrever o desafio v1 de um dia passado.
-    if(daily.phase) return campaign.find(game=>game.id===daily.id).levels.find(entry=>entry.number===daily.phase).data;
+    if(daily.phase){
+      const level=campaign.find(game=>game.id===daily.id).levels.find(entry=>entry.number===daily.phase).data;
+      return id==='03'?normalizeRipple(level):level;
+    }
     if(value==='daily-v3')return archivedDailyLevel(id,daily.date);
+    if(id==='03'&&rippleV2[daily.date])return rippleV2[daily.date];
     if(dailyLevels.has(k)) return dailyLevels.get(k);
     const result=pickCalibrated(game,daily.difficulty,daily.seed,l=>won(id,l,newSession(l)));
     if(!result) throw new Error('Could not generate the daily puzzle');

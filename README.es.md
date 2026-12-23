@@ -144,7 +144,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 
 **Posición. Distancia y exclusión**
 
-**Reglas y objetivo:** Encuentra los puntos ocultos. Cada pista indica la distancia al punto más cercano; cuenta pasos por los lados, incluso sobre pistas.
+**Reglas y objetivo:** Usa el menor número posible de puntos ocultos (el contador muestra el mínimo demostrado). Cada pista indica la distancia al punto más cercano; cuenta pasos por los lados, incluso sobre pistas.
 
 **Símbolos y pistas:** Números: distancias al punto más cercano; cruces: casillas imposibles; contador: puntos hallados.
 

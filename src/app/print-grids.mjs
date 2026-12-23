@@ -105,10 +105,10 @@ export const printGrids={
   'Comparez la même case dans A et B. Dans la grille ?, ajoutez un point seulement si une seule des deux grilles en a un dans cette case.',
  ]},
  '03':{solve:level=>solutionOf(solveDeduction('03',level,undefined,searchOptions)),draw:ripple,rules:({count})=>[
-  `Place exactly ${count} dots in blank cells. Each number is the distance to its closest dot, counting steps along rows and columns, never diagonally.`,
-  `Coloque exatamente ${count} pontos em casas vazias. Cada número é a distância até o ponto mais próximo, contando passos pela horizontal e pela vertical, nunca na diagonal.`,
-  `Coloca exactamente ${count} puntos en casillas vacías. Cada número es la distancia hasta el punto más cercano, contando pasos en horizontal y vertical, nunca en diagonal.`,
-  `Placez exactement ${count} points dans des cases vides. Chaque nombre est la distance au point le plus proche, en comptant les pas horizontaux et verticaux, jamais diagonaux.`,
+  `Place the minimum of ${count} dots in blank cells. Each number is the distance to its closest dot, counting steps along rows and columns, never diagonally.`,
+  `Coloque o mínimo de ${count} pontos em casas vazias. Cada número é a distância até o ponto mais próximo, contando passos pela horizontal e pela vertical, nunca na diagonal.`,
+  `Coloca el mínimo de ${count} puntos en casillas vacías. Cada número es la distancia hasta el punto más cercano, contando pasos en horizontal y vertical, nunca en diagonal.`,
+  `Placez le minimum de ${count} points dans des cases vides. Chaque nombre est la distance au point le plus proche, en comptant les pas horizontaux et verticaux, jamais diagonaux.`,
  ]},
  '08':{solve:level=>solutionOf(solveDeduction('08',level,undefined,searchOptions)),draw:cascade,rules:[
   'Fill all cells with the three shapes shown. For the two shapes directly above a cell: if different, draw the missing shape; if equal, draw the next shape in the cycle.',

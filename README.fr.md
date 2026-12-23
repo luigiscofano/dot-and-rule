@@ -144,7 +144,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 
 **Position. Distance et exclusion**
 
-**Règles et objectif:** Trouvez les points cachés. Chaque indice donne la distance jusqu’au point le plus proche, en passant par les côtés, même sur les indices.
+**Règles et objectif:** Utilisez le moins de points cachés possible (le compteur affiche le minimum démontré). Chaque indice donne la distance jusqu’au point le plus proche, en passant par les côtés, même sur les indices.
 
 **Symboles et indices:** Nombres : distances au point le plus proche ; croix : cases impossibles ; compteur : points trouvés.
 

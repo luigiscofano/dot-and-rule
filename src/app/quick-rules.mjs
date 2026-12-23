@@ -19,7 +19,7 @@ export function quickDrawing(id,lang,t){
 export function quickRules(id,lang,t){
   const drawing=quickDrawing(id,lang,t);
   const reminders={
-    '03':['Match the displayed dot total.', 'Respeite o total de pontos indicado.', 'Respeta el total de puntos indicado.', 'Respectez le total de points indiqué.'],
+    '03':['Use the displayed minimum of dots.', 'Use o mínimo de pontos indicado.', 'Usa el mínimo de puntos indicado.', 'Utilisez le minimum de points indiqué.'],
     '27':['Match the displayed dot total.', 'Respeite o total de pontos indicado.', 'Respeta el total de puntos indicado.', 'Respectez le total de points indiqué.'],
     '20':['Use every endpoint and every requested sum exactly once per occurrence.', 'Use cada ponta e cada soma pedida uma vez por ocorrência.', 'Usa cada extremo y cada suma exigida una vez por ocurrencia.', 'Utilisez chaque extrémité et chaque somme demandée une fois par occurrence.'],
     '06':['Each node except zero needs an outgoing arrow; cycles are forbidden.', 'Cada nó exceto zero precisa de uma seta de saída; ciclos são proibidos.', 'Cada nodo salvo cero necesita una flecha de salida; no hay ciclos.', 'Chaque nœud sauf zéro a une flèche sortante ; cycles interdits.'],
