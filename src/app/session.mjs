@@ -138,10 +138,16 @@ export function readSave(storage) {
       const completion=raw.completed?.[k];
       if (completion===true||completion==='assisted'||completion==='unassisted') save.completed[k]=completion;
     }
-    // As conclusões são independentes do rascunho e podem ser importadas sem jogadas.
+    // As conclusões independem do rascunho: podem sobreviver à nova tentativa
+    // e à importação. Só descartamos crédito associado a uma versão antiga de
+    // desenvolvimento; revisões de equilíbrio preservam os créditos históricos.
     for(const [k,completion] of Object.entries(raw.completed??{})){
-      if(validKey(k)&&
-        (completion===true||completion==='assisted'||completion==='unassisted'))save.completed[k]=completion;
+      if(!validKey(k)||![true,'assisted','unassisted'].includes(completion))continue;
+      const draft=raw.sessions?.[k];
+      const [id,n,seed]=k.split(':');
+      const rebalance=seed===undefined&&campaignEntry(id,Number(n))?.rebalance;
+      if(draft&&(draft.campaignRevision??1)!==campaignRevision(k)&&!rebalance)continue;
+      save.completed[k]=completion;
     }
     if (typeof raw.active === 'string' && validKey(raw.active) && gameFor(raw.active.split(':')[0])) {
       save.active = raw.active;

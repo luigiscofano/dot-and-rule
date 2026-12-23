@@ -45,3 +45,11 @@ test('somente o progresso de um tabuleiro de desenvolvimento substituído é des
   s.sessions[changed].campaignRevision=campaignRevision(changed);
   assert.ok(readSave(storage).sessions[changed]);
 });
+
+
+test('conclusões sem rascunho sobrevivem ao reset e à importação de créditos válidos',()=>{
+  const completed={'01:2':'unassisted','01:1':'assisted','bogus:1':true};
+  const old=readSave({getItem:()=>JSON.stringify({version:1,sessions:{},completed})});
+  assert.deepEqual(old.completed,{'01:2':'unassisted','01:1':'assisted'});
+  assert.deepEqual(old.sessions,{});
+});

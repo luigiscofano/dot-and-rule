@@ -144,4 +144,4 @@ A suíte de navegador cobre as três páginas do hub, a persistência de idioma/
 
 - `node --test tests/tandem-calibration.test.mjs`: verifica solução única, ordem crescente, aumento da carga em cada fase média a extrema, camadas de dedução, migração do progresso e impressão. O teste editorial de navegador verifica a fase final em 320 e 1440 px, com toque/clique reversível.
 
-`node --test tests/attempt-clock.test.mjs` verifica o relógio monotônico e a separação de sessão/conclusão. `node tests/attempt-browser.mjs` verifica saída e reentrada, conclusão e cronômetro opcional no navegador. A prova de impressão inclui 16 revistas individuais e três edições mistas, com gabaritos separados.
+`node --test tests/attempt-clock.test.mjs` verifica o relógio monotônico e a separação de sessão/conclusão; `difficulty-signals.test.mjs` distingue créditos sem rascunho e dados incompatíveis de grades de desenvolvimento substituídas. `node tests/attempt-browser.mjs` verifica saída e reentrada, conclusão e cronômetro opcional no navegador. A prova de impressão inclui 16 revistas individuais e três edições mistas, com gabaritos separados.
