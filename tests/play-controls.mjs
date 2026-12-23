@@ -1,6 +1,7 @@
 // Ações secundárias só ficam visíveis quando o painel correspondente está aberto.
 export async function revealPlayControl(page,id) {
-  const control=page.locator(`[data-action="${id}"]`).first();
+  const phase=/^l\d+$/.test(id);
+  const control=page.locator(`${phase?'.catalog-campaign-dialog[open] ':''}[data-action="${id}"]`).first();
   // O tabuleiro só volta a aceitar ações depois de dispensar as opções modais.
   const panel=page.locator('#game-options[open]');
   if(await panel.count()&&!await panel.locator(`[data-action="${id}"]`).count()) {
@@ -8,15 +9,17 @@ export async function revealPlayControl(page,id) {
   }
   const campaign=page.locator('.catalog-campaign-dialog[open]');
   if(await campaign.count()&&!/^l\d+$/.test(id))await page.keyboard.press('Escape');
-  if(/^l\d+$/.test(id)&&!await control.count()&&await page.locator('[data-action="levels"]').count()){
+  if(phase&&!await campaign.count()&&await page.locator('[data-action="levels"]').count()){
+    await page.locator('.catalog-campaign-dialog:not([open])').waitFor({state:'detached'});
     await page.locator('[data-action="levels"]').click();
+    await campaign.waitFor();
   }
   if(!await control.isVisible() && await control.count() && !await control.evaluate(el=>Boolean(el.closest(".catalog-campaign-dialog")))){
     const toggle=/^l\d+$/.test(id)?'levels':'options';
     const trigger=page.locator(`[data-action="${toggle}"]`);
     if(await trigger.getAttribute("aria-expanded")!=="true") await trigger.click();
   }
-  if(/^l\d+$/.test(id)&&await control.count()&&!await control.isVisible()){
+  if(phase&&await control.count()&&!await control.isVisible()){
     const tier=control.locator("xpath=ancestor::details[1]");
     if(await tier.count()&&await tier.getAttribute("open")===null) await tier.locator("summary").click();
   }
