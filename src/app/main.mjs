@@ -451,7 +451,8 @@ function previewPaper(magazineId){
   const keys=isMagazine?(edition?.keys??magazineKeys(magazineId,campaignLevels(magazineId))):includedPhases(book);
   const entries=keys.map(key=>({key,level:getLevel(key)}));
   let layout=isMagazine?1:book.layout;
-  const renderSheets=onlyPuzzle=>(isMagazine?printableMagazine:printableBooklet)(entries,lang,onlyPuzzle,layout,edition);
+  const bookTitle=book?.name||t('paper-booklet')+' '+book?.id;
+  const renderSheets=onlyPuzzle=>isMagazine?printableMagazine(entries,lang,onlyPuzzle,layout,edition):printableBooklet(entries,lang,onlyPuzzle,layout,bookTitle);
   const sheets=renderSheets(true);
   if(!sheets){if(status)status.textContent=t('paper-error');return;}
   const dialog=document.createElement('dialog');

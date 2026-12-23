@@ -2,7 +2,7 @@
 
 **Progression** met en avant la série de jours avec au moins une victoire réelle dans n’importe quel jeu ou difficulté (campagne, défi du jour ou aléatoire). La barre totale des 1 600 niveaux distingue les résolutions avec aide, sans aide et les anciens enregistrements ; ouvrez **Progression par jeu** pour les 16 barres, le filtre et l’ordre personnalisé. Les séries quotidiennes restent propres à chaque jeu. Les dates sont enregistrées depuis cette mise à jour et sauvegardées. La flamme Brasa, le sceau bleu à cadre argenté et la couronne originale à cadre et contour dorés utilisent de légers dégradés.
 
-En quittant puis en rouvrant un niveau, la grille repart à zéro sans effacer sa réussite. Le chronomètre facultatif dans Réglages est désactivé par défaut, mesure le temps actif et s’arrête à la victoire. Quand le chronomètre est activé, une victoire peut établir un record personnel général, par jeu, par difficulté ou par jeu et difficulté, avec ou sans aide séparément. Dans **Progression → Records personnels**, filtrez les meilleurs temps et retrouvez la provenance des grilles. Les parties sans chronomètre et anciennes réussites sans mesure ne produisent aucun record ; les sauvegardes conservent les meilleurs temps.
+En quittant puis en rouvrant un niveau, la grille repart à zéro sans effacer sa réussite. Le chronomètre facultatif dans Réglages est désactivé par défaut, mesure le temps actif, affiche le temps en gras et s’arrête à la victoire. Quand le chronomètre est activé, une victoire peut établir un record personnel général, par jeu, par difficulté ou par jeu et difficulté, avec ou sans aide séparément. Dans **Progression → Records personnels**, filtrez les meilleurs temps et retrouvez la provenance des grilles. Les parties sans chronomètre et anciennes réussites sans mesure ne produisent aucun record ; les sauvegardes conservent les meilleurs temps.
 
 **Revues prêtes:** chaque jeu actif propose 40 niveaux officiels (10 faciles, 10 moyens, 10 difficiles et 10 très difficiles), une couverture éditoriale et des pages numérotées. Choisissez 1, 2 ou 4 grilles par feuille A4 ; les 40 solutions compactes se trouvent à la fin, quatre par feuille. Pour les grandes grilles, préférez 1–2 jeux par feuille. Les carnets personnalisés restent séparés et permettent de réorganiser, ajouter et retirer les niveaux.
 
@@ -48,6 +48,8 @@ Le dépôt n’est pas déployé publiquement.
 
 <a id="play"></a>
 La bibliothèque de carnets personnels, le nom, le contenu et les options d’impression partagent une même surface, avec des séparateurs discrets. Les revues prêtes restent sur leur propre étagère.
+
+Chaque revue prête et carnet personnel commence par une couverture éditoriale blanche et deux feuilles A4 de règles rapides, huit jeux par feuille (les 16 actifs). Des exemples monochromes corrects et incorrects accompagnent les règles. Les grilles ne montrent que titre, niveau, plateau et indices spécifiques sur fond blanc dans l’aperçu et le PDF ; les solutions compactes suivent, quatre par feuille.
 
 ## Jouez en local
 

@@ -13,6 +13,8 @@ Use Node.js 22 or later. Run `node --test tests/logic.test.mjs` for the independ
 
 `print-browser.mjs` também verifica a superfície unificada dos cadernos pessoais em 320, 390 e 1440 px, nos quatro idiomas e dois temas, com criação, edição, reordenação, prévia de 1/2/4 fases, exclusão e recriação.
 
+`print-phase.test.mjs` e `print-browser.mjs` verificam a capa e as duas folhas de regras das revistas e cadernos, os 16 contrastes, o fundo branco, os desafios sem parágrafos repetidos, a paginação A4 real e a separação de quatro gabaritos por folha.
+
 O navegador verifica a confirmação de reinício no próprio jogo, com foco inicial na opção segura, cancelamento, Escape, confirmação e temas claro/escuro. O controle é exercitado nos 16 jogos.
 
 O navegador verifica o rodapé de autoria e a seção Sobre nos quatro idiomas, em celular e desktop, sem mostrar Sobre na área de jogo. No catálogo regular e no compacto, os créditos aparecem logo após o último jogo, sem ficar atrás da barra fixa do celular.

@@ -53,11 +53,11 @@ test('separação de gabaritos funciona com páginas parcialmente preenchidas',(
   const entries=['25:1','25:2','25:3','28:4','27:7'].map(key=>({key,level:getLevel(key)}));
   for(const perPage of [1,2,4]){
     const full=printableBooklet(entries,1,false,perPage);
-    const pages=full.split('<div class="paper-print-page"').slice(1);
-    assert.equal(pages.length,2*Math.ceil(5/perPage));
-    assert.ok(pages.every(page=>(page.match(/<article/g)??[]).length<=perPage));
-    assert.ok(pages.slice(0,pages.length/2).every(page=>!page.includes('Uma solução válida')));
-    assert.ok(pages.slice(pages.length/2).every(page=>!page.includes('Folha de jogo')));
+    const pages=full.split('<div class="paper-print-page magazine-page ').slice(1);
+    const puzzles=Math.ceil(5/perPage);
+    assert.equal(pages.length,puzzles+Math.ceil(5/4));
+    assert.ok(pages.slice(0,puzzles).every(page=>(page.match(/<article/g)??[]).length<=perPage&&!page.includes('Uma solução válida')));
+    assert.ok(pages.slice(puzzles).every(page=>(page.match(/<article/g)??[]).length<=4&&!page.includes('Folha de jogo')));
   }
 });
 

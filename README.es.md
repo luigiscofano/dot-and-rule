@@ -2,7 +2,7 @@
 
 **Progreso** muestra la racha de días con al menos una victoria real en cualquier juego o dificultad (campaña, diario o aleatorio). La barra global de 1.600 niveles distingue victorias con ayuda, sin ayuda y registros antiguos; abre **Progreso por juego** para las 16 barras, el filtro y el orden personalizado. Las rachas diarias permanecen en cada juego. Las fechas de victoria se registran desde esta actualización y se incluyen en las copias de seguridad. La llama Brasa, la marca azul con marco plateado y la corona original con contorno y marco dorados utilizan degradados suaves.
 
-Al salir y volver a entrar en un nivel, la cuadrícula empieza de cero y se mantiene el progreso. El cronómetro opcional está en Ajustes, empieza desactivado, mide el tiempo activo y se detiene al ganar. Con el cronómetro activado, cada victoria puede registrar un récord personal general, por juego, por dificultad y por juego/dificultad, distinguiendo partidas con y sin ayuda. En **Progreso → Récords personales**, filtra los mejores tiempos y consulta el origen de cada nivel. Las partidas sin cronómetro y las victorias antiguas sin tiempo medido no crean récords; las copias conservan los mejores tiempos.
+Al salir y volver a entrar en un nivel, la cuadrícula empieza de cero y se mantiene el progreso. El cronómetro opcional está en Ajustes, empieza desactivado, mide el tiempo activo, muestra el tiempo en negrita y se detiene al ganar. Con el cronómetro activado, cada victoria puede registrar un récord personal general, por juego, por dificultad y por juego/dificultad, distinguiendo partidas con y sin ayuda. En **Progreso → Récords personales**, filtra los mejores tiempos y consulta el origen de cada nivel. Las partidas sin cronómetro y las victorias antiguas sin tiempo medido no crean récords; las copias conservan los mejores tiempos.
 
 **Revistas preparadas:** cada juego activo tiene una edición con 40 niveles oficiales (10 fáciles, 10 medios, 10 difíciles y 10 muy difíciles), portada editorial y páginas numeradas. Selecciona 1, 2 o 4 juegos por hoja A4; las 40 soluciones compactas se presentan al final, cuatro por hoja. Para cuadrículas grandes, elige 1–2 juegos por hoja. Los cuadernos personalizados se conservan separados y permiten reordenar, añadir y retirar niveles.
 
@@ -48,6 +48,8 @@ El repositorio no está desplegado públicamente.
 
 <a id="play"></a>
 La biblioteca de cuadernos personales, el nombre, el contenido y las opciones de impresión comparten una misma superficie con separadores discretos. Las revistas preparadas permanecen en su propia estantería.
+
+Cada revista preparada y cuaderno personal empieza con una portada editorial blanca y dos hojas A4 de reglas rápidas, ocho juegos por hoja (los 16 activos). Ejemplos monocromáticos correctos e incorrectos acompañan las reglas. Los desafíos solo muestran título, nivel, tablero y pistas específicas sobre fondo blanco en vista previa y PDF; las soluciones compactas van al final, cuatro por hoja.
 
 ## Juega en local
 
