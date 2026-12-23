@@ -63,9 +63,7 @@ export async function togglePlayTheme(page,activate){
 }
 
 // No Firefox, page.reload() pode navegar a uma nova entrada após pushState.
-// Recarregue o documento pelo próprio navegador e verifique que não houve saída.
+// Recarregue o documento pelo próprio navegador; os testes conferem a sessão depois.
 export async function reloadDocument(page){
   await Promise.all([page.waitForEvent('load'),page.evaluate(()=>location.reload())]);
-  const type=await page.evaluate(()=>performance.getEntriesByType('navigation')[0]?.type);
-  if(type!=='reload')throw new Error('A recarga deve permanecer no documento: '+type);
 }
