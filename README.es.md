@@ -44,6 +44,8 @@ El repositorio no está desplegado públicamente.
 [Juega en local](#play) · [Colección de juegos](#games) · [Libros](#books) · [Guías y verificación](#verification)
 
 <a id="play"></a>
+Los contornos de ayuda quedan dentro de las piezas, incluso en los bordes del tablero y junto al eje del espejo. Inflow colorea todo el canal activo de azul y separa las flechas opuestas; un rectángulo incompatible de Perforate tiene perímetro rojo y rayado interior, con la tarjeta de ayuda neutra.
+
 ## Juega en local
 
 Ejecuta el comando desde un clon y abre la dirección local. En Windows, usa `py` en lugar de `python3`. Puedes comenzar sin cuenta, configuración ni datos personales.

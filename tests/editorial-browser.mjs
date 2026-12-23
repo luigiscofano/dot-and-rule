@@ -63,7 +63,7 @@ async function assertInflowArrows(p){
   const matrix=path.getScreenCTM(), length=path.getTotalLength();
   return Array.from({length:25},(_,i)=>path.getPointAtLength(length*i/24).matrixTransform(matrix))
     .every(point=>[a,b].every(rect=>Math.hypot(point.x-rect.x-rect.width/2,point.y-rect.y-rect.height/2)>=Math.min(rect.width,rect.height)/2-.5));
- })),'Inflow: nenhuma parte da seta deve ficar atrás dos nós');
+ })),'Inflow: nenhuma parte da ponta da seta deve ficar atrás dos nós');
 }
 
 for(const width of [320,390,844,1440]){

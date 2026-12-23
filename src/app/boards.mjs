@@ -60,18 +60,20 @@ function split(l, s, t, done) {
 
 function flow(l, s, t, done) {
   const links = s.board.links;
+  // O canal ativo é inteiramente colorido. O traço chega ao centro dos nós,
+  // que têm fundo opaco; somente a haste fica sob eles, nunca a ponta.
+  // No vai-e-volta, duas pistas paralelas e duas pontas distintas substituem
+  // o canal cinza, sem esconder a direção de nenhum dos movimentos.
+  const channels = l.channels.filter(([a,b])=>links[a]!==b&&links[b]!==a)
+    .map(([a,b]) => segment(a,b,l.w,'channel')).join('');
   const arrows = links.flatMap((to,i) => {
     if (to === -1) return [];
     const [x,y] = point(i,l.w), [a,b] = point(to,l.w);
-    const dx = a-x, dy = b-y;
-    // Os nós ocupam até 56% da célula; a seta inteira fica no intervalo entre eles.
-    // Duas setas contrárias (possíveis no modo livre) ganham faixas separadas.
-    const offset=links[to]===i ? .085 : 0, ox=dy*offset, oy=-dx*offset;
-    const start=[x+dx*.34+ox,y+dy*.34+oy], end=[x+dx*.66+ox,y+dy*.66+oy];
-    const head=[x+dx*.53+ox,y+dy*.53+oy], wing=offset ? .055 : .085;
-    return [`<path class="arrow" data-arrow-from="${i}" data-arrow-to="${to}" d="M ${start[0]} ${start[1]} L ${end[0]} ${end[1]} M ${head[0]+dy*wing} ${head[1]-dx*wing} L ${end[0]} ${end[1]} L ${head[0]-dy*wing} ${head[1]+dx*wing}"/>`];
+    const dx = a-x, dy = b-y, both=links[to]===i;
+    const offset=both ? .12 : 0, wing=both ? .065 : .11;
+    const at=(f,v=0)=>[x+dx*f+dy*(offset+v),y+dy*f-dx*(offset+v)].join(' ');
+    return [`<g class="flow-direction"><path class="flow-shaft" d="M ${at(0)} L ${at(1)}"/><path class="arrow" data-arrow-from="${i}" data-arrow-to="${to}" d="M ${at(.43,wing)} L ${at(.63)} L ${at(.43,-wing)}"/></g>`];
   }).join('');
-  const channels = l.channels.map(([a,b]) => segment(a,b,l.w,'channel')).join('');
   const nodes = links.map((to,i) => {
     const d = to === -1 ? 'noArrow' : to - i === -l.w ? 'up' : to - i === l.w ? 'down' : to > i ? 'right' : 'left';
     const label = [coord(i,l.w,t), i === l.root ? 0 : (l.clues[i] ?? t('empty')),t(d)].join(', ');
@@ -86,8 +88,19 @@ function printGrid(id,l,s,t,done) {
   const row = (source, interactive) => Array.from({length:l.w*l.w},(_,i)=>{
     if (!interactive) return `<span class="cell ${source.includes(i)?'fixed':'vacant'}" aria-hidden="true">${source.includes(i)?symbol(0):''}</span>`;
     const print=l.g?.includes(i), state=dotState(s,i);
-    return cell(i,l.w,t,print?symbol(0):dotBody(state),print?[t('dot'),t('fixed')]:[t(state)],
-      print?'fixed':dotClass(state),done||Boolean(print));
+    // Uma marca sobre o eixo é dividida em dois contornos fechados, sem
+    // interromper o eixo ou deixar os traços da dica encobertos por ele.
+    const r=Math.floor(i/l.w),c=i%l.w;
+    const axisCell=l.axis==='v'?2*c===l.w-1:l.axis==='h'?2*r===l.w-1:l.axis==='d'?r===c:l.axis==='a'?r+c===l.w-1:false;
+    const outlines={
+      v:'M 14 14 H 40 V 86 H 14 Z M 60 14 H 86 V 86 H 60 Z',
+      h:'M 14 14 H 86 V 40 H 14 Z M 14 60 H 86 V 86 H 14 Z',
+      d:'M 38 14 H 86 V 62 Z M 14 38 V 86 H 62 Z',
+      a:'M 14 14 H 62 L 14 62 Z M 86 38 V 86 H 38 Z'
+    };
+    const mark=axisCell?`<svg class="mirror-axis-mark" viewBox="0 0 100 100" aria-hidden="true"><path d="${outlines[l.axis]}"/></svg>`:'';
+    return cell(i,l.w,t,(print?symbol(0):dotBody(state))+mark,print?[t('dot'),t('fixed')]:[t(state)],
+      (print?'fixed':dotClass(state))+(axisCell?' on-mirror-axis':''),done||Boolean(print));
   }).join('');
   const axes = {v:[l.w/2,0,l.w/2,l.w],h:[0,l.w/2,l.w,l.w/2],d:[0,0,l.w,l.w],a:[l.w,0,0,l.w]};
   const [x1,y1,x2,y2] = axes[l.axis] ?? [];
@@ -351,9 +364,9 @@ function coverBoard(id,l,s,t,done){
       const count=seamCount(w,pairs,y,x);
       return `<span role="img" aria-label="${t('block-clue')}, ${coord(y*w+x,w,t)}: ${count}/${n}" class="seam-mark ${count===n?'met':''}" style="left:${(x+1)*100/w}%;top:${(y+1)*100/h}%">${n}</span>`;
     }).join('')
-    :id==='22'?lineLayer(w,h,pairs.map(([a,b])=>{
+    :id==='22'?lineLayer(w,h,'<defs><pattern id="cover-error-hatch" width=".18" height=".18" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line x1="0" y1="0" x2="0" y2=".18"/></pattern></defs>'+pairs.map(([a,b])=>{
       const r=rect(w,a,b);
-      return `<rect class="covered-area" x="${r.x+.06}" y="${r.y+.06}" width="${r.w-.12}" height="${r.h-.12}"/>`;
+      return `<rect class="covered-area" data-cover-from="${a}" data-cover-to="${b}" x="${r.x+.10}" y="${r.y+.10}" width="${r.w-.20}" height="${r.h-.20}"/>`;
     }).join('')):'';
   return `<div class="board cover-board cover-${id}" style="--n:${w};--h:${h}">${cells}${overlay}</div>`;
 }

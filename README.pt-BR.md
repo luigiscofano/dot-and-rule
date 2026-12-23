@@ -42,6 +42,8 @@ A edição jogável está publicada no GitHub Pages.
 [Jogue localmente](#play) · [Coleção de jogos](#games) · [Livros](#books) · [Guias e verificação](#verification)
 
 <a id="play"></a>
+Os contornos de dica ficam no interior das peças, inclusive nas bordas do tabuleiro e junto ao eixo do espelho. Inflow colore o canal ativo inteiro de azul, com setas opostas separadas; um retângulo incompatível de Perforate recebe perímetro vermelho e hachura interna, mantendo o cartão de dica neutro.
+
 ## Jogue localmente
 
 Execute o comando abaixo a partir de um clone e abra o endereço local. No Windows, use `py` em vez de `python3`. Não é preciso criar conta, configurar ou fornecer dados pessoais.

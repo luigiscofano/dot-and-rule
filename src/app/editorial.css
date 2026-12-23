@@ -336,8 +336,13 @@
 .rule-plate { width:100%; min-width:0; display:grid; grid-template-columns:minmax(0,1fr); justify-items:center; gap:6px; }
 .rule-plate > :is(.board:not(.pattern-rim,.slant),.graph,.cascade,.backbeat,.print-comparison) { width:100%; }
 .rule-plate .rule-mark,.cascade .rule-mark { box-shadow:inset 0 0 0 2px var(--rule-mark); }
-.rule-example-bad .rule-mark { outline:1px dashed var(--rule-mark);outline-offset:-3px; }
+.rule-example-bad .rule-mark { outline:none; }
+.rule-example-bad .cell.rule-mark::after { content:""; position:absolute; inset:14%; border:1px dashed var(--rule-mark); border-radius:22%; pointer-events:none; }
 .rule-example-good .rule-mark { outline:1px solid var(--rule-mark);outline-offset:-3px; }
+.rule-plate .on-mirror-axis.rule-mark { outline:none; box-shadow:none; }
+.rule-plate .on-mirror-axis.rule-mark::after { display:none; }
+.rule-plate .on-mirror-axis.rule-mark .mirror-axis-mark { display:block; --hint-mark:var(--rule-mark); }
+.rule-example-good .on-mirror-axis .mirror-axis-mark path { stroke-dasharray:none; }
 .tutorial-rule { border-top:1px solid var(--fine); padding-block:12px 2px; margin-top:12px; }
 .tutorial-rule-caption { margin:0; font-weight:500; }
 .tutorial-rule .tutorial-comparison { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin:9px 0; }

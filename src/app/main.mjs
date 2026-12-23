@@ -606,6 +606,17 @@ function render() {
     mark.setAttribute('data-board-hint',guided.wrong?'error':detail.status==='next'?'next':'review');
     if(index===0){mark.setAttribute('data-board-hint-primary','');mark.setAttribute('aria-describedby','active-hint-description');}
   }
+  // O retângulo é a jogada de Perforate: pinte o perímetro inteiro da
+  // peça comprovadamente incompatível, não dois quadrados independentes.
+  if(game.id==='22'&&guided?.wrong){
+    for(const move of detail.conflictMoves??[detail.move]){
+      if(move?.kind!=='shapes')continue;
+      const region=root.querySelector('.field [data-cover-from="'+move.cell+'"][data-cover-to="'+move.value+'"]');
+      if(!region)continue;
+      region.classList.add('cover-error');
+      for(const cell of [move.cell,move.value])root.querySelector('.field [data-action="c'+cell+'"]')?.classList.add('cover-error-pin');
+    }
+  }
   if(celebrate)celebrateVictory(root,{reducedMotion:save.reduceMotion});
 }
 root.addEventListener('click',event=>{

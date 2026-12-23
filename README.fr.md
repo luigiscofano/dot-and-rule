@@ -44,6 +44,8 @@ Le dépôt n’est pas déployé publiquement.
 [Jouez en local](#play) · [Collection de jeux](#games) · [Livres](#books) · [Guides et vérification](#verification)
 
 <a id="play"></a>
+Les contours d’aide restent à l’intérieur des pièces, y compris près des bords et de l’axe du miroir. Inflow colore tout le canal actif en bleu et sépare les flèches opposées ; un rectangle incompatible de Perforate reçoit un périmètre rouge et des hachures internes, tandis que la carte d’aide reste neutre.
+
 ## Jouez en local
 
 Exécutez la commande depuis une copie du dépôt et ouvrez l’adresse locale. Sous Windows, utilisez `py` au lieu de `python3`. Jouez sans compte, configuration ni données personnelles.

@@ -44,6 +44,8 @@ The playable edition is published on GitHub Pages.
 [Play locally](#play) · [Game collection](#games) · [Books](#books) · [Guides and verification](#verification)
 
 <a id="play"></a>
+Hint contours stay inside each piece, including board edges and mirror axes. Inflow colors the entire active channel blue with separate opposing arrows; an incompatible Perforate rectangle has a red perimeter and internal hatch, while the hint card stays neutral.
+
 ## Play locally
 
 Run the command below from a checkout and open the local address. On Windows, use `py` instead of `python3`. Start immediately; no account, setup or personal data is required.
