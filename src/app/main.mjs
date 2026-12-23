@@ -21,7 +21,7 @@ import {makeTutorialFrames} from './tutorial-frames.mjs';
 import {openTutorial} from './tutorial-dialog.mjs';
 import {settingsPage} from './menu-settings.mjs';
 import {quickRules} from './quick-rules.mjs';
-import {canPrintFromBoard,printPhase,printPhaseLabel,printableBooklet,printSheets} from './print-phase.mjs';
+import {canPrintFromBoard,printPhase,printPhaseLabel,printableBooklet,printSheets,printableMagazine,magazineKeys,magazineLabels} from './print-phase.mjs';
 import {revealHintMark,revealHintNotice} from './hint-viewport.mjs';
 import {boardKeydown,focusAfterAction} from './keyboard.mjs';
 import {catalogNumbers,entranceCopy,gameFromHash,gameMenu,showOpening,themeIcon,wordmark} from './entrance.mjs';
@@ -389,28 +389,37 @@ function confirmDeleteBooklet(id){
   },{once:true});
   dialog.showModal();
 }
-function previewPaper(){
+function previewPaper(magazineId){
   const lang=languages.indexOf(save.lang);
   const status=root.querySelector('#paper-status');
   const book=activeBook(booklets);
-  const entries=includedPhases(book).map(key=>({key,level:getLevel(key)}));
-  const sheets=printableBooklet(entries,lang,true,book.layout);
-  if(!sheets){status.textContent=t('paper-error');return;}
+  const isMagazine=Boolean(magazineId);
+  if(!book&&!isMagazine)return;
+  const keys=isMagazine?magazineKeys(magazineId,campaignLevels(magazineId)):includedPhases(book);
+  const entries=keys.map(key=>({key,level:getLevel(key)}));
+  let layout=isMagazine?1:book.layout;
+  const renderSheets=onlyPuzzle=>(isMagazine?printableMagazine:printableBooklet)(entries,lang,onlyPuzzle,layout);
+  const sheets=renderSheets(true);
+  if(!sheets){if(status)status.textContent=t('paper-error');return;}
   const dialog=document.createElement('dialog');
   paperDialog=dialog;
   dialog.className='paper-preview-dialog';
   dialog.setAttribute('aria-labelledby','paper-dialog-title');
   dialog.innerHTML=`<form method="dialog"><h2 id="paper-dialog-title">${t('paper-booklet')}</h2><button aria-label="${t('close')}">×</button></form>
     <button type="button" data-print-booklet class="primary">${t('paper-print')}</button>
-    <p data-paper-print-status role="status"></p>${sheets}`;
-  dialog.querySelector('#paper-dialog-title').textContent=book.name||t('paper-booklet')+' '+book.id;
+    <p data-paper-print-status role="status"></p>${isMagazine?`<label>${t("paper-layout")} <select data-magazine-layout>${[1,2,4].map(n=>`<option value="${n}">${n}</option>`).join("")}</select></label><p class="paper-print-note">${magazineLabels(lang)[6]}</p>`:""}<div data-paper-preview-content>${sheets}</div>`;
+  dialog.querySelector('#paper-dialog-title').textContent=isMagazine?gameFor(magazineId).title+' · '+magazineLabels(lang)[1]:book.name||t('paper-booklet')+' '+book.id;
+  dialog.querySelector('[data-magazine-layout]')?.addEventListener('change',e=>{
+    layout=Number(e.target.value);
+    dialog.querySelector('[data-paper-preview-content]').innerHTML=renderSheets(true);
+  });
   document.body.append(dialog);
   dialog.querySelector('[data-print-booklet]').addEventListener('click',()=>{
-    if(!printSheets(printableBooklet(entries,lang,false,book.layout)))dialog.querySelector('[data-paper-print-status]').textContent=t('paper-error');
+    if(!printSheets(renderSheets(false)))dialog.querySelector('[data-paper-print-status]').textContent=t('paper-error');
   });
   dialog.addEventListener('close',()=>{
     dialog.remove();paperDialog=null;
-    root.querySelector('[data-action="preview-paper"]')?.focus({preventScroll:true});
+    root.querySelector(`[data-action="${isMagazine?'paper-magazine-'+magazineId:'preview-paper'}"]`)?.focus({preventScroll:true});
   },{once:true});
   dialog.showModal();
 }
@@ -434,7 +443,7 @@ function render() {
     catalogDate=hub==='menu'?dailyStamp(date):null;
     const view=hub==='settings'?settingsPage({t,options:languageOptions(save.lang),compact:save.compact,dark:isDark(),action})
       :hub==='progress'?progressPage({t,action,games:progressOrder.map(gameFor),levelsFor:campaignLevels,completed:save.completed,tier:progressTier})
-      :hub==='paper'?paperPage({t,action,gameFor,levelsFor:campaignLevels,books:booklets.books,book:activeBook(booklets),addGame:paperAddGame})
+      :hub==='paper'?paperPage({t,action,gameFor,levelsFor:campaignLevels,books:booklets.books,book:activeBook(booklets),addGame:paperAddGame,language:languages.indexOf(save.lang)})
       :gameMenu({groups,games,numbers,t,action,compact:save.compact,language,lang:save.lang,
         dailyStatus:id=>dailyStreak(save.completed,dailyPuzzle(date,id)),
         campaignProgress:id=>progressCount(save.completed,id,campaignLevels(id))});
@@ -560,6 +569,7 @@ root.addEventListener('click',event=>{
   }
   if(menu&&hub==='paper'){
     if(a==='preview-paper'){previewPaper();return;}
+    if(/^paper-magazine-\d{2}$/.test(a)&&paperIds.includes(a.slice(-2))){previewPaper(a.slice(-2));return;}
     if(a==='paper-new'){
       createBooklet(booklets);
       updatePaper('#paper-name');
@@ -581,6 +591,18 @@ root.addEventListener('click',event=>{
       const level=root.querySelector('#paper-add-level').value;
       if(addPaperPhase(activeBook(booklets),campaignKey(paperAddGame,Number(level))))updatePaper('[data-action="paper-add"]',level);
       else root.querySelector('#paper-status').textContent=t('paper-duplicate');
+      return;
+    }
+    if(/^paper-(up|down)-\d{2}:\d+$/.test(a)){
+      const [,direction,key]=a.match(/^paper-(up|down)-(.+)$/);
+      const book=activeBook(booklets);
+      const visible=book.keys.filter(key=>paperIds.includes(key.split(':')[0]));
+      const index=visible.indexOf(key),next=index+(direction==='up'?-1:1);
+      if(index>=0&&next>=0&&next<visible.length){
+        const from=book.keys.indexOf(key),to=book.keys.indexOf(visible[next]);
+        [book.keys[from],book.keys[to]]=[book.keys[to],book.keys[from]];
+        updatePaper(`[data-action="${a}"]`);
+      }
       return;
     }
     if(a.startsWith('paper-remove-')){

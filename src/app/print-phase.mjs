@@ -157,6 +157,49 @@ export function printableBooklet(entries,language,onlyPuzzle=false,layout=1){
     (onlyPuzzle?'':groupSheets(sheets.map(([,answer])=>answer),perPage));
 }
 
+
+const magazineCopy=[
+ ['Ready-made editions','Puzzle magazine','Contents','Solutions','10 easy · 10 medium · 10 hard · 10 very hard','40 puzzles with solutions at the end','For a clear print, select one or two puzzles per page for large grids.','Page'],
+ ['Edições prontas','Revista de puzzles','Conteúdo','Gabaritos','10 fáceis · 10 médias · 10 difíceis · 10 muito difíceis','40 puzzles com gabaritos no final','Para uma impressão legível, selecione um ou dois puzzles por página nas grades grandes.','Página'],
+ ['Ediciones preparadas','Revista de puzzles','Contenido','Soluciones','10 fáciles · 10 medios · 10 difíciles · 10 muy difíciles','40 puzzles con soluciones al final','Para una impresión legible, elige uno o dos puzzles por página en las cuadrículas grandes.','Página'],
+ ['Éditions prêtes','Revue de grilles','Sommaire','Solutions','10 faciles · 10 moyennes · 10 difficiles · 10 très difficiles','40 grilles avec les solutions à la fin','Pour une impression lisible, choisissez une ou deux grilles par page pour les grandes grilles.','Page']
+];
+export const magazineLabels=language=>magazineCopy[language]??magazineCopy[0];
+
+// A revista usa números estáveis, e não a posição antiga da campanha.
+export function magazineKeys(id,levels){
+  if(!printGameIds.includes(id))return [];
+  return ['easy','medium','hard','expert'].flatMap(tier=>
+    levels.filter(level=>level.difficulty===tier).slice(0,10).map(level=>id+':'+level.number));
+}
+function numberedPages(sheets,layout,kind,start,language){
+  const [,,,answer,,,,page]=magazineLabels(language);
+  return Array.from({length:Math.ceil(sheets.length/layout)},(_,index)=>
+    '<div class="paper-print-page magazine-page '+kind+'" data-per-page="'+layout+'">'+
+    (kind==='magazine-answers'?'<h2 class="magazine-answer-title">'+answer+'</h2>':'')+
+    sheets.slice(index*layout,(index+1)*layout).join('')+
+    '<footer class="magazine-page-number">'+page+' '+(start+index)+'</footer></div>').join('');
+}
+
+export function printableMagazine(entries,language,onlyPuzzle=false,layout=1){
+  if(entries.length!==40||new Set(entries.map(e=>e.key)).size!==40)return null;
+  const id=entries[0].key.split(':')[0];
+  if(!entries.every(e=>e.key.startsWith(id+':')))return null;
+  const title=gameFor(id)?.title;
+  if(!title)return null;
+  const [,magazine,contents,,distribution,summary]=magazineLabels(language);
+  const sheets=entries.map(({key,level})=>printableSheets(key,level,language,onlyPuzzle));
+  if(sheets.some(sheet=>!sheet))return null;
+  const perPage=[2,4].includes(layout)?layout:1;
+  const cover='<section class="paper-print-page magazine-cover"><p class="paper-print-kicker">DOT AND RULE. · PENCIL PUZZLES</p>'+
+    '<h1>'+escapeText(title)+'</h1><h2>'+magazine+'</h2><p>'+summary+'</p>'+
+    '<div class="magazine-cover-mark" aria-hidden="true">● ◇ ●</div>'+
+    '<hr><h2>'+contents+'</h2><p>'+distribution+'</p>'+
+    '<p class="magazine-cover-credit">© Luigi Scofano de Araujo · luigiscofano.github.io/dot-and-rule/</p></section>';
+  return cover+numberedPages(sheets.map(([puzzle])=>puzzle),perPage,'magazine-puzzles',2,language)+
+    (onlyPuzzle?'':numberedPages(sheets.map(([,answer])=>answer.replace(/<p class="paper-print-rules">[\s\S]*?<\/p>/,'').replace(/<p class="paper-print-credit">[\s\S]*?<\/p>/,'')),4,'magazine-answers',2+Math.ceil(entries.length/perPage),language));
+}
+
 const printCSS = [
   '.paper-print { display:none }',
   '@page { size:A4; margin:14mm }',
@@ -179,6 +222,19 @@ const printCSS = [
   '.paper-print-page:not([data-per-page="1"]) p { font-size:9pt; line-height:1.25; margin:0 0 2mm }',
   '.paper-print-page:not([data-per-page="1"]) svg { width:min(78mm,100%); max-height:75mm; margin:0 auto 2mm }',
   '.paper-print-credit { font-size:9pt }',
+  '.magazine-cover { min-height:230mm; padding:12mm 4mm; box-sizing:border-box }',
+  '.magazine-cover h1 { font:700 48pt Georgia,serif; margin:20mm 0 0 }',
+  '.magazine-cover h2 { font:700 18pt Georgia,serif }',
+  '.magazine-cover-mark { font:700 42pt Georgia,serif; margin:20mm 0; letter-spacing:8mm }',
+  '.magazine-cover-credit { font-size:9pt; margin-top:22mm }',
+  '.magazine-page { position:relative; padding-bottom:8mm; box-sizing:border-box }',
+  '.magazine-page-number { grid-column:1/-1; text-align:right; font-size:9pt; margin-top:3mm }',
+  '.magazine-answer-title { grid-column:1/-1; font:700 18pt Georgia,serif; margin:0 }',
+  '.magazine-answers .paper-print-sheet { padding:2mm; border:0; margin:0 }',
+  '.magazine-answers .paper-print-sheet svg { width:60mm; max-width:100%; max-height:60mm; margin:0 auto }',
+  '.magazine-answers .paper-print-sheet h1 { font-size:11pt; margin:1mm 0 }',
+  '.magazine-answers .paper-print-kicker { font-size:8pt }',
+  '.magazine-puzzles[data-per-page="4"] .paper-print-sheet svg { max-height:68mm }',
   '}',
 ].join('\n');
 

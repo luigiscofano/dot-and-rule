@@ -121,3 +121,10 @@ Em Seams, Dial, Perforate e Halfway, tocar novamente na primeira ponta cancela a
 A recalibração de Halfway está em `campaign-halfway-calibration.mjs`: conserva chaves e os dez níveis introdutórios, reduz a carga dos demais e usa revisão de tabuleiro para descartar rascunhos incompatíveis sem apagar créditos de conclusão. O acervo original e o diário histórico não são reescritos.
 
 A recalibração de Tandem em `campaign-tandem-calibration.mjs` segue a mesma revisão de campanha; as dez primeiras fases não mudam, as 90 seguintes ficam mais complexas e o mapa extremo usa 16 × 16 casas.
+
+
+## Revistas prontas em No Papel
+
+**Revistas prontas:** cada jogo ativo tem uma edição com 40 fases oficiais (10 fáceis, 10 médias, 10 difíceis e 10 muito difíceis), capa editorial e páginas numeradas. Selecione 1, 2 ou 4 jogos por folha A4; os 40 gabaritos compactos ficam separados no final, quatro por folha. Para grades grandes, prefira 1–2 jogos por folha. Cadernos personalizados continuam separados e permitem reorganizar, adicionar e excluir fases salvas.
+
+A função `magazineKeys` deriva as chaves oficiais de `campaignLevels` sem editar cadernos nem partidas; `printableMagazine` compõe uma capa, folhas numeradas e uma seção de gabaritos compactos. Os testes `print-phase.test.mjs` e `print-browser.mjs` cobrem o fluxo.

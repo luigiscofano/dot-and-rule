@@ -1,5 +1,6 @@
 import {catalogIcon} from './catalog-icons.mjs';
 import {includedPhases,paperIds} from './paper-booklets.mjs';
+import {magazineLabels} from './print-phase.mjs';
 
 const labels={
   'hub-progress':['Progress','Progresso','Progreso','Progression'],
@@ -39,6 +40,8 @@ const labels={
   'paper-all':['All games','Todos os jogos','Todos los juegos','Tous les jeux'],
   'paper-game':['Game','Jogo','Juego','Jeu'],
   'paper-add':['Add level','Adicionar fase','Añadir nivel','Ajouter un niveau'],
+  'paper-up':['Move level up','Subir fase','Subir nivel','Monter le niveau'],
+  'paper-down':['Move level down','Descer fase','Bajar nivel','Descendre le niveau'],
   'paper-remove':['Remove level','Remover fase','Quitar nivel','Retirer le niveau'],
   'paper-empty':['Choose a game and level to start.','Escolha um jogo e uma fase para começar.','Elige un juego y un nivel para empezar.','Choisis un jeu et un niveau pour commencer.'],
   'paper-duplicate':['This level is already in the booklet.','Essa fase já está no caderno.','Este nivel ya está en el cuaderno.','Ce niveau est déjà dans le carnet.'],
@@ -84,7 +87,9 @@ export function progressPage({t,action,games,levelsFor,completed,tier}){
     <div class="progress-tools">${filter}${action('progress-reorder','<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5-5 5 5M5 12l5 5 5-5"/></svg>',{className:'progress-reorder-trigger',label:t('progress-reorder'),attrs:'aria-haspopup="dialog"'})}</div><div class="extra-progress-grid">${rows}</div></main>`;
 }
 
-export function paperPage({t,action,gameFor,levelsFor,books,book,addGame}){
+export function paperPage({t,action,gameFor,levelsFor,books,book,addGame,language=0}){
+  const [editions,,,,,summary]=magazineLabels(language);
+  const magazines=`<section class="paper-panel paper-magazines" aria-labelledby="magazines-title"><h2 id="magazines-title">${editions}</h2><p>${summary}</p><div class="paper-magazine-grid">${paperIds.map(id=>{const game=gameFor(id);return action('paper-magazine-'+id,`${emblem(game)}<strong>${game.title}</strong><small>40 ${t('paper-level-count')}</small>`,{className:'paper-magazine-card',attrs:'aria-haspopup="dialog"'});}).join('')}</div></section>`;
   const name=entry=>entry.name||t('paper-booklet')+' '+entry.id;
   const trash='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12M8 6V3.5h4V6m-6 0 .8 11h6.4L14 6M9 9v5m2-5v5"/></svg>';
   const visibleKeys=entry=>entry.keys.filter(key=>paperIds.includes(key.split(':')[0]));
@@ -95,18 +100,19 @@ export function paperPage({t,action,gameFor,levelsFor,books,book,addGame}){
       ${action('paper-delete-'+entry.id,trash,{label:escapeText(t('paper-delete')+' · '+name(entry)),className:'paper-library-delete',attrs:'aria-haspopup="dialog"'})}
     </li>`).join('')}</ul>`:`<p class="paper-empty">${t('paper-no-books')}</p>`}
   </section>`;
-  if(!book)return `<main class="hub-extra paper-hub">${heading(t('hub-paper'),t('paper-intro'))}${library}<p id="paper-status" role="status"></p></main>`;
+  if(!book)return `<main class="hub-extra paper-hub">${heading(t('hub-paper'),t('paper-intro'))}${magazines}${library}<p id="paper-status" role="status"></p></main>`;
   const count=includedPhases(book).length;
   const gameOptions=paperIds.map(id=>`<option value="${id}" ${id===addGame?'selected':''}>${gameFor(id).title}</option>`).join('');
   const levelOptions=levelsFor(addGame).map(({number,difficulty},i)=>`<option value="${number}">${t('level')} ${i+1}${difficulty?' · '+t(difficulty):''}</option>`).join('');
-  const rows=visibleKeys(book).map(key=>{
+  const visible=visibleKeys(book);
+  const rows=visible.map((key,index)=>{
     const [id,number]=key.split(':');
     // A ordem exibida pode mudar; o botão continua usando a chave salva.
     const phase=levelsFor(id).findIndex(entry=>entry.number===Number(number))+1;
     const game=gameFor(id),excluded=book.filter&&book.filter!==id;
-    return `<li class="extra-paper-row">${emblem(game)}<strong>${game.title}<small>${t('level')} ${phase}${excluded?' · '+t('paper-excluded'):''}</small></strong>${action('paper-remove-'+key,'×',{label:t('paper-remove')+' · '+game.title+' '+phase})}</li>`;
+    return `<li class="extra-paper-row">${emblem(game)}<strong>${game.title}<small>${t('level')} ${phase}${excluded?' · '+t('paper-excluded'):''}</small></strong><span class="paper-row-controls">${action('paper-up-'+key,'↑',{label:t('paper-up')+' · '+game.title+' '+phase,off:index===0})}${action('paper-down-'+key,'↓',{label:t('paper-down')+' · '+game.title+' '+phase,off:index===visible.length-1})}${action('paper-remove-'+key,'×',{label:t('paper-remove')+' · '+game.title+' '+phase})}</span></li>`;
   }).join('');
-  return `<main class="hub-extra paper-hub">${heading(t('hub-paper'),t('paper-intro'))}
+  return `<main class="hub-extra paper-hub">${heading(t('hub-paper'),t('paper-intro'))}${magazines}
     <div class="paper-workspace">${library}<div class="paper-editor">
       <section class="paper-panel paper-booklet-settings"><h2>${t('paper-booklet')}</h2>
         <label>${t('paper-name')}<input id="paper-name" maxlength="72" value="${escapeText(book.name)}" placeholder="${escapeText(name(book))}"></label>
@@ -122,7 +128,7 @@ export function paperPage({t,action,gameFor,levelsFor,books,book,addGame}){
       <section class="paper-panel paper-booklet-settings"><h2>${t('paper-print-options')}</h2>
         <div class="paper-booklet-fields"><label>${t('paper-layout')}<select id="paper-layout">${[1,2,4].map(n=>`<option value="${n}" ${book.layout===n?'selected':''}>${n}</option>`).join('')}</select></label>
         <label>${t('paper-filter')}<select id="paper-filter"><option value="">${t('paper-all')}</option>${paperIds.map(id=>`<option value="${id}" ${id===book.filter?'selected':''}>${gameFor(id).title}</option>`).join('')}</select></label></div>
-        <p class="paper-print-note">A4 · ${t('paper-answers')}</p>
+        <p class="paper-print-note">A4 · ${t('paper-answers')}</p><p class="paper-print-note">${magazineLabels(language)[6]}</p>
         ${action('preview-paper',t('paper-preview')+' ('+count+')',{off:count===0,className:'primary extra-preview'})}
       </section>
     </div></div></main>`;

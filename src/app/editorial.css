@@ -179,3 +179,24 @@
 /* Mantém o contador afastado do título e da borda inferior do cartão. */
 .catalog .guide-progress { margin-block-start:1px; }
 .catalog.catalog--compact .catalog-guide-card { padding-block-end:16px; }
+
+/* Revistas prontas são uma estante separada dos cadernos pessoais. */
+.paper-magazines{margin:0 0 16px}
+.paper-magazines>p{color:var(--fade);font-size:.9rem;margin:6px 0 14px}
+.paper-magazine-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,115px),1fr));gap:8px}
+.paper-magazine-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 4px;background:var(--surface);border:1px solid var(--divider);border-radius:9px;min-width:0}
+.paper-magazine-card strong{font-size:.85rem;overflow-wrap:anywhere}
+.paper-magazine-card small{font-size:.73rem;color:var(--fade)}
+.paper-magazine-card .extra-emblem{width:50px;height:56px;border-radius:4px 9px 9px 4px;box-shadow:inset 4px 0 0 #0002}
+.paper-magazine-card .extra-emblem svg{width:30px;height:30px}
+.paper-row-controls{display:flex;align-items:center;flex-shrink:0;gap:3px}
+.paper-row-controls button{min-width:34px;min-height:44px;font-size:18px}
+.paper-row-controls button:disabled{opacity:.3}
+.paper-preview-dialog [data-magazine-layout]{min-height:40px;padding:6px 12px}
+.paper-preview-dialog .magazine-cover{background:#fff;color:#171713;border:1px solid #ddd;padding:20px;margin:12px 0;min-height:250px}
+.paper-preview-dialog .magazine-cover h1{font-family:Georgia,serif;font-size:clamp(28px,6vw,42px)}
+.paper-preview-dialog .magazine-cover-mark{font-size:2rem;letter-spacing:.4em;margin:28px 0}
+.paper-preview-dialog .magazine-page-number{font-size:.8rem;text-align:right;color:var(--fade);padding:8px}
+.paper-preview-dialog .magazine-puzzles[data-per-page="4"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.paper-preview-dialog .magazine-puzzles[data-per-page="4"] .magazine-page-number{grid-column:1/-1}
+@media(max-width:480px){.paper-magazine-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.paper-row-controls{gap:0}.paper-row-controls button{min-width:29px}.paper-preview-dialog .magazine-puzzles[data-per-page="4"]{grid-template-columns:1fr}}
