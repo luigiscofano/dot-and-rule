@@ -841,7 +841,7 @@ async function checkContextualHints(){
     const act=button=>touch?button.tap():button.click();
     const press=action=>revealPlayControl(page,action).then(act);
     const next=page.locator('[data-board-hint="next"]');
-    const wrong=page.locator('[data-board-hint="review"]');
+    const wrong=page.locator('[data-board-hint="error"]');
     const notice=page.locator('.notice');
     const save=()=>page.evaluate(()=>localStorage.getItem('dot-and-rule.save.v1'));
     try{
@@ -879,7 +879,8 @@ async function checkContextualHints(){
       await act(page.locator('.field [data-action="c'+bad+'"]'));
       await press('hint');
       assert.match(await notice.textContent(),/impossible to finish/);
-      assert.equal(await wrong.getAttribute('data-action'),'c'+bad);
+      assert.equal(await wrong.and(page.locator('[data-action="c'+bad+'"]')).count(),1);
+      assert.ok(await wrong.count()>=1);
       await press('undo');
       await press('hint');
       assert.match(await notice.textContent(),/Continue from here:/);
