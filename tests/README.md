@@ -155,3 +155,6 @@ A suíte de navegador cobre as três páginas do hub, a persistência de idioma/
 Os testes de regras ilustradas conferem que todos os jogos possuem pelo menos dois contrastes (solução correta e configuração que viola uma regra), verificados pelo validador real, textos nos quatro idiomas e figuras inertes. A validação visual cobre regras rápidas e Como jogar em diferentes larguras.
 
 A validação de vitória E2 em `victory-browser.mjs` conclui os 16 jogos com clique real no celular e computador. Verifica o centro da grade, assinatura autêntica, camada inerte, remoção após o efeito ou navegação, ausência de repetição após recarga, e movimento reduzido do sistema e das configurações.
+
+
+`mobile-viewport.test.mjs` testa detecção por toque/iPad, alternância do viewport, gestos múltiplos e preservação de um dedo. `mobile-viewport-browser.mjs` valida a regra em Chromium e WebKit em dispositivos emulados, incluindo entrada direta, menu e rolagem; não substitui um teste físico no iPhone.

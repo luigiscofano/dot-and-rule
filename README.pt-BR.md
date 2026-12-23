@@ -979,7 +979,7 @@ python3 tools/check-edition.py
 <details>
 <summary>Jogabilidade, teclado e compartilhamento</summary>
 
-Quem começa pelo desafio diário pode experimentar a fase 1 sem perder o desafio. No computador, grades pequenas têm escala menor; nas grandes, o tabuleiro ganha espaço. No celular, os tabuleiros se ajustam à largura disponível, sem botão de ampliação. O gesto de pinça é bloqueado durante as partidas; a rolagem com um dedo e a ampliação fora do jogo continuam disponíveis. As setas movem o foco e Enter alterna a marca; U/H/R desfazem, pedem dica e reiniciam. Nos jogos de ciclo, 1–3 escolhem as marcas disponíveis e 0 apaga. O painel de vitória conserva o tabuleiro visível e permite compartilhar um cartão de resultado sem revelar a solução nem dados salvos.
+Quem começa pelo desafio diário pode experimentar a fase 1 sem perder o desafio. No computador, grades pequenas têm escala menor; nas grandes, o tabuleiro ganha espaço. No celular, os tabuleiros se ajustam à largura disponível, sem botão de ampliação. Durante partidas por toque, inclusive no Safari de iPhone/iPad e no app instalado, o viewport solicita escala 1 e bloqueia o gesto de pinça no documento inteiro. A rolagem com um dedo e a ampliação fora do jogo continuam disponíveis; a ampliação de acessibilidade é controlada pelo navegador. As setas movem o foco e Enter alterna a marca; U/H/R desfazem, pedem dica e reiniciam. Nos jogos de ciclo, 1–3 escolhem as marcas disponíveis e 0 apaga. O painel de vitória conserva o tabuleiro visível e permite compartilhar um cartão de resultado sem revelar a solução nem dados salvos.
 
 </details>
 

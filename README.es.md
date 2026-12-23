@@ -981,7 +981,7 @@ python3 tools/check-edition.py
 <details>
 <summary>Juego, teclado y resultados</summary>
 
-Puedes probar la primera fase desde el reto diario. En ordenador, el tablero se adapta al tamaño; en móvil, el tablero se adapta al ancho disponible sin un botón de ampliación. Se bloquea el gesto de pinza durante la partida; se conserva el desplazamiento y la ampliación fuera de la partida. Las flechas mueven el foco, Intro alterna marcas, U/H/R deshacen, piden pista y reinician. En juegos de ciclo, 1–3 seleccionan marcas y 0 borra. Al ganar, puedes compartir una tarjeta sin revelar la solución ni los datos guardados.
+Puedes probar la primera fase desde el reto diario. En ordenador, el tablero se adapta al tamaño; en móvil, el tablero se adapta al ancho disponible sin un botón de ampliación. Durante las partidas táctiles, también en Safari de iPhone/iPad y en la aplicación instalada, el viewport solicita escala 1 y bloquea el gesto de pinza en todo el documento. Se conserva el desplazamiento con un dedo y la ampliación fuera de la partida; el navegador controla el zoom de accesibilidad. Las flechas mueven el foco, Intro alterna marcas, U/H/R deshacen, piden pista y reinician. En juegos de ciclo, 1–3 seleccionan marcas y 0 borra. Al ganar, puedes compartir una tarjeta sin revelar la solución ni los datos guardados.
 
 </details>
 

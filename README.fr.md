@@ -981,7 +981,7 @@ python3 tools/check-edition.py
 <details>
 <summary>Jeu, clavier et résultats</summary>
 
-Le défi quotidien propose un accès au premier niveau. Sur ordinateur, la grille s’adapte à sa taille ; sur mobile, la grille s’adapte à la largeur disponible sans commande d’agrandissement. Le pincement est bloqué pendant le jeu, sans empêcher le défilement ni le zoom hors jeu. Les flèches déplacent le focus, Entrée alterne les marques, U/H/R annulent, demandent un indice et recommencent. Pour les jeux à cycle, 1–3 sélectionnent les marques et 0 efface. La carte de victoire ne révèle ni la solution ni les données sauvegardées.
+Le défi quotidien propose un accès au premier niveau. Sur ordinateur, la grille s’adapte à sa taille ; sur mobile, la grille s’adapte à la largeur disponible sans commande d’agrandissement. Pendant le jeu tactile, y compris sur Safari iPhone/iPad et dans l’application installée, le viewport demande une échelle de 1 et bloque le pincement dans tout le document. Le défilement à un doigt et le zoom hors jeu sont préservés ; le navigateur garde le contrôle du zoom d’accessibilité. Les flèches déplacent le focus, Entrée alterne les marques, U/H/R annulent, demandent un indice et recommencent. Pour les jeux à cycle, 1–3 sélectionnent les marques et 0 efface. La carte de victoire ne révèle ni la solution ni les données sauvegardées.
 
 </details>
 

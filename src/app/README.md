@@ -166,3 +166,8 @@ A vitória só registra tempos de tentativas realizadas com o cronômetro ativo 
 ### Celebração E2
 
 `victory-celebration.mjs` coloca uma camada SVG inerte no centro da grade real (inclusive a grade do Backbeat, sem seus contadores externos), apenas na transição de vitória. Três pontos orbitam, o símbolo vetorial oficial surge, o ponto final pinga e doze formas celebram temporariamente. A camada é removida por ciclo de animação e limite de tempo de 2,25 s; também some ao sair, redesenhar, ocultar a aba ou ativar movimento reduzido. O cartão de vitória e as informações de recorde mantêm a navegação e o anúncio acessível.
+
+
+### Viewport de jogo por toque
+
+`mobile-viewport.mjs` detecta celulares/tablets (inclusive iPad em modo desktop), sincroniza o meta viewport somente em partidas e cancela gestos multitoque do iOS. `mobile-viewport.css` permite rolagem vertical nativa sem pinça. Ao retornar ao menu, o conteúdo original do meta viewport é restaurado. O navegador continua responsável por recursos de acessibilidade.
