@@ -1,6 +1,6 @@
 // Gerado por tools/build-offline.mjs.
 self.DOT_AND_RULE_ASSETS = {
-  "version": "07458312fe1ef601",
+  "version": "c76b7f5924052e9c",
   "entries": [
     "./",
     "./assets/ampersand.svg",
@@ -35,6 +35,7 @@ self.DOT_AND_RULE_ASSETS = {
     "./src/app/editorial.css",
     "./src/app/entrance.mjs",
     "./src/app/hint-evidence-copy.mjs",
+    "./src/app/hint-recovery-copy.mjs",
     "./src/app/hint-viewport.mjs",
     "./src/app/hub-extras.mjs",
     "./src/app/hub-navigation.mjs",
@@ -83,6 +84,7 @@ self.DOT_AND_RULE_ASSETS = {
     "./src/logic/extreme-random.mjs",
     "./src/logic/generate.mjs",
     "./src/logic/hint-evidence.mjs",
+    "./src/logic/hint-recovery.mjs",
     "./src/logic/inflow-seeded.mjs",
     "./src/logic/inflow.mjs",
     "./src/logic/junction-hints.mjs",

@@ -96,6 +96,8 @@ of Ripple, Cascade, Slantwise, Sight Line, Tandem and Split Vote.
 `link-difficulty.test.mjs` verifica a progressão dos quatro jogos de
 ligações e percorre simetrias da grade para evitar variações repetidas.
 
+- `node --test tests/hint-recovery.test.mjs`: testa recuperação de Dica em todos os 16 motores, limiar, alternativas válidas, histórico não monotônico, prova desconhecida e reversibilidade. `node tests/hint-recovery-browser.mjs`: verifica a recuperação real pelo botão Dica no celular/computador, quatro idiomas, rolagem, cooldown, cronômetro e preservação de créditos/recordes.
+
 ## Edição em revisão
 
 O teste de navegação roda em Chromium, Firefox e WebKit nas larguras móveis de 320 e 390 px, tablet de 768 px, paisagem de 844 px e computador de 1440 px. O Chromium também verifica uso offline, os 29 tutoriais e foco e rótulos semânticos em quatro idiomas. Emulação não é teste em aparelhos físicos.

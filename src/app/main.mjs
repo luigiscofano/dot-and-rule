@@ -3,6 +3,8 @@ import {hubExtraCopy,paperPage,progressPage,progressCount} from './hub-extras.mj
 import {activeBook,addPaperPhase,createBooklet,deleteBooklet,includedPhases,paperIds,paperName,readBooklets,writeBooklets} from './paper-booklets.mjs';
 import {campaignLevels,campaignEntry,campaignPosition,campaignNeighbor} from './campaign-order.mjs';
 import {boardHint} from '../logic/board-hints.mjs';
+import {applyHintRecovery} from '../logic/hint-recovery.mjs';
+import {hintRecoveryCopy} from './hint-recovery-copy.mjs';
 import {describeBoardHint} from './board-hint-copy.mjs';
 import { installation } from './install.mjs';
 import {
@@ -569,7 +571,9 @@ function render() {
   </div>`;
   const notice = generation?['randomWorking','randomBandSearch']:done?null:message;
   const [kind,detail]=notice??[];
-  const guided=kind==='reasoning'?describeBoardHint(game.id,level,s,detail,t):null;
+  const guided=kind==='reasoning'?(detail.status==='restored'
+    ?{text:hintRecoveryCopy[languages.indexOf(save.lang)],cells:[]}
+    :describeBoardHint(game.id,level,s,detail,t)):null;
   const detailText=guided?.text??t(detail);
   const art=guided?.illustration;
   const hintMarkup=art
@@ -775,7 +779,9 @@ root.addEventListener('click',event=>{
   else if (a==='generate' || a==='again') newRandom(a==='generate' ? randomDifficulty : save.active.split(':')[1],event.detail===0);
   else if (a==='undo') undo(s);
   else if (a==='hint'&&!won(game,level,s)) {
-    message = ['reasoning',boardHint(game,level,s)];
+    const hint=boardHint(game,level,s,{recover:true});
+    if(hint.status==='restored')applyHintRecovery(s,hint);
+    message = ['reasoning',hint];
     // Pedir uma orientação também conta como ajuda; desfazer não apaga esse histórico.
     s.assistanceUsed=true;
     startHintCooldown(s);
