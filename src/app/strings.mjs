@@ -183,7 +183,6 @@ export const copy = {
   'quick-rules': ['Quick rules','Regras rápidas','Reglas rápidas','Règles rapides'],
   'quick-before': ['Before','Antes','Antes','Avant'],
   'quick-after': ['After','Depois','Después','Après'],
-  'hint-show-board': ['Show on board','Ver no tabuleiro','Ver en el tablero','Voir sur le plateau'],
   'quick-beat-row': ['Place 3 beats in each row, equally spaced.','Coloque 3 pontos por linha, à mesma distância.','Coloca 3 pulsos por fila, a la misma distancia.','Placez 3 points par ligne, à intervalles égaux.'],
   'quick-beat-column': ['The number at the top tells you how many beats go in that column.','O número no topo diz quantos pontos vão em cada coluna.','El número de arriba indica cuántos pulsos van en esa columna.','Le nombre en haut indique combien de points vont dans cette colonne.'],
   'quick-beat-cross': ['Mark every cell without a beat with ×.','Marque com × todas as casas sem ponto.','Marca con × todas las casillas sin pulso.','Marquez d’une × chaque case sans point.'],

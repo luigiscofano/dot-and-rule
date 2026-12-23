@@ -23,7 +23,7 @@ Dans Slantwise, Sight Line et Tandem, **Imprimer le niveau** ouvre une fiche en 
 
 [Carnet papier expérimental · 9 niveaux à imprimer](docs/caderno-de-papel/README.md) (en portugais, hors du catalogue principal).
 
-Sur mobile, l’indice s’affiche à l’écran. Lorsqu’une position est signalée, **Voir sur le plateau** y mène. L’indice donne un coup et sa brève raison logique, sans répéter toutes les règles. La carte conserve le fond papier et un bleu doux ; un contour pointillé indique le prochain coup, un contour double hachuré une révision, sans alerte rouge de défaite.
+Sur mobile, l’indice et la case signalée entrent dans la vue sans autre geste ; pour une grille haute, la carte peut remonter près du plateau sans le couvrir. Les coordonnées visibles sont courtes (L/C) et leurs noms complets restent dans l’annonce accessible. L’indice donne un coup et sa brève raison logique, sans répéter toutes les règles. La carte conserve le fond papier et un bleu doux ; un contour pointillé indique le prochain coup, un contour double hachuré une révision, sans alerte rouge de défaite.
 
 <p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>
 

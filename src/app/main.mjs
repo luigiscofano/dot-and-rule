@@ -27,7 +27,7 @@ import {settingsPage} from './menu-settings.mjs';
 import {preferenceCopy,parseBackup,mergeBackup,downloadBackup,moveFeedback} from './settings-data.mjs';
 import {quickRules} from './quick-rules.mjs';
 import {canPrintFromBoard,printPhase,printPhaseLabel,printableBooklet,printSheets,printableMagazine,magazineKeys,magazineLabels,mixedMagazine,mixedMagazineIds} from './print-phase.mjs';
-import {revealHintMark,revealHintNotice} from './hint-viewport.mjs';
+import {revealHintNotice} from './hint-viewport.mjs';
 import {boardKeydown,focusAfterAction} from './keyboard.mjs';
 import {catalogNumbers,entranceCopy,gameFromHash,gameMenu,showOpening,themeIcon,wordmark} from './entrance.mjs';
 import {enableButtonMotion} from './button-motion.mjs';
@@ -575,10 +575,9 @@ function render() {
   const hintMarkup=art
     ? `${art.before}<span class="hint-piece" role="img" aria-label="${art.label}"><span aria-hidden="true">${renderHintPiece(art.name,game.id)}</span></span>${art.after}`
     : detailText;
-  const jumpToHint=!wideGame.matches&&guided?.cells?.length?action('peek-hint',t('hint-show-board'),{className:'hint-jump'}):'';
-  const note = notice?`<aside class="notice${kind==='review'||guided?.wrong?' warning':''}"${guided?' data-active-hint':''}><b>${kind==='reasoning'?hintIcon:''}${t(kind)}</b>${hintMarkup}${jumpToHint}</aside>`:'';
+  const note = notice?`<aside class="notice${kind==='review'||guided?.wrong?' warning':''}"${guided?' data-active-hint id="active-hint-description"':''}><b>${kind==='reasoning'?hintIcon:''}${t(kind)}</b>${hintMarkup}</aside>`:'';
   const recordNotice=personalBestNotice({notice:done?victoryRecord:null,game,t,lang:save.lang,language});
-  const announcement=done?t('levelComplete')+(recordNotice.announcement?' '+recordNotice.announcement:''):notice?t(kind)+': '+detailText:'';
+  const announcement=done?t('levelComplete')+(recordNotice.announcement?' '+recordNotice.announcement:''):notice?t(kind)+': '+(guided?.accessibleText??detailText):'';
   // Mantenha a região viva fora da área re-renderizada para que sua alteração seja anunciável.
   if(liveStatus.textContent!==announcement) liveStatus.textContent=announcement;
   const check=`<svg class="victory-mark" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
@@ -600,8 +599,11 @@ function render() {
   root.innerHTML=mast+`<main class="play-layout layout${notice?' has-notice':''}" style="--adaptive-board:${boardWidth(level)}px">${intro}${wideGame.matches?`<div class="play-help-slot">${help}</div>`:''}<div class="field" role="group" aria-label="${game.title}">${renderBoard(id(),level,{...s,unassisted:!save.assisted},t,done)}</div>${sidebar}${!stored?`<p class="play-save-error" role="status">${t('saveError')}</p>`:''}</main>`;
   root.insertAdjacentHTML('beforeend',options);
   if(openPanel==='options')showGameOptions();
-  for(const cell of guided?.cells??[]) {
-    root.querySelector('.field [data-action="c'+cell+'"]')?.setAttribute('data-board-hint',guided.wrong?'error':detail.status==='next'?'next':'review');
+  for(const [index,cell] of (guided?.cells??[]).entries()) {
+    const mark=root.querySelector('.field [data-action="c'+cell+'"]');
+    if(!mark)continue;
+    mark.setAttribute('data-board-hint',guided.wrong?'error':detail.status==='next'?'next':'review');
+    if(index===0){mark.setAttribute('data-board-hint-primary','');mark.setAttribute('aria-describedby','active-hint-description');}
   }
   if(celebrate&&wideGame.matches)root.querySelector('.victory-fresh')?.setAttribute('data-celebration','');
 }
@@ -614,10 +616,6 @@ root.addEventListener('click',event=>{
   const a=pressed.dataset.action;
   if(a==='print-phase'&&!menu){printPhase(save.active,level,languages.indexOf(save.lang)); return;}
   if(a==='hint'&&(menu||hintRemaining(gameState())>0))return;
-  if(a==='peek-hint'&&!menu){
-    revealHintMark(root,event.detail===0);
-    return;
-  }
   if(menu&&hub==='settings'&&a==='backup-export'){mergeLatestPersonalBests(storage,save);downloadBackup(save,booklets);return;}
   if(menu&&hub==='settings'&&a==='backup-import'){root.querySelector('#backup-file')?.click();return;}
   if(menu&&hub==='settings'&&a.startsWith('preference-theme-')){

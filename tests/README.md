@@ -124,7 +124,7 @@ recupera o progresso e testa a navegação após a vitória.
 
 O teste de vitória confere a ordem dos três efeitos, os botões disponíveis durante a animação e a conclusão estática após recarregar ou com movimento reduzido. No teste de recarga real, `location.reload()` evita que a automação do Firefox transforme a recarga de uma rota dinâmica em navegação nova.
 
-`node tests/compact-hints-browser.mjs` percorre os 16 jogos, os quatro idiomas e os temas claro e escuro em celular e computador, verifica o cartão conciso, a marcação azul neutra, o realce duplo de revisão, as ilustrações e o atalho para o tabuleiro.
+`node tests/compact-hints-browser.mjs` percorre os 16 jogos, os quatro idiomas e os temas claro e escuro em celular e computador, verifica o cartão conciso, a marcação azul neutra, o realce duplo de revisão, as ilustrações e a apresentação de texto e casa alvo sem botão adicional; também cobre a fase 100 dos 16 jogos a 320 px, além da hachura de uma marca individual em todas as mecânicas.
 
 A suíte de navegador usa um relógio simulado para verificar o intervalo de 5 s entre dicas, bloqueio durante o redesenho, cobertura cinza que recua da direita para a esquerda, liberação automática e modo sem animação.
 

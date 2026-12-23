@@ -10,6 +10,8 @@ export const boardHintCopy={
   'bh-local-tandem-border':['These dots touch across a region border.','Estes pontos se encostam pelo lado entre regiões.','Estos puntos se tocan por un lado entre regiones.','Ces points se touchent par un côté entre zones.'],
   'bh-local-ripple-close':['The dot is closer than this clue allows.','O ponto está mais perto do que a pista permite.','El punto está más cerca de lo que permite la pista.','Le point est plus proche que ne le permet l’indice.'],
   'bh-local-inflow-cycle':['This loop cannot reach zero.','Este ciclo não chega ao zero.','Este ciclo no llega a cero.','Cette boucle ne peut pas atteindre le zéro.'],
+  'bh-row-short':['R','L','F','L'],
+  'bh-col-short':['C','C','C','C'],
   'bh-place':['Place {piece} at {at}.','Coloque {piece} em {at}.','Pon {piece} en {at}.','Placez {piece} en {at}.'],
   'bh-replace-cross':['Replace the × at {at} with {piece}.','Troque o × em {at} por {piece}.','Sustituye la × en {at} por {piece}.','Remplacez la × en {at} par {piece}.'],
   'bh-arrow':['Point {direction} from {at} toward {to}.','Em {at}, aponte {direction} até {to}.','Desde {at}, apunta {direction} hacia {to}.','Orientez {direction} de {at} vers {to}.'],
@@ -20,9 +22,9 @@ export const boardHintCopy={
   'bh-print':['Mark the difference at {at}.','Marque a diferença em {at}.','Marca la diferencia en {at}.','Marquez la différence en {at}.'],
   'bh-mirror-why':['It mirrors the printed dot at {from}.','É o reflexo do ponto impresso em {from}.','Es el reflejo del punto impreso en {from}.','C’est le reflet du point imprimé en {from}.'],
   'bh-blackout-why':['This dot appears only on print {n}.','Este ponto aparece só na impressão {n}.','Este punto solo aparece en la impresión {n}.','Ce point n’apparaît que sur le tirage {n}.'],
-  'bh-wrong':['Keeping the other marks, the current mark makes the puzzle impossible to finish.','A marca atual, junto das outras, impede a conclusão.','La marca actual, junto a las demás, impide terminar el nivel.','La marque actuelle, avec les autres, empêche de terminer le niveau.'],
+  'bh-wrong':['Keeping the other marks, the current mark makes the puzzle impossible to finish.','A marca atual impede a conclusão com as demais.','La marca actual, junto a las demás, impide terminar el nivel.','La marque actuelle, avec les autres, empêche de terminer le niveau.'],
   'bh-conflict':['The highlighted marks cannot coexist in a solution.','As marcas destacadas não podem coexistir numa solução.','Las marcas resaltadas no pueden coexistir en una solución.','Les marques signalées ne peuvent coexister dans une solution.'],
-  'bh-review-together':['Review the highlighted marks together; some may still be correct.','Revise as marcas destacadas em conjunto; algumas podem estar corretas.','Revisa las marcas resaltadas en conjunto; algunas pueden ser correctas.','Examinez les marques signalées ensemble ; certaines peuvent être correctes.'],
+  'bh-review-together':['Review the highlighted marks together; some may still be correct.','Revise as marcas juntas; algumas podem estar corretas.','Revisa las marcas resaltadas en conjunto; algunas pueden ser correctas.','Examinez les marques signalées ensemble ; certaines peuvent être correctes.'],
   'bh-wrong-step':['Undo through step {n}, to {at}. There is no valid route beyond that step.','Desfaça até retirar o passo {n}, para {at}. A partir dele não há rota válida.','Deshaz hasta quitar el paso {n}, hacia {at}. Tras él no hay ruta válida.','Annulez jusqu’au pas {n}, vers {at}. Il ne reste aucun trajet valable après ce pas.'],
   'bh-blocked-path':['No valid finish was found from here. Undo through step {n}, to {at}, to return to a verified position.','Não foi possível concluir por aqui. Desfaça até retirar o passo {n}, para {at}, e voltar à posição verificada.','No se pudo terminar desde aquí. Deshaz hasta retirar el paso {n}, hacia {at}, y volver a la posición verificada.','Aucune fin valable n’a été trouvée ici. Annulez jusqu’au pas {n}, vers {at}, pour retrouver la position vérifiée.'],
   'bh-erase':['Remove the mark at {at}.','Retire a marca em {at}.','Quita la marca en {at}.','Retirez la marque en {at}.'],
@@ -43,7 +45,10 @@ const pieceKeys={
   '30':['dot','cross'],
 };
 const facing=(a,b,w)=>b-a===-w?'up':b-a===w?'down':b>a?'right':'left';
-const location=(i,w,t)=>`${t('row')} ${Math.floor(i/w)+1}, ${t('col')} ${i%w+1}`;
+const location=(i,w,t)=>`${t('bh-row-short')}${Math.floor(i/w)+1}, ${t('bh-col-short')}${i%w+1}`;
+// O cartão usa coordenadas de caderno; o anúncio mantém os nomes por extenso.
+const spoken=(text,t)=>text.replace(new RegExp(`\\b${t('bh-row-short')}(\\d+)`, 'g'),(_,n)=>`${t('row')} ${n}`)
+  .replace(new RegExp(`\\b${t('bh-col-short')}(\\d+)`, 'g'),(_,n)=>`${t('col')} ${n}`);
 const position=(i,t)=>`${t('ring-position')} ${i}`;
 const piece=(id,v)=>pieceKeys[id]?.[v]??'dot';
 
@@ -127,9 +132,10 @@ export function describeBoardHint(id,l,s,hint,t){
     // A prova é do conjunto; não atribua o conflito à primeira marca escolhida.
     text=words(hint.diagnosis?'local-'+hint.diagnosis.key:'conflict',info)+' '+words('review-together');
   }else text=words('unverified');
-  if(!token) return {text,cells:marked,wrong};
+  if(!token) return {text,accessibleText:spoken(text,t),cells:marked,wrong};
   const [before,after]=text.split('\uE000');
-  return {text:before+token.label+after,cells:marked,wrong,illustration:{...token,before,after}};
+  text=before+token.label+after;
+  return {text,accessibleText:spoken(text,t),cells:marked,wrong,illustration:{...token,before,after}};
 }
 
 function triangleLocation(i,w,t){
@@ -139,7 +145,7 @@ function triangleLocation(i,w,t){
 }
 
 function trackLocation(d,w,t){
-  if(d<w) return '↓ '+t('col')+' '+(d+1);
-  if(d<2*w) return '→ '+t('row')+' '+(d-w+1);
-  return '↗ '+t('col')+' '+(d-2*w+1);
+  if(d<w) return '↓ '+t('bh-col-short')+(d+1);
+  if(d<2*w) return '→ '+t('bh-row-short')+(d-w+1);
+  return '↗ '+t('bh-col-short')+(d-2*w+1);
 }

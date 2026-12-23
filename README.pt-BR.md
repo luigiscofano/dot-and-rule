@@ -21,7 +21,7 @@ Em Slantwise, Sight Line e Tandem, **Imprimir fase** abre uma folha em preto e b
 O guia ilustrado integra cada regra à comparação de tabuleiros corretos e incorretos, com casas destacadas e uma solução completa nas regras rápidas. Os exemplos são separados da fase em jogo e validados pelo motor.
 [Caderno de papel experimental · 9 fases para imprimir](docs/caderno-de-papel/README.md), à parte do catálogo principal.
 
-No celular, a dica entra em vista. Quando há uma posição marcada, **Ver no tabuleiro** leva até ela. A dica informa uma ação e seu motivo lógico breve, sem repetir as regras completas. O cartão mantém o fundo de papel e o azul calmo; contorno tracejado indica próximo passo e contorno duplo hachurado indica revisão, sem alerta vermelho de derrota.
+No celular, a dica e a casa realçada entram em vista sem outro toque; em tabuleiros altos, o cartão pode subir para junto do tabuleiro, sem sobreposição. As coordenadas visíveis são curtas (L/C), com os nomes completos no anúncio acessível. A dica informa uma ação e seu motivo lógico breve, sem repetir as regras completas. O cartão mantém o fundo de papel e o azul calmo; contorno tracejado indica próximo passo e contorno duplo hachurado indica revisão, sem alerta vermelho de derrota.
 
 <p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>
 
