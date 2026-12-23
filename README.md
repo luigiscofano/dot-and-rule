@@ -23,7 +23,7 @@ For Slantwise, Sight Line and Tandem, **Print level** opens a black-and-white wo
 
 [Experimental paper puzzle booklet · 9 printable levels](docs/caderno-de-papel/README.md) (Portuguese; separate from the main catalogue).
 
-On mobile, the hint is brought into view. When it marks a position, **Show on board** takes you to it.
+On mobile, the hint is brought into view. When it marks a position, **Show on board** takes you to it. A hint gives one action and its brief logical reason, without repeating the full rules. The same calm blue marks next steps and incompatible areas on a paper-colored card; dashed and double outlines distinguish them without a defeat-style red warning.
 
 <p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>
 

@@ -6,37 +6,32 @@ import {hintEvidenceCopy} from './hint-evidence-copy.mjs';
 // As instruções usam as mesmas coordenadas e nomes de peças do tabuleiro.
 export const boardHintCopy={
   ...Object.fromEntries(Object.entries(hintEvidenceCopy).map(([key,value])=>['bh-why-'+key,value])),
-  'bh-local-tandem-region':['This region must have exactly two side-adjacent dots.', 'Esta região precisa ter exatamente dois pontos vizinhos pelo lado.', 'Esta región debe tener exactamente dos puntos vecinos por un lado.', 'Cette région doit contenir exactement deux points voisins par un côté.'],
-  'bh-local-tandem-border':['These dots share a side across a region border, which is forbidden.', 'Estes pontos compartilham um lado através da fronteira de regiões, o que é proibido.', 'Estos puntos comparten un lado a través de una frontera de regiones, lo que está prohibido.', 'Ces points partagent un côté à travers une limite de régions, ce qui est interdit.'],
-  'bh-local-ripple-close':['The highlighted dot is closer to this clue than the distance it specifies.', 'O ponto destacado está mais perto desta pista do que a distância indicada.', 'El punto resaltado está más cerca de esta pista que la distancia indicada.', 'Le point signalé est plus proche de cet indice que la distance indiquée.'],
-  'bh-local-inflow-cycle':['The arrows in this loop return to a node already visited instead of reaching zero.', 'As setas deste ciclo voltam a um nó já visitado em vez de chegar ao zero.', 'Las flechas de este ciclo vuelven a un nodo visitado en vez de alcanzar cero.', 'Les flèches de cette boucle reviennent à un nœud déjà visité au lieu d’atteindre zéro.'],
-  'bh-proven-wrong':['Incorrect move: keeping this mark makes it impossible to satisfy all rules. Removing it restores a valid continuation.', 'Jogada errada: manter esta marca impede satisfazer todas as regras. Retirá-la restaura uma continuação válida.', 'Jugada incorrecta: conservar esta marca impide cumplir todas las reglas. Quitarla recupera una continuación válida.', 'Coup incorrect : garder cette marque empêche de respecter toutes les règles. La retirer rétablit une suite valable.'],
-  'bh-proven-conflict':['Conflict: the highlighted marks cannot all coexist in any solution. Review those marks together; this does not mean each one is wrong on its own.', 'Conflito: as marcações destacadas não podem coexistir em nenhuma solução. Revise-as em conjunto; isso não significa que cada uma esteja errada isoladamente.', 'Conflicto: las marcas resaltadas no pueden coexistir en ninguna solución. Revísalas juntas; no significa que cada una sea errónea por sí sola.', 'Conflit : les marques signalées ne peuvent coexister dans aucune solution. Examinez-les ensemble ; chacune n’est pas forcément fausse isolément.'],
-  'bh-first':['First move:', 'Primeiro movimento:', 'Primer movimiento:', 'Premier coup :'],
-  'bh-next':['Continue from here:', 'Continue daqui:', 'Continúa desde aquí:', 'Continuez ainsi :'],
-  'bh-place':['Place this mark at {at}: {piece}.', 'Coloque esta marca em {at}: {piece}.', 'Pon esta marca en {at}: {piece}.', 'Placez cette marque en {at} : {piece}.'],
-  'bh-arrow':['Set the arrow at {at} to point {direction}, toward {to}.', 'Em {at}, ajuste a seta {direction}, em direção a {to}.', 'En {at}, orienta la flecha hacia {direction}, en dirección a {to}.', 'En {at}, orientez la flèche {direction}, vers {to}.'],
-  'bh-pair':['Connect {at} and {to}.', 'Ligue {at} a {to}.', 'Une {at} con {to}.', 'Reliez {at} à {to}.'],
-  'bh-pair-selected':['Complete the connection by selecting {to}.', 'Complete a ligação selecionando {to}.', 'Completa la conexión seleccionando {to}.', 'Terminez le lien en sélectionnant {to}.'],
-  'bh-move':['Move to {at}.', 'Avance para {at}.', 'Avanza hasta {at}.', 'Avancez jusqu’à {at}.'],
-  'bh-activate':['Activate {at}.', 'Ative {at}.', 'Activa {at}.', 'Activez {at}.'],
-  'bh-print':['Mark the difference at {at}.', 'Marque a diferença em {at}.', 'Marca la diferencia en {at}.', 'Marquez la différence en {at}.'],
-  'bh-mirror-why':['It mirrors the printed dot at {from}.', 'É o reflexo do ponto impresso em {from}.', 'Es el reflejo del punto impreso en {from}.', 'C’est le reflet du point imprimé en {from}.'],
-  'bh-blackout-why':['That dot appears only on print {n}.', 'Esse ponto aparece só na impressão {n}.', 'Ese punto solo aparece en la impresión {n}.', 'Ce point n’apparaît que sur l’impression {n}.'],
-  'bh-cross-why':['Replace the × you left there.', 'Troque o × que você marcou ali.', 'Sustituye la × que dejaste ahí.', 'Remplacez le × que vous y avez laissé.'],
-  'bh-wrong':['With the other moves in place, your move at {at} makes the puzzle impossible to finish.', 'Mantidas as outras jogadas, sua marcação em {at} impede a conclusão da fase.', 'Con las demás jugadas en su sitio, tu jugada en {at} impide terminar la fase.', 'Avec les autres coups en place, votre choix en {at} empêche de terminer le niveau.'],
-  'bh-wrong-pair':['With the other moves in place, the connection between {at} and {to} makes the puzzle impossible to finish.', 'Mantidas as outras jogadas, a ligação entre {at} e {to} impede a conclusão da fase.', 'Con las demás jugadas en su sitio, la conexión entre {at} y {to} impide terminar la fase.', 'Avec les autres coups en place, le lien entre {at} et {to} empêche de terminer le niveau.'],
-  'bh-conflict':['Your move at {at} conflicts with other marks. Start by undoing or changing the highlighted move, then check again.', 'A jogada em {at} não funciona junto com outras marcações. Desfaça ou altere a jogada destacada e confira de novo.', 'La jugada en {at} es incompatible con otras marcas. Deshaz o cambia la jugada resaltada y vuelve a comprobar.', 'Le coup en {at} est incompatible avec d’autres marques. Annulez ou modifiez le coup signalé, puis vérifiez de nouveau.'],
-  'bh-conflict-pair':['The highlighted connection conflicts with other moves. Undo back through this connection and check again.', 'A ligação destacada é incompatível com outras jogadas. Use Desfazer até removê-la e peça outra dica.', 'La conexión resaltada es incompatible con otras jugadas. Deshaz hasta quitarla y pide otra pista.', 'Le lien signalé est incompatible avec d’autres coups. Annulez les coups jusqu’à l’effacer, puis demandez un nouvel indice.'],
-  'bh-wrong-step':['Step {n}, to {at}, leaves no valid continuation. Use Undo until that step is gone.', 'O passo {n}, para {at}, deixa o caminho sem saída válida. Use Desfazer até retirar esse passo.', 'El paso {n}, hacia {at}, no deja ninguna continuación válida. Deshaz hasta quitarlo.', 'Le déplacement {n}, vers {at}, ne laisse aucune suite valable. Annulez les coups jusqu’à le retirer.'],
-  'bh-blocked-path':['This route cannot be finished from here. Undo back through step {n}, to {at}, to return to a confirmed position.', 'Não dá para concluir por essa rota. Use Desfazer até retirar o passo {n}, para {at}, e voltar a uma posição verificada.', 'La ruta no puede completarse. Deshaz hasta retirar el paso {n}, hacia {at}, y volver a una posición verificada.', 'Ce trajet ne peut pas être terminé. Annulez le déplacement {n}, vers {at}, pour revenir à une position vérifiée.'],
-  'bh-erase':['Remove that mark and ask for another hint.', 'Retire essa marcação e peça outra dica.', 'Quita esa marca y pide otra pista.', 'Retirez cette marque et demandez un nouvel indice.'],
-  'bh-undo':['Use Undo until that connection is gone, then ask for another hint.', 'Use Desfazer até retirar essa ligação e peça outra dica.', 'Deshaz hasta quitar esa conexión y pide otra pista.', 'Annulez les coups jusqu’à effacer ce lien, puis demandez un nouvel indice.'],
-  'bh-change':['Change it to: {piece}.', 'Troque por: {piece}.', 'Cámbiala por: {piece}.', 'Remplacez-la par : {piece}.'],
-  'bh-change-print':['Clear that choice or select a different square on the same print.', 'Limpe essa escolha ou selecione outra casa na mesma impressão.', 'Borra esa elección o selecciona otra casilla en la misma impresión.', 'Effacez ce choix ou sélectionnez une autre case sur la même impression.'],
-  'bh-unverified':['I couldn’t verify the current position. Undo the latest move and try Hint again; that move is not necessarily wrong.', 'Não consegui verificar a posição atual. Desfaça a última jogada e peça outra dica; isso não significa que a jogada esteja errada.', 'No he podido verificar la posición actual. Deshaz la última jugada y vuelve a pedir una pista; no significa que sea incorrecta.', 'Je n’ai pas pu vérifier la position actuelle. Annulez le dernier coup, puis redemandez un indice ; cela ne veut pas dire que le coup est faux.'],
-  'bh-unverified-start':['I couldn’t verify an opening move on this board. Try another level rather than guessing from this hint.', 'Não consegui verificar um primeiro movimento neste tabuleiro. Tente outra fase em vez de seguir um palpite.', 'No he podido verificar un primer movimiento en este tablero. Prueba otro nivel en vez de seguir una suposición.', 'Je n’ai pas pu vérifier un premier coup sur cette grille. Essayez un autre niveau plutôt que de suivre une supposition.'],
-  'bh-complete':['There are no moves left to suggest on this board.', 'Não há mais jogadas para sugerir neste tabuleiro.', 'No quedan jugadas por sugerir en este tablero.', 'Il ne reste aucun coup à suggérer sur cette grille.'],
+  'bh-local-tandem-region':['A region needs exactly two side-adjacent dots.','A região precisa de dois pontos vizinhos pelo lado.','Una región necesita exactamente dos puntos vecinos por un lado.','Une zone doit contenir exactement deux points voisins par un côté.'],
+  'bh-local-tandem-border':['These dots touch across a region border.','Estes pontos se encostam pelo lado entre regiões.','Estos puntos se tocan por un lado entre regiones.','Ces points se touchent par un côté entre zones.'],
+  'bh-local-ripple-close':['The dot is closer than this clue allows.','O ponto está mais perto do que a pista permite.','El punto está más cerca de lo que permite la pista.','Le point est plus proche que ne le permet l’indice.'],
+  'bh-local-inflow-cycle':['This loop cannot reach zero.','Este ciclo não chega ao zero.','Este ciclo no llega a cero.','Cette boucle ne peut pas atteindre le zéro.'],
+  'bh-place':['Place {piece} at {at}.','Coloque {piece} em {at}.','Pon {piece} en {at}.','Placez {piece} en {at}.'],
+  'bh-replace-cross':['Replace the × at {at} with {piece}.','Troque o × em {at} por {piece}.','Sustituye la × en {at} por {piece}.','Remplacez la × en {at} par {piece}.'],
+  'bh-arrow':['Point {direction} from {at} toward {to}.','Em {at}, aponte {direction} até {to}.','Desde {at}, apunta {direction} hacia {to}.','Orientez {direction} de {at} vers {to}.'],
+  'bh-pair':['Connect {at} and {to}.','Ligue {at} a {to}.','Une {at} con {to}.','Reliez {at} à {to}.'],
+  'bh-pair-selected':['Complete the connection at {to}.','Complete a ligação em {to}.','Completa la conexión en {to}.','Terminez le lien en {to}.'],
+  'bh-move':['Move to {at}.','Avance para {at}.','Avanza hasta {at}.','Avancez jusqu’à {at}.'],
+  'bh-activate':['Activate {at}.','Ative {at}.','Activa {at}.','Activez {at}.'],
+  'bh-print':['Mark the difference at {at}.','Marque a diferença em {at}.','Marca la diferencia en {at}.','Marquez la différence en {at}.'],
+  'bh-mirror-why':['It mirrors the printed dot at {from}.','É o reflexo do ponto impresso em {from}.','Es el reflejo del punto impreso en {from}.','C’est le reflet du point imprimé en {from}.'],
+  'bh-blackout-why':['This dot appears only on print {n}.','Este ponto aparece só na impressão {n}.','Este punto solo aparece en la impresión {n}.','Ce point n’apparaît que sur le tirage {n}.'],
+  'bh-wrong':['Keeping the other marks, the current mark makes the puzzle impossible to finish.','A marca atual, junto das outras, impede a conclusão.','La marca actual, junto a las demás, impide terminar el nivel.','La marque actuelle, avec les autres, empêche de terminer le niveau.'],
+  'bh-conflict':['The highlighted marks cannot coexist in a solution.','As marcas destacadas não podem coexistir numa solução.','Las marcas resaltadas no pueden coexistir en una solución.','Les marques signalées ne peuvent coexister dans une solution.'],
+  'bh-review-together':['Review the highlighted marks together; some may still be correct.','Revise as marcas destacadas em conjunto; algumas podem estar corretas.','Revisa las marcas resaltadas en conjunto; algunas pueden ser correctas.','Examinez les marques signalées ensemble ; certaines peuvent être correctes.'],
+  'bh-wrong-step':['Undo through step {n}, to {at}. There is no valid route beyond that step.','Desfaça até retirar o passo {n}, para {at}. A partir dele não há rota válida.','Deshaz hasta quitar el paso {n}, hacia {at}. Tras él no hay ruta válida.','Annulez jusqu’au pas {n}, vers {at}. Il ne reste aucun trajet valable après ce pas.'],
+  'bh-blocked-path':['No valid finish was found from here. Undo through step {n}, to {at}, to return to a verified position.','Não foi possível concluir por aqui. Desfaça até retirar o passo {n}, para {at}, e voltar à posição verificada.','No se pudo terminar desde aquí. Deshaz hasta retirar el paso {n}, hacia {at}, y volver a la posición verificada.','Aucune fin valable n’a été trouvée ici. Annulez jusqu’au pas {n}, vers {at}, pour retrouver la position vérifiée.'],
+  'bh-erase':['Remove the mark at {at}.','Retire a marca em {at}.','Quita la marca en {at}.','Retirez la marque en {at}.'],
+  'bh-undo':['Remove the connection between {at} and {to}.','Retire a ligação entre {at} e {to}.','Quita la conexión entre {at} y {to}.','Retirez le lien entre {at} et {to}.'],
+  'bh-change':['At {at}, change to: {piece}.','Em {at}, troque por: {piece}.','En {at}, cambia a: {piece}.','En {at}, remplacez par : {piece}.'],
+  'bh-change-print':['Clear the choice at {at}.','Limpe a escolha em {at}.','Borra la elección en {at}.','Effacez le choix en {at}.'],
+  'bh-unverified':['I could not verify this position. Undo the last move and try again; it may still be correct.','Não consegui verificar esta posição. Desfaça a última jogada e tente de novo; ela pode estar correta.','No pude verificar esta posición. Deshaz el último paso e inténtalo de nuevo; puede ser correcto.','Je n’ai pas pu vérifier cette position. Annulez le dernier coup et réessayez ; il peut être correct.'],
+  'bh-unverified-start':['No opening move could be verified. Try another level.','Não identifiquei um início verificável. Tente outra fase.','No pude verificar un inicio. Prueba otro nivel.','Aucun premier coup n’a pu être vérifié. Essayez un autre niveau.'],
+  'bh-complete':['No moves left to suggest.','Não há mais jogadas para sugerir.','No quedan jugadas por sugerir.','Il ne reste aucun coup à suggérer.'],
 };
 
 const pieceKeys={
@@ -111,27 +106,27 @@ export function describeBoardHint(id,l,s,hint,t){
     }else if(!why){
       const n=id==='20'?l.v[a]+l.v[b]:
         id==='23'?l.c[s.board.dots.length]:id==='11'?1+s.board.dots.length%2:undefined;
-      why=[words('why-'+id,{n}),words('why-'+(hint.unique?(hint.first?'only-start':'only-current'):'option'))].join(' ');
+      const focus=words('why-'+id,{n});
+      why=words('why-'+(hint.unique?(hint.first?'only-start':'only-current'):'option'),{focus});
     }
-    const note=kind==='dots'&&s.board.notes.includes(cell)?words('cross-why'):'';
-    text=[words(hint.first?'first':'next'),words(action,info),why,note].filter(Boolean).join(' ');
+    if(action==='place'&&kind==='dots'&&s.board.notes.includes(cell))action='replace-cross';
+    text=[words(action,info),why].filter(Boolean).join(' ');
   }else if(hint.status==='wrong'&&hint.step){
     text=words('wrong-step',info);
   }else if(hint.status==='blocked-path'){
     text=words('blocked-path',info);
   }else if(hint.status==='wrong'){
     const {replacement}=hint;
-    const fix=pair?words('undo'):id==='10'?words('change-print'):
+    const fix=pair?words('undo',info):id==='10'?words('change-print',info):
       kind==='links'&&replacement>=0?words('arrow',{at,to:coord(replacement),direction:facing(cell,replacement,w)}):
-      kind==='shapes'&&replacement!==undefined?words('change',{piece:piece(id,replacement)}):words('erase');
-    text=words(pair?'wrong-pair':'wrong',info)+' '+fix;
+      kind==='shapes'&&replacement!==undefined?words('change',{at,piece:piece(id,replacement)}):words('erase',info);
+    // A remoção desta marca já foi comprovada pelo solucionador. Uma
+    // causa local é preferível à repetição de toda a regra do jogo.
+    text=fix+' '+words(hint.diagnosis?'local-'+hint.diagnosis.key:'wrong',info);
   }else if(hint.status==='conflict'){
-    text=words(pair?'conflict-pair':'conflict',info);
+    // A prova é do conjunto; não atribua o conflito à primeira marca escolhida.
+    text=words(hint.diagnosis?'local-'+hint.diagnosis.key:'conflict',info)+' '+words('review-together');
   }else text=words('unverified');
-  if(wrong&&!hint.step){
-    const reason=words(hint.status==='conflict'?'proven-conflict':'proven-wrong');
-    text=reason+' '+text+' '+(hint.diagnosis?words('local-'+hint.diagnosis.key):t('rule-'+id));
-  }
   if(!token) return {text,cells:marked,wrong};
   const [before,after]=text.split('\uE000');
   return {text:before+token.label+after,cells:marked,wrong,illustration:{...token,before,after}};

@@ -46,6 +46,7 @@ function walk(id,level,max=250){
     for(const {text,cells} of views){
       assert.doesNotMatch(text,/undefined|NaN|\{\w+\}/);
       assert.ok(text.length>15&&cells.every(Number.isInteger)&&cells.length>0);
+      assert.ok((text.match(/[.!?](?=\s|$)/g)||[]).length<=2,`${id}: ${text}`);
     }
     playHint(id,level,s,h.move);
     assert.equal(completeBoard(id,level,s.board).status,'possible');
@@ -94,7 +95,7 @@ test('corrige a orientação errada de uma barra já colocada',()=>{
   assert.equal(h.move.cell,cell);
   assert.equal(h.replacement,value);
   const copyPt=k=>copy[k]?.[1]??'';
-  assert.match(describeBoardHint('07',l,s,h,copyPt).text,/Troque por: (Horizontal|Vertical)/);
+  assert.match(describeBoardHint('07',l,s,h,copyPt).text,/troque por: (Horizontal|Vertical)/);
 });
 
 test('considera uma ponta selecionada, alternativas válidas e restrições do Inflow',()=>{
@@ -191,5 +192,39 @@ test('dica comprovada identifica explicitamente erro sem apagar jogadas',()=>{
  const wrong=Array.from({length:l.w**2},(_,i)=>i).find(i=>!l.g.includes(i)&&!proof.solution.dots.includes(i));
  playMove('01',l,s,'direct',wrong,{mark:0});
  const h=boardHint('01',l,s),view=describeBoardHint('01',l,s,h,k=>copy[k]?.[1]??'');
- assert.equal(view.wrong,true);assert.ok(view.cells.includes(wrong));assert.match(view.text,/Jogada errada/);assert.deepEqual(h.conflictMoves,[h.move]);
+ assert.equal(view.wrong,true);assert.ok(view.cells.includes(wrong));assert.match(view.text,/Retire a marca em.*impede a conclusão/);assert.deepEqual(h.conflictMoves,[h.move]);
+});
+
+// O cartão não repete o manual: uma ação acompanhada de uma causa curta.
+test('dicas breves mantêm a ação e a prova nos 16 jogos e nos quatro idiomas',()=>{
+  for(const {id} of games){
+    for(const {data} of [campaignLevels(id)[0],campaignLevels(id).at(-1)]){
+      const s=newSession(data),hint=boardHint(id,data,s);
+      assert.equal(hint.status,'next');
+      for(let language=0;language<4;language++){
+        const t=k=>copy[k]?.[language]??'';
+        const {text,cells,illustration}=describeBoardHint(id,data,s,hint,t);
+        assert.equal((text.match(/[.!?](?=\s|$)/g)||[]).length,2,`${id}: ${text}`);
+        assert.ok(text.split(/\s+/).length<=38,`${id}: ${text}`);
+        assert.doesNotMatch(text,/undefined|NaN|\{\w+\}/);
+        assert.ok(cells.length>0);
+        if(illustration)assert.equal(text,illustration.before+illustration.label+illustration.after);
+      }
+    }
+  }
+});
+
+test('conjunto incompatível não culpa marca isolada e não repete a regra geral',()=>{
+  const id='28',level=getLevel(id+':1'),s=newSession(level);
+  const group=level.z.map((z,i)=>z===level.z[0]?i:null).filter(i=>i!==null);
+  const marks=[{kind:'dots',cell:group[0]},{kind:'dots',cell:group[1]??group[0]+1}];
+  const hint={status:'conflict',move:marks[0],conflictMoves:marks,diagnosis:{key:'tandem-region',cells:marks.map(x=>x.cell)}};
+  for(let language=0;language<4;language++){
+    const t=k=>copy[k]?.[language]??'';
+    const {text,cells,wrong}=describeBoardHint(id,level,s,hint,t);
+    assert.ok(wrong&&marks.every(m=>cells.includes(m.cell)));
+    assert.equal((text.match(/[.!?](?=\s|$)/g)||[]).length,2);
+    assert.ok(text.length<190&& !text.includes(t('rule-28')));
+    assert.ok(text.includes(t('bh-review-together')));
+  }
 });

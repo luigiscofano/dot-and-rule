@@ -950,6 +950,14 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
 .play-layout .field .backbeat-row-counts span { padding-inline:3px; border-inline-start:2px solid transparent; }
 .play-layout .field .backbeat-row-counts .row-complete { border-inline-start-color:var(--ink); font-weight:750; }
 
-/* Dica de erro comprovado: contorno forte e padrão diagonal sem cobrir a peça. */
-.field [data-board-hint=error] { outline:3px double var(--red); outline-offset:-3px; box-shadow:inset 0 0 0 1px var(--red); background-image:repeating-linear-gradient(135deg,transparent 0 8px,color-mix(in srgb,var(--red) 12%,transparent) 8px 10px); }
+/* A orientação não é uma derrota: um único azul calmo no cartão e no tabuleiro.
+   Traço interrompido para próximo passo, traço duplo e hachura para revisão. */
+.play-layout { --hint-mark:#416782; }
+:root[data-theme=dark] .play-layout { --hint-mark:#a8c6dd; }
+@media(prefers-color-scheme:dark) { :root[data-theme=auto] .play-layout { --hint-mark:#a8c6dd; } }
+.play-layout .notice,.play-layout .notice.warning { background:var(--card); border-color:var(--fine); min-height:0; color:var(--ink); }
+.play-layout .notice b { color:var(--hint-mark); margin-bottom:5px; }
+.play-layout .field [data-board-hint] { outline-color:var(--hint-mark); }
+.play-layout .field [data-board-hint=error] { outline:3px double var(--hint-mark); outline-offset:-3px; box-shadow:inset 0 0 0 1px var(--hint-mark); background-image:repeating-linear-gradient(135deg,transparent 0 8px,color-mix(in srgb,var(--hint-mark) 12%,transparent) 8px 10px); }
+.play-layout .field [data-board-hint=error]:focus-visible { outline-offset:2px; }
 .tutorial-cases {border-inline-start:3px solid var(--red);padding-inline-start:12px;overflow-wrap:anywhere;}

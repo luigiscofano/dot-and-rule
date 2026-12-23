@@ -849,7 +849,7 @@ async function checkContextualHints(){
       await page.locator('.field').waitFor();
       const initial=await save();
       await press('hint');
-      assert.match(await notice.textContent(),/First move:.*row.*col/i);
+      assert.match(await notice.textContent(),/Place .*row.*col.*printed dot/i);
       assert.equal(await next.count(),1);
       if(width<920){
         const overlapsViewport=el=>{
@@ -872,7 +872,7 @@ async function checkContextualHints(){
       await act(next);
       assert.equal(await notice.count(),0);
       await press('hint');
-      assert.match(await notice.textContent(),/Continue from here:/);
+      assert.match(await notice.textContent(),/Place .*Row.*Column/);
       assert.notEqual(await next.getAttribute('data-action'),first);
       const l=getLevel('01:1'),proof=completeBoard('01',l,newSession(l).board);
       const bad=Array.from({length:l.w**2},(_,i)=>i).find(i=>!l.g.includes(i)&&!proof.solution.dots.includes(i));
@@ -883,7 +883,7 @@ async function checkContextualHints(){
       assert.ok(await wrong.count()>=1);
       await press('undo');
       await press('hint');
-      assert.match(await notice.textContent(),/Continue from here:/);
+      assert.match(await notice.textContent(),/Place .*Row.*Column/);
       assert.equal(await wrong.count(),0);
     }finally{await context.close();}
   }
@@ -931,7 +931,7 @@ async function checkHintCooldown(){
         assert.ok(Math.abs(half-.5)<.002,'aos 2,5 s, a máscara tem metade da largura');
       }
       assert.equal(await hint.evaluate(button=>button===document.activeElement),true);
-      assert.match(await notice.textContent(),/First move:/);
+      assert.match(await notice.textContent(),/Place .*Row.*Column/);
       assert.equal(await page.locator('[data-board-hint="next"]').count(),1);
       await page.clock.runFor(2500);
       await click(page.locator('[data-board-hint="next"]'));
@@ -945,7 +945,7 @@ async function checkHintCooldown(){
       assert.equal(await hint.getAttribute('aria-disabled'),null);
       assert.equal(await hint.evaluate(button=>getComputedStyle(button,'::after').content),'none');
       await click(hint);
-      assert.match(await notice.textContent(),/Continue from here:/);
+      assert.match(await notice.textContent(),/Place .*Row.*Column/);
       assert.equal(await hint.getAttribute('aria-disabled'),'true');
     }finally{await context.close();}
   }
