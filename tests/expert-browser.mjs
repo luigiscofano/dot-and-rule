@@ -18,7 +18,7 @@ try {
     await select('g06');
     await select('random');
     assert.deepEqual(await page.locator('#difficulty option').evaluateAll(options=>options.map(x=>x.value)),
-      ['easy','medium','hard','expert']);
+      ['easy','medium','hard','expert','extreme']);
     for(const [locale,label] of [['en','Very hard'],['pt-BR','Muito difícil'],
       ['es','Muy difícil'],['fr','Très difficile']]){
       await selectPlayLanguage(page,locale);

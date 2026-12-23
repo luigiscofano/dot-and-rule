@@ -1,6 +1,6 @@
 // Gerado por tools/build-offline.mjs.
 self.DOT_AND_RULE_ASSETS = {
-  "version": "9584c57ede630650",
+  "version": "877b2e782e008030",
   "entries": [
     "./",
     "./assets/ampersand.svg",
@@ -73,11 +73,13 @@ self.DOT_AND_RULE_ASSETS = {
     "./src/logic/expert-cuts.mjs",
     "./src/logic/expert-levels.mjs",
     "./src/logic/expert-profile.mjs",
+    "./src/logic/extreme-random.mjs",
     "./src/logic/generate.mjs",
     "./src/logic/hint-evidence.mjs",
     "./src/logic/inflow-seeded.mjs",
     "./src/logic/inflow.mjs",
     "./src/logic/junction-hints.mjs",
+    "./src/logic/level-fingerprint.mjs",
     "./src/logic/link-difficulty.mjs",
     "./src/logic/link-hints.mjs",
     "./src/logic/paired-routes.mjs",

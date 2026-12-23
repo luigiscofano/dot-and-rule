@@ -40,7 +40,7 @@ test('modos livre/assistido, dicas e retomada',()=>{
   const restored=readSave({getItem:()=>JSON.stringify({version:1,sessions:{'30:1':assist}})});
   assert.ok(won('30',l,restored.sessions['30:1']));
 });
-test('quatro faixas reproduzíveis, com Muito difícil ao menos tão exigente quanto a fase 10',()=>{
+test('cinco faixas reproduzíveis, com Muito difícil ao menos tão exigente quanto a fase 10',()=>{
   const game=gameFor('30'),baseline=backbeatPressure(backbeatMetrics(game.finalLevel));
   for(const difficulty of difficulties)for(const seed of [1,45,2026,4294967295]){
     const chosen=pickCalibrated(game,difficulty,seed,l=>won('30',l,newSession(l)));

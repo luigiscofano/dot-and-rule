@@ -29,7 +29,7 @@ Collection éditoriale de jeux de logique sur papier, axés sur la déduction vi
 
 [![Tandem · Captures réelles](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-La référence approuvée contient 145 plateaux. L’application relie 16 moteurs à 100 plateaux de campagne par jeu et quatre niveaux avec graine (Facile, Moyen, Difficile et Très difficile ; [comment la difficulté est vérifiée](docs/engenharia/dificuldade-muito-dificil.md)). Un plateau jouable peut rester candidat pour la difficulté.
+La référence approuvée contient 145 plateaux. L’application relie 16 moteurs à 100 plateaux de campagne par jeu et cinq niveaux avec graine (Facile, Moyen, Difficile, Très difficile et Extrêmement difficile ; [comment la difficulté est vérifiée](docs/engenharia/dificuldade-muito-dificil.md)). Un plateau jouable peut rester candidat pour la difficulté.
 
 Les nouvelles parties Très difficile sont comparées au ancien niveau 10 de chaque jeu selon la taille du plateau et la complexité des indices ou des trajets.
 

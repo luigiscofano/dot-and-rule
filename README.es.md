@@ -29,7 +29,7 @@ Colección editorial de pasatiempos de lápiz y papel, con juegos de lógica vis
 
 [![Tandem · Capturas reales](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-La referencia aprobada contiene 145 tableros. La aplicación vincula 16 motores a 100 tableros de campaña por juego y cuatro niveles con semilla (Fácil, Medio, Difícil y Muy difícil; [cómo se verifica la dificultad](docs/engenharia/dificuldade-muito-dificil.md)). Un tablero jugable aún puede estar en evaluación de dificultad.
+La referencia aprobada contiene 145 tableros. La aplicación vincula 16 motores a 100 tableros de campaña por juego y cinco niveles con semilla (Fácil, Medio, Difícil, Muy difícil y Extremadamente difícil; [cómo se verifica la dificultad](docs/engenharia/dificuldade-muito-dificil.md)). Un tablero jugable aún puede estar en evaluación de dificultad.
 
 Las nuevas partidas Muy difícil se comparan con el nivel 10 original de cada juego por tamaño y por complejidad de sus pistas o recorridos.
 

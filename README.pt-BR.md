@@ -29,7 +29,7 @@ Coleção editorial de passatempos de lápis e papel, com jogos de lógica visua
 
 [![Tandem · Capturas reais](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-A referência aprovada contém 145 tabuleiros. A aplicação conecta 16 motores a 100 tabuleiros de campanha por jogo e quatro faixas com semente (Fácil, Médio, Difícil e Muito difícil; [como a dificuldade é verificada](docs/engenharia/dificuldade-muito-dificil.md)). Um tabuleiro pode ser jogável e ainda estar em avaliação de dificuldade.
+A referência aprovada contém 145 tabuleiros. A aplicação conecta 16 motores a 100 tabuleiros de campanha por jogo e cinco faixas com semente (Fácil, Médio, Difícil, Muito difícil e Extremamente difícil; [como a dificuldade é verificada](docs/engenharia/dificuldade-muito-dificil.md)). Um tabuleiro pode ser jogável e ainda estar em avaliação de dificuldade.
 
 As novas partidas Muito difícil usam a antiga fase 10 de cada jogo como referência de tamanho e de complexidade das pistas ou rotas.
 

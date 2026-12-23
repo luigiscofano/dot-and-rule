@@ -29,7 +29,7 @@ An editorial collection of visual logic puzzles in the pencil-and-paper traditio
 
 [![Tandem · Real screenshots](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-The approved reference contains 145 boards. The current application connects 16 rule engines to 100 campaign boards per game and four seeded settings (Easy, Medium, Hard and Very hard; [how difficulty is verified](docs/engenharia/dificuldade-muito-dificil.md)). A campaign board can be playable and still be a difficulty candidate.
+The approved reference contains 145 boards. The current application connects 16 rule engines to 100 campaign boards per game and five seeded settings (Easy, Medium, Hard, Very hard and Extremely hard; [how difficulty is verified](docs/engenharia/dificuldade-muito-dificil.md)). A campaign board can be playable and still be a difficulty candidate.
 
 New Very hard puzzles are benchmarked against the original level 10 of each game for both board size and the complexity of its own clues or routes.
 
