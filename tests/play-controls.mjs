@@ -8,7 +8,11 @@ export async function revealPlayControl(page,id) {
     await page.keyboard.press('Escape');
   }
   const campaign=page.locator('.catalog-campaign-dialog[open]');
-  if(await campaign.count()&&!/^l\d+$/.test(id))await page.keyboard.press('Escape');
+  if(!phase){
+    if(await campaign.count())await page.keyboard.press('Escape');
+    // O evento close remove o diálogo e restaura o foco de forma assíncrona.
+    await page.locator('.catalog-campaign-dialog').waitFor({state:'detached'});
+  }
   if(phase&&!await campaign.count()&&await page.locator('[data-action="levels"]').count()){
     await page.locator('.catalog-campaign-dialog:not([open])').waitFor({state:'detached'});
     await page.locator('[data-action="levels"]').click();
