@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {games,newSession,won,hint} from '../src/app/session.mjs';
 import {campaign} from '../src/app/campaign.mjs';
+import {campaignEntry} from '../src/app/campaign-order.mjs';
 import {legacyDailyPuzzle,dailyArchiveStart,dailyV3Start} from '../src/app/daily-menu.mjs';
 import {getLevel} from '../src/app/session.mjs';
 import {puzzleProof} from '../src/logic/expert-profile.mjs';
@@ -32,7 +33,7 @@ for(const {id,title} of games){
     assert.equal(difficulty,i<10?'easy':i<25?'medium':i<50?'hard':i<75?'expert':'extreme',title);
     assert.equal(data===undefined,number<=10,title);
     const raw=data??original[number-1].data;
-    const level=id==='06'?repairInflowCampaign(number,raw):raw;
+    const level=campaignEntry(id,number)?.rebalance?campaignEntry(id,number).data:id==='06'?repairInflowCampaign(number,raw):raw;
     const s=newSession(level),signature=dailyFingerprint(id,level);
     assert(!seen.has(signature),title+' / '+(i+1)+': tabuleiro repetido.');
     seen.add(signature);

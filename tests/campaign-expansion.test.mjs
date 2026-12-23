@@ -7,7 +7,7 @@ import {campaign} from '../src/app/campaign.mjs';
 import {repairedInflowNumbers} from '../src/app/campaign-inflow-repairs.mjs';
 import {dailyFromKey} from '../src/app/daily-menu.mjs';
 import {puzzleProof} from '../src/logic/expert-profile.mjs';
-import {campaignLevels,campaignNeighbor,campaignPosition} from '../src/app/campaign-order.mjs';
+import {campaignLevels,campaignNeighbor,campaignPosition,originalCampaignEntry} from '../src/app/campaign-order.mjs';
 import {campaignRevision,games,getLevel,newSession,readSave,writeSave} from '../src/app/session.mjs';
 
 test('audita 100 fases por jogo, pistas inéditas, faixas e progressão',()=>{
@@ -21,8 +21,8 @@ test('tabuleiros publicados preservam chave, revisão e conteúdo histórico (in
   for(const [id,{count,sha256}] of Object.entries(baseline)){
     const entries=Array.from({length:count},(_,i)=>{
       const n=i+1,key=id+':'+n;
-      const previous=id==='06'&&repairedInflowNumbers.includes(n)?campaign.find(game=>game.id===id).levels.find(entry=>entry.number===n).data:getLevel(key);
-      return [n,previous,campaignRevision(key)];
+      const previous=id==='06'&&repairedInflowNumbers.includes(n)?campaign.find(game=>game.id===id).levels.find(entry=>entry.number===n).data:originalCampaignEntry(id,n).data;
+      return [n,previous,originalCampaignEntry(id,n).revision??1];
     });
     assert.equal(createHash('sha256').update(JSON.stringify(entries)).digest('hex'),sha256,id);
     assert.equal(campaignLevels(id).length,active.has(id)?100:count,id);
@@ -50,7 +50,7 @@ test('tabuleiros, revisões, progresso e rascunhos não mudam de identidade com 
     }
     const n=levels.at(-1).number,k=id+':'+n;
     complete[k]='assisted';
-    sessions[k]={...newSession(getLevel(k)),campaignRevision:1};
+    sessions[k]={...newSession(getLevel(k)),campaignRevision:campaignRevision(k)};
     raw=JSON.stringify({version:1,active:k,sessions,completed:complete,lastCampaign:{[id]:n}});
     const save=readSave(storage);
     assert.equal(save.active,k);
