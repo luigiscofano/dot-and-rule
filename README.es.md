@@ -1,5 +1,9 @@
 **[Jugar en el móvil](https://luigiscofano.github.io/dot-and-rule/)** · **[Jugar en el ordenador](https://luigiscofano.github.io/dot-and-rule/)**
 
+Al salir y volver a entrar en un nivel, la cuadrícula empieza de cero y se mantiene el progreso. El cronómetro opcional está en Ajustes, empieza desactivado, mide el tiempo activo y se detiene al ganar.
+
+**Revistas preparadas:** cada juego activo tiene una edición con 40 niveles oficiales (10 fáciles, 10 medios, 10 difíciles y 10 muy difíciles), portada editorial y páginas numeradas. Selecciona 1, 2 o 4 juegos por hoja A4; las 40 soluciones compactas se presentan al final, cuatro por hoja. Para cuadrículas grandes, elige 1–2 juegos por hoja. Los cuadernos personalizados se conservan separados y permiten reordenar, añadir y retirar niveles.
+
 **Progreso** muestra los niveles de campaña resueltos por juego, distinguiendo los resultados con ayuda, sin ayuda y antiguos. **En papel** permite guardar varios cuadernos con nombre en este dispositivo, añadir cualquiera de los 1.600 niveles de campaña de los 16 juegos activos e imprimir uno, dos o cuatro juegos por página A4, con soluciones al final. Puedes filtrar la vista previa y el PDF a un solo juego sin cambiar el cuaderno guardado. En Mis cuadernos, selecciona, crea o elimina cuadernos individualmente con confirmación, sin afectar el progreso de los juegos. El subtítulo «Pencil Puzzles» aparece en la cabecera de todas las páginas y pantallas de juego. Progreso usa por defecto el orden del catálogo; pulsa el icono de dos flechas para abrir Reordenar; arrastra la tarjeta elevada o usa las flechas, guarda tu orden o restaura el del menú. La interfaz editorial presenta emblemas mayores, tarjetas de papel redondeadas, bloques compactos de color y barras de progreso por categoría; conserva tableros, reglas, niveles e impresión. Las tarjetas se elevan sutilmente al pasar el ratón o mantener el toque, sin cambiar el color del texto ni de los iconos; se respeta la preferencia de movimiento reducido. Un sello en la esquina superior derecha de la tarjeta indica que se han completado todos los niveles oficiales: una marca discontinua si hubo ayuda (o existen registros antiguos sin estado conocido) y una corona imperial dorada si todos constan sin ayuda. Pedir una pista ahora también cuenta como ayuda; se conservan los registros anteriores. Todas las tarjetas muestran el contador de niveles de campaña, incluso 0/100 antes de la primera victoria.
 
 Si aún aparece el menú antiguo, [abre la edición actual](https://luigiscofano.github.io/dot-and-rule/jogar/) en el mismo navegador. No borres los datos del sitio: allí se guarda tu progreso.
@@ -29,7 +33,7 @@ Colección editorial de pasatiempos de lápiz y papel, con juegos de lógica vis
 
 [![Tandem · Capturas reales](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-La referencia aprobada contiene 145 tableros. La aplicación vincula 16 motores a 100 tableros de campaña por juego y cuatro niveles con semilla (Fácil, Medio, Difícil y Muy difícil; [cómo se verifica la dificultad](docs/engenharia/dificuldade-muito-dificil.md)). Un tablero jugable aún puede estar en evaluación de dificultad.
+La referencia aprobada contiene 145 tableros. La aplicación vincula 16 motores a 100 tableros de campaña por juego y cinco niveles con semilla (Fácil, Medio, Difícil, Muy difícil y Extremadamente difícil; [cómo se verifica la dificultad](docs/engenharia/dificuldade-muito-dificil.md)). Un tablero jugable aún puede estar en evaluación de dificultad.
 
 Las nuevas partidas Muy difícil se comparan con el nivel 10 original de cada juego por tamaño y por complejidad de sus pistas o recorridos.
 
@@ -967,5 +971,27 @@ node tools/build-offline.mjs --check
 node tools/generator-audit.mjs
 python3 tools/check-edition.py
 ```
+
+</details>
+
+<details>
+<summary>Juego, teclado y resultados</summary>
+
+Puedes probar la primera fase desde el reto diario. En ordenador, el tablero se adapta al tamaño; en móvil, se puede ampliar una cuadrícula de más de diez celdas. Las flechas mueven el foco, Intro alterna marcas, U/H/R deshacen, piden pista y reinician. En juegos de ciclo, 1–3 seleccionan marcas y 0 borra. Al ganar, puedes compartir una tarjeta sin revelar la solución ni los datos guardados.
+
+</details>
+
+<details>
+<summary>Mejoras de la experiencia</summary>
+
+### Reglas completas y pistas de error
+
+Cómo jugar distingue jugadas permitidas y prohibidas, incluidos casos límite, en los cuatro idiomas. Las reglas rápidas incluyen totales y restricciones esenciales. Los errores demostrados señalan marcas incompatibles y regiones o extremos implicados, explicando la contradicción y cómo revisar; una posición no verificada no se considera errónea.
+
+**Progreso y ajustes:** consulta las partidas resueltas con o sin ayuda, el próximo nivel pendiente y la racha diaria de cada juego. Los ajustes incluyen el tema del sistema y opciones independientes de sonido, vibración (si está disponible) y movimiento reducido. Exporta o importa una copia JSON de las conclusiones y cuadernos; la importación conserva los datos existentes y no importa partidas en curso.
+
+El catálogo muestra la dificultad de hoy junto al progreso. Niveles abre un cuadro con las cinco dificultades y un acceso al primer nivel sin resolver, sin desplazar el tablero. La racha usa la misma llama en el calendario y las tarjetas. Las transiciones solo mueven la nueva página y respetan la preferencia de movimiento reducido.
+
+Las revistas temáticas son Primeros pasos (32), Reto de la semana (28) y Para expertos (32).
 
 </details>

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {reloadDocument} from './play-controls.mjs';
 
 export async function checkVictoryStamp(browser,appUrl,browserName){
   for(const [viewport,hasTouch,reducedMotion] of [
@@ -27,7 +28,7 @@ export async function checkVictoryStamp(browser,appUrl,browserName){
         assert.ok(timings[0].delay<timings[1].delay&&timings[1].delay<timings[2].delay);
       }
       assert.equal(await play('advance').isEnabled(),true,'A animação não bloqueia a próxima fase');
-      await page.reload();
+      await reloadDocument(page);
       await page.locator('.victory').waitFor();
       assert.equal(await page.locator('.victory-fresh,.victory-flourish').count(),0);
       assert.equal(await play('advance').isEnabled(),true);

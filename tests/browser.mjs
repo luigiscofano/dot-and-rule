@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {campaignLevels,campaignPosition} from '../src/app/campaign-order.mjs';
-import {revealPlayControl,selectPlayLanguage,togglePlayTheme} from './play-controls.mjs';
+import {revealPlayControl,selectPlayLanguage,togglePlayTheme,reloadDocument} from './play-controls.mjs';
 import {campaignRevision,chooseCell,gameFor,games,getLevel,newSession} from '../src/app/session.mjs';
 import {checkVictoryStamp} from './victory-browser.mjs';
 import {checkQuickRulesFit} from './quick-rules-browser.mjs';
@@ -174,11 +174,9 @@ async function checkHubSwipeSurface(){
     await page.waitForURL('**/#paper',{timeout:3000});
     await swipeFromHeading(290,105);
     await page.waitForURL('**/#settings',{timeout:3000});
-    const bar=await page.locator('.hub-navigation').boundingBox();
-    const blankY=Math.round(bar.y-32);
-    const settings=await page.locator('#settings-page').boundingBox();
-    assert.ok(blankY>settings.y+settings.height,'o gesto deve nascer fora do conteúdo de Configurações');
-    await swipe(100,blankY,285,blankY);
+    // As novas preferências ocupam mais altura: a área vazia inferior não é garantida.
+    // Verifique um gesto real no título sem acionar nenhum controle.
+    await swipeFromHeading(100,285);
     await page.waitForURL('**/#paper',{timeout:3000});
     await swipeFromHeading(105,290);
     await page.waitForURL('**/#progress',{timeout:3000});
@@ -230,12 +228,12 @@ async function checkHubAndVictoryMotion(){
       const motions=await page.evaluate(()=>window.hubMotions);
       if(reducedMotion==='reduce')assert.deepEqual(motions,[]);
       else{
-        assert.equal(motions.length,4);
-        assert.ok(motions[0].outgoing&&motions[0].to<0&&motions[1].from>0);
-        assert.ok(motions[2].outgoing&&motions[2].to>0&&motions[3].from<0);
+        assert.equal(motions.length,2);
+        assert.ok(!motions[0].outgoing&&motions[0].from>0&&motions[0].to===0);
+        assert.ok(!motions[1].outgoing&&motions[1].from<0&&motions[1].to===0);
       }
       assert.deepEqual(await navigation.boundingBox(),baseline);
-      assert.ok(await page.locator('.hub-outgoing').count()<=1);
+      assert.equal(await page.locator('.hub-outgoing').count(),0);
       await page.locator('.hub-outgoing').waitFor({state:'detached'});
       assert.equal(await move(12,105,true),'');
       assert.equal(new URL(page.url()).hash,'');
@@ -270,7 +268,7 @@ async function checkHubAndVictoryMotion(){
       assert.equal(await fresh.locator('.victory-ring').evaluate(el=>getComputedStyle(el).animationName),
         reducedMotion==='reduce'?'none':'victory-ink');
       assert.equal(await control('advance').isEnabled(),true);
-      await page.reload();
+      await reloadDocument(page);
       await page.locator('.victory').waitFor();
       assert.equal(await fresh.count(),0);
     }finally{await context.close();}
@@ -365,7 +363,7 @@ async function checkDailyPage(){
       await orderEditor.locator('li').first().locator('[data-order-down]').click();
       await orderEditor.locator('[data-order-save]').click();
       assert.deepEqual((await progressIds()).slice(0,3),['27','28','24']);
-      await page.reload();
+      await reloadDocument(page);
       assert.deepEqual((await progressIds()).slice(0,3),['27','28','24']);
       await page.locator('[data-action="progress-reorder"]').click();
       await orderEditor.locator('[data-order-reset]').click();
@@ -494,7 +492,7 @@ async function checkDailyPage(){
       await calendar.locator('[data-day="2026-12-20"]').click();
       await calendar.waitFor({state:'detached'});
       await page.waitForURL('**/#game-28/2026-12-20');
-      await page.reload();
+      await reloadDocument(page);
       assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('dot-and-rule.save.v1')).active),'28:daily-v2:2026-12-20');
       await page.locator('.play-menu').click();
       await page.locator('.home-menu').waitFor();
@@ -506,7 +504,7 @@ async function checkDailyPage(){
       assert.equal(active,dailyPuzzle(now,'30').key);
       await page.locator('.play-menu').click();
       await page.locator('.home-menu').waitFor();
-      await page.reload();
+      await reloadDocument(page);
       await page.locator('.home-menu').waitFor();
       assert.equal(await page.locator('.catalog-daily-mark').count(),2);
       await page.locator('[data-action="view-menu"]').click();
@@ -560,7 +558,7 @@ async function checkDailyMenu(){
       assert.match(await finalButton.getAttribute('aria-label'),/^Level 100(?: ·|$)/);
       await finalButton.click();
       assert.equal((await saved()).active,'06:'+finalLevel);
-      await page.reload();
+      await reloadDocument(page);
       assert.equal((await saved()).active,'06:'+finalLevel);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
       await activate('menu');
@@ -581,7 +579,7 @@ async function checkDailyMenu(){
         assert.equal((await saved()).active,round.key);
         assert.equal(new URL(page.url()).hash,'#game-'+gameId+'/'+round.date);
         const board=(await saved()).sessions[round.key].board;
-        await page.reload();
+        await reloadDocument(page);
         assert.equal((await saved()).active,round.key);
         assert.deepEqual((await saved()).sessions[round.key].board,board);
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
@@ -590,6 +588,7 @@ async function checkDailyMenu(){
         assert.equal((await control('levels').textContent()).trim(),'Levels');
         assert.ok(phase.y-(more.y+more.height)>=9,'Fases precisa de respiro abaixo de ⋯');
         assert.equal(await page.locator('#campaign-choices button').count(),100);
+        assert.equal(await page.locator('.campaign-next').count(),1);
         await activate('l2');
         assert.equal((await saved()).active,gameId+':2');
         await activate('daily-game');
@@ -598,13 +597,13 @@ async function checkDailyMenu(){
       }
       await page.evaluate(({seed,session})=>localStorage.setItem('dot-and-rule.save.v1',
         JSON.stringify({version:1,active:seed,sessions:{[seed]:session}})),{seed,session});
-      await page.reload();
+      await reloadDocument(page);
       await page.locator('.home-menu .catalog').waitFor();
       assert.equal(await control('resume-puzzle').count(),0);
       assert.equal(await control('open-daily').count(),0);
       await page.goto(new URL('#game-28',appUrl).href);
       assert.equal((await saved()).active,seed);
-      assert.deepEqual((await saved()).sessions[seed].board,session.board);
+      assert.deepEqual((await saved()).sessions[seed].board,newSession(getLevel(seed)).board);
     } finally {await context.close();}
   }
 }
@@ -648,9 +647,9 @@ async function checkMenuPresentation(){
       await checkEmblems();
       assert.equal(await cards.locator('.guide-emblem svg[aria-hidden="true"]').count(),total);
       assert.equal(await cards.locator('img').count(),0);
-      assert.equal(await cards.first().evaluate(el=>getComputedStyle(el.closest('.guide-card')).backgroundColor),'rgb(245, 241, 231)');
+      assert.equal(await cards.first().evaluate(el=>getComputedStyle(el.closest('.guide-card')).backgroundColor),'rgb(255, 250, 240)');
       for(const badge of await cards.locator('.guide-emblem').all()){
-        assert.equal(await badge.evaluate(el=>el.getBoundingClientRect().width),width>=1020?56:48);
+        assert.equal(await badge.evaluate(el=>el.getBoundingClientRect().width),width>=1020?58:54);
       }
       assert.equal(await page.locator('.catalog-tagline,.catalog-intro,.catalog-filters').count(),0);
       assert.deepEqual(await page.locator('.guide-shelf:visible').evaluateAll(shelves=>
@@ -675,7 +674,7 @@ async function checkMenuPresentation(){
       assert.equal(await mainLang.inputValue(),'pt-BR');
       assert.equal(await preferences.locator('h1').textContent(),'Configurações');
       const [card,about,selector,light,dark]=await Promise.all([
-        preferences.locator('.settings-preferences'),preferences.locator('.project-about'),panelLang,
+        preferences.locator('.settings-column').first(),preferences.locator('.project-about'),panelLang,
         preferences.getByRole('button',{name:'Modo claro'}),preferences.getByRole('button',{name:'Modo escuro'}),
       ].map(locator=>locator.boundingBox()));
       assert.ok(selector.height>=44 && light.height>=44 && dark.height>=44);
@@ -697,7 +696,7 @@ async function checkMenuPresentation(){
       await settings.click();
       assert.equal(await panelLang.inputValue(),'fr');
       assert.equal(await preferences.getByRole('button',{name:'Mode clair'}).getAttribute('aria-pressed'),'true');
-      await page.reload();
+      await reloadDocument(page);
       await preferences.waitFor();
       assert.equal(new URL(page.url()).hash,'#settings');
       assert.equal(await compact.isChecked(),false);
@@ -772,7 +771,9 @@ async function checkGameOptions(){
       const levels=page.locator('[data-action="levels"]');
       await levels.click();
       assert.equal(await dialog.count(),1);
-      assert.equal(await dialog.isVisible(),false,'O seletor de fases não abre o fundo escurecido');
+      assert.equal(await dialog.isVisible(),false,'O seletor é um diálogo independente');
+      assert.ok(await page.locator('.catalog-campaign-dialog[open]').isVisible());
+      await page.keyboard.press('Escape');
       assert.equal(await page.locator('[data-action="view-settings"],[data-action="menu-settings"]').count(),0);
       await menu.click();
       await page.locator('.home-menu').waitFor();
@@ -840,7 +841,7 @@ async function checkContextualHints(){
     const act=button=>touch?button.tap():button.click();
     const press=action=>revealPlayControl(page,action).then(act);
     const next=page.locator('[data-board-hint="next"]');
-    const wrong=page.locator('[data-board-hint="review"]');
+    const wrong=page.locator('[data-board-hint="error"]');
     const notice=page.locator('.notice');
     const save=()=>page.evaluate(()=>localStorage.getItem('dot-and-rule.save.v1'));
     try{
@@ -878,7 +879,8 @@ async function checkContextualHints(){
       await act(page.locator('.field [data-action="c'+bad+'"]'));
       await press('hint');
       assert.match(await notice.textContent(),/impossible to finish/);
-      assert.equal(await wrong.getAttribute('data-action'),'c'+bad);
+      assert.equal(await wrong.and(page.locator('[data-action="c'+bad+'"]')).count(),1);
+      assert.ok(await wrong.count()>=1);
       await press('undo');
       await press('hint');
       assert.match(await notice.textContent(),/Continue from here:/);
@@ -983,7 +985,8 @@ async function checkProjectCredits(){
         const about=page.locator('#settings-page .project-about');
         assert.equal(await about.locator('h2').textContent(),heading);
         assert.match(await about.locator('p').first().textContent(),/Luigi Scofano de Araujo.*sudoku/i);
-        assert.equal(await about.locator('p').count(),2);
+        assert.equal(await about.locator(':scope > p').count(),2);
+        assert.equal(await about.locator('.settings-install p').count(),2);
         assert.equal(await about.isVisible(),true);
         assert.equal(await footer.locator('a').textContent(),label);
         assert.match(await footer.locator('a').getAttribute('href'),/COPYRIGHT\.md$/);
@@ -1159,7 +1162,7 @@ try {
     assert.equal(await counts.first().textContent(),'2/3');
     await beatCell.click();
     assert.equal(await counts.first().textContent(),'1/3');
-    await page.reload();
+    await reloadDocument(page);
     await beatCell.locator('.exclusion-mark').waitFor();
     assert.equal(await counts.first().textContent(),'1/3');
     const restartDialog=page.getByRole('dialog',{name:'Restart this puzzle?'});
@@ -1308,10 +1311,11 @@ try {
     if(!touch) await page.locator(selectedTheme==='dark'?'.theme-icon--sun':'.theme-icon--moon').waitFor({state:'visible'});
     assert.equal(await meta(page,selectedTheme).getAttribute('media'),'all');
     await selectPlayLanguage(page,'fr');
-    await page.reload();
+    await reloadDocument(page);
     assert.equal(await page.locator('html').getAttribute('lang'),'fr');
-    assert.ok((await el(start).getAttribute('class')).includes('crossed'));
-    await press('undo');
+    // Consultar Configurações no celular encerra a tentativa; no desktop o idioma fica no jogo.
+    assert.equal((await el(start).getAttribute('class')).includes('crossed'),!touch);
+    if(!touch) await press('undo');
     await press('random');
     await page.locator('#difficulty').selectOption('hard');
     await press('generate');
@@ -1319,7 +1323,7 @@ try {
     assert.equal(await page.evaluate(()=>scrollY),0,'A fase aleatória abre no topo');
     assert.match(await page.locator('.eyebrow').textContent(),/^Difficile · Graine \d+$/);
     const seedLabel=await page.locator('.eyebrow').textContent();
-    await page.reload();
+    await reloadDocument(page);
     assert.equal(await page.locator('.eyebrow').textContent(),seedLabel);
     await press('campaign');
     assert.equal(await page.evaluate(()=>scrollY),0,'A campanha reabre no topo');
@@ -1399,7 +1403,7 @@ try {
         await press('c0');
         assert.equal(await open.locator('.exclusion-mark').textContent(),'×');
         assert.match(await open.getAttribute('aria-label'),/Barrer/);
-        await page.reload();
+        await reloadDocument(page);
         assert.equal(await open.locator('.exclusion-mark').count(),1);
         await press('undo');
         assert.equal(await open.locator('.symbol.dot').count(),1);
@@ -1410,7 +1414,7 @@ try {
       }
       for (const a of actions) await press(a);
       await el('advance').waitFor({state:'visible'});
-      await page.reload();
+      await reloadDocument(page);
       await el('advance').waitFor({state:'visible'});
       await press('l10');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
@@ -1426,7 +1430,7 @@ try {
       assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
       for(const move of moves) await press(move);
       await el('advance').waitFor({state:'visible'});
-      await page.reload();
+      await reloadDocument(page);
       await el('advance').waitFor({state:'visible'});
       await press('undo');
       assert.equal(await el('advance').count(),0);
@@ -1449,7 +1453,7 @@ try {
       assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
       for(const move of moves) await press(move);
       await el('advance').waitFor({state:'visible'});
-      await page.reload();
+      await reloadDocument(page);
       await el('advance').waitFor({state:'visible'});
       await press('l10');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
@@ -1506,7 +1510,7 @@ try {
       assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
       for(const move of moves) await press(move);
       await el('advance').waitFor({state:'visible'});
-      await page.reload();
+      await reloadDocument(page);
       await el('advance').waitFor({state:'visible'});
       await press('l10');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
@@ -1521,7 +1525,7 @@ try {
       assert.match(await page.locator('.notice').textContent(),/Raisonnement/);
       for(const move of moves) await press(move);
       await el('advance').waitFor({state:'visible'});
-      await page.reload();
+      await reloadDocument(page);
       await el('advance').waitFor({state:'visible'});
       await press('l10');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);

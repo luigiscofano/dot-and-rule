@@ -1,17 +1,25 @@
 // Ações secundárias só ficam visíveis quando o painel correspondente está aberto.
 export async function revealPlayControl(page,id) {
-  const control=page.locator(`[data-action="${id}"]`).first();
+  const phase=/^l\d+$/.test(id);
+  const control=page.locator(`${phase?'.catalog-campaign-dialog[open] ':''}[data-action="${id}"]`).first();
   // O tabuleiro só volta a aceitar ações depois de dispensar as opções modais.
   const panel=page.locator('#game-options[open]');
   if(await panel.count()&&!await panel.locator(`[data-action="${id}"]`).count()) {
     await page.keyboard.press('Escape');
+  }
+  const campaign=page.locator('.catalog-campaign-dialog[open]');
+  if(await campaign.count()&&!/^l\d+$/.test(id))await page.keyboard.press('Escape');
+  if(phase&&!await campaign.count()&&await page.locator('[data-action="levels"]').count()){
+    await page.locator('.catalog-campaign-dialog:not([open])').waitFor({state:'detached'});
+    await page.locator('[data-action="levels"]').click();
+    await campaign.waitFor();
   }
   if(!await control.isVisible() && await control.count() && !await control.evaluate(el=>Boolean(el.closest(".catalog-campaign-dialog")))){
     const toggle=/^l\d+$/.test(id)?'levels':'options';
     const trigger=page.locator(`[data-action="${toggle}"]`);
     if(await trigger.getAttribute("aria-expanded")!=="true") await trigger.click();
   }
-  if(/^l\d+$/.test(id)&&await control.count()&&!await control.isVisible()){
+  if(phase&&await control.count()&&!await control.isVisible()){
     const tier=control.locator("xpath=ancestor::details[1]");
     if(await tier.count()&&await tier.getAttribute("open")===null) await tier.locator("summary").click();
   }
@@ -22,7 +30,7 @@ async function usePreferences(page,update){
   const game=new URL(page.url());
   const difficulty=page.locator('#difficulty');
   const random=await difficulty.isVisible()?await difficulty.inputValue():null;
-  if(await page.locator('#game-options[open]').count())await page.keyboard.press('Escape');
+  if(await page.locator('#game-options[open],.catalog-campaign-dialog[open]').count())await page.keyboard.press('Escape');
   await page.locator('.play-heading [data-action="menu"]').click();
   await page.locator('[data-action="view-settings"]').click();
   await update(page.locator('#settings-page'));
@@ -50,5 +58,12 @@ export async function togglePlayTheme(page,activate){
     await activate(await revealPlayControl(page,'theme'));
     return;
   }
-  await usePreferences(page,panel=>activate(panel.locator('[data-action^="preference-theme-"][aria-pressed="false"]')));
+  const dark=await page.evaluate(()=>document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches));
+  await usePreferences(page,panel=>activate(panel.locator('[data-action="preference-theme-'+(dark?'light':'dark')+'"]')));
+}
+
+// No Firefox, page.reload() pode navegar a uma nova entrada após pushState.
+// Recarregue o documento pelo próprio navegador; os testes conferem a sessão depois.
+export async function reloadDocument(page){
+  await Promise.all([page.waitForEvent('load'),page.evaluate(()=>location.reload())]);
 }

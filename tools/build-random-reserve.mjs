@@ -4,8 +4,9 @@ import {evaluateCandidate} from '../src/logic/random-bands.mjs';
 
 // Esta série não coincide com as sementes de calibração nem da auditoria.
 // Mantém diversidade de tabuleiros, não apenas diversidade de sementes.
+const legacyBands=difficulties.filter(difficulty=>difficulty!=='extreme');
 const rows=games.map(game=>{
-  const byDifficulty=difficulties.map((difficulty,band)=>{
+  const byDifficulty=legacyBands.map((difficulty,band)=>{
     const seeds=[],seen=new Set();
     const count=difficulty==='expert'?12:4;
     for(let i=0;i<1024&&seeds.length<count;i++){
@@ -28,4 +29,4 @@ const file=new URL('../src/logic/random-reserve.mjs',import.meta.url);
 if(process.argv.includes('--check')){
   if(await readFile(file,'utf8')!==code)throw Error('Regere a reserva de sementes.');
 }else await writeFile(file,code);
-console.log(`${games.length*difficulties.length} combinações com sementes aprovadas; 12 por jogo em Muito difícil.`);
+console.log(`${games.length*legacyBands.length} combinações com sementes aprovadas; 12 por jogo em Muito difícil.`);

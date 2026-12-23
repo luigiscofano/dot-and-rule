@@ -45,6 +45,7 @@ jobs:
           node tests/hub-navigation-browser.mjs
           node tests/tutorial-browser.mjs
           node tests/accessibility-browser.mjs
+          node tests/attempt-browser.mjs
   cross-browser:
     runs-on: ubuntu-24.04
     strategy:

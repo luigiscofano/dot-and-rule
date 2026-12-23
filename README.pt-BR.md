@@ -1,10 +1,12 @@
 **[Jogar no celular](https://luigiscofano.github.io/dot-and-rule/)** · **[Jogar no computador](https://luigiscofano.github.io/dot-and-rule/)**
 
+**Revistas prontas:** cada jogo ativo tem uma edição com 40 fases oficiais (10 fáceis, 10 médias, 10 difíceis e 10 muito difíceis), capa editorial e páginas numeradas. Selecione 1, 2 ou 4 jogos por folha A4; os 40 gabaritos compactos ficam separados no final, quatro por folha. Para grades grandes, prefira 1–2 jogos por folha. Cadernos personalizados continuam separados e permitem reorganizar, adicionar e excluir fases salvas.
+
 **Progresso** reúne as conclusões da campanha por jogo, distinguindo partidas com ajuda, sem ajuda e registros antigos. **No Papel** permite salvar vários cadernos nomeados neste dispositivo, adicionar qualquer uma das 1.600 fases dos 16 jogos ativos e imprimir um, dois ou quatro jogos por página A4, com os gabaritos no fim. Filtre a prévia e o PDF para um só jogo sem alterar o caderno salvo. Em Meus cadernos, selecione, crie ou exclua cadernos individualmente com confirmação, sem afetar o progresso dos jogos. O subtítulo “Pencil Puzzles” aparece no cabeçalho de todas as páginas e telas de jogo. Progresso usa a ordem do catálogo por padrão: toque no ícone de duas setas para abrir Reorganizar; arraste o cartão destacado ou use as setas, salve a ordem pessoal ou restaure a ordem do menu. A interface editorial apresenta emblemas maiores, cartões de papel arredondados, blocos compactos preenchidos e barras de progresso pela cor da categoria; tabuleiros, regras, fases e impressão continuam preservados. Os cartões de jogos têm um pequeno efeito de elevação ao passar o mouse ou manter o toque, sem alterar a cor do texto ou dos ícones; a preferência por movimento reduzido é respeitada. Um selo no canto superior direito do cartão indica todas as fases oficiais concluídas: um check pontilhado se houve ajuda (ou se há registro antigo sem modo conhecido) e uma coroa imperial dourada se todas as fases estão registradas sem ajuda. Pedir uma dica agora também conta como ajuda; os registros anteriores são preservados. Todos os cartões exibem o contador de fases da campanha, inclusive 0/100 antes da primeira vitória.
 
 Se ainda aparecer um menu antigo, [abra a edição atual](https://luigiscofano.github.io/dot-and-rule/jogar/) no mesmo navegador. Não apague os dados do site: é ali que o progresso fica salvo.
 
-O **Desafio do dia** oferece um tabuleiro distinto por jogo, todos os dias. Selecione um jogo no menu para abrir o desafio de hoje. Use o calendário ao lado do cartão para escolher outra data e o ícone de degraus para abrir **Fases**. As fases também podem ser escolhidas de dentro do jogo. O progresso é separado da campanha; partidas em andamento continuam salvas em seus jogos.
+O **Desafio do dia** oferece um tabuleiro distinto por jogo, todos os dias. Selecione um jogo no menu para abrir o desafio de hoje. Use o calendário ao lado do cartão para escolher outra data e o ícone de degraus para abrir **Fases**. As fases também podem ser escolhidas de dentro do jogo. O progresso diário é separado da campanha. Ao sair de uma fase e entrar novamente, o tabuleiro começa do zero e o crédito de conclusão permanece. O cronômetro opcional fica em Configurações, começa desligado, conta o tempo ativo sem impor limite e congela na vitória.
 
 Cada um dos 16 jogos ativos tem **100 fases de campanha**: Fácil (1–10), Médio (11–25), Difícil (26–50), Muito difícil (51–75) e Extremamente difícil (76–100). Os tabuleiros anteriores e o progresso mantêm seus IDs estáveis. Dos 800 tabuleiros anteriores, 795 permanecem intactos e cinco históricos de Inflow receberam correções para garantir solução única. As faixas foram reclassificadas; algumas posições de Inflow podem mudar sem alterar os identificadores salvos. A dificuldade segue medidas reproduzíveis próprias de cada jogo, sem pretender estimar universalmente o esforço humano. As tabelas de dez tabuleiros abaixo documentam a campanha original por ID estável, não pelas posições atuais. [Projeto e validação da campanha](docs/engenharia/campanha-50.md).
 
@@ -29,7 +31,7 @@ Coleção editorial de passatempos de lápis e papel, com jogos de lógica visua
 
 [![Tandem · Capturas reais](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-A referência aprovada contém 145 tabuleiros. A aplicação conecta 16 motores a 100 tabuleiros de campanha por jogo e quatro faixas com semente (Fácil, Médio, Difícil e Muito difícil; [como a dificuldade é verificada](docs/engenharia/dificuldade-muito-dificil.md)). Um tabuleiro pode ser jogável e ainda estar em avaliação de dificuldade.
+A referência aprovada contém 145 tabuleiros. A aplicação conecta 16 motores a 100 tabuleiros de campanha por jogo e cinco faixas com semente (Fácil, Médio, Difícil, Muito difícil e Extremamente difícil; [como a dificuldade é verificada](docs/engenharia/dificuldade-muito-dificil.md)). Um tabuleiro pode ser jogável e ainda estar em avaliação de dificuldade.
 
 As novas partidas Muito difícil usam a antiga fase 10 de cada jogo como referência de tamanho e de complexidade das pistas ou rotas.
 
@@ -967,5 +969,27 @@ node tools/build-offline.mjs --check
 node tools/generator-audit.mjs
 python3 tools/check-edition.py
 ```
+
+</details>
+
+<details>
+<summary>Jogabilidade, teclado e compartilhamento</summary>
+
+Quem começa pelo desafio diário pode experimentar a fase 1 sem perder o desafio. No computador, grades pequenas têm escala menor; nas grandes, o tabuleiro ganha espaço. No celular, grades de mais de dez casas têm ampliação opcional. As setas movem o foco e Enter alterna a marca; U/H/R desfazem, pedem dica e reiniciam. Nos jogos de ciclo, 1–3 escolhem as marcas disponíveis e 0 apaga. O painel de vitória conserva o tabuleiro visível e permite compartilhar um cartão de resultado sem revelar a solução nem dados salvos.
+
+</details>
+
+<details>
+<summary>Melhorias da experiência</summary>
+
+### Regras completas e dicas de erro
+
+Como jogar distingue jogadas permitidas e proibidas, inclusive casos-limite, em quatro idiomas. Regras rápidas incluem totais e restrições essenciais. Erros comprovados destacam as marcas incompatíveis e as regiões ou pontas implicadas, explicando a contradição e como revisar; posições não verificadas não são tratadas como erradas.
+
+**Progresso e ajustes:** consulte as conclusões com e sem ajuda, a próxima fase incompleta e a sequência de desafios por jogo. Os ajustes incluem tema do sistema e opções independentes de som, vibração (quando disponível) e movimento reduzido. Exporte ou importe uma cópia JSON das conclusões e dos cadernos; a importação não substitui dados existentes nem traz rascunhos de partidas em andamento.
+
+O catálogo mostra a dificuldade de hoje ao lado do progresso. Fases abre uma janela com as cinco dificuldades e um atalho para a primeira fase ainda não resolvida, sem deslocar o tabuleiro. A sequência usa a mesma chama no calendário e nos cartões. As transições movem apenas a nova página e respeitam a preferência por movimento reduzido.
+
+Além das revistas por jogo, as edições temáticas são Primeiros passos (32), Desafio da semana (28) e Para especialistas (32).
 
 </details>

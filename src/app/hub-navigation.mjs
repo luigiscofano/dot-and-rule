@@ -8,6 +8,7 @@ const direction=(from,to)=>Math.sign(hubPages.indexOf(to)-hubPages.indexOf(from)
 export function hubMotion(root,currentPage,navigate){
   const mobile=matchMedia('(max-width: 919px) and (pointer: coarse)');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const motionReduced=()=>reduced.matches||document.documentElement.dataset.reduceMotion==='true';
   let gesture, transition;
   const main=()=>root.querySelector(':scope > main');
 
@@ -18,43 +19,15 @@ export function hubMotion(root,currentPage,navigate){
     layer?.remove();
     for(const animation of animations)animation.cancel();
   }
-  function capture(){
-    const page=main();
-    if(reduced.matches||!page?.animate)return null;
-    const {left,top,width}=page.getBoundingClientRect();
-    const content=page.cloneNode(true);
-    // A cópia só existe durante a saída: sem foco, cliques ou IDs da página nova.
-    content.removeAttribute('id');
-    for(const el of content.querySelectorAll('[id]'))el.removeAttribute('id');
-    return {content,left,top,width};
-  }
+  // Apenas a nova página se move; não duplicamos nem sobrepomos o conteúdo.
+  function capture(){return true;}
   function play(snapshot,from,to){
-    const page=main();
-    if(!snapshot||!page||reduced.matches)return;
-    clear();
-    const {content,left,top,width}=snapshot;
-    const side=direction(from,to);
-    const offset=Math.max(30,Math.min(width*.12,64));
-    const duration=mobile.matches?300:265;
-    const layer=document.createElement('div');
-    layer.className='hub-outgoing';
-    layer.inert=true;
-    layer.setAttribute('aria-hidden','true');
-    layer.style.setProperty('--hub-top',`${Math.max(0,mobile.matches?root.querySelector('.menu-mast').getBoundingClientRect().bottom:root.querySelector('.hub-navigation').getBoundingClientRect().bottom)}px`);
-    // O topo da página antiga é medido antes da rolagem zerar na página nova.
-    Object.assign(content.style,{position:'absolute',left:`${left}px`,top:`${top}px`,width:`${width}px`,margin:'0',translate:'none'});
-    layer.append(content);
-    root.append(layer);
-    const timing={duration,easing:ease};
-    const animations=[
-      content.animate([{transform:shift(0),opacity:1},{transform:shift(-side*offset),opacity:0}],timing),
-      page.animate([{transform:shift(side*offset),opacity:0},{transform:shift(0),opacity:1}],timing),
-    ];
-    track(animations,layer);
+    if(!snapshot)return;
+    playSwipe(from,to);
   }
   function playSwipe(from,to){
     const page=main();
-    if(!page?.animate||reduced.matches)return;
+    if(!page?.animate||motionReduced())return;
     clear();
     // Só a página nova desliza após soltar o dedo, sem sobrepor a anterior.
     track([page.animate([
@@ -73,7 +46,7 @@ export function hubMotion(root,currentPage,navigate){
     gesture=null;
     if(!old?.offset)return;
     old.node.style.removeProperty('translate');
-    if(old.node.isConnected&&!reduced.matches){
+    if(old.node.isConnected&&!motionReduced()){
       clear();
       track([old.node.animate([{transform:shift(old.offset)},{transform:shift(0)}],{duration:160,easing:ease})]);
     }
@@ -96,7 +69,7 @@ export function hubMotion(root,currentPage,navigate){
     const dx=finger.clientX-gesture.x,dy=finger.clientY-gesture.y;
     if(!gesture.axis&&Math.max(Math.abs(dx),Math.abs(dy))>=10)
       gesture.axis=Math.abs(dx)>Math.abs(dy)*1.4?'x':'y';
-    if(gesture.axis!=='x'||reduced.matches)return;
+    if(gesture.axis!=='x'||motionReduced())return;
     const target=hubPages[hubPages.indexOf(gesture.page)-Math.sign(dx)];
     gesture.offset=Math.sign(dx)*Math.min(target?36:12,Math.abs(dx)*(target ? .35 : .15));
     gesture.node.style.translate=`${gesture.offset}px 0`;

@@ -23,6 +23,9 @@ const shellLabels = {
   'campaign-complete-help':['Campaign completed with help','Campanha concluída com ajuda','Campaña completada con ayuda','Campagne terminée avec aide'],
   'campaign-complete-solo':['Campaign mastered without help','Campanha concluída sem ajuda','Campaña completada sin ayuda','Campagne terminée sans aide'],
   'campaign-complete-legacy':['Campaign completed (help not recorded)','Campanha concluída (ajuda não registrada)','Campaña completada (ayuda no registrada)','Campagne terminée (aide non enregistrée)'],
+  'today-short':['Today','Hoje','Hoy','Auj.'],
+  'next-unfinished':['Play next unsolved level','Jogar próxima fase','Jugar siguiente nivel','Jouer au prochain niveau'],
+  'all-complete':['All campaign levels completed','Todas as fases concluídas','Todos los niveles completados','Tous les niveaux terminés'],
   progress:['levels completed','fases concluídas','niveles completados','niveaux terminés'],
 };
 export const entranceCopy=(key,lang)=>shellLabels[key]?.[lang];
@@ -75,11 +78,11 @@ export function gameMenu({groups, games, numbers, t, action, completed, limit=()
     const entries=shelf.map(game=>{
       const counts=campaignProgress(game.id);
       const count=counts?.solved??completed(game.id);
-      const progress=`<small class="guide-progress">${count}/${counts?.total??limit(game.id)}</small>`;
+      const daily=dailyStatus(game.id);
+      const progress=`<span class="guide-meta"><small class="guide-progress">${count}/${counts?.total??limit(game.id)}</small>${daily.difficulty?`<span class="guide-difficulty">· ${t('today-short')}: ${t(daily.difficulty)}</span>`: ''}</span>`;
       const seal=campaignSeal(counts);
       const sealLabel=seal?t('campaign-complete-'+seal):'';
       const description=catalogDescription(game.id,language)??'';
-      const daily=dailyStatus(game.id);
       return `<div class="guide-card">${action('g'+game.id,`<span class="guide-art"><span class="guide-emblem">${catalogIcon(game.id)}</span></span>
         <span class="guide-copy"><span class="catalog-title">${game.title}</span>
         <span class="guide-description">${description}</span>${progress}</span>`,{
@@ -87,7 +90,7 @@ export function gameMenu({groups, games, numbers, t, action, completed, limit=()
           attrs:`data-category="${game.group}" data-catalog-index="${numbers.get(game.id)}"`,
           label:`${game.title} · ${t('menu-daily')}${sealLabel?' · '+sealLabel:''}`,
         })}${calendarButton(action,lang,game,daily)}${action('catalog-levels-'+game.id,levelsIcon,{
-        className:'catalog-levels-trigger',label:t('campaign-levels')+' · '+game.title,attrs:'aria-haspopup="dialog"',
+        className:'catalog-levels-trigger',label:t('campaign-levels')+' · '+game.title,attrs:`aria-haspopup="dialog" title="${t('campaign-levels')}"`,
       })}${sealMarkup(seal)}</div>`;
     }).join('');
     return `<section class="guide-shelf" data-category="${group}">

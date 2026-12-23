@@ -27,24 +27,24 @@ try {
     await press('assist');
     for(const i of [3,6,11]) await press('c'+i);
     assert.equal(await page.locator('.victory-fresh').evaluate(node=>getComputedStyle(node).animationName),phone?'none':'victory-arrive');
-    assert.equal(await el('l1').getAttribute('data-completion'),'assisted');
+    assert.equal(await (await revealPlayControl(page,'l1')).getAttribute('data-completion'),'assisted');
     assert.equal(await style('l1'),'dotted');
     assert.equal(await el('back-level').isDisabled(),true);
     assert.equal(await el('advance').isEnabled(),true);
-    assert.match(await el('l1').getAttribute('aria-label'),/modo assistido/);
+    assert.match(await (await revealPlayControl(page,'l1')).getAttribute('aria-label'),/modo assistido/);
     await press('advance');
-    assert.equal(await el(neighbor(1,1)).getAttribute('aria-pressed'),'true');
+    assert.equal(await (await revealPlayControl(page,neighbor(1,1))).getAttribute('aria-pressed'),'true');
     // As jogadas abaixo resolvem o tabuleiro de ID 2, não a segunda posição exibida.
     await press('l2');
     for(const i of [1,6,7,14]) await press('c'+i);
-    assert.equal(await el('l2').getAttribute('data-completion'),'unassisted');
+    assert.equal(await (await revealPlayControl(page,'l2')).getAttribute('data-completion'),'unassisted');
     assert.equal(await style('l2'),'solid');
     await press('assist');
     await page.reload();
-    assert.equal(await el('l2').getAttribute('data-completion'),'unassisted');
+    assert.equal(await (await revealPlayControl(page,'l2')).getAttribute('data-completion'),'unassisted');
     assert.equal(await page.locator('.victory-fresh').count(),0);
     await press('back-level');
-    assert.equal(await el(neighbor(2,-1)).getAttribute('aria-pressed'),'true');
+    assert.equal(await (await revealPlayControl(page,neighbor(2,-1))).getAttribute('aria-pressed'),'true');
     await press('l1');
     await press('assist');
     await press('restart');
@@ -75,7 +75,7 @@ try {
     await page.reload();
     assert.equal(await style('l1'),'none');
     assert.equal(await el('l1').locator('.phase-check').count(),1);
-    assert.match(await el('l1').getAttribute('aria-label'),/modo não registrado/);
+    assert.match(await (await revealPlayControl(page,'l1')).getAttribute('aria-label'),/modo não registrado/);
     assert.equal(await page.locator('.completion-legend').count(),0);
     assert.equal(await page.getByText('Concluída no modo assistido',{exact:true}).count(),0);
     const spacing=async()=>{

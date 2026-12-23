@@ -116,3 +116,103 @@ export const tutorialDetail={
   'Los pulsos en las columnas 1, 3 y 5 tienen intervalos iguales; en 1, 2 y 4 no. Un 2 encima de una columna exige exactamente dos pulsos en esa columna entre todas las filas. Una × no es un pulso, pero cada casilla sin pulso necesita una para terminar.',
   'Les points dans les colonnes 1, 3 et 5 ont des écarts égaux, contrairement à 1, 2 et 4. Un 2 en haut d’une colonne impose exactement deux points sur toutes ses lignes. Une croix n’est pas un point, mais chaque case sans point doit porter une croix pour terminer.'],
 };
+
+// Casos permitidos, proibidos e condição de conclusão, em quatro idiomas.
+export const tutorialCases = {
+  "13": [
+    "Allowed: horizontal and vertical links between adjacent dots. A pair straddling a clue block does not count there. Not allowed: diagonal or long links, reusing an endpoint, leaving an unpaired dot, or a clue with the wrong number of whole pairs.",
+    "Permitido: unir pontos adjacentes na vertical ou horizontal. Um par que atravessa a borda do bloco da pista não conta. Proibido: ligação diagonal ou longa, reutilizar ponta, deixar ponto sem par ou errar a quantidade de pares inteiros de uma pista.",
+    "Permitido: unir puntos contiguos horizontal o verticalmente. Un par que cruza el borde del bloque de una pista no cuenta allí. Prohibido: diagonales o enlaces largos, reutilizar extremos, dejar puntos sin pareja o errar la cantidad.",
+    "Permis : relier des points voisins horizontalement ou verticalement. Une paire traversant le bord du bloc ne compte pas dans cet indice. Interdit : diagonales ou liens longs, réutiliser une extrémité, laisser un point seul ou manquer un total."
+  ],
+  "20": [
+    "Allowed: any direct noncrossing pair yielding one occurrence of a required sum; repeated required sums need repeated pairs. Not allowed: crossing lines, reusing a position, using an unlisted sum or exceeding its multiplicity. Finish with every position and required sum used.",
+    "Permitido: qualquer par direto sem cruzamento que produza uma ocorrência da soma pedida; somas repetidas exigem pares repetidos. Proibido: cruzar linhas, reutilizar posição, usar soma fora da lista ou exceder sua frequência. Terminam todas as posições e somas.",
+    "Permitido: cualquier pareja directa sin cruces que produzca una ocurrencia de una suma pedida; sumas repetidas requieren parejas repetidas. Prohibido: cruces, reutilizar posición, suma no listada o exceder su frecuencia. Usa todas las posiciones y sumas.",
+    "Permis : toute paire sans croisement qui produit une occurrence d’une somme demandée ; une somme répétée exige plusieurs paires. Interdit : croisements, réutiliser une position, somme absente ou trop fréquente. Utilisez toutes les positions et sommes."
+  ],
+  "21": [
+    "Allowed: same-orientation neighbors contribute zero transitions; opposite neighbors contribute one. Count all adjacent gaps separately along each row and column, including fixed strokes. Not allowed: diagonal comparisons, counting the number of strokes instead of changes, altering givens, blanks, or mismatched totals.",
+    "Permitido: vizinhos iguais contam zero mudanças e diferentes contam uma. Conte cada intervalo entre vizinhos em cada linha e coluna, incluindo os traços fixos. Proibido: comparar diagonais, contar traços em vez de mudanças, alterar fixos, deixar vazios ou errar as pistas.",
+    "Permitido: vecinos iguales cuentan cero cambios y distintos uno. Cuenta cada intervalo entre vecinos de cada fila y columna, incluidos los trazos fijos. Prohibido: comparar diagonales, contar trazos en vez de cambios, alterar fijos, huecos o totales incorrectos.",
+    "Permis : voisins identiques, zéro changement ; différents, un. Comptez chaque intervalle dans chaque ligne et colonne, traits fixes inclus. Interdit : diagonales, compter les traits au lieu des changements, modifier les données, laisser des vides ou manquer les totaux."
+  ],
+  "22": [
+    "Allowed: rectangles with one filled and one hollow mark at opposite corners, including one-cell-wide or one-cell-high strips; rectangles may share an edge without overlap. Not allowed: a third mark inside, reusing a mark, overlap, or uncovered cells when finished.",
+    "Permitido: retângulo com ponto cheio e círculo vazio em cantos opostos, inclusive faixas de uma casa de largura ou altura. Retângulos podem compartilhar borda. Proibido: terceira marca dentro, reutilizar marca, sobrepor áreas ou deixar casas descobertas ao terminar.",
+    "Permitido: rectángulo con punto lleno y círculo vacío en esquinas opuestas, incluso tiras de una casilla de ancho o alto. Pueden compartir borde. Prohibido: tercer símbolo dentro, reutilizar marca, solapar o dejar casillas sin cubrir.",
+    "Permis : rectangle avec un point plein et un cercle vide aux coins opposés, même une case de large ou de haut. Les bords peuvent se toucher. Interdit : troisième marque, réutilisation, chevauchement ou cases non couvertes à la fin."
+  ],
+  "24": [
+    "Allowed: a segment at any angle and crossings between links; its exact geometric midpoint must coincide with a diamond. Not allowed: two ends of the same kind, a diamond merely on the segment but not at its midpoint, reusing any endpoint or diamond, or leaving one unpaired.",
+    "Permitido: segmento em qualquer ângulo e cruzamento de ligações; seu ponto médio geométrico exato precisa coincidir com um losango. Proibido: pontas do mesmo tipo, losango no segmento mas fora do meio, reutilizar ponta ou losango ou deixar algum sem par.",
+    "Permitido: segmento en cualquier ángulo y cruces; su punto medio geométrico debe coincidir con un rombo. Prohibido: extremos del mismo tipo, rombo fuera del punto medio, reutilizar extremo o rombo, o dejar alguno sin pareja.",
+    "Permis : segment à tout angle et croisements ; son milieu géométrique exact doit coïncider avec un losange. Interdit : extrémités du même type, losange hors milieu, réutiliser une extrémité ou un losange, ou laisser un élément sans paire."
+  ],
+  "25": [
+    "Allowed: / or \\\\ in every cell; meeting diagonals at a corner is allowed if its printed count is respected. Border corners have fewer incident cells. Not allowed: two diagonals in a cell, blanks at completion, or a numbered vertex receiving too few or too many ends.",
+    "Permitido: / ou \\\\ em cada casa; diagonais podem se encontrar num vértice se a contagem for respeitada. Vértices de borda têm menos vizinhas. Proibido: duas diagonais na mesma casa, vazio ao concluir ou vértice numerado com pontas a mais ou a menos.",
+    "Permitido: / o \\\\ en cada casilla; diagonales pueden encontrarse en un vértice si se respeta su cuenta. Los vértices del borde tienen menos vecinos. Prohibido: dos diagonales en una casilla, huecos al terminar o vértice numerado con demasiados o pocos extremos.",
+    "Permis : / ou \\\\ dans chaque case ; les diagonales peuvent se rencontrer au sommet si le total est respecté. Les sommets du bord ont moins de voisins. Interdit : deux diagonales dans une case, cases vides à la fin ou nombre d’extrémités incorrect."
+  ],
+  "26": [
+    "Allowed: turn any printed arrow on or off, in any order. Every circle along the entire track flips, including a filled one becoming empty. Overlaps cancel in pairs. Not allowed: toggling an individual circle or inventing a track. Finish only when every circle is filled.",
+    "Permitido: ligar ou desligar qualquer seta impressa em qualquer ordem. Cada círculo de toda a faixa se inverte, inclusive cheio virando vazio. Sobreposições se anulam aos pares. Proibido: mudar círculos individualmente ou inventar faixas. Só termine com todos os círculos cheios.",
+    "Permitido: activar o desactivar cualquier flecha impresa en cualquier orden. Cada círculo de todo el recorrido se invierte, incluso lleno a vacío. Los solapes se anulan por pares. Prohibido: cambiar círculos individuales o inventar vías. Termina con todos llenos.",
+    "Permis : activer ou désactiver toute flèche imprimée dans n’importe quel ordre. Chaque cercle de la piste s’inverse, même plein vers vide. Les recouvrements s’annulent par paires. Interdit : modifier un cercle seul ou inventer une piste. Tous les cercles doivent être pleins."
+  ],
+  "27": [
+    "Allowed: dots anywhere on a clue ray, including beyond other printed clues; overlapping rays can count the same dot. Diagonal rays follow their exact diagonal. Not allowed: placing a dot on a clue, counting off-ray dots, exceeding or falling short of a clue, or missing the displayed global total. × is an optional note.",
+    "Permitido: ponto em qualquer casa do raio, inclusive além de outra pista; raios sobrepostos podem contar o mesmo ponto. Raios diagonais seguem sua diagonal exata. Proibido: ponto sobre pista, contar fora do raio, errar uma pista ou o total global indicado. × é anotação opcional.",
+    "Permitido: punto en cualquier casilla del rayo, incluso tras otra pista; varios rayos pueden contar el mismo punto. Rayos diagonales siguen su diagonal exacta. Prohibido: punto sobre pista, contar fuera del rayo, errar una pista o el total global. × es nota opcional.",
+    "Permis : point sur tout rayon, même au-delà d’un autre indice ; plusieurs rayons peuvent compter le même point. Les rayons diagonaux suivent leur diagonale. Interdit : point sur indice, compter hors rayon, manquer un indice ou le total global. × est facultatif."
+  ],
+  "28": [
+    "Allowed: exactly two side-adjacent dots in each region; fixed dots count. Pairs in different regions can touch diagonally or stay apart. Not allowed: diagonal pair inside a region, more or fewer than two dots, or dots sharing a side across regions. × notes can be erased and do not change the rules.",
+    "Permitido: exatamente dois pontos adjacentes pelo lado em cada região; os fixos contam. Duplas de regiões distintas podem encostar pela diagonal ou ficar afastadas. Proibido: dupla diagonal na região, mais ou menos de dois pontos ou pontos compartilhando lado entre regiões. × é anotação apagável e não altera a regra.",
+    "Permitido: exactamente dos puntos vecinos por un lado en cada región; los fijos cuentan. Parejas de regiones distintas pueden tocarse en diagonal o estar separadas. Prohibido: pareja diagonal dentro de una región, más o menos de dos puntos o contacto lateral entre regiones. × es una nota borrable.",
+    "Permis : exactement deux points voisins par un côté dans chaque région ; les points fixes comptent. Les paires de régions distinctes peuvent se toucher uniquement en diagonale ou rester éloignées. Interdit : paire diagonale dans une région, plus ou moins de deux points, contact latéral entre régions. × est une note effaçable."
+  ],
+  "29": [
+    "Allowed: a dot clue means 3 dots and 1 triangle; a triangle clue means 3 triangles and 1 dot; equals means 2 of each. A cell can belong to several clue blocks. Not allowed: another count, changing a printed shape, a third symbol, or an empty cell at the end.",
+    "Permitido: pista ● significa 3 pontos e 1 triângulo; △ significa 3 triângulos e 1 ponto; = significa 2 de cada. Uma casa pode pertencer a vários blocos. Proibido: outra contagem, alterar símbolo impresso, usar terceiro símbolo ou deixar vazios ao terminar.",
+    "Permitido: pista ● significa 3 puntos y 1 triángulo; △, 3 triángulos y 1 punto; =, 2 de cada. Una casilla puede pertenecer a varios bloques. Prohibido: otra cuenta, cambiar símbolo impreso, usar uno tercero o dejar vacíos.",
+    "Permis : indice ● signifie 3 points et 1 triangle ; △, 3 triangles et 1 point ; =, 2 de chaque. Une case peut appartenir à plusieurs blocs. Interdit : autre total, modifier un symbole donné, utiliser un troisième symbole ou laisser un vide."
+  ],
+  "30": [
+    "Allowed: three beats at columns a, a+d, a+2d with positive d; different rows may use different spacings. Column totals count beats only, including given beats. Not allowed: unequal gaps, more or fewer than three beats, altering givens, incorrect column totals or leaving undecided cells. Mark all nonbeats ×.",
+    "Permitido: três batidas nas colunas a, a+d, a+2d com d positivo; linhas diferentes podem ter espaçamentos distintos. Totais das colunas contam só batidas, inclusive fixas. Proibido: intervalos desiguais, mais ou menos de três batidas, alterar fixos, errar totais ou deixar indecisos. Marque os demais com ×.",
+    "Permitido: tres pulsos en a, a+d, a+2d con d positivo; distintas filas pueden usar espacios distintos. Los totales de columna cuentan solo pulsos, incluidos los fijos. Prohibido: espacios desiguales, más o menos de tres pulsos, alterar fijos, errar totales o dejar indecisos. Marca los demás ×.",
+    "Permis : trois points en colonnes a, a+d, a+2d avec d positif ; les lignes peuvent avoir des espacements différents. Les totaux des colonnes comptent les points fixes inclus. Interdit : écarts inégaux, plus ou moins de trois points, modifier les données, manquer les totaux ou laisser des cases indécises. Marquez les autres ×."
+  ],
+  "01": [
+    "Allowed: reflect the exact cell across the axis, including a diagonal axis. The printed positions are fixed. Not allowed: rotation, translation, extra dots, or changing printed dots. Finish when every printed point has its unique reflection and no extras.",
+    "Permitido: refletir a casa exata pelo eixo, inclusive diagonal, sem alterar as marcas impressas. Proibido: girar ou deslocar o desenho, colocar pontos extras ou mudar os pontos fixos. Conclua com todos os reflexos corretos e nenhum extra.",
+    "Permitido: reflejar la casilla exacta respecto al eje, incluso diagonal, sin cambiar marcas impresas. Prohibido: girar, desplazar, añadir puntos extra o cambiar puntos fijos. Termina con todos los reflejos correctos y ningún extra.",
+    "Permis : refléter exactement la case par rapport à l’axe, y compris diagonal, sans modifier les marques imprimées. Interdit : rotation, translation, points supplémentaires ou modification des points fixes. Terminez avec tous les reflets et aucun point supplémentaire."
+  ],
+  "03": [
+    "Allowed: different clues can share their nearest dot, or several dots may be tied at the same minimum distance. Not allowed: a dot on a clue, a dot closer than the clue, a clue with no dot at its exact distance, or an incorrect total. × is only a note.",
+    "Permitido: pistas diferentes podem compartilhar o ponto mais próximo; também pode haver empate na distância mínima. Proibido: marcar ponto sobre pista, colocar ponto mais perto do que o número, deixar uma pista sem ponto na distância exata ou errar o total. × é só anotação.",
+    "Permitido: distintas pistas pueden compartir el punto más cercano o tener varios empatados. Prohibido: punto sobre pista, punto más cercano que el número, pista sin punto a su distancia exacta o total incorrecto. × es solo una nota.",
+    "Permis : plusieurs indices peuvent partager un point proche, ou plusieurs points peuvent être à égalité de distance. Interdit : point sur un indice, point trop proche, indice sans point à distance exacte ou total incorrect. × est une annotation."
+  ],
+  "06": [
+    "Allowed: several arrows may lead into one node; each nonzero node has exactly one outgoing arrow. Not allowed: pointing outside a printed channel, a blank intermediate node at the end, a cycle, or a numbered route with too many or too few edges. Zero is the fixed destination.",
+    "Permitido: várias setas podem chegar ao mesmo nó; cada nó não zero tem exatamente uma seta de saída. Proibido: sair dos canais impressos, terminar num nó intermediário sem seta, formar ciclos ou errar o comprimento de uma rota numerada. Zero é o destino fixo.",
+    "Permitido: varias flechas pueden llegar al mismo nodo; cada nodo no cero tiene una salida. Prohibido: salir de un canal, terminar en un nodo intermedio sin flecha, crear ciclos o errar la longitud de una ruta numerada. Cero es el destino fijo.",
+    "Permis : plusieurs flèches peuvent arriver au même nœud ; chaque nœud non nul a une sortie. Interdit : sortir d’un canal, finir sur un nœud intermédiaire vide, former un cycle ou avoir une longueur incorrecte. Zéro est la destination fixe."
+  ],
+  "07": [
+    "Allowed: a horizontal bar contributes to clues on either side; a vertical bar contributes above or below. Both, one or neither end can contribute. Not allowed: diagonal bars, filling a clue cell, leaving a gap blank, or a clue with more or fewer ends than its number.",
+    "Permitido: barra horizontal contribui à esquerda ou à direita; vertical, acima ou abaixo. Podem contar as duas pontas, uma ou nenhuma. Proibido: barras diagonais, preencher a casa de uma pista, deixar espaços em branco ou errar qualquer contagem.",
+    "Permitido: barra horizontal contribuye a izquierda o derecha; vertical, arriba o abajo. Pueden contar ambos extremos, uno o ninguno. Prohibido: diagonales, rellenar pistas, dejar huecos vacíos o errar un recuento.",
+    "Permis : un trait horizontal contribue à gauche ou à droite ; vertical, en haut ou en bas. Deux, une ou aucune extrémité peuvent compter. Interdit : diagonales, remplir les indices, laisser des cases vides ou manquer un total."
+  ],
+  "08": [
+    "Allowed combinations: ●●→△, △△→■, ■■→●; ●△→■, ●■→△, △■→● (either parent order). Not allowed: any other result, altering a fixed shape, or leaving a cell empty at the end. Even a lower printed mark constrains its two parents.",
+    "Combinações válidas: ●●→△, △△→■, ■■→●; ●△→■, ●■→△, △■→● (em qualquer ordem). Proibido: outro resultado, mudar um símbolo fixo ou deixar uma casa vazia no fim. Mesmo uma peça impressa embaixo restringe seus dois símbolos de cima.",
+    "Combinaciones válidas: ●●→△, △△→■, ■■→●; ●△→■, ●■→△, △■→● (en cualquier orden). Prohibido: cualquier otro resultado, cambiar una figura fija o dejar una casilla vacía. Una marca inferior impone restricciones a sus dos superiores.",
+    "Combinaisons valides : ●●→△, △△→■, ■■→● ; ●△→■, ●■→△, △■→● (dans les deux ordres). Interdit : autre résultat, modifier une forme fixe ou laisser une case vide. Une marque en dessous contraint ses deux parents."
+  ]
+};

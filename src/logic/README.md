@@ -152,3 +152,8 @@ ligações plausíveis, cruzamentos de restrições e profundidade de percurso.
 `expert-levels.mjs` usa parâmetros por mecânica, tamanho mínimo e a pressão da fase 10 como referência. O validador rejeita candidatas sem prova de solução única. Consulte a [metodologia](../../docs/engenharia/dificuldade-muito-dificil.md).
 
 [Backbeat](../../docs/edition/30-backbeat/README.md) cruza trios igualmente espaçados com os limites das cotas. O modo assistido verifica se as escolhas deixam alguma conclusão viável sem importar um gabarito.
+
+
+### Regras completas e dica de revisão
+
+O botão Como jogar distingue explicitamente jogadas permitidas e proibidas, incluindo casos-limite, nos quatro idiomas. O cartão de regras rápidas complementa os exemplos ilustrados com os totais e restrições essenciais. Quando a posição é comprovadamente impossível, a dica destaca em conjunto as marcas incompatíveis e as pontas ou regiões implicadas; explica a impossibilidade e indica como revisar, sem penalizar uma posição não verificada. A dica não modifica o estado nem o histórico.

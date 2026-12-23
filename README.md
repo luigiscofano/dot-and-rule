@@ -1,5 +1,9 @@
 **[Play on mobile](https://luigiscofano.github.io/dot-and-rule/)** · **[Play on desktop](https://luigiscofano.github.io/dot-and-rule/)**
 
+Re-entering a puzzle starts with a fresh board; completion credit is kept. The optional game timer in Settings starts disabled, counts active time without a limit and stops on victory.
+
+**Ready-made magazines:** every active game has an edition with 40 official puzzles (10 easy, 10 medium, 10 hard, 10 very hard), an editorial cover and numbered pages. Select 1, 2 or 4 puzzles per A4 sheet; the 40 compact solutions appear separately at the end, four per sheet. Choose 1–2 puzzles per sheet for larger boards. Personalized notebooks remain separate and allow reordering, adding and deleting saved phases.
+
 **Progress** shows campaign completions by game, distinguishing assisted, unassisted and older completions. **On Paper** lets you save several named booklets on this device, add any of the 1,600 campaign levels across all 16 active games, and print one, two or four puzzles per A4 page, with answers at the end. Filter the preview and PDF to one game without changing the saved booklet. The booklet library lets you select, create and delete individual booklets with confirmation, without affecting game progress. The “Pencil Puzzles” subtitle appears in the header on every page and game screen. Progress defaults to the catalog order; use the stacked chevrons to open Reorder, then drag a raised game card or move it with arrows, save a personal order or restore the menu order. The editorial interface uses larger game emblems, rounded paper cards, solid-colored compact tiles and category-colored progress bars; the same game boards, rules, levels and print formats are preserved. Game cards lift subtly on mouse hover or sustained touch without changing their text or icon colours; reduced-motion preferences are respected. A seal over the upper-right corner of a game card marks completion of every official level: a dashed check for completions with help (or older records with unknown help status), and a gold imperial crown for levels all recorded without help. Asking for a hint now counts as help; earlier records are preserved. Every game card displays completed campaign levels out of the total, including 0/100 before the first win.
 
 If an older menu is still showing, [open the current build](https://luigiscofano.github.io/dot-and-rule/jogar/) in the same browser. Do not clear site data: it stores your progress.
@@ -29,7 +33,7 @@ An editorial collection of visual logic puzzles in the pencil-and-paper traditio
 
 [![Tandem · Real screenshots](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-The approved reference contains 145 boards. The current application connects 16 rule engines to 100 campaign boards per game and four seeded settings (Easy, Medium, Hard and Very hard; [how difficulty is verified](docs/engenharia/dificuldade-muito-dificil.md)). A campaign board can be playable and still be a difficulty candidate.
+The approved reference contains 145 boards. The current application connects 16 rule engines to 100 campaign boards per game and five seeded settings (Easy, Medium, Hard, Very hard and Extremely hard; [how difficulty is verified](docs/engenharia/dificuldade-muito-dificil.md)). A campaign board can be playable and still be a difficulty candidate.
 
 New Very hard puzzles are benchmarked against the original level 10 of each game for both board size and the complexity of its own clues or routes.
 
@@ -184,6 +188,8 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 
 <details>
 <summary>06 · Inflow</summary>
+
+Arrowheads remain clear of the numbered nodes even on dense boards; opposing arrows are drawn in separate lanes in free play.
 
 **Lines. Follow distances on a directed graph**
 
@@ -967,5 +973,27 @@ node tools/build-offline.mjs --check
 node tools/generator-audit.mjs
 python3 tools/check-edition.py
 ```
+
+</details>
+
+<details>
+<summary>Playing, keyboard and sharing</summary>
+
+New players can try the first campaign puzzle from the daily board. On desktop, small boards scale down and larger boards retain more space. On phones, boards greater than ten cells can be enlarged deliberately. The arrow keys move focus, Enter cycles the mark; U/H/R undo, hint, restart. In cell-cycle games, 1–3 select the available marks and 0 erases. The victory panel next to the controls keeps the solved board visible and offers a shareable card without the solution or private saved data.
+
+</details>
+
+<details>
+<summary>Release refinements</summary>
+
+### Complete rules and error hints
+
+How to play now distinguishes permitted and forbidden moves, including edge cases, in all four languages. Quick rules include essential totals and constraints. Proven mistakes highlight the conflicting marks and implicated regions or endpoints, explain the contradiction, and suggest how to revise; uncertain positions are never treated as incorrect.
+
+**Progress and preferences:** see completions with and without assistance, the next unfinished level and each game’s daily streak. Settings include system appearance and independent sound, vibration (where supported), and reduced motion options. Export or import a JSON backup of completions and notebooks; importing preserves existing data and does not import unfinished games.
+
+The catalogue shows today's difficulty next to campaign progress. Levels opens an overlay with all five bands and a shortcut to the first unsolved level; the board stays in place. Calendar streaks use the same flame symbol throughout. Page transitions move only the newly opened page, respecting reduced motion.
+
+Three thematic editions complement the per-game magazines: First steps (32), Weekly challenge (28), For experts (32).
 
 </details>
