@@ -1,3 +1,4 @@
+import {catalogControlIcon} from './catalog-controls.mjs';
 import {dailyArchiveStart,dailyFromKey,dailyPuzzleForStamp,dailyStamp,dailyStreak} from './daily-menu.mjs';
 export {dailyArchiveStart} from './daily-menu.mjs';
 
@@ -20,7 +21,6 @@ export function flame(){
   const id='brasa-gradient-'+(++flameSequence);
   return `<svg viewBox="0 0 50 52" aria-hidden="true" focusable="false" class="streak-flame"><defs><linearGradient id="${id}" x1="0" y1="1" x2=".6" y2="0"><stop stop-color="#aa2c20"/><stop offset=".62" stop-color="#d34f2c"/><stop offset="1" stop-color="#ea9a48"/></linearGradient></defs><path d="M25 3C31 15 22 20 23 27C28 25 31 19 31 15C37 22 42 28 42 35C42 44 34 49 25 49C15 49 8 43 8 34C8 23 19 16 25 3Z" fill="url(#${id})"/><path d="M25 27C24 33 17 36 18 41C19 45 22 47 25 47C30 47 33 44 32 39C31 35 27 32 25 27Z" fill="#fff2d5"/></svg>`;
 }
-const calendar='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="14" height="12" rx="2"/><path d="M3 9h14M7 3v4m6-4v4m-5 5h4"/></svg>';
 
 export function shiftArchiveMonth(month,offset) {
   const date=monthDate(month);
@@ -72,7 +72,7 @@ export function calendarButton(action,lang,game,{solved=false,streak=0}={}) {
   const sequence=streak>1?' · '+strings(lang).streak.replace('{n}',streak):'';
   const marker=streak>1?'streak':'solved';
   const badge=solved?`<span class="catalog-daily-mark" data-marker="${marker}" aria-hidden="true">${marker==='streak'?flame():check}</span>`:'';
-  return action('daily-calendar-'+game.id,calendar+badge,{className:'daily-calendar-trigger',
+  return action('daily-calendar-'+game.id,catalogControlIcon('calendar',game.group)+badge,{className:'daily-calendar-trigger',
     label:attributes(title+' · '+game.title+status+sequence),attrs:`aria-haspopup="dialog" title="${attributes(title)}"`});
 }
 

@@ -1,3 +1,4 @@
+import {catalogControlIcon} from './catalog-controls.mjs';
 import {calendarButton} from './daily-calendar.mjs';
 import {catalogIcon} from './catalog-icons.mjs';
 import {catalogDescription} from './catalog-description.mjs';
@@ -61,7 +62,6 @@ export function catalogNumbers(groups, games) {
   return new Map(ordered.map(({id},index)=>[id,String(index+1).padStart(2,'0')]));
 }
 
-const levelsIcon='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.5h4v-4h4v-4h4M4 17h12"/></svg>';
 
 // Só as fases oficiais contam; registros antigos sem classificação nunca ganham a coroa.
 export function campaignSeal(counts) {
@@ -101,7 +101,7 @@ export function gameMenu({groups, games, numbers, t, action, completed, limit=()
           className:'catalog-guide-card',
           attrs:`data-category="${game.group}" data-catalog-index="${numbers.get(game.id)}"`,
           label:`${game.title} · ${t('menu-daily')}${sealLabel?' · '+sealLabel:''}`,
-        })}${calendarButton(action,lang,game,daily)}${action('catalog-levels-'+game.id,levelsIcon,{
+        })}${calendarButton(action,lang,game,daily)}${action('catalog-levels-'+game.id,catalogControlIcon('levels',game.group),{
         className:'catalog-levels-trigger',label:t('campaign-levels')+' · '+game.title,attrs:`aria-haspopup="dialog" title="${t('campaign-levels')}"`,
       })}${sealMarkup(seal)}</div>`;
     }).join('');

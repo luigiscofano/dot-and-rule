@@ -4,6 +4,7 @@ import {revealPlayControl,selectPlayLanguage,togglePlayTheme,reloadDocument} fro
 import {campaignRevision,chooseCell,gameFor,games,getLevel,newSession} from '../src/app/session.mjs';
 import {checkVictoryStamp} from './victory-browser.mjs';
 import {checkQuickRulesFit} from './quick-rules-browser.mjs';
+import {checkCatalogControls} from './catalog-controls-browser.mjs';
 import {dailyPuzzle,dailyPuzzleForStamp} from '../src/app/daily-menu.mjs';
 import {completeBoard} from '../src/logic/completion.mjs';
 import {midpoint,solveHalfway} from '../src/logic/paired-routes.mjs';
@@ -1074,6 +1075,7 @@ try {
   await checkGameOptions();
   await checkStartupPaper();
   await checkMenuPresentation();
+  if(browserName==='chromium')await checkCatalogControls(browser,appUrl);
   await checkDailyMenu();
   await checkDailyPage();
   await checkHubSwipeSurface();
