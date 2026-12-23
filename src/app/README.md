@@ -152,3 +152,7 @@ As edições temáticas também incluem Primeiros passos (32), Desafio da semana
 ### Tentativas e cronômetro
 
 Ao abrir uma fase pelo catálogo, pelo seletor ou pelo histórico, limpa-se exclusivamente a sessão de tentativa. As conclusões históricas são independentes de rascunhos; apenas um crédito vinculado a uma grade de desenvolvimento comprovadamente substituída é invalidado, enquanto as revisões de equilíbrio preservam esse crédito. O relógio monotônico opcional começa em zero, pausa em uma aba oculta e congela na vitória. O mesmo tabuleiro diário/aleatório mantém a semente. Recarregar uma aba ainda aberta não equivale a sair da fase. Com o cronômetro desativado, não se grava tempo; ao ocultar a aba, a gravação do tempo ativo não substitui as conclusões nem as jogadas de outra aba.
+
+### Regras ilustradas
+
+`rule-examples.mjs` mantém comparações verificadas pelo motor: a solução deve vencer e o contraste não pode vencer. Cada condição recebe desenhos, marcação nas casas e explicação nos quatro idiomas em Como jogar. Regras rápidas apresentam uma solução inteira e um contraste, não apenas o primeiro movimento. As ilustrações são estáticas e não leem nem alteram a partida atual.

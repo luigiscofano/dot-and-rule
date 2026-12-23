@@ -17,6 +17,8 @@ Jouez dans le navigateur, sans compte. Sur iPhone, ouvrez Safari ; pour installe
 
 Sur ordinateur, le plateau est à gauche d’Annuler, d’Indice et des Règles rapides illustrées. Sur mobile, ces commandes et Comment jouer se trouvent sous le plateau. Ouvrez le sélecteur pour changer de niveau et ⋯ pour générer une grille, ou changer le mode assisté. La flèche circulaire à côté d’Annuler et d’Indice recommence la partie en cours.
 
+
+Le guide illustré intègre chaque règle à une comparaison de plateaux corrects et incorrects, avec les cases mises en évidence et un exemple résolu dans les règles rapides. Ces exemples sont indépendants de la partie et vérifiés par le moteur.
 Dans Slantwise, Sight Line et Tandem, **Imprimer le niveau** ouvre une fiche en noir et blanc avec les indices et la solution sur une page séparée. Utilisez la boîte de dialogue d’impression du navigateur pour imprimer ou enregistrer un PDF.
 
 [Carnet papier expérimental · 9 niveaux à imprimer](docs/caderno-de-papel/README.md) (en portugais, hors du catalogue principal).

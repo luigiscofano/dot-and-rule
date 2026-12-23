@@ -17,6 +17,8 @@ Play in your browser. No sign-in required. On iPhone, open in Safari; to install
 
 On desktop, the board sits to the left of Undo, Hint and illustrated Quick rules. On mobile, these controls and How to play sit below the board. Use the phase button to change levels and the ⋯ menu for random puzzles and assisted play. The circular arrow next to Undo and Hint restarts the current puzzle.
 
+
+The illustrated guide integrates each rule into a side-by-side correct/incorrect board comparison, with marked cells and a fully solved quick-rule example. These examples are separate from the currently played puzzle and checked by the game engine.
 For Slantwise, Sight Line and Tandem, **Print level** opens a black-and-white worksheet with the clues and a solution on a separate page. Use the browser print dialog to print or save a PDF.
 
 [Experimental paper puzzle booklet · 9 printable levels](docs/caderno-de-papel/README.md) (Portuguese; separate from the main catalogue).

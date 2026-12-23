@@ -17,6 +17,8 @@ Juega en el navegador sin iniciar sesión. En iPhone, abre Safari; para instalar
 
 En el ordenador, el tablero queda a la izquierda de Deshacer, Pista y Reglas rápidas ilustradas. En el móvil, estos controles y Cómo jugar quedan debajo del tablero. Abre el selector para cambiar de nivel y ⋯ para generar un nivel aleatorio, o cambiar el modo asistido. La flecha circular junto a Deshacer y Pista reinicia la partida actual.
 
+
+La guía ilustrada integra cada regla con una comparación de tableros correctos e incorrectos, casillas destacadas y un ejemplo resuelto en las reglas rápidas. Los ejemplos son independientes de la partida y los valida el motor.
 En Slantwise, Sight Line y Tandem, **Imprimir nivel** abre una hoja en blanco y negro con las pistas y la solución en otra página. Usa el diálogo de impresión del navegador para imprimir o guardar un PDF.
 
 [Cuaderno de papel experimental · 9 niveles imprimibles](docs/caderno-de-papel/README.md) (en portugués, aparte del catálogo principal).

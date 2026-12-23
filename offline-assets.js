@@ -1,6 +1,6 @@
 // Gerado por tools/build-offline.mjs.
 self.DOT_AND_RULE_ASSETS = {
-  "version": "43370609e0baf014",
+  "version": "74b5d64e533422a1",
   "entries": [
     "./",
     "./assets/ampersand.svg",
@@ -58,6 +58,7 @@ self.DOT_AND_RULE_ASSETS = {
     "./src/app/quick-rules.mjs",
     "./src/app/random-worker.mjs",
     "./src/app/ring-hint-copy.mjs",
+    "./src/app/rule-examples.mjs",
     "./src/app/session.mjs",
     "./src/app/settings-data.mjs",
     "./src/app/strings.mjs",

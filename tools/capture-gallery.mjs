@@ -169,9 +169,9 @@ try{
     await record(page,'interface','05-hint-'+device,{screen:'hint',theme:'dark'});
     await press('tutorial');
     const tutorial=page.getByRole('dialog',{name:/Inflow/});
-    // O guia atual mostra o antes e o depois juntos, sem etapas navegáveis.
+    // O guia compara configurações válidas e inválidas dentro das regras, sem etapas navegáveis.
     await tutorial.waitFor();
-    assert.equal(await tutorial.locator('.tutorial-comparison figure').count(),2);
+    assert.ok(await tutorial.locator('.tutorial-comparison figure').count()>=4);
     await record(page,'interface','06-tutorial-'+device,{screen:'tutorial',theme:'dark'});
     await page.keyboard.press('Escape');
     await tutorial.waitFor({state:'detached'});
