@@ -65,3 +65,8 @@ O roteiro da galeria captura o catálogo diretamente na abertura, sem abrir uma 
   exigir busca em profundidade. As cinco âncoras históricas de Inflow antes ambíguas foram corrigidas;
   suas chaves e crédito de conclusão permanecem. Os mapas originais
   continuam disponíveis para o arquivo diário antigo.
+
+## Recalibração da campanha de Tandem
+
+- `node tools/build-tandem-calibration.mjs --check` regenera as 90 fases recalibradas pelas sementes selecionadas; as dez primeiras e todos os diários históricos permanecem intocados.
+- `node --test tests/tandem-calibration.test.mjs` prova unicidade, progressão pela métrica, camadas simultâneas de dedução, migração de progresso e impressão.

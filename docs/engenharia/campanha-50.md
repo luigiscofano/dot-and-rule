@@ -34,7 +34,7 @@ Line, têm aumento de carga estrutural e de observação, sem atribuir-lhes
 uma necessidade fictícia de antecipar três jogadas. Por exemplo, no
 nível 100, Split Vote usa uma grade 10 × 10 sem valores de célula
 pré-preenchidos, mas conserva 78 pistas numéricas de restrição; Tandem
-usa uma grade 11 × 11 com cinco pontos fixos na faixa extrema. Em
+foi recalibrado depois da expansão: as dez posições fáceis mantêm os mesmos mapas; as outras noventa têm maior carga medida. A posição 100 tem grade 16 × 16, 58 regiões e quatro pontos fixos. A solução única exige seis camadas simultâneas de eliminação, além de uma ramificação lógica por contradição. Em
 Mirror Line os pontos impressos são parte essencial da regra. As medidas são
 reproduzíveis, mas não comprovam que cada fase seja percebida como mais
 difícil por todas as pessoas; não constituem escala entre jogos nem
@@ -42,8 +42,7 @@ previsão de tempo de resolução humano.
 
 ## Compatibilidade e verificação
 
-Cada tabuleiro anterior mantém chave e revisão, e 795 mantêm os dados
-sem alteração. Os novos identificadores ocupam a série 51–100; as faixas
+A expansão original preservou a chave e revisão dos tabuleiros anteriores. Na recalibração de Tandem, os IDs são mantidos, mas os mapas das posições 11–100 recebem nova revisão. A conclusão já registrada continua válida e apenas os rascunhos de grades substituídas são reiniciados; diários anteriores conservam o mapa e revisão originais. Os novos identificadores ocupam a série 51–100; as faixas
 são reclassificadas e algumas posições iniciais de Inflow podem mudar
 para manter a ordem medida. Isso preserva vitórias, cadernos e rascunhos
 compatíveis, sem transferir o progresso a outra fase. As setas em canais
@@ -76,3 +75,5 @@ node --test tests/campaign-expansion.test.mjs tests/board-hints.test.mjs
 node tools/daily-ledger.mjs check
 node tools/build-offline.mjs --check
 ```
+
+A recalibração de Tandem é reproduzível com `node tools/build-tandem-calibration.mjs --check`; a auditoria adicional `node --test tests/tandem-calibration.test.mjs` compara os 100 tabuleiros e as camadas de inferência, valida soluções e impressão em quatro idiomas.

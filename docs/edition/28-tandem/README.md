@@ -26,7 +26,7 @@ Thick contours divide regions; the line joins the two adjacent dots; a cross rec
 Across a boundary, diagonal contact is allowed; edge contact is not. Within a region, the two dots must touch by an edge, not by a corner.
 
 ### Progression
-Use fixed dots and narrow regions to start. Later, competing pairs along multiple boundaries make you test the consequences in neighbouring regions before committing.
+Use fixed dots and narrow regions to start. Later, competing pairs along multiple boundaries make you test the consequences in neighbouring regions before committing. The ten easy campaign levels remain unchanged. Levels 11–100 use a higher measured workload; the final challenge is a 16 × 16 board with 58 regions and four fixed dots, requiring deduction across multiple boundaries and a contradiction proof.
 
 ### Advanced approach
 Compare whole pairs, not isolated dots. If every possible pair in one region occupies the same boundary cell, the neighbouring cells on the opposite side of that boundary are excluded. A fixed dot counts toward the pair, and a crossed-out cell is a personal note, not a printed clue.
@@ -89,7 +89,7 @@ Contornos grossos delimitam regiões; a linha liga os pontos vizinhos; o risco a
 Entre regiões, tocar de canto é permitido e tocar de lado é proibido. Dentro da mesma região, os dois pontos precisam se tocar de lado, não de canto.
 
 ### Progressão
-Comece pelos pontos fixos e regiões estreitas. Depois, as duplas concorrentes em várias fronteiras exigem testar as consequências nas regiões vizinhas antes de marcar.
+Comece pelos pontos fixos e regiões estreitas. Depois, as duplas concorrentes em várias fronteiras exigem testar as consequências nas regiões vizinhas antes de marcar. As dez fases fáceis permanecem intactas. As posições 11–100 receberam carga medida maior; a fase final tem grade 16 × 16, 58 regiões e quatro pontos fixos, exigindo dedução entre várias fronteiras e uma prova por contradição.
 
 ### Estratégia avançada
 Compare duplas inteiras, não pontos isolados. Se todas as duplas possíveis de uma região usam a mesma casa de fronteira, as casas que encostam nela pelo lado da região vizinha ficam excluídas. Um ponto fixo conta na dupla; riscar é uma anotação sua, não uma pista impressa.
@@ -152,7 +152,7 @@ Los contornos gruesos delimitan regiones; la línea une los puntos vecinos; la c
 Entre regiones se permite tocarse en diagonal, pero no por un lado. En una misma región, los dos puntos deben tocarse por un lado, no por una esquina.
 
 ### Progresión
-Empieza por puntos fijos y regiones estrechas. Después, las parejas que compiten en varias fronteras obligan a comprobar las consecuencias en las regiones vecinas antes de marcar.
+Empieza por puntos fijos y regiones estrechas. Después, las parejas que compiten en varias fronteras obligan a comprobar las consecuencias en las regiones vecinas antes de marcar. Los diez niveles fáciles permanecen intactos. Las posiciones 11–100 tienen una carga medida mayor; el último reto tiene una cuadrícula de 16 × 16, 58 regiones y cuatro puntos fijos, con deducción entre varias fronteras y una prueba por contradicción.
 
 ### Estrategia avanzada
 Compara parejas completas, no puntos aislados. Si todas las parejas posibles de una región ocupan la misma casilla fronteriza, las casillas de la otra región que comparten un lado con ella quedan descartadas. Un punto fijo cuenta para la pareja; una tachadura es una nota personal, no una pista impresa.
@@ -215,7 +215,7 @@ Les contours épais délimitent les régions ; un trait unit les points voisins 
 Entre deux régions, le contact en diagonale est autorisé, pas par un côté. Dans une même région, les deux points doivent se toucher par un côté, pas par un coin.
 
 ### Progression
-Commencez par les points fixes et les régions étroites. Ensuite, les paires concurrentes sur plusieurs frontières imposent de vérifier les conséquences chez les voisins avant de marquer.
+Commencez par les points fixes et les régions étroites. Ensuite, les paires concurrentes sur plusieurs frontières imposent de vérifier les conséquences chez les voisins avant de marquer. Les dix niveaux faciles restent inchangés. Les positions 11–100 ont une charge mesurée accrue ; le dernier défi présente une grille de 16 × 16, 58 régions et quatre points fixes, avec des déductions entre plusieurs frontières et une preuve par contradiction.
 
 ### Stratégie avancée
 Comparez des paires entières, pas des points isolés. Si toutes les paires possibles d’une région occupent la même case de frontière, les cases de l’autre région qui partagent un côté avec elle sont exclues. Un point fixe compte dans la paire ; une case barrée est une note personnelle, pas un indice imprimé.
