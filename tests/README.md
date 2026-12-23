@@ -146,4 +146,7 @@ A suíte de navegador cobre as três páginas do hub, a persistência de idioma/
 
 `node --test tests/attempt-clock.test.mjs` verifica o relógio monotônico e a separação de sessão/conclusão; `difficulty-signals.test.mjs` distingue créditos sem rascunho e dados incompatíveis de grades de desenvolvimento substituídas. `node tests/attempt-browser.mjs` verifica saída e reentrada, conclusão e cronômetro opcional no navegador. A prova de impressão inclui 16 revistas individuais e três edições mistas, com gabaritos separados.
 
+`node --test tests/personal-bests.test.mjs` verifica as quatro comparações de recordes, modos de assistência, valores inválidos, migração, mesclagem e localização. Com a aplicação servida por HTTP, `node tests/personal-bests-browser.mjs` resolve fases pelo tabuleiro, repete com tempos controlados e verifica a vitória, o painel de progresso, os idiomas, as tentativas sem cronômetro e a recarga em telas de 320 e 1440 pixels.
+
+
 Os testes de regras ilustradas conferem que todos os jogos possuem pelo menos dois contrastes (solução correta e configuração que viola uma regra), verificados pelo validador real, textos nos quatro idiomas e figuras inertes. A validação visual cobre regras rápidas e Como jogar em diferentes larguras.

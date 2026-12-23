@@ -1,3 +1,4 @@
+import {normalizePersonalBests,mergePersonalBests} from './personal-bests.mjs';
 import {backbeatHint,backbeatWon,generateBackbeat} from '../logic/backbeat.mjs';
 import {extremeCalibration,extremeSeedPrefix} from '../logic/extreme-random.mjs';
 import {dailyFingerprint} from '../logic/level-fingerprint.mjs';
@@ -100,7 +101,7 @@ export function campaignRevision(k) {
 const defaults = () => ({
   version: 1,
   lang: 'en', theme: 'auto', compact: false, assisted: false, sound: false, vibration: false, reduceMotion: false, timer: false, active: '28:1',
-  sessions: {}, completed: {}, lastCampaign: Object.fromEntries(games.map(g=>[g.id,1])),
+  sessions: {}, completed: {}, personalBests: [], lastCampaign: Object.fromEntries(games.map(g=>[g.id,1])),
   lastGroup: {position:'28',lines:'06',patterns:'29'},
 });
 export const validSavedKey = k => {
@@ -127,6 +128,7 @@ export function readSave(storage) {
     if (typeof raw.compact === 'boolean') save.compact = raw.compact;
     if (['light', 'dark', 'auto'].includes(raw.theme)) save.theme = raw.theme;
     const validKey=validSavedKey;
+    save.personalBests=normalizePersonalBests(raw.personalBests,validKey);
     for (const [k, s] of Object.entries(raw.sessions ?? {})) {
       if (!validKey(k) || !s?.board || !Array.isArray(s.board.links) ||
           !Array.isArray(s.board.dots) || !Array.isArray(s.board.notes) ||
@@ -168,8 +170,14 @@ export function recordCompletion(save, key, assistanceUsed) {
   if (save.completed[key] !== 'unassisted')
     save.completed[key] = assistanceUsed ? 'assisted' : 'unassisted';
 }
+export function mergeLatestPersonalBests(storage,save) {
+  // Outra aba pode ter conquistado um tempo menor enquanto esta estava aberta.
+  let other;
+  try{other=JSON.parse(storage.getItem(key))?.personalBests;}catch{}
+  save.personalBests=mergePersonalBests(save.personalBests,other,validSavedKey);
+}
 export function writeSave(storage, save) {
-  try { storage.setItem(key, JSON.stringify(save)); return true; }
+  try { mergeLatestPersonalBests(storage,save);storage.setItem(key, JSON.stringify(save)); return true; }
   catch { return false; }
 }
 

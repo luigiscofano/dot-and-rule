@@ -1,6 +1,6 @@
 **[Jouer sur mobile](https://luigiscofano.github.io/dot-and-rule/)** · **[Jouer sur ordinateur](https://luigiscofano.github.io/dot-and-rule/)**
 
-En quittant puis en rouvrant un niveau, la grille repart à zéro sans effacer sa réussite. Le chronomètre facultatif dans Réglages est désactivé par défaut, mesure le temps actif et s’arrête à la victoire.
+En quittant puis en rouvrant un niveau, la grille repart à zéro sans effacer sa réussite. Le chronomètre facultatif dans Réglages est désactivé par défaut, mesure le temps actif et s’arrête à la victoire. Quand le chronomètre est activé, une victoire peut établir un record personnel général, par jeu, par difficulté ou par jeu et difficulté, avec ou sans aide séparément. Dans **Progression → Records personnels**, filtrez les meilleurs temps et retrouvez la provenance des grilles. Les parties sans chronomètre et anciennes réussites sans mesure ne produisent aucun record ; les sauvegardes conservent les meilleurs temps.
 
 **Revues prêtes:** chaque jeu actif propose 40 niveaux officiels (10 faciles, 10 moyens, 10 difficiles et 10 très difficiles), une couverture éditoriale et des pages numérotées. Choisissez 1, 2 ou 4 grilles par feuille A4 ; les 40 solutions compactes se trouvent à la fin, quatre par feuille. Pour les grandes grilles, préférez 1–2 jeux par feuille. Les carnets personnalisés restent séparés et permettent de réorganiser, ajouter et retirer les niveaux.
 

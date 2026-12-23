@@ -1,6 +1,6 @@
 **[Play on mobile](https://luigiscofano.github.io/dot-and-rule/)** · **[Play on desktop](https://luigiscofano.github.io/dot-and-rule/)**
 
-Re-entering a puzzle starts with a fresh board; completion credit is kept. The optional game timer in Settings starts disabled, counts active time without a limit and stops on victory.
+Re-entering a puzzle starts with a fresh board; completion credit is kept. The optional game timer in Settings starts disabled, counts active time without a limit and stops on victory. With the timer on, a completed attempt can set a personal best; the victory card celebrates first times and faster records across all games, by game, by difficulty and by game/difficulty, separately for assisted and unassisted play. Open **Progress → Personal bests** to filter the fastest times and their puzzle origin. Untimed attempts and previous completions without measured time do not produce records; backups preserve the fastest measured result.
 
 **Ready-made magazines:** every active game has an edition with 40 official puzzles (10 easy, 10 medium, 10 hard, 10 very hard), an editorial cover and numbered pages. Select 1, 2 or 4 puzzles per A4 sheet; the 40 compact solutions appear separately at the end, four per sheet. Choose 1–2 puzzles per sheet for larger boards. Personalized notebooks remain separate and allow reordering, adding and deleting saved phases.
 

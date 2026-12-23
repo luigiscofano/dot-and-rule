@@ -46,6 +46,7 @@ jobs:
           node tests/tutorial-browser.mjs
           node tests/accessibility-browser.mjs
           node tests/attempt-browser.mjs
+          node tests/personal-bests-browser.mjs
   cross-browser:
     runs-on: ubuntu-24.04
     strategy:

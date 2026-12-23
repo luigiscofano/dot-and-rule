@@ -1,0 +1,35 @@
+/* Tipografia, superfícies e ícones seguem o caderno editorial em ambos os temas. */
+.personal-bests { margin: 24px 0 8px; min-width: 0; }
+.personal-bests h2 { display: flex; align-items: center; gap: 8px; }
+.personal-bests h2 svg, .record-notice-heading svg { width: 22px; height: 22px; flex: none; color: var(--red); }
+.personal-bests p { color: var(--fade); font-size: .88rem; margin: 0 0 12px; line-height: 1.45; }
+.personal-bests .record-empty { padding: 14px; border-radius: 12px; background: var(--card); }
+.record-filters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-bottom: 12px; }
+.record-filters label { min-width: 0; display: grid; gap: 4px; font-size: .78rem; color: var(--fade); }
+.record-filters select { width: 100%; min-width: 0; min-height: 44px; border: 1px solid var(--fine); background: var(--card); color: var(--ink); border-radius: 10px; font: inherit; padding-inline: 8px; }
+.record-list { display: grid; list-style: none; padding: 0; margin: 0; border-radius: 12px; background: var(--card); }
+.record-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 14px; justify-content: space-between; padding: 11px 14px; border-bottom: 1px solid var(--divider); min-width: 0; }
+.record-row:last-child { border-bottom: 0; }
+.record-row > span:first-child { color: var(--ink); font-weight: 600; }
+.record-row > div { display: grid; min-width: 0; gap: 3px; text-align: end; margin-inline-start: auto; }
+.record-row small { font-size: .73rem; color: var(--fade); overflow-wrap: anywhere; }
+.record-time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.record-none { color: var(--fade); }
+.personal-best-notice { border: 1px solid var(--divider); border-radius: 12px; padding: 10px 12px; margin: 4px 0; text-align: start; min-width: 0; background: var(--card); }
+.record-notice-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.record-notice-heading div { display: grid; gap: 2px; min-width: 0; }
+.record-notice-heading strong { font-size: .93rem; color: var(--ink); }
+.record-notice-heading span, .personal-best-notice li small { font-size: .74rem; color: var(--fade); }
+.record-notice-heading b { margin-inline-start: auto; color: var(--red); font-size: .95rem; }
+.personal-best-notice ul { margin: 9px 0 0; padding-inline-start: 17px; font-size: .76rem; line-height: 1.45; color: var(--ink); }
+@media(max-width:360px) { .record-row > div { flex-basis: 100%; text-align: start; } .personal-best-notice { padding-inline: 9px; } }
+.personal-bests { margin: 14px 0 18px; }
+.personal-bests details { background: var(--card); border-radius: 12px; }
+.personal-bests summary { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; min-height: 54px; padding: 8px 14px; }
+.personal-bests summary::-webkit-details-marker { display: none; }
+.personal-bests summary h2 { font-size: 1rem; margin: 0; flex: 1; }
+.record-summary-time { color: var(--ink); font-size: .76rem; }
+.record-toggle-arrow { flex: none; width: 16px; height: 16px; }
+.personal-bests details[open] .record-toggle-arrow { transform: rotate(180deg); }
+.record-details { padding: 0 14px 12px; }
+.record-details .record-list { border: 1px solid var(--divider); }
