@@ -126,3 +126,12 @@
   clip-path:inset(50%);
   white-space:nowrap;
 }
+
+/* O dia e a marca ficam em duas linhas, sem disputar espaço com a coluna vizinha. */
+.daily-calendar-day{grid-auto-flow:row;justify-items:center;gap:2px;min-height:45px;}
+.daily-day-marker{width:15px;height:15px;}
+.daily-day-marker svg{width:11px;height:11px;}
+.daily-day-marker[data-marker="streak"] svg{width:15px;height:15px;}
+.daily-day-marker[data-marker="solved"]{background:transparent;color:var(--red);border-color:var(--red);}
+.calendar-streak{margin-top:12px;padding:12px 2px 2px;border-top:1px solid var(--fine);display:flex;align-items:center;gap:8px;font-size:.9rem;}
+.calendar-streak svg{width:24px;height:24px;color:var(--red);}

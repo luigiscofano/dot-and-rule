@@ -13,6 +13,8 @@ import { renderBoard, renderHintPiece } from './boards.mjs';
 import { copy } from './strings.mjs';
 import { playMove } from './assist.mjs';
 import { usesCellCycle } from './cell-cycles.mjs';
+import {playPolishCopy,firstCampaign,boardWidth,directKey,shareIcon,openShareResult} from './play-polish.mjs';
+import {attemptClock,timerText,resetAttempt} from './attempt-clock.mjs';
 import { assistCopy } from './assist-copy.mjs';
 import {technique,tutorialCopy} from './tutorial-copy.mjs';
 import {tutorials} from './tutorial-data.mjs';
@@ -20,8 +22,9 @@ import {tutorialDetail} from './tutorial-detail.mjs';
 import {makeTutorialFrames} from './tutorial-frames.mjs';
 import {openTutorial} from './tutorial-dialog.mjs';
 import {settingsPage} from './menu-settings.mjs';
+import {preferenceCopy,parseBackup,mergeBackup,downloadBackup,moveFeedback} from './settings-data.mjs';
 import {quickRules} from './quick-rules.mjs';
-import {canPrintFromBoard,printPhase,printPhaseLabel,printableBooklet,printSheets} from './print-phase.mjs';
+import {canPrintFromBoard,printPhase,printPhaseLabel,printableBooklet,printSheets,printableMagazine,magazineKeys,magazineLabels,mixedMagazine,mixedMagazineIds} from './print-phase.mjs';
 import {revealHintMark,revealHintNotice} from './hint-viewport.mjs';
 import {boardKeydown,focusAfterAction} from './keyboard.mjs';
 import {catalogNumbers,entranceCopy,gameFromHash,gameMenu,showOpening,themeIcon,wordmark} from './entrance.mjs';
@@ -36,7 +39,7 @@ enableButtonMotion();
 const storage = { getItem: k => window.localStorage.getItem(k), setItem: (k,v) => window.localStorage.setItem(k,v) };
 const save = readSave(storage);
 const root = document.querySelector('#app');
-const t = k => (copy[k]??tutorialCopy[k]??assistCopy[k])?.[languages.indexOf(save.lang)] ?? entranceCopy(k,languages.indexOf(save.lang)) ?? hubExtraCopy(k,languages.indexOf(save.lang)) ?? '';
+const t = k => (copy[k]??tutorialCopy[k]??assistCopy[k])?.[languages.indexOf(save.lang)] ?? entranceCopy(k,languages.indexOf(save.lang)) ?? hubExtraCopy(k,languages.indexOf(save.lang)) ?? playPolishCopy(k,languages.indexOf(save.lang)) ?? preferenceCopy(k,languages.indexOf(save.lang)) ?? '';
 const panel=document.querySelector('#app-update-panel');
 const liveStatus=document.querySelector('#game-announcement');
 const appInstall=installation(renderAppUpdate);
@@ -60,6 +63,14 @@ const wideGame=matchMedia('(min-width: 920px)');
 let hub='menu';
 const motion=hubMotion(root,()=>menu&&!dailyCalendar?.dialog.open&&!campaignDialog?.open?hub:null,switchHub);
 let loadedKey, level, generation, rejectedCycle, victoryFrame, openPanel, restartDialog, catalogDate, dailyCalendar, campaignDialog;
+let zoomBoard=false;
+const clock=attemptClock();
+let clockKey=null;
+function startFresh(key){resetAttempt(save,key);clock.reset();clockKey=null;victoryFrame=null;}
+function syncAttemptTimer(){const el=root.querySelector('[data-attempt-timer]');if(!el)return;el.textContent=timerText(clock.value());}
+function persistTimer(){if(clockKey&&save.sessions[clockKey]){save.sessions[clockKey].elapsedMs=clock.value();writeSave(storage,save);}}
+setInterval(syncAttemptTimer,250);
+window.addEventListener('pagehide',()=>{clock.pause();persistTimer();});
 function clearPendingMove(){rejectedCycle=null;}
 const id = () => save.active.split(':')[0];
 function gameState() {
@@ -100,6 +111,8 @@ const go = k => {
   const game=gameFor(k.split(':')[0]);
   save.lastGroup[game.group]=game.id;
   save.active=k;
+  startFresh(k);
+  zoomBoard=false;
   clearPendingMove();
   message=null;
   randomOpen=false;
@@ -120,7 +133,9 @@ function switchHub(next,swipe=false){
   else motion.play(outgoing,previous,hub);
   return true;
 }
-function routeFromLocation(){
+function routeFromLocation(fresh=true){
+  const previousKey=save.active;
+  if(fresh&&!menu)resetAttempt(save,previousKey);
   if(dailyCalendar?.dialog.open) dailyCalendar.dialog.close();
   campaignDialog?.close();
   paperDialog?.close();
@@ -131,6 +146,7 @@ function routeFromLocation(){
   // Endereços de jogos e páginas descontinuados voltam ao catálogo.
   if (!selected && hub==='menu' && location.hash) history.replaceState(null,'',location.pathname+location.search);
   menu=!selected;
+  zoomBoard=false;
   clearPendingMove();
   message=null;
   randomOpen=false;
@@ -138,6 +154,7 @@ function routeFromLocation(){
   if(archived) save.active=archived.key;
   else if(selected&&(selected!==id()||dailyFromKey(save.active))) save.active=campaignKey(selected,save.lastCampaign[selected]);
   if(selected&&stamp!==undefined&&!archived) history.replaceState(null,'',base);
+  if(fresh){clock.pause();clockKey=null;clock.reset();if(selected)startFresh(save.active);}
 }
 
 function goGame(otherId) { go(campaignKey(otherId,save.lastCampaign[otherId])); }
@@ -169,6 +186,7 @@ function askRestart() {
       openPanel=null;
       message=null;
       save.sessions[key]={...newSession(level),campaignRevision:campaignRevision(key)};
+      clock.reset();clockKey=null;victoryFrame=null;
       render();
     }
     root.querySelector('[data-action="restart"]')?.focus({preventScroll:true});
@@ -218,15 +236,16 @@ function newRandom(difficulty,keyboard){
     worker.postMessage({id:game,difficulty,seed});
   }catch{ runLocally(); }
 }
-function applyMove(game,s,kind,value){
+function applyMove(game,s,kind,value,mark){
   const key=[save.active,kind,value,s.tool].join('/');
   const priorCycle=rejectedCycle?.key===key?rejectedCycle.value:undefined;
   const before=s.board;
-  const {reason,cycle}=playMove(game,level,s,kind,value,{assisted:save.assisted,priorCycle});
+  const {reason,cycle}=playMove(game,level,s,kind,value,{assisted:save.assisted,priorCycle,mark});
   // Uma jogada bloqueada também deu informação; desligar o modo não apaga esse auxílio.
   if(save.assisted&&(s.board!==before||reason)) s.assistanceUsed=true;
   rejectedCycle=cycle===undefined?null:{key,value:cycle,cell:value};
   if(reason) message=['review',reason];
+  if(s.board!==before)moveFeedback(save);
   return s.board!==before;
 }
 const isDark = () => save.theme==='dark'||save.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches;
@@ -236,8 +255,8 @@ function languageOptions(current) {
 }
 function changeMenuPreference(key,value,focusSelector) {
   if ((key==='lang' && !languages.includes(value)) ||
-      (key==='theme' && !['light','dark'].includes(value)) ||
-      (key==='compact' && typeof value!=='boolean')) return;
+      (key==='theme' && !['light','dark','auto'].includes(value)) ||
+      (['compact','sound','vibration','reduceMotion','timer'].includes(key) && typeof value!=='boolean')) return;
   save[key]=value;
   render();
   root.querySelector(focusSelector)?.focus({preventScroll:true});
@@ -336,16 +355,25 @@ function openCampaign(game,openerAction){
   campaignDialog=dialog;
   dialog.className='catalog-campaign-dialog';
   dialog.setAttribute('aria-labelledby','catalog-campaign-title');
+  const entries=campaignLevels(game.id);
+  const completed=entries.filter(({number})=>save.completed[campaignKey(game.id,number)]).length;
+  const next=entries.find(({number})=>!save.completed[campaignKey(game.id,number)]);
+  const [activeGame,activeNumber]=save.active.split(':');
+  const current=menu||activeGame!==game.id||!/^\d+$/.test(activeNumber)?0:Number(activeNumber);
   dialog.innerHTML=`<header><h2 id="catalog-campaign-title" tabindex="-1">${game.title} · ${t('campaign-levels')}</h2>
     <button type="button" data-campaign-close aria-label="${t('close')}">×</button></header>
-    <div class="phase-picker">${campaignButtons(game.id)}</div>`;
+    <p class="campaign-summary">${completed}/${entries.length} ${t('progress')}</p>
+    <div class="phase-picker" id="campaign-choices">${campaignButtons(game.id,current)}</div>
+    ${next?`<button type="button" class="campaign-next primary" data-next-campaign="${next.number}">${t('next-unfinished')} · ${campaignPosition(game.id,next.number)}</button>`:`<p class="campaign-summary">${t('all-complete')}</p>`}`;
   document.body.append(dialog);
   dialog.addEventListener('click',event=>{
     if(event.target===dialog||event.target.closest('[data-campaign-close]')){dialog.close();return;}
+    const recommended=event.target.closest('[data-next-campaign]')?.dataset.nextCampaign;
     const selected=/^l([1-9]\d*)$/.exec(event.target.closest('[data-action]')?.dataset.action??'');
-    if(!selected)return;
-    const n=Number(selected[1]);
+    if(!selected&&!recommended)return;
+    const n=Number(recommended??selected[1]);
     if(!campaignEntry(game.id,n))return;
+    dialog.dataset.chosen="true";
     save.lastCampaign[game.id]=n;
     go(campaignKey(game.id,n));
     renderScreen(true);
@@ -353,7 +381,7 @@ function openCampaign(game,openerAction){
   dialog.addEventListener('close',()=>{
     dialog.remove();
     if(campaignDialog===dialog)campaignDialog=null;
-    if(menu)root.querySelector(`[data-action="${openerAction}"]`)?.focus({preventScroll:true});
+    if(!dialog.dataset.chosen)root.querySelector(`[data-action="${openerAction}"]`)?.focus({preventScroll:true});
   },{once:true});
   dialog.showModal();
   dialog.querySelector('h2').focus();
@@ -389,36 +417,49 @@ function confirmDeleteBooklet(id){
   },{once:true});
   dialog.showModal();
 }
-function previewPaper(){
+function previewPaper(magazineId){
   const lang=languages.indexOf(save.lang);
   const status=root.querySelector('#paper-status');
   const book=activeBook(booklets);
-  const entries=includedPhases(book).map(key=>({key,level:getLevel(key)}));
-  const sheets=printableBooklet(entries,lang,true,book.layout);
-  if(!sheets){status.textContent=t('paper-error');return;}
+  const isMagazine=Boolean(magazineId);
+  if(!book&&!isMagazine)return;
+  const edition=isMagazine?mixedMagazine(magazineId,lang,campaignLevels):null;
+  const keys=isMagazine?(edition?.keys??magazineKeys(magazineId,campaignLevels(magazineId))):includedPhases(book);
+  const entries=keys.map(key=>({key,level:getLevel(key)}));
+  let layout=isMagazine?1:book.layout;
+  const renderSheets=onlyPuzzle=>(isMagazine?printableMagazine:printableBooklet)(entries,lang,onlyPuzzle,layout,edition);
+  const sheets=renderSheets(true);
+  if(!sheets){if(status)status.textContent=t('paper-error');return;}
   const dialog=document.createElement('dialog');
   paperDialog=dialog;
   dialog.className='paper-preview-dialog';
   dialog.setAttribute('aria-labelledby','paper-dialog-title');
   dialog.innerHTML=`<form method="dialog"><h2 id="paper-dialog-title">${t('paper-booklet')}</h2><button aria-label="${t('close')}">×</button></form>
     <button type="button" data-print-booklet class="primary">${t('paper-print')}</button>
-    <p data-paper-print-status role="status"></p>${sheets}`;
-  dialog.querySelector('#paper-dialog-title').textContent=book.name||t('paper-booklet')+' '+book.id;
+    <p data-paper-print-status role="status"></p>${isMagazine?`<label>${t("paper-layout")} <select data-magazine-layout>${[1,2,4].map(n=>`<option value="${n}">${n}</option>`).join("")}</select></label><p class="paper-print-note">${magazineLabels(lang)[6]}</p>`:""}<div data-paper-preview-content>${sheets}</div>`;
+  dialog.querySelector('#paper-dialog-title').textContent=isMagazine?(edition?.title??gameFor(magazineId)?.title)+' · '+magazineLabels(lang)[1]:book.name||t('paper-booklet')+' '+book.id;
+  dialog.querySelector('[data-magazine-layout]')?.addEventListener('change',e=>{
+    layout=Number(e.target.value);
+    dialog.querySelector('[data-paper-preview-content]').innerHTML=renderSheets(true);
+  });
   document.body.append(dialog);
   dialog.querySelector('[data-print-booklet]').addEventListener('click',()=>{
-    if(!printSheets(printableBooklet(entries,lang,false,book.layout)))dialog.querySelector('[data-paper-print-status]').textContent=t('paper-error');
+    if(!printSheets(renderSheets(false)))dialog.querySelector('[data-paper-print-status]').textContent=t('paper-error');
   });
   dialog.addEventListener('close',()=>{
     dialog.remove();paperDialog=null;
-    root.querySelector('[data-action="preview-paper"]')?.focus({preventScroll:true});
+    root.querySelector(`[data-action="${isMagazine?'paper-magazine-'+magazineId:'preview-paper'}"]`)?.focus({preventScroll:true});
   },{once:true});
   dialog.showModal();
 }
 function render() {
+  const oldField=zoomBoard?root.querySelector('.field[data-board-enlarged]'):null;
+  const oldScroll=oldField?[oldField.scrollLeft,oldField.scrollTop]:null;
   document.documentElement.lang = save.lang;
   document.querySelector("#copyright-link").textContent=t("copyright");
   renderAppUpdate();
   syncTheme(save.theme);
+  document.documentElement.dataset.reduceMotion=String(save.reduceMotion);
   const language=languages.indexOf(save.lang);
   const picker = `<label class="picker"><span aria-hidden="true">${['EN','PT','ES','FR'][language]} ﹀</span><select aria-label="${t('language')}" id="language">${languageOptions(save.lang)}</select></label>`;
   const settings=`<div class="utilities">${picker}${action('theme',themeIcon('sun')+themeIcon('moon'),{label:t('theme'),className:'theme-toggle'})}</div>`;
@@ -427,22 +468,25 @@ function render() {
 
 
   if(menu){
-    victoryFrame=null;
+    victoryFrame=null;clock.pause();clockKey=null;
     liveStatus.textContent='';
     const stored=writeSave(storage,save);
     const date=new Date();
     catalogDate=hub==='menu'?dailyStamp(date):null;
-    const view=hub==='settings'?settingsPage({t,options:languageOptions(save.lang),compact:save.compact,dark:isDark(),action})
-      :hub==='progress'?progressPage({t,action,games:progressOrder.map(gameFor),levelsFor:campaignLevels,completed:save.completed,tier:progressTier})
-      :hub==='paper'?paperPage({t,action,gameFor,levelsFor:campaignLevels,books:booklets.books,book:activeBook(booklets),addGame:paperAddGame})
+    const view=hub==='settings'?settingsPage({t,options:languageOptions(save.lang),save,action})
+      :hub==='progress'?progressPage({t,action,games:progressOrder.map(gameFor),levelsFor:campaignLevels,completed:save.completed,tier:progressTier,date})
+      :hub==='paper'?paperPage({t,action,gameFor,levelsFor:campaignLevels,books:booklets.books,book:activeBook(booklets),addGame:paperAddGame,language:languages.indexOf(save.lang)})
       :gameMenu({groups,games,numbers,t,action,compact:save.compact,language,lang:save.lang,
-        dailyStatus:id=>dailyStreak(save.completed,dailyPuzzle(date,id)),
+        dailyStatus:id=>{const round=dailyPuzzle(date,id);return {...dailyStreak(save.completed,round),difficulty:round?.difficulty};},
         campaignProgress:id=>progressCount(save.completed,id,campaignLevels(id))});
     root.innerHTML=mast+hubNavigation(action,t,hub)+view+
       (!stored?`<p role="status">${t('saveError')}</p>`:'');
     return;
   }
   const s = gameState(), game = gameFor(id()), done = won(id(),level,s);
+  if(clockKey!==save.active){clock.reset(s.elapsedMs??0);clockKey=save.active;}
+  if(done||document.hidden)clock.pause();else clock.resume();
+  s.elapsedMs=clock.value();
   const [,value,seed] = save.active.split(':');
   const round=dailyFromKey(save.active);
   const daily=Boolean(round);
@@ -454,7 +498,6 @@ function render() {
   if(celebrate) recordCompletion(save,save.active,s.assistanceUsed===true);
   else if(done&&!save.completed[save.active]) save.completed[save.active]=true;
   const stored=writeSave(storage,save);
-  const levels = `<div class="phase-picker" id="campaign-choices" ${openPanel!=='levels'?'hidden':''}>${campaignButtons(game.id,!daily&&!random?Number(value):0)}</div>`;
   const randomForm = `<div id="random-setup" class="random" ${randomOpen?'':'hidden'}>${randomOpen?`<label for="difficulty">${t('difficulty')}</label><select id="difficulty">${difficulties.map(d=>`<option value="${d}" ${d===randomDifficulty?'selected':''}>${t(d)}</option>`).join('')}</select>${action('generate',t('generate'),{off:!!generation})}`:''}</div>`;
   const help=action('tutorial',bookIcon+`<span>${t('tutorial')}</span>`,{className:'notebook-control game-help',attrs:'aria-haspopup="dialog"'});
   const settingsButton=action('options','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>',{
@@ -463,16 +506,17 @@ function render() {
   const archiveDate=daily&&round.date!==dailyStamp()?new Intl.DateTimeFormat(save.lang,{dateStyle:'medium',timeZone:'UTC'}).format(new Date(round.date+'T00:00:00Z')):null;
   const phaseLabel=random?`${t(value)} · ${t('seed')} ${seed}`:daily?t('campaign-short'):t('level')+' '+campaignPosition(game.id,Number(value));
   const phaseButton=action('levels',`<span class="eyebrow">${phaseLabel}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>`,{
-    className:'phase-toggle',attrs:`aria-expanded="${openPanel==='levels'}" aria-controls="campaign-choices"`,
+    className:'phase-toggle',attrs:`aria-haspopup="dialog"`,
   });
   const assist=action('assist',assistIcon+`<span>${t('assisted')}</span>`,{className:'notebook-control',attrs:`aria-pressed="${save.assisted}"`});
   const options=`<dialog id="game-options" class="game-options modes" aria-labelledby="game-options-title">
     <header><h2 id="game-options-title">${t('game-options')}</h2>
       <button type="button" data-game-options-close aria-label="${t('close')}" autofocus><span aria-hidden="true">×</span></button>
     </header>
+    <div class="game-assist-option">${assist}<p>${t('assist-short')}</p></div>
     ${action('random',t('random'),{className:'random-toggle',attrs:`aria-expanded="${randomOpen}" aria-controls="random-setup"`})}
+    <div class="random-band-options">${difficulties.map(d=>action('random-band-'+d,t(d)+' <span aria-hidden="true">→</span>',{off:!!generation})).join('')}</div>
     ${random?action('campaign',t('campaign')):''}
-    ${assist}
   </dialog>`;
   const dailyComplete=Boolean(today&&save.completed[today.key]);
   const dailyLabel=t('menu-daily');
@@ -482,11 +526,14 @@ function render() {
       className:'phase-daily',off:!today,label:dailyComplete?dailyLabel+' · '+t('menu-daily-done'):dailyLabel,
     });
   const archiveLabel=archiveDate?`<span class="phase-archive daily-phase-label">${archiveDate} · ${t(round.difficulty)}</span>`:'';
+  const first= daily&&!done&&firstCampaign(save,game.id,campaignLevels(game.id))?action('try-first',t('try-first'),{className:'first-campaign'}):'';
+  const zoom=!wideGame.matches&&Math.max(level.w??0,level.h??0)>10?action('zoom-board',t(zoomBoard?'zoom-board-off':'zoom-board'),{className:'board-zoom',attrs:`aria-pressed="${zoomBoard}"`}):'';
+  const timer=save.timer?`<span class="attempt-timer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 5V2m-3 0h6m-3 7v4l3 2"/></svg><span class="visually-hidden">${t('settings-timer-label')}</span><span data-attempt-timer>${timerText(clock.value())}</span></span>`:'';
   const intro=`<div class="intro">
     <div class="play-heading">${action('menu','<span aria-hidden="true">‹</span> Menu',{className:'play-menu'})}<h1 tabindex="-1">${game.title}</h1><div class="play-heading-controls">${settingsButton}</div></div>
-    <div class="play-phase">${archiveLabel}${dailyControl}${phaseButton}${levels}</div>${randomForm}
+    <div class="play-phase">${archiveLabel}${dailyControl}${phaseButton}</div>${timer}${first}${zoom}${randomForm}
   </div>`;
-  const notice = (generation?['randomWorking','randomBandSearch']:message) ?? (done ? ['levelComplete','success'] : null);
+  const notice = generation?['randomWorking','randomBandSearch']:done?null:message;
   const [kind,detail]=notice??[];
   const guided=kind==='reasoning'?describeBoardHint(game.id,level,s,detail,t):null;
   const detailText=guided?.text??t(detail);
@@ -495,8 +542,8 @@ function render() {
     ? `${art.before}<span class="hint-piece" role="img" aria-label="${art.label}"><span aria-hidden="true">${renderHintPiece(art.name,game.id)}</span></span>${art.after}`
     : detailText;
   const jumpToHint=!wideGame.matches&&guided?.cells?.length?action('peek-hint',t('hint-show-board'),{className:'hint-jump'}):'';
-  const note = notice?`<aside class="notice${kind==='review'?' warning':''}"${guided?' data-active-hint':''}><b>${kind==='reasoning'?hintIcon:''}${t(kind)}</b>${hintMarkup}${jumpToHint}</aside>`:'';
-  const announcement=notice?t(kind)+': '+detailText:'';
+  const note = notice?`<aside class="notice${kind==='review'||guided?.wrong?' warning':''}"${guided?' data-active-hint':''}><b>${kind==='reasoning'?hintIcon:''}${t(kind)}</b>${hintMarkup}${jumpToHint}</aside>`:'';
+  const announcement=done?t('levelComplete'):notice?t(kind)+': '+detailText:'';
   // Mantenha a região viva fora da área re-renderizada para que sua alteração seja anunciável.
   if(liveStatus.textContent!==announcement) liveStatus.textContent=announcement;
   const check=`<svg class="victory-mark" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
@@ -504,25 +551,25 @@ function render() {
     <path class="victory-tick" d="m12.8 18 3.5 3.5 7-7" pathLength="1"/>
     ${celebrate?'<path class="victory-flourish" d="m18 4v-2m10 6 2-2m2 12h2m-6 10 2 2M18 32v2m-10-6-2 2M4 18H2M8 8 6 6"/>':''}
   </svg>`;
+  const completedMode=s.assistanceUsed===true?'share-help':save.completed[save.active]==='unassisted'?'share-solo':save.completed[save.active]==='assisted'?'share-help':'share-legacy';
   const victory=done?`<section class="victory ${celebrate?'victory-fresh':''}" aria-labelledby="victory-heading">
-    <h2 id="victory-heading">${check}${t('levelComplete')}</h2>
+    <h2 id="victory-heading">${check}${t('levelComplete')}</h2><p class="victory-result">${t(completedMode)}</p>
     ${daily?action('menu',t('menu-catalog'),{className:'primary'}):random?action('again',t('randomAgain'),{className:'primary',off:!!generation}):
       `<nav class="phase-nav" aria-label="${t('campaign')}">${action('back-level','<span aria-hidden="true">←</span> '+t('previousLevel'),{off:campaignNeighbor(game.id,Number(value),-1)===undefined})}${action('advance',t('nextLevel')+' <span aria-hidden="true">→</span>',{off:campaignNeighbor(game.id,Number(value),1)===undefined,className:'primary'})}</nav>`}
+    ${action('share-result',shareIcon+t('share-result'),{className:'share-victory',attrs:'aria-haspopup="dialog"'})}
   </section>`:'';
   const controls=`<footer class="play-actions">${action('undo','↶ '+t('undo'),{off:!s.undo.length && s.selected===null})}${done?'':renderHint(s)}${action('restart',restartIcon,{label:t('restart'),className:'restart-control',attrs:`title="${t('restart')}" aria-haspopup="dialog"`})}</footer>`;
   const paper=canPrintFromBoard(save.active)?action('print-phase',printPhaseLabel(language),{className:'print-phase-control'}):'';
-  const sidebar=`<div class="play-sidebar">${controls}${note}${wideGame.matches?'':help}${quickRules(game.id,save.lang,t)}${paper}</div>`;
-  root.innerHTML=mast+`<main class="play-layout layout${notice?' has-notice':''}">${intro}${wideGame.matches?`<div class="play-help-slot">${help}</div>`:''}<div class="field" role="group" aria-label="${game.title}">${renderBoard(id(),level,{...s,unassisted:!save.assisted},t,done)}${victory}</div>${sidebar}${!stored?`<p class="play-save-error" role="status">${t('saveError')}</p>`:''}</main>`;
+  const keyboard=wideGame.matches?`<p class="keyboard-guide">${t(usesCellCycle(game.id)?'keys-help':'keys-general')}</p>`:'';
+  const sidebar=`<div class="play-sidebar">${controls}${victory}${note}${wideGame.matches?'':help}${quickRules(game.id,save.lang,t)}${paper}${keyboard}</div>`;
+  root.innerHTML=mast+`<main class="play-layout layout${notice?' has-notice':''}" style="--adaptive-board:${boardWidth(level)}px">${intro}${wideGame.matches?`<div class="play-help-slot">${help}</div>`:''}<div class="field" ${zoomBoard?'data-board-enlarged':''} role="group" aria-label="${game.title}">${renderBoard(id(),level,{...s,unassisted:!save.assisted},t,done)}</div>${sidebar}${!stored?`<p class="play-save-error" role="status">${t('saveError')}</p>`:''}</main>`;
+  if(oldScroll){const field=root.querySelector('.field[data-board-enlarged]');if(field){field.scrollLeft=oldScroll[0];field.scrollTop=oldScroll[1];}}
   root.insertAdjacentHTML('beforeend',options);
   if(openPanel==='options')showGameOptions();
   for(const cell of guided?.cells??[]) {
-    root.querySelector('.field [data-action="c'+cell+'"]')?.setAttribute('data-board-hint',detail.status==='next'?'next':'review');
+    root.querySelector('.field [data-action="c'+cell+'"]')?.setAttribute('data-board-hint',guided.wrong?'error':detail.status==='next'?'next':'review');
   }
-  if(celebrate){
-    const stamp=root.querySelector('.victory-fresh');
-    const bounds=stamp.getBoundingClientRect();
-    if(bounds.bottom>window.innerHeight||bounds.top<0) stamp.scrollIntoView({block:'nearest'});
-  }
+  if(celebrate&&wideGame.matches)root.querySelector('.victory-fresh')?.setAttribute('data-celebration','');
 }
 root.addEventListener('click',event=>{
   const pressed = event.target.closest('button[data-action]');
@@ -537,6 +584,8 @@ root.addEventListener('click',event=>{
     revealHintMark(root,event.detail===0);
     return;
   }
+  if(menu&&hub==='settings'&&a==='backup-export'){downloadBackup(save,booklets);return;}
+  if(menu&&hub==='settings'&&a==='backup-import'){root.querySelector('#backup-file')?.click();return;}
   if(menu&&hub==='settings'&&a.startsWith('preference-theme-')){
     changeMenuPreference('theme',a.slice('preference-theme-'.length),`[data-action="${a}"]`);
     return;
@@ -560,6 +609,7 @@ root.addEventListener('click',event=>{
   }
   if(menu&&hub==='paper'){
     if(a==='preview-paper'){previewPaper();return;}
+    if(a.startsWith('paper-magazine-')){const edition=a.slice('paper-magazine-'.length);if(paperIds.includes(edition)||mixedMagazineIds.includes(edition)){previewPaper(edition);return;}}
     if(a==='paper-new'){
       createBooklet(booklets);
       updatePaper('#paper-name');
@@ -581,6 +631,18 @@ root.addEventListener('click',event=>{
       const level=root.querySelector('#paper-add-level').value;
       if(addPaperPhase(activeBook(booklets),campaignKey(paperAddGame,Number(level))))updatePaper('[data-action="paper-add"]',level);
       else root.querySelector('#paper-status').textContent=t('paper-duplicate');
+      return;
+    }
+    if(/^paper-(up|down)-\d{2}:\d+$/.test(a)){
+      const [,direction,key]=a.match(/^paper-(up|down)-(.+)$/);
+      const book=activeBook(booklets);
+      const visible=book.keys.filter(key=>paperIds.includes(key.split(':')[0]));
+      const index=visible.indexOf(key),next=index+(direction==='up'?-1:1);
+      if(index>=0&&next>=0&&next<visible.length){
+        const from=book.keys.indexOf(key),to=book.keys.indexOf(visible[next]);
+        [book.keys[from],book.keys[to]]=[book.keys[to],book.keys[from]];
+        updatePaper(`[data-action="${a}"]`);
+      }
       return;
     }
     if(a.startsWith('paper-remove-')){
@@ -627,7 +689,8 @@ root.addEventListener('click',event=>{
     renderScreen(event.detail===0);
     return;
   }
-  if(a==='levels'||a==='options'){
+  if(a==='levels'){openCampaign(gameFor(id()),a);return;}
+  if(a==='options'){
     openPanel=openPanel===a?null:a;
     render();
     if(openPanel!=='options')root.querySelector(`[data-action="${a}"]`)?.focus({preventScroll:true});
@@ -639,6 +702,10 @@ root.addEventListener('click',event=>{
     return;
   }
   if(a==='restart'){askRestart();return;}
+  if(a==='zoom-board'&&!menu){zoomBoard=!zoomBoard;render();root.querySelector('[data-action="zoom-board"]')?.focus({preventScroll:true});return;}
+  if(a==='try-first'&&!menu){const first=campaignLevels(id())[0];if(first){cancelGeneration();save.lastCampaign[id()]=first.number;go(campaignKey(id(),first.number));renderScreen(true);}return;}
+  if(a.startsWith('random-band-')&&!menu){const choice=a.slice('random-band-'.length);if(difficulties.includes(choice)){randomDifficulty=choice;openPanel=null;newRandom(choice,event.detail===0);render();}return;}
+  if(a==='share-result'&&!menu){const s=gameState();if(!won(id(),level,s))return;const round=dailyFromKey(save.active);const [,value,seed]=save.active.split(':');const phase=round?`${round.date} · ${t(round.difficulty??'menu-daily')}`:seed!==undefined?t(value):`${t('level')} ${campaignPosition(id(),Number(value))} · ${t(campaignEntry(id(),Number(value))?.difficulty)}`;const mode=s.assistanceUsed===true?'share-help':save.completed[save.active]==='unassisted'?'share-solo':save.completed[save.active]==='assisted'?'share-help':'share-legacy';openShareResult({game:gameFor(id()),phase,mode:t(mode),link:location.origin+location.pathname,t,opener:pressed});return;}
   const panelBeforeAction=openPanel;
   openPanel=null;
   const s=gameState(), game=id();
@@ -713,6 +780,14 @@ root.addEventListener('keydown',event=>{
     root.querySelector(`[data-action="${control}"]`)?.focus();
     return;
   }
+  if(!menu&&!event.altKey&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.repeat&&!document.querySelector('dialog[open]')&&!event.target.closest('input,select,textarea,[contenteditable]')){
+    const cell=event.target.closest('.field button[data-action]'),key=event.key.toLowerCase(),command={u:'undo',h:'hint',r:'restart'}[key];
+    if(command){const button=root.querySelector(`[data-action="${command}"]:not(:disabled)`);if(button){event.preventDefault();button.click();return;}}
+    const mark=directKey(id(),key);
+    if(mark!==undefined&&cell&&/^c\d+$/.test(cell.dataset.action)&&!cell.disabled){
+      event.preventDefault();message=null;clearPendingMove();const a=cell.dataset.action,moved=applyMove(id(),gameState(),'direct',Number(a.slice(1)),mark);render();const next=root.querySelector(`[data-action="${a}"]`);if(moved)next?.setAttribute('data-piece-arrive','');(next?.disabled?root.querySelector('.victory button:not(:disabled)'):next)?.focus({preventScroll:true});return;
+    }
+  }
   boardKeydown(event,root);
 });
 wideGame.addEventListener('change',()=>{if(!menu)render();});
@@ -739,6 +814,34 @@ root.addEventListener('input',({target})=>{
   if(!writeBooklets(storage,booklets))root.querySelector('#paper-status').textContent=t('paper-unsaved');
 });
 
+async function importPlayerBackup(file){
+  let backup;
+  const status=()=>root.querySelector('#backup-status');
+  const explain=key=>{const el=status();if(el)el.textContent=t(key);};
+  try{
+    if(!file||file.size>5_000_000)throw Error('invalid backup');
+    backup=parseBackup(await file.text());
+  }catch{explain('settings-backup-invalid');return;}
+  if(!menu||hub!=='settings')return;
+  const dialog=document.createElement('dialog');
+  dialog.className='restart-dialog backup-dialog';
+  dialog.innerHTML=`<form method="dialog"><h2>${t('settings-import')}</h2><p>${t('settings-backup-confirm')}</p><footer><button value="cancel">${t('paper-cancel')}</button><button class="primary" value="import">${t('settings-import')}</button></footer></form>`;
+  document.body.append(dialog);
+  dialog.addEventListener('close',()=>{
+    dialog.remove();
+    if(dialog.returnValue!=='import')return;
+    const oldCompleted=save.completed,oldBooks={active:booklets.active,books:booklets.books};
+    const merged=mergeBackup(save,booklets,backup);
+    save.completed=merged.completed;Object.assign(booklets,merged.booklets);
+    if(!writeSave(storage,save)||!writeBooklets(storage,booklets)){
+      save.completed=oldCompleted;Object.assign(booklets,oldBooks);
+      writeSave(storage,save);writeBooklets(storage,booklets);
+      explain('settings-backup-save-error');return;
+    }
+    render();explain('settings-backup-ok');
+  },{once:true});
+  dialog.showModal();
+}
 root.addEventListener('change',e=>{
   if(menu&&hub==='progress'&&e.target.id==='progress-tier'){
     progressTier=e.target.value;render();root.querySelector('#progress-tier')?.focus({preventScroll:true});return;
@@ -759,7 +862,8 @@ root.addEventListener('change',e=>{
     return;
   }
   if(menu&&hub==='settings'&&e.target.id==='menu-language') changeMenuPreference('lang',e.target.value,'#menu-language');
-  if(menu&&hub==='settings'&&e.target.id==='menu-compact') changeMenuPreference('compact',e.target.checked,'#menu-compact');
+  if(menu&&hub==='settings'&&e.target.id==='backup-file'){const file=e.target.files?.[0];e.target.value='';if(file)void importPlayerBackup(file);return;}
+  if(menu&&hub==='settings'&&['menu-compact','menu-sound','menu-vibration','menu-reduceMotion','menu-timer'].includes(e.target.id))changeMenuPreference(e.target.id.slice(5),e.target.checked,'#'+e.target.id);
   if (e.target.id==='language' && languages.includes(e.target.value)) {
     save.lang=e.target.value;
     if(randomOpen)openPanel=null;
@@ -793,13 +897,14 @@ function refreshDailyMenu(){
   }
 }
 document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden) refreshDailyMenu();
+  if(document.hidden){clock.pause();persistTimer();}
+  else{if(!menu&&!won(id(),level,gameState()))clock.resume();refreshDailyMenu();}
 });
 function scheduleDailyRefresh(){
   const now=new Date();
   setTimeout(()=>{refreshDailyMenu();scheduleDailyRefresh();},nextDailyRollover(now)-+now+100);
 }
-routeFromLocation();
+routeFromLocation(performance.getEntriesByType('navigation')[0]?.type!=='reload');
 renderScreen();
 if(menu&&hub==='menu')showOpening(root);
 scheduleDailyRefresh();

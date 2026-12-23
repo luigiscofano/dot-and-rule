@@ -893,3 +893,63 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
 .progress-order-dialog footer { justify-content:space-between; flex-wrap:wrap; }
 .progress-order-dialog footer button,.progress-order-dialog header button { min-height:44px; }
 .progress-order-status { min-height:1em; }
+
+
+/* Polimento dos tabuleiros: as dimensões seguem a grade, não a largura da tela.
+   A região de toque continua sendo a casa inteira, inclusive no grafo de Inflow. */
+.play-layout .field > :is(.board,.graph,.cascade,.backbeat) { container-type:inline-size; }
+.play-layout .field > :is(.board,.cascade) .cell .symbol { width:min(45%,27px); }
+.play-layout .field > :is(.board,.cascade) .cell .symbol.dot { width:min(40%,24px); }
+.play-layout .field .backbeat .cell .symbol.dot { width:min(40%,24px); }
+.play-layout .field :is(.board,.graph) .cell .exclusion-mark { font-size:clamp(9px,calc(46cqi / var(--n)),24px); }
+.play-layout .field .board .numeric { font-size:clamp(9px,calc(48cqi / var(--n)),22px); }
+.play-layout .field .board .numeric-face { white-space:nowrap; max-width:100%; }
+.play-layout .field .sight-board .numeric { font-size:clamp(8px,calc(37cqi / var(--n)),19px); }
+.play-layout .field .sight-clue { cursor:default; }
+.play-layout .field .sight-clue:focus-visible { outline:2px dashed var(--ink); outline-offset:-2px; z-index:3; }
+.sight-clue .sight-ray-cell { display:none; pointer-events:none; position:absolute; inset:0; transform:translate(calc(var(--dx) * 100%),calc(var(--dy) * 100%)); }
+.play-layout .field .sight-clue:is(:hover,:focus) .sight-ray-cell {
+  display:block; background:color-mix(in srgb,var(--red) 13%,transparent);
+  box-shadow:inset 0 -1px var(--red); z-index:1;
+}
+.play-layout .field .ripple-board .numeric-face { display:grid; place-items:center; border:1px solid var(--fine); border-radius:50%; padding:.08em .24em; }
+.play-layout .field .tandem .unpaired-dot .symbol.dot { outline:1.5px solid var(--red); outline-offset:3px; }
+.play-layout .field .tandem .pair { stroke-width:.065; }
+.play-layout .field .mirror-board .axis { stroke-width:.065; }
+.play-layout .field .halfway-board .pair-diamond { width:min(calc(43% / var(--n)),29px); }
+.play-layout .field .halfway-board .pair-diamond.shared { width:min(calc(76% / var(--n)),52px); }
+.play-layout .field .halfway-board .shared-center :is(.symbol.dot,.hollow-dot) { width:min(21%,20px); }
+.play-layout .field .halfway-board .diamond-halo { stroke-width:3px; }
+.play-layout .field .halfway-board .diamond-rim { stroke-width:1.55px; }
+.play-layout .field .halfway-board .route { stroke-width:.06; }
+.play-layout .field .graph .node-slot { position:relative; min-width:0; }
+.play-layout .field .graph .node, .quick-illustration .graph .node {
+  width:56%; min-width:0; max-width:52px; min-height:0; padding:0;
+  font-size:clamp(8px,calc(38cqi / var(--n)),21px); border-width:1.3px;
+}
+.play-layout .field .graph .node::before { content:""; position:absolute; inset:0; }
+.graph .arrow { stroke-width:.062; stroke-linejoin:round; }
+.graph .channel { stroke-width:.068; }
+.play-layout .field :is(.graph,.board.slant,.cover-board) { --board-blue:#346bac; }
+:root[data-theme=dark] .play-layout .field :is(.graph,.board.slant,.cover-board) { --board-blue:#8db9f4; }
+@media(prefers-color-scheme:dark) { :root[data-theme=auto] .play-layout .field :is(.graph,.board.slant,.cover-board) { --board-blue:#8db9f4; } }
+.play-layout .field .graph .arrow { stroke:var(--board-blue); }
+.play-layout .field .slant .played { color:var(--board-blue); }
+.play-layout .field .slant .corner { width:clamp(11px,calc(47cqi / var(--n)),27px); font-size:clamp(8px,calc(29cqi / var(--n)),16px); }
+.play-layout .field .slant .diagonal { height:clamp(1.5px,calc(8cqi / var(--n)),3px); }
+.play-layout .field .cover-board .cover-stroke { background:var(--board-blue); height:clamp(2px,calc(9cqi / var(--n)),4px); }
+.play-layout .field .cover-board .route { stroke:var(--board-blue); }
+.play-layout .field .cover-board .printed-pin.selected { outline:2px solid var(--board-blue); outline-offset:-3px; }
+.play-layout .field .cover-board .seam-mark { width:clamp(10px,calc(43cqi / var(--n)),23px); height:auto; aspect-ratio:1; font-size:clamp(8px,calc(30cqi / var(--n)),14px); }
+.play-layout .field .cover-board .covered-area { stroke:var(--board-blue); fill:var(--board-blue); fill-opacity:.09; }
+.play-layout .field .track-board .track-switch { width:clamp(18px,calc(76cqi / var(--n)),44px); font-size:clamp(11px,calc(43cqi / var(--n)),18px); }
+.play-layout .field .wave-board .rim-mark { font-size:clamp(10px,calc(41cqi / var(--n)),19px); font-weight:700; }
+.play-layout .field .split-board .vote { width:clamp(10px,calc(43cqi / var(--n)),25px); font-size:clamp(8px,calc(30cqi / var(--n)),15px); }
+.play-layout .field .cascade .symbol.square { border-width:clamp(1px,calc(7cqi / var(--n)),2.5px); }
+.play-layout .field .game-ring .ring-peg { font-weight:650; border-color:var(--structure); font-size:clamp(9px,calc(var(--ring-limit) * .45),20px); }
+.play-layout .field .backbeat-row-counts span { padding-inline:3px; border-inline-start:2px solid transparent; }
+.play-layout .field .backbeat-row-counts .row-complete { border-inline-start-color:var(--ink); font-weight:750; }
+
+/* Dica de erro comprovado: contorno forte e padrão diagonal sem cobrir a peça. */
+.field [data-board-hint=error] { outline:3px double var(--red); outline-offset:-3px; box-shadow:inset 0 0 0 1px var(--red); background-image:repeating-linear-gradient(135deg,transparent 0 8px,color-mix(in srgb,var(--red) 12%,transparent) 8px 10px); }
+.tutorial-cases {border-inline-start:3px solid var(--red);padding-inline-start:12px;overflow-wrap:anywhere;}

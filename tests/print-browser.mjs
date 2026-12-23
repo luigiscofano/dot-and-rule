@@ -35,6 +35,21 @@ try{
     await page.goto(origin+'/#paper');
     assert.equal(await page.locator('#paper-add-game option').count(),16);
     assert.equal(await page.locator('#paper-filter option').count(),17);
+    assert.equal(await page.locator('.paper-magazine-card').count(),16);
+    await page.locator('[data-action="paper-magazine-28"]').click();
+    const magazine=page.locator('.paper-preview-dialog');
+    assert.equal(await magazine.locator('article').count(),40);
+    assert.equal(await magazine.locator('.magazine-cover').count(),1);
+    await magazine.locator('[data-magazine-layout]').selectOption('2');
+    assert.equal(await magazine.locator('.magazine-puzzles').count(),20);
+    if(width===1440){
+      await magazine.locator('[data-print-booklet]').click();
+      assert.equal(await page.locator('body > .paper-print .magazine-answers').count(),10);
+      const pdf=await page.pdf({format:'A4'});
+      assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)??[]).length,31);
+      await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+    }
+    await magazine.locator('form button').click();
     await page.locator('[data-action="paper-new"]').click();
     await page.locator('#paper-name').fill('Training <puzzles>');
     await page.locator('#paper-add-level').selectOption('1');

@@ -4,6 +4,7 @@ import {perceptionScore,signals} from './difficulty-signals.mjs';
 import {difficultyPressure,puzzleProof} from './expert-profile.mjs';
 import {generateInflowSeeded,inflowSeedPrefix} from './inflow-seeded.mjs';
 import {expertCuts} from './expert-cuts.mjs';
+import {extremeCalibration,extremeSeedPrefix} from './extreme-random.mjs';
 import {reserveSeeds} from './random-reserve.mjs';
 
 // Cortes editoriais v1: ponto médio entre as medianas das duas amostras
@@ -43,7 +44,7 @@ export function randomScore(id,level){
 export function scoreFits(id,difficulty,score){
   if(!Number.isFinite(score)||score<0)return false;
   const [easyMax,mediumMax]=randomCuts[id];
-  const tier=difficultyIndex(difficulty==='expert'?'hard':difficulty);
+  const tier=difficultyIndex(['expert','extreme'].includes(difficulty)?'hard':difficulty);
   if(tier===0)return score<=easyMax;
   if(tier===1)return score>easyMax&&score<=mediumMax;
   return score>mediumMax;
@@ -54,6 +55,7 @@ export function scoreFits(id,difficulty,score){
 export function profileFits(id,difficulty,{score,pressure,campaignPressure}){
   if(!scoreFits(id,difficulty,score))return false;
   if(difficulty==='expert')return Number.isFinite(campaignPressure);
+  if(difficulty==='extreme')return Number.isFinite(campaignPressure)&&campaignPressure>extremeCalibration[id]?.cut;
   if(difficulty==='hard')return campaignPressure===undefined&&Number.isFinite(pressure)&&pressure<=expertCuts[id];
   return true;
 }
@@ -63,32 +65,32 @@ export function profileFits(id,difficulty,{score,pressure,campaignPressure}){
 export function evaluateCandidate(game,difficulty,n,isSolved){
   let level;
   try {
-    ({level}=difficulty==='expert'?game.generateExpert(n):
+    ({level}=difficulty==='extreme'?game.generateExtreme(n):difficulty==='expert'?game.generateExpert(n):
       game.id==='06'?generateInflowSeeded(n,difficulty):game.generate(n,difficulty));
   }catch {return null;}
-  if(isSolved(level))return null;
+  if(isSolved(level)||difficulty==='extreme'&&game.isPublishedLevel?.(level))return null;
   const score=randomScore(game.id,level);
   if(!scoreFits(game.id,difficulty,score))return null;
   const proof=puzzleProof(game.id,level);
   if(!proof.unique)return null;
   const pressure=difficultyPressure(game.id,level,proof);
   let campaignPressure;
-  if(difficulty==='expert'){
+  if(['expert','extreme'].includes(difficulty)){
     const baseline=expertBenchmark(game.id,game.finalLevel);
     campaignPressure=expertPressure(game.id,level,proof,pressure);
     if(boardArea(game.id,level)<baseline.area||campaignPressure<baseline.pressure)return null;
   }
   if(!profileFits(game.id,difficulty,{score,pressure,campaignPressure}))return null;
-  const prefix=difficulty==='expert'?expertSeedPrefix:game.id==='06'?inflowSeedPrefix:'';
+  const prefix=difficulty==='extreme'?extremeSeedPrefix:difficulty==='expert'?expertSeedPrefix:game.id==='06'?inflowSeedPrefix:'';
   return {seed:prefix?prefix+n:n,level,score,pressure,...(campaignPressure===undefined?{}:{campaignPressure})};
 }
 
 export function pickCalibrated(game,difficulty,start,isSolved){
   if(!Number.isInteger(start)||start<0||start>0xffffffff)throw new RangeError('Semente inicial inválida');
-  difficultyIndex(difficulty==='expert'?'hard':difficulty);
+  difficultyIndex(['expert','extreme'].includes(difficulty)?'hard':difficulty);
   if(!Object.hasOwn(randomCuts,game.id))throw new RangeError('Jogo sem faixa calibrada');
-  const reserve=reserveSeeds[game.id]?.[difficulty]??[];
-  const limit=randomAttempts-reserve.length;
+  const reserve=difficulty==='extreme'?extremeCalibration[game.id]?.reserve??[]:reserveSeeds[game.id]?.[difficulty]??[];
+  const limit=difficulty==='extreme'?Math.min(6,randomAttempts-reserve.length):randomAttempts-reserve.length;
   for(let attempt=0;attempt<limit+reserve.length;attempt++){
     const fromReserve=attempt>=limit;
     const n=fromReserve

@@ -1,4 +1,5 @@
 import {renderBoard} from './boards.mjs';
+import {tutorialCases} from './tutorial-detail.mjs';
 
 // As figuras usam um estado separado para nunca interferir na partida.
 export function openTutorial({id,title,level,frames,captions,content,t,opener}) {
@@ -12,6 +13,15 @@ export function openTutorial({id,title,level,frames,captions,content,t,opener}) 
   const goal=section('tutorial-goal',content.goal);
   const actions=section('tutorial-actions',content.gesture);
   const example=section('tutorial-example',content.detail);
+  const language=['Close','Fechar','Cerrar','Fermer'].indexOf(t('close'));
+  const index=Math.max(0,language);
+  const cases=tutorialCases[id]?.[index];
+  const rules=cases?document.createElement('section'):null;
+  if(rules){
+    rules.className='tutorial-section tutorial-cases';
+    const h=document.createElement('h3');h.textContent=['Allowed and forbidden','Permitido e proibido','Permitido y prohibido','Permis et interdit'][index];
+    rules.append(h,paragraph(cases));
+  }
   const firstMove=frames.findIndex(frame=>frame.focus.length);
   // Os desenhos são quadros do exemplo didático, nunca da fase em jogo.
   const comparison=document.createElement('div');
@@ -21,7 +31,9 @@ export function openTutorial({id,title,level,frames,captions,content,t,opener}) 
     figure(firstMove,t('tutorial-after')+' '+captions[firstMove]),
   );
   example.append(comparison,paragraph(content.strategy));
-  dialog.append(header,goal,actions,example);
+  dialog.append(header,goal,actions);
+  if(rules)dialog.append(rules);
+  dialog.append(example);
   document.body.append(dialog);
 
   function paragraph(text){

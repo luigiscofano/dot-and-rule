@@ -1,4 +1,7 @@
 import {backbeatHint,backbeatWon,generateBackbeat} from '../logic/backbeat.mjs';
+import {extremeCalibration,extremeSeedPrefix} from '../logic/extreme-random.mjs';
+import {dailyFingerprint} from '../logic/level-fingerprint.mjs';
+import {dailyStock} from './daily-stock.mjs';
 import {expertOptions,expertSeedPrefix} from '../logic/expert-levels.mjs';
 import {generateInflowSeeded,inflowSeedPrefix} from '../logic/inflow-seeded.mjs';
 import {inflowJunctionReason,misprintReason,underpassReason} from '../logic/junction-hints.mjs';
@@ -9,9 +12,9 @@ import {dialPair, generateRings, ringIds, ringsWon} from '../logic/rings.mjs';
 import {chooseCoverPair, coverIds, coversWon, generateCovers, underpassClue} from '../logic/covers.mjs';
 import {generateRotation, rotate, rotationIds, rotationWon, unionInk} from '../logic/rotation-prints.mjs';
 import { campaign } from './campaign.mjs';
-import {campaignEntry} from './campaign-order.mjs';
+import {campaignEntry,campaignLevels} from './campaign-order.mjs';
 import {migrateInflowDraft} from './campaign-inflow-repairs.mjs';
-import {archivedDailyLevel,dailyDifficulties,dailyFromKey} from './daily-menu.mjs';
+import {archivedDailyLevel,dailyArchiveStart,dailyDifficulties,dailyFromKey,dailyV3Start,legacyDailyPuzzle} from './daily-menu.mjs';
 import { checkInflow, flowChannels } from '../logic/inflow.mjs';
 import { tandemDomains, tandemHint, tandemVictory } from '../logic/tandem.mjs';
 import { splitVoteHint, splitVoteVictory } from '../logic/split-vote.mjs';
@@ -26,6 +29,19 @@ import { generateTrail, solveTrail, trailIds, trailNext } from '../logic/trails.
 import {routeHint} from '../logic/route-hints.mjs';
 import {pickCalibrated} from '../logic/random-bands.mjs';
 import { orthogonal } from '../logic/search.mjs';
+
+const publishedFingerprints=new Map();
+function isPublishedLevel(id,level){
+  if(!publishedFingerprints.has(id)){
+    const published=[...campaignLevels(id).map(entry=>entry.data),...Object.values(dailyStock[id]??{}).map(entry=>entry[1])];
+    // Os dois dias da edição v2 também pertencem ao calendário público.
+    for(let date=Date.parse(dailyArchiveStart);date<Date.parse(dailyV3Start);date+=86400000){
+      published.push(getLevel(legacyDailyPuzzle(new Date(date),id).key));
+    }
+    publishedFingerprints.set(id,new Set(published.map(data=>dailyFingerprint(id,data))));
+  }
+  return publishedFingerprints.get(id).has(dailyFingerprint(id,level));
+}
 
 const gameDefinitions = [
   { id: '01', title: 'Mirror Line', group: 'position', generate: generateMirror },
@@ -56,12 +72,18 @@ const gameDefinitions = [
   generate:(seed,difficulty,...args)=>game.generate(seed,difficulty==='expert'?'hard':difficulty,...args),
   generateExpert:seed=>game.id==='06'?generateInflowSeeded(seed,'expert',expertOptions[game.id]):
     game.generate(seed,'hard',expertOptions[game.id]),
+  generateExtreme:seed=>{
+    const options=extremeCalibration[game.id]?.options;
+    if(!options)throw new RangeError('Jogo sem faixa extrema calibrada');
+    return game.id==='06'?generateInflowSeeded(seed,'expert',options):game.generate(seed,'hard',options);
+  },
+  isPublishedLevel:level=>isPublishedLevel(game.id,level),
 }));
 // Preserva IDs e partidas antigas sem expor jogos arquivados no catálogo.
 const archivedIds = new Set(['02','04','10','11','12','17','23']);
 export const games = gameDefinitions.filter(game => !archivedIds.has(game.id));
 export const legacyDifficulties = Object.freeze(['easy', 'medium', 'hard']);
-export const difficulties = dailyDifficulties;
+export const difficulties = Object.freeze([...dailyDifficulties,'extreme']);
 export const languages = ['en', 'pt-BR', 'es', 'fr'];
 const key = 'dot-and-rule.save.v1';
 export const gameFor = id => games.find(game => game.id === id);
@@ -77,10 +99,23 @@ export function campaignRevision(k) {
 
 const defaults = () => ({
   version: 1,
-  lang: 'en', theme: 'auto', compact: false, assisted: false, active: '28:1',
+  lang: 'en', theme: 'auto', compact: false, assisted: false, sound: false, vibration: false, reduceMotion: false, timer: false, active: '28:1',
   sessions: {}, completed: {}, lastCampaign: Object.fromEntries(games.map(g=>[g.id,1])),
   lastGroup: {position:'28',lines:'06',patterns:'29'},
 });
+export const validSavedKey = k => {
+  const parts=k.split(':'), [id,value,seed]=parts;
+  if (!gameDefinitions.some(game => game.id === id)) return false;
+  if(parts.length===2)return /^[1-9]\d*$/.test(value)&&Boolean(campaignEntry(id,Number(value)));
+  if(value==='daily'||value==='daily-v2'||value==='daily-v3')return Boolean(dailyFromKey(k));
+  if(parts.length!==3||!difficulties.includes(value))return false;
+  if(value==='extreme'&&(!extremeCalibration[id]||!seed.startsWith(extremeSeedPrefix)))return false;
+  const prefix=value==='extreme'?extremeSeedPrefix:value==='expert'&&seed.startsWith(expertSeedPrefix)?expertSeedPrefix:
+    id==='06'&&seed.startsWith(inflowSeedPrefix)?inflowSeedPrefix:'';
+  const code=seed.slice(prefix.length);
+  return /^\d{1,10}$/.test(code)&&Number(code)<=0xffffffff;
+};
+
 export function readSave(storage) {
   try {
     const raw = JSON.parse(storage.getItem(key));
@@ -88,19 +123,10 @@ export function readSave(storage) {
     const save = defaults();
     if (languages.includes(raw.lang)) save.lang = raw.lang;
     save.assisted = raw.assisted === true;
+    for(const pref of ['sound','vibration','reduceMotion','timer']) save[pref]=raw[pref]===true;
     if (typeof raw.compact === 'boolean') save.compact = raw.compact;
     if (['light', 'dark', 'auto'].includes(raw.theme)) save.theme = raw.theme;
-    const validKey = k => {
-      const parts=k.split(':'), [id,value,seed]=parts;
-      if (!gameDefinitions.some(game => game.id === id)) return false;
-      if(parts.length===2)return /^[1-9]\d*$/.test(value)&&Boolean(campaignEntry(id,Number(value)));
-      if(value==='daily'||value==='daily-v2'||value==='daily-v3')return Boolean(dailyFromKey(k));
-      if(parts.length!==3||!difficulties.includes(value))return false;
-      const prefix=value==='expert'&&seed.startsWith(expertSeedPrefix)?expertSeedPrefix:
-        id==='06'&&seed.startsWith(inflowSeedPrefix)?inflowSeedPrefix:'';
-      const code=seed.slice(prefix.length);
-      return /^\d{1,10}$/.test(code)&&Number(code)<=0xffffffff;
-    };
+    const validKey=validSavedKey;
     for (const [k, s] of Object.entries(raw.sessions ?? {})) {
       if (!validKey(k) || !s?.board || !Array.isArray(s.board.links) ||
           !Array.isArray(s.board.dots) || !Array.isArray(s.board.notes) ||
@@ -112,11 +138,9 @@ export function readSave(storage) {
       const completion=raw.completed?.[k];
       if (completion===true||completion==='assisted'||completion==='unassisted') save.completed[k]=completion;
     }
-    // O crédito histórico sobrevive à revisão da grade e à limpeza do
-    // rascunho incompatível, inclusive depois de salvar novamente.
+    // As conclusões são independentes do rascunho e podem ser importadas sem jogadas.
     for(const [k,completion] of Object.entries(raw.completed??{})){
-      const [id,n,seed]=k.split(':');
-      if(seed===undefined&&validKey(k)&&campaignEntry(id,Number(n))?.rebalance&&
+      if(validKey(k)&&
         (completion===true||completion==='assisted'||completion==='unassisted'))save.completed[k]=completion;
     }
     if (typeof raw.active === 'string' && validKey(raw.active) && gameFor(raw.active.split(':')[0])) {
@@ -166,6 +190,8 @@ export function getLevel(k) {
     if(!entry)throw new Error('Invalid campaign level');
     return entry.data;
   }
+  if(value==='extreme'&&seed.startsWith(extremeSeedPrefix))
+    return gameFor(id).generateExtreme(Number(seed.slice(extremeSeedPrefix.length))).level;
   if(value==='expert'&&seed.startsWith(expertSeedPrefix))
     return gameFor(id).generateExpert(Number(seed.slice(expertSeedPrefix.length))).level;
   if(id==='06'&&seed.startsWith(inflowSeedPrefix))

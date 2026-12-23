@@ -108,7 +108,7 @@ O teste de navegador em Chromium confere a ordem e a pausa entre o & e o ponto e
 
 `node --test tests/cell-cycles.test.mjs` testa as sete grades com mais de um preenchimento, a volta ao vazio, pistas fixas, atalhos, histórico e tentativas rejeitadas no modo assistido, além de verificar a rotação de Quarter Turn e os canais de Inflow. A suíte também cobre os doze jogos com posição opcional, o × fora do solucionador, as pistas fixas e o limite de emissores. No navegador, Sight Line verifica o × após recarregar, desfazer e refazer, tanto por toque quanto por teclado. Os testes de navegador verificam cliques/toques sucessivos, teclado, foco e o caminho assistido que exige rejeitar duas opções antes de aceitar a terceira.
 
-- `node tests/expert-browser.mjs` valida as quatro opções e seus nomes em EN/PT-BR/ES/FR, a geração e reabertura de Inflow Muito difícil pelo navegador e a exibição de um tabuleiro V3 de cada jogo em celular e computador.
+- `node tests/expert-browser.mjs` valida as cinco opções e os nomes de Muito difícil em EN/PT-BR/ES/FR, a geração e reabertura de Inflow Muito difícil pelo navegador (o teste random-bands verifica adicionalmente a faixa extrema dos 16 jogos e a reserva de sementes independente) e a exibição de um tabuleiro V3 de cada jogo em celular e computador.
 
 `completion.test.mjs` verifica a migração e a prioridade de uma conclusão
 sem ajuda. `completion-browser.mjs` joga duas fases de Mirror Line
@@ -143,3 +143,5 @@ A suíte de navegador cobre as três páginas do hub, a persistência de idioma/
 - `node --test tests/halfway-calibration.test.mjs`: verifica a redução de carga por faixa de Halfway, solução única por dedução, ausência de simetrias repetidas, impressão e migração de créditos de conclusão.
 
 - `node --test tests/tandem-calibration.test.mjs`: verifica solução única, ordem crescente, aumento da carga em cada fase média a extrema, camadas de dedução, migração do progresso e impressão. O teste editorial de navegador verifica a fase final em 320 e 1440 px, com toque/clique reversível.
+
+`node --test tests/attempt-clock.test.mjs` verifica o relógio monotônico e a separação de sessão/conclusão. `node tests/attempt-browser.mjs` verifica saída e reentrada, conclusão e cronômetro opcional no navegador.

@@ -121,3 +121,34 @@ Em Seams, Dial, Perforate e Halfway, tocar novamente na primeira ponta cancela a
 A recalibração de Halfway está em `campaign-halfway-calibration.mjs`: conserva chaves e os dez níveis introdutórios, reduz a carga dos demais e usa revisão de tabuleiro para descartar rascunhos incompatíveis sem apagar créditos de conclusão. O acervo original e o diário histórico não são reescritos.
 
 A recalibração de Tandem em `campaign-tandem-calibration.mjs` segue a mesma revisão de campanha; as dez primeiras fases não mudam, as 90 seguintes ficam mais complexas e o mapa extremo usa 16 × 16 casas.
+
+
+### Polimento da partida
+
+`play-polish.mjs` concentra tradução da partida, escala adaptativa, reconhecimento de primeira sessão de campanha, atalhos diretos e compartilhamento explícito. O motor `playMove` continua validando todas as entradas. O cartão compartilhado contém apenas título, fase, modo e link do site. Nenhum dado privado do armazenamento é exportado pelo cartão.
+
+## Revistas prontas em No Papel
+
+**Revistas prontas:** cada jogo ativo tem uma edição com 40 fases oficiais (10 fáceis, 10 médias, 10 difíceis e 10 muito difíceis), capa editorial e páginas numeradas. Selecione 1, 2 ou 4 jogos por folha A4; os 40 gabaritos compactos ficam separados no final, quatro por folha. Para grades grandes, prefira 1–2 jogos por folha. Cadernos personalizados continuam separados e permitem reorganizar, adicionar e excluir fases salvas.
+
+A função `magazineKeys` deriva as chaves oficiais de `campaignLevels` sem editar cadernos nem partidas; `printableMagazine` compõe uma capa, folhas numeradas e uma seção de gabaritos compactos. Os testes `print-phase.test.mjs` e `print-browser.mjs` cobrem o fluxo.
+
+### Legibilidade dos tabuleiros
+
+Os símbolos e as pistas das grades se adaptam ao tamanho da casa, mantendo a área de interação original. Em Inflow, a seta usa somente o espaço livre entre os nós; duas setas em sentidos opostos ficam lado a lado. Sight Line destaca somente o raio geométrico da pista em foco, sem descobrir a solução; Odd Tracks destaca o trajeto público do interruptor em foco. Em Tandem, o contorno distingue pontos ainda sem par, e a marcação lateral de Backbeat realça linhas completas. As alterações são de apresentação, não de regras.
+
+### Regras completas e dica de revisão
+
+O botão Como jogar distingue explicitamente jogadas permitidas e proibidas, incluindo casos-limite, nos quatro idiomas. O cartão de regras rápidas complementa os exemplos ilustrados com os totais e restrições essenciais. Quando a posição é comprovadamente impossível, a dica destaca em conjunto as marcas incompatíveis e as pontas ou regiões implicadas; explica a impossibilidade e indica como revisar, sem penalizar uma posição não verificada. A dica não modifica o estado nem o histórico.
+
+### Progresso, preferências e cópias locais
+
+`settings-data.mjs` calcula o histórico diário usando as chaves do calendário, valida cópias versionadas e mescla conclusões e cadernos sem substituir registros melhores nem partidas em andamento. A interface permite exportar/importar JSON mediante confirmação, escolher o tema automático ou fixo e ativar sons/vibração (quando suportados) e movimento reduzido. Os três últimos ajustes começam desligados. Testes: `node --test tests/settings-progress.test.mjs`.
+
+O seletor de campanha é compartilhado pelo catálogo e pela partida. O resumo mostra o contador real e a primeira fase não concluída; a navegação entre páginas não sobrepõe cópias da tela anterior.
+
+As edições temáticas também incluem Primeiros passos (32), Desafio da semana (28) e Para especialistas (32). O mesmo desenho de chama é reutilizado no calendário, catálogo e progresso.
+
+### Tentativas e cronômetro
+
+Ao abrir uma fase pelo catálogo, pelo seletor ou pelo histórico, limpa-se exclusivamente a sessão de tentativa. As conclusões históricas são independentes; o relógio monotônico opcional começa em zero, pausa em uma aba oculta e congela na vitória. O mesmo tabuleiro diário/aleatório mantém a semente. Recarregar uma aba ainda aberta não equivale a sair da fase.

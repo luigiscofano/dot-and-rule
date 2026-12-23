@@ -4,7 +4,7 @@ import {range} from '../logic/generate.mjs';
 import {inkTotals, rotate, tileCounts, unionInk} from '../logic/rotation-prints.mjs';
 import {trailIds,trailNext} from '../logic/trails.mjs';
 import {midpoint} from "../logic/paired-routes.mjs";
-import { patternIds, trackDots } from '../logic/pattern-grids.mjs';
+import { patternIds, trackDots, trackCells } from '../logic/pattern-grids.mjs';
 import { arrowGlyphs, cornerTerms, distance, isRippleBlocked, sightRay } from '../logic/deductions.mjs';
 import { layoutSize, placementIds } from '../logic/placement.mjs';
 import { tandemBlocked, tandemPairs } from './session.mjs';
@@ -32,6 +32,7 @@ const segment = (a, b, w, cls) => {
 
 function tandem(l, s, t, done) {
   const blocked = new Set(s.unassisted ? [] : tandemBlocked(l, s.board.dots));
+  const pairs=tandemPairs(l,s.board.dots), paired=new Set(pairs.flat());
   const cells = l.z.map((region, i) => {
     const printed = l.g.includes(i), marked = s.board.dots.includes(i);
     const struck = s.board.notes.includes(i), excluded = blocked.has(i);
@@ -40,9 +41,9 @@ function tandem(l, s, t, done) {
       (i + l.w < l.z.length && region !== l.z[i+l.w] ? '<i class="border-south"></i>' : '');
     return cell(i, l.w, t, dividers + (printed || marked ? symbol(0) : struck ? crossed : excluded ? '<span aria-hidden="true">×</span>' : ''),
       [`${t('region')} ${region + 1}`, t(printed || marked ? 'dot' : struck ? 'cross' : excluded ? 'blocked' : 'empty'), ...(printed ? [t('fixed')] : [])],
-      state, done || printed);
+      state+(marked&&!printed&&!paired.has(i)?' unpaired-dot':''), done || printed);
   }).join('');
-  return `<div class="board tandem" style="--n:${l.w}">${cells}${lineLayer(l.w, l.w, tandemPairs(l, s.board.dots).map(([a,b]) => segment(a,b,l.w,'pair')).join(''))}</div>`;
+  return `<div class="board tandem" style="--n:${l.w}">${cells}${lineLayer(l.w, l.w, pairs.map(([a,b]) => segment(a,b,l.w,'pair')).join(''))}</div>`;
 }
 
 function split(l, s, t, done) {
@@ -54,7 +55,7 @@ function split(l, s, t, done) {
       (fixed ? 'fixed' : shape === undefined ? 'vacant' : 'played') + (selected ? ' selected' : ''),done||fixed);
   }).join('');
   const clues = Object.entries(l.q).map(([i,n]) => `<span role="img" class="vote" aria-label="${t(['','threeDots','twoEach','threeTriangles'][n])}: ${coord(+i,l.w,t)}" style="left:${100*(i%l.w+1)/l.w}%;top:${100*(Math.floor(i/l.w)+1)/l.w}%">${['','●','=','△'][n]}</span>`).join('');
-  return `<div class="board" style="--n:${l.w}">${cells}${clues}</div>`;
+  return `<div class="board split-board" style="--n:${l.w}">${cells}${clues}</div>`;
 }
 
 function flow(l, s, t, done) {
@@ -63,7 +64,12 @@ function flow(l, s, t, done) {
     if (to === -1) return [];
     const [x,y] = point(i,l.w), [a,b] = point(to,l.w);
     const dx = a-x, dy = b-y;
-    return [`<path class="arrow" d="M ${x+dx*.22} ${y+dy*.22} L ${x+dx*.73} ${y+dy*.73} M ${x+dx*.57+dy*.115} ${y+dy*.57-dx*.115} L ${x+dx*.73} ${y+dy*.73} L ${x+dx*.57-dy*.115} ${y+dy*.57+dx*.115}"/>`];
+    // Os nós ocupam até 56% da célula; a seta inteira fica no intervalo entre eles.
+    // Duas setas contrárias (possíveis no modo livre) ganham faixas separadas.
+    const offset=links[to]===i ? .085 : 0, ox=dy*offset, oy=-dx*offset;
+    const start=[x+dx*.34+ox,y+dy*.34+oy], end=[x+dx*.66+ox,y+dy*.66+oy];
+    const head=[x+dx*.53+ox,y+dy*.53+oy], wing=offset ? .055 : .085;
+    return [`<path class="arrow" data-arrow-from="${i}" data-arrow-to="${to}" d="M ${start[0]} ${start[1]} L ${end[0]} ${end[1]} M ${head[0]+dy*wing} ${head[1]-dx*wing} L ${end[0]} ${end[1]} L ${head[0]-dy*wing} ${head[1]+dx*wing}"/>`];
   }).join('');
   const channels = l.channels.map(([a,b]) => segment(a,b,l.w,'channel')).join('');
   const nodes = links.map((to,i) => {
@@ -88,7 +94,7 @@ function printGrid(id,l,s,t,done) {
   const axis = l.axis ? lineLayer(l.w,l.w,`<line class="axis" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`) : '';
   // Lista as posições impressas para que as duas grades sejam comparáveis sem depender de visão.
   const reference = l.v ? `<div class="print-comparison">${l.v.map((source,k)=>`<div class="board print" aria-label="${t('print')} ${k+1}: ${source.map(i=>coord(i,l.w,t)).join('; ')}" role="img" style="--n:${l.w}">${row(source,false)}</div>`).join('<span aria-hidden="true">+</span>')}</div>` : '';
-  return reference + `<div class="board" role="group" ${l.axis?`aria-label="${t('axis-'+l.axis)}"`:''} style="--n:${l.w}">${row([],true)}${axis}</div>`;
+  return reference + `<div class="board mirror-board" role="group" ${l.axis?`aria-label="${t('axis-'+l.axis)}"`:''} style="--n:${l.w}">${row([],true)}${axis}</div>`;
 }
 
 function clueGrid(id,l,s,t,done) {
@@ -101,13 +107,15 @@ function clueGrid(id,l,s,t,done) {
       const value=id==='03'?clue:clue[1], match=actual===value;
       const arrow=id==='03'?'':arrowGlyphs[clue[0]];
       const direction=id==='27' ? t('ray-'+clue[0])+' ' : '';
-      return '<span class="cell fixed numeric'+(match?' met':'')+'" role="img" aria-label="'+coord(i,l.w,t)+', '+direction+value+(match?', '+t('matched'):'')+'">'+
-        '<span aria-hidden="true">'+arrow+value+(match?' ·':'')+'</span></span>';
+      // A faixa é apenas a geometria da pista; nunca mostra uma dedução nem altera jogadas.
+      const ray=id==='27'?sightRay(l.w,i,clue[0],l.c).map(j=>`<i class="sight-ray-cell" style="--dx:${j%l.w-i%l.w};--dy:${Math.floor(j/l.w)-Math.floor(i/l.w)}"></i>`).join(''):'';
+      return '<span class="cell fixed numeric'+(id==='27'?' sight-clue':'')+(match?' met':'')+'" role="img"'+(id==='27'?' tabindex="0"':'')+' aria-label="'+coord(i,l.w,t)+', '+direction+value+(match?', '+t('matched'):'')+'">'+
+        '<span class="numeric-face" aria-hidden="true">'+arrow+value+'</span>'+ray+'</span>';
     }
     const state=dotState(s,i), excluded=!s.unassisted&&id==='03'&&isRippleBlocked(l,i);
     return cell(i,l.w,t,excluded?'×':dotBody(state),[t(excluded?'blocked':state)],excluded?'crossed':dotClass(state),done||excluded);
   }).join('');
-  return `<div class="board clue-board" style="--n:${l.w}">${cells}</div><div class="dot-total">${t('dotCount')}: ${dots.length} / ${l.count}</div>`;
+  return `<div class="board clue-board ${id==='27'?'sight-board':'ripple-board'}" style="--n:${l.w}">${cells}</div><div class="dot-total">${t('dotCount')}: ${dots.length} / ${l.count}</div>`;
 }
 
 function drawChoice(i,w,t,s,done,fixed,value,visual,names,display=i) {
@@ -190,14 +198,16 @@ function patternGrid(id,l,s,t,done){
   const measure=(n,w)=>(n+.5)*100/w;
   if(tracks){
     const filled=trackDots(l,s.board.dots);
-    const cells=filled.map((v,i)=>`<span class="cell track-circle" role="img" aria-label="${coord(i,w,t)}, ${t(v?'solid-circle':'hollow-circle')}">${v?symbol(0):'<i class="hollow-dot" aria-hidden="true"></i>'}</span>`).join('');
+    const cells=filled.map((v,i)=>`<span class="cell track-circle ${l.g.map((d,j)=>trackCells(w,d).includes(i)?'track-cell-'+j:'').join(' ')}" role="img" aria-label="${coord(i,w,t)}, ${t(v?'solid-circle':'hollow-circle')}">${v?symbol(0):'<i class="hollow-dot" aria-hidden="true"></i>'}</span>`).join('');
     const switches=l.g.map((d,i)=>{
       const [direction, place, axis, n]=d<w
         ? ['↓','above','col',d] : d<2*w ? ['→','left','row',d-w] : ['↗','below','col',d-2*w];
-      const action=button('c'+i,`${direction} ${t(axis)} ${n+1}`,direction,{className:'track-switch',pressed:s.board.dots.includes(i),off:done});
+      const action=button('c'+i,`${direction} ${t(axis)} ${n+1}`,direction,{className:'track-switch track-index-'+i,pressed:s.board.dots.includes(i),off:done});
       return `<span class="rim-mark ${place}" style="--at:${measure(n,w)}%">${action}</span>`;
     }).join('');
-    return `<div class="board pattern-rim track-board" style="--n:${w}">${cells}${switches}</div><p class="dot-total" aria-live="polite">${t('solid-circle')}: ${filled.filter(Boolean).length} / ${w*w}</p>`;
+    // O realce é transitório e usa somente as células públicas de cada faixa.
+    const highlightRules=l.g.map((_,i)=>`.track-board:has(.track-index-${i}:is(:hover,:focus)) .track-cell-${i}{background:var(--rose);box-shadow:inset 0 -2px var(--red)}`).join('');
+    return `<div class="board pattern-rim track-board" style="--n:${w}"><style>${highlightRules}</style>${cells}${switches}</div><p class="dot-total" aria-live="polite">${t('solid-circle')}: ${filled.filter(Boolean).length} / ${w*w}</p>`;
   }
   const text = value => core ? String(value) : value===0 ? '┃' : '━';
   const label = v => core ? String(v) : t(v===0?'vertical':'horizontal');
@@ -345,7 +355,7 @@ function coverBoard(id,l,s,t,done){
       const r=rect(w,a,b);
       return `<rect class="covered-area" x="${r.x+.06}" y="${r.y+.06}" width="${r.w-.12}" height="${r.h-.12}"/>`;
     }).join('')):'';
-  return `<div class="board cover-board" style="--n:${w};--h:${h}">${cells}${overlay}</div>`;
+  return `<div class="board cover-board cover-${id}" style="--n:${w};--h:${h}">${cells}${overlay}</div>`;
 }
 
 function circularBoard(id,l,s,t,done){
@@ -392,7 +402,7 @@ function backbeatBoard({w,h,givens,quotas},s,t,done){
   // Conta só batidas, incluindo pistas fixas; × e casas indecisas não pontuam.
   const rowCounts=range(h).map(r=>{
     const count=range(w).filter(c=>value(r*w+c)===0).length;
-    return `<span role="img" aria-label="${t('row')} ${r+1}: ${count}/3">${count}/3</span>`;
+    return `<span role="img" class="${count===3?'row-complete':''}" aria-label="${t('row')} ${r+1}: ${count}/3">${count}/3</span>`;
   }).join('');
   return `<div class="backbeat" style="--n:${w};--h:${h}"><div class="backbeat-totals">${totals}</div><div class="board">${cells}</div><div class="backbeat-row-counts">${rowCounts}</div></div>`;
 }

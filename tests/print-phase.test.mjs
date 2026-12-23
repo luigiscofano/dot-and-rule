@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { campaign } from '../src/app/campaign.mjs';
 import { campaignLevels } from '../src/app/campaign-order.mjs';
 import { games, getLevel, newSession, won } from '../src/app/session.mjs';
-import { canPrintPhase, printablePhase, printPhase, printPhaseLabel, solutionForPrint } from '../src/app/print-phase.mjs';
+import { canPrintPhase, printablePhase, printPhase, printPhaseLabel, solutionForPrint, magazineKeys, printableMagazine } from '../src/app/print-phase.mjs';
 
 test('o catálogo No Papel inclui as campanhas ativas e exclui diário, aleatório e legado',()=>{
   for(const {id} of campaign){
@@ -97,4 +97,31 @@ test('a ação imprime no próprio navegador e limpa a folha temporária',()=>{
       else globalThis[key]=value;
     }
   }
+});
+
+test('revistas prontas contêm 40 chaves estáveis por jogo e quatro dificuldades',()=>{
+  for(const {id} of games){
+    const levels=campaignLevels(id);
+    const keys=magazineKeys(id,levels);
+    assert.equal(keys.length,40);
+    assert.equal(new Set(keys).size,40);
+    const tiers=keys.map(key=>levels.find(e=>e.number===Number(key.split(':')[1])).difficulty);
+    assert.deepEqual(tiers,['easy','medium','hard','expert'].flatMap(tier=>Array(10).fill(tier)));
+  }
+});
+test('revista: capa localizada, 40 desafios e respostas menores em dez folhas próprias',()=>{
+  const keys=magazineKeys('28',campaignLevels('28'));
+  const entries=keys.map(key=>({key,level:getLevel(key)}));
+  for(const language of [0,1,2,3]){
+    const preview=printableMagazine(entries,language,true,2);
+    assert.equal((preview.match(/<article /g)??[]).length,40);
+    assert.doesNotMatch(preview,/magazine-answers/);
+    const booklet=printableMagazine(entries,language,false,2);
+    assert.equal((booklet.match(/<article /g)??[]).length,80);
+    assert.equal((booklet.match(/magazine-page magazine-puzzles/g)??[]).length,20);
+    assert.equal((booklet.match(/magazine-page magazine-answers/g)??[]).length,10);
+    assert.ok(booklet.indexOf('magazine-answers')>booklet.lastIndexOf('magazine-puzzles'));
+    assert.doesNotMatch(booklet.slice(booklet.indexOf('magazine-answers')),/paper-print-rules/);
+  }
+  assert.equal(printableMagazine(entries.slice(0,39),1),null);
 });

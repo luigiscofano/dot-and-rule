@@ -1,5 +1,9 @@
 **[Jouer sur mobile](https://luigiscofano.github.io/dot-and-rule/)** · **[Jouer sur ordinateur](https://luigiscofano.github.io/dot-and-rule/)**
 
+En quittant puis en rouvrant un niveau, la grille repart à zéro sans effacer sa réussite. Le chronomètre facultatif dans Réglages est désactivé par défaut, mesure le temps actif et s’arrête à la victoire.
+
+**Revues prêtes:** chaque jeu actif propose 40 niveaux officiels (10 faciles, 10 moyens, 10 difficiles et 10 très difficiles), une couverture éditoriale et des pages numérotées. Choisissez 1, 2 ou 4 grilles par feuille A4 ; les 40 solutions compactes se trouvent à la fin, quatre par feuille. Pour les grandes grilles, préférez 1–2 jeux par feuille. Les carnets personnalisés restent séparés et permettent de réorganiser, ajouter et retirer les niveaux.
+
 **Progression** affiche les niveaux de campagne terminés par jeu, avec aide, sans aide ou sans précision pour les anciens résultats. **Sur papier** permet d’enregistrer plusieurs carnets nommés sur cet appareil, d’ajouter les 1 600 niveaux de campagne des 16 jeux actifs et d’imprimer une, deux ou quatre grilles par page A4, avec les solutions à la fin. Filtrer l’aperçu et le PDF sur un seul jeu ne modifie pas le carnet enregistré. Dans Mes carnets, sélectionnez, créez ou supprimez des carnets individuellement avec confirmation, sans modifier la progression des jeux. Le sous-titre « Pencil Puzzles » apparaît dans l’en-tête de toutes les pages et écrans de jeu. La progression suit par défaut l’ordre du catalogue ; ouvrez Réorganiser via l’icône à deux chevrons ; déplacez la carte surélevée par glissement ou par flèches, enregistrez votre ordre ou restaurez celui du menu. L’interface éditoriale propose des emblèmes agrandis, des cartes de papier arrondies, des blocs compacts colorés et des barres de progression par catégorie ; les plateaux, règles, niveaux et impressions sont conservés. Les cartes se soulèvent légèrement au survol ou lors d’un appui prolongé, sans changer la couleur du texte ni des icônes ; la préférence de mouvement réduit est respectée. Un sceau en haut à droite de la carte indique que tous les niveaux officiels sont terminés : une coche en pointillés si une aide a été utilisée (ou si des anciens enregistrements ne précisent pas le mode) et une couronne impériale dorée si tous sont enregistrés sans aide. Demander un indice compte désormais comme une aide ; les anciens enregistrements sont conservés. Toutes les cartes affichent le nombre de niveaux de campagne résolus, y compris 0/100 avant la première victoire.
 
 Si l’ancien menu s’affiche encore, [ouvrez l’édition actuelle](https://luigiscofano.github.io/dot-and-rule/jogar/) dans le même navigateur. Ne supprimez pas les données du site : elles contiennent votre progression.
@@ -29,7 +33,7 @@ Collection éditoriale de jeux de logique sur papier, axés sur la déduction vi
 
 [![Tandem · Captures réelles](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-La référence approuvée contient 145 plateaux. L’application relie 16 moteurs à 100 plateaux de campagne par jeu et quatre niveaux avec graine (Facile, Moyen, Difficile et Très difficile ; [comment la difficulté est vérifiée](docs/engenharia/dificuldade-muito-dificil.md)). Un plateau jouable peut rester candidat pour la difficulté.
+La référence approuvée contient 145 plateaux. L’application relie 16 moteurs à 100 plateaux de campagne par jeu et cinq niveaux avec graine (Facile, Moyen, Difficile, Très difficile et Extrêmement difficile ; [comment la difficulté est vérifiée](docs/engenharia/dificuldade-muito-dificil.md)). Un plateau jouable peut rester candidat pour la difficulté.
 
 Les nouvelles parties Très difficile sont comparées au ancien niveau 10 de chaque jeu selon la taille du plateau et la complexité des indices ou des trajets.
 
@@ -967,5 +971,27 @@ node tools/build-offline.mjs --check
 node tools/generator-audit.mjs
 python3 tools/check-edition.py
 ```
+
+</details>
+
+<details>
+<summary>Jeu, clavier et résultats</summary>
+
+Le défi quotidien propose un accès au premier niveau. Sur ordinateur, la grille s’adapte à sa taille ; sur mobile, les grilles de plus de dix cases peuvent être agrandies. Les flèches déplacent le focus, Entrée alterne les marques, U/H/R annulent, demandent un indice et recommencent. Pour les jeux à cycle, 1–3 sélectionnent les marques et 0 efface. La carte de victoire ne révèle ni la solution ni les données sauvegardées.
+
+</details>
+
+<details>
+<summary>Améliorations de l’expérience</summary>
+
+### Règles complètes et indices d’erreur
+
+Comment jouer distingue les coups permis et interdits, dont les cas limites, dans les quatre langues. Les règles rapides incluent les totaux et contraintes essentiels. Les erreurs prouvées signalent les marques incompatibles et les régions ou extrémités concernées, expliquent la contradiction et comment réviser ; une position non vérifiée n’est pas déclarée fausse.
+
+**Progression et réglages :** consultez les grilles résolues avec ou sans aide, le prochain niveau non résolu et les séries quotidiennes de chaque jeu. Les réglages incluent le thème du système, le son, la vibration (si disponible) et les animations réduites. Exportez ou importez une copie JSON des grilles résolues et carnets ; l’importation préserve les données existantes et n’importe pas les parties en cours.
+
+Le catalogue affiche la difficulté du jour à côté de la progression. Niveaux ouvre une fenêtre contenant les cinq difficultés et un raccourci vers le premier niveau non résolu, sans déplacer le plateau. La série utilise la même flamme dans le calendrier et les cartes. Les transitions ne déplacent que la nouvelle page et respectent la préférence de mouvement réduit.
+
+Les éditions thématiques sont Premiers pas (32), Défi de la semaine (28) et Pour experts (32).
 
 </details>
