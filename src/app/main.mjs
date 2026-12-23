@@ -3,6 +3,8 @@ import {hubExtraCopy,paperPage,progressPage,progressCount} from './hub-extras.mj
 import {activeBook,addPaperPhase,createBooklet,deleteBooklet,includedPhases,paperIds,paperName,readBooklets,writeBooklets} from './paper-booklets.mjs';
 import {campaignLevels,campaignEntry,campaignPosition,campaignNeighbor} from './campaign-order.mjs';
 import {boardHint} from '../logic/board-hints.mjs';
+import {applyHintRecovery} from '../logic/hint-recovery.mjs';
+import {hintRecoveryCopy} from './hint-recovery-copy.mjs';
 import {describeBoardHint} from './board-hint-copy.mjs';
 import { installation } from './install.mjs';
 import {
@@ -17,6 +19,7 @@ import {playPolishCopy,firstCampaign,boardWidth,directKey,shareIcon,openShareRes
 import {attemptClock,timerText,resetAttempt} from './attempt-clock.mjs';
 import {recordTimedCompletion} from './personal-bests.mjs';
 import {personalBestNotice} from './personal-best-ui.mjs';
+import {celebrateVictory,victoryBadge} from './victory-celebration.mjs';
 import { assistCopy } from './assist-copy.mjs';
 import {technique,tutorialCopy} from './tutorial-copy.mjs';
 import {tutorials} from './tutorial-data.mjs';
@@ -27,7 +30,7 @@ import {settingsPage} from './menu-settings.mjs';
 import {preferenceCopy,parseBackup,mergeBackup,downloadBackup,moveFeedback} from './settings-data.mjs';
 import {quickRules} from './quick-rules.mjs';
 import {canPrintFromBoard,printPhase,printPhaseLabel,printableBooklet,printSheets,printableMagazine,magazineKeys,magazineLabels,mixedMagazine,mixedMagazineIds} from './print-phase.mjs';
-import {revealHintMark,revealHintNotice} from './hint-viewport.mjs';
+import {revealHintNotice} from './hint-viewport.mjs';
 import {boardKeydown,focusAfterAction} from './keyboard.mjs';
 import {catalogNumbers,entranceCopy,gameFromHash,gameMenu,showOpening,themeIcon,wordmark} from './entrance.mjs';
 import {enableButtonMotion} from './button-motion.mjs';
@@ -62,10 +65,19 @@ const defaultProgressOrder=[...numbers.keys()];
 let progressOrder=readProgressOrder(storage,defaultProgressOrder),progressOrderDialog;
 let menu = true, randomOpen = false, randomDifficulty = difficulties[0], message = null;
 const wideGame=matchMedia('(min-width: 920px)');
+// Bloqueia a pinça apenas durante partidas em telas de toque. Um dedo continua
+// rolando a tela normalmente; fora do jogo, a ampliação acessível é preservada.
+const touchPlay=()=>!menu&&(matchMedia('(pointer: coarse)').matches||(!wideGame.matches&&navigator.maxTouchPoints>0));
+const blockPinch=event=>{
+  if(touchPlay()&&event.cancelable&&(!event.touches||event.touches.length>1))event.preventDefault();
+};
+for(const name of ['touchstart','touchmove','gesturestart','gesturechange']){
+  document.addEventListener(name,blockPinch,{capture:true,passive:false});
+}
+
 let hub='menu';
 const motion=hubMotion(root,()=>menu&&!dailyCalendar?.dialog.open&&!campaignDialog?.open?hub:null,switchHub);
 let loadedKey, level, generation, rejectedCycle, victoryFrame, openPanel, restartDialog, catalogDate, dailyCalendar, campaignDialog;
-let zoomBoard=false;
 const clock=attemptClock();
 let clockKey=null,victoryRecord=null;
 function newAttempt(key){
@@ -133,7 +145,6 @@ const go = k => {
   save.lastGroup[game.group]=game.id;
   save.active=k;
   startFresh(k);
-  zoomBoard=false;
   clearPendingMove();
   message=null;
   randomOpen=false;
@@ -167,7 +178,6 @@ function routeFromLocation(fresh=true){
   // Endereços de jogos e páginas descontinuados voltam ao catálogo.
   if (!selected && hub==='menu' && location.hash) history.replaceState(null,'',location.pathname+location.search);
   menu=!selected;
-  zoomBoard=false;
   clearPendingMove();
   message=null;
   randomOpen=false;
@@ -474,8 +484,6 @@ function previewPaper(magazineId){
   dialog.showModal();
 }
 function render() {
-  const oldField=zoomBoard?root.querySelector('.field[data-board-enlarged]'):null;
-  const oldScroll=oldField?[oldField.scrollLeft,oldField.scrollTop]:null;
   document.documentElement.lang = save.lang;
   document.querySelector("#copyright-link").textContent=t("copyright");
   renderAppUpdate();
@@ -534,7 +542,7 @@ function render() {
     label:t('game-options'),className:'game-options-toggle',attrs:`aria-expanded="${openPanel==='options'}" aria-controls="game-options" aria-haspopup="dialog"`,
   });
   const archiveDate=daily&&round.date!==dailyStamp()?new Intl.DateTimeFormat(save.lang,{dateStyle:'medium',timeZone:'UTC'}).format(new Date(round.date+'T00:00:00Z')):null;
-  const phaseLabel=random?`${t(value)} · ${t('seed')} ${seed}`:daily?t('campaign-short'):t('level')+' '+campaignPosition(game.id,Number(value));
+  const phaseLabel=random?t(value):daily?t('campaign-short'):t('level')+' '+campaignPosition(game.id,Number(value));
   const phaseButton=action('levels',`<span class="eyebrow">${phaseLabel}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>`,{
     className:'phase-toggle',attrs:`aria-haspopup="dialog"`,
   });
@@ -557,31 +565,27 @@ function render() {
     });
   const archiveLabel=archiveDate?`<span class="phase-archive daily-phase-label">${archiveDate} · ${t(round.difficulty)}</span>`:'';
   const first= daily&&!done&&firstCampaign(save,game.id,campaignLevels(game.id))?action('try-first',t('try-first'),{className:'first-campaign'}):'';
-  const zoom=!wideGame.matches&&Math.max(level.w??0,level.h??0)>10?action('zoom-board',t(zoomBoard?'zoom-board-off':'zoom-board'),{className:'board-zoom',attrs:`aria-pressed="${zoomBoard}"`}):'';
-  const timer=save.timer?`<span class="attempt-timer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 5V2m-3 0h6m-3 7v4l3 2"/></svg><span class="visually-hidden">${t('settings-timer-label')}</span><span data-attempt-timer>${timerText(clock.value())}</span></span>`:'';
+  const timer=save.timer?`<span class="attempt-timer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="visually-hidden">${t('settings-timer-label')}</span><span data-attempt-timer>${timerText(clock.value())}</span></span>`:'';
   const intro=`<div class="intro">
     <div class="play-heading">${action('menu','<span aria-hidden="true">‹</span> Menu',{className:'play-menu'})}<h1 tabindex="-1">${game.title}</h1><div class="play-heading-controls">${settingsButton}</div></div>
-    <div class="play-phase">${archiveLabel}${dailyControl}${phaseButton}</div>${timer}${first}${zoom}${randomForm}
+    <div class="play-phase">${archiveLabel}${dailyControl}${phaseButton}</div>${first}${randomForm}${timer}
   </div>`;
   const notice = generation?['randomWorking','randomBandSearch']:done?null:message;
   const [kind,detail]=notice??[];
-  const guided=kind==='reasoning'?describeBoardHint(game.id,level,s,detail,t):null;
+  const guided=kind==='reasoning'?(detail.status==='restored'
+    ?{text:hintRecoveryCopy[languages.indexOf(save.lang)],cells:[]}
+    :describeBoardHint(game.id,level,s,detail,t)):null;
   const detailText=guided?.text??t(detail);
   const art=guided?.illustration;
   const hintMarkup=art
     ? `${art.before}<span class="hint-piece" role="img" aria-label="${art.label}"><span aria-hidden="true">${renderHintPiece(art.name,game.id)}</span></span>${art.after}`
     : detailText;
-  const jumpToHint=!wideGame.matches&&guided?.cells?.length?action('peek-hint',t('hint-show-board'),{className:'hint-jump'}):'';
-  const note = notice?`<aside class="notice${kind==='review'||guided?.wrong?' warning':''}"${guided?' data-active-hint':''}><b>${kind==='reasoning'?hintIcon:''}${t(kind)}</b>${hintMarkup}${jumpToHint}</aside>`:'';
+  const note = notice?`<aside class="notice${kind==='review'||guided?.wrong?' warning':''}"${guided?' data-active-hint id="active-hint-description"':''}><b>${kind==='reasoning'?hintIcon:''}${t(kind)}</b>${hintMarkup}</aside>`:'';
   const recordNotice=personalBestNotice({notice:done?victoryRecord:null,game,t,lang:save.lang,language});
-  const announcement=done?t('levelComplete')+(recordNotice.announcement?' '+recordNotice.announcement:''):notice?t(kind)+': '+detailText:'';
+  const announcement=done?t('levelComplete')+(recordNotice.announcement?' '+recordNotice.announcement:''):notice?t(kind)+': '+(guided?.accessibleText??detailText):'';
   // Mantenha a região viva fora da área re-renderizada para que sua alteração seja anunciável.
   if(liveStatus.textContent!==announcement) liveStatus.textContent=announcement;
-  const check=`<svg class="victory-mark" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
-    <circle class="victory-ring" cx="18" cy="18" r="11" pathLength="1"/>
-    <path class="victory-tick" d="m12.8 18 3.5 3.5 7-7" pathLength="1"/>
-    ${celebrate?'<path class="victory-flourish" d="m18 4v-2m10 6 2-2m2 12h2m-6 10 2 2M18 32v2m-10-6-2 2M4 18H2M8 8 6 6"/>':''}
-  </svg>`;
+  const check=victoryBadge();
   const completedMode=s.assistanceUsed===true?'share-help':save.completed[save.active]==='unassisted'?'share-solo':save.completed[save.active]==='assisted'?'share-help':'share-legacy';
   const victory=done?`<section class="victory ${celebrate?'victory-fresh':''}" aria-labelledby="victory-heading">
     <h2 id="victory-heading">${check}${t('levelComplete')}</h2><p class="victory-result">${t(completedMode)}</p>${recordNotice.html}
@@ -593,14 +597,16 @@ function render() {
   const paper=canPrintFromBoard(save.active)?action('print-phase',printPhaseLabel(language),{className:'print-phase-control'}):'';
   const keyboard=wideGame.matches?`<p class="keyboard-guide">${t(usesCellCycle(game.id)?'keys-help':'keys-general')}</p>`:'';
   const sidebar=`<div class="play-sidebar">${controls}${victory}${note}${wideGame.matches?'':help}${quickRules(game.id,save.lang,t)}${paper}${keyboard}</div>`;
-  root.innerHTML=mast+`<main class="play-layout layout${notice?' has-notice':''}" style="--adaptive-board:${boardWidth(level)}px">${intro}${wideGame.matches?`<div class="play-help-slot">${help}</div>`:''}<div class="field" ${zoomBoard?'data-board-enlarged':''} role="group" aria-label="${game.title}">${renderBoard(id(),level,{...s,unassisted:!save.assisted},t,done)}</div>${sidebar}${!stored?`<p class="play-save-error" role="status">${t('saveError')}</p>`:''}</main>`;
-  if(oldScroll){const field=root.querySelector('.field[data-board-enlarged]');if(field){field.scrollLeft=oldScroll[0];field.scrollTop=oldScroll[1];}}
+  root.innerHTML=mast+`<main class="play-layout layout${notice?' has-notice':''}" style="--adaptive-board:${boardWidth(level)}px">${intro}${wideGame.matches?`<div class="play-help-slot">${help}</div>`:''}<div class="field" role="group" aria-label="${game.title}">${renderBoard(id(),level,{...s,unassisted:!save.assisted},t,done)}</div>${sidebar}${!stored?`<p class="play-save-error" role="status">${t('saveError')}</p>`:''}</main>`;
   root.insertAdjacentHTML('beforeend',options);
   if(openPanel==='options')showGameOptions();
-  for(const cell of guided?.cells??[]) {
-    root.querySelector('.field [data-action="c'+cell+'"]')?.setAttribute('data-board-hint',guided.wrong?'error':detail.status==='next'?'next':'review');
+  for(const [index,cell] of (guided?.cells??[]).entries()) {
+    const mark=root.querySelector('.field [data-action="c'+cell+'"]');
+    if(!mark)continue;
+    mark.setAttribute('data-board-hint',guided.wrong?'error':detail.status==='next'?'next':'review');
+    if(index===0){mark.setAttribute('data-board-hint-primary','');mark.setAttribute('aria-describedby','active-hint-description');}
   }
-  if(celebrate&&wideGame.matches)root.querySelector('.victory-fresh')?.setAttribute('data-celebration','');
+  if(celebrate)celebrateVictory(root,{reducedMotion:save.reduceMotion});
 }
 root.addEventListener('click',event=>{
   const pressed = event.target.closest('button[data-action]');
@@ -611,10 +617,6 @@ root.addEventListener('click',event=>{
   const a=pressed.dataset.action;
   if(a==='print-phase'&&!menu){printPhase(save.active,level,languages.indexOf(save.lang)); return;}
   if(a==='hint'&&(menu||hintRemaining(gameState())>0))return;
-  if(a==='peek-hint'&&!menu){
-    revealHintMark(root,event.detail===0);
-    return;
-  }
   if(menu&&hub==='settings'&&a==='backup-export'){mergeLatestPersonalBests(storage,save);downloadBackup(save,booklets);return;}
   if(menu&&hub==='settings'&&a==='backup-import'){root.querySelector('#backup-file')?.click();return;}
   if(menu&&hub==='settings'&&a.startsWith('preference-theme-')){
@@ -733,7 +735,6 @@ root.addEventListener('click',event=>{
     return;
   }
   if(a==='restart'){askRestart();return;}
-  if(a==='zoom-board'&&!menu){zoomBoard=!zoomBoard;render();root.querySelector('[data-action="zoom-board"]')?.focus({preventScroll:true});return;}
   if(a==='try-first'&&!menu){const first=campaignLevels(id())[0];if(first){cancelGeneration();save.lastCampaign[id()]=first.number;go(campaignKey(id(),first.number));renderScreen(true);}return;}
   if(a.startsWith('random-band-')&&!menu){const choice=a.slice('random-band-'.length);if(difficulties.includes(choice)){randomDifficulty=choice;openPanel=null;newRandom(choice,event.detail===0);render();}return;}
   if(a==='share-result'&&!menu){const s=gameState();if(!won(id(),level,s))return;const round=dailyFromKey(save.active);const [,value,seed]=save.active.split(':');const phase=round?`${round.date} · ${t(round.difficulty??'menu-daily')}`:seed!==undefined?t(value):`${t('level')} ${campaignPosition(id(),Number(value))} · ${t(campaignEntry(id(),Number(value))?.difficulty)}`;const mode=s.assistanceUsed===true?'share-help':save.completed[save.active]==='unassisted'?'share-solo':save.completed[save.active]==='assisted'?'share-help':'share-legacy';openShareResult({game:gameFor(id()),phase,mode:t(mode),link:location.origin+location.pathname,t,opener:pressed});return;}
@@ -773,7 +774,9 @@ root.addEventListener('click',event=>{
   else if (a==='generate' || a==='again') newRandom(a==='generate' ? randomDifficulty : save.active.split(':')[1],event.detail===0);
   else if (a==='undo') undo(s);
   else if (a==='hint'&&!won(game,level,s)) {
-    message = ['reasoning',boardHint(game,level,s)];
+    const hint=boardHint(game,level,s,{recover:true});
+    if(hint.status==='restored')applyHintRecovery(s,hint);
+    message = ['reasoning',hint];
     // Pedir uma orientação também conta como ajuda; desfazer não apaga esse histórico.
     s.assistanceUsed=true;
     startHintCooldown(s);

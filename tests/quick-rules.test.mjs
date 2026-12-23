@@ -3,7 +3,7 @@ import {test} from 'node:test';
 import {quickRules} from '../src/app/quick-rules.mjs';
 import {ruleExamples,ruleBoard,ruleLabels} from '../src/app/rule-examples.mjs';
 import {won} from '../src/app/session.mjs';
-import {revealHintMark,revealHintNotice} from '../src/app/hint-viewport.mjs';
+import {revealHintNotice} from '../src/app/hint-viewport.mjs';
 import {games} from '../src/app/session.mjs';
 import {copy} from '../src/app/strings.mjs';
 import {childShape} from '../src/logic/deductions.mjs';
@@ -52,17 +52,26 @@ test('Cascade ensina as duas combinações de símbolos',()=>{
   assert.equal(equal.good.board.shapes[9],2);
 });
 
-test('abrir dica não move a tela sem necessidade e nunca joga automaticamente',()=>{
+test('abrir dica mantém texto e marca juntos sem rolar quando já estão visíveis',()=>{
   const shifts=[];
-  const note={getBoundingClientRect:()=>({top:50,bottom:110}),scrollIntoView:opts=>shifts.push(opts.block)};
-  const target={focus:()=>shifts.push('focus'),scrollIntoView:opts=>shifts.push(opts.block)};
-  const root={querySelector:selector=>selector==='[data-active-hint]'?note:target};
+  const note={getBoundingClientRect:()=>({top:50,bottom:110}),scrollIntoView:opts=>shifts.push(['note',opts.block])};
+  const target={getBoundingClientRect:()=>({top:10,bottom:30}),scrollIntoView:opts=>shifts.push(['target',opts.block])};
+  const root={querySelector:selector=>selector==='[data-active-hint]'?note:selector.includes('primary')?target:null,querySelectorAll:()=>[target]};
   revealHintNotice(root,{top:0,bottom:120});
   assert.deepEqual(shifts,[]);
-  revealHintNotice(root,{top:0,bottom:100});
-  assert.deepEqual(shifts,['nearest']);
-  revealHintMark(root,false);
-  assert.deepEqual(shifts,['nearest','center']);
-  revealHintMark(root,true);
-  assert.deepEqual(shifts,['nearest','center','focus','center']);
+  revealHintNotice(root,{top:10,bottom:110});
+  assert.deepEqual(shifts,[]);
+  revealHintNotice(root,{top:8,bottom:108});
+  assert.deepEqual(shifts,[['note','nearest']]);
+});
+
+test('cartão abaixo de uma grade alta sobe para perto da casa, sem botão nem sobreposição',()=>{
+  let moved=false;const shifts=[];
+  const note={getBoundingClientRect:()=>moved?{top:0,bottom:50}:{top:700,bottom:760},scrollIntoView:opts=>shifts.push(['note',opts.block]),nextSibling:null};
+  const target={getBoundingClientRect:()=>moved?{top:70,bottom:100}:{top:0,bottom:30},scrollIntoView:opts=>shifts.push(['target',opts.block])};
+  const layout={classList:{add:()=>{moved=true;},remove:()=>{moved=false;}},insertBefore:()=>{moved=true;}};
+  const field={parentElement:layout};note.parentElement={insertBefore:()=>{moved=false;}};
+  const root={querySelector:selector=>selector==='[data-active-hint]'?note:selector.includes('primary')?target:field,querySelectorAll:()=>[target]};
+  revealHintNotice(root,{top:200,bottom:540});
+  assert.ok(moved);assert.deepEqual(shifts,[['note','nearest']]);
 });

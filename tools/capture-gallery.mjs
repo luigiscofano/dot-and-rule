@@ -159,7 +159,10 @@ try{
     await page.locator('#difficulty').selectOption('medium');
     await press('generate');
     await el('campaign').waitFor({state:'attached'});
-    assert.match(await page.locator('.eyebrow').textContent(),new RegExp(String(seed)));
+    assert.equal(await page.locator('.phase-toggle .eyebrow').textContent(),'Medium');
+    // A semente continua fazendo parte da identidade interna, não do cabeçalho.
+    const randomKey=await page.evaluate(()=>JSON.parse(localStorage.getItem('dot-and-rule.save.v1')).active);
+    assert.ok(randomKey.startsWith('06:medium:')&&randomKey.endsWith(String(seed)),randomKey);
     await record(page,'interface','03-random-'+device,{screen:'random',theme:'light',seed});
     await press('campaign');
     await press('theme');

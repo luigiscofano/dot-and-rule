@@ -23,7 +23,7 @@ En Slantwise, Sight Line y Tandem, **Imprimir nivel** abre una hoja en blanco y 
 
 [Cuaderno de papel experimental · 9 niveles imprimibles](docs/caderno-de-papel/README.md) (en portugués, aparte del catálogo principal).
 
-En el móvil, la pista aparece a la vista. Si hay una posición marcada, **Ver en el tablero** lleva hasta ella.
+En el móvil, la pista y la posición resaltada entran en la vista sin otro toque; en tableros altos, la tarjeta puede subir junto al tablero sin cubrirlo. Las coordenadas visibles son breves (F/C), con sus nombres completos en el texto accesible. La pista señala una acción y su breve razón lógica, sin repetir todas las reglas. La tarjeta conserva el fondo de papel y un azul tranquilo; el contorno discontinuo indica un paso y el doble con rayas indica revisión, sin una alerta roja de derrota.
 
 <p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>
 
@@ -67,17 +67,19 @@ El icono de la aplicación usa el & cursivo original y el punto final en rojo so
 
 El inglés es el idioma inicial; también hay portugués brasileño, español y francés. La marca y los nombres de juegos no cambian. Los temas claro y oscuro tienen paletas distintas. La navegación y las etiquetas no dependen de un idioma o del color.
 
-La aplicación abre con los juegos justo debajo de la marca, agrupados por categoría. La vista predeterminada tiene una columna en el móvil y cuatro tarjetas por fila en el ordenador. Selecciona un título del catálogo, que muestra todos los juegos agrupados por estilo. El botón Menu vuelve al catálogo sin perder tu progreso. Al abrir un juego, cambiar de nivel o volver al catálogo, la pantalla empieza arriba. La apertura respeta la preferencia de movimiento reducido. El logotipo completo permanece visible un instante antes de dar paso al menú. En cada juego, el encabezado indica el nivel o la dificultad y la semilla del nivel aleatorio. En la cabecera, la luna activa el modo oscuro y el sol activa el claro, con iconos monocromos. No se muestra un panel de turno de forma predeterminada; selecciona Pista para abrir el panel de razonamiento.
+La aplicación abre con los juegos justo debajo de la marca, agrupados por categoría. La vista predeterminada tiene una columna en el móvil y cuatro tarjetas por fila en el ordenador. Selecciona un título del catálogo, que muestra todos los juegos agrupados por estilo. El botón Menu vuelve al catálogo sin perder tu progreso. Al abrir un juego, cambiar de nivel o volver al catálogo, la pantalla empieza arriba. La apertura respeta la preferencia de movimiento reducido. El logotipo completo permanece visible un instante antes de dar paso al menú. En cada juego, el encabezado indica el nivel o la dificultad del nivel aleatorio; la semilla permanece interna. En la cabecera, la luna activa el modo oscuro y el sol activa el claro, con iconos monocromos. No se muestra un panel de turno de forma predeterminada; selecciona Pista para abrir el panel de razonamiento.
 
 La categoría azul de Líneas presenta, en este orden, Slantwise, Underpass, Inflow, Seams y Perforate. Halfway ocupa el tercer lugar en Posición (roja) y Dial cierra Patrones (amarilla). En Ajustes, la cuadrícula compacta usa tarjetas ligeras: Calendario y Niveles comparten una fila debajo del nombre en todas las pantallas. También puedes cambiar el idioma y la apariencia. El navegador recuerda esas preferencias. La sección Sobre el proyecto queda al lado de la tarjeta de Preferencias en ordenador y debajo en el móvil.
 
-El modo libre es el predeterminado. Activa Modo asistido dentro del juego para bloquear una jugada que impida resolver el tablero, sin revelar la solución. Si la comprobación no es concluyente, el juego lo indica. Pista, Deshacer y Reiniciar siguen siendo controles independientes. Reiniciar pide confirmación dentro del juego y no borra los niveles completados. La Pista analiza el tablero actual: sugiere el primer movimiento, resalta una jugada que permite continuar o señala una jugada incompatible para revisar. No juega por ti ni muestra la solución completa. La pista muestra la misma figura del tablero para indicar la pieza, con un nombre accesible. La × es una nota, no una restricción.
+El modo libre es el predeterminado. Activa Modo asistido dentro del juego para bloquear una jugada que impida resolver el tablero, sin revelar la solución. Si la comprobación no es concluyente, el juego lo indica. Pista, Deshacer y Reiniciar siguen siendo controles independientes. Reiniciar pide confirmación dentro del juego y no borra los niveles completados. La Pista analiza el tablero actual: sugiere el primer movimiento, resalta una jugada que permite continuar o señala una jugada incompatible para revisar. Con al menos tres decisiones comprobadamente incompatibles, Pista puede recuperar la última posición que alcanzaste y que aún tenía solución, incluso el tablero vacío. Deshacer revierte la recuperación. La Pista no añade piezas de la solución ni muestra la respuesta completa. La pista muestra la misma figura del tablero para indicar la pieza, con un nombre accesible. La × es una nota, no una restricción.
 
 Los controles compactos Cómo jugar y Modo asistido tienen iconos propios, 32 px de altura visible y un área táctil de 44 px. El aviso Tu turno permanece en un recuadro separado del tablero.
 
 [Modo sin conexión](docs/engenharia/pwa.md)
 
 Usa **Menu** para volver al catálogo. El botón **⋯**, en la misma fila, abre las opciones del juego, incluido el nivel aleatorio, y oscurece el fondo. Para cambiar el idioma, el tema o la vista del catálogo, vuelve al Menú y abre Ajustes. Al ganar, una animación breve da paso a las flechas del nivel anterior y siguiente.
+
+Una victoria nueva reúne tres puntos de color alrededor de la marca cursiva auténtica en el centro del tablero. Cae el punto final, las formas celebran y la animación desaparece; el resultado y la navegación siguen visibles. El movimiento reducido desactiva la celebración.
 
 En la campaña, un contorno continuo indica una victoria sin modo asistido, un contorno punteado indica que se utilizó y las victorias antiguas sin modo registrado muestran solo una marca de verificación. El estado de finalización queda en el botón del nivel, sin una leyenda aparte en el juego.
 
@@ -979,7 +981,7 @@ python3 tools/check-edition.py
 <details>
 <summary>Juego, teclado y resultados</summary>
 
-Puedes probar la primera fase desde el reto diario. En ordenador, el tablero se adapta al tamaño; en móvil, se puede ampliar una cuadrícula de más de diez celdas. Las flechas mueven el foco, Intro alterna marcas, U/H/R deshacen, piden pista y reinician. En juegos de ciclo, 1–3 seleccionan marcas y 0 borra. Al ganar, puedes compartir una tarjeta sin revelar la solución ni los datos guardados.
+Puedes probar la primera fase desde el reto diario. En ordenador, el tablero se adapta al tamaño; en móvil, el tablero se adapta al ancho disponible sin un botón de ampliación. Se bloquea el gesto de pinza durante la partida; se conserva el desplazamiento y la ampliación fuera de la partida. Las flechas mueven el foco, Intro alterna marcas, U/H/R deshacen, piden pista y reinician. En juegos de ciclo, 1–3 seleccionan marcas y 0 borra. Al ganar, puedes compartir una tarjeta sin revelar la solución ni los datos guardados.
 
 </details>
 

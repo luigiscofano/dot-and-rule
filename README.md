@@ -23,7 +23,7 @@ For Slantwise, Sight Line and Tandem, **Print level** opens a black-and-white wo
 
 [Experimental paper puzzle booklet · 9 printable levels](docs/caderno-de-papel/README.md) (Portuguese; separate from the main catalogue).
 
-On mobile, the hint is brought into view. When it marks a position, **Show on board** takes you to it.
+On mobile, the hint and its marked position come into view automatically, with no extra button; on a tall board the card can move immediately above it. The visible hint uses short coordinates (R/C), while its accessible announcement expands them. A hint gives one action and its brief logical reason, without repeating the full rules. The same calm blue marks next steps and incompatible areas on a paper-colored card; dashed and double outlines distinguish them without a defeat-style red warning.
 
 <p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>
 
@@ -67,17 +67,19 @@ The app icon uses the original red cursive ampersand and final dot on a paper ba
 
 English is the default; Brazilian Portuguese, Spanish and French are available. The wordmark and game names do not change. Light and dark themes use separate palettes. Navigation and labels do not depend on language or colour.
 
-The app opens directly below the wordmark with games grouped by category. On phones the default view is a single list; on desktops the first row has four games. Select a title from the catalogue, which displays all games grouped by style. The Menu button returns to the catalogue without losing your progress. Opening a game, switching levels and returning to the catalogue always start at the top. The opening respects reduced motion. The finished logo holds briefly before the menu appears. In a game, the header shows the level or the random difficulty and seed. The header uses line-drawn moon and sun icons to switch to dark and light mode. The game does not show a turn panel by default; select Hint to open the reasoning panel.
+The app opens directly below the wordmark with games grouped by category. On phones the default view is a single list; on desktops the first row has four games. Select a title from the catalogue, which displays all games grouped by style. The Menu button returns to the catalogue without losing your progress. Opening a game, switching levels and returning to the catalogue always start at the top. The opening respects reduced motion. The finished logo holds briefly before the menu appears. In a game, the header shows the level or the random difficulty; the seed stays internal. The header uses line-drawn moon and sun icons to switch to dark and light mode. The game does not show a turn panel by default; select Hint to open the reasoning panel.
 
 The blue Lines category lists Slantwise, Underpass, Inflow, Seams and Perforate, in that order. Halfway is third in the red Position category, and Dial closes the yellow Patterns category. Settings has a compact view with light cards: Calendar and Levels sit side by side below the game name on every screen. Settings also lets you change the language or appearance. The browser remembers those preferences. About the project sits alongside the Preferences card on desktop and below it on phones.
 
-Free play is the default. Turn on Assisted mode inside any game to reject a move when it proves impossible to finish the puzzle; no solution is shown. If a difficult search cannot decide, the game says it could not verify the move. Hint, Undo and Restart are separate controls. Restart asks for confirmation inside the game and leaves completed levels intact. Hint uses the current board: it shows an opening move, highlights one valid continuation after you play, or points to a conflicting move you can review. It never makes the move for you or displays the full solution. The hint card shows the piece to place using the same shape as the board, with accessible text. Pencil-mark × entries are notes, not constraints.
+Free play is the default. Turn on Assisted mode inside any game to reject a move when it proves impossible to finish the puzzle; no solution is shown. If a difficult search cannot decide, the game says it could not verify the move. Hint, Undo and Restart are separate controls. Restart asks for confirmation inside the game and leaves completed levels intact. Hint uses the current board: it shows an opening move, highlights one valid continuation after you play, or points to a conflicting move you can review. With at least three proven incompatible decisions, Hint can restore the most recent position you reached that still had a solution (even an empty board). Undo reverses the restoration. It never adds solution pieces or reveals the full solution. The hint card shows the piece to place using the same shape as the board, with accessible text. Pencil-mark × entries are notes, not constraints.
 
 The compact, illustrated How to play and Assisted mode controls stay easy to tap: their visible faces are 32 px tall, with 44 px touch targets. The framed Your turn note stays separate from the board.
 
 [Offline](docs/engenharia/pwa.md)
 
 Use **Menu** to return to the catalogue. The **⋯** button on the same row opens game options, including random levels, and dims the background. For language, theme or catalogue layout, return to Menu and open Settings. Finish a board to reveal a brief victory animation and navigate between levels of the same game.
+
+A fresh victory briefly gathers three colored dots around the authentic cursive brand mark at the center of the board. The final period lands, small puzzle shapes celebrate, and the animation disappears; the result and navigation remain visible. Reduced motion skips the celebration.
 
 Campaign levels have a solid outline after an unassisted-mode win and a dotted outline if assisted mode was used; older wins without a recorded mode show a checkmark only. The completion status is on the level button, without a separate in-game legend.
 
@@ -981,7 +983,7 @@ python3 tools/check-edition.py
 <details>
 <summary>Playing, keyboard and sharing</summary>
 
-New players can try the first campaign puzzle from the daily board. On desktop, small boards scale down and larger boards retain more space. On phones, boards greater than ten cells can be enlarged deliberately. The arrow keys move focus, Enter cycles the mark; U/H/R undo, hint, restart. In cell-cycle games, 1–3 select the available marks and 0 erases. The victory panel next to the controls keeps the solved board visible and offers a shareable card without the solution or private saved data.
+New players can try the first campaign puzzle from the daily board. On desktop, small boards scale down and larger boards retain more space. On phones, boards fit the available width without a separate enlargement control. Pinch zoom is disabled during touch play; ordinary scrolling and zoom outside play remain available. The arrow keys move focus, Enter cycles the mark; U/H/R undo, hint, restart. In cell-cycle games, 1–3 select the available marks and 0 erases. The victory panel next to the controls keeps the solved board visible and offers a shareable card without the solution or private saved data.
 
 </details>
 

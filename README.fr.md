@@ -23,7 +23,7 @@ Dans Slantwise, Sight Line et Tandem, **Imprimer le niveau** ouvre une fiche en 
 
 [Carnet papier expérimental · 9 niveaux à imprimer](docs/caderno-de-papel/README.md) (en portugais, hors du catalogue principal).
 
-Sur mobile, l’indice s’affiche à l’écran. Lorsqu’une position est signalée, **Voir sur le plateau** y mène.
+Sur mobile, l’indice et la case signalée entrent dans la vue sans autre geste ; pour une grille haute, la carte peut remonter près du plateau sans le couvrir. Les coordonnées visibles sont courtes (L/C) et leurs noms complets restent dans l’annonce accessible. L’indice donne un coup et sa brève raison logique, sans répéter toutes les règles. La carte conserve le fond papier et un bleu doux ; un contour pointillé indique le prochain coup, un contour double hachuré une révision, sans alerte rouge de défaite.
 
 <p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>
 
@@ -67,17 +67,19 @@ L’icône de l’application reprend le & cursif d’origine et le point final 
 
 L’anglais est la langue initiale ; le portugais brésilien, l’espagnol et le français sont disponibles. La marque et les noms des jeux ne changent pas. Les thèmes clair et sombre ont leurs palettes. Navigation et libellés ne dépendent ni de la langue ni de la couleur.
 
-L’application affiche les jeux juste sous la marque, regroupés par catégorie. La vue par défaut présente une colonne sur mobile et quatre cartes par rangée sur ordinateur. Sélectionnez un titre dans le catalogue, qui affiche tous les jeux regroupés par style. Le bouton Menu revient au catalogue sans effacer la progression. Ouvrir un jeu, changer de niveau ou revenir au catalogue ramène en haut de l’écran. L’ouverture respecte la préférence de réduction des animations. Le logo complet reste visible un instant avant de laisser place au menu. Dans chaque jeu, l’en-tête indique le niveau ou la difficulté et la graine du niveau aléatoire. Dans l’en-tête, la lune active le mode sombre et le soleil active le mode clair, avec des icônes monochromes. Aucun panneau de tour n’apparaît par défaut ; sélectionnez Aide pour afficher le panneau de raisonnement.
+L’application affiche les jeux juste sous la marque, regroupés par catégorie. La vue par défaut présente une colonne sur mobile et quatre cartes par rangée sur ordinateur. Sélectionnez un titre dans le catalogue, qui affiche tous les jeux regroupés par style. Le bouton Menu revient au catalogue sans effacer la progression. Ouvrir un jeu, changer de niveau ou revenir au catalogue ramène en haut de l’écran. L’ouverture respecte la préférence de réduction des animations. Le logo complet reste visible un instant avant de laisser place au menu. Dans chaque jeu, l’en-tête indique le niveau ou la difficulté du niveau aléatoire ; la graine reste interne. Dans l’en-tête, la lune active le mode sombre et le soleil active le mode clair, avec des icônes monochromes. Aucun panneau de tour n’apparaît par défaut ; sélectionnez Aide pour afficher le panneau de raisonnement.
 
 La catégorie bleue Lignes présente, dans cet ordre, Slantwise, Underpass, Inflow, Seams et Perforate. Halfway est troisième dans la catégorie rouge Position, et Dial clôt la catégorie jaune Motifs. Dans les paramètres, la grille compacte utilise des cartes légères : Calendrier et Niveaux partagent une rangée sous le nom sur tous les écrans. Vous pouvez aussi régler la langue ou l’apparence. Le navigateur retient ces préférences. La section À propos du projet se trouve à côté de la carte Préférences sur ordinateur et en dessous sur mobile.
 
-Le mode libre est le mode par défaut. Activez Mode assisté dans le jeu pour bloquer un coup qui rend le plateau impossible à résoudre, sans révéler la solution. Si la vérification ne permet pas de conclure, le jeu le signale. Indice, Annuler et Recommencer restent des commandes distinctes. Recommencer demande une confirmation dans le jeu sans effacer les niveaux terminés. L’Indice analyse la grille actuelle : il propose le premier coup, montre un coup qui permet de continuer ou signale un coup incompatible à revoir. Il ne joue pas à votre place et ne montre pas la solution complète. L’indice affiche la même figure que sur la grille pour indiquer la pièce, avec un nom accessible. Le × est une annotation, pas une contrainte.
+Le mode libre est le mode par défaut. Activez Mode assisté dans le jeu pour bloquer un coup qui rend le plateau impossible à résoudre, sans révéler la solution. Si la vérification ne permet pas de conclure, le jeu le signale. Indice, Annuler et Recommencer restent des commandes distinctes. Recommencer demande une confirmation dans le jeu sans effacer les niveaux terminés. L’Indice analyse la grille actuelle : il propose le premier coup, montre un coup qui permet de continuer ou signale un coup incompatible à revoir. Avec au moins trois décisions dont l’incompatibilité est prouvée, l’Indice peut restaurer la dernière position atteinte qui avait encore une solution, même si la grille était vide. Annuler rétablit la position précédant cette restauration. L’Indice n’ajoute pas de pièces de la solution et ne révèle pas la réponse complète. L’indice affiche la même figure que sur la grille pour indiquer la pièce, avec un nom accessible. Le × est une annotation, pas une contrainte.
 
 Les commandes compactes Comment jouer et Mode assisté ont des pictogrammes, une hauteur visible de 32 px et une zone tactile de 44 px. Le message À vous de jouer reste dans un encadré distinct du plateau.
 
 [Mode hors ligne](docs/engenharia/pwa.md)
 
 Utilisez **Menu** pour revenir au catalogue. Le bouton **⋯**, sur la même ligne, ouvre les options du jeu, dont le niveau aléatoire, et assombrit l’arrière-plan. Pour changer la langue, le thème ou la vue du catalogue, revenez au Menu et ouvrez Paramètres. Une animation discrète confirme la victoire et révèle les flèches du niveau précédent et suivant.
+
+Une nouvelle victoire réunit trois points colorés autour de la marque cursive authentique au centre du plateau. Le point final tombe, de petites formes célèbrent puis disparaissent ; le résultat et la navigation restent visibles. La réduction des animations désactive cette célébration.
 
 Dans la campagne, un contour plein signale une victoire sans mode assisté, un contour pointillé son utilisation, et une simple coche une victoire ancienne dont le mode est inconnu. L’état de réussite figure sur le bouton du niveau, sans légende séparée dans le jeu.
 
@@ -979,7 +981,7 @@ python3 tools/check-edition.py
 <details>
 <summary>Jeu, clavier et résultats</summary>
 
-Le défi quotidien propose un accès au premier niveau. Sur ordinateur, la grille s’adapte à sa taille ; sur mobile, les grilles de plus de dix cases peuvent être agrandies. Les flèches déplacent le focus, Entrée alterne les marques, U/H/R annulent, demandent un indice et recommencent. Pour les jeux à cycle, 1–3 sélectionnent les marques et 0 efface. La carte de victoire ne révèle ni la solution ni les données sauvegardées.
+Le défi quotidien propose un accès au premier niveau. Sur ordinateur, la grille s’adapte à sa taille ; sur mobile, la grille s’adapte à la largeur disponible sans commande d’agrandissement. Le pincement est bloqué pendant le jeu, sans empêcher le défilement ni le zoom hors jeu. Les flèches déplacent le focus, Entrée alterne les marques, U/H/R annulent, demandent un indice et recommencent. Pour les jeux à cycle, 1–3 sélectionnent les marques et 0 efface. La carte de victoire ne révèle ni la solution ni les données sauvegardées.
 
 </details>
 

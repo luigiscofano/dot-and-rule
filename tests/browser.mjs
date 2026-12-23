@@ -265,8 +265,8 @@ async function checkHubAndVictoryMotion(){
       for(const action of ['c3','c6','c11']) await control(action).tap();
       const fresh=page.locator('.victory-fresh');
       await fresh.waitFor();
-      assert.equal(await fresh.locator('.victory-ring').evaluate(el=>getComputedStyle(el).animationName),
-        reducedMotion==='reduce'?'none':'victory-ink');
+      assert.equal(await fresh.locator('.victory-disk').evaluate(el=>getComputedStyle(el).animationName),
+        reducedMotion==='reduce'?'none':'victory-disk-grow');
       assert.equal(await control('advance').isEnabled(),true);
       await reloadDocument(page);
       await page.locator('.victory').waitFor();
@@ -849,7 +849,7 @@ async function checkContextualHints(){
       await page.locator('.field').waitFor();
       const initial=await save();
       await press('hint');
-      assert.match(await notice.textContent(),/First move:.*row.*col/i);
+      assert.match(await notice.textContent(),/Place .*R\d+.*C\d+.*printed dot/i);
       assert.equal(await next.count(),1);
       if(width<920){
         const overlapsViewport=el=>{
@@ -857,8 +857,8 @@ async function checkContextualHints(){
           return top>=0&&bottom<=window.innerHeight+1;
         };
         assert.ok(await notice.evaluate(overlapsViewport),'Pedir dica torna a explicação visível');
-        await act(notice.getByRole('button',{name:'Show on board'}));
-        assert.ok(await next.evaluate(overlapsViewport),'O atalho mostra a casa realçada');
+        assert.equal(await notice.locator('button').count(),0,'Não há atalho redundante no cartão');
+        assert.ok(await next.evaluate(overlapsViewport),'A dica já mostra a casa realçada');
       }
       const art=notice.locator('.hint-piece');
       assert.match(await art.getAttribute('aria-label'),/dot/i);
@@ -872,7 +872,7 @@ async function checkContextualHints(){
       await act(next);
       assert.equal(await notice.count(),0);
       await press('hint');
-      assert.match(await notice.textContent(),/Continue from here:/);
+      assert.match(await notice.textContent(),/Place .*R\d+.*C\d+/);
       assert.notEqual(await next.getAttribute('data-action'),first);
       const l=getLevel('01:1'),proof=completeBoard('01',l,newSession(l).board);
       const bad=Array.from({length:l.w**2},(_,i)=>i).find(i=>!l.g.includes(i)&&!proof.solution.dots.includes(i));
@@ -883,7 +883,7 @@ async function checkContextualHints(){
       assert.ok(await wrong.count()>=1);
       await press('undo');
       await press('hint');
-      assert.match(await notice.textContent(),/Continue from here:/);
+      assert.match(await notice.textContent(),/Place .*R\d+.*C\d+/);
       assert.equal(await wrong.count(),0);
     }finally{await context.close();}
   }
@@ -931,7 +931,7 @@ async function checkHintCooldown(){
         assert.ok(Math.abs(half-.5)<.002,'aos 2,5 s, a máscara tem metade da largura');
       }
       assert.equal(await hint.evaluate(button=>button===document.activeElement),true);
-      assert.match(await notice.textContent(),/First move:/);
+      assert.match(await notice.textContent(),/Place .*R\d+.*C\d+/);
       assert.equal(await page.locator('[data-board-hint="next"]').count(),1);
       await page.clock.runFor(2500);
       await click(page.locator('[data-board-hint="next"]'));
@@ -945,7 +945,7 @@ async function checkHintCooldown(){
       assert.equal(await hint.getAttribute('aria-disabled'),null);
       assert.equal(await hint.evaluate(button=>getComputedStyle(button,'::after').content),'none');
       await click(hint);
-      assert.match(await notice.textContent(),/Continue from here:/);
+      assert.match(await notice.textContent(),/Place .*R\d+.*C\d+/);
       assert.equal(await hint.getAttribute('aria-disabled'),'true');
     }finally{await context.close();}
   }
@@ -1227,7 +1227,15 @@ try {
     const hintPanel=page.locator('.notice');
     assert.match(await hintPanel.textContent(),/^Reasoning.+/s);
     await hintPanel.locator('.hint-icon[aria-hidden="true"]').waitFor({state:'visible'});
-    assert.equal(await hintPanel.evaluate(panel=>getComputedStyle(panel).gridArea),'auto');
+    // Em uma tela curta, o cartão pode subir em fluxo para acompanhar a casa alvo.
+    const hintPlacement=await hintPanel.evaluate(panel=>({
+      area:getComputedStyle(panel).gridArea,
+      near:panel.parentElement.classList.contains('hint-near-board'),
+      before:panel.nextElementSibling?.classList.contains('field')??false,
+      narrow:matchMedia('(max-width: 919px)').matches,
+    }));
+    if(hintPlacement.near) assert.deepEqual(hintPlacement,{area:'hint',near:true,before:true,narrow:true});
+    else assert.equal(hintPlacement.area,'auto');
     await press('l2');
     assert.equal(await hintPanel.count(),0);
     assert.equal(await tutorial.getAttribute('aria-haspopup'),'dialog');
@@ -1321,10 +1329,13 @@ try {
     await press('generate');
     await el('campaign').waitFor({state:'attached'});
     assert.equal(await page.evaluate(()=>scrollY),0,'A fase aleatória abre no topo');
-    assert.match(await page.locator('.eyebrow').textContent(),/^Difficile · Graine \d+$/);
-    const seedLabel=await page.locator('.eyebrow').textContent();
+    assert.equal(await page.locator('.phase-toggle .eyebrow').textContent(),'Difficile');
+    const savedRandomKey=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('dot-and-rule.save.v1')).active);
+    const randomKey=await savedRandomKey();
+    assert.match(randomKey,/:hard:[^:]+$/);
     await reloadDocument(page);
-    assert.equal(await page.locator('.eyebrow').textContent(),seedLabel);
+    assert.equal(await page.locator('.phase-toggle .eyebrow').textContent(),'Difficile');
+    assert.equal(await savedRandomKey(),randomKey,'A semente continua interna e estável');
     await press('campaign');
     assert.equal(await page.evaluate(()=>scrollY),0,'A campanha reabre no topo');
     assert.equal(await page.locator('[data-action^=tab-]').count(),0);

@@ -94,6 +94,7 @@ for(const width of [320,390,844,1440]){
      assert.equal(await p.locator('.play-heading h1').textContent(),g.title);
      assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width,g.title+' '+width+' '+theme);
      assert.ok(await p.locator('.field').isVisible(),g.title);
+     assert.equal(await p.locator('[data-action="zoom-board"], [data-board-enlarged]').count(),0,g.title);
      if(g.id==='06') await assertInflowArrows(p);
      await p.locator('.play-menu').click();
      if(theme==='light'&&[320,1440].includes(width)){
@@ -103,6 +104,7 @@ for(const width of [320,390,844,1440]){
        await (await revealPlayControl(p,'l'+last)).click();
        await p.locator('.play-layout').waitFor();
        assert.match(await p.locator('[data-action="levels"]').textContent(),/Level 100/);
+       assert.equal(await p.locator('[data-action="zoom-board"], [data-board-enlarged]').count(),0,g.title+' / fase 100');
        assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width,g.title+' / fase 100 / '+width);
        const field=await p.locator('.field').boundingBox();
        assert.ok(field&&field.width>0&&field.x>=0&&field.x+field.width<=width,g.title+' / área da fase 100');

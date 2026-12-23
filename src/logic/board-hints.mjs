@@ -1,6 +1,7 @@
 import {completeBoard,orderedGame,pairGame} from './completion.mjs';
 
 import {hintEvidence} from './hint-evidence.mjs';
+import {planHintRecovery} from './hint-recovery.mjs';
 
 const marks=board=>[
   ...board.dots.map(cell=>({kind:'dots',cell})),
@@ -102,12 +103,12 @@ function conflictHint(id,l,s,prove){
   return move?{status:'conflict',move,conflictMoves,diagnosis}:{status:'unknown'};
 }
 
-export function boardHint(id,level,s){
+export function boardHint(id,level,s,{recover=false}={}){
   const {board}=s;
   const prove=b=>completeBoard(id,level,b,{budget:60000});
   let proof=completeBoard(id,level,board,{budget:60000,compare:true});
   if(proof.status==='unknown') proof=completeBoard(id,level,board,{budget:240000});
-  if(proof.status==='impossible') return conflictHint(id,level,s,prove);
+  if(proof.status==='impossible') return (recover&&planHintRecovery(id,level,s,prove))||conflictHint(id,level,s,prove);
   if(proof.status==='unknown'){
     const latest=s.undo?.at(-1);
     const move=latest?marks(board).find(m=>!isOn(latest,m)):null;

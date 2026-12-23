@@ -21,7 +21,7 @@ Em Slantwise, Sight Line e Tandem, **Imprimir fase** abre uma folha em preto e b
 O guia ilustrado integra cada regra à comparação de tabuleiros corretos e incorretos, com casas destacadas e uma solução completa nas regras rápidas. Os exemplos são separados da fase em jogo e validados pelo motor.
 [Caderno de papel experimental · 9 fases para imprimir](docs/caderno-de-papel/README.md), à parte do catálogo principal.
 
-No celular, a dica entra em vista. Quando há uma posição marcada, **Ver no tabuleiro** leva até ela.
+No celular, a dica e a casa realçada entram em vista sem outro toque; em tabuleiros altos, o cartão pode subir para junto do tabuleiro, sem sobreposição. As coordenadas visíveis são curtas (L/C), com os nomes completos no anúncio acessível. A dica informa uma ação e seu motivo lógico breve, sem repetir as regras completas. O cartão mantém o fundo de papel e o azul calmo; contorno tracejado indica próximo passo e contorno duplo hachurado indica revisão, sem alerta vermelho de derrota.
 
 <p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>
 
@@ -65,17 +65,19 @@ O ícone do app traz o & cursivo original e o ponto final em vermelho sobre fund
 
 Inglês é o padrão; também há português brasileiro, espanhol e francês. A assinatura e os nomes dos jogos são invariáveis. Os temas claro e escuro têm paletas distintas. A navegação e os rótulos não dependem de um idioma ou de cor.
 
-O app abre com os jogos logo abaixo da marca, agrupados por categoria. A visualização padrão tem uma coluna no celular e quatro cartões por linha no computador. Selecione um título no catálogo, que exibe todos os jogos agrupados por estilo. O botão Menu volta ao catálogo sem perder o progresso. Abrir um jogo, mudar de fase e voltar ao catálogo sempre leva ao topo da tela. A abertura respeita a preferência por movimento reduzido. A marca completa fica visível por um instante antes de dar lugar ao menu. Dentro de cada jogo, o cabeçalho mostra a fase ou a dificuldade e a semente da fase aleatória. No cabeçalho, a lua ativa o modo escuro e o sol ativa o claro, com ícones de traço monocromático. A aba “Sua vez” não aparece; selecione Dica para abrir o quadro de raciocínio.
+O app abre com os jogos logo abaixo da marca, agrupados por categoria. A visualização padrão tem uma coluna no celular e quatro cartões por linha no computador. Selecione um título no catálogo, que exibe todos os jogos agrupados por estilo. O botão Menu volta ao catálogo sem perder o progresso. Abrir um jogo, mudar de fase e voltar ao catálogo sempre leva ao topo da tela. A abertura respeita a preferência por movimento reduzido. A marca completa fica visível por um instante antes de dar lugar ao menu. Dentro de cada jogo, o cabeçalho mostra a fase ou a dificuldade da fase aleatória; a semente permanece interna. No cabeçalho, a lua ativa o modo escuro e o sol ativa o claro, com ícones de traço monocromático. A aba “Sua vez” não aparece; selecione Dica para abrir o quadro de raciocínio.
 
 Na seção azul (Linhas), a ordem é Slantwise, Underpass, Inflow, Seams e Perforate. Halfway é o terceiro em Posição (vermelha), e Dial fecha Padrões (amarela). Em Configurações, a Grade compacta usa cartões leves: Calendário e Fases ficam lado a lado em uma faixa abaixo do nome em todas as telas. Você também pode ajustar idioma e aparência. O navegador lembra essas preferências. A seção Sobre o projeto fica ao lado do cartão de Preferências no computador e abaixo dele no celular.
 
-O modo livre é o padrão. Ative Modo assistido dentro de qualquer jogo para bloquear uma jogada que torna o tabuleiro impossível de resolver, sem revelar a solução. Se a verificação não for conclusiva, o jogo informa isso. Dica, Desfazer e Reiniciar são controles separados. O reinício pede confirmação dentro do jogo e não apaga fases concluídas. A Dica lê o tabuleiro atual: indica o primeiro movimento, destaca uma jogada que permite continuar ou aponta uma jogada conflitante para revisar. Não joga por você nem mostra a solução inteira. O cartão mostra a mesma figura do tabuleiro para indicar a peça, com nome acessível. O × é uma anotação, não uma restrição.
+O modo livre é o padrão. Ative Modo assistido dentro de qualquer jogo para bloquear uma jogada que torna o tabuleiro impossível de resolver, sem revelar a solução. Se a verificação não for conclusiva, o jogo informa isso. Dica, Desfazer e Reiniciar são controles separados. O reinício pede confirmação dentro do jogo e não apaga fases concluídas. A Dica lê o tabuleiro atual: indica o primeiro movimento, destaca uma jogada que permite continuar ou aponta uma jogada conflitante para revisar. Com pelo menos três decisões comprovadamente incompatíveis, a Dica pode restaurar a última posição que você alcançou e ainda tinha solução, mesmo que o tabuleiro estivesse vazio. Desfazer reverte essa recuperação. A Dica não acrescenta peças da solução nem mostra a resposta inteira. O cartão mostra a mesma figura do tabuleiro para indicar a peça, com nome acessível. O × é uma anotação, não uma restrição.
 
 Os controles compactos Como jogar e Modo assistido usam ícones desenhados e têm 32 px de altura visual, com área de toque de 44 px. O aviso Sua vez fica em um quadro separado do tabuleiro.
 
 [Modo offline](docs/engenharia/pwa.md)
 
 Use **Menu** para voltar ao catálogo. O botão **⋯**, na mesma linha, abre as opções do jogo, incluindo a fase aleatória, e escurece o fundo. Para mudar idioma, tema ou visualização do catálogo, volte ao Menu e abra Configurações. Ao concluir, uma animação discreta indica a vitória e aparecem as setas de fase anterior e próxima fase.
+
+Uma vitória nova reúne três pontos coloridos ao redor da marca cursiva autêntica no centro do tabuleiro. O ponto final pinga, pequenas formas celebram e a animação desaparece; o resultado e a navegação permanecem visíveis. O movimento reduzido desativa a celebração.
 
 As fases da campanha ganham contorno contínuo quando concluídas sem usar o modo assistido, pontilhado quando houve assistência; vitórias antigas sem modo registrado exibem apenas o ✓. O estado de conclusão fica no botão da fase, sem uma legenda separada no jogo.
 
@@ -977,7 +979,7 @@ python3 tools/check-edition.py
 <details>
 <summary>Jogabilidade, teclado e compartilhamento</summary>
 
-Quem começa pelo desafio diário pode experimentar a fase 1 sem perder o desafio. No computador, grades pequenas têm escala menor; nas grandes, o tabuleiro ganha espaço. No celular, grades de mais de dez casas têm ampliação opcional. As setas movem o foco e Enter alterna a marca; U/H/R desfazem, pedem dica e reiniciam. Nos jogos de ciclo, 1–3 escolhem as marcas disponíveis e 0 apaga. O painel de vitória conserva o tabuleiro visível e permite compartilhar um cartão de resultado sem revelar a solução nem dados salvos.
+Quem começa pelo desafio diário pode experimentar a fase 1 sem perder o desafio. No computador, grades pequenas têm escala menor; nas grandes, o tabuleiro ganha espaço. No celular, os tabuleiros se ajustam à largura disponível, sem botão de ampliação. O gesto de pinça é bloqueado durante as partidas; a rolagem com um dedo e a ampliação fora do jogo continuam disponíveis. As setas movem o foco e Enter alterna a marca; U/H/R desfazem, pedem dica e reiniciam. Nos jogos de ciclo, 1–3 escolhem as marcas disponíveis e 0 apaga. O painel de vitória conserva o tabuleiro visível e permite compartilhar um cartão de resultado sem revelar a solução nem dados salvos.
 
 </details>
 

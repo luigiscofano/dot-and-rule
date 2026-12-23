@@ -27,13 +27,15 @@ try {
     await selectPlayLanguage(page,'pt-BR');
     await page.locator('#difficulty').selectOption('expert');
     await select('generate');
-    await page.getByText(/Muito difícil .*v3-\d+/).waitFor();
-    const current=await page.locator('.eyebrow').textContent();
+    const activeKey=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('dot-and-rule.save.v1')).active);
+    await page.locator('.phase-toggle .eyebrow').filter({hasText:/^Muito difícil$/}).waitFor();
+    const current=await activeKey();
+    assert.match(current,/^06:expert:v3-\d+$/);
     const board=await page.locator('.field .graph').innerHTML();
     assert.ok(board.includes('root'));
     await page.reload();
-    await page.getByText(/Muito difícil .*v3-\d+/).waitFor();
-    assert.equal(await page.locator('.eyebrow').textContent(),current);
+    await page.locator('.phase-toggle .eyebrow').filter({hasText:/^Muito difícil$/}).waitFor();
+    assert.equal(await activeKey(),current);
     assert.equal(await page.locator('.field .graph').innerHTML(),board);
     // Abre um mapa real de cada gerador, além do fluxo pelo Worker acima.
     for(const game of games){
@@ -47,7 +49,9 @@ try {
       },{key,session:newSession(getLevel(key))});
       await page.goto((process.env.APP_URL??'http://127.0.0.1:8765/')+'?check-expert='+game.id+'#game-'+game.id);
       await page.getByRole('heading',{name:game.title,exact:true}).waitFor();
-      assert.ok((await page.locator('.eyebrow').textContent()).includes(key.split(':')[2]));
+      assert.equal(await page.locator('.phase-toggle .eyebrow').textContent(),'Muito difícil');
+      // A semente é mantida no armazenamento, somente a dificuldade aparece.
+      assert.equal(await activeKey(),key);
       assert.ok(await page.locator('.field button:not([disabled])').count(),game.title);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),game.title+' transbordou');
     }

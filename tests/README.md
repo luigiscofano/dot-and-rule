@@ -26,6 +26,7 @@ O navegador testa a grade compacta em 320, 390 e 1440 px, a vista regular, os fi
 A regressão de navegação abre os 16 jogos por toque, clique e teclado, partindo do catálogo rolado, e verifica o topo e o título visível ao abrir um jogo, retornar ao catálogo e navegar pelo histórico. Os endereços dos quatorze legados voltam ao catálogo sem abrir um tabuleiro.
 
 - `node --test tests/board-hints.test.mjs`: segue as dicas nas 1600 fases oficiais e em amostras aleatórias dos 16 jogos nas quatro dificuldades; verifica correções, traduções, desenhos das peças, escolha de uma dedução local, soluções alternativas e que o histórico não muda.
+- `node --test tests/hint-recovery.test.mjs`: testa recuperação de Dica em todos os 16 motores, limiar, alternativas válidas, histórico não monotônico, prova desconhecida e reversibilidade. `node tests/hint-recovery-browser.mjs`: verifica a recuperação real pelo botão Dica no celular/computador, quatro idiomas, ausência de link extra, cooldown, cronômetro e preservação de créditos/recordes.
 - `node --test tests/*.test.mjs`: ações, vitória, desfazer/refazer, anotações,
   retomada, geração por semente e chaves de dicas nos quatro idiomas.
 - `tests/browser.mjs`: navega com Chromium em 320×640, 390×844, 844×390 e
@@ -124,6 +125,8 @@ recupera o progresso e testa a navegação após a vitória.
 
 O teste de vitória confere a ordem dos três efeitos, os botões disponíveis durante a animação e a conclusão estática após recarregar ou com movimento reduzido. No teste de recarga real, `location.reload()` evita que a automação do Firefox transforme a recarga de uma rota dinâmica em navegação nova.
 
+`node tests/compact-hints-browser.mjs` percorre os 16 jogos, os quatro idiomas e os temas claro e escuro em celular e computador, verifica o cartão conciso, a marcação azul neutra, o realce duplo de revisão, as ilustrações e a apresentação de texto e casa alvo sem botão adicional; também cobre a fase 100 dos 16 jogos a 320 px, além da hachura de uma marca individual em todas as mecânicas.
+
 A suíte de navegador usa um relógio simulado para verificar o intervalo de 5 s entre dicas, bloqueio durante o redesenho, cobertura cinza que recua da direita para a esquerda, liberação automática e modo sem animação.
 
 - `node --test tests/legacy-catalog.test.mjs`: garante que retirar jogos não apaga campanhas nem partidas antigas e não os torna selecionáveis.
@@ -144,9 +147,11 @@ A suíte de navegador cobre as três páginas do hub, a persistência de idioma/
 
 - `node --test tests/tandem-calibration.test.mjs`: verifica solução única, ordem crescente, aumento da carga em cada fase média a extrema, camadas de dedução, migração do progresso e impressão. O teste editorial de navegador verifica a fase final em 320 e 1440 px, com toque/clique reversível.
 
-`node --test tests/attempt-clock.test.mjs` verifica o relógio monotônico e a separação de sessão/conclusão; `difficulty-signals.test.mjs` distingue créditos sem rascunho e dados incompatíveis de grades de desenvolvimento substituídas. `node tests/attempt-browser.mjs` verifica saída e reentrada, conclusão e cronômetro opcional no navegador. A prova de impressão inclui 16 revistas individuais e três edições mistas, com gabaritos separados.
+`node --test tests/attempt-clock.test.mjs` verifica o relógio monotônico e a separação de sessão/conclusão; `difficulty-signals.test.mjs` distingue créditos sem rascunho e dados incompatíveis de grades de desenvolvimento substituídas. `node tests/attempt-browser.mjs` verifica saída e reentrada, conclusão e cronômetro opcional discreto acima do tabuleiro. Os testes de navegador também conferem a semente interna e a ausência de botão de ampliação. O teste da tentativa verifica bloqueio de pinça dentro da partida e gestos livres no menu, sem cancelar os toques de um dedo. A prova de impressão inclui 16 revistas individuais e três edições mistas, com gabaritos separados.
 
 `node --test tests/personal-bests.test.mjs` verifica as quatro comparações de recordes, modos de assistência, valores inválidos, migração, mesclagem e localização. Com a aplicação servida por HTTP, `node tests/personal-bests-browser.mjs` resolve fases pelo tabuleiro, repete com tempos controlados e verifica a vitória, o painel de progresso, os idiomas, as tentativas sem cronômetro e a recarga em telas de 320 e 1440 pixels.
 
 
 Os testes de regras ilustradas conferem que todos os jogos possuem pelo menos dois contrastes (solução correta e configuração que viola uma regra), verificados pelo validador real, textos nos quatro idiomas e figuras inertes. A validação visual cobre regras rápidas e Como jogar em diferentes larguras.
+
+A validação de vitória E2 em `victory-browser.mjs` conclui os 16 jogos com clique real no celular e computador. Verifica o centro da grade, assinatura autêntica, camada inerte, remoção após o efeito ou navegação, ausência de repetição após recarga, e movimento reduzido do sistema e das configurações.

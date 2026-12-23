@@ -531,37 +531,6 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
   position:fixed; inset:0; z-index:2; pointer-events:none; overflow:hidden;
   clip-path:inset(var(--hub-top) 0 0);
 }
-/* O selo desenha o traço, carimba o check e solta um só brilho; nada cobre os botões. */
-.victory-mark :is(.victory-ring,.victory-tick,.victory-flourish) { transform-box:view-box; transform-origin:center; }
-.victory-flourish { opacity:0; }
-@media(prefers-reduced-motion:no-preference) {
-  .victory-fresh { animation:victory-arrive 280ms cubic-bezier(.22,.75,.25,1) both; }
-  .victory-fresh .victory-ring {
-    stroke-dasharray:1; transform:rotate(-90deg);
-    animation:victory-ink 315ms 25ms cubic-bezier(.32,.68,.34,1) both;
-  }
-  .victory-fresh .victory-tick {
-    stroke-dasharray:1;
-    animation:victory-ink 190ms 245ms ease-out both, victory-stamp 360ms 245ms cubic-bezier(.24,.8,.34,1) both;
-  }
-  .victory-fresh .victory-flourish { animation:victory-flourish 370ms 335ms ease-out both; }
-}
-@keyframes victory-arrive {
-  from { opacity:.84; transform:translateY(4px); }
-  to { opacity:1; transform:translateY(0); }
-}
-@keyframes victory-ink { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
-@keyframes victory-stamp {
-  0% { transform:scale(.85); }
-  56% { transform:scale(1.1); }
-  100% { transform:scale(1); }
-}
-@keyframes victory-flourish {
-  0% { opacity:0; transform:scale(.72); }
-  24% { opacity:.73; }
-  100% { opacity:0; transform:scale(1); }
-}
-
 .phase-picker .levels { container-type:inline-size; }
 /* O traço distingue o modo sem depender de cor nem ocupar o anel de foco. */
 .phase-picker .levels button[data-completion] { position:relative; display:flex; justify-content:center; align-items:center; gap:2px; }
@@ -664,7 +633,6 @@ button.menu-back:not(:disabled):hover { background:var(--red); border-color:var(
 .quick-example svg .quick-change { outline:0; stroke:var(--red); stroke-dasharray:2 1; }
 .quick-example .rot-copies { gap:4px; }
 .quick-example .rot-copies figcaption { font-size:8px; }
-.notice .hint-jump { display:block; min-height:44px; padding-inline:0; color:var(--ink); text-decoration:underline; text-underline-offset:.2em; }
 .quick-steps { margin:0; padding-inline-start:1.2em; }
 .quick-steps li+li { margin-top:3px; }
 /* Cada par se ajusta ao cartão, inclusive pistas fora da borda do tabuleiro. */
@@ -950,6 +918,23 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
 .play-layout .field .backbeat-row-counts span { padding-inline:3px; border-inline-start:2px solid transparent; }
 .play-layout .field .backbeat-row-counts .row-complete { border-inline-start-color:var(--ink); font-weight:750; }
 
-/* Dica de erro comprovado: contorno forte e padrão diagonal sem cobrir a peça. */
-.field [data-board-hint=error] { outline:3px double var(--red); outline-offset:-3px; box-shadow:inset 0 0 0 1px var(--red); background-image:repeating-linear-gradient(135deg,transparent 0 8px,color-mix(in srgb,var(--red) 12%,transparent) 8px 10px); }
+/* A orientação não é uma derrota: um único azul calmo no cartão e no tabuleiro.
+   Traço interrompido para próximo passo, traço duplo e hachura para revisão. */
+.play-layout { --hint-mark:#416782; }
+:root[data-theme=dark] .play-layout { --hint-mark:#a8c6dd; }
+@media(prefers-color-scheme:dark) { :root[data-theme=auto] .play-layout { --hint-mark:#a8c6dd; } }
+.play-layout .notice,.play-layout .notice.warning { background:var(--card); border-color:var(--fine); min-height:0; color:var(--ink); }
+.play-layout .notice b { color:var(--hint-mark); margin-bottom:5px; }
+.play-layout .field [data-board-hint] { outline-color:var(--hint-mark); }
+/* A hachura fica atrás do símbolo, inclusive em uma única casa. O !important
+   evita que o fundo de região/casa preenchida a apague em Tandem ou outros jogos. */
+.play-layout .field [data-board-hint=error] { outline:3px double var(--hint-mark)!important; outline-offset:-3px!important; box-shadow:inset 0 0 0 1px var(--hint-mark); background-image:repeating-linear-gradient(135deg,transparent 0 5px,color-mix(in srgb,var(--hint-mark) 17%,transparent) 5px 6.5px)!important; }
+.play-layout .field [data-board-hint=error]:focus-visible { outline-offset:2px!important; }
 .tutorial-cases {border-inline-start:3px solid var(--red);padding-inline-start:12px;overflow-wrap:anywhere;}
+
+/* Em telas curtas, o mesmo cartão pode subir para junto do tabuleiro.
+   Continua no fluxo normal; não encobre casas nem cria outro botão. */
+@media(max-width:919px){
+  .play-layout.hint-near-board { grid-template-areas:"intro" "hint" "field" "sidebar" "save"; }
+  .play-layout.hint-near-board > [data-active-hint] { grid-area:hint; width:min(100%,530px); margin-inline:auto; }
+}
