@@ -79,6 +79,8 @@ Los controles compactos Cómo jugar y Modo asistido tienen iconos propios, 32 px
 
 Usa **Menu** para volver al catálogo. El botón **⋯**, en la misma fila, abre las opciones del juego, incluido el nivel aleatorio, y oscurece el fondo. Para cambiar el idioma, el tema o la vista del catálogo, vuelve al Menú y abre Ajustes. Al ganar, una animación breve da paso a las flechas del nivel anterior y siguiente.
 
+Una victoria nueva reúne tres puntos de color alrededor de la marca cursiva auténtica en el centro del tablero. Cae el punto final, las formas celebran y la animación desaparece; el resultado y la navegación siguen visibles. El movimiento reducido desactiva la celebración.
+
 En la campaña, un contorno continuo indica una victoria sin modo asistido, un contorno punteado indica que se utilizó y las victorias antiguas sin modo registrado muestran solo una marca de verificación. El estado de finalización queda en el botón del nivel, sin una leyenda aparte en el juego.
 
 </details>

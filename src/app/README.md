@@ -161,3 +161,7 @@ A vitória só registra tempos de tentativas realizadas com o cronômetro ativo 
 ### Regras ilustradas
 
 `rule-examples.mjs` mantém comparações verificadas pelo motor: a solução deve vencer e o contraste não pode vencer. Cada condição recebe desenhos, marcação nas casas e explicação nos quatro idiomas em Como jogar. Regras rápidas apresentam uma solução inteira e um contraste, não apenas o primeiro movimento. As ilustrações são estáticas e não leem nem alteram a partida atual.
+
+### Celebração E2
+
+`victory-celebration.mjs` coloca uma camada SVG inerte no centro da grade real (inclusive a grade do Backbeat, sem seus contadores externos), apenas na transição de vitória. Três pontos orbitam, o símbolo vetorial oficial surge, o ponto final pinga e doze formas celebram temporariamente. A camada é removida por ciclo de animação e limite de tempo de 2,25 s; também some ao sair, redesenhar, ocultar a aba ou ativar movimento reduzido. O cartão de vitória e as informações de recorde mantêm a navegação e o anúncio acessível.

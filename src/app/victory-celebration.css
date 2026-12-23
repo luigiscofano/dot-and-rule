@@ -1,0 +1,28 @@
+/* Uma camada decorativa e temporária, sem mudança de geometria nem captura
+   de ponteiro. O tabuleiro permanece livre de sobreposição depois da vitória. */
+.victory-celebration-host { position:relative; }
+.victory-celebration {
+  position:absolute; inset:0; width:100%; height:100%; z-index:8;
+  pointer-events:none; overflow:hidden;
+}
+.victory-celebration * { pointer-events:none; }
+.victory-celebration-medallion { filter:drop-shadow(0 2px 3px #1d1e1a32); }
+.victory-mark .victory-disk { fill:var(--red); stroke:none; }
+.victory-mark .victory-check { stroke:var(--paper); stroke-width:2.5; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+@media(prefers-reduced-motion:no-preference) {
+  .victory-fresh { animation:victory-arrive 300ms cubic-bezier(.22,.75,.25,1) both; }
+  .victory-fresh .victory-disk { transform-box:view-box; transform-origin:center; animation:victory-disk-grow 480ms 110ms cubic-bezier(.20,.8,.34,1) both; }
+  .victory-fresh .victory-check { stroke-dasharray:1; animation:victory-check-draw 260ms 340ms ease-out both; }
+}
+@keyframes victory-arrive {
+  from { opacity:.78; transform:translateY(8px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes victory-disk-grow {
+  0% { opacity:0; transform:scale(.3); }
+  62% { opacity:1; transform:scale(1.14); }
+  100% { opacity:1; transform:scale(1); }
+}
+@keyframes victory-check-draw { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+@media(prefers-reduced-motion:reduce) { .victory-celebration { display:none!important; } }
+:root[data-reduce-motion=true] .victory-celebration { display:none!important; }

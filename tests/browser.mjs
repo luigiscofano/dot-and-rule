@@ -265,8 +265,8 @@ async function checkHubAndVictoryMotion(){
       for(const action of ['c3','c6','c11']) await control(action).tap();
       const fresh=page.locator('.victory-fresh');
       await fresh.waitFor();
-      assert.equal(await fresh.locator('.victory-ring').evaluate(el=>getComputedStyle(el).animationName),
-        reducedMotion==='reduce'?'none':'victory-ink');
+      assert.equal(await fresh.locator('.victory-disk').evaluate(el=>getComputedStyle(el).animationName),
+        reducedMotion==='reduce'?'none':'victory-disk-grow');
       assert.equal(await control('advance').isEnabled(),true);
       await reloadDocument(page);
       await page.locator('.victory').waitFor();
