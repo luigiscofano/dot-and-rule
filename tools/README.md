@@ -65,3 +65,5 @@ O roteiro da galeria captura o catálogo diretamente na abertura, sem abrir uma 
   exigir busca em profundidade. As cinco âncoras históricas de Inflow antes ambíguas foram corrigidas;
   suas chaves e crédito de conclusão permanecem. Os mapas originais
   continuam disponíveis para o arquivo diário antigo.
+
+- `node tools/build-halfway-calibration.mjs` regenera os mapas de Halfway e preserva a ordem dos IDs. `halfway-deduction-profile.mjs` verifica ligações forçadas sem busca por tentativas; a auditoria geral lê os mapas efetivos da campanha.

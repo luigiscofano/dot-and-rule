@@ -70,7 +70,7 @@ export const campaignKey = (id, n) => id + ':' + n;
 export function campaignRevision(k) {
   const [id,n,seed]=k.split(':');
   const daily=dailyFromKey(k);
-  if(daily) return daily.phase ? campaignRevision(campaignKey(daily.id,daily.phase)) : 1;
+  if(daily) return daily.phase ? campaign.find(game=>game.id===daily.id).levels.find(entry=>entry.number===daily.phase)?.revision??1 : 1;
   if(seed!==undefined) return 1;
   return campaignEntry(id,Number(n))?.revision??1;
 }
@@ -111,6 +111,13 @@ export function readSave(storage) {
       save.sessions[k] = gameId==='06'&&seed===undefined?migrateInflowDraft(Number(phase),s):s;
       const completion=raw.completed?.[k];
       if (completion===true||completion==='assisted'||completion==='unassisted') save.completed[k]=completion;
+    }
+    // O crédito histórico sobrevive à revisão da grade e à limpeza do
+    // rascunho incompatível, inclusive depois de salvar novamente.
+    for(const [k,completion] of Object.entries(raw.completed??{})){
+      const [id,n,seed]=k.split(':');
+      if(seed===undefined&&validKey(k)&&campaignEntry(id,Number(n))?.rebalance&&
+        (completion===true||completion==='assisted'||completion==='unassisted'))save.completed[k]=completion;
     }
     if (typeof raw.active === 'string' && validKey(raw.active) && gameFor(raw.active.split(':')[0])) {
       save.active = raw.active;

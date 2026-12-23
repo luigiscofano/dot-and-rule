@@ -76,3 +76,22 @@ node --test tests/campaign-expansion.test.mjs tests/board-hints.test.mjs
 node tools/daily-ledger.mjs check
 node tools/build-offline.mjs --check
 ```
+
+## Recalibração de Halfway
+
+A campanha conserva a ordem e os dez tabuleiros fáceis publicados. Os
+90 outros mapas são inéditos e menos densos, com dimensões máximas de
+8 × 8 e 12 pares. Os 100 podem ser resolvidos por ligações forçadas
+(única alternativa para uma ponta ou losango); a prova de unicidade
+independente também esgota cada busca. A nota média do motor por faixa
+passa de 18,6 para 15,5 em Médio, 76,3 para 25,8 em Difícil, 145,4
+para 37,8 em Muito difícil e 190,2 para 51 em Extremamente difícil. A
+última fase passa de 29 para 12 pares, de 124 para 29 ligações
+candidatas e de 564 para 13 nós de prova. A medida ordinal permanece
+estritamente crescente e não é tempo de resolução medido em jogadores.
+
+A versão anterior fica intacta em `campaign.mjs` e `campaign-expansion.mjs`.
+O módulo `campaign-halfway-calibration.mjs` aplica a versão atual com os
+mesmos IDs e uma revisão adicional dos mapas substituídos. As vitórias
+antigas mantêm o crédito; rascunhos incompatíveis recomeçam e os dez
+tabuleiros intactos e os diários históricos conservam a revisão.

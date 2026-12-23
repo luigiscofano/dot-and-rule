@@ -558,6 +558,8 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 
 **Progression:** Start by reflecting endpoints around isolated diamonds. Later, several pairs can share a potential midpoint; preserving unique endpoints and unused diamonds becomes decisive.
 
+The current 100-level Halfway campaign keeps the ten introductory boards and reduces visual crowding: later boards never exceed 8 × 8 or 12 pairs. Every phase has a unique solution and a chain of forced matches; completion credit and historical daily puzzles are retained. An incompatible draft of a replaced board starts fresh.
+
 [![Independent practice diagram: Halfway](docs/edition/24-halfway/practice.png)](docs/edition/24-halfway/practice.png)
 
 <a href="docs/galeria/jogos/24-desktop-light.webp"><img src="docs/galeria/jogos/24-desktop-light.webp" width="225" alt="Halfway · Real screenshots"></a>
