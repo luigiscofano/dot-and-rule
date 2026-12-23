@@ -100,7 +100,9 @@ for(const width of [320,390,844,1440]){
        await p.locator('[data-action="hint"]').click();
        assert.ok(await p.locator('.notice').isVisible(),g.title+' / dica da fase 100');
        if(g.id==='28'){
-         const board=p.locator('.board.tandem');
+         // A ajuda rápida também contém miniaturas do tabuleiro; só a grade jogável conta.
+         const board=p.locator('.play-layout > .field > .board.tandem');
+         assert.equal(await board.count(),1,'Tandem: um único tabuleiro jogável');
          const cells=board.locator('.cell');
          assert.equal(await cells.count(),256,'Tandem: tabuleiro final completo');
          assert.ok(await cells.evaluateAll(nodes=>nodes.every(node=>{
