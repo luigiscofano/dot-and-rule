@@ -1227,7 +1227,15 @@ try {
     const hintPanel=page.locator('.notice');
     assert.match(await hintPanel.textContent(),/^Reasoning.+/s);
     await hintPanel.locator('.hint-icon[aria-hidden="true"]').waitFor({state:'visible'});
-    assert.equal(await hintPanel.evaluate(panel=>getComputedStyle(panel).gridArea),'auto');
+    // Em uma tela curta, o cartão pode subir em fluxo para acompanhar a casa alvo.
+    const hintPlacement=await hintPanel.evaluate(panel=>({
+      area:getComputedStyle(panel).gridArea,
+      near:panel.parentElement.classList.contains('hint-near-board'),
+      before:panel.nextElementSibling?.classList.contains('field')??false,
+      narrow:matchMedia('(max-width: 919px)').matches,
+    }));
+    if(hintPlacement.near) assert.deepEqual(hintPlacement,{area:'hint',near:true,before:true,narrow:true});
+    else assert.equal(hintPlacement.area,'auto');
     await press('l2');
     assert.equal(await hintPanel.count(),0);
     assert.equal(await tutorial.getAttribute('aria-haspopup'),'dialog');
