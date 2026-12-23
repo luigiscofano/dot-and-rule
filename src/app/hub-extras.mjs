@@ -1,3 +1,4 @@
+import {catalogGroups,catalogNumbers} from './entrance.mjs';
 import {personalBestsSection} from './personal-best-ui.mjs';
 import {dailyProgress} from './settings-data.mjs';
 import {catalogIcon} from './catalog-icons.mjs';
@@ -103,8 +104,10 @@ export function progressPage({t,action,games,levelsFor,completed,tier,date=new D
 
 export function paperPage({t,action,gameFor,levelsFor,books,book,addGame,language=0}){
   const [editions,,,,,summary]=magazineLabels(language);
+  // A lista visual acompanha a estante; a composição das revistas prontas e a ordem dos cadernos salvos permanecem estáveis.
+  const displayIds=[...catalogNumbers(catalogGroups,paperIds.map(gameFor)).keys()];
   const mixed=mixedMagazineIds.map((id,i)=>{const e=mixedMagazine(id,language,levelsFor),color=['position','lines','patterns'][i];return action('paper-magazine-'+id,`<span class="extra-emblem" data-category="${color}"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 4h13l5 5v19H7zM20 4v6h5M11 15h10M11 20h10"/></svg></span><strong>${e.title}</strong><small>${e.description}</small>`,{className:'paper-magazine-card mixed-edition',attrs:'aria-haspopup="dialog"'});}).join('');
-  const magazines=`<section class="paper-panel paper-magazines" aria-labelledby="magazines-title"><h2 id="magazines-title">${editions}</h2><div class="paper-mixed-grid">${mixed}</div><p>${summary}</p><div class="paper-magazine-grid">${paperIds.map(id=>{const game=gameFor(id);return action('paper-magazine-'+id,`${emblem(game)}<strong>${game.title}</strong><small>40 ${t('paper-level-count')}</small>`,{className:'paper-magazine-card',attrs:'aria-haspopup="dialog"'});}).join('')}</div></section>`;
+  const magazines=`<section class="paper-panel paper-magazines" aria-labelledby="magazines-title"><h2 id="magazines-title">${editions}</h2><div class="paper-mixed-grid">${mixed}</div><p>${summary}</p><div class="paper-magazine-grid">${displayIds.map(id=>{const game=gameFor(id);return action('paper-magazine-'+id,`${emblem(game)}<strong>${game.title}</strong><small>40 ${t('paper-level-count')}</small>`,{className:'paper-magazine-card',attrs:'aria-haspopup="dialog"'});}).join('')}</div></section>`;
   const name=entry=>entry.name||t('paper-booklet')+' '+entry.id;
   const trash='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12M8 6V3.5h4V6m-6 0 .8 11h6.4L14 6M9 9v5m2-5v5"/></svg>';
   const visibleKeys=entry=>entry.keys.filter(key=>paperIds.includes(key.split(':')[0]));
@@ -117,7 +120,7 @@ export function paperPage({t,action,gameFor,levelsFor,books,book,addGame,languag
   </section>`;
   if(!book)return `<main class="hub-extra paper-hub">${heading(t('hub-paper'),t('paper-intro'))}${magazines}${library}<p id="paper-status" role="status"></p></main>`;
   const count=includedPhases(book).length;
-  const gameOptions=paperIds.map(id=>`<option value="${id}" ${id===addGame?'selected':''}>${gameFor(id).title}</option>`).join('');
+  const gameOptions=displayIds.map(id=>`<option value="${id}" ${id===addGame?'selected':''}>${gameFor(id).title}</option>`).join('');
   const levelOptions=levelsFor(addGame).map(({number,difficulty},i)=>`<option value="${number}">${t('level')} ${i+1}${difficulty?' · '+t(difficulty):''}</option>`).join('');
   const visible=visibleKeys(book);
   const rows=visible.map((key,index)=>{
@@ -142,7 +145,7 @@ export function paperPage({t,action,gameFor,levelsFor,books,book,addGame,languag
       </section>
       <section class="paper-panel paper-booklet-settings"><h2>${t('paper-print-options')}</h2>
         <div class="paper-booklet-fields"><label>${t('paper-layout')}<select id="paper-layout">${[1,2,4].map(n=>`<option value="${n}" ${book.layout===n?'selected':''}>${n}</option>`).join('')}</select></label>
-        <label>${t('paper-filter')}<select id="paper-filter"><option value="">${t('paper-all')}</option>${paperIds.map(id=>`<option value="${id}" ${id===book.filter?'selected':''}>${gameFor(id).title}</option>`).join('')}</select></label></div>
+        <label>${t('paper-filter')}<select id="paper-filter"><option value="">${t('paper-all')}</option>${displayIds.map(id=>`<option value="${id}" ${id===book.filter?'selected':''}>${gameFor(id).title}</option>`).join('')}</select></label></div>
         <p class="paper-print-note">A4 · ${t('paper-answers')}</p><p class="paper-print-note">${magazineLabels(language)[6]}</p>
         ${action('preview-paper',t('paper-preview')+' ('+count+')',{off:count===0,className:'primary extra-preview'})}
       </section>

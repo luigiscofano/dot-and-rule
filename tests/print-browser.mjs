@@ -36,6 +36,13 @@ try{
     assert.equal(await page.locator('#paper-add-game option').count(),16);
     assert.equal(await page.locator('#paper-filter option').count(),17);
     assert.equal(await page.locator('.paper-magazine-grid .paper-magazine-card').count(),16);
+    const displayOrder=['28','27','24','01','03','25','07','06','13','21','26','30','22','29','08','20'];
+    assert.deepEqual(await page.locator('#paper-add-game option').evaluateAll(options=>options.map(o=>o.value)),displayOrder);
+    assert.deepEqual(await page.locator('#paper-filter option').evaluateAll(options=>options.map(o=>o.value).filter(Boolean)),displayOrder);
+    assert.deepEqual(await page.locator('.paper-magazine-grid .paper-magazine-card').evaluateAll(cards=>cards.map(c=>c.dataset.action.slice(-2))),displayOrder);
+    for(const [id,category] of [['21','lines'],['22','patterns']]){
+      assert.equal(await page.locator('[data-action=paper-magazine-'+id+'] .extra-emblem').getAttribute('data-category'),category);
+    }
     assert.equal(await page.locator('.paper-mixed-grid .paper-magazine-card').count(),3);
     await page.locator('[data-action="paper-magazine-28"]').click();
     const magazine=page.locator('.paper-preview-dialog');

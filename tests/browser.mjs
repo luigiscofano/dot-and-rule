@@ -357,7 +357,7 @@ async function checkDailyPage(){
       await progress.waitFor();
       const progressIds=()=>progress.locator('.extra-progress-card').evaluateAll(cards=>cards.map(card=>card.dataset.action.slice(-2)));
       const originalOrder=await progressIds();
-      assert.deepEqual(originalOrder,['28','27','24','01','03','25','07','06','13','22','26','30','21','29','08','20']);
+      assert.deepEqual(originalOrder,['28','27','24','01','03','25','07','06','13','21','26','30','22','29','08','20']);
       await page.locator('[data-action="progress-reorder"]').click();
       const orderEditor=page.locator('.progress-order-dialog');
       await orderEditor.locator('li').first().locator('[data-order-down]').click();
@@ -645,6 +645,19 @@ async function checkMenuPresentation(){
         }
       };
       await checkEmblems();
+      const checkSwap=async()=>{
+        assert.deepEqual(await cards.evaluateAll(entries=>entries.map(card=>card.dataset.action.slice(-2))),
+          ['28','27','24','01','03','25','07','06','13','21','26','30','22','29','08','20']);
+        for(const [id,category] of [['21','lines'],['22','patterns']]){
+          const card=catalog.locator('[data-action=g'+id+']');
+          assert.equal(await card.getAttribute('data-category'),category);
+          assert.deepEqual(await card.locator('.guide-emblem').evaluate(el=>{
+            const surface=el.closest('.catalog--compact')?getComputedStyle(el.closest('.catalog-guide-card')):getComputedStyle(el);
+            return [surface.backgroundColor,getComputedStyle(el).color];
+          }),expectedEmblems[category]);
+        }
+      };
+      await checkSwap();
       assert.equal(await cards.locator('.guide-emblem svg[aria-hidden="true"]').count(),total);
       assert.equal(await cards.locator('img').count(),0);
       assert.equal(await cards.first().evaluate(el=>getComputedStyle(el.closest('.guide-card')).backgroundColor),'rgb(255, 250, 240)');
@@ -705,6 +718,7 @@ async function checkMenuPresentation(){
       assert.equal(await page.locator('.catalog--compact').count(),1);
       assert.equal(await catalog.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width<=760?2:width<=1019?3:6);
       await checkEmblems();
+      await checkSwap();
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
       await cards.first().click();
       await page.locator('.play-layout').waitFor();

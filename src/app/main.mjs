@@ -32,7 +32,7 @@ import {quickRules} from './quick-rules.mjs';
 import {canPrintFromBoard,printPhase,printPhaseLabel,printableBooklet,printSheets,printableMagazine,magazineKeys,magazineLabels,mixedMagazine,mixedMagazineIds} from './print-phase.mjs';
 import {revealHintNotice} from './hint-viewport.mjs';
 import {boardKeydown,focusAfterAction} from './keyboard.mjs';
-import {catalogNumbers,entranceCopy,gameFromHash,gameMenu,showOpening,themeIcon,wordmark} from './entrance.mjs';
+import {catalogGroups,catalogNumbers,entranceCopy,gameFromHash,gameMenu,showOpening,themeIcon,wordmark} from './entrance.mjs';
 import {enableButtonMotion} from './button-motion.mjs';
 import {archiveRound,archiveStartFor,openDailyCalendar} from './daily-calendar.mjs';
 import {dailyFromKey,dailyPuzzle,dailyStamp,dailyStreak,nextDailyRollover} from './daily-menu.mjs';
@@ -59,7 +59,7 @@ function renderAppUpdate(state=appInstall.state){
 panel?.addEventListener('click',event=>{
   if(event.target.closest('[data-pwa="update"]')) appInstall.update();
 });
-const groups = ['position','lines','patterns'];
+const groups = catalogGroups;
 const numbers = catalogNumbers(groups,games);
 const defaultProgressOrder=[...numbers.keys()];
 let progressOrder=readProgressOrder(storage,defaultProgressOrder),progressOrderDialog;
