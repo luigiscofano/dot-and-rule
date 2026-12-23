@@ -71,6 +71,11 @@ function syncAttemptTimer(){const el=root.querySelector('[data-attempt-timer]');
 function persistTimer(){if(clockKey&&save.sessions[clockKey]){save.sessions[clockKey].elapsedMs=clock.value();writeSave(storage,save);}}
 setInterval(syncAttemptTimer,250);
 window.addEventListener('pagehide',()=>{clock.pause();persistTimer();});
+// Voltar a um documento preservado pelo navegador inicia outra tentativa.
+window.addEventListener('pageshow',event=>{
+  if(!event.persisted)return;
+  if(!menu){startFresh(save.active);routeFromLocation();renderScreen(true);}
+});
 function clearPendingMove(){rejectedCycle=null;}
 const id = () => save.active.split(':')[0];
 function gameState() {

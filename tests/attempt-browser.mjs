@@ -25,6 +25,13 @@ try{
  await click('l1');
  assert.equal((await saved()).sessions['01:1'].board.dots.length,0);
  assert.equal((await saved()).completed['01:1'],'unassisted');
+ await click('c3');
+ // Navegar para outro documento e voltar também deve criar uma tentativa limpa.
+ // Se o navegador usar BFCache, o evento pageshow percorre a mesma regra.
+ await page.goto('about:blank');await page.goBack({waitUntil:'domcontentloaded'});
+ await page.locator('[data-attempt-timer]').waitFor();
+ assert.equal((await saved()).sessions['01:1'].board.dots.length,0);
+ assert.equal((await saved()).completed['01:1'],'unassisted');
  await action('menu').click();await action('view-settings').click();
  await page.locator('#menu-timer').uncheck();
  await action('view-menu').click();await action('catalog-levels-01').click();await click('l1');
