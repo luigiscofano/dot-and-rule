@@ -10,6 +10,7 @@ import {chooseCoverPair, coverIds, coversWon, generateCovers, underpassClue} fro
 import {generateRotation, rotate, rotationIds, rotationWon, unionInk} from '../logic/rotation-prints.mjs';
 import { campaign } from './campaign.mjs';
 import {campaignEntry} from './campaign-order.mjs';
+import {migrateInflowDraft} from './campaign-inflow-repairs.mjs';
 import {archivedDailyLevel,dailyDifficulties,dailyFromKey} from './daily-menu.mjs';
 import { checkInflow, flowChannels } from '../logic/inflow.mjs';
 import { tandemDomains, tandemHint, tandemVictory } from '../logic/tandem.mjs';
@@ -92,7 +93,7 @@ export function readSave(storage) {
     const validKey = k => {
       const parts=k.split(':'), [id,value,seed]=parts;
       if (!gameDefinitions.some(game => game.id === id)) return false;
-      if(parts.length===2)return /^(?:[1-9]|[1-4]\d|50)$/.test(value)&&Boolean(campaignEntry(id,Number(value)));
+      if(parts.length===2)return /^[1-9]\d*$/.test(value)&&Boolean(campaignEntry(id,Number(value)));
       if(value==='daily'||value==='daily-v2'||value==='daily-v3')return Boolean(dailyFromKey(k));
       if(parts.length!==3||!difficulties.includes(value))return false;
       const prefix=value==='expert'&&seed.startsWith(expertSeedPrefix)?expertSeedPrefix:
@@ -106,7 +107,8 @@ export function readSave(storage) {
           !s.board.shapes || !Array.isArray(s.undo) || !Array.isArray(s.redo)) continue;
       // Fases de desenvolvimento substituídas não podem carregar jogadas de outra grade.
       if ((s.campaignRevision??1) !== campaignRevision(k)) continue;
-      save.sessions[k] = s;
+      const [gameId,phase,seed]=k.split(':');
+      save.sessions[k] = gameId==='06'&&seed===undefined?migrateInflowDraft(Number(phase),s):s;
       const completion=raw.completed?.[k];
       if (completion===true||completion==='assisted'||completion==='unassisted') save.completed[k]=completion;
     }
@@ -141,7 +143,8 @@ export function getLevel(k) {
     const daily=dailyFromKey(k);
     const game=gameFor(id);
     if(!daily||!game) throw new Error('Invalid daily puzzle');
-    if(daily.phase) return getLevel(campaignKey(daily.id,daily.phase));
+    // A campanha pode corrigir pistas sem reescrever o desafio v1 de um dia passado.
+    if(daily.phase) return campaign.find(game=>game.id===daily.id).levels.find(entry=>entry.number===daily.phase).data;
     if(value==='daily-v3')return archivedDailyLevel(id,daily.date);
     if(dailyLevels.has(k)) return dailyLevels.get(k);
     const result=pickCalibrated(game,daily.difficulty,daily.seed,l=>won(id,l,newSession(l)));

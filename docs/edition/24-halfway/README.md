@@ -34,7 +34,7 @@ For each diamond, imagine reflecting a filled dot across it and check whether th
 ### Practice board
 Before and after · 347867
 
-### Ten campaign positions
+### Ten original boards (stable IDs)
 
 | # | Size | pairs | |
 |---|---|---:|---|
@@ -97,7 +97,7 @@ Para cada losango, imagine o reflexo de um ponto cheio em relação a ele e conf
 ### Tabuleiro de prática
 Antes e depois · 347867
 
-### Dez posições da campanha
+### Dez tabuleiros originais (IDs estáveis)
 
 | # | Tamanho | pares | |
 |---|---|---:|---|
@@ -160,7 +160,7 @@ Para cada rombo, imagina el reflejo de un punto lleno respecto a él y comprueba
 ### Tablero de práctica
 Antes y después · 347867
 
-### Diez posiciones de la campaña
+### Diez tableros originales (ID estables)
 
 | # | Tamaño | parejas | |
 |---|---|---:|---|
@@ -223,7 +223,7 @@ Pour chaque losange, imaginez le symétrique d’un point plein par rapport à l
 ### Plateau d’entraînement
 Avant et après · 347867
 
-### Dix positions de campagne
+### Dix plateaux d’origine (identifiants stables)
 
 | # | Taille | paires | |
 |---|---|---:|---|

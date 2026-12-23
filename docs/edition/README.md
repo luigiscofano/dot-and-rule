@@ -3,7 +3,7 @@
 [Projeto](../../README.md) · [Engenharia](../engenharia/README.md) · [Especificação](../referencia/Dot-and-Rule-Prompt.md)
 
 Cada ficha abre as regras, o gesto, a estratégia, um exemplo separado da
-campanha, as dez posições e uma amostra dos geradores em inglês, português
+campanha, os dez tabuleiros originais (por ID estável) e uma amostra dos geradores em inglês, português
 brasileiro, espanhol e francês. O PDF tem índice clicável e páginas A4,
 com texto selecionável. As métricas são sinais do tabuleiro, não uma nota
 de dificuldade humana.
@@ -25,8 +25,8 @@ Os 16 manuais ativos incorporam exemplos do renderizador web. Os seis volumes de
 O ID de cada jogo vem da edição original e continua o mesmo; por isso a sequência tem lacunas.
 Cada manual mostra as etapas do tutorial, com contorno tracejado indicando
 o gesto e um estado final verificado pelo motor; compara os tabuleiros
-ainda não resolvidos das fases 01, 05 e 10 e apresenta três amostras
-aleatórias com semente 2026. A campanha permanece sem gabaritos.
+ainda não resolvidos dos tabuleiros originais com IDs 01, 05 e 10 e apresenta três amostras
+aleatórias com semente 2026. As fichas não incluem gabaritos da campanha. Estes PDFs documentam os tabuleiros originais, não as 100 fases por jogo da edição atual. A página No Papel permite montar cadernos com todas as fases atuais e gabaritos separados. Veja [a progressão atual](../engenharia/campanha-50.md).
 As diferenças de tamanho e métricas devem ser lidas por jogo, nunca
 como uma escala comum ou como avaliação de pessoas.
 

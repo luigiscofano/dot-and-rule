@@ -34,7 +34,7 @@ An internal pair shared by overlapping windows consumes one unit in both clues a
 ### Practice board
 Before and after · 347856
 
-### Ten campaign positions
+### Ten original boards (stable IDs)
 
 | # | Size | intersection clues | |
 |---|---|---:|---|
@@ -97,7 +97,7 @@ Um par interno comum a janelas sobrepostas consome uma unidade em cada pista e o
 ### Tabuleiro de prática
 Antes e depois · 347856
 
-### Dez posições da campanha
+### Dez tabuleiros originais (IDs estáveis)
 
 | # | Tamanho | pistas nos cruzamentos | |
 |---|---|---:|---|
@@ -160,7 +160,7 @@ Una pareja interna común a ventanas superpuestas consume una unidad en ambas pi
 ### Tablero de práctica
 Antes y después · 347856
 
-### Diez posiciones de la campaña
+### Diez tableros originales (ID estables)
 
 | # | Tamaño | pistas en cruces | |
 |---|---|---:|---|
@@ -223,7 +223,7 @@ Une paire interne commune à deux fenêtres consomme une unité dans les deux in
 ### Plateau d’entraînement
 Avant et après · 347856
 
-### Dix positions de campagne
+### Dix plateaux d’origine (identifiants stables)
 
 | # | Taille | indices d’intersection | |
 |---|---|---:|---|

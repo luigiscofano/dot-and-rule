@@ -1,14 +1,14 @@
 **[Jogar no celular](https://luigiscofano.github.io/dot-and-rule/)** · **[Jogar no computador](https://luigiscofano.github.io/dot-and-rule/)**
 
-**Progresso** reúne as conclusões da campanha por jogo, distinguindo partidas com ajuda, sem ajuda e registros antigos. **No Papel** permite salvar vários cadernos nomeados neste dispositivo, adicionar qualquer uma das 800 fases dos 16 jogos ativos e imprimir um, dois ou quatro jogos por página A4, com os gabaritos no fim. Filtre a prévia e o PDF para um só jogo sem alterar o caderno salvo. Em Meus cadernos, selecione, crie ou exclua cadernos individualmente com confirmação, sem afetar o progresso dos jogos. O subtítulo “Pencil Puzzles” aparece no cabeçalho de todas as páginas e telas de jogo. Progresso usa a ordem do catálogo por padrão: toque no ícone de duas setas para abrir Reorganizar; arraste o cartão destacado ou use as setas, salve a ordem pessoal ou restaure a ordem do menu. A interface editorial apresenta emblemas maiores, cartões de papel arredondados, blocos compactos preenchidos e barras de progresso pela cor da categoria; tabuleiros, regras, fases e impressão continuam preservados. Os cartões de jogos têm um pequeno efeito de elevação ao passar o mouse ou manter o toque, sem alterar a cor do texto ou dos ícones; a preferência por movimento reduzido é respeitada. Um selo no canto superior direito do cartão indica todas as fases oficiais concluídas: um check pontilhado se houve ajuda (ou se há registro antigo sem modo conhecido) e uma coroa imperial dourada se todas as fases estão registradas sem ajuda. Pedir uma dica agora também conta como ajuda; os registros anteriores são preservados. Todos os cartões exibem o contador de fases da campanha, inclusive 0/50 antes da primeira vitória.
+**Progresso** reúne as conclusões da campanha por jogo, distinguindo partidas com ajuda, sem ajuda e registros antigos. **No Papel** permite salvar vários cadernos nomeados neste dispositivo, adicionar qualquer uma das 1.600 fases dos 16 jogos ativos e imprimir um, dois ou quatro jogos por página A4, com os gabaritos no fim. Filtre a prévia e o PDF para um só jogo sem alterar o caderno salvo. Em Meus cadernos, selecione, crie ou exclua cadernos individualmente com confirmação, sem afetar o progresso dos jogos. O subtítulo “Pencil Puzzles” aparece no cabeçalho de todas as páginas e telas de jogo. Progresso usa a ordem do catálogo por padrão: toque no ícone de duas setas para abrir Reorganizar; arraste o cartão destacado ou use as setas, salve a ordem pessoal ou restaure a ordem do menu. A interface editorial apresenta emblemas maiores, cartões de papel arredondados, blocos compactos preenchidos e barras de progresso pela cor da categoria; tabuleiros, regras, fases e impressão continuam preservados. Os cartões de jogos têm um pequeno efeito de elevação ao passar o mouse ou manter o toque, sem alterar a cor do texto ou dos ícones; a preferência por movimento reduzido é respeitada. Um selo no canto superior direito do cartão indica todas as fases oficiais concluídas: um check pontilhado se houve ajuda (ou se há registro antigo sem modo conhecido) e uma coroa imperial dourada se todas as fases estão registradas sem ajuda. Pedir uma dica agora também conta como ajuda; os registros anteriores são preservados. Todos os cartões exibem o contador de fases da campanha, inclusive 0/100 antes da primeira vitória.
 
 Se ainda aparecer um menu antigo, [abra a edição atual](https://luigiscofano.github.io/dot-and-rule/jogar/) no mesmo navegador. Não apague os dados do site: é ali que o progresso fica salvo.
 
 O **Desafio do dia** oferece um tabuleiro distinto por jogo, todos os dias. Selecione um jogo no menu para abrir o desafio de hoje. Use o calendário ao lado do cartão para escolher outra data e o ícone de degraus para abrir **Fases**. As fases também podem ser escolhidas de dentro do jogo. O progresso é separado da campanha; partidas em andamento continuam salvas em seus jogos.
 
-As quatro faixas da campanha têm **13 fáceis, 13 médias, 12 difíceis e 12 muito difíceis** por jogo. Os tabuleiros antigos e o progresso mantêm seus identificadores, ainda que apareçam em outra posição na lista.
+Cada um dos 16 jogos ativos tem **100 fases de campanha**: Fácil (1–10), Médio (11–25), Difícil (26–50), Muito difícil (51–75) e Extremamente difícil (76–100). Os tabuleiros anteriores e o progresso mantêm seus IDs estáveis. Dos 800 tabuleiros anteriores, 795 permanecem intactos e cinco históricos de Inflow receberam correções para garantir solução única. As faixas foram reclassificadas; algumas posições de Inflow podem mudar sem alterar os identificadores salvos. A dificuldade segue medidas reproduzíveis próprias de cada jogo, sem pretender estimar universalmente o esforço humano. As tabelas de dez tabuleiros abaixo documentam a campanha original por ID estável, não pelas posições atuais. [Projeto e validação da campanha](docs/engenharia/campanha-50.md).
 
-A partir de 22 de dezembro de 2026, os tabuleiros diários são gerados do zero e conferidos contra as 50 fases da campanha e o arquivo diário de cada jogo. Todos recebem o mesmo tabuleiro, que muda à meia-noite de Brasília (America/Sao_Paulo). As dificuldades variam entre Fácil, Médio, Difícil, Muito difícil e Extremamente difícil.
+Desde 22 de dezembro de 2026, os tabuleiros diários são gerados do zero. Os novos tabuleiros diários são conferidos contra as 100 fases da campanha e o arquivo diário de cada jogo. Todos recebem o mesmo tabuleiro, que muda à meia-noite de Brasília (America/Sao_Paulo). As dificuldades variam entre Fácil, Médio, Difícil, Muito difícil e Extremamente difícil.
 Jogue no navegador, sem precisar entrar em uma conta. No iPhone, abra no Safari; para instalar, toque em Compartilhar → Adicionar à Tela de Início.
 
 No computador, o tabuleiro fica à esquerda de Desfazer, Dica e Regras rápidas ilustradas. No celular, esses controles e Como jogar ficam abaixo do tabuleiro. Toque no seletor de fases para trocar de nível e abra ⋯ para gerar uma fase aleatória, ou controlar o modo assistido. A seta circular ao lado de Desfazer e Dica reinicia a partida atual.
@@ -29,7 +29,7 @@ Coleção editorial de passatempos de lápis e papel, com jogos de lógica visua
 
 [![Tandem · Capturas reais](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-A referência aprovada contém 145 tabuleiros. A aplicação conecta 16 motores a 50 tabuleiros de campanha por jogo e quatro faixas com semente (Fácil, Médio, Difícil e Muito difícil; [como a dificuldade é verificada](docs/engenharia/dificuldade-muito-dificil.md)). Um tabuleiro pode ser jogável e ainda estar em avaliação de dificuldade.
+A referência aprovada contém 145 tabuleiros. A aplicação conecta 16 motores a 100 tabuleiros de campanha por jogo e quatro faixas com semente (Fácil, Médio, Difícil e Muito difícil; [como a dificuldade é verificada](docs/engenharia/dificuldade-muito-dificil.md)). Um tabuleiro pode ser jogável e ainda estar em avaliação de dificuldade.
 
 As novas partidas Muito difícil usam a antiga fase 10 de cada jogo como referência de tamanho e de complexidade das pistas ou rotas.
 
@@ -104,7 +104,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 <a href="docs/galeria/jogos/01-desktop-light.webp"><img src="docs/galeria/jogos/01-desktop-light.webp" width="225" alt="Mirror Line · Capturas reais"></a>
 <a href="docs/galeria/jogos/01-mobile-dark.webp"><img src="docs/galeria/jogos/01-mobile-dark.webp" width="225" alt="Mirror Line · Capturas reais"></a>
 
-**Dez posições da campanha**
+**Dez tabuleiros originais (IDs estáveis)**
 
 | # | Tamanho | pontos originais | |
 |---|---|---:|---|
@@ -155,7 +155,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 <a href="docs/galeria/jogos/03-desktop-light.webp"><img src="docs/galeria/jogos/03-desktop-light.webp" width="225" alt="Ripple · Capturas reais"></a>
 <a href="docs/galeria/jogos/03-mobile-dark.webp"><img src="docs/galeria/jogos/03-mobile-dark.webp" width="225" alt="Ripple · Capturas reais"></a>
 
-**Dez posições da campanha**
+**Dez tabuleiros originais (IDs estáveis)**
 
 | # | Tamanho | pontos ocultos | |
 |---|---|---:|---|
@@ -206,7 +206,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 <a href="docs/galeria/jogos/06-desktop-light.webp"><img src="docs/galeria/jogos/06-desktop-light.webp" width="225" alt="Inflow · Capturas reais"></a>
 <a href="docs/galeria/jogos/06-mobile-dark.webp"><img src="docs/galeria/jogos/06-mobile-dark.webp" width="225" alt="Inflow · Capturas reais"></a>
 
-**Dez posições da campanha**
+**Dez tabuleiros originais (IDs estáveis)**
 
 | # | Tamanho | junções | |
 |---|---|---:|---|
@@ -257,7 +257,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 <a href="docs/galeria/jogos/07-desktop-light.webp"><img src="docs/galeria/jogos/07-desktop-light.webp" width="225" alt="Underpass · Capturas reais"></a>
 <a href="docs/galeria/jogos/07-mobile-dark.webp"><img src="docs/galeria/jogos/07-mobile-dark.webp" width="225" alt="Underpass · Capturas reais"></a>
 
-**Dez posições da campanha**
+**Dez tabuleiros originais (IDs estáveis)**
 
 | # | Tamanho | casas ligadas a várias pistas | |
 |---|---|---:|---|
@@ -308,7 +308,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 <a href="docs/galeria/jogos/08-desktop-light.webp"><img src="docs/galeria/jogos/08-desktop-light.webp" width="225" alt="Cascade · Capturas reais"></a>
 <a href="docs/galeria/jogos/08-mobile-dark.webp"><img src="docs/galeria/jogos/08-mobile-dark.webp" width="225" alt="Cascade · Capturas reais"></a>
 
-**Dez posições da campanha**
+**Dez tabuleiros originais (IDs estáveis)**
 
 | # | Tamanho | casas vazias | |
 |---|---|---:|---|
@@ -359,7 +359,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 <a href="docs/galeria/jogos/13-desktop-light.webp"><img src="docs/galeria/jogos/13-desktop-light.webp" width="225" alt="Seams · Capturas reais"></a>
 <a href="docs/galeria/jogos/13-mobile-dark.webp"><img src="docs/galeria/jogos/13-mobile-dark.webp" width="225" alt="Seams · Capturas reais"></a>
 
-**Dez posições da campanha**
+**Dez tabuleiros originais (IDs estáveis)**
 
 | # | Tamanho | pistas nos cruzamentos | |
 |---|---|---:|---|
@@ -410,7 +410,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 <a href="docs/galeria/jogos/20-desktop-light.webp"><img src="docs/galeria/jogos/20-desktop-light.webp" width="225" alt="Dial · Capturas reais"></a>
 <a href="docs/galeria/jogos/20-mobile-dark.webp"><img src="docs/galeria/jogos/20-mobile-dark.webp" width="225" alt="Dial · Capturas reais"></a>
 
-**Dez posições da campanha**
+**Dez tabuleiros originais (IDs estáveis)**
 
 | # | Tamanho | pares que atingem um total | |
 |---|---|---:|---|
@@ -461,7 +461,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 <a href="docs/galeria/jogos/21-desktop-light.webp"><img src="docs/galeria/jogos/21-desktop-light.webp" width="225" alt="Wave · Capturas reais"></a>
 <a href="docs/galeria/jogos/21-mobile-dark.webp"><img src="docs/galeria/jogos/21-mobile-dark.webp" width="225" alt="Wave · Capturas reais"></a>
 
-**Dez posições da campanha**
+**Dez tabuleiros originais (IDs estáveis)**
 
 | # | Tamanho | casas vazias | |
 |---|---|---:|---|
@@ -512,7 +512,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 <a href="docs/galeria/jogos/22-desktop-light.webp"><img src="docs/galeria/jogos/22-desktop-light.webp" width="225" alt="Perforate · Capturas reais"></a>
 <a href="docs/galeria/jogos/22-mobile-dark.webp"><img src="docs/galeria/jogos/22-mobile-dark.webp" width="225" alt="Perforate · Capturas reais"></a>
 
-**Dez posições da campanha**
+**Dez tabuleiros originais (IDs estáveis)**
 
 | # | Tamanho | retângulos | |
 |---|---|---:|---|
@@ -563,7 +563,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 <a href="docs/galeria/jogos/24-desktop-light.webp"><img src="docs/galeria/jogos/24-desktop-light.webp" width="225" alt="Halfway · Capturas reais"></a>
 <a href="docs/galeria/jogos/24-mobile-dark.webp"><img src="docs/galeria/jogos/24-mobile-dark.webp" width="225" alt="Halfway · Capturas reais"></a>
 
-**Dez posições da campanha**
+**Dez tabuleiros originais (IDs estáveis)**
 
 | # | Tamanho | pares | |
 |---|---|---:|---|
@@ -614,7 +614,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 <a href="docs/galeria/jogos/25-desktop-light.webp"><img src="docs/galeria/jogos/25-desktop-light.webp" width="225" alt="Slantwise · Capturas reais"></a>
 <a href="docs/galeria/jogos/25-mobile-dark.webp"><img src="docs/galeria/jogos/25-mobile-dark.webp" width="225" alt="Slantwise · Capturas reais"></a>
 
-**Dez posições da campanha**
+**Dez tabuleiros originais (IDs estáveis)**
 
 | # | Tamanho | deduções do solucionador | |
 |---|---|---:|---|
@@ -665,7 +665,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 <a href="docs/galeria/jogos/26-desktop-light.webp"><img src="docs/galeria/jogos/26-desktop-light.webp" width="225" alt="Odd Tracks · Capturas reais"></a>
 <a href="docs/galeria/jogos/26-mobile-dark.webp"><img src="docs/galeria/jogos/26-mobile-dark.webp" width="225" alt="Odd Tracks · Capturas reais"></a>
 
-**Dez posições da campanha**
+**Dez tabuleiros originais (IDs estáveis)**
 
 | # | Tamanho | cruzamentos | |
 |---|---|---:|---|
@@ -716,7 +716,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 <a href="docs/galeria/jogos/27-desktop-light.webp"><img src="docs/galeria/jogos/27-desktop-light.webp" width="225" alt="Sight Line · Capturas reais"></a>
 <a href="docs/galeria/jogos/27-mobile-dark.webp"><img src="docs/galeria/jogos/27-mobile-dark.webp" width="225" alt="Sight Line · Capturas reais"></a>
 
-**Dez posições da campanha**
+**Dez tabuleiros originais (IDs estáveis)**
 
 | # | Tamanho | direções | |
 |---|---|---:|---|
@@ -767,7 +767,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 <a href="docs/galeria/jogos/28-desktop-light.webp"><img src="docs/galeria/jogos/28-desktop-light.webp" width="225" alt="Tandem · Capturas reais"></a>
 <a href="docs/galeria/jogos/28-mobile-dark.webp"><img src="docs/galeria/jogos/28-mobile-dark.webp" width="225" alt="Tandem · Capturas reais"></a>
 
-**Dez posições da campanha**
+**Dez tabuleiros originais (IDs estáveis)**
 
 | # | Tamanho | regiões em aberto | |
 |---|---|---:|---|
@@ -818,7 +818,7 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 <a href="docs/galeria/jogos/29-desktop-light.webp"><img src="docs/galeria/jogos/29-desktop-light.webp" width="225" alt="Split Vote · Capturas reais"></a>
 <a href="docs/galeria/jogos/29-mobile-dark.webp"><img src="docs/galeria/jogos/29-mobile-dark.webp" width="225" alt="Split Vote · Capturas reais"></a>
 
-**Dez posições da campanha**
+**Dez tabuleiros originais (IDs estáveis)**
 
 | # | Tamanho | casas vazias | |
 |---|---|---:|---|
@@ -892,7 +892,7 @@ Retirados do catálogo jogável; preservados com regras, estratégias e design d
 [![Diagrama independente de prática: Backbeat](docs/edition/30-backbeat/practice.png)](docs/edition/30-backbeat/practice.png)
 
 
-**Dez posições da campanha**
+**Dez tabuleiros originais (IDs estáveis)**
 
 | # | Tamanho | casas a preencher | |
 |---|---|---:|---|

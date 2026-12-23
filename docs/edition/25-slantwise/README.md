@@ -34,7 +34,7 @@ At a numbered vertex, subtract the ends already drawn from the clue, then count 
 ### Practice board
 Before and after · 347868
 
-### Ten campaign positions
+### Ten original boards (stable IDs)
 
 | # | Size | solver deductions | |
 |---|---|---:|---|
@@ -97,7 +97,7 @@ Num vértice numerado, subtraia da pista as pontas já desenhadas e conte as cas
 ### Tabuleiro de prática
 Antes e depois · 347868
 
-### Dez posições da campanha
+### Dez tabuleiros originais (IDs estáveis)
 
 | # | Tamanho | deduções do solucionador | |
 |---|---|---:|---|
@@ -160,7 +160,7 @@ En un vértice numerado, resta de la pista los extremos ya dibujados y cuenta la
 ### Tablero de práctica
 Antes y después · 347868
 
-### Diez posiciones de la campaña
+### Diez tableros originales (ID estables)
 
 | # | Tamaño | deducciones del solucionador | |
 |---|---|---:|---|
@@ -223,7 +223,7 @@ Commencez par les coins et les bords avec peu de cases voisines. Ensuite, reliez
 ### Plateau d’entraînement
 Avant et après · 347868
 
-### Dix positions de campagne
+### Dix plateaux d’origine (identifiants stables)
 
 | # | Taille | déductions du solveur | |
 |---|---|---:|---|

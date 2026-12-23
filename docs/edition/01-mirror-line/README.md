@@ -34,7 +34,7 @@ On a diagonal, a reflected dot may change both its row and column. Compare perpe
 ### Practice board
 Before and after · 347844
 
-### Ten campaign positions
+### Ten original boards (stable IDs)
 
 | # | Size | source dots | |
 |---|---|---:|---|
@@ -97,7 +97,7 @@ Num eixo diagonal, um ponto refletido pode mudar tanto de linha quanto de coluna
 ### Tabuleiro de prática
 Antes e depois · 347844
 
-### Dez posições da campanha
+### Dez tabuleiros originais (IDs estáveis)
 
 | # | Tamanho | pontos originais | |
 |---|---|---:|---|
@@ -160,7 +160,7 @@ En un eje diagonal, un punto reflejado puede cambiar de fila y columna. Compara 
 ### Tablero de práctica
 Antes y después · 347844
 
-### Diez posiciones de la campaña
+### Diez tableros originales (ID estables)
 
 | # | Tamaño | puntos originales | |
 |---|---|---:|---|
@@ -223,7 +223,7 @@ Sur un axe diagonal, un point réfléchi peut changer de ligne et de colonne. Co
 ### Plateau d’entraînement
 Avant et après · 347844
 
-### Dix positions de campagne
+### Dix plateaux d’origine (identifiants stables)
 
 | # | Taille | points d’origine | |
 |---|---|---:|---|

@@ -1,14 +1,14 @@
 **[Jugar en el móvil](https://luigiscofano.github.io/dot-and-rule/)** · **[Jugar en el ordenador](https://luigiscofano.github.io/dot-and-rule/)**
 
-**Progreso** muestra los niveles de campaña resueltos por juego, distinguiendo los resultados con ayuda, sin ayuda y antiguos. **En papel** permite guardar varios cuadernos con nombre en este dispositivo, añadir cualquiera de los 800 niveles de campaña de los 16 juegos activos e imprimir uno, dos o cuatro juegos por página A4, con soluciones al final. Puedes filtrar la vista previa y el PDF a un solo juego sin cambiar el cuaderno guardado. En Mis cuadernos, selecciona, crea o elimina cuadernos individualmente con confirmación, sin afectar el progreso de los juegos. El subtítulo «Pencil Puzzles» aparece en la cabecera de todas las páginas y pantallas de juego. Progreso usa por defecto el orden del catálogo; pulsa el icono de dos flechas para abrir Reordenar; arrastra la tarjeta elevada o usa las flechas, guarda tu orden o restaura el del menú. La interfaz editorial presenta emblemas mayores, tarjetas de papel redondeadas, bloques compactos de color y barras de progreso por categoría; conserva tableros, reglas, niveles e impresión. Las tarjetas se elevan sutilmente al pasar el ratón o mantener el toque, sin cambiar el color del texto ni de los iconos; se respeta la preferencia de movimiento reducido. Un sello en la esquina superior derecha de la tarjeta indica que se han completado todos los niveles oficiales: una marca discontinua si hubo ayuda (o existen registros antiguos sin estado conocido) y una corona imperial dorada si todos constan sin ayuda. Pedir una pista ahora también cuenta como ayuda; se conservan los registros anteriores. Todas las tarjetas muestran el contador de niveles de campaña, incluso 0/50 antes de la primera victoria.
+**Progreso** muestra los niveles de campaña resueltos por juego, distinguiendo los resultados con ayuda, sin ayuda y antiguos. **En papel** permite guardar varios cuadernos con nombre en este dispositivo, añadir cualquiera de los 1.600 niveles de campaña de los 16 juegos activos e imprimir uno, dos o cuatro juegos por página A4, con soluciones al final. Puedes filtrar la vista previa y el PDF a un solo juego sin cambiar el cuaderno guardado. En Mis cuadernos, selecciona, crea o elimina cuadernos individualmente con confirmación, sin afectar el progreso de los juegos. El subtítulo «Pencil Puzzles» aparece en la cabecera de todas las páginas y pantallas de juego. Progreso usa por defecto el orden del catálogo; pulsa el icono de dos flechas para abrir Reordenar; arrastra la tarjeta elevada o usa las flechas, guarda tu orden o restaura el del menú. La interfaz editorial presenta emblemas mayores, tarjetas de papel redondeadas, bloques compactos de color y barras de progreso por categoría; conserva tableros, reglas, niveles e impresión. Las tarjetas se elevan sutilmente al pasar el ratón o mantener el toque, sin cambiar el color del texto ni de los iconos; se respeta la preferencia de movimiento reducido. Un sello en la esquina superior derecha de la tarjeta indica que se han completado todos los niveles oficiales: una marca discontinua si hubo ayuda (o existen registros antiguos sin estado conocido) y una corona imperial dorada si todos constan sin ayuda. Pedir una pista ahora también cuenta como ayuda; se conservan los registros anteriores. Todas las tarjetas muestran el contador de niveles de campaña, incluso 0/100 antes de la primera victoria.
 
 Si aún aparece el menú antiguo, [abre la edición actual](https://luigiscofano.github.io/dot-and-rule/jogar/) en el mismo navegador. No borres los datos del sitio: allí se guarda tu progreso.
 
 El **Reto del día** ofrece un tablero distinto por juego, todos los días. Selecciona un juego en el menú para abrir el reto de hoy. Usa el calendario junto a la tarjeta para elegir otra fecha y el icono de escalones para abrir **Niveles**. También puedes elegir un nivel dentro del juego. El progreso se guarda por separado y las partidas pendientes siguen guardadas en sus juegos.
 
-Cada campaña contiene **13 niveles fáciles, 13 medios, 12 difíciles y 12 muy difíciles**. Los tableros originales y el progreso conservan sus identificadores aunque cambie su posición en la lista.
+Cada uno de los 16 juegos activos tiene **100 niveles de campaña**: Fácil (1–10), Medio (11–25), Difícil (26–50), Muy difícil (51–75) y Extremadamente difícil (76–100). Los tableros anteriores y el progreso conservan sus identificadores. De los 800 tableros anteriores, 795 no cambian y cinco tableros históricos de Inflow se corrigieron para garantizar una solución única. Se reclasificaron las dificultades; algunas posiciones de Inflow pueden cambiar sin alterar los identificadores guardados. La dificultad sigue medidas reproducibles propias de cada juego, no una estimación universal del esfuerzo humano. Las tablas de diez tableros documentan la campaña original mediante identificadores estables, no las posiciones actuales. [Diseño y validación de la campaña](docs/engenharia/campanha-50.md).
 
-Desde el 22 de diciembre de 2026, los tableros diarios se generan desde cero y se comparan con los 50 niveles de la campaña y el archivo diario del mismo juego. El tablero es igual para todos y cambia a medianoche de São Paulo (America/Sao_Paulo). La dificultad varía entre Fácil, Medio, Difícil, Muy difícil y Extremadamente difícil.
+Desde el 22 de diciembre de 2026, los tableros diarios se generan desde cero. Los nuevos tableros diarios se comparan con los 100 niveles de la campaña y el archivo diario del mismo juego. El tablero es igual para todos y cambia a medianoche de São Paulo (America/Sao_Paulo). La dificultad varía entre Fácil, Medio, Difícil, Muy difícil y Extremadamente difícil.
 Juega en el navegador sin iniciar sesión. En iPhone, abre Safari; para instalar, pulsa Compartir → Añadir a pantalla de inicio.
 
 En el ordenador, el tablero queda a la izquierda de Deshacer, Pista y Reglas rápidas ilustradas. En el móvil, estos controles y Cómo jugar quedan debajo del tablero. Abre el selector para cambiar de nivel y ⋯ para generar un nivel aleatorio, o cambiar el modo asistido. La flecha circular junto a Deshacer y Pista reinicia la partida actual.
@@ -29,7 +29,7 @@ Colección editorial de pasatiempos de lápiz y papel, con juegos de lógica vis
 
 [![Tandem · Capturas reales](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-La referencia aprobada contiene 145 tableros. La aplicación vincula 16 motores a 50 tableros de campaña por juego y cuatro niveles con semilla (Fácil, Medio, Difícil y Muy difícil; [cómo se verifica la dificultad](docs/engenharia/dificuldade-muito-dificil.md)). Un tablero jugable aún puede estar en evaluación de dificultad.
+La referencia aprobada contiene 145 tableros. La aplicación vincula 16 motores a 100 tableros de campaña por juego y cuatro niveles con semilla (Fácil, Medio, Difícil y Muy difícil; [cómo se verifica la dificultad](docs/engenharia/dificuldade-muito-dificil.md)). Un tablero jugable aún puede estar en evaluación de dificultad.
 
 Las nuevas partidas Muy difícil se comparan con el nivel 10 original de cada juego por tamaño y por complejidad de sus pistas o recorridos.
 
@@ -104,7 +104,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 <a href="docs/galeria/jogos/01-desktop-light.webp"><img src="docs/galeria/jogos/01-desktop-light.webp" width="225" alt="Mirror Line · Capturas reales"></a>
 <a href="docs/galeria/jogos/01-mobile-dark.webp"><img src="docs/galeria/jogos/01-mobile-dark.webp" width="225" alt="Mirror Line · Capturas reales"></a>
 
-**Diez posiciones de la campaña**
+**Diez tableros originales (ID estables)**
 
 | # | Tamaño | puntos originales | |
 |---|---|---:|---|
@@ -155,7 +155,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 <a href="docs/galeria/jogos/03-desktop-light.webp"><img src="docs/galeria/jogos/03-desktop-light.webp" width="225" alt="Ripple · Capturas reales"></a>
 <a href="docs/galeria/jogos/03-mobile-dark.webp"><img src="docs/galeria/jogos/03-mobile-dark.webp" width="225" alt="Ripple · Capturas reales"></a>
 
-**Diez posiciones de la campaña**
+**Diez tableros originales (ID estables)**
 
 | # | Tamaño | puntos ocultos | |
 |---|---|---:|---|
@@ -206,7 +206,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 <a href="docs/galeria/jogos/06-desktop-light.webp"><img src="docs/galeria/jogos/06-desktop-light.webp" width="225" alt="Inflow · Capturas reales"></a>
 <a href="docs/galeria/jogos/06-mobile-dark.webp"><img src="docs/galeria/jogos/06-mobile-dark.webp" width="225" alt="Inflow · Capturas reales"></a>
 
-**Diez posiciones de la campaña**
+**Diez tableros originales (ID estables)**
 
 | # | Tamaño | cruces | |
 |---|---|---:|---|
@@ -257,7 +257,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 <a href="docs/galeria/jogos/07-desktop-light.webp"><img src="docs/galeria/jogos/07-desktop-light.webp" width="225" alt="Underpass · Capturas reales"></a>
 <a href="docs/galeria/jogos/07-mobile-dark.webp"><img src="docs/galeria/jogos/07-mobile-dark.webp" width="225" alt="Underpass · Capturas reales"></a>
 
-**Diez posiciones de la campaña**
+**Diez tableros originales (ID estables)**
 
 | # | Tamaño | casillas ligadas a varias pistas | |
 |---|---|---:|---|
@@ -308,7 +308,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 <a href="docs/galeria/jogos/08-desktop-light.webp"><img src="docs/galeria/jogos/08-desktop-light.webp" width="225" alt="Cascade · Capturas reales"></a>
 <a href="docs/galeria/jogos/08-mobile-dark.webp"><img src="docs/galeria/jogos/08-mobile-dark.webp" width="225" alt="Cascade · Capturas reales"></a>
 
-**Diez posiciones de la campaña**
+**Diez tableros originales (ID estables)**
 
 | # | Tamaño | casillas vacías | |
 |---|---|---:|---|
@@ -359,7 +359,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 <a href="docs/galeria/jogos/13-desktop-light.webp"><img src="docs/galeria/jogos/13-desktop-light.webp" width="225" alt="Seams · Capturas reales"></a>
 <a href="docs/galeria/jogos/13-mobile-dark.webp"><img src="docs/galeria/jogos/13-mobile-dark.webp" width="225" alt="Seams · Capturas reales"></a>
 
-**Diez posiciones de la campaña**
+**Diez tableros originales (ID estables)**
 
 | # | Tamaño | pistas en cruces | |
 |---|---|---:|---|
@@ -410,7 +410,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 <a href="docs/galeria/jogos/20-desktop-light.webp"><img src="docs/galeria/jogos/20-desktop-light.webp" width="225" alt="Dial · Capturas reales"></a>
 <a href="docs/galeria/jogos/20-mobile-dark.webp"><img src="docs/galeria/jogos/20-mobile-dark.webp" width="225" alt="Dial · Capturas reales"></a>
 
-**Diez posiciones de la campaña**
+**Diez tableros originales (ID estables)**
 
 | # | Tamaño | parejas que alcanzan un total | |
 |---|---|---:|---|
@@ -461,7 +461,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 <a href="docs/galeria/jogos/21-desktop-light.webp"><img src="docs/galeria/jogos/21-desktop-light.webp" width="225" alt="Wave · Capturas reales"></a>
 <a href="docs/galeria/jogos/21-mobile-dark.webp"><img src="docs/galeria/jogos/21-mobile-dark.webp" width="225" alt="Wave · Capturas reales"></a>
 
-**Diez posiciones de la campaña**
+**Diez tableros originales (ID estables)**
 
 | # | Tamaño | casillas vacías | |
 |---|---|---:|---|
@@ -512,7 +512,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 <a href="docs/galeria/jogos/22-desktop-light.webp"><img src="docs/galeria/jogos/22-desktop-light.webp" width="225" alt="Perforate · Capturas reales"></a>
 <a href="docs/galeria/jogos/22-mobile-dark.webp"><img src="docs/galeria/jogos/22-mobile-dark.webp" width="225" alt="Perforate · Capturas reales"></a>
 
-**Diez posiciones de la campaña**
+**Diez tableros originales (ID estables)**
 
 | # | Tamaño | rectángulos | |
 |---|---|---:|---|
@@ -563,7 +563,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 <a href="docs/galeria/jogos/24-desktop-light.webp"><img src="docs/galeria/jogos/24-desktop-light.webp" width="225" alt="Halfway · Capturas reales"></a>
 <a href="docs/galeria/jogos/24-mobile-dark.webp"><img src="docs/galeria/jogos/24-mobile-dark.webp" width="225" alt="Halfway · Capturas reales"></a>
 
-**Diez posiciones de la campaña**
+**Diez tableros originales (ID estables)**
 
 | # | Tamaño | parejas | |
 |---|---|---:|---|
@@ -614,7 +614,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 <a href="docs/galeria/jogos/25-desktop-light.webp"><img src="docs/galeria/jogos/25-desktop-light.webp" width="225" alt="Slantwise · Capturas reales"></a>
 <a href="docs/galeria/jogos/25-mobile-dark.webp"><img src="docs/galeria/jogos/25-mobile-dark.webp" width="225" alt="Slantwise · Capturas reales"></a>
 
-**Diez posiciones de la campaña**
+**Diez tableros originales (ID estables)**
 
 | # | Tamaño | deducciones del solucionador | |
 |---|---|---:|---|
@@ -665,7 +665,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 <a href="docs/galeria/jogos/26-desktop-light.webp"><img src="docs/galeria/jogos/26-desktop-light.webp" width="225" alt="Odd Tracks · Capturas reales"></a>
 <a href="docs/galeria/jogos/26-mobile-dark.webp"><img src="docs/galeria/jogos/26-mobile-dark.webp" width="225" alt="Odd Tracks · Capturas reales"></a>
 
-**Diez posiciones de la campaña**
+**Diez tableros originales (ID estables)**
 
 | # | Tamaño | cruces | |
 |---|---|---:|---|
@@ -716,7 +716,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 <a href="docs/galeria/jogos/27-desktop-light.webp"><img src="docs/galeria/jogos/27-desktop-light.webp" width="225" alt="Sight Line · Capturas reales"></a>
 <a href="docs/galeria/jogos/27-mobile-dark.webp"><img src="docs/galeria/jogos/27-mobile-dark.webp" width="225" alt="Sight Line · Capturas reales"></a>
 
-**Diez posiciones de la campaña**
+**Diez tableros originales (ID estables)**
 
 | # | Tamaño | direcciones | |
 |---|---|---:|---|
@@ -767,7 +767,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 <a href="docs/galeria/jogos/28-desktop-light.webp"><img src="docs/galeria/jogos/28-desktop-light.webp" width="225" alt="Tandem · Capturas reales"></a>
 <a href="docs/galeria/jogos/28-mobile-dark.webp"><img src="docs/galeria/jogos/28-mobile-dark.webp" width="225" alt="Tandem · Capturas reales"></a>
 
-**Diez posiciones de la campaña**
+**Diez tableros originales (ID estables)**
 
 | # | Tamaño | regiones pendientes | |
 |---|---|---:|---|
@@ -818,7 +818,7 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 <a href="docs/galeria/jogos/29-desktop-light.webp"><img src="docs/galeria/jogos/29-desktop-light.webp" width="225" alt="Split Vote · Capturas reales"></a>
 <a href="docs/galeria/jogos/29-mobile-dark.webp"><img src="docs/galeria/jogos/29-mobile-dark.webp" width="225" alt="Split Vote · Capturas reales"></a>
 
-**Diez posiciones de la campaña**
+**Diez tableros originales (ID estables)**
 
 | # | Tamaño | casillas vacías | |
 |---|---|---:|---|
@@ -892,7 +892,7 @@ Retirados del catálogo jugable; conservados con reglas, estrategias y diseño d
 [![Diagrama independiente de práctica: Backbeat](docs/edition/30-backbeat/practice.png)](docs/edition/30-backbeat/practice.png)
 
 
-**Diez posiciones de la campaña**
+**Diez tableros originales (ID estables)**
 
 | # | Tamaño | casillas por rellenar | |
 |---|---|---:|---|

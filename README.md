@@ -1,14 +1,14 @@
 **[Play on mobile](https://luigiscofano.github.io/dot-and-rule/)** · **[Play on desktop](https://luigiscofano.github.io/dot-and-rule/)**
 
-**Progress** shows campaign completions by game, distinguishing assisted, unassisted and older completions. **On Paper** lets you save several named booklets on this device, add any of the 800 campaign levels across all 16 active games, and print one, two or four puzzles per A4 page, with answers at the end. Filter the preview and PDF to one game without changing the saved booklet. The booklet library lets you select, create and delete individual booklets with confirmation, without affecting game progress. The “Pencil Puzzles” subtitle appears in the header on every page and game screen. Progress defaults to the catalog order; use the stacked chevrons to open Reorder, then drag a raised game card or move it with arrows, save a personal order or restore the menu order. The editorial interface uses larger game emblems, rounded paper cards, solid-colored compact tiles and category-colored progress bars; the same game boards, rules, levels and print formats are preserved. Game cards lift subtly on mouse hover or sustained touch without changing their text or icon colours; reduced-motion preferences are respected. A seal over the upper-right corner of a game card marks completion of every official level: a dashed check for completions with help (or older records with unknown help status), and a gold imperial crown for levels all recorded without help. Asking for a hint now counts as help; earlier records are preserved. Every game card displays completed campaign levels out of the total, including 0/50 before the first win.
+**Progress** shows campaign completions by game, distinguishing assisted, unassisted and older completions. **On Paper** lets you save several named booklets on this device, add any of the 1,600 campaign levels across all 16 active games, and print one, two or four puzzles per A4 page, with answers at the end. Filter the preview and PDF to one game without changing the saved booklet. The booklet library lets you select, create and delete individual booklets with confirmation, without affecting game progress. The “Pencil Puzzles” subtitle appears in the header on every page and game screen. Progress defaults to the catalog order; use the stacked chevrons to open Reorder, then drag a raised game card or move it with arrows, save a personal order or restore the menu order. The editorial interface uses larger game emblems, rounded paper cards, solid-colored compact tiles and category-colored progress bars; the same game boards, rules, levels and print formats are preserved. Game cards lift subtly on mouse hover or sustained touch without changing their text or icon colours; reduced-motion preferences are respected. A seal over the upper-right corner of a game card marks completion of every official level: a dashed check for completions with help (or older records with unknown help status), and a gold imperial crown for levels all recorded without help. Asking for a hint now counts as help; earlier records are preserved. Every game card displays completed campaign levels out of the total, including 0/100 before the first win.
 
 If an older menu is still showing, [open the current build](https://luigiscofano.github.io/dot-and-rule/jogar/) in the same browser. Do not clear site data: it stores your progress.
 
 **Daily Puzzle** offers a separate board for every game, every day. Select a game in the menu to open today’s board. Use the calendar beside its card for earlier dates, and the steps icon next to the calendar for **Levels**. The campaign picker is also available inside the game. Daily progress is saved separately from the campaign; unfinished boards remain saved in their games.
 
-The four campaign sections contain **13 Easy, 13 Medium, 12 Hard and 12 Very hard** levels per game. Original boards and saved progress keep their identifiers, so an old board can show a new position in the list.
+Each of the 16 active games has **100 campaign levels**: Easy (1–10), Medium (11–25), Hard (26–50), Very hard (51–75) and Extremely hard (76–100). Previous boards and saved progress retain their stable IDs. Of the 800 previous boards, 795 are unchanged and five historical Inflow boards were repaired to enforce a unique solution. Difficulty bands were reassigned; a few Inflow positions may move without changing saved identifiers. Difficulty follows reproducible, game-specific measures rather than a universal estimate of human effort. The ten-board tables below document the original campaign by stable ID, not its current displayed positions. [Campaign design and verification](docs/engenharia/campanha-50.md).
 
-From 22 December 2026, daily boards are generated independently of the campaign and checked against the 50 campaign levels and the daily archive for the same game. The board is shared by all players and changes at midnight in São Paulo (America/Sao_Paulo). Difficulty rotates among Easy, Medium, Hard, Very hard and Extremely hard.
+Since 22 December 2026, daily boards have been generated independently of the campaign. New daily boards are checked against all 100 campaign levels and the daily archive for the same game. The board is shared by all players and changes at midnight in São Paulo (America/Sao_Paulo). Difficulty rotates among Easy, Medium, Hard, Very hard and Extremely hard.
 Play in your browser. No sign-in required. On iPhone, open in Safari; to install, tap Share → Add to Home Screen.
 
 On desktop, the board sits to the left of Undo, Hint and illustrated Quick rules. On mobile, these controls and How to play sit below the board. Use the phase button to change levels and the ⋯ menu for random puzzles and assisted play. The circular arrow next to Undo and Hint restarts the current puzzle.
@@ -29,7 +29,7 @@ An editorial collection of visual logic puzzles in the pencil-and-paper traditio
 
 [![Tandem · Real screenshots](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-The approved reference contains 145 boards. The current application connects 16 rule engines to 50 campaign boards per game and four seeded settings (Easy, Medium, Hard and Very hard; [how difficulty is verified](docs/engenharia/dificuldade-muito-dificil.md)). A campaign board can be playable and still be a difficulty candidate.
+The approved reference contains 145 boards. The current application connects 16 rule engines to 100 campaign boards per game and four seeded settings (Easy, Medium, Hard and Very hard; [how difficulty is verified](docs/engenharia/dificuldade-muito-dificil.md)). A campaign board can be playable and still be a difficulty candidate.
 
 New Very hard puzzles are benchmarked against the original level 10 of each game for both board size and the complexity of its own clues or routes.
 
@@ -104,7 +104,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 <a href="docs/galeria/jogos/01-desktop-light.webp"><img src="docs/galeria/jogos/01-desktop-light.webp" width="225" alt="Mirror Line · Real screenshots"></a>
 <a href="docs/galeria/jogos/01-mobile-dark.webp"><img src="docs/galeria/jogos/01-mobile-dark.webp" width="225" alt="Mirror Line · Real screenshots"></a>
 
-**Ten campaign positions**
+**Ten original boards (stable IDs)**
 
 | # | Size | source dots | |
 |---|---|---:|---|
@@ -155,7 +155,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 <a href="docs/galeria/jogos/03-desktop-light.webp"><img src="docs/galeria/jogos/03-desktop-light.webp" width="225" alt="Ripple · Real screenshots"></a>
 <a href="docs/galeria/jogos/03-mobile-dark.webp"><img src="docs/galeria/jogos/03-mobile-dark.webp" width="225" alt="Ripple · Real screenshots"></a>
 
-**Ten campaign positions**
+**Ten original boards (stable IDs)**
 
 | # | Size | hidden dots | |
 |---|---|---:|---|
@@ -206,7 +206,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 <a href="docs/galeria/jogos/06-desktop-light.webp"><img src="docs/galeria/jogos/06-desktop-light.webp" width="225" alt="Inflow · Real screenshots"></a>
 <a href="docs/galeria/jogos/06-mobile-dark.webp"><img src="docs/galeria/jogos/06-mobile-dark.webp" width="225" alt="Inflow · Real screenshots"></a>
 
-**Ten campaign positions**
+**Ten original boards (stable IDs)**
 
 | # | Size | junctions | |
 |---|---|---:|---|
@@ -257,7 +257,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 <a href="docs/galeria/jogos/07-desktop-light.webp"><img src="docs/galeria/jogos/07-desktop-light.webp" width="225" alt="Underpass · Real screenshots"></a>
 <a href="docs/galeria/jogos/07-mobile-dark.webp"><img src="docs/galeria/jogos/07-mobile-dark.webp" width="225" alt="Underpass · Real screenshots"></a>
 
-**Ten campaign positions**
+**Ten original boards (stable IDs)**
 
 | # | Size | cells touching multiple clues | |
 |---|---|---:|---|
@@ -308,7 +308,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 <a href="docs/galeria/jogos/08-desktop-light.webp"><img src="docs/galeria/jogos/08-desktop-light.webp" width="225" alt="Cascade · Real screenshots"></a>
 <a href="docs/galeria/jogos/08-mobile-dark.webp"><img src="docs/galeria/jogos/08-mobile-dark.webp" width="225" alt="Cascade · Real screenshots"></a>
 
-**Ten campaign positions**
+**Ten original boards (stable IDs)**
 
 | # | Size | empty cells | |
 |---|---|---:|---|
@@ -359,7 +359,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 <a href="docs/galeria/jogos/13-desktop-light.webp"><img src="docs/galeria/jogos/13-desktop-light.webp" width="225" alt="Seams · Real screenshots"></a>
 <a href="docs/galeria/jogos/13-mobile-dark.webp"><img src="docs/galeria/jogos/13-mobile-dark.webp" width="225" alt="Seams · Real screenshots"></a>
 
-**Ten campaign positions**
+**Ten original boards (stable IDs)**
 
 | # | Size | intersection clues | |
 |---|---|---:|---|
@@ -410,7 +410,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 <a href="docs/galeria/jogos/20-desktop-light.webp"><img src="docs/galeria/jogos/20-desktop-light.webp" width="225" alt="Dial · Real screenshots"></a>
 <a href="docs/galeria/jogos/20-mobile-dark.webp"><img src="docs/galeria/jogos/20-mobile-dark.webp" width="225" alt="Dial · Real screenshots"></a>
 
-**Ten campaign positions**
+**Ten original boards (stable IDs)**
 
 | # | Size | pairs matching a total | |
 |---|---|---:|---|
@@ -461,7 +461,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 <a href="docs/galeria/jogos/21-desktop-light.webp"><img src="docs/galeria/jogos/21-desktop-light.webp" width="225" alt="Wave · Real screenshots"></a>
 <a href="docs/galeria/jogos/21-mobile-dark.webp"><img src="docs/galeria/jogos/21-mobile-dark.webp" width="225" alt="Wave · Real screenshots"></a>
 
-**Ten campaign positions**
+**Ten original boards (stable IDs)**
 
 | # | Size | empty cells | |
 |---|---|---:|---|
@@ -512,7 +512,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 <a href="docs/galeria/jogos/22-desktop-light.webp"><img src="docs/galeria/jogos/22-desktop-light.webp" width="225" alt="Perforate · Real screenshots"></a>
 <a href="docs/galeria/jogos/22-mobile-dark.webp"><img src="docs/galeria/jogos/22-mobile-dark.webp" width="225" alt="Perforate · Real screenshots"></a>
 
-**Ten campaign positions**
+**Ten original boards (stable IDs)**
 
 | # | Size | rectangles | |
 |---|---|---:|---|
@@ -563,7 +563,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 <a href="docs/galeria/jogos/24-desktop-light.webp"><img src="docs/galeria/jogos/24-desktop-light.webp" width="225" alt="Halfway · Real screenshots"></a>
 <a href="docs/galeria/jogos/24-mobile-dark.webp"><img src="docs/galeria/jogos/24-mobile-dark.webp" width="225" alt="Halfway · Real screenshots"></a>
 
-**Ten campaign positions**
+**Ten original boards (stable IDs)**
 
 | # | Size | pairs | |
 |---|---|---:|---|
@@ -614,7 +614,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 <a href="docs/galeria/jogos/25-desktop-light.webp"><img src="docs/galeria/jogos/25-desktop-light.webp" width="225" alt="Slantwise · Real screenshots"></a>
 <a href="docs/galeria/jogos/25-mobile-dark.webp"><img src="docs/galeria/jogos/25-mobile-dark.webp" width="225" alt="Slantwise · Real screenshots"></a>
 
-**Ten campaign positions**
+**Ten original boards (stable IDs)**
 
 | # | Size | solver deductions | |
 |---|---|---:|---|
@@ -665,7 +665,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 <a href="docs/galeria/jogos/26-desktop-light.webp"><img src="docs/galeria/jogos/26-desktop-light.webp" width="225" alt="Odd Tracks · Real screenshots"></a>
 <a href="docs/galeria/jogos/26-mobile-dark.webp"><img src="docs/galeria/jogos/26-mobile-dark.webp" width="225" alt="Odd Tracks · Real screenshots"></a>
 
-**Ten campaign positions**
+**Ten original boards (stable IDs)**
 
 | # | Size | intersections | |
 |---|---|---:|---|
@@ -716,7 +716,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 <a href="docs/galeria/jogos/27-desktop-light.webp"><img src="docs/galeria/jogos/27-desktop-light.webp" width="225" alt="Sight Line · Real screenshots"></a>
 <a href="docs/galeria/jogos/27-mobile-dark.webp"><img src="docs/galeria/jogos/27-mobile-dark.webp" width="225" alt="Sight Line · Real screenshots"></a>
 
-**Ten campaign positions**
+**Ten original boards (stable IDs)**
 
 | # | Size | directions | |
 |---|---|---:|---|
@@ -767,7 +767,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 <a href="docs/galeria/jogos/28-desktop-light.webp"><img src="docs/galeria/jogos/28-desktop-light.webp" width="225" alt="Tandem · Real screenshots"></a>
 <a href="docs/galeria/jogos/28-mobile-dark.webp"><img src="docs/galeria/jogos/28-mobile-dark.webp" width="225" alt="Tandem · Real screenshots"></a>
 
-**Ten campaign positions**
+**Ten original boards (stable IDs)**
 
 | # | Size | undecided regions | |
 |---|---|---:|---|
@@ -818,7 +818,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 <a href="docs/galeria/jogos/29-desktop-light.webp"><img src="docs/galeria/jogos/29-desktop-light.webp" width="225" alt="Split Vote · Real screenshots"></a>
 <a href="docs/galeria/jogos/29-mobile-dark.webp"><img src="docs/galeria/jogos/29-mobile-dark.webp" width="225" alt="Split Vote · Real screenshots"></a>
 
-**Ten campaign positions**
+**Ten original boards (stable IDs)**
 
 | # | Size | empty cells | |
 |---|---|---:|---|
@@ -892,7 +892,7 @@ Retired from the live catalogue; preserved with rules, strategy and level design
 [![Independent practice diagram: Backbeat](docs/edition/30-backbeat/practice.png)](docs/edition/30-backbeat/practice.png)
 
 
-**Ten campaign positions**
+**Ten original boards (stable IDs)**
 
 | # | Size | unfilled cells | |
 |---|---|---:|---|

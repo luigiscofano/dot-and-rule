@@ -390,9 +390,11 @@ async function checkDailyPage(){
         await orderEditor.locator('[data-order-save]').click();
       }
       const tandemProgress=progress.locator('[data-action="catalog-levels-28"]');
-      assert.match(await tandemProgress.textContent(), /\/ 50/);
+      assert.match(await tandemProgress.textContent(), /\/ 100/);
       await page.locator('#progress-tier').selectOption('expert');
-      assert.match(await tandemProgress.textContent(), /\/ 12/);
+      assert.match(await tandemProgress.textContent(), /\/ 25/);
+      await page.locator('#progress-tier').selectOption('extreme');
+      assert.match(await tandemProgress.textContent(), /\/ 25/);
       await page.locator('#progress-tier').selectOption('all');
       await checkHubTitleSpacing();
       await progress.locator('[data-action="catalog-levels-28"]').click();
@@ -405,13 +407,13 @@ async function checkDailyPage(){
       await checkHubTitleSpacing();
       await page.locator('[data-action="paper-remove-27:7"]').click();
       const paperSlantwise=page.locator('#paper-add-level');
-      assert.equal(await paperSlantwise.locator('option').count(),50);
-      await paperSlantwise.selectOption({index:49});
+      assert.equal(await paperSlantwise.locator('option').count(),100);
+      await paperSlantwise.selectOption({index:99});
       await page.locator('[data-action="paper-add"]').click();
       await page.locator('[data-action="preview-paper"]').click();
       const paper=page.locator('.paper-preview-dialog');
       assert.equal(await paper.locator('article').count(),3);
-      assert.match(await paper.locator('article').last().textContent(), /Slantwise.*50/);
+      assert.match(await paper.locator('article').last().textContent(), /Slantwise.*100/);
       await paper.locator('form button').click();
       await navigation.locator('[data-action="view-menu"]').click();
       await page.locator('.home-menu').waitFor();
@@ -544,10 +546,17 @@ async function checkDailyMenu(){
       await activate('catalog-levels-06');
       const picker=page.locator('.catalog-campaign-dialog');
       await picker.waitFor();
-      assert.deepEqual(await picker.locator('.campaign-tier').evaluateAll(nodes=>nodes.map(node=>node.querySelectorAll('.levels button').length)),[13,13,12,12]);
+      assert.deepEqual(await picker.locator('.campaign-tier').evaluateAll(nodes=>nodes.map(node=>node.querySelectorAll('.levels button').length)),[10,15,25,25,25]);
+      assert.deepEqual(await picker.locator('.campaign-tier-range').allTextContents(),['1–10','11–25','26–50','51–75','76–100']);
+      assert.ok(await picker.locator('.campaign-tier summary').evaluateAll(headers=>headers.every(header=>{
+        const label=header.querySelector('.campaign-tier-label').getBoundingClientRect();
+        const range=header.querySelector('.campaign-tier-range').getBoundingClientRect();
+        return label.right<range.left && header.scrollWidth<=header.clientWidth;
+      })), 'As faixas têm espaço para textos e posições de três dígitos');
+
       const finalLevel=campaignLevels('06').at(-1).number;
       const finalButton=await revealPlayControl(page,'l'+finalLevel);
-      assert.match(await finalButton.getAttribute('aria-label'),/^Level 50(?: ·|$)/);
+      assert.match(await finalButton.getAttribute('aria-label'),/^Level 100(?: ·|$)/);
       await finalButton.click();
       assert.equal((await saved()).active,'06:'+finalLevel);
       await page.reload();
@@ -579,7 +588,7 @@ async function checkDailyMenu(){
         const [phase,more]=await Promise.all([control('levels').boundingBox(),control('options').boundingBox()]);
         assert.equal((await control('levels').textContent()).trim(),'Levels');
         assert.ok(phase.y-(more.y+more.height)>=9,'Fases precisa de respiro abaixo de ⋯');
-        assert.equal(await page.locator('#campaign-choices button').count(),50);
+        assert.equal(await page.locator('#campaign-choices button').count(),100);
         await activate('l2');
         assert.equal((await saved()).active,gameId+':2');
         await activate('daily-game');

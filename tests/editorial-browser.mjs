@@ -1,5 +1,7 @@
 import {chromium} from 'playwright';
 import {games} from '../src/app/session.mjs';
+import {campaignLevels} from '../src/app/campaign-order.mjs';
+import {revealPlayControl} from './play-controls.mjs';
 import assert from 'node:assert/strict';
 const b=await chromium.launch();
 const appUrl=process.env.APP_URL??'http://127.0.0.1:8765';
@@ -56,7 +58,7 @@ for(const width of [320,390,844,1440]){
     await p.locator('#menu-compact').setChecked(compact);await p.locator('[data-action="view-menu"]').click();
     assert.equal(await p.locator('.catalog-guide-card').count(),16);
     assert.equal(await p.locator('.guide-progress').count(),16);
-    assert.ok(await p.locator('.guide-progress').evaluateAll(nodes=>nodes.every(node=>node.textContent==='0/50')));
+    assert.ok(await p.locator('.guide-progress').evaluateAll(nodes=>nodes.every(node=>node.textContent==='0/100')));
     assert.ok(await p.locator('.guide-progress').evaluateAll(nodes=>nodes.every(node=>{
       const marker=node.getBoundingClientRect(),button=node.closest('button').getBoundingClientRect();
       const title=node.parentElement.querySelector('.catalog-title').getBoundingClientRect();
@@ -75,6 +77,29 @@ for(const width of [320,390,844,1440]){
      assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width,g.title+' '+width+' '+theme);
      assert.ok(await p.locator('.field').isVisible(),g.title);
      await p.locator('.play-menu').click();
+     if(theme==='light'&&[320,1440].includes(width)){
+       // Os tabuleiros maiores e as pistas mais escassas também precisam caber na tela.
+       await p.locator('[data-action="catalog-levels-'+g.id+'"]').click();
+       const last=campaignLevels(g.id).at(-1).number;
+       await (await revealPlayControl(p,'l'+last)).click();
+       await p.locator('.play-layout').waitFor();
+       assert.match(await p.locator('[data-action="levels"]').textContent(),/Level 100/);
+       assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width,g.title+' / fase 100 / '+width);
+       const field=await p.locator('.field').boundingBox();
+       assert.ok(field&&field.width>0&&field.x>=0&&field.x+field.width<=width,g.title+' / área da fase 100');
+       if(g.id==='20'){
+         assert.ok(await p.locator('.field .ring-peg').evaluateAll(pegs=>pegs.every((peg,i)=>{
+           const a=peg.getBoundingClientRect(),r=a.width/2;
+           return pegs.slice(i+1).every(other=>{
+             const b=other.getBoundingClientRect(),s=b.width/2;
+             return Math.hypot(a.x+r-b.x-s,a.y+r-b.y-s)>=r+s-.5;
+           });
+         })),g.title+' / peças da fase 100 sem sobreposição');
+       }
+       await p.locator('[data-action="hint"]').click();
+       assert.ok(await p.locator('.notice').isVisible(),g.title+' / dica da fase 100');
+       await p.locator('.play-menu').click();
+     }
    }
  }
  await p.close();console.log(width,'16 jogos, 2 temas, 2 menus OK');

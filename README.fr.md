@@ -1,14 +1,14 @@
 **[Jouer sur mobile](https://luigiscofano.github.io/dot-and-rule/)** · **[Jouer sur ordinateur](https://luigiscofano.github.io/dot-and-rule/)**
 
-**Progression** affiche les niveaux de campagne terminés par jeu, avec aide, sans aide ou sans précision pour les anciens résultats. **Sur papier** permet d’enregistrer plusieurs carnets nommés sur cet appareil, d’ajouter les 800 niveaux de campagne des 16 jeux actifs et d’imprimer une, deux ou quatre grilles par page A4, avec les solutions à la fin. Filtrer l’aperçu et le PDF sur un seul jeu ne modifie pas le carnet enregistré. Dans Mes carnets, sélectionnez, créez ou supprimez des carnets individuellement avec confirmation, sans modifier la progression des jeux. Le sous-titre « Pencil Puzzles » apparaît dans l’en-tête de toutes les pages et écrans de jeu. La progression suit par défaut l’ordre du catalogue ; ouvrez Réorganiser via l’icône à deux chevrons ; déplacez la carte surélevée par glissement ou par flèches, enregistrez votre ordre ou restaurez celui du menu. L’interface éditoriale propose des emblèmes agrandis, des cartes de papier arrondies, des blocs compacts colorés et des barres de progression par catégorie ; les plateaux, règles, niveaux et impressions sont conservés. Les cartes se soulèvent légèrement au survol ou lors d’un appui prolongé, sans changer la couleur du texte ni des icônes ; la préférence de mouvement réduit est respectée. Un sceau en haut à droite de la carte indique que tous les niveaux officiels sont terminés : une coche en pointillés si une aide a été utilisée (ou si des anciens enregistrements ne précisent pas le mode) et une couronne impériale dorée si tous sont enregistrés sans aide. Demander un indice compte désormais comme une aide ; les anciens enregistrements sont conservés. Toutes les cartes affichent le nombre de niveaux de campagne résolus, y compris 0/50 avant la première victoire.
+**Progression** affiche les niveaux de campagne terminés par jeu, avec aide, sans aide ou sans précision pour les anciens résultats. **Sur papier** permet d’enregistrer plusieurs carnets nommés sur cet appareil, d’ajouter les 1 600 niveaux de campagne des 16 jeux actifs et d’imprimer une, deux ou quatre grilles par page A4, avec les solutions à la fin. Filtrer l’aperçu et le PDF sur un seul jeu ne modifie pas le carnet enregistré. Dans Mes carnets, sélectionnez, créez ou supprimez des carnets individuellement avec confirmation, sans modifier la progression des jeux. Le sous-titre « Pencil Puzzles » apparaît dans l’en-tête de toutes les pages et écrans de jeu. La progression suit par défaut l’ordre du catalogue ; ouvrez Réorganiser via l’icône à deux chevrons ; déplacez la carte surélevée par glissement ou par flèches, enregistrez votre ordre ou restaurez celui du menu. L’interface éditoriale propose des emblèmes agrandis, des cartes de papier arrondies, des blocs compacts colorés et des barres de progression par catégorie ; les plateaux, règles, niveaux et impressions sont conservés. Les cartes se soulèvent légèrement au survol ou lors d’un appui prolongé, sans changer la couleur du texte ni des icônes ; la préférence de mouvement réduit est respectée. Un sceau en haut à droite de la carte indique que tous les niveaux officiels sont terminés : une coche en pointillés si une aide a été utilisée (ou si des anciens enregistrements ne précisent pas le mode) et une couronne impériale dorée si tous sont enregistrés sans aide. Demander un indice compte désormais comme une aide ; les anciens enregistrements sont conservés. Toutes les cartes affichent le nombre de niveaux de campagne résolus, y compris 0/100 avant la première victoire.
 
 Si l’ancien menu s’affiche encore, [ouvrez l’édition actuelle](https://luigiscofano.github.io/dot-and-rule/jogar/) dans le même navigateur. Ne supprimez pas les données du site : elles contiennent votre progression.
 
 Le **Défi du jour** propose une grille distincte par jeu, chaque jour. Sélectionnez un jeu dans le menu pour ouvrir le défi du jour. Utilisez le calendrier à côté de la carte pour choisir une autre date, et l’icône en escalier pour ouvrir **Niveaux**. Les niveaux sont également accessibles dans le jeu. La progression est séparée de la campagne et les parties en cours restent enregistrées dans leur jeu.
 
-Les campagnes proposent **13 niveaux faciles, 13 moyens, 12 difficiles et 12 très difficiles** par jeu. Les grilles d’origine et la progression conservent leurs identifiants même si leur position change dans la liste.
+Chacun des 16 jeux actifs propose **100 niveaux de campagne** : Facile (1–10), Moyen (11–25), Difficile (26–50), Très difficile (51–75) et Extrêmement difficile (76–100). Les grilles antérieures et la progression conservent leurs identifiants. Sur les 800 grilles antérieures, 795 restent intactes et cinq grilles historiques d’Inflow sont corrigées pour garantir une solution unique. Les catégories de difficulté sont reclassées ; certaines positions d’Inflow peuvent changer sans modifier les identifiants enregistrés. La difficulté suit des mesures reproductibles propres à chaque jeu, et non une estimation universelle de l’effort humain. Les tableaux de dix grilles décrivent la campagne d’origine par identifiants stables, non les positions actuelles. [Conception et validation de la campagne](docs/engenharia/campanha-50.md).
 
-À partir du 22 décembre 2026, les grilles du jour sont générées indépendamment de la campagne et comparées aux 50 niveaux de campagne ainsi qu’aux archives quotidiennes du même jeu. Tous les joueurs reçoivent la même grille, qui change à minuit à São Paulo (America/Sao_Paulo). Les difficultés vont de Facile à Extrêmement difficile, en passant par Moyen, Difficile et Très difficile.
+Depuis le 22 décembre 2026, les grilles du jour sont générées indépendamment de la campagne. Les nouvelles grilles du jour sont comparées aux 100 niveaux de campagne ainsi qu’aux archives quotidiennes du même jeu. Tous les joueurs reçoivent la même grille, qui change à minuit à São Paulo (America/Sao_Paulo). Les difficultés vont de Facile à Extrêmement difficile, en passant par Moyen, Difficile et Très difficile.
 Jouez dans le navigateur, sans compte. Sur iPhone, ouvrez Safari ; pour installer, touchez Partager → Sur l’écran d’accueil.
 
 Sur ordinateur, le plateau est à gauche d’Annuler, d’Indice et des Règles rapides illustrées. Sur mobile, ces commandes et Comment jouer se trouvent sous le plateau. Ouvrez le sélecteur pour changer de niveau et ⋯ pour générer une grille, ou changer le mode assisté. La flèche circulaire à côté d’Annuler et d’Indice recommence la partie en cours.
@@ -29,7 +29,7 @@ Collection éditoriale de jeux de logique sur papier, axés sur la déduction vi
 
 [![Tandem · Captures réelles](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-La référence approuvée contient 145 plateaux. L’application relie 16 moteurs à 50 plateaux de campagne par jeu et quatre niveaux avec graine (Facile, Moyen, Difficile et Très difficile ; [comment la difficulté est vérifiée](docs/engenharia/dificuldade-muito-dificil.md)). Un plateau jouable peut rester candidat pour la difficulté.
+La référence approuvée contient 145 plateaux. L’application relie 16 moteurs à 100 plateaux de campagne par jeu et quatre niveaux avec graine (Facile, Moyen, Difficile et Très difficile ; [comment la difficulté est vérifiée](docs/engenharia/dificuldade-muito-dificil.md)). Un plateau jouable peut rester candidat pour la difficulté.
 
 Les nouvelles parties Très difficile sont comparées au ancien niveau 10 de chaque jeu selon la taille du plateau et la complexité des indices ou des trajets.
 
@@ -104,7 +104,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 <a href="docs/galeria/jogos/01-desktop-light.webp"><img src="docs/galeria/jogos/01-desktop-light.webp" width="225" alt="Mirror Line · Captures réelles"></a>
 <a href="docs/galeria/jogos/01-mobile-dark.webp"><img src="docs/galeria/jogos/01-mobile-dark.webp" width="225" alt="Mirror Line · Captures réelles"></a>
 
-**Dix positions de campagne**
+**Dix plateaux d’origine (identifiants stables)**
 
 | # | Taille | points d’origine | |
 |---|---|---:|---|
@@ -155,7 +155,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 <a href="docs/galeria/jogos/03-desktop-light.webp"><img src="docs/galeria/jogos/03-desktop-light.webp" width="225" alt="Ripple · Captures réelles"></a>
 <a href="docs/galeria/jogos/03-mobile-dark.webp"><img src="docs/galeria/jogos/03-mobile-dark.webp" width="225" alt="Ripple · Captures réelles"></a>
 
-**Dix positions de campagne**
+**Dix plateaux d’origine (identifiants stables)**
 
 | # | Taille | points cachés | |
 |---|---|---:|---|
@@ -206,7 +206,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 <a href="docs/galeria/jogos/06-desktop-light.webp"><img src="docs/galeria/jogos/06-desktop-light.webp" width="225" alt="Inflow · Captures réelles"></a>
 <a href="docs/galeria/jogos/06-mobile-dark.webp"><img src="docs/galeria/jogos/06-mobile-dark.webp" width="225" alt="Inflow · Captures réelles"></a>
 
-**Dix positions de campagne**
+**Dix plateaux d’origine (identifiants stables)**
 
 | # | Taille | jonctions | |
 |---|---|---:|---|
@@ -257,7 +257,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 <a href="docs/galeria/jogos/07-desktop-light.webp"><img src="docs/galeria/jogos/07-desktop-light.webp" width="225" alt="Underpass · Captures réelles"></a>
 <a href="docs/galeria/jogos/07-mobile-dark.webp"><img src="docs/galeria/jogos/07-mobile-dark.webp" width="225" alt="Underpass · Captures réelles"></a>
 
-**Dix positions de campagne**
+**Dix plateaux d’origine (identifiants stables)**
 
 | # | Taille | cases liées à plusieurs indices | |
 |---|---|---:|---|
@@ -308,7 +308,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 <a href="docs/galeria/jogos/08-desktop-light.webp"><img src="docs/galeria/jogos/08-desktop-light.webp" width="225" alt="Cascade · Captures réelles"></a>
 <a href="docs/galeria/jogos/08-mobile-dark.webp"><img src="docs/galeria/jogos/08-mobile-dark.webp" width="225" alt="Cascade · Captures réelles"></a>
 
-**Dix positions de campagne**
+**Dix plateaux d’origine (identifiants stables)**
 
 | # | Taille | cases vides | |
 |---|---|---:|---|
@@ -359,7 +359,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 <a href="docs/galeria/jogos/13-desktop-light.webp"><img src="docs/galeria/jogos/13-desktop-light.webp" width="225" alt="Seams · Captures réelles"></a>
 <a href="docs/galeria/jogos/13-mobile-dark.webp"><img src="docs/galeria/jogos/13-mobile-dark.webp" width="225" alt="Seams · Captures réelles"></a>
 
-**Dix positions de campagne**
+**Dix plateaux d’origine (identifiants stables)**
 
 | # | Taille | indices d’intersection | |
 |---|---|---:|---|
@@ -410,7 +410,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 <a href="docs/galeria/jogos/20-desktop-light.webp"><img src="docs/galeria/jogos/20-desktop-light.webp" width="225" alt="Dial · Captures réelles"></a>
 <a href="docs/galeria/jogos/20-mobile-dark.webp"><img src="docs/galeria/jogos/20-mobile-dark.webp" width="225" alt="Dial · Captures réelles"></a>
 
-**Dix positions de campagne**
+**Dix plateaux d’origine (identifiants stables)**
 
 | # | Taille | paires atteignant un total | |
 |---|---|---:|---|
@@ -461,7 +461,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 <a href="docs/galeria/jogos/21-desktop-light.webp"><img src="docs/galeria/jogos/21-desktop-light.webp" width="225" alt="Wave · Captures réelles"></a>
 <a href="docs/galeria/jogos/21-mobile-dark.webp"><img src="docs/galeria/jogos/21-mobile-dark.webp" width="225" alt="Wave · Captures réelles"></a>
 
-**Dix positions de campagne**
+**Dix plateaux d’origine (identifiants stables)**
 
 | # | Taille | cases vides | |
 |---|---|---:|---|
@@ -512,7 +512,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 <a href="docs/galeria/jogos/22-desktop-light.webp"><img src="docs/galeria/jogos/22-desktop-light.webp" width="225" alt="Perforate · Captures réelles"></a>
 <a href="docs/galeria/jogos/22-mobile-dark.webp"><img src="docs/galeria/jogos/22-mobile-dark.webp" width="225" alt="Perforate · Captures réelles"></a>
 
-**Dix positions de campagne**
+**Dix plateaux d’origine (identifiants stables)**
 
 | # | Taille | rectangles | |
 |---|---|---:|---|
@@ -563,7 +563,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 <a href="docs/galeria/jogos/24-desktop-light.webp"><img src="docs/galeria/jogos/24-desktop-light.webp" width="225" alt="Halfway · Captures réelles"></a>
 <a href="docs/galeria/jogos/24-mobile-dark.webp"><img src="docs/galeria/jogos/24-mobile-dark.webp" width="225" alt="Halfway · Captures réelles"></a>
 
-**Dix positions de campagne**
+**Dix plateaux d’origine (identifiants stables)**
 
 | # | Taille | paires | |
 |---|---|---:|---|
@@ -614,7 +614,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 <a href="docs/galeria/jogos/25-desktop-light.webp"><img src="docs/galeria/jogos/25-desktop-light.webp" width="225" alt="Slantwise · Captures réelles"></a>
 <a href="docs/galeria/jogos/25-mobile-dark.webp"><img src="docs/galeria/jogos/25-mobile-dark.webp" width="225" alt="Slantwise · Captures réelles"></a>
 
-**Dix positions de campagne**
+**Dix plateaux d’origine (identifiants stables)**
 
 | # | Taille | déductions du solveur | |
 |---|---|---:|---|
@@ -665,7 +665,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 <a href="docs/galeria/jogos/26-desktop-light.webp"><img src="docs/galeria/jogos/26-desktop-light.webp" width="225" alt="Odd Tracks · Captures réelles"></a>
 <a href="docs/galeria/jogos/26-mobile-dark.webp"><img src="docs/galeria/jogos/26-mobile-dark.webp" width="225" alt="Odd Tracks · Captures réelles"></a>
 
-**Dix positions de campagne**
+**Dix plateaux d’origine (identifiants stables)**
 
 | # | Taille | intersections | |
 |---|---|---:|---|
@@ -716,7 +716,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 <a href="docs/galeria/jogos/27-desktop-light.webp"><img src="docs/galeria/jogos/27-desktop-light.webp" width="225" alt="Sight Line · Captures réelles"></a>
 <a href="docs/galeria/jogos/27-mobile-dark.webp"><img src="docs/galeria/jogos/27-mobile-dark.webp" width="225" alt="Sight Line · Captures réelles"></a>
 
-**Dix positions de campagne**
+**Dix plateaux d’origine (identifiants stables)**
 
 | # | Taille | directions | |
 |---|---|---:|---|
@@ -767,7 +767,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 <a href="docs/galeria/jogos/28-desktop-light.webp"><img src="docs/galeria/jogos/28-desktop-light.webp" width="225" alt="Tandem · Captures réelles"></a>
 <a href="docs/galeria/jogos/28-mobile-dark.webp"><img src="docs/galeria/jogos/28-mobile-dark.webp" width="225" alt="Tandem · Captures réelles"></a>
 
-**Dix positions de campagne**
+**Dix plateaux d’origine (identifiants stables)**
 
 | # | Taille | régions indécises | |
 |---|---|---:|---|
@@ -818,7 +818,7 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 <a href="docs/galeria/jogos/29-desktop-light.webp"><img src="docs/galeria/jogos/29-desktop-light.webp" width="225" alt="Split Vote · Captures réelles"></a>
 <a href="docs/galeria/jogos/29-mobile-dark.webp"><img src="docs/galeria/jogos/29-mobile-dark.webp" width="225" alt="Split Vote · Captures réelles"></a>
 
-**Dix positions de campagne**
+**Dix plateaux d’origine (identifiants stables)**
 
 | # | Taille | cases vides | |
 |---|---|---:|---|
@@ -892,7 +892,7 @@ Retirés du catalogue jouable ; règles, stratégies et conception des niveaux s
 [![Diagramme indépendant d’entraînement: Backbeat](docs/edition/30-backbeat/practice.png)](docs/edition/30-backbeat/practice.png)
 
 
-**Dix positions de campagne**
+**Dix plateaux d’origine (identifiants stables)**
 
 | # | Taille | cases à remplir | |
 |---|---|---:|---|

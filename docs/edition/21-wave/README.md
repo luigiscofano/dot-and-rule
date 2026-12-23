@@ -34,7 +34,7 @@ Use parity at the ends: a line with an even clue starts and finishes with the sa
 ### Practice board
 Before and after · 347864
 
-### Ten campaign positions
+### Ten original boards (stable IDs)
 
 | # | Size | empty cells | |
 |---|---|---:|---|
@@ -97,7 +97,7 @@ Use a paridade nas pontas: uma pista par deixa o primeiro e o último traços co
 ### Tabuleiro de prática
 Antes e depois · 347864
 
-### Dez posições da campanha
+### Dez tabuleiros originais (IDs estáveis)
 
 | # | Tamanho | casas vazias | |
 |---|---|---:|---|
@@ -160,7 +160,7 @@ Usa la paridad en los extremos: con una pista par, el primer y el último trazo 
 ### Tablero de práctica
 Antes y después · 347864
 
-### Diez posiciones de la campaña
+### Diez tableros originales (ID estables)
 
 | # | Tamaño | casillas vacías | |
 |---|---|---:|---|
@@ -223,7 +223,7 @@ Servez-vous de la parité aux extrémités : si l’indice est pair, les premier
 ### Plateau d’entraînement
 Avant et après · 347864
 
-### Dix positions de campagne
+### Dix plateaux d’origine (identifiants stables)
 
 | # | Taille | cases vides | |
 |---|---|---:|---|

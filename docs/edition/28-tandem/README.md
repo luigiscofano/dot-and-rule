@@ -34,7 +34,7 @@ Compare whole pairs, not isolated dots. If every possible pair in one region occ
 ### Practice board
 Before and after · 347871
 
-### Ten campaign positions
+### Ten original boards (stable IDs)
 
 | # | Size | undecided regions | |
 |---|---|---:|---|
@@ -97,7 +97,7 @@ Compare duplas inteiras, não pontos isolados. Se todas as duplas possíveis de 
 ### Tabuleiro de prática
 Antes e depois · 347871
 
-### Dez posições da campanha
+### Dez tabuleiros originais (IDs estáveis)
 
 | # | Tamanho | regiões em aberto | |
 |---|---|---:|---|
@@ -160,7 +160,7 @@ Compara parejas completas, no puntos aislados. Si todas las parejas posibles de 
 ### Tablero de práctica
 Antes y después · 347871
 
-### Diez posiciones de la campaña
+### Diez tableros originales (ID estables)
 
 | # | Tamaño | regiones pendientes | |
 |---|---|---:|---|
@@ -223,7 +223,7 @@ Comparez des paires entières, pas des points isolés. Si toutes les paires poss
 ### Plateau d’entraînement
 Avant et après · 347871
 
-### Dix positions de campagne
+### Dix plateaux d’origine (identifiants stables)
 
 | # | Taille | régions indécises | |
 |---|---|---:|---|

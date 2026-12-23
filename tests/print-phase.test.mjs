@@ -14,8 +14,9 @@ test('o catálogo No Papel inclui as campanhas ativas e exclui diário, aleatór
   for(const {id} of games){
     assert.equal(canPrintPhase(id+':11'),true);
     assert.equal(canPrintPhase(id+':50'),true);
+    assert.equal(canPrintPhase(id+':100'),true);
   }
-  for(const key of [null, '', '25:0', '27:51', '28:01']) assert.equal(canPrintPhase(key),false);
+  for(const key of [null, '', '25:0', '27:101', '28:01']) assert.equal(canPrintPhase(key),false);
 });
 
 function winningBoard(id,level,solution){
@@ -31,7 +32,7 @@ function winningBoard(id,level,solution){
   return session;
 }
 
-test('as 800 fases têm tabuleiro, texto legível e gabarito separado',()=>{
+test('as 1600 fases têm tabuleiro, texto legível e gabarito separado',()=>{
   let checked=0;
   for(const {id,title} of games){
     for(const [index,{number}] of campaignLevels(id).entries()){
@@ -54,7 +55,7 @@ test('as 800 fases têm tabuleiro, texto legível e gabarito separado',()=>{
       checked++;
     }
   }
-  assert.equal(checked,800);
+  assert.equal(checked,1600);
 });
 
 test('a ação e os títulos da folha são traduzidos',()=>{

@@ -1,9 +1,8 @@
 # Muito difícil: medida de raciocínio e prova de partida
 
-A partida aleatória oferece **Fácil, Médio, Difícil e Muito difícil** nos 24
-jogos. Escolha a faixa e gere uma partida. Se a busca não encontrar uma fase
+A partida aleatória oferece **Fácil, Médio, Difícil e Muito difícil** nos 16 jogos ativos. Escolha a faixa e gere uma partida. Se a busca não encontrar uma fase
 válida dentro do limite, tente novamente; o jogo não diminui a dificuldade por
-conta própria. As fases não foram alteradas por essa calibração; o catálogo atual tem 800 fases jogáveis.
+conta própria. Esta nota descreve a calibração do modo aleatório, distinta da campanha atual com 1.600 fases jogáveis. Para a progressão de 100 fases por jogo, veja [Campanha](campanha-50.md).
 
 ## O que foi medido
 
@@ -46,7 +45,7 @@ antigas continuam abrindo o mesmo mapa; em Inflow, o prefixo `v2-` também
 continua reproduzível. O novo Inflow usa uma árvore maior, adiciona
 canais enganosos e só remove pistas quando a orientação continua única.
 O verificador distingue setas finais diferentes mesmo quando as rotas
-têm as mesmas distâncias. Nenhuma fase de campanha foi alterada.
+têm as mesmas distâncias. Nenhuma fase de campanha foi alterada por esta calibração.
 
 ## Reproduzir
 

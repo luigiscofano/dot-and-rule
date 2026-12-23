@@ -34,7 +34,7 @@ A large clue rules out every cell closer than its number. Cross these forbidden 
 ### Practice board
 Before and after · 347846
 
-### Ten campaign positions
+### Ten original boards (stable IDs)
 
 | # | Size | hidden dots | |
 |---|---|---:|---|
@@ -97,7 +97,7 @@ Uma pista alta exclui todas as casas mais próximas que seu número. Cruze essas
 ### Tabuleiro de prática
 Antes e depois · 347846
 
-### Dez posições da campanha
+### Dez tabuleiros originais (IDs estáveis)
 
 | # | Tamanho | pontos ocultos | |
 |---|---|---:|---|
@@ -160,7 +160,7 @@ Una pista alta descarta todas las casillas más cercanas que su número. Cruza e
 ### Tablero de práctica
 Antes y después · 347846
 
-### Diez posiciones de la campaña
+### Diez tableros originales (ID estables)
 
 | # | Tamaño | puntos ocultos | |
 |---|---|---:|---|
@@ -223,7 +223,7 @@ Un grand indice exclut toute case plus proche que son nombre. Croisez ces zones 
 ### Plateau d’entraînement
 Avant et après · 347846
 
-### Dix positions de campagne
+### Dix plateaux d’origine (identifiants stables)
 
 | # | Taille | points cachés | |
 |---|---|---:|---|

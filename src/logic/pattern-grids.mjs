@@ -9,15 +9,22 @@ const lineCells = w => range(2*w).map(t=>range(w).map(i=>t<w?keyOf(i,t,w):keyOf(
 const digits = w => range(w).map(i=>i+1);
 const permutations = xs => xs.length ? xs.flatMap((x,i)=>permutations(xs.filter((_,j)=>i!==j)).map(t=>[x,...t])) : [[]];
 const tupletCache = new Map();
+const waveCasesCache = new Map();
 
 function relations(id,l) {
   const {w,c} = l;
   if (id==='21') {
-    const casesByClue=Array.from({length:w},()=>[]);
-    for (const mask of range(2**w)) {
-      const row=range(w).map(i=>(mask>>i)&1);
-      casesByClue[changes(row)].push(row);
+    // As tabelas são imutáveis durante a resolução e independem das
+    // marcações. Reaproveitá-las evita reconstruir 2^w linhas a cada dica.
+    if(!waveCasesCache.has(w)){
+      const casesByClue=Array.from({length:w},()=>[]);
+      for (const mask of range(2**w)) {
+        const row=range(w).map(i=>(mask>>i)&1);
+        casesByClue[changes(row)].push(row);
+      }
+      waveCasesCache.set(w,casesByClue);
     }
+    const casesByClue=waveCasesCache.get(w);
     return lineCells(w).map((cells,i)=>[cells,casesByClue[c[i]]??[],'line']);
   }
   if (!tupletCache.has(w)) {

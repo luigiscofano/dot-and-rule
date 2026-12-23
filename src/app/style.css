@@ -298,6 +298,9 @@ footer button { min-height:44px; padding:5px 9px; }
 .game-ring .pulse-link { stroke-width:.35; opacity:.55; }
 .ring-slot { position:absolute; transform:translate(-50%,-50%); z-index:2; }
 .ring-peg { width:clamp(37px,10vw,57px); min-height:clamp(37px,10vw,57px); border:1px solid var(--fine); border-radius:50%; display:grid; place-content:center; background:var(--paper); font: .9rem var(--mono); }
+/* Em fases extensas, as peças do Dial não se sobrepõem na circunferência. */
+.field .game-ring { container-type:inline-size; }
+.field .ring-peg { width:min(clamp(37px,10vw,57px),var(--ring-limit)); min-height:0; aspect-ratio:1; padding:0; }
 .ring-peg.selected { background:var(--rose); }
 .ring-peg.matching { text-decoration:underline; border-color:var(--ink); }
 .ring-peg small { font:.65rem var(--mono); }
@@ -797,10 +800,15 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
 
 .campaign-tier + .campaign-tier { margin-top:6px; }
 .campaign-tier summary {
-  display:list-item; padding:10px 8px; min-height:44px; cursor:pointer;
+  display:flex; align-items:center; gap:6px; list-style:none; padding:10px 8px; min-height:44px; cursor:pointer;
   background:var(--wash); border-radius:5px; font-size:.86rem; font-weight:600;
 }
-.campaign-tier summary span { float:inline-end; font-family:var(--mono); }
+/* As faixas longas e o número de três dígitos cabem juntos em telas estreitas. */
+.campaign-tier summary::-webkit-details-marker { display:none; }
+.campaign-tier summary::before { content:""; flex:none; border:solid currentColor; border-width:0 1.5px 1.5px 0; width:6px; height:6px; transform:rotate(-45deg); margin-inline-end:1px; }
+.campaign-tier[open] summary::before { transform:rotate(45deg); }
+.campaign-tier-label { min-width:0; overflow-wrap:anywhere; }
+.campaign-tier-range { margin-inline-start:auto; flex:none; white-space:nowrap; font-family:var(--mono); }
 .campaign-tier[open] .levels { margin-block:4px 8px; }
 
 /* Os quatro atalhos permanecem legíveis mesmo na largura mínima. */
