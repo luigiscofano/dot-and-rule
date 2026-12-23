@@ -230,12 +230,12 @@ async function checkHubAndVictoryMotion(){
       const motions=await page.evaluate(()=>window.hubMotions);
       if(reducedMotion==='reduce')assert.deepEqual(motions,[]);
       else{
-        assert.equal(motions.length,4);
-        assert.ok(motions[0].outgoing&&motions[0].to<0&&motions[1].from>0);
-        assert.ok(motions[2].outgoing&&motions[2].to>0&&motions[3].from<0);
+        assert.equal(motions.length,2);
+        assert.ok(!motions[0].outgoing&&motions[0].from>0&&motions[0].to===0);
+        assert.ok(!motions[1].outgoing&&motions[1].from<0&&motions[1].to===0);
       }
       assert.deepEqual(await navigation.boundingBox(),baseline);
-      assert.ok(await page.locator('.hub-outgoing').count()<=1);
+      assert.equal(await page.locator('.hub-outgoing').count(),0);
       await page.locator('.hub-outgoing').waitFor({state:'detached'});
       assert.equal(await move(12,105,true),'');
       assert.equal(new URL(page.url()).hash,'');
@@ -590,6 +590,7 @@ async function checkDailyMenu(){
         assert.equal((await control('levels').textContent()).trim(),'Levels');
         assert.ok(phase.y-(more.y+more.height)>=9,'Fases precisa de respiro abaixo de ⋯');
         assert.equal(await page.locator('#campaign-choices button').count(),100);
+        assert.equal(await page.locator('.campaign-next').count(),1);
         await activate('l2');
         assert.equal((await saved()).active,gameId+':2');
         await activate('daily-game');
@@ -772,7 +773,9 @@ async function checkGameOptions(){
       const levels=page.locator('[data-action="levels"]');
       await levels.click();
       assert.equal(await dialog.count(),1);
-      assert.equal(await dialog.isVisible(),false,'O seletor de fases não abre o fundo escurecido');
+      assert.equal(await dialog.isVisible(),false,'O seletor é um diálogo independente');
+      assert.ok(await page.locator('.catalog-campaign-dialog[open]').isVisible());
+      await page.keyboard.press('Escape');
       assert.equal(await page.locator('[data-action="view-settings"],[data-action="menu-settings"]').count(),0);
       await menu.click();
       await page.locator('.home-menu').waitFor();

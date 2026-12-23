@@ -969,3 +969,6 @@ python3 tools/check-edition.py
 ```
 
 </details>
+
+
+The catalogue shows today's difficulty next to campaign progress. Levels opens an overlay with all five bands and a shortcut to the first unsolved level; the board stays in place. Calendar streaks use the same flame symbol throughout. Page transitions move only the newly opened page, respecting reduced motion.

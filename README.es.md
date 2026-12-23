@@ -969,3 +969,6 @@ python3 tools/check-edition.py
 ```
 
 </details>
+
+
+El catálogo muestra la dificultad de hoy junto al progreso. Niveles abre un cuadro con las cinco dificultades y un acceso al primer nivel sin resolver, sin desplazar el tablero. La racha usa la misma llama en el calendario y las tarjetas. Las transiciones solo mueven la nueva página y respetan la preferencia de movimiento reducido.

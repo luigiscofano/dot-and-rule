@@ -969,3 +969,6 @@ python3 tools/check-edition.py
 ```
 
 </details>
+
+
+Le catalogue affiche la difficulté du jour à côté de la progression. Niveaux ouvre une fenêtre contenant les cinq difficultés et un raccourci vers le premier niveau non résolu, sans déplacer le plateau. La série utilise la même flamme dans le calendrier et les cartes. Les transitions ne déplacent que la nouvelle page et respectent la préférence de mouvement réduit.

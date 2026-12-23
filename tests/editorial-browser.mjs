@@ -4,7 +4,7 @@ import {boardHint} from '../src/logic/board-hints.mjs';
 import {campaignLevels} from '../src/app/campaign-order.mjs';
 import {revealPlayControl} from './play-controls.mjs';
 import assert from 'node:assert/strict';
-const b=await chromium.launch();
+const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
 const appUrl=process.env.APP_URL??'http://127.0.0.1:8765';
 // Confirma que a elevação não modifica as tintas, mesmo nas categorias preenchidas.
 async function cardAppearance(button){
@@ -62,7 +62,7 @@ for(const width of [320,390,844,1440]){
     assert.ok(await p.locator('.guide-progress').evaluateAll(nodes=>nodes.every(node=>node.textContent==='0/100')));
     assert.ok(await p.locator('.guide-progress').evaluateAll(nodes=>nodes.every(node=>{
       const marker=node.getBoundingClientRect(),button=node.closest('button').getBoundingClientRect();
-      const title=node.parentElement.querySelector('.catalog-title').getBoundingClientRect();
+      const title=node.closest('.guide-copy').querySelector('.catalog-title').getBoundingClientRect();
       return marker.top-title.bottom>=4 && button.bottom-marker.bottom>=6;
     })),`espaçamento dos contadores em ${width}px (${theme}, compacto=${compact})`);
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);

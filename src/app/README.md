@@ -121,3 +121,6 @@ Em Seams, Dial, Perforate e Halfway, tocar novamente na primeira ponta cancela a
 A recalibração de Halfway está em `campaign-halfway-calibration.mjs`: conserva chaves e os dez níveis introdutórios, reduz a carga dos demais e usa revisão de tabuleiro para descartar rascunhos incompatíveis sem apagar créditos de conclusão. O acervo original e o diário histórico não são reescritos.
 
 A recalibração de Tandem em `campaign-tandem-calibration.mjs` segue a mesma revisão de campanha; as dez primeiras fases não mudam, as 90 seguintes ficam mais complexas e o mapa extremo usa 16 × 16 casas.
+
+
+O seletor de campanha é compartilhado pelo catálogo e pela partida. O resumo mostra o contador real e a primeira fase não concluída; a navegação entre páginas não sobrepõe cópias da tela anterior.

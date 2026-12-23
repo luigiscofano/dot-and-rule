@@ -6,6 +6,11 @@ export async function revealPlayControl(page,id) {
   if(await panel.count()&&!await panel.locator(`[data-action="${id}"]`).count()) {
     await page.keyboard.press('Escape');
   }
+  const campaign=page.locator('.catalog-campaign-dialog[open]');
+  if(await campaign.count()&&!/^l\d+$/.test(id))await page.keyboard.press('Escape');
+  if(/^l\d+$/.test(id)&&!await control.count()&&await page.locator('[data-action="levels"]').count()){
+    await page.locator('[data-action="levels"]').click();
+  }
   if(!await control.isVisible() && await control.count() && !await control.evaluate(el=>Boolean(el.closest(".catalog-campaign-dialog")))){
     const toggle=/^l\d+$/.test(id)?'levels':'options';
     const trigger=page.locator(`[data-action="${toggle}"]`);

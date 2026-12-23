@@ -336,16 +336,25 @@ function openCampaign(game,openerAction){
   campaignDialog=dialog;
   dialog.className='catalog-campaign-dialog';
   dialog.setAttribute('aria-labelledby','catalog-campaign-title');
+  const entries=campaignLevels(game.id);
+  const completed=entries.filter(({number})=>save.completed[campaignKey(game.id,number)]).length;
+  const next=entries.find(({number})=>!save.completed[campaignKey(game.id,number)]);
+  const [activeGame,activeNumber]=save.active.split(':');
+  const current=menu||activeGame!==game.id||!/^\d+$/.test(activeNumber)?0:Number(activeNumber);
   dialog.innerHTML=`<header><h2 id="catalog-campaign-title" tabindex="-1">${game.title} · ${t('campaign-levels')}</h2>
     <button type="button" data-campaign-close aria-label="${t('close')}">×</button></header>
-    <div class="phase-picker">${campaignButtons(game.id)}</div>`;
+    <p class="campaign-summary">${completed}/${entries.length} ${t('progress')}</p>
+    <div class="phase-picker" id="campaign-choices">${campaignButtons(game.id,current)}</div>
+    ${next?`<button type="button" class="campaign-next primary" data-next-campaign="${next.number}">${t('next-unfinished')} · ${campaignPosition(game.id,next.number)}</button>`:`<p class="campaign-summary">${t('all-complete')}</p>`}`;
   document.body.append(dialog);
   dialog.addEventListener('click',event=>{
     if(event.target===dialog||event.target.closest('[data-campaign-close]')){dialog.close();return;}
+    const recommended=event.target.closest('[data-next-campaign]')?.dataset.nextCampaign;
     const selected=/^l([1-9]\d*)$/.exec(event.target.closest('[data-action]')?.dataset.action??'');
-    if(!selected)return;
-    const n=Number(selected[1]);
+    if(!selected&&!recommended)return;
+    const n=Number(recommended??selected[1]);
     if(!campaignEntry(game.id,n))return;
+    dialog.dataset.chosen="true";
     save.lastCampaign[game.id]=n;
     go(campaignKey(game.id,n));
     renderScreen(true);
@@ -353,7 +362,7 @@ function openCampaign(game,openerAction){
   dialog.addEventListener('close',()=>{
     dialog.remove();
     if(campaignDialog===dialog)campaignDialog=null;
-    if(menu)root.querySelector(`[data-action="${openerAction}"]`)?.focus({preventScroll:true});
+    if(!dialog.dataset.chosen)root.querySelector(`[data-action="${openerAction}"]`)?.focus({preventScroll:true});
   },{once:true});
   dialog.showModal();
   dialog.querySelector('h2').focus();
@@ -436,7 +445,7 @@ function render() {
       :hub==='progress'?progressPage({t,action,games:progressOrder.map(gameFor),levelsFor:campaignLevels,completed:save.completed,tier:progressTier})
       :hub==='paper'?paperPage({t,action,gameFor,levelsFor:campaignLevels,books:booklets.books,book:activeBook(booklets),addGame:paperAddGame})
       :gameMenu({groups,games,numbers,t,action,compact:save.compact,language,lang:save.lang,
-        dailyStatus:id=>dailyStreak(save.completed,dailyPuzzle(date,id)),
+        dailyStatus:id=>{const round=dailyPuzzle(date,id);return {...dailyStreak(save.completed,round),difficulty:round?.difficulty};},
         campaignProgress:id=>progressCount(save.completed,id,campaignLevels(id))});
     root.innerHTML=mast+hubNavigation(action,t,hub)+view+
       (!stored?`<p role="status">${t('saveError')}</p>`:'');
@@ -454,7 +463,6 @@ function render() {
   if(celebrate) recordCompletion(save,save.active,s.assistanceUsed===true);
   else if(done&&!save.completed[save.active]) save.completed[save.active]=true;
   const stored=writeSave(storage,save);
-  const levels = `<div class="phase-picker" id="campaign-choices" ${openPanel!=='levels'?'hidden':''}>${campaignButtons(game.id,!daily&&!random?Number(value):0)}</div>`;
   const randomForm = `<div id="random-setup" class="random" ${randomOpen?'':'hidden'}>${randomOpen?`<label for="difficulty">${t('difficulty')}</label><select id="difficulty">${difficulties.map(d=>`<option value="${d}" ${d===randomDifficulty?'selected':''}>${t(d)}</option>`).join('')}</select>${action('generate',t('generate'),{off:!!generation})}`:''}</div>`;
   const help=action('tutorial',bookIcon+`<span>${t('tutorial')}</span>`,{className:'notebook-control game-help',attrs:'aria-haspopup="dialog"'});
   const settingsButton=action('options','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>',{
@@ -463,7 +471,7 @@ function render() {
   const archiveDate=daily&&round.date!==dailyStamp()?new Intl.DateTimeFormat(save.lang,{dateStyle:'medium',timeZone:'UTC'}).format(new Date(round.date+'T00:00:00Z')):null;
   const phaseLabel=random?`${t(value)} · ${t('seed')} ${seed}`:daily?t('campaign-short'):t('level')+' '+campaignPosition(game.id,Number(value));
   const phaseButton=action('levels',`<span class="eyebrow">${phaseLabel}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>`,{
-    className:'phase-toggle',attrs:`aria-expanded="${openPanel==='levels'}" aria-controls="campaign-choices"`,
+    className:'phase-toggle',attrs:`aria-haspopup="dialog"`,
   });
   const assist=action('assist',assistIcon+`<span>${t('assisted')}</span>`,{className:'notebook-control',attrs:`aria-pressed="${save.assisted}"`});
   const options=`<dialog id="game-options" class="game-options modes" aria-labelledby="game-options-title">
@@ -484,7 +492,7 @@ function render() {
   const archiveLabel=archiveDate?`<span class="phase-archive daily-phase-label">${archiveDate} · ${t(round.difficulty)}</span>`:'';
   const intro=`<div class="intro">
     <div class="play-heading">${action('menu','<span aria-hidden="true">‹</span> Menu',{className:'play-menu'})}<h1 tabindex="-1">${game.title}</h1><div class="play-heading-controls">${settingsButton}</div></div>
-    <div class="play-phase">${archiveLabel}${dailyControl}${phaseButton}${levels}</div>${randomForm}
+    <div class="play-phase">${archiveLabel}${dailyControl}${phaseButton}</div>${randomForm}
   </div>`;
   const notice = (generation?['randomWorking','randomBandSearch']:message) ?? (done ? ['levelComplete','success'] : null);
   const [kind,detail]=notice??[];
@@ -627,7 +635,8 @@ root.addEventListener('click',event=>{
     renderScreen(event.detail===0);
     return;
   }
-  if(a==='levels'||a==='options'){
+  if(a==='levels'){openCampaign(gameFor(id()),a);return;}
+  if(a==='options'){
     openPanel=openPanel===a?null:a;
     render();
     if(openPanel!=='options')root.querySelector(`[data-action="${a}"]`)?.focus({preventScroll:true});
