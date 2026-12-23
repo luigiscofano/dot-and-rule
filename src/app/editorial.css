@@ -179,3 +179,44 @@
 /* Mantém o contador afastado do título e da borda inferior do cartão. */
 .catalog .guide-progress { margin-block-start:1px; }
 .catalog.catalog--compact .catalog-guide-card { padding-block-end:16px; }
+
+/* Preferências e diário de resolução: controles e dados não competem com o tabuleiro. */
+.settings-editorial .settings-column{display:grid;gap:16px;min-width:0}
+.settings-editorial .settings-layout{gap:22px;align-items:start}
+.settings-editorial .settings-themes--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.settings-editorial .settings-themes--three button{min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+.settings-editorial .settings-themes--three svg{width:16px;height:16px;flex:none}
+.settings-editorial .settings-row--compact input[type=checkbox]{appearance:none;width:42px;height:24px;position:relative;border:1px solid var(--divider);border-radius:16px;background:var(--surface);cursor:pointer;margin:0}
+.settings-editorial .settings-row--compact input[type=checkbox]::before{content:"";position:absolute;inset:3px auto auto 3px;width:16px;height:16px;border-radius:50%;background:var(--fade)}
+.settings-editorial .settings-row--compact input[type=checkbox]:checked{background:var(--red);border-color:var(--red)}
+.settings-editorial .settings-row--compact input[type=checkbox]:checked::before{inset-inline-start:21px;background:var(--paper)}
+.settings-editorial .settings-row--compact input[type=checkbox]:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.settings-editorial .settings-backup p{margin:0 16px 12px;color:var(--fade);line-height:1.4}
+.settings-editorial .settings-data-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 16px 12px}
+.settings-editorial .settings-data-actions button{min-width:0;min-height:44px;overflow-wrap:anywhere;background:var(--surface);border-radius:12px}
+.settings-editorial #backup-status:empty{display:none}
+.settings-editorial .settings-install{border-top:1px solid var(--divider);padding-top:12px;margin-top:16px}
+.settings-install summary{cursor:pointer;font-weight:700;min-height:28px}
+.backup-dialog form{padding:18px;max-width:420px}
+.backup-dialog footer{display:flex;gap:8px;justify-content:flex-end}
+.backup-dialog footer button{min-height:44px}
+.progress-editorial .progress-totals{display:flex;flex-wrap:wrap;gap:10px}
+.progress-editorial .progress-totals::after{display:none}
+.progress-editorial .progress-totals>span{flex:1;min-width:70px;display:grid;gap:5px;text-align:start;border-inline-end:1px solid var(--divider);padding-inline-end:10px}
+.progress-editorial .progress-totals>span:last-child{border:0}
+.progress-editorial .progress-totals strong{font-size:32px;line-height:1;color:var(--ink)}
+.progress-editorial .progress-totals>span:first-child strong{color:var(--red)}
+.progress-editorial .progress-totals small{font-size:12px;line-height:1.2;color:var(--fade);overflow-wrap:anywhere}
+.progress-daily-summary{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:14px;background:var(--card);border-radius:12px;margin-bottom:18px}
+.progress-daily-summary>svg{width:22px;height:22px;flex:none;color:var(--red)}
+.progress-daily-summary>span{margin-inline-start:auto;font-size:12px}
+.progress-editorial h2{font-size:22px;margin:14px 0 10px}
+.progress-segments{display:block;height:8px;border-radius:8px;overflow:hidden;position:relative;background:linear-gradient(90deg,var(--progress-color) 0 var(--solo),var(--fade) var(--solo) calc(var(--solo) + var(--help)),var(--fine) calc(var(--solo) + var(--help)) calc(var(--solo) + var(--help) + var(--legacy)),var(--divider) calc(var(--solo) + var(--help) + var(--legacy)) 100%)}
+.progress-segments progress{position:absolute;inset:0;opacity:0}
+.progress-card-detail{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--divider);padding-top:8px;font-size:11px;line-height:1.3}
+.progress-card-detail>span{display:flex;align-items:center;gap:4px;min-width:0;overflow-wrap:anywhere}
+.progress-card-detail>span:last-child{color:var(--red)}
+.progress-card-detail svg{width:14px;height:14px;flex:none;color:var(--red)}
+@media(max-width:420px){.settings-editorial .settings-themes--three button{flex-direction:column;gap:3px;font-size:.77rem}}
+/* A opção explícita só reduz movimento; não desrespeita a escolha do sistema. */
+:root[data-reduce-motion=true] *, :root[data-reduce-motion=true] *::before, :root[data-reduce-motion=true] *::after { animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important }

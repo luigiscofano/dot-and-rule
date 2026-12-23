@@ -20,6 +20,7 @@ import {tutorialDetail} from './tutorial-detail.mjs';
 import {makeTutorialFrames} from './tutorial-frames.mjs';
 import {openTutorial} from './tutorial-dialog.mjs';
 import {settingsPage} from './menu-settings.mjs';
+import {preferenceCopy,parseBackup,mergeBackup,downloadBackup,moveFeedback} from './settings-data.mjs';
 import {quickRules} from './quick-rules.mjs';
 import {canPrintFromBoard,printPhase,printPhaseLabel,printableBooklet,printSheets} from './print-phase.mjs';
 import {revealHintMark,revealHintNotice} from './hint-viewport.mjs';
@@ -36,7 +37,7 @@ enableButtonMotion();
 const storage = { getItem: k => window.localStorage.getItem(k), setItem: (k,v) => window.localStorage.setItem(k,v) };
 const save = readSave(storage);
 const root = document.querySelector('#app');
-const t = k => (copy[k]??tutorialCopy[k]??assistCopy[k])?.[languages.indexOf(save.lang)] ?? entranceCopy(k,languages.indexOf(save.lang)) ?? hubExtraCopy(k,languages.indexOf(save.lang)) ?? '';
+const t = k => (copy[k]??tutorialCopy[k]??assistCopy[k])?.[languages.indexOf(save.lang)] ?? entranceCopy(k,languages.indexOf(save.lang)) ?? hubExtraCopy(k,languages.indexOf(save.lang)) ?? preferenceCopy(k,languages.indexOf(save.lang)) ?? '';
 const panel=document.querySelector('#app-update-panel');
 const liveStatus=document.querySelector('#game-announcement');
 const appInstall=installation(renderAppUpdate);
@@ -227,6 +228,7 @@ function applyMove(game,s,kind,value){
   if(save.assisted&&(s.board!==before||reason)) s.assistanceUsed=true;
   rejectedCycle=cycle===undefined?null:{key,value:cycle,cell:value};
   if(reason) message=['review',reason];
+  if(s.board!==before)moveFeedback(save);
   return s.board!==before;
 }
 const isDark = () => save.theme==='dark'||save.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches;
@@ -236,8 +238,8 @@ function languageOptions(current) {
 }
 function changeMenuPreference(key,value,focusSelector) {
   if ((key==='lang' && !languages.includes(value)) ||
-      (key==='theme' && !['light','dark'].includes(value)) ||
-      (key==='compact' && typeof value!=='boolean')) return;
+      (key==='theme' && !['light','dark','auto'].includes(value)) ||
+      (['compact','sound','vibration','reduceMotion'].includes(key) && typeof value!=='boolean')) return;
   save[key]=value;
   render();
   root.querySelector(focusSelector)?.focus({preventScroll:true});
@@ -419,6 +421,7 @@ function render() {
   document.querySelector("#copyright-link").textContent=t("copyright");
   renderAppUpdate();
   syncTheme(save.theme);
+  document.documentElement.dataset.reduceMotion=String(save.reduceMotion);
   const language=languages.indexOf(save.lang);
   const picker = `<label class="picker"><span aria-hidden="true">${['EN','PT','ES','FR'][language]} ﹀</span><select aria-label="${t('language')}" id="language">${languageOptions(save.lang)}</select></label>`;
   const settings=`<div class="utilities">${picker}${action('theme',themeIcon('sun')+themeIcon('moon'),{label:t('theme'),className:'theme-toggle'})}</div>`;
@@ -432,8 +435,8 @@ function render() {
     const stored=writeSave(storage,save);
     const date=new Date();
     catalogDate=hub==='menu'?dailyStamp(date):null;
-    const view=hub==='settings'?settingsPage({t,options:languageOptions(save.lang),compact:save.compact,dark:isDark(),action})
-      :hub==='progress'?progressPage({t,action,games:progressOrder.map(gameFor),levelsFor:campaignLevels,completed:save.completed,tier:progressTier})
+    const view=hub==='settings'?settingsPage({t,options:languageOptions(save.lang),save,action})
+      :hub==='progress'?progressPage({t,action,games:progressOrder.map(gameFor),levelsFor:campaignLevels,completed:save.completed,tier:progressTier,date})
       :hub==='paper'?paperPage({t,action,gameFor,levelsFor:campaignLevels,books:booklets.books,book:activeBook(booklets),addGame:paperAddGame})
       :gameMenu({groups,games,numbers,t,action,compact:save.compact,language,lang:save.lang,
         dailyStatus:id=>dailyStreak(save.completed,dailyPuzzle(date,id)),
@@ -537,6 +540,8 @@ root.addEventListener('click',event=>{
     revealHintMark(root,event.detail===0);
     return;
   }
+  if(menu&&hub==='settings'&&a==='backup-export'){downloadBackup(save,booklets);return;}
+  if(menu&&hub==='settings'&&a==='backup-import'){root.querySelector('#backup-file')?.click();return;}
   if(menu&&hub==='settings'&&a.startsWith('preference-theme-')){
     changeMenuPreference('theme',a.slice('preference-theme-'.length),`[data-action="${a}"]`);
     return;
@@ -739,6 +744,34 @@ root.addEventListener('input',({target})=>{
   if(!writeBooklets(storage,booklets))root.querySelector('#paper-status').textContent=t('paper-unsaved');
 });
 
+async function importPlayerBackup(file){
+  let backup;
+  const status=()=>root.querySelector('#backup-status');
+  const explain=key=>{const el=status();if(el)el.textContent=t(key);};
+  try{
+    if(!file||file.size>5_000_000)throw Error('invalid backup');
+    backup=parseBackup(await file.text());
+  }catch{explain('settings-backup-invalid');return;}
+  if(!menu||hub!=='settings')return;
+  const dialog=document.createElement('dialog');
+  dialog.className='restart-dialog backup-dialog';
+  dialog.innerHTML=`<form method="dialog"><h2>${t('settings-import')}</h2><p>${t('settings-backup-confirm')}</p><footer><button value="cancel">${t('paper-cancel')}</button><button class="primary" value="import">${t('settings-import')}</button></footer></form>`;
+  document.body.append(dialog);
+  dialog.addEventListener('close',()=>{
+    dialog.remove();
+    if(dialog.returnValue!=='import')return;
+    const oldCompleted=save.completed,oldBooks={active:booklets.active,books:booklets.books};
+    const merged=mergeBackup(save,booklets,backup);
+    save.completed=merged.completed;Object.assign(booklets,merged.booklets);
+    if(!writeSave(storage,save)||!writeBooklets(storage,booklets)){
+      save.completed=oldCompleted;Object.assign(booklets,oldBooks);
+      writeSave(storage,save);writeBooklets(storage,booklets);
+      explain('settings-backup-save-error');return;
+    }
+    render();explain('settings-backup-ok');
+  },{once:true});
+  dialog.showModal();
+}
 root.addEventListener('change',e=>{
   if(menu&&hub==='progress'&&e.target.id==='progress-tier'){
     progressTier=e.target.value;render();root.querySelector('#progress-tier')?.focus({preventScroll:true});return;
@@ -759,7 +792,8 @@ root.addEventListener('change',e=>{
     return;
   }
   if(menu&&hub==='settings'&&e.target.id==='menu-language') changeMenuPreference('lang',e.target.value,'#menu-language');
-  if(menu&&hub==='settings'&&e.target.id==='menu-compact') changeMenuPreference('compact',e.target.checked,'#menu-compact');
+  if(menu&&hub==='settings'&&e.target.id==='backup-file'){const file=e.target.files?.[0];e.target.value='';if(file)void importPlayerBackup(file);return;}
+  if(menu&&hub==='settings'&&['menu-compact','menu-sound','menu-vibration','menu-reduceMotion'].includes(e.target.id))changeMenuPreference(e.target.id.slice(5),e.target.checked,'#'+e.target.id);
   if (e.target.id==='language' && languages.includes(e.target.value)) {
     save.lang=e.target.value;
     if(randomOpen)openPanel=null;

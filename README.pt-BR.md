@@ -969,3 +969,6 @@ python3 tools/check-edition.py
 ```
 
 </details>
+
+
+**Progresso e ajustes:** consulte as conclusões com e sem ajuda, a próxima fase incompleta e a sequência de desafios por jogo. Os ajustes incluem tema do sistema e opções independentes de som, vibração (quando disponível) e movimento reduzido. Exporte ou importe uma cópia JSON das conclusões e dos cadernos; a importação não substitui dados existentes nem traz rascunhos de partidas em andamento.

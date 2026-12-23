@@ -121,3 +121,8 @@ Em Seams, Dial, Perforate e Halfway, tocar novamente na primeira ponta cancela a
 A recalibração de Halfway está em `campaign-halfway-calibration.mjs`: conserva chaves e os dez níveis introdutórios, reduz a carga dos demais e usa revisão de tabuleiro para descartar rascunhos incompatíveis sem apagar créditos de conclusão. O acervo original e o diário histórico não são reescritos.
 
 A recalibração de Tandem em `campaign-tandem-calibration.mjs` segue a mesma revisão de campanha; as dez primeiras fases não mudam, as 90 seguintes ficam mais complexas e o mapa extremo usa 16 × 16 casas.
+
+
+### Progresso, preferências e cópias locais
+
+`settings-data.mjs` calcula o histórico diário usando as chaves do calendário, valida cópias versionadas e mescla conclusões e cadernos sem substituir registros melhores nem partidas em andamento. A interface permite exportar/importar JSON mediante confirmação, escolher o tema automático ou fixo e ativar sons/vibração (quando suportados) e movimento reduzido. Os três últimos ajustes começam desligados. Testes: `node --test tests/settings-progress.test.mjs`.

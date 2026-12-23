@@ -1,3 +1,4 @@
+import {dailyProgress} from './settings-data.mjs';
 import {catalogIcon} from './catalog-icons.mjs';
 import {includedPhases,paperIds} from './paper-booklets.mjs';
 
@@ -64,23 +65,33 @@ const emblem=game=>`<span class="extra-emblem" data-category="${game.group}">${c
 const heading=(title,intro)=>`<h1 tabindex="-1">${title}</h1><p class="extra-intro">${intro}</p>`;
 const countLine=(t,counts)=>`<span>${counts.solo} ${t('progress-solo')}</span><span>${counts.help} ${t('progress-help')}</span>${counts.legacy?`<span>${counts.legacy} ${t('progress-legacy')}</span>`:''}`;
 
-export function progressPage({t,action,games,levelsFor,completed,tier}){
+export function progressPage({t,action,games,levelsFor,completed,tier,date=new Date()}){
   const hasTiers=games.some(game=>levelsFor(game.id).some(entry=>entry.difficulty));
   const totals={solved:0,solo:0,help:0,legacy:0};
+  const daily=dailyProgress(completed,games,date);
+  const fire='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M13 3c1 5-3 6-2 10 2-1 3-3 3-5 5 4 7 9 3 13-3 3-9 2-11-2-2-4 0-8 2-10 0 3 1 4 2 5-1-6 2-7 3-11z"/></svg>';
   const rows=games.map(game=>{
-    const levels=levelsFor(game.id).filter(entry=>tier==='all'||entry.difficulty===tier);
+    const all=levelsFor(game.id),levels=all.filter(entry=>tier==='all'||entry.difficulty===tier);
     const counts=progressCount(completed,game.id,levels);
     if(!counts.total)return '';
     for(const key of Object.keys(totals))totals[key]+=counts[key];
+    const next=all.findIndex(entry=>!completed[game.id+':'+entry.number])+1;
+    const day=daily.items.find(item=>item.game.id===game.id);
+    const pct=n=>100*n/counts.total+'%';
     return action('catalog-levels-'+game.id,`<span class="extra-row-head">${emblem(game)}<strong>${game.title}</strong><b>${counts.solved} / ${counts.total}</b></span>
-      <progress max="${counts.total}" value="${counts.solved}" aria-label="${t('progress-solved')}"></progress>
-      <span class="extra-counts">${countLine(t,counts)}</span>`,{
+      <span class="progress-segments" style="--solo:${pct(counts.solo)};--help:${pct(counts.help)};--legacy:${pct(counts.legacy)}"><progress max="${counts.total}" value="${counts.solved}" aria-label="${t('progress-solved')}"></progress></span>
+      <span class="extra-counts">${countLine(t,counts)}</span>
+      <span class="progress-card-detail"><span>${day.streak>0?fire:''}${day.streak} ${t('progress-streak')}${day.solved?' · ✓':''}</span><span>${next?t('progress-next')+' '+next+' →':t('progress-all-done')+' ✓'}</span></span>`,{
       className:'extra-progress-card',attrs:'aria-haspopup="dialog"',
     });
   }).join('');
   const filter=hasTiers?`<label class="extra-filter"><span>${t('difficulty')}</span><select id="progress-tier">${['all','easy','medium','hard','expert','extreme'].map(key=>`<option value="${key}" ${key===tier?'selected':''}>${t(key==='all'?'progress-all':key)}</option>`).join('')}</select></label>`:'';
-  return `<main class="hub-extra">${heading(t('hub-progress'),t('progress-intro'))}
-    <section class="extra-summary"><strong><b>${totals.solved}</b> ${t('progress-solved')}</strong><div class="extra-counts">${countLine(t,totals)}</div></section>
+  const best=[...daily.items].sort((a,b)=>b.streak-a.streak)[0];
+  return `<main class="hub-extra progress-editorial">${heading(t('hub-progress'),t('progress-intro'))}
+    <section class="extra-summary progress-totals" aria-label="${t('progress-total')}">
+      ${[[totals.solved,'progress-total'],[totals.solo,'progress-solo'],[totals.help,'progress-help'],...(totals.legacy?[[totals.legacy,'progress-legacy']]:[])].map(([n,key])=>`<span><strong>${n}</strong><small>${t(key)}</small></span>`).join('')}
+    </section>
+    <h2>${t('progress-daily')}</h2><section class="progress-daily-summary">${fire}<strong>${best?.streak??0} ${t('progress-streak')}${best?.streak?' · '+best.game.title:''}</strong><span>${daily.today} / ${games.length} ${t('progress-today')}</span></section>
     <div class="progress-tools">${filter}${action('progress-reorder','<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5-5 5 5M5 12l5 5 5-5"/></svg>',{className:'progress-reorder-trigger',label:t('progress-reorder'),attrs:'aria-haspopup="dialog"'})}</div><div class="extra-progress-grid">${rows}</div></main>`;
 }
 

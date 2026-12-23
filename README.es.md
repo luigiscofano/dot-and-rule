@@ -969,3 +969,6 @@ python3 tools/check-edition.py
 ```
 
 </details>
+
+
+**Progreso y ajustes:** consulta las partidas resueltas con o sin ayuda, el próximo nivel pendiente y la racha diaria de cada juego. Los ajustes incluyen el tema del sistema y opciones independientes de sonido, vibración (si está disponible) y movimiento reducido. Exporta o importa una copia JSON de las conclusiones y cuadernos; la importación conserva los datos existentes y no importa partidas en curso.

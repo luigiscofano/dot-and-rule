@@ -969,3 +969,6 @@ python3 tools/check-edition.py
 ```
 
 </details>
+
+
+**Progression et réglages :** consultez les grilles résolues avec ou sans aide, le prochain niveau non résolu et les séries quotidiennes de chaque jeu. Les réglages incluent le thème du système, le son, la vibration (si disponible) et les animations réduites. Exportez ou importez une copie JSON des grilles résolues et carnets ; l’importation préserve les données existantes et n’importe pas les parties en cours.

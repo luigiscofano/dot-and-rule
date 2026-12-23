@@ -77,10 +77,22 @@ export function campaignRevision(k) {
 
 const defaults = () => ({
   version: 1,
-  lang: 'en', theme: 'auto', compact: false, assisted: false, active: '28:1',
+  lang: 'en', theme: 'auto', compact: false, assisted: false, sound: false, vibration: false, reduceMotion: false, active: '28:1',
   sessions: {}, completed: {}, lastCampaign: Object.fromEntries(games.map(g=>[g.id,1])),
   lastGroup: {position:'28',lines:'06',patterns:'29'},
 });
+export const validSavedKey = k => {
+  const parts=k.split(':'), [id,value,seed]=parts;
+  if (!gameDefinitions.some(game => game.id === id)) return false;
+  if(parts.length===2)return /^[1-9]\d*$/.test(value)&&Boolean(campaignEntry(id,Number(value)));
+  if(value==='daily'||value==='daily-v2'||value==='daily-v3')return Boolean(dailyFromKey(k));
+  if(parts.length!==3||!difficulties.includes(value))return false;
+  const prefix=value==='expert'&&seed.startsWith(expertSeedPrefix)?expertSeedPrefix:
+    id==='06'&&seed.startsWith(inflowSeedPrefix)?inflowSeedPrefix:'';
+  const code=seed.slice(prefix.length);
+  return /^\d{1,10}$/.test(code)&&Number(code)<=0xffffffff;
+};
+
 export function readSave(storage) {
   try {
     const raw = JSON.parse(storage.getItem(key));
@@ -88,19 +100,10 @@ export function readSave(storage) {
     const save = defaults();
     if (languages.includes(raw.lang)) save.lang = raw.lang;
     save.assisted = raw.assisted === true;
+    for(const pref of ['sound','vibration','reduceMotion']) save[pref]=raw[pref]===true;
     if (typeof raw.compact === 'boolean') save.compact = raw.compact;
     if (['light', 'dark', 'auto'].includes(raw.theme)) save.theme = raw.theme;
-    const validKey = k => {
-      const parts=k.split(':'), [id,value,seed]=parts;
-      if (!gameDefinitions.some(game => game.id === id)) return false;
-      if(parts.length===2)return /^[1-9]\d*$/.test(value)&&Boolean(campaignEntry(id,Number(value)));
-      if(value==='daily'||value==='daily-v2'||value==='daily-v3')return Boolean(dailyFromKey(k));
-      if(parts.length!==3||!difficulties.includes(value))return false;
-      const prefix=value==='expert'&&seed.startsWith(expertSeedPrefix)?expertSeedPrefix:
-        id==='06'&&seed.startsWith(inflowSeedPrefix)?inflowSeedPrefix:'';
-      const code=seed.slice(prefix.length);
-      return /^\d{1,10}$/.test(code)&&Number(code)<=0xffffffff;
-    };
+    const validKey=validSavedKey;
     for (const [k, s] of Object.entries(raw.sessions ?? {})) {
       if (!validKey(k) || !s?.board || !Array.isArray(s.board.links) ||
           !Array.isArray(s.board.dots) || !Array.isArray(s.board.notes) ||
@@ -112,11 +115,9 @@ export function readSave(storage) {
       const completion=raw.completed?.[k];
       if (completion===true||completion==='assisted'||completion==='unassisted') save.completed[k]=completion;
     }
-    // O crédito histórico sobrevive à revisão da grade e à limpeza do
-    // rascunho incompatível, inclusive depois de salvar novamente.
+    // As conclusões são independentes do rascunho e podem ser importadas sem jogadas.
     for(const [k,completion] of Object.entries(raw.completed??{})){
-      const [id,n,seed]=k.split(':');
-      if(seed===undefined&&validKey(k)&&campaignEntry(id,Number(n))?.rebalance&&
+      if(validKey(k)&&
         (completion===true||completion==='assisted'||completion==='unassisted'))save.completed[k]=completion;
     }
     if (typeof raw.active === 'string' && validKey(raw.active) && gameFor(raw.active.split(':')[0])) {

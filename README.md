@@ -969,3 +969,6 @@ python3 tools/check-edition.py
 ```
 
 </details>
+
+
+**Progress and preferences:** see completions with and without assistance, the next unfinished level and each game’s daily streak. Settings include system appearance and independent sound, vibration (where supported), and reduced motion options. Export or import a JSON backup of completions and notebooks; importing preserves existing data and does not import unfinished games.
