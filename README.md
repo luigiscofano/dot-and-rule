@@ -67,7 +67,7 @@ The app icon uses the original red cursive ampersand and final dot on a paper ba
 
 English is the default; Brazilian Portuguese, Spanish and French are available. The wordmark and game names do not change. Light and dark themes use separate palettes. Navigation and labels do not depend on language or colour.
 
-The app opens directly below the wordmark with games grouped by category. On phones the default view is a single list; on desktops the first row has four games. Select a title from the catalogue, which displays all games grouped by style. The Menu button returns to the catalogue without losing your progress. Opening a game, switching levels and returning to the catalogue always start at the top. The opening respects reduced motion. The finished logo holds briefly before the menu appears. In a game, the header shows the level or the random difficulty and seed. The header uses line-drawn moon and sun icons to switch to dark and light mode. The game does not show a turn panel by default; select Hint to open the reasoning panel.
+The app opens directly below the wordmark with games grouped by category. On phones the default view is a single list; on desktops the first row has four games. Select a title from the catalogue, which displays all games grouped by style. The Menu button returns to the catalogue without losing your progress. Opening a game, switching levels and returning to the catalogue always start at the top. The opening respects reduced motion. The finished logo holds briefly before the menu appears. In a game, the header shows the level or the random difficulty; the seed stays internal. The header uses line-drawn moon and sun icons to switch to dark and light mode. The game does not show a turn panel by default; select Hint to open the reasoning panel.
 
 The blue Lines category lists Slantwise, Underpass, Inflow, Seams and Perforate, in that order. Halfway is third in the red Position category, and Dial closes the yellow Patterns category. Settings has a compact view with light cards: Calendar and Levels sit side by side below the game name on every screen. Settings also lets you change the language or appearance. The browser remembers those preferences. About the project sits alongside the Preferences card on desktop and below it on phones.
 
@@ -981,7 +981,7 @@ python3 tools/check-edition.py
 <details>
 <summary>Playing, keyboard and sharing</summary>
 
-New players can try the first campaign puzzle from the daily board. On desktop, small boards scale down and larger boards retain more space. On phones, boards greater than ten cells can be enlarged deliberately. The arrow keys move focus, Enter cycles the mark; U/H/R undo, hint, restart. In cell-cycle games, 1–3 select the available marks and 0 erases. The victory panel next to the controls keeps the solved board visible and offers a shareable card without the solution or private saved data.
+New players can try the first campaign puzzle from the daily board. On desktop, small boards scale down and larger boards retain more space. On phones, boards fit the available width without a separate enlargement control. The arrow keys move focus, Enter cycles the mark; U/H/R undo, hint, restart. In cell-cycle games, 1–3 select the available marks and 0 erases. The victory panel next to the controls keeps the solved board visible and offers a shareable card without the solution or private saved data.
 
 </details>
 

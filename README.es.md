@@ -67,7 +67,7 @@ El icono de la aplicación usa el & cursivo original y el punto final en rojo so
 
 El inglés es el idioma inicial; también hay portugués brasileño, español y francés. La marca y los nombres de juegos no cambian. Los temas claro y oscuro tienen paletas distintas. La navegación y las etiquetas no dependen de un idioma o del color.
 
-La aplicación abre con los juegos justo debajo de la marca, agrupados por categoría. La vista predeterminada tiene una columna en el móvil y cuatro tarjetas por fila en el ordenador. Selecciona un título del catálogo, que muestra todos los juegos agrupados por estilo. El botón Menu vuelve al catálogo sin perder tu progreso. Al abrir un juego, cambiar de nivel o volver al catálogo, la pantalla empieza arriba. La apertura respeta la preferencia de movimiento reducido. El logotipo completo permanece visible un instante antes de dar paso al menú. En cada juego, el encabezado indica el nivel o la dificultad y la semilla del nivel aleatorio. En la cabecera, la luna activa el modo oscuro y el sol activa el claro, con iconos monocromos. No se muestra un panel de turno de forma predeterminada; selecciona Pista para abrir el panel de razonamiento.
+La aplicación abre con los juegos justo debajo de la marca, agrupados por categoría. La vista predeterminada tiene una columna en el móvil y cuatro tarjetas por fila en el ordenador. Selecciona un título del catálogo, que muestra todos los juegos agrupados por estilo. El botón Menu vuelve al catálogo sin perder tu progreso. Al abrir un juego, cambiar de nivel o volver al catálogo, la pantalla empieza arriba. La apertura respeta la preferencia de movimiento reducido. El logotipo completo permanece visible un instante antes de dar paso al menú. En cada juego, el encabezado indica el nivel o la dificultad del nivel aleatorio; la semilla permanece interna. En la cabecera, la luna activa el modo oscuro y el sol activa el claro, con iconos monocromos. No se muestra un panel de turno de forma predeterminada; selecciona Pista para abrir el panel de razonamiento.
 
 La categoría azul de Líneas presenta, en este orden, Slantwise, Underpass, Inflow, Seams y Perforate. Halfway ocupa el tercer lugar en Posición (roja) y Dial cierra Patrones (amarilla). En Ajustes, la cuadrícula compacta usa tarjetas ligeras: Calendario y Niveles comparten una fila debajo del nombre en todas las pantallas. También puedes cambiar el idioma y la apariencia. El navegador recuerda esas preferencias. La sección Sobre el proyecto queda al lado de la tarjeta de Preferencias en ordenador y debajo en el móvil.
 
@@ -979,7 +979,7 @@ python3 tools/check-edition.py
 <details>
 <summary>Juego, teclado y resultados</summary>
 
-Puedes probar la primera fase desde el reto diario. En ordenador, el tablero se adapta al tamaño; en móvil, se puede ampliar una cuadrícula de más de diez celdas. Las flechas mueven el foco, Intro alterna marcas, U/H/R deshacen, piden pista y reinician. En juegos de ciclo, 1–3 seleccionan marcas y 0 borra. Al ganar, puedes compartir una tarjeta sin revelar la solución ni los datos guardados.
+Puedes probar la primera fase desde el reto diario. En ordenador, el tablero se adapta al tamaño; en móvil, el tablero se adapta al ancho disponible sin un botón de ampliación. Las flechas mueven el foco, Intro alterna marcas, U/H/R deshacen, piden pista y reinician. En juegos de ciclo, 1–3 seleccionan marcas y 0 borra. Al ganar, puedes compartir una tarjeta sin revelar la solución ni los datos guardados.
 
 </details>
 

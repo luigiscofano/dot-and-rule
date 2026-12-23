@@ -65,7 +65,6 @@ const wideGame=matchMedia('(min-width: 920px)');
 let hub='menu';
 const motion=hubMotion(root,()=>menu&&!dailyCalendar?.dialog.open&&!campaignDialog?.open?hub:null,switchHub);
 let loadedKey, level, generation, rejectedCycle, victoryFrame, openPanel, restartDialog, catalogDate, dailyCalendar, campaignDialog;
-let zoomBoard=false;
 const clock=attemptClock();
 let clockKey=null,victoryRecord=null;
 function newAttempt(key){
@@ -133,7 +132,6 @@ const go = k => {
   save.lastGroup[game.group]=game.id;
   save.active=k;
   startFresh(k);
-  zoomBoard=false;
   clearPendingMove();
   message=null;
   randomOpen=false;
@@ -167,7 +165,6 @@ function routeFromLocation(fresh=true){
   // Endereços de jogos e páginas descontinuados voltam ao catálogo.
   if (!selected && hub==='menu' && location.hash) history.replaceState(null,'',location.pathname+location.search);
   menu=!selected;
-  zoomBoard=false;
   clearPendingMove();
   message=null;
   randomOpen=false;
@@ -474,8 +471,6 @@ function previewPaper(magazineId){
   dialog.showModal();
 }
 function render() {
-  const oldField=zoomBoard?root.querySelector('.field[data-board-enlarged]'):null;
-  const oldScroll=oldField?[oldField.scrollLeft,oldField.scrollTop]:null;
   document.documentElement.lang = save.lang;
   document.querySelector("#copyright-link").textContent=t("copyright");
   renderAppUpdate();
@@ -534,7 +529,7 @@ function render() {
     label:t('game-options'),className:'game-options-toggle',attrs:`aria-expanded="${openPanel==='options'}" aria-controls="game-options" aria-haspopup="dialog"`,
   });
   const archiveDate=daily&&round.date!==dailyStamp()?new Intl.DateTimeFormat(save.lang,{dateStyle:'medium',timeZone:'UTC'}).format(new Date(round.date+'T00:00:00Z')):null;
-  const phaseLabel=random?`${t(value)} · ${t('seed')} ${seed}`:daily?t('campaign-short'):t('level')+' '+campaignPosition(game.id,Number(value));
+  const phaseLabel=random?t(value):daily?t('campaign-short'):t('level')+' '+campaignPosition(game.id,Number(value));
   const phaseButton=action('levels',`<span class="eyebrow">${phaseLabel}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>`,{
     className:'phase-toggle',attrs:`aria-haspopup="dialog"`,
   });
@@ -557,11 +552,10 @@ function render() {
     });
   const archiveLabel=archiveDate?`<span class="phase-archive daily-phase-label">${archiveDate} · ${t(round.difficulty)}</span>`:'';
   const first= daily&&!done&&firstCampaign(save,game.id,campaignLevels(game.id))?action('try-first',t('try-first'),{className:'first-campaign'}):'';
-  const zoom=!wideGame.matches&&Math.max(level.w??0,level.h??0)>10?action('zoom-board',t(zoomBoard?'zoom-board-off':'zoom-board'),{className:'board-zoom',attrs:`aria-pressed="${zoomBoard}"`}):'';
-  const timer=save.timer?`<span class="attempt-timer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 5V2m-3 0h6m-3 7v4l3 2"/></svg><span class="visually-hidden">${t('settings-timer-label')}</span><span data-attempt-timer>${timerText(clock.value())}</span></span>`:'';
+  const timer=save.timer?`<span class="attempt-timer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="visually-hidden">${t('settings-timer-label')}</span><span data-attempt-timer>${timerText(clock.value())}</span></span>`:'';
   const intro=`<div class="intro">
     <div class="play-heading">${action('menu','<span aria-hidden="true">‹</span> Menu',{className:'play-menu'})}<h1 tabindex="-1">${game.title}</h1><div class="play-heading-controls">${settingsButton}</div></div>
-    <div class="play-phase">${archiveLabel}${dailyControl}${phaseButton}</div>${timer}${first}${zoom}${randomForm}
+    <div class="play-phase">${archiveLabel}${dailyControl}${phaseButton}</div>${first}${randomForm}${timer}
   </div>`;
   const notice = generation?['randomWorking','randomBandSearch']:done?null:message;
   const [kind,detail]=notice??[];
@@ -593,8 +587,7 @@ function render() {
   const paper=canPrintFromBoard(save.active)?action('print-phase',printPhaseLabel(language),{className:'print-phase-control'}):'';
   const keyboard=wideGame.matches?`<p class="keyboard-guide">${t(usesCellCycle(game.id)?'keys-help':'keys-general')}</p>`:'';
   const sidebar=`<div class="play-sidebar">${controls}${victory}${note}${wideGame.matches?'':help}${quickRules(game.id,save.lang,t)}${paper}${keyboard}</div>`;
-  root.innerHTML=mast+`<main class="play-layout layout${notice?' has-notice':''}" style="--adaptive-board:${boardWidth(level)}px">${intro}${wideGame.matches?`<div class="play-help-slot">${help}</div>`:''}<div class="field" ${zoomBoard?'data-board-enlarged':''} role="group" aria-label="${game.title}">${renderBoard(id(),level,{...s,unassisted:!save.assisted},t,done)}</div>${sidebar}${!stored?`<p class="play-save-error" role="status">${t('saveError')}</p>`:''}</main>`;
-  if(oldScroll){const field=root.querySelector('.field[data-board-enlarged]');if(field){field.scrollLeft=oldScroll[0];field.scrollTop=oldScroll[1];}}
+  root.innerHTML=mast+`<main class="play-layout layout${notice?' has-notice':''}" style="--adaptive-board:${boardWidth(level)}px">${intro}${wideGame.matches?`<div class="play-help-slot">${help}</div>`:''}<div class="field" role="group" aria-label="${game.title}">${renderBoard(id(),level,{...s,unassisted:!save.assisted},t,done)}</div>${sidebar}${!stored?`<p class="play-save-error" role="status">${t('saveError')}</p>`:''}</main>`;
   root.insertAdjacentHTML('beforeend',options);
   if(openPanel==='options')showGameOptions();
   for(const cell of guided?.cells??[]) {
@@ -733,7 +726,6 @@ root.addEventListener('click',event=>{
     return;
   }
   if(a==='restart'){askRestart();return;}
-  if(a==='zoom-board'&&!menu){zoomBoard=!zoomBoard;render();root.querySelector('[data-action="zoom-board"]')?.focus({preventScroll:true});return;}
   if(a==='try-first'&&!menu){const first=campaignLevels(id())[0];if(first){cancelGeneration();save.lastCampaign[id()]=first.number;go(campaignKey(id(),first.number));renderScreen(true);}return;}
   if(a.startsWith('random-band-')&&!menu){const choice=a.slice('random-band-'.length);if(difficulties.includes(choice)){randomDifficulty=choice;openPanel=null;newRandom(choice,event.detail===0);render();}return;}
   if(a==='share-result'&&!menu){const s=gameState();if(!won(id(),level,s))return;const round=dailyFromKey(save.active);const [,value,seed]=save.active.split(':');const phase=round?`${round.date} · ${t(round.difficulty??'menu-daily')}`:seed!==undefined?t(value):`${t('level')} ${campaignPosition(id(),Number(value))} · ${t(campaignEntry(id(),Number(value))?.difficulty)}`;const mode=s.assistanceUsed===true?'share-help':save.completed[save.active]==='unassisted'?'share-solo':save.completed[save.active]==='assisted'?'share-help':'share-legacy';openShareResult({game:gameFor(id()),phase,mode:t(mode),link:location.origin+location.pathname,t,opener:pressed});return;}

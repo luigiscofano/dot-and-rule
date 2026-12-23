@@ -1321,10 +1321,13 @@ try {
     await press('generate');
     await el('campaign').waitFor({state:'attached'});
     assert.equal(await page.evaluate(()=>scrollY),0,'A fase aleatória abre no topo');
-    assert.match(await page.locator('.eyebrow').textContent(),/^Difficile · Graine \d+$/);
-    const seedLabel=await page.locator('.eyebrow').textContent();
+    assert.equal(await page.locator('.phase-toggle .eyebrow').textContent(),'Difficile');
+    const savedRandomKey=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('dot-and-rule.save.v1')).active);
+    const randomKey=await savedRandomKey();
+    assert.match(randomKey,/:hard:[^:]+$/);
     await reloadDocument(page);
-    assert.equal(await page.locator('.eyebrow').textContent(),seedLabel);
+    assert.equal(await page.locator('.phase-toggle .eyebrow').textContent(),'Difficile');
+    assert.equal(await savedRandomKey(),randomKey,'A semente continua interna e estável');
     await press('campaign');
     assert.equal(await page.evaluate(()=>scrollY),0,'A campanha reabre no topo');
     assert.equal(await page.locator('[data-action^=tab-]').count(),0);

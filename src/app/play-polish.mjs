@@ -13,8 +13,6 @@ const labels={
   'share-solo':['Solved without help','Resolvido sem ajuda','Resuelto sin ayuda','Résolu sans aide'],
   'share-help':['Solved with help','Resolvido com ajuda','Resuelto con ayuda','Résolu avec aide'],
   'share-legacy':['Solved · help not recorded','Resolvido · ajuda não registrada','Resuelto · ayuda no registrada','Résolu · aide non enregistrée'],
-  'zoom-board':['Enlarge board','Ampliar tabuleiro','Ampliar tablero','Agrandir la grille'],
-  'zoom-board-off':['Fit board','Ajustar tabuleiro','Ajustar tablero','Ajuster la grille'],
   'keys-help':['Keyboard: arrows to move; 1–3 to place; 0 to erase; U undo, H hint, R restart.','Teclado: setas para mover; 1–3 para marcar; 0 para apagar; U desfazer, H dica, R reiniciar.','Teclado: flechas para mover; 1–3 para marcar; 0 para borrar; U deshacer, H pista, R reiniciar.','Clavier : flèches pour bouger ; 1–3 pour marquer ; 0 pour effacer ; U annuler, H indice, R recommencer.'],
   'keys-general':['Keyboard: arrows to move; Enter to play; U undo, H hint, R restart.','Teclado: setas para mover; Enter para jogar; U desfazer, H dica, R reiniciar.','Teclado: flechas para mover; Intro para jugar; U deshacer, H pista, R reiniciar.','Clavier : flèches pour bouger ; Entrée pour jouer ; U annuler, H indice, R recommencer.'],
   'assist-short':['Prevents a move that makes the puzzle impossible.','Impede jogadas que tornam o tabuleiro impossível.','Impide jugadas que hacen imposible el tablero.','Empêche les coups qui rendent la grille impossible.'],

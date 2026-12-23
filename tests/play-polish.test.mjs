@@ -22,7 +22,7 @@ test('atalho inicial considera só as fases da campanha, não o desafio diário'
 test('resultado compartilhável não inclui o tabuleiro ou dados do navegador',()=>{
   assert.equal(shareText({game:{title:'Tandem'},phase:'Fase 1',mode:'Sem ajuda',link:'https://example.com/',board:{secret:true}}),
     'Dot and Rule. · Tandem\nFase 1\nSem ajuda\nhttps://example.com/');
-  for(let i=0;i<4;i++)for(const key of ['try-first','share-result','zoom-board','keys-help'])assert.ok(playPolishCopy(key,i));
+  for(let i=0;i<4;i++)for(const key of ['try-first','share-result','keys-help'])assert.ok(playPolishCopy(key,i));
 });
 
 import {mixedMagazine,mixedMagazineIds} from '../src/app/print-phase.mjs';
