@@ -849,7 +849,7 @@ async function checkContextualHints(){
       await page.locator('.field').waitFor();
       const initial=await save();
       await press('hint');
-      assert.match(await notice.textContent(),/Place .*row.*col.*printed dot/i);
+      assert.match(await notice.textContent(),/Place .*R\d+.*C\d+.*printed dot/i);
       assert.equal(await next.count(),1);
       if(width<920){
         const overlapsViewport=el=>{
@@ -857,8 +857,8 @@ async function checkContextualHints(){
           return top>=0&&bottom<=window.innerHeight+1;
         };
         assert.ok(await notice.evaluate(overlapsViewport),'Pedir dica torna a explicação visível');
-        await act(notice.getByRole('button',{name:'Show on board'}));
-        assert.ok(await next.evaluate(overlapsViewport),'O atalho mostra a casa realçada');
+        assert.equal(await notice.locator('button').count(),0,'Não há atalho redundante no cartão');
+        assert.ok(await next.evaluate(overlapsViewport),'A dica já mostra a casa realçada');
       }
       const art=notice.locator('.hint-piece');
       assert.match(await art.getAttribute('aria-label'),/dot/i);
@@ -872,7 +872,7 @@ async function checkContextualHints(){
       await act(next);
       assert.equal(await notice.count(),0);
       await press('hint');
-      assert.match(await notice.textContent(),/Place .*Row.*Column/);
+      assert.match(await notice.textContent(),/Place .*R\d+.*C\d+/);
       assert.notEqual(await next.getAttribute('data-action'),first);
       const l=getLevel('01:1'),proof=completeBoard('01',l,newSession(l).board);
       const bad=Array.from({length:l.w**2},(_,i)=>i).find(i=>!l.g.includes(i)&&!proof.solution.dots.includes(i));
@@ -883,7 +883,7 @@ async function checkContextualHints(){
       assert.ok(await wrong.count()>=1);
       await press('undo');
       await press('hint');
-      assert.match(await notice.textContent(),/Place .*Row.*Column/);
+      assert.match(await notice.textContent(),/Place .*R\d+.*C\d+/);
       assert.equal(await wrong.count(),0);
     }finally{await context.close();}
   }
@@ -931,7 +931,7 @@ async function checkHintCooldown(){
         assert.ok(Math.abs(half-.5)<.002,'aos 2,5 s, a máscara tem metade da largura');
       }
       assert.equal(await hint.evaluate(button=>button===document.activeElement),true);
-      assert.match(await notice.textContent(),/Place .*Row.*Column/);
+      assert.match(await notice.textContent(),/Place .*R\d+.*C\d+/);
       assert.equal(await page.locator('[data-board-hint="next"]').count(),1);
       await page.clock.runFor(2500);
       await click(page.locator('[data-board-hint="next"]'));
@@ -945,7 +945,7 @@ async function checkHintCooldown(){
       assert.equal(await hint.getAttribute('aria-disabled'),null);
       assert.equal(await hint.evaluate(button=>getComputedStyle(button,'::after').content),'none');
       await click(hint);
-      assert.match(await notice.textContent(),/Place .*Row.*Column/);
+      assert.match(await notice.textContent(),/Place .*R\d+.*C\d+/);
       assert.equal(await hint.getAttribute('aria-disabled'),'true');
     }finally{await context.close();}
   }

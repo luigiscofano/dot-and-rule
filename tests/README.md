@@ -26,6 +26,7 @@ O navegador testa a grade compacta em 320, 390 e 1440 px, a vista regular, os fi
 A regressão de navegação abre os 16 jogos por toque, clique e teclado, partindo do catálogo rolado, e verifica o topo e o título visível ao abrir um jogo, retornar ao catálogo e navegar pelo histórico. Os endereços dos quatorze legados voltam ao catálogo sem abrir um tabuleiro.
 
 - `node --test tests/board-hints.test.mjs`: segue as dicas nas 1600 fases oficiais e em amostras aleatórias dos 16 jogos nas quatro dificuldades; verifica correções, traduções, desenhos das peças, escolha de uma dedução local, soluções alternativas e que o histórico não muda.
+- `node --test tests/hint-recovery.test.mjs`: testa recuperação de Dica em todos os 16 motores, limiar, alternativas válidas, histórico não monotônico, prova desconhecida e reversibilidade. `node tests/hint-recovery-browser.mjs`: verifica a recuperação real pelo botão Dica no celular/computador, quatro idiomas, ausência de link extra, cooldown, cronômetro e preservação de créditos/recordes.
 - `node --test tests/*.test.mjs`: ações, vitória, desfazer/refazer, anotações,
   retomada, geração por semente e chaves de dicas nos quatro idiomas.
 - `tests/browser.mjs`: navega com Chromium em 320×640, 390×844, 844×390 e
@@ -96,8 +97,6 @@ of Ripple, Cascade, Slantwise, Sight Line, Tandem and Split Vote.
 `link-difficulty.test.mjs` verifica a progressão dos quatro jogos de
 ligações e percorre simetrias da grade para evitar variações repetidas.
 
-- `node --test tests/hint-recovery.test.mjs`: testa recuperação de Dica em todos os 16 motores, limiar, alternativas válidas, histórico não monotônico, prova desconhecida e reversibilidade. `node tests/hint-recovery-browser.mjs`: verifica a recuperação real pelo botão Dica no celular/computador, quatro idiomas, rolagem, cooldown, cronômetro e preservação de créditos/recordes.
-
 ## Edição em revisão
 
 O teste de navegação roda em Chromium, Firefox e WebKit nas larguras móveis de 320 e 390 px, tablet de 768 px, paisagem de 844 px e computador de 1440 px. O Chromium também verifica uso offline, os 29 tutoriais e foco e rótulos semânticos em quatro idiomas. Emulação não é teste em aparelhos físicos.
@@ -126,7 +125,7 @@ recupera o progresso e testa a navegação após a vitória.
 
 O teste de vitória confere a ordem dos três efeitos, os botões disponíveis durante a animação e a conclusão estática após recarregar ou com movimento reduzido. No teste de recarga real, `location.reload()` evita que a automação do Firefox transforme a recarga de uma rota dinâmica em navegação nova.
 
-`node tests/compact-hints-browser.mjs` percorre os 16 jogos, os quatro idiomas e os temas claro e escuro em celular e computador, verifica o cartão conciso, a marcação azul neutra, o realce duplo de revisão, as ilustrações e o atalho para o tabuleiro.
+`node tests/compact-hints-browser.mjs` percorre os 16 jogos, os quatro idiomas e os temas claro e escuro em celular e computador, verifica o cartão conciso, a marcação azul neutra, o realce duplo de revisão, as ilustrações e a apresentação de texto e casa alvo sem botão adicional; também cobre a fase 100 dos 16 jogos a 320 px, além da hachura de uma marca individual em todas as mecânicas.
 
 A suíte de navegador usa um relógio simulado para verificar o intervalo de 5 s entre dicas, bloqueio durante o redesenho, cobertura cinza que recua da direita para a esquerda, liberação automática e modo sem animação.
 

@@ -23,7 +23,7 @@ En Slantwise, Sight Line y Tandem, **Imprimir nivel** abre una hoja en blanco y 
 
 [Cuaderno de papel experimental · 9 niveles imprimibles](docs/caderno-de-papel/README.md) (en portugués, aparte del catálogo principal).
 
-En el móvil, la pista aparece a la vista. Si hay una posición marcada, **Ver en el tablero** lleva hasta ella. La pista señala una acción y su breve razón lógica, sin repetir todas las reglas. La tarjeta conserva el fondo de papel y un azul tranquilo; el contorno discontinuo indica un paso y el doble con rayas indica revisión, sin una alerta roja de derrota.
+En el móvil, la pista y la posición resaltada entran en la vista sin otro toque; en tableros altos, la tarjeta puede subir junto al tablero sin cubrirlo. Las coordenadas visibles son breves (F/C), con sus nombres completos en el texto accesible. La pista señala una acción y su breve razón lógica, sin repetir todas las reglas. La tarjeta conserva el fondo de papel y un azul tranquilo; el contorno discontinuo indica un paso y el doble con rayas indica revisión, sin una alerta roja de derrota.
 
 <p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>
 

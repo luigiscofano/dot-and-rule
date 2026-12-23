@@ -179,7 +179,7 @@ test('uma alternativa válida não é anunciada como jogada obrigatória',()=>{
   const h=boardHint('06',level,s);
   assert.equal(h.status,'next');
   assert.notEqual(h.unique,true);
-  assert.match(describeBoardHint('06',level,s,h,k=>copy[k]?.[1]??'').text,/opção verificada, não necessariamente a única/);
+  assert.match(describeBoardHint('06',level,s,h,k=>copy[k]?.[1]??'').text,/opção verificada, não necessariamente a única/i);
 });
 
 // As regras suplementares cobrem os 16 jogos e mantêm as quatro traduções.
@@ -192,7 +192,7 @@ test('dica comprovada identifica explicitamente erro sem apagar jogadas',()=>{
  const wrong=Array.from({length:l.w**2},(_,i)=>i).find(i=>!l.g.includes(i)&&!proof.solution.dots.includes(i));
  playMove('01',l,s,'direct',wrong,{mark:0});
  const h=boardHint('01',l,s),view=describeBoardHint('01',l,s,h,k=>copy[k]?.[1]??'');
- assert.equal(view.wrong,true);assert.ok(view.cells.includes(wrong));assert.match(view.text,/Retire a marca em.*impede a conclusão/);assert.deepEqual(h.conflictMoves,[h.move]);
+ assert.equal(view.wrong,true);assert.ok(view.cells.includes(wrong));assert.match(view.text,/Retire a marca em L\d+, C\d+.*impede a conclusão/);assert.match(view.accessibleText,/Linha \d+, Coluna \d+/);assert.deepEqual(h.conflictMoves,[h.move]);
 });
 
 // O cartão não repete o manual: uma ação acompanhada de uma causa curta.
