@@ -18,14 +18,37 @@ export function tandemDomains({ w, z, g }, dots = []) {
   });
 }
 
+// Somente regiões com uma fronteira ortogonal podem interferir.
+// A grade é imutável durante a partida; memorizar a vizinhança evita
+// comparar todas as duplas em cada dica de um mapa grande.
+const neighborCache=new WeakMap();
+function regionNeighbors(level){
+  if(neighborCache.has(level))return neighborCache.get(level);
+  const index=new Map();
+  for(const label of level.z) if(!index.has(label))index.set(label,index.size);
+  const neighbors=Array.from({length:index.size},()=>new Set());
+  for(const [i,label] of level.z.entries()){
+    const a=index.get(label);
+    for(const j of [i+1,i+level.w]){
+      if(j>=level.z.length||!orthogonal(i,j,level.w))continue;
+      const b=index.get(level.z[j]);
+      if(a!==b){neighbors[a].add(b);neighbors[b].add(a);}
+    }
+  }
+  const lists=neighbors.map(row=>[...row].sort((a,b)=>a-b));
+  neighborCache.set(level,lists);
+  return lists;
+}
+
 function prune(level,domains) {
+  const neighbors=regionNeighbors(level);
   const compatible = (a, b) => !touching(a, b, level.w);
   let changed;
   do {
     changed = false;
     for (let i = 0; i < domains.length; i++) {
-      const next = domains[i].filter(pair => domains.every((other, j) =>
-        i === j || other.some(candidate => compatible(pair, candidate))));
+      const next = domains[i].filter(pair => neighbors[i].every(j =>
+        domains[j].some(candidate => compatible(pair, candidate))));
       if (!next.length) return false;
       if (next.length !== domains[i].length) { changed = true; domains[i] = next; }
     }

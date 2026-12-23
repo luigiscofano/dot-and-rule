@@ -33,7 +33,7 @@ for(const {id,title} of games){
     assert.equal(difficulty,i<10?'easy':i<25?'medium':i<50?'hard':i<75?'expert':'extreme',title);
     assert.equal(data===undefined,number<=10,title);
     const raw=data??original[number-1].data;
-    const level=campaignEntry(id,number)?.rebalance?campaignEntry(id,number).data:id==='06'?repairInflowCampaign(number,raw):raw;
+    const level=process.argv[2]===undefined?campaignEntry(id,number).data:(id==='06'?repairInflowCampaign(number,raw):raw);
     const s=newSession(level),signature=dailyFingerprint(id,level);
     assert(!seen.has(signature),title+' / '+(i+1)+': tabuleiro repetido.');
     seen.add(signature);

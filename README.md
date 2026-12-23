@@ -762,7 +762,7 @@ The current 100-level Halfway campaign keeps the ten introductory boards and red
 
 **Advanced approach:** Compare whole pairs, not isolated dots. If every possible pair in one region occupies the same boundary cell, the neighbouring cells on the opposite side of that boundary are excluded. A fixed dot counts toward the pair, and a crossed-out cell is a personal note, not a printed clue.
 
-**Progression:** Use fixed dots and narrow regions to start. Later, competing pairs along multiple boundaries make you test the consequences in neighbouring regions before committing.
+**Progression:** Use fixed dots and narrow regions to start. Later, competing pairs along multiple boundaries make you test the consequences in neighbouring regions before committing. The ten easy campaign levels remain unchanged. Levels 11–100 use a higher measured workload; the final challenge is a 16 × 16 board with 58 regions and four fixed dots, requiring deduction across multiple boundaries and a contradiction proof.
 
 [![Independent practice diagram: Tandem](docs/edition/28-tandem/practice.png)](docs/edition/28-tandem/practice.png)
 

@@ -119,3 +119,5 @@ Blackout, Misprint e Stride foram arquivados em 22/12/2026. As 50 chaves de fase
 Em Seams, Dial, Perforate e Halfway, tocar novamente na primeira ponta cancela a seleção; tocar em qualquer ponta de uma ligação já feita remove apenas aquela ligação. A remoção também é possível em modo assistido, pois elimina uma restrição em vez de introduzir outra. Os demais jogos preservam os ciclos de marcas, canais e interruptores e as pistas fixas continuam intocáveis. Uma fase concluída mantém o bloqueio de vitória e pode ser retomada pelo botão Desfazer.
 
 A recalibração de Halfway está em `campaign-halfway-calibration.mjs`: conserva chaves e os dez níveis introdutórios, reduz a carga dos demais e usa revisão de tabuleiro para descartar rascunhos incompatíveis sem apagar créditos de conclusão. O acervo original e o diário histórico não são reescritos.
+
+A recalibração de Tandem em `campaign-tandem-calibration.mjs` segue a mesma revisão de campanha; as dez primeiras fases não mudam, as 90 seguintes ficam mais complexas e o mapa extremo usa 16 × 16 casas.

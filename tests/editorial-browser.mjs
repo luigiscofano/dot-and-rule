@@ -1,5 +1,6 @@
 import {chromium} from 'playwright';
-import {games} from '../src/app/session.mjs';
+import {games,newSession} from '../src/app/session.mjs';
+import {boardHint} from '../src/logic/board-hints.mjs';
 import {campaignLevels} from '../src/app/campaign-order.mjs';
 import {revealPlayControl} from './play-controls.mjs';
 import assert from 'node:assert/strict';
@@ -98,6 +99,26 @@ for(const width of [320,390,844,1440]){
        }
        await p.locator('[data-action="hint"]').click();
        assert.ok(await p.locator('.notice').isVisible(),g.title+' / dica da fase 100');
+       if(g.id==='28'){
+         // A ajuda rápida também contém miniaturas do tabuleiro; só a grade jogável conta.
+         const board=p.locator('.play-layout > .field > .board.tandem');
+         assert.equal(await board.count(),1,'Tandem: um único tabuleiro jogável');
+         const cells=board.locator('.cell');
+         assert.equal(await cells.count(),256,'Tandem: tabuleiro final completo');
+         assert.ok(await cells.evaluateAll(nodes=>nodes.every(node=>{
+           const r=node.getBoundingClientRect(),b=node.closest('.board').getBoundingClientRect();
+           return r.width>=16&&r.height>=16&&r.left>=b.left&&r.right<=b.right+.5;
+         })),'Tandem: células legíveis e sem corte horizontal');
+         const level=campaignLevels('28').at(-1).data;
+         const hint=boardHint('28',level,newSession(level));
+         const cell=cells.nth(hint.move.cell);
+         for(const state of ['played','crossed','vacant']){
+           if(touch)await cell.tap();else await cell.click();
+           assert.ok(await cell.evaluate((el,state)=>el.classList.contains(state),state),
+             'Tandem: ciclo de marcação em '+width+'px');
+         }
+         assert.equal(await p.locator('.play-heading h1').textContent(),'Tandem','toques não navegam para outra página');
+       }
        await p.locator('.play-menu').click();
      }
    }

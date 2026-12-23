@@ -762,7 +762,7 @@ La campaña actual de 100 fases de Halfway conserva los diez tableros introducto
 
 **Estrategia avanzada:** Compara parejas completas, no puntos aislados. Si todas las parejas posibles de una región ocupan la misma casilla fronteriza, las casillas de la otra región que comparten un lado con ella quedan descartadas. Un punto fijo cuenta para la pareja; una tachadura es una nota personal, no una pista impresa.
 
-**Progresión:** Empieza por puntos fijos y regiones estrechas. Después, las parejas que compiten en varias fronteras obligan a comprobar las consecuencias en las regiones vecinas antes de marcar.
+**Progresión:** Empieza por puntos fijos y regiones estrechas. Después, las parejas que compiten en varias fronteras obligan a comprobar las consecuencias en las regiones vecinas antes de marcar. Los diez niveles fáciles permanecen intactos. Las posiciones 11–100 tienen una carga medida mayor; el último reto tiene una cuadrícula de 16 × 16, 58 regiones y cuatro puntos fijos, con deducción entre varias fronteras y una prueba por contradicción.
 
 [![Diagrama independiente de práctica: Tandem](docs/edition/28-tandem/practice.png)](docs/edition/28-tandem/practice.png)
 

@@ -762,7 +762,7 @@ La campagne actuelle de 100 niveaux de Halfway conserve les dix plateaux introdu
 
 **Stratégie avancée:** Comparez des paires entières, pas des points isolés. Si toutes les paires possibles d’une région occupent la même case de frontière, les cases de l’autre région qui partagent un côté avec elle sont exclues. Un point fixe compte dans la paire ; une case barrée est une note personnelle, pas un indice imprimé.
 
-**Progression:** Commencez par les points fixes et les régions étroites. Ensuite, les paires concurrentes sur plusieurs frontières imposent de vérifier les conséquences chez les voisins avant de marquer.
+**Progression:** Commencez par les points fixes et les régions étroites. Ensuite, les paires concurrentes sur plusieurs frontières imposent de vérifier les conséquences chez les voisins avant de marquer. Les dix niveaux faciles restent inchangés. Les positions 11–100 ont une charge mesurée accrue ; le dernier défi présente une grille de 16 × 16, 58 régions et quatre points fixes, avec des déductions entre plusieurs frontières et une preuve par contradiction.
 
 [![Diagramme indépendant d’entraînement: Tandem](docs/edition/28-tandem/practice.png)](docs/edition/28-tandem/practice.png)
 

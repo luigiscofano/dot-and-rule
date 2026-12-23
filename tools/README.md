@@ -66,4 +66,11 @@ O roteiro da galeria captura o catálogo diretamente na abertura, sem abrir uma 
   suas chaves e crédito de conclusão permanecem. Os mapas originais
   continuam disponíveis para o arquivo diário antigo.
 
+## Recalibração da campanha de Tandem
+
+- `node tools/build-tandem-calibration.mjs --check` regenera as 90 fases recalibradas pelas sementes selecionadas; as dez primeiras e todos os diários históricos permanecem intocados.
+- `node --test tests/tandem-calibration.test.mjs` prova unicidade, progressão pela métrica, camadas simultâneas de dedução, migração de progresso e impressão.
+
+## Recalibração da campanha de Halfway
+
 - `node tools/build-halfway-calibration.mjs` regenera os mapas de Halfway e preserva a ordem dos IDs. `halfway-deduction-profile.mjs` verifica ligações forçadas sem busca por tentativas; a auditoria geral lê os mapas efetivos da campanha.

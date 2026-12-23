@@ -762,7 +762,7 @@ A campanha atual de 100 fases de Halfway preserva os dez tabuleiros introdutóri
 
 **Estratégia avançada:** Compare duplas inteiras, não pontos isolados. Se todas as duplas possíveis de uma região usam a mesma casa de fronteira, as casas que encostam nela pelo lado da região vizinha ficam excluídas. Um ponto fixo conta na dupla; riscar é uma anotação sua, não uma pista impressa.
 
-**Progressão:** Comece pelos pontos fixos e regiões estreitas. Depois, as duplas concorrentes em várias fronteiras exigem testar as consequências nas regiões vizinhas antes de marcar.
+**Progressão:** Comece pelos pontos fixos e regiões estreitas. Depois, as duplas concorrentes em várias fronteiras exigem testar as consequências nas regiões vizinhas antes de marcar. As dez fases fáceis permanecem intactas. As posições 11–100 receberam carga medida maior; a fase final tem grade 16 × 16, 58 regiões e quatro pontos fixos, exigindo dedução entre várias fronteiras e uma prova por contradição.
 
 [![Diagrama independente de prática: Tandem](docs/edition/28-tandem/practice.png)](docs/edition/28-tandem/practice.png)
 
