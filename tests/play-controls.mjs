@@ -61,3 +61,11 @@ export async function togglePlayTheme(page,activate){
   const dark=await page.evaluate(()=>document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches));
   await usePreferences(page,panel=>activate(panel.locator('[data-action="preference-theme-'+(dark?'light':'dark')+'"]')));
 }
+
+// No Firefox, page.reload() pode navegar a uma nova entrada após pushState.
+// Recarregue o documento pelo próprio navegador e verifique que não houve saída.
+export async function reloadDocument(page){
+  await Promise.all([page.waitForEvent('load'),page.evaluate(()=>location.reload())]);
+  const type=await page.evaluate(()=>performance.getEntriesByType('navigation')[0]?.type);
+  if(type!=='reload')throw new Error('A recarga deve permanecer no documento: '+type);
+}

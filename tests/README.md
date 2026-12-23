@@ -122,7 +122,7 @@ recupera o progresso e testa a navegação após a vitória.
 
 `node --test tests/quick-rules.test.mjs` verifica os 16 cartões nos quatro idiomas e garante que as figuras não contenham controles de jogo. `node tests/browser.mjs` verifica as posições do tabuleiro e das ações, a ordem no celular e as interações com os painéis de fase e opções.
 
-O teste de vitória confere a ordem dos três efeitos, os botões disponíveis durante a animação e a conclusão estática após recarregar ou com movimento reduzido.
+O teste de vitória confere a ordem dos três efeitos, os botões disponíveis durante a animação e a conclusão estática após recarregar ou com movimento reduzido. No teste de recarga real, `location.reload()` evita que a automação do Firefox transforme a recarga de uma rota dinâmica em navegação nova.
 
 A suíte de navegador usa um relógio simulado para verificar o intervalo de 5 s entre dicas, bloqueio durante o redesenho, cobertura cinza que recua da direita para a esquerda, liberação automática e modo sem animação.
 
