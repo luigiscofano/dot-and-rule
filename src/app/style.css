@@ -938,3 +938,11 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
   .play-layout.hint-near-board { grid-template-areas:"intro" "hint" "field" "sidebar" "save"; }
   .play-layout.hint-near-board > [data-active-hint] { grid-area:hint; width:min(100%,530px); margin-inline:auto; }
 }
+
+/* Slantwise: um círculo fino no vértice explica a origem da dedução; a
+   orientação fica no cartão e na casa tracejada, sem revelar outra barra. */
+.play-layout .field .slant [data-vertex-hint] {
+  outline:2px solid var(--hint-mark); outline-offset:1px;
+  border-color:var(--hint-mark); color:var(--ink); background:var(--paper);
+  font-weight:700;
+}

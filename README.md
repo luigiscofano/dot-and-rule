@@ -615,6 +615,8 @@ The current 100-level Halfway campaign keeps the ten introductory boards and red
 
 **First approach:** A zero corner excludes every diagonal that would touch it. Check each new slash against both endpoints.
 
+**Hint:** The game prefers a forced diagonal from a zero, a full corner/edge/interior vertex, or a clue whose remaining quota determines all adjacent open cells. It highlights one cell and the relevant numbered vertex, explains why, and never places the diagonal for you.
+
 **Common mistake:** A diagonal touches two corners, not four. Do not reject a loop simply because it is a loop; the rules only prescribe one stroke per cell and the numbered counts.
 
 **Advanced approach:** At a numbered vertex, subtract the ends already drawn from the clue, then count the undecided cells that can still reach it. If the counts match, all those cells must contribute; if none are needed, every remaining diagonal must turn away. Check the other end of each forced stroke next.

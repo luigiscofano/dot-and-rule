@@ -613,6 +613,8 @@ La campagne actuelle de 100 niveaux de Halfway conserve les dix plateaux introdu
 
 **Première approche:** Un sommet à zéro exclut toute diagonale qui le toucherait. Vérifiez les deux extrémités de chaque nouveau trait.
 
+**Indice :** privilégie une diagonale forcée par un zéro, un sommet de coin/bord/intérieur au quota maximal ou un compte restant qui détermine toutes les cases libres voisines. Il signale une case et le sommet numéroté, explique pourquoi et ne trace jamais la diagonale à votre place.
+
 **Erreur courante:** Une diagonale touche deux sommets, pas quatre. N’écartez pas une boucle pour elle-même : les règles exigent un trait par case et le respect des comptes affichés.
 
 **Stratégie avancée:** À un sommet numéroté, retranchez de l’indice les extrémités déjà tracées et comptez les cases indécises encore capables de l’atteindre. Si les deux nombres coïncident, toutes doivent contribuer ; s’il ne manque aucune extrémité, écartez toutes les diagonales restantes du sommet. Vérifiez ensuite l’autre extrémité de chaque trait imposé.

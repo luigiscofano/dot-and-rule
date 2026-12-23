@@ -151,7 +151,7 @@ function slant(l,s,t,done) {
   const corners = Object.entries(l.c).map(([sIndex,n])=>{
     const q=+sIndex, w=l.w+1, terms=cornerTerms(l.w,q);
     const matched=terms.every(([i])=>Object.hasOwn(s.board.shapes,i))&&terms.filter(([i,v])=>s.board.shapes[i]===v).length===n;
-    return `<span role="img" aria-label="${t('corner')}: ${coord(q,w,t)}, ${n}${matched?', '+t('matched'):''}" class="vote corner${matched?' met':''}" style="left:${100*(q%w)/l.w}%;top:${100*Math.floor(q/w)/l.w}%">${n}</span>`;
+    return `<span role="img" aria-label="${t('corner')}: ${coord(q,w,t)}, ${n}${matched?', '+t('matched'):''}" class="vote corner${matched?' met':''}" data-slant-vertex="${q}" style="left:${100*(q%w)/l.w}%;top:${100*Math.floor(q/w)/l.w}%">${n}</span>`;
   }).join('');
   return `<div class="board slant" style="--n:${l.w}">${cells}${corners}</div>`+
     (done?'':`<p class="slant-tip">${t('slant-tap')}</p>`);

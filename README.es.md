@@ -613,6 +613,8 @@ La campaña actual de 100 fases de Halfway conserva los diez tableros introducto
 
 **Primer enfoque:** Un vértice con cero descarta toda diagonal que lo tocaría. Comprueba ambos extremos de cada trazo nuevo.
 
+**Pista:** prioriza una diagonal obligatoria por cero, un vértice de esquina/borde/interior con cuota máxima o un recuento restante que determina todas las casillas libres adyacentes. Resalta una casilla y el vértice numerado, explica el motivo y no coloca la diagonal automáticamente.
+
 **Error común:** Una diagonal toca dos vértices, no cuatro. No descartes un ciclo por ser un ciclo: las reglas solo exigen un trazo por casilla y respetar los recuentos numerados.
 
 **Estrategia avanzada:** En un vértice numerado, resta de la pista los extremos ya dibujados y cuenta las casillas sin decidir que aún podrían tocarlo. Si ambas cifras coinciden, todas deben contribuir; si no falta ningún extremo, todas las diagonales restantes deben alejarse. Luego revisa el otro extremo de cada trazo obligado.

@@ -611,6 +611,8 @@ A campanha atual de 100 fases de Halfway preserva os dez tabuleiros introdutóri
 
 **Primeira abordagem:** Um vértice com zero elimina toda diagonal que o tocaria. Confira as duas pontas de cada novo traço.
 
+**Dica:** prioriza uma diagonal forçada por zero, cota máxima do canto/borda/interior ou contagem restante que determina todas as casas livres vizinhas. Destaca uma casa e o vértice numerado correspondente, explica o motivo e não coloca a barra automaticamente.
+
 **Erro comum:** Uma diagonal toca dois vértices, não quatro. Não descarte um ciclo só por ser um ciclo: as regras exigem um traço por casa e o cumprimento das contagens numeradas.
 
 **Estratégia avançada:** Num vértice numerado, subtraia da pista as pontas já desenhadas e conte as casas indecisas que ainda podem tocá-lo. Se os números coincidirem, todas elas precisam contribuir; se não faltar nenhuma ponta, todas as diagonais restantes devem se afastar. Depois, confira a outra ponta de cada traço forçado.

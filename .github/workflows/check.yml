@@ -49,6 +49,7 @@ jobs:
           node tests/personal-bests-browser.mjs
           node tests/compact-hints-browser.mjs
           node tests/hint-recovery-browser.mjs
+          node tests/slantwise-hints-browser.mjs
   cross-browser:
     runs-on: ubuntu-24.04
     strategy:

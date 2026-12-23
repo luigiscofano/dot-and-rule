@@ -10,6 +10,7 @@ export const boardHintCopy={
   'bh-local-tandem-border':['These dots touch across a region border.','Estes pontos se encostam pelo lado entre regiões.','Estos puntos se tocan por un lado entre regiones.','Ces points se touchent par un côté entre zones.'],
   'bh-local-ripple-close':['The dot is closer than this clue allows.','O ponto está mais perto do que a pista permite.','El punto está más cerca de lo que permite la pista.','Le point est plus proche que ne le permet l’indice.'],
   'bh-local-inflow-cycle':['This loop cannot reach zero.','Este ciclo não chega ao zero.','Este ciclo no llega a cero.','Cette boucle ne peut pas atteindre le zéro.'],
+  'bh-clue-vertex':['Highlighted vertex: {at}.','Vértice destacado: {at}.','Vértice resaltado: {at}.','Sommet signalé : {at}.'],
   'bh-row-short':['R','L','F','L'],
   'bh-col-short':['C','C','C','C'],
   'bh-place':['Place {piece} at {at}.','Coloque {piece} em {at}.','Pon {piece} en {at}.','Placez {piece} en {at}.'],
@@ -87,6 +88,11 @@ export function describeBoardHint(id,l,s,hint,t){
   if(wrong&&hint.diagnosis)cells.push(...hint.diagnosis.cells);
   if(wrong&&id==='28'&&l.z){const regions=new Set(cells.map(i=>l.z[i]));l.z.forEach((reg,i)=>{if(regions.has(reg))cells.push(i);});}
   const marked=[...new Set(cells.filter(Number.isInteger))];
+  // O vértice é uma pista entre casas, não uma casa jogável. Mantenha seu
+  // realce separado da diagonal indicada e nomeie a posição no anúncio.
+  const vertex=id==='25'&&hint.status==='next'&&Number.isInteger(hint.evidence?.vertex)?hint.evidence.vertex:null;
+  const vertices=vertex===null?[]:[vertex];
+  const announce=text=>spoken(text+(vertex===null?'':' '+words('clue-vertex',{at:location(vertex,w+1,t)})),t);
   const direction=kind==='links'?facing(a,b,w):'';
   const info={at,to,direction,n:hint.step,piece:piece(id,value)};
 
@@ -132,10 +138,10 @@ export function describeBoardHint(id,l,s,hint,t){
     // A prova é do conjunto; não atribua o conflito à primeira marca escolhida.
     text=words(hint.diagnosis?'local-'+hint.diagnosis.key:'conflict',info)+' '+words('review-together');
   }else text=words('unverified');
-  if(!token) return {text,accessibleText:spoken(text,t),cells:marked,wrong};
+  if(!token) return {text,accessibleText:announce(text),cells:marked,vertices,wrong};
   const [before,after]=text.split('\uE000');
   text=before+token.label+after;
-  return {text,accessibleText:spoken(text,t),cells:marked,wrong,illustration:{...token,before,after}};
+  return {text,accessibleText:announce(text),cells:marked,vertices,wrong,illustration:{...token,before,after}};
 }
 
 function triangleLocation(i,w,t){

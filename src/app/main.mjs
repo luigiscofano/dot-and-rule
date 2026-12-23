@@ -606,6 +606,11 @@ function render() {
     mark.setAttribute('data-board-hint',guided.wrong?'error':detail.status==='next'?'next':'review');
     if(index===0){mark.setAttribute('data-board-hint-primary','');mark.setAttribute('aria-describedby','active-hint-description');}
   }
+  for(const vertex of guided?.vertices??[]){
+    const clue=root.querySelector('.field [data-slant-vertex="'+vertex+'"]');
+    clue?.setAttribute('data-vertex-hint','');
+    clue?.setAttribute('aria-describedby','active-hint-description');
+  }
   if(celebrate)celebrateVictory(root,{reducedMotion:save.reduceMotion});
 }
 root.addEventListener('click',event=>{
