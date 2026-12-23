@@ -44,6 +44,8 @@ El repositorio no está desplegado públicamente.
 [Juega en local](#play) · [Colección de juegos](#games) · [Libros](#books) · [Guías y verificación](#verification)
 
 <a id="play"></a>
+La biblioteca de cuadernos personales, el nombre, el contenido y las opciones de impresión comparten una misma superficie con separadores discretos. Las revistas preparadas permanecen en su propia estantería.
+
 ## Juega en local
 
 Ejecuta el comando desde un clon y abre la dirección local. En Windows, usa `py` en lugar de `python3`. Puedes comenzar sin cuenta, configuración ni datos personales.

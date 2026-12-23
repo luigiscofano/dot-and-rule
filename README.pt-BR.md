@@ -42,6 +42,8 @@ A edição jogável está publicada no GitHub Pages.
 [Jogue localmente](#play) · [Coleção de jogos](#games) · [Livros](#books) · [Guias e verificação](#verification)
 
 <a id="play"></a>
+A biblioteca de cadernos pessoais, o nome, o conteúdo e as opções de impressão compartilham uma mesma superfície, com divisórias discretas. As revistas prontas permanecem em uma estante separada.
+
 ## Jogue localmente
 
 Execute o comando abaixo a partir de um clone e abra o endereço local. No Windows, use `py` em vez de `python3`. Não é preciso criar conta, configurar ou fornecer dados pessoais.

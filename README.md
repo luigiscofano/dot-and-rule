@@ -44,6 +44,8 @@ The playable edition is published on GitHub Pages.
 [Play locally](#play) · [Game collection](#games) · [Books](#books) · [Guides and verification](#verification)
 
 <a id="play"></a>
+The personal booklet library, name, contents and print settings now share one continuous workspace, with dividers rather than independent cards. Ready-made magazines remain on their own shelf.
+
 ## Play locally
 
 Run the command below from a checkout and open the local address. On Windows, use `py` instead of `python3`. Start immediately; no account, setup or personal data is required.
