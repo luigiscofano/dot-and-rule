@@ -19,6 +19,7 @@ On desktop, the board sits to the left of Undo, Hint and illustrated Quick rules
 
 
 The illustrated guide integrates each rule into a side-by-side correct/incorrect board comparison, with marked cells and a fully solved quick-rule example. These examples are separate from the currently played puzzle and checked by the game engine.
+The quick-rule cards use two small, labelled vector examples that explain a specific allowed and forbidden configuration, with one short reminder.
 For Slantwise, Sight Line and Tandem, **Print level** opens a black-and-white worksheet with the clues and a solution on a separate page. Use the browser print dialog to print or save a PDF.
 
 [Experimental paper puzzle booklet · 9 printable levels](docs/caderno-de-papel/README.md) (Portuguese; separate from the main catalogue).

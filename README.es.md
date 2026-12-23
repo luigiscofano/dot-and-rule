@@ -19,6 +19,7 @@ En el ordenador, el tablero queda a la izquierda de Deshacer, Pista y Reglas rá
 
 
 La guía ilustrada integra cada regla con una comparación de tableros correctos e incorrectos, casillas destacadas y un ejemplo resuelto en las reglas rápidas. Los ejemplos son independientes de la partida y los valida el motor.
+Las tarjetas de reglas rápidas usan dos pequeños dibujos vectoriales con títulos para mostrar una configuración permitida y otra prohibida, con un breve recordatorio.
 En Slantwise, Sight Line y Tandem, **Imprimir nivel** abre una hoja en blanco y negro con las pistas y la solución en otra página. Usa el diálogo de impresión del navegador para imprimir o guardar un PDF.
 
 [Cuaderno de papel experimental · 9 niveles imprimibles](docs/caderno-de-papel/README.md) (en portugués, aparte del catálogo principal).
