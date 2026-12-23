@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {quickRules} from '../src/app/quick-rules.mjs';
+import {quickRuleExample,quickRuleCopy} from '../src/app/quick-rule-data.mjs';
+import {seamCount,coversWon,solveCovers} from '../src/logic/covers.mjs';
 import {ruleExamples,ruleBoard,ruleLabels} from '../src/app/rule-examples.mjs';
 import {won} from '../src/app/session.mjs';
 import {revealHintNotice} from '../src/app/hint-viewport.mjs';
@@ -14,6 +16,8 @@ test('regras rápidas mostram a configuração resolvida e o contraste, sem cont
     const html=quickRules(id,lang,t);
     assert.ok(html.includes(ruleLabels[2][i])&&html.includes(ruleLabels[1][i]),id);
     assert.match(html,/quick-example-caption/);
+    assert.equal((html.match(/class="quick-rule-plate"/g)||[]).length,2);
+    for(const label of quickRuleCopy(id,lang).filter(Boolean))assert.ok(html.includes(label),id+' '+lang+' '+label);
     assert.match(html,/rule-example-good/);
     assert.match(html,/rule-example-bad/);
     assert.doesNotMatch(html,/<button|data-action=/,id);
@@ -74,4 +78,24 @@ test('cartão abaixo de uma grade alta sobe para perto da casa, sem botão nem s
   const root={querySelector:selector=>selector==='[data-active-hint]'?note:selector.includes('primary')?target:field,querySelectorAll:()=>[target]};
   revealHintNotice(root,{top:200,bottom:540});
   assert.ok(moved);assert.deepEqual(shifts,[['note','nearest']]);
+});
+
+test('as prévias aprovadas usam solução válida e um contraste específico para os 16 jogos',()=>{
+  for(const {id} of games){
+    const ex=quickRuleExample(id);
+    assert.ok(won(id,ex.level,ex.good),id);
+    assert.ok(!won(id,ex.level,ex.bad),id);
+    assert.notDeepEqual(ex.good.board,ex.bad.board,id);
+  }
+  const seam=quickRuleExample('13'),pairs=s=>Object.entries(s.board.shapes).map(([a,b])=>[+a,b]);
+  assert.equal(seamCount(4,pairs(seam.good),0,1),1);
+  assert.equal(seamCount(4,pairs(seam.bad),0,1),2);
+  const perforate=quickRuleExample('22');
+  assert.equal(perforate.level.w,3);
+  assert.equal(perforate.level.h,2);
+  assert.ok(coversWon('22',perforate.level,perforate.good.board.shapes));
+  assert.equal(solveCovers('22',perforate.level,{placed:perforate.bad.board.shapes,limit:1}).length,0);
+  const ripple=quickRuleExample('03');
+  assert.equal(ripple.good.board.dots.length,1);
+  assert.ok(!won('03',ripple.level,{...ripple.good,board:{...ripple.good.board,dots:[]}}));
 });

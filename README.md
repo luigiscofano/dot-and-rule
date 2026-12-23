@@ -1,10 +1,10 @@
 **[Play on mobile](https://luigiscofano.github.io/dot-and-rule/)** · **[Play on desktop](https://luigiscofano.github.io/dot-and-rule/)**
 
-Re-entering a puzzle starts with a fresh board; completion credit is kept. The optional game timer in Settings starts disabled, counts active time without a limit and stops on victory. With the timer on, a completed attempt can set a personal best; the victory card celebrates first times and faster records across all games, by game, by difficulty and by game/difficulty, separately for assisted and unassisted play. Open **Progress → Personal bests** to filter the fastest times and their puzzle origin. Untimed attempts and previous completions without measured time do not produce records; backups preserve the fastest measured result.
+Re-entering a puzzle starts with a fresh board; completion credit is kept. The optional game timer in Settings starts disabled, counts active time without a limit, displays the elapsed time in bold and stops on victory. With the timer on, a completed attempt can set a personal best; the victory card celebrates first times and faster records across all games, by game, by difficulty and by game/difficulty, separately for assisted and unassisted play. Open **Progress → Personal bests** to filter the fastest times and their puzzle origin. Untimed attempts and previous completions without measured time do not produce records; backups preserve the fastest measured result.
 
 **Ready-made magazines:** every active game has an edition with 40 official puzzles (10 easy, 10 medium, 10 hard, 10 very hard), an editorial cover and numbered pages. Select 1, 2 or 4 puzzles per A4 sheet; the 40 compact solutions appear separately at the end, four per sheet. Choose 1–2 puzzles per sheet for larger boards. Personalized notebooks remain separate and allow reordering, adding and deleting saved phases.
 
-**Progress** shows campaign completions by game, distinguishing assisted, unassisted and older completions. **On Paper** lets you save several named booklets on this device, add any of the 1,600 campaign levels across all 16 active games, and print one, two or four puzzles per A4 page, with answers at the end. Filter the preview and PDF to one game without changing the saved booklet. The booklet library lets you select, create and delete individual booklets with confirmation, without affecting game progress. The “Pencil Puzzles” subtitle appears in the header on every page and game screen. Progress defaults to the catalog order; use the stacked chevrons to open Reorder, then drag a raised game card or move it with arrows, save a personal order or restore the menu order. The editorial interface uses larger game emblems, rounded paper cards, solid-colored compact tiles and category-colored progress bars; the same game boards, rules, levels and print formats are preserved. Game cards lift subtly on mouse hover or sustained touch without changing their text or icon colours; reduced-motion preferences are respected. A seal over the upper-right corner of a game card marks completion of every official level: a dashed check for completions with help (or older records with unknown help status), and a gold imperial crown for levels all recorded without help. Asking for a hint now counts as help; earlier records are preserved. Every game card displays completed campaign levels out of the total, including 0/100 before the first win.
+**Progress** highlights consecutive days with at least one real win in any game and difficulty (campaign, daily or random). A 1,600-level meter separates unassisted, assisted and older completions; expand **Progress by game** for the 16 individual bars, difficulty filter and custom ordering. Daily streaks remain below, per game. Victory dates start with this update and are included in backups; old completion dates cannot be reconstructed accurately. **On Paper** lets you save several named booklets on this device, add any of the 1,600 campaign levels across all 16 active games, and print one, two or four puzzles per A4 page, with answers at the end. Filter the preview and PDF to one game without changing the saved booklet. The booklet library lets you select, create and delete individual booklets with confirmation, without affecting game progress. The “Pencil Puzzles” subtitle appears in the header on every page and game screen. Progress defaults to the catalog order; use the stacked chevrons to open Reorder, then drag a raised game card or move it with arrows, save a personal order or restore the menu order. The editorial interface uses larger game emblems, rounded paper cards, solid-colored compact tiles and category-colored progress bars; the same game boards, rules, levels and print formats are preserved. Game cards lift subtly on mouse hover or sustained touch without changing their text or icon colours; reduced-motion preferences are respected. A seal over the upper-right corner of a game card marks completion of every official level: a blue check with a silver gradient frame for completed levels with help (or older records with unknown help status), and the original gold imperial outline with a gold gradient frame for levels all recorded without help. Asking for a hint now counts as help; earlier records are preserved. Every game card displays completed campaign levels out of the total, including 0/100 before the first win.
 
 If an older menu is still showing, [open the current build](https://luigiscofano.github.io/dot-and-rule/jogar/) in the same browser. Do not clear site data: it stores your progress.
 
@@ -19,6 +19,7 @@ On desktop, the board sits to the left of Undo, Hint and illustrated Quick rules
 
 
 The illustrated guide integrates each rule into a side-by-side correct/incorrect board comparison, with marked cells and a fully solved quick-rule example. These examples are separate from the currently played puzzle and checked by the game engine.
+The quick-rule cards use two small, labelled vector examples that explain a specific allowed and forbidden configuration, with one short reminder.
 For Slantwise, Sight Line and Tandem, **Print level** opens a black-and-white worksheet with the clues and a solution on a separate page. Use the browser print dialog to print or save a PDF.
 
 [Experimental paper puzzle booklet · 9 printable levels](docs/caderno-de-papel/README.md) (Portuguese; separate from the main catalogue).
@@ -44,6 +45,10 @@ The playable edition is published on GitHub Pages.
 [Play locally](#play) · [Game collection](#games) · [Books](#books) · [Guides and verification](#verification)
 
 <a id="play"></a>
+The personal booklet library, name, contents and print settings now share one continuous workspace, with dividers rather than independent cards. Ready-made magazines remain on their own shelf.
+
+Every ready-made edition and personal booklet starts with a white editorial cover, then two A4 quick-reference pages with eight games each (all 16). Correct and incorrect monochrome examples accompany the concise rules. Puzzle pages contain boards, phase titles and puzzle-specific clues only, with a white background in preview and PDF; compact solutions follow four per sheet.
+
 Hint contours stay inside each piece, including board edges and mirror axes. Inflow colors the entire active channel blue with separate opposing arrows; an incompatible Perforate rectangle has a red perimeter and internal hatch, while the hint card stays neutral.
 
 ## Play locally
@@ -71,7 +76,7 @@ English is the default; Brazilian Portuguese, Spanish and French are available. 
 
 The app opens directly below the wordmark with games grouped by category. On phones the default view is a single list; on desktops the first row has four games. Select a title from the catalogue, which displays all games grouped by style. The Menu button returns to the catalogue without losing your progress. Opening a game, switching levels and returning to the catalogue always start at the top. The opening respects reduced motion. The finished logo holds briefly before the menu appears. In a game, the header shows the level or the random difficulty; the seed stays internal. The header uses line-drawn moon and sun icons to switch to dark and light mode. The game does not show a turn panel by default; select Hint to open the reasoning panel.
 
-The blue Lines category lists Slantwise, Underpass, Inflow, Seams and Perforate, in that order. Halfway is third in the red Position category, and Dial closes the yellow Patterns category. Settings has a compact view with light cards: Calendar and Levels sit side by side below the game name on every screen. Settings also lets you change the language or appearance. The browser remembers those preferences. About the project sits alongside the Preferences card on desktop and below it on phones.
+The blue Lines category lists Slantwise, Underpass, Inflow, Seams and Wave, in that order. Perforate is third in the yellow Patterns category. The default Progress order and On Paper game lists follow the menu, while custom orders and saved booklets remain unchanged. Halfway is third in the red Position category, and Dial closes the yellow Patterns category. Settings has a compact view with light cards: Calendar and Levels sit side by side below the game name on every screen. Settings also lets you change the language or appearance. The browser remembers those preferences. About the project sits alongside the Preferences card on desktop and below it on phones.
 
 Free play is the default. Turn on Assisted mode inside any game to reject a move when it proves impossible to finish the puzzle; no solution is shown. If a difficult search cannot decide, the game says it could not verify the move. Hint, Undo and Restart are separate controls. Restart asks for confirmation inside the game and leaves completed levels intact. Hint uses the current board: it shows an opening move, highlights one valid continuation after you play, or points to a conflicting move you can review. With at least three proven incompatible decisions, Hint can restore the most recent position you reached that still had a solution (even an empty board). Undo reverses the restoration. It never adds solution pieces or reveals the full solution. The hint card shows the piece to place using the same shape as the board, with accessible text. Pencil-mark × entries are notes, not constraints.
 
@@ -146,7 +151,7 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 
 **Position. Distance and exclusion**
 
-**Rules and goal:** Find the hidden dots. A clue is its distance to the nearest dot, counting side steps even across clues.
+**Rules and goal:** Use the fewest hidden dots possible (the counter shows the proven minimum). A clue is its distance to the nearest dot, counting side steps even across clues.
 
 **Symbols and clues:** Numbers: nearest-dot distances; crosses: impossible cells; counter: dots found.
 
@@ -617,6 +622,8 @@ The current 100-level Halfway campaign keeps the ten introductory boards and red
 
 **First approach:** A zero corner excludes every diagonal that would touch it. Check each new slash against both endpoints.
 
+**Hint:** The game prefers a forced diagonal from a zero, a full corner/edge/interior vertex, or a clue whose remaining quota determines all adjacent open cells. It highlights one cell and the relevant numbered vertex, explains why, and never places the diagonal for you.
+
 **Common mistake:** A diagonal touches two corners, not four. Do not reject a loop simply because it is a loop; the rules only prescribe one stroke per cell and the numbered counts.
 
 **Advanced approach:** At a numbered vertex, subtract the ends already drawn from the clue, then count the undecided cells that can still reach it. If the counts match, all those cells must contribute; if none are needed, every remaining diagonal must turn away. Check the other end of each forced stroke next.
@@ -985,7 +992,7 @@ python3 tools/check-edition.py
 <details>
 <summary>Playing, keyboard and sharing</summary>
 
-New players can try the first campaign puzzle from the daily board. On desktop, small boards scale down and larger boards retain more space. On phones, boards fit the available width without a separate enlargement control. Pinch zoom is disabled during touch play; ordinary scrolling and zoom outside play remain available. The arrow keys move focus, Enter cycles the mark; U/H/R undo, hint, restart. In cell-cycle games, 1–3 select the available marks and 0 erases. The victory panel next to the controls keeps the solved board visible and offers a shareable card without the solution or private saved data.
+New players can try the first campaign puzzle from the daily board. On desktop, small boards scale down and larger boards retain more space. On phones, boards fit the available width without a separate enlargement control. During touch play, including Safari on iPhone/iPad and the installed app, the viewport requests scale 1 and blocks pinch gestures at the document level. One-finger scrolling and zoom outside play remain available; the browser retains control of its accessibility zoom. The arrow keys move focus, Enter cycles the mark; U/H/R undo, hint, restart. In cell-cycle games, 1–3 select the available marks and 0 erases. The victory panel next to the controls keeps the solved board visible and offers a shareable card without the solution or private saved data.
 
 </details>
 
@@ -998,7 +1005,7 @@ How to play now distinguishes permitted and forbidden moves, including edge case
 
 **Progress and preferences:** see completions with and without assistance, the next unfinished level and each game’s daily streak. Settings include system appearance and independent sound, vibration (where supported), and reduced motion options. Export or import a JSON backup of completions and notebooks; importing preserves existing data and does not import unfinished games.
 
-The catalogue shows today's difficulty next to campaign progress. Levels opens an overlay with all five bands and a shortcut to the first unsolved level; the board stays in place. Calendar streaks use the same flame symbol throughout. Page transitions move only the newly opened page, respecting reduced motion.
+The catalogue shows today's difficulty next to campaign progress. Levels opens an overlay with all five bands and a shortcut to the first unsolved level; the board stays in place. Calendar streaks use the same Brasa gradient flame throughout. Page transitions move only the newly opened page, respecting reduced motion.
 
 Three thematic editions complement the per-game magazines: First steps (32), Weekly challenge (28), For experts (32).
 

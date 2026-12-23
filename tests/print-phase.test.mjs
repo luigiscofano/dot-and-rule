@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { campaign } from '../src/app/campaign.mjs';
 import { campaignLevels } from '../src/app/campaign-order.mjs';
 import { games, getLevel, newSession, won } from '../src/app/session.mjs';
-import { canPrintPhase, printablePhase, printPhase, printPhaseLabel, solutionForPrint, magazineKeys, printableMagazine } from '../src/app/print-phase.mjs';
+import { canPrintPhase, printablePhase, printPhase, printPhaseLabel, solutionForPrint, magazineKeys, printableMagazine, printableBooklet } from '../src/app/print-phase.mjs';
 
 test('o catálogo No Papel inclui as campanhas ativas e exclui diário, aleatório e legado',()=>{
   for(const {id} of campaign){
@@ -124,4 +124,23 @@ test('revista: capa localizada, 40 desafios e respostas menores em dez folhas pr
     assert.doesNotMatch(booklet.slice(booklet.indexOf('magazine-answers')),/paper-print-rules/);
   }
   assert.equal(printableMagazine(entries.slice(0,39),1),null);
+});
+
+test('qualquer caderno começa com uma capa e exatamente duas referências dos 16 jogos, sem regras repetidas',()=>{
+  const entries=['03:1','27:1'].map(key=>({key,level:getLevel(key)}));
+  for(const language of [0,1,2,3]){
+    for(const layout of [1,2,4]){
+      const html=printableBooklet(entries,language,false,layout,'Meu <caderno>');
+      assert.equal((html.match(/class="paper-print-page magazine-cover"/g)??[]).length,1);
+      const rules=html.split('data-rules-page="').slice(1);
+      assert.deepEqual(rules.map(sheet=>(sheet.match(/data-print-rule="/g)??[]).length),[8,8]);
+      assert.deepEqual([...html.matchAll(/data-print-rule="(\d+)"/g)].map(m=>m[1]).sort(),games.map(g=>g.id).sort());
+      assert.equal((html.match(/class="paper-puzzle-count"/g)??[]).length,4);
+      assert.doesNotMatch(html,/class="paper-print-rules"|Meu <caderno>/);
+      assert.ok(html.includes('Meu &lt;caderno&gt;'));
+      assert.match(html,['fewest possible dots','menor número possível de pontos','menor cantidad posible de puntos','moins de points possible'].map(value=>new RegExp(value))[language]);
+      assert.ok(html.indexOf('magazine-cover')<html.indexOf('magazine-rules'));
+      assert.ok(html.lastIndexOf('magazine-rules')<html.indexOf('magazine-puzzles'));
+    }
+  }
 });

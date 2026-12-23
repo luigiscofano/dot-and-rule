@@ -13,6 +13,7 @@ try{
  await action('view-menu').click();
  await action('catalog-levels-01').click();await click('l1');
  assert.equal(await page.locator('[data-attempt-timer]').textContent(),'00:00');
+ assert.equal(await page.locator('[data-attempt-timer]').evaluate(el=>getComputedStyle(el).fontWeight),'700');
  const timer=await page.locator('.attempt-timer').boundingBox(), field=await page.locator('.field').boundingBox();
  assert.ok(timer.x>=field.x-.5&&timer.x-field.x<8&&timer.y+timer.height<=field.y,'Relógio discreto, à esquerda e acima do tabuleiro');
  assert.equal(await page.locator('.attempt-timer').evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)');

@@ -242,7 +242,7 @@ async function checkHubAndVictoryMotion(){
       else assert.ok(parseFloat(drag)<0);
       assert.equal(new URL(page.url()).hash,'');
       // Depois de soltar, só a nova página se move: nenhuma camada antiga ou transparência.
-      for(const [dx,target,sign] of [[-95,'.extra-progress-grid',1],[95,'.home-menu',-1]]){
+      for(const [dx,target,sign] of [[-95,'.progress-overall',1],[95,'.home-menu',-1]]){
         await page.evaluate(()=>{window.hubMotions.length=0;});
         await move(dx,4,false);
         await page.locator(target).waitFor();
@@ -321,7 +321,7 @@ async function checkDailyPage(){
         await swipe('.home-menu',[-11,135]);
         assert.equal(new URL(page.url()).hash,'');
         await swipe('.home-menu',[-95,4]);
-        await page.locator('.extra-progress-grid').waitFor();
+        await page.locator('.progress-overall').waitFor();
         await swipe('.hub-extra',[-95,4]);
         await page.locator('.extra-paper-list').waitFor();
         await swipe('.hub-extra',[-95,4]);
@@ -353,17 +353,24 @@ async function checkDailyPage(){
         assert.ok(intro.y-(title.y+title.height)>=9,'O subtítulo tem respiro abaixo do título');
       };
       await navigation.locator('[data-action="view-progress"]').click();
+      const details=page.locator('#game-progress-details');
       const progress=page.locator('.extra-progress-grid');
+      await details.waitFor();
+      assert.equal(await progress.isVisible(),false);
+      await details.locator('summary').click();
       await progress.waitFor();
       const progressIds=()=>progress.locator('.extra-progress-card').evaluateAll(cards=>cards.map(card=>card.dataset.action.slice(-2)));
       const originalOrder=await progressIds();
-      assert.deepEqual(originalOrder,['28','27','24','01','03','25','07','06','13','22','26','30','21','29','08','20']);
+      assert.deepEqual(originalOrder,['28','27','24','01','03','25','07','06','13','21','26','30','22','29','08','20']);
       await page.locator('[data-action="progress-reorder"]').click();
       const orderEditor=page.locator('.progress-order-dialog');
       await orderEditor.locator('li').first().locator('[data-order-down]').click();
       await orderEditor.locator('[data-order-save]').click();
       assert.deepEqual((await progressIds()).slice(0,3),['27','28','24']);
       await reloadDocument(page);
+      assert.equal(await progress.isVisible(),false);
+      await details.locator('summary').click();
+      await progress.waitFor();
       assert.deepEqual((await progressIds()).slice(0,3),['27','28','24']);
       await page.locator('[data-action="progress-reorder"]').click();
       await orderEditor.locator('[data-order-reset]').click();
@@ -645,6 +652,19 @@ async function checkMenuPresentation(){
         }
       };
       await checkEmblems();
+      const checkSwap=async()=>{
+        assert.deepEqual(await cards.evaluateAll(entries=>entries.map(card=>card.dataset.action.slice(-2))),
+          ['28','27','24','01','03','25','07','06','13','21','26','30','22','29','08','20']);
+        for(const [id,category] of [['21','lines'],['22','patterns']]){
+          const card=catalog.locator('[data-action=g'+id+']');
+          assert.equal(await card.getAttribute('data-category'),category);
+          assert.deepEqual(await card.locator('.guide-emblem').evaluate(el=>{
+            const surface=el.closest('.catalog--compact')?getComputedStyle(el.closest('.catalog-guide-card')):getComputedStyle(el);
+            return [surface.backgroundColor,getComputedStyle(el).color];
+          }),expectedEmblems[category]);
+        }
+      };
+      await checkSwap();
       assert.equal(await cards.locator('.guide-emblem svg[aria-hidden="true"]').count(),total);
       assert.equal(await cards.locator('img').count(),0);
       assert.equal(await cards.first().evaluate(el=>getComputedStyle(el.closest('.guide-card')).backgroundColor),'rgb(255, 250, 240)');
@@ -705,6 +725,7 @@ async function checkMenuPresentation(){
       assert.equal(await page.locator('.catalog--compact').count(),1);
       assert.equal(await catalog.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width<=760?2:width<=1019?3:6);
       await checkEmblems();
+      await checkSwap();
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
       await cards.first().click();
       await page.locator('.play-layout').waitFor();

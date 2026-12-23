@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {games,newSession,won,hint} from '../src/app/session.mjs';
 import {campaign} from '../src/app/campaign.mjs';
-import {campaignEntry} from '../src/app/campaign-order.mjs';
+import {campaignEntry,campaignLevels} from '../src/app/campaign-order.mjs';
 import {legacyDailyPuzzle,dailyArchiveStart,dailyV3Start} from '../src/app/daily-menu.mjs';
 import {getLevel} from '../src/app/session.mjs';
 import {puzzleProof} from '../src/logic/expert-profile.mjs';
@@ -18,7 +18,7 @@ const {campaignExpansion}=await import(path);
 const ledger=JSON.parse(readFileSync(process.argv[3]??'data/daily-bootstrap.json'));
 const gameResults=[];
 for(const {id,title} of games){
-  const levels=campaignExpansion[id];
+  const levels=process.argv[2]===undefined&&id==='03'?campaignLevels(id):campaignExpansion[id];
   const original=campaign.find(x=>x.id===id).levels;
   assert.equal(levels?.length,100,title);
   assert.deepEqual(levels.map(x=>x.number).sort((a,b)=>a-b),Array.from({length:100},(_,i)=>i+1),title);
@@ -31,7 +31,7 @@ for(const {id,title} of games){
   for(const [i,entry] of levels.entries()){
     const {number,difficulty,data}=entry;
     assert.equal(difficulty,i<10?'easy':i<25?'medium':i<50?'hard':i<75?'expert':'extreme',title);
-    assert.equal(data===undefined,number<=10,title);
+    if(process.argv[2]!==undefined||id!=='03')assert.equal(data===undefined,number<=10,title);
     const raw=data??original[number-1].data;
     const level=process.argv[2]===undefined?campaignEntry(id,number).data:(id==='06'?repairInflowCampaign(number,raw):raw);
     const s=newSession(level),signature=dailyFingerprint(id,level);

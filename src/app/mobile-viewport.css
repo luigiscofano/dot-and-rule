@@ -1,0 +1,11 @@
+/* Restringe a pinça no próprio documento, inclusive quando o gesto começa
+   no cabeçalho, nos botões ou fora da grade. O pan vertical continua nativo. */
+html[data-touch-play],
+html[data-touch-play] body,
+html[data-touch-play] #app,
+html[data-touch-play] .play-layout,
+html[data-touch-play] .field,
+html[data-touch-play] dialog,
+html[data-touch-play] button {
+  touch-action:pan-y;
+}

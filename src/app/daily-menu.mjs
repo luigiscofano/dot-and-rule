@@ -1,3 +1,5 @@
+import {normalizeRipple} from '../logic/ripple-minimum.mjs';
+import {rippleCalibration} from './ripple-calibration.mjs';
 import {dailyStock} from './daily-stock.mjs';
 
 const dayLength=86_400_000;
@@ -58,7 +60,14 @@ export function dailyPuzzleForStamp(stamp,id){
 }
 
 export const dailyPuzzle=(now=new Date(),id)=>dailyPuzzleForStamp(dailyStamp(now),id);
-export const archivedDailyLevel=(id,stamp)=>dailyStock[id]?.[stamp]?.[1];
+export const normalizeDailyLevel=(id,stamp,level)=>id==='03'&&level?
+  normalizeRipple(rippleCalibration.daily[stamp]??level):level;
+export const archivedDailyLevel=(id,stamp)=>normalizeDailyLevel(id,stamp,dailyStock[id]?.[stamp]?.[1]);
+// Os dois desafios v2 publicados antes do estoque possuem pistas fixas.
+export const rippleV2=Object.freeze({
+  '2026-12-20':normalizeRipple({w:5,count:4,c:{0:1,1:1,8:1,10:1,11:2,12:1,18:3,21:2}}),
+  '2026-12-21':normalizeRipple({w:7,count:6,c:{1:1,8:1,10:3,16:2,23:2,24:2,41:1,46:3}}),
+});
 
 export function dailyFromKey(key) {
   const match=/^(\d{2}):(daily|daily-v2|daily-v3):(\d{4}-\d{2}-\d{2})$/.exec(key);

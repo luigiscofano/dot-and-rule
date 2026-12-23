@@ -1,5 +1,6 @@
 import {validSavedKey} from './session.mjs';
 import {normalizePersonalBests,mergePersonalBests} from './personal-bests.mjs';
+import {normalizeActivityDays,mergeActivityDays} from './activity-streak.mjs';
 import {dailyFromKey,dailyPuzzle,dailyStreak} from './daily-menu.mjs';
 import {readBooklets} from './paper-booklets.mjs';
 
@@ -50,6 +51,7 @@ export function backupData(save,booklets){
   return {format:'dot-and-rule-backup',version:1,
     completed:Object.fromEntries(Object.entries(save.completed).filter(([k,v])=>validKey(k)&&modes.has(v))),
     personalBests:normalizePersonalBests(save.personalBests,validKey),
+    activityDays:normalizeActivityDays(save.activityDays),
     booklets:JSON.parse(JSON.stringify(booklets))};
 }
 export function parseBackup(source){
@@ -71,7 +73,7 @@ export function parseBackup(source){
   if(books.books.length!==backup.booklets.books.length||
       books.books.some((book,i)=>book.keys.length!==backup.booklets.books[i].keys.length))throw Error('invalid notebook key');
   const personalBests=normalizePersonalBests(backup.personalBests,validKey,{strict:true});
-  return {...backup,personalBests,booklets:books};
+  return {...backup,personalBests,activityDays:normalizeActivityDays(backup.activityDays,{strict:true}),booklets:books};
 }
 export function mergeBackup(save,booklets,backup){
   const completed={...save.completed};
@@ -82,7 +84,7 @@ export function mergeBackup(save,booklets,backup){
     const equal=book=>book.name===incoming.name&&book.layout===incoming.layout&&book.filter===incoming.filter&&JSON.stringify(book.keys)===JSON.stringify(incoming.keys);
     if(!books.some(equal))books.push({...incoming,id:++id,keys:[...incoming.keys]});
   }
-  return {completed,personalBests:mergePersonalBests(save.personalBests,backup.personalBests,validKey),
+  return {completed,activityDays:mergeActivityDays(save.activityDays,backup.activityDays),personalBests:mergePersonalBests(save.personalBests,backup.personalBests,validKey),
     booklets:{active:booklets.active??books[0]?.id??null,books}};
 }
 export function downloadBackup(save,books){

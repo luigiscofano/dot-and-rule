@@ -34,7 +34,7 @@ respectivamente. O modelo recebe apenas pistas e as jogadas. Para
 gerar, cria uma configuração variada, deriva pistas visíveis, retira
 pistas quando a solução continua única e rejeita candidatos que o
 buscador não conseguiu provar. A mesma propagação distingue conflito,
-jogo em andamento e vitória, e fundamenta dicas sem coordenada.
+jogo em andamento e vitória. Em Slantwise, `hint-evidence.mjs` usa `cornerTerms` do próprio motor: desconta pontas já colocadas, conta casas incidentes livres, e só certifica a orientação oposta quando a cota restante é zero, ou a orientação que toca quando a cota restante iguala o número de casas livres. Zero e cotas máximas têm prioridade dentro de uma solução compatível; a dica não acrescenta uma proibição de ciclos nem consulta um gabarito serializado.
 
 </details>
 

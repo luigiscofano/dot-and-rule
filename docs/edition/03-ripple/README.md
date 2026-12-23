@@ -4,6 +4,14 @@
 
 [![Practice board: before and after](practice.png)](practice.png)
 
+**Current digital edition:** the displayed dot target is the exact minimum compatible with every clue; the campaign retains all 100 stable IDs but is ordered by recalibrated difficulty. The printed manual and practice image below document the original edition, before the minimum-cardinality recalibration.
+
+**Edição digital atual:** o contador exibe o mínimo exato de pontos que satisfaz todas as pistas; os 100 IDs de fase permanecem, com dificuldades recalibradas. O manual e a imagem impressa abaixo registram a edição original, anterior a essa revisão.
+
+**Edición digital actual:** el contador muestra el mínimo exacto; las 100 fases mantienen sus identificadores y una dificultad recalibrada. El manual y la imagen son de la edición original.
+
+**Édition numérique actuelle :** le compteur indique le minimum exact ; les 100 niveaux conservent leurs identifiants et une difficulté recalibrée. Le manuel et l’image correspondent à l’édition originale.
+
 <details>
 <summary>English · Position</summary>
 

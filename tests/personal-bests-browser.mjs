@@ -19,6 +19,7 @@ try{
   await page.goto(url);await action('view-settings').click();await page.locator('#menu-timer').check();
   await action('view-menu').click();await open();await solve(27000);
   const notice=page.locator('[data-record-victory]');
+  assert.equal(await notice.locator('linearGradient[id^="record-clock-brasa-"]').count(),1);
   assert.match(await notice.textContent(),/First personal time/);assert.equal((await saved()).personalBests[0].ms,27000);
   // Uma recarga não anuncia nem recria a mesma conquista.
   await reloadDocument(page);await page.locator('.victory').waitFor();assert.equal(await notice.count(),0);
@@ -30,6 +31,7 @@ try{
   assert.match(await notice.textContent(),/With help/);assert.equal((await saved()).personalBests.length,2);
   assert.equal((await saved()).completed['01:1'],'unassisted');
   await menu();await action('view-progress').click();await page.locator('#personal-best-details summary').click();
+  assert.equal(await page.locator('#personal-best-details summary linearGradient[id^="record-clock-brasa-"]').count(),1);
   await page.locator('#record-game').selectOption('01');await page.locator('#record-mode').selectOption('solo');
   const overall=page.locator('[data-record-band="all"]');assert.match(await overall.textContent(),/00:19.000/);
   await page.locator('#record-mode').selectOption('help');assert.match(await overall.textContent(),/00:10.000/);

@@ -10,7 +10,7 @@ import {signals,perceptionScore} from '../tools/difficulty-signals.mjs';
 const ids=['03','08','25','27'];
 const references=JSON.parse(readFileSync(new URL('../docs/referencia/dados/fases.json',import.meta.url)));
 const digests={
-  '03':'3fbe8755555e12b99e9272857edd2d372038240d86eeadaefe822b9dbd668c0b',
+  '03':'1dee81ba5bab08624800e01a1116b515f37ca6c9d932355059645ad7693bc761',
   '08':'301eb3b0eefbb575a78412488e686753d3b5ae29f62de96e24b3eb430e0175c1',
   '25':'7da2352068189612fe3d193e372ebd0656a6463a3b7ce7606770ecd7581530e4',
   '27':'c1465d47c4385c4541b562128482e2e36eb48896e5def0d3140b02cbffadef37',
@@ -82,7 +82,7 @@ for(const id of ids){
       assert.equal(won(id,data,s),true,id+':'+number);
     }
   });
-  test(id+' conserva exemplos de sementes nas três faixas aleatórias anteriores',()=>{
+  test(id+' mantém a geração determinística nas três faixas aleatórias',()=>{
     const samples=[947,41491,4294967295].flatMap(seed=>
       ['easy','medium','hard'].map(tier=>generateDeduction(id,seed,tier)));
     assert.equal(createHash('sha256').update(JSON.stringify(samples)).digest('hex'),digests[id]);

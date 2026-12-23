@@ -5,7 +5,7 @@ export function revealHintNotice(root,viewport){
   const note=root.querySelector('[data-active-hint]');
   if(!note)return;
   const field=root.querySelector('.play-layout .field');
-  const marks=[...root.querySelectorAll('.field [data-board-hint]')];
+  const marks=[...root.querySelectorAll('.field [data-board-hint], .field [data-vertex-hint]')];
   const primary=root.querySelector('.field [data-board-hint-primary]')??marks[0];
   const height=viewport.bottom-viewport.top;
   const span=nodes=>{
