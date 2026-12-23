@@ -13,6 +13,7 @@ import { renderBoard, renderHintPiece } from './boards.mjs';
 import { copy } from './strings.mjs';
 import { playMove } from './assist.mjs';
 import { usesCellCycle } from './cell-cycles.mjs';
+import {playPolishCopy,firstCampaign,boardWidth,directKey,shareIcon,openShareResult} from './play-polish.mjs';
 import { assistCopy } from './assist-copy.mjs';
 import {technique,tutorialCopy} from './tutorial-copy.mjs';
 import {tutorials} from './tutorial-data.mjs';
@@ -36,7 +37,7 @@ enableButtonMotion();
 const storage = { getItem: k => window.localStorage.getItem(k), setItem: (k,v) => window.localStorage.setItem(k,v) };
 const save = readSave(storage);
 const root = document.querySelector('#app');
-const t = k => (copy[k]??tutorialCopy[k]??assistCopy[k])?.[languages.indexOf(save.lang)] ?? entranceCopy(k,languages.indexOf(save.lang)) ?? hubExtraCopy(k,languages.indexOf(save.lang)) ?? '';
+const t = k => (copy[k]??tutorialCopy[k]??assistCopy[k])?.[languages.indexOf(save.lang)] ?? entranceCopy(k,languages.indexOf(save.lang)) ?? hubExtraCopy(k,languages.indexOf(save.lang)) ?? playPolishCopy(k,languages.indexOf(save.lang)) ?? '';
 const panel=document.querySelector('#app-update-panel');
 const liveStatus=document.querySelector('#game-announcement');
 const appInstall=installation(renderAppUpdate);
@@ -60,6 +61,7 @@ const wideGame=matchMedia('(min-width: 920px)');
 let hub='menu';
 const motion=hubMotion(root,()=>menu&&!dailyCalendar?.dialog.open&&!campaignDialog?.open?hub:null,switchHub);
 let loadedKey, level, generation, rejectedCycle, victoryFrame, openPanel, restartDialog, catalogDate, dailyCalendar, campaignDialog;
+let zoomBoard=false;
 function clearPendingMove(){rejectedCycle=null;}
 const id = () => save.active.split(':')[0];
 function gameState() {
@@ -100,6 +102,7 @@ const go = k => {
   const game=gameFor(k.split(':')[0]);
   save.lastGroup[game.group]=game.id;
   save.active=k;
+  zoomBoard=false;
   clearPendingMove();
   message=null;
   randomOpen=false;
@@ -131,6 +134,7 @@ function routeFromLocation(){
   // Endereços de jogos e páginas descontinuados voltam ao catálogo.
   if (!selected && hub==='menu' && location.hash) history.replaceState(null,'',location.pathname+location.search);
   menu=!selected;
+  zoomBoard=false;
   clearPendingMove();
   message=null;
   randomOpen=false;
@@ -218,11 +222,11 @@ function newRandom(difficulty,keyboard){
     worker.postMessage({id:game,difficulty,seed});
   }catch{ runLocally(); }
 }
-function applyMove(game,s,kind,value){
+function applyMove(game,s,kind,value,mark){
   const key=[save.active,kind,value,s.tool].join('/');
   const priorCycle=rejectedCycle?.key===key?rejectedCycle.value:undefined;
   const before=s.board;
-  const {reason,cycle}=playMove(game,level,s,kind,value,{assisted:save.assisted,priorCycle});
+  const {reason,cycle}=playMove(game,level,s,kind,value,{assisted:save.assisted,priorCycle,mark});
   // Uma jogada bloqueada também deu informação; desligar o modo não apaga esse auxílio.
   if(save.assisted&&(s.board!==before||reason)) s.assistanceUsed=true;
   rejectedCycle=cycle===undefined?null:{key,value:cycle,cell:value};
@@ -470,9 +474,10 @@ function render() {
     <header><h2 id="game-options-title">${t('game-options')}</h2>
       <button type="button" data-game-options-close aria-label="${t('close')}" autofocus><span aria-hidden="true">×</span></button>
     </header>
+    <div class="game-assist-option">${assist}<p>${t('assist-short')}</p></div>
     ${action('random',t('random'),{className:'random-toggle',attrs:`aria-expanded="${randomOpen}" aria-controls="random-setup"`})}
+    <div class="random-band-options">${difficulties.map(d=>action('random-band-'+d,t(d)+' <span aria-hidden="true">→</span>',{off:!!generation})).join('')}</div>
     ${random?action('campaign',t('campaign')):''}
-    ${assist}
   </dialog>`;
   const dailyComplete=Boolean(today&&save.completed[today.key]);
   const dailyLabel=t('menu-daily');
@@ -482,9 +487,11 @@ function render() {
       className:'phase-daily',off:!today,label:dailyComplete?dailyLabel+' · '+t('menu-daily-done'):dailyLabel,
     });
   const archiveLabel=archiveDate?`<span class="phase-archive daily-phase-label">${archiveDate} · ${t(round.difficulty)}</span>`:'';
+  const first= daily&&!done&&firstCampaign(save,game.id,campaignLevels(game.id))?action('try-first',t('try-first'),{className:'first-campaign'}):'';
+  const zoom=!wideGame.matches&&Math.max(level.w??0,level.h??0)>10?action('zoom-board',t(zoomBoard?'zoom-board-off':'zoom-board'),{className:'board-zoom',attrs:`aria-pressed="${zoomBoard}"`}):'';
   const intro=`<div class="intro">
     <div class="play-heading">${action('menu','<span aria-hidden="true">‹</span> Menu',{className:'play-menu'})}<h1 tabindex="-1">${game.title}</h1><div class="play-heading-controls">${settingsButton}</div></div>
-    <div class="play-phase">${archiveLabel}${dailyControl}${phaseButton}${levels}</div>${randomForm}
+    <div class="play-phase">${archiveLabel}${dailyControl}${phaseButton}${levels}</div>${first}${zoom}${randomForm}
   </div>`;
   const notice = (generation?['randomWorking','randomBandSearch']:message) ?? (done ? ['levelComplete','success'] : null);
   const [kind,detail]=notice??[];
@@ -504,25 +511,24 @@ function render() {
     <path class="victory-tick" d="m12.8 18 3.5 3.5 7-7" pathLength="1"/>
     ${celebrate?'<path class="victory-flourish" d="m18 4v-2m10 6 2-2m2 12h2m-6 10 2 2M18 32v2m-10-6-2 2M4 18H2M8 8 6 6"/>':''}
   </svg>`;
+  const completedMode=s.assistanceUsed===true?'share-help':save.completed[save.active]==='unassisted'?'share-solo':save.completed[save.active]==='assisted'?'share-help':'share-legacy';
   const victory=done?`<section class="victory ${celebrate?'victory-fresh':''}" aria-labelledby="victory-heading">
-    <h2 id="victory-heading">${check}${t('levelComplete')}</h2>
+    <h2 id="victory-heading">${check}${t('levelComplete')}</h2><p class="victory-result">${t(completedMode)}</p>
     ${daily?action('menu',t('menu-catalog'),{className:'primary'}):random?action('again',t('randomAgain'),{className:'primary',off:!!generation}):
       `<nav class="phase-nav" aria-label="${t('campaign')}">${action('back-level','<span aria-hidden="true">←</span> '+t('previousLevel'),{off:campaignNeighbor(game.id,Number(value),-1)===undefined})}${action('advance',t('nextLevel')+' <span aria-hidden="true">→</span>',{off:campaignNeighbor(game.id,Number(value),1)===undefined,className:'primary'})}</nav>`}
+    ${action('share-result',shareIcon+t('share-result'),{className:'share-victory',attrs:'aria-haspopup="dialog"'})}
   </section>`:'';
   const controls=`<footer class="play-actions">${action('undo','↶ '+t('undo'),{off:!s.undo.length && s.selected===null})}${done?'':renderHint(s)}${action('restart',restartIcon,{label:t('restart'),className:'restart-control',attrs:`title="${t('restart')}" aria-haspopup="dialog"`})}</footer>`;
   const paper=canPrintFromBoard(save.active)?action('print-phase',printPhaseLabel(language),{className:'print-phase-control'}):'';
-  const sidebar=`<div class="play-sidebar">${controls}${note}${wideGame.matches?'':help}${quickRules(game.id,save.lang,t)}${paper}</div>`;
-  root.innerHTML=mast+`<main class="play-layout layout${notice?' has-notice':''}">${intro}${wideGame.matches?`<div class="play-help-slot">${help}</div>`:''}<div class="field" role="group" aria-label="${game.title}">${renderBoard(id(),level,{...s,unassisted:!save.assisted},t,done)}${victory}</div>${sidebar}${!stored?`<p class="play-save-error" role="status">${t('saveError')}</p>`:''}</main>`;
+  const keyboard=wideGame.matches?`<p class="keyboard-guide">${t(usesCellCycle(game.id)?'keys-help':'keys-general')}</p>`:'';
+  const sidebar=`<div class="play-sidebar">${controls}${victory}${note}${wideGame.matches?'':help}${quickRules(game.id,save.lang,t)}${paper}${keyboard}</div>`;
+  root.innerHTML=mast+`<main class="play-layout layout${notice?' has-notice':''}" style="--adaptive-board:${boardWidth(level)}px">${intro}${wideGame.matches?`<div class="play-help-slot">${help}</div>`:''}<div class="field" ${zoomBoard?'data-board-enlarged':''} role="group" aria-label="${game.title}">${renderBoard(id(),level,{...s,unassisted:!save.assisted},t,done)}</div>${sidebar}${!stored?`<p class="play-save-error" role="status">${t('saveError')}</p>`:''}</main>`;
   root.insertAdjacentHTML('beforeend',options);
   if(openPanel==='options')showGameOptions();
   for(const cell of guided?.cells??[]) {
     root.querySelector('.field [data-action="c'+cell+'"]')?.setAttribute('data-board-hint',detail.status==='next'?'next':'review');
   }
-  if(celebrate){
-    const stamp=root.querySelector('.victory-fresh');
-    const bounds=stamp.getBoundingClientRect();
-    if(bounds.bottom>window.innerHeight||bounds.top<0) stamp.scrollIntoView({block:'nearest'});
-  }
+  if(celebrate&&wideGame.matches)root.querySelector('.victory-fresh')?.setAttribute('data-celebration','');
 }
 root.addEventListener('click',event=>{
   const pressed = event.target.closest('button[data-action]');
@@ -639,6 +645,10 @@ root.addEventListener('click',event=>{
     return;
   }
   if(a==='restart'){askRestart();return;}
+  if(a==='zoom-board'&&!menu){zoomBoard=!zoomBoard;render();root.querySelector('[data-action="zoom-board"]')?.focus({preventScroll:true});return;}
+  if(a==='try-first'&&!menu){const first=campaignLevels(id())[0];if(first){cancelGeneration();save.lastCampaign[id()]=first.number;go(campaignKey(id(),first.number));renderScreen(true);}return;}
+  if(a.startsWith('random-band-')&&!menu){const choice=a.slice('random-band-'.length);if(difficulties.includes(choice)){randomDifficulty=choice;openPanel=null;newRandom(choice,event.detail===0);render();}return;}
+  if(a==='share-result'&&!menu){const s=gameState();if(!won(id(),level,s))return;const round=dailyFromKey(save.active);const [,value,seed]=save.active.split(':');const phase=round?`${round.date} · ${t(round.difficulty??'menu-daily')}`:seed!==undefined?t(value):`${t('level')} ${campaignPosition(id(),Number(value))} · ${t(campaignEntry(id(),Number(value))?.difficulty)}`;const mode=s.assistanceUsed===true?'share-help':save.completed[save.active]==='unassisted'?'share-solo':save.completed[save.active]==='assisted'?'share-help':'share-legacy';openShareResult({game:gameFor(id()),phase,mode:t(mode),link:location.origin+location.pathname,t,opener:pressed});return;}
   const panelBeforeAction=openPanel;
   openPanel=null;
   const s=gameState(), game=id();
@@ -712,6 +722,14 @@ root.addEventListener('keydown',event=>{
     render();
     root.querySelector(`[data-action="${control}"]`)?.focus();
     return;
+  }
+  if(!menu&&!event.altKey&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.repeat&&!document.querySelector('dialog[open]')&&!event.target.closest('input,select,textarea,[contenteditable]')){
+    const cell=event.target.closest('.field button[data-action]'),key=event.key.toLowerCase(),command={u:'undo',h:'hint',r:'restart'}[key];
+    if(command){const button=root.querySelector(`[data-action="${command}"]:not(:disabled)`);if(button){event.preventDefault();button.click();return;}}
+    const mark=directKey(id(),key);
+    if(mark!==undefined&&cell&&/^c\d+$/.test(cell.dataset.action)&&!cell.disabled){
+      event.preventDefault();message=null;clearPendingMove();const a=cell.dataset.action,moved=applyMove(id(),gameState(),'direct',Number(a.slice(1)),mark);render();const next=root.querySelector(`[data-action="${a}"]`);if(moved)next?.setAttribute('data-piece-arrive','');(next?.disabled?root.querySelector('.victory button:not(:disabled)'):next)?.focus({preventScroll:true});return;
+    }
   }
   boardKeydown(event,root);
 });

@@ -1,6 +1,6 @@
 // Gerado por tools/build-offline.mjs.
 self.DOT_AND_RULE_ASSETS = {
-  "version": "9584c57ede630650",
+  "version": "185aaed838187c6a",
   "entries": [
     "./",
     "./assets/ampersand.svg",
@@ -47,6 +47,7 @@ self.DOT_AND_RULE_ASSETS = {
     "./src/app/opening-ink.mjs",
     "./src/app/paper-booklets.mjs",
     "./src/app/pattern-hint-copy.mjs",
+    "./src/app/play-polish.mjs",
     "./src/app/position-hint-copy.mjs",
     "./src/app/print-grids.mjs",
     "./src/app/print-patterns.mjs",

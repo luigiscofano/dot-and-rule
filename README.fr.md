@@ -969,3 +969,10 @@ python3 tools/check-edition.py
 ```
 
 </details>
+
+<details>
+<summary>Jeu, clavier et résultats</summary>
+
+Le défi quotidien propose un accès au premier niveau. Sur ordinateur, la grille s’adapte à sa taille ; sur mobile, les grilles de plus de dix cases peuvent être agrandies. Les flèches déplacent le focus, Entrée alterne les marques, U/H/R annulent, demandent un indice et recommencent. Pour les jeux à cycle, 1–3 sélectionnent les marques et 0 efface. La carte de victoire ne révèle ni la solution ni les données sauvegardées.
+
+</details>

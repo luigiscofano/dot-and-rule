@@ -969,3 +969,10 @@ python3 tools/check-edition.py
 ```
 
 </details>
+
+<details>
+<summary>Jogabilidade, teclado e compartilhamento</summary>
+
+Quem começa pelo desafio diário pode experimentar a fase 1 sem perder o desafio. No computador, grades pequenas têm escala menor; nas grandes, o tabuleiro ganha espaço. No celular, grades de mais de dez casas têm ampliação opcional. As setas movem o foco e Enter alterna a marca; U/H/R desfazem, pedem dica e reiniciam. Nos jogos de ciclo, 1–3 escolhem as marcas disponíveis e 0 apaga. O painel de vitória conserva o tabuleiro visível e permite compartilhar um cartão de resultado sem revelar a solução nem dados salvos.
+
+</details>

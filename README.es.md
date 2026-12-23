@@ -969,3 +969,10 @@ python3 tools/check-edition.py
 ```
 
 </details>
+
+<details>
+<summary>Juego, teclado y resultados</summary>
+
+Puedes probar la primera fase desde el reto diario. En ordenador, el tablero se adapta al tamaño; en móvil, se puede ampliar una cuadrícula de más de diez celdas. Las flechas mueven el foco, Intro alterna marcas, U/H/R deshacen, piden pista y reinician. En juegos de ciclo, 1–3 seleccionan marcas y 0 borra. Al ganar, puedes compartir una tarjeta sin revelar la solución ni los datos guardados.
+
+</details>

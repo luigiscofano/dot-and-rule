@@ -179,3 +179,47 @@
 /* Mantém o contador afastado do título e da borda inferior do cartão. */
 .catalog .guide-progress { margin-block-start:1px; }
 .catalog.catalog--compact .catalog-guide-card { padding-block-end:16px; }
+
+/* Jogo: escala de uma fase inicial não deve ser a mesma de uma grade 16×16. */
+@media (min-width:920px) {
+  .play-layout { grid-template-columns:minmax(0,var(--adaptive-board,660px)) minmax(265px,420px); justify-content:start; }
+  .play-layout .play-sidebar { width:100%; }
+}
+.first-campaign { display:block; color:var(--red); background:transparent; border:0; font-size:.82rem; min-height:36px; padding:4px 3px; text-align:start; font-weight:650; }
+.first-campaign:hover { text-decoration:underline; text-underline-offset:3px; }
+.board-zoom { display:block; min-height:44px; margin:5px auto 0; color:var(--ink); border:1px solid var(--fine); border-radius:10px; }
+.field[data-board-enlarged] { display:block; max-width:100%; overflow:auto; overscroll-behavior-inline:contain; padding:5px; }
+.field[data-board-enlarged] > :is(.board,.graph,.backbeat,.pattern-rim,.placement,.cascade) { min-width:520px; max-width:none; }
+.keyboard-guide { margin:0; color:var(--fade); font-size:.75rem; line-height:1.45; overflow-wrap:anywhere; }
+.game-options .game-assist-option { border-radius:11px; background:var(--card); padding:10px; display:grid; gap:4px; }
+.game-assist-option p { font-size:.81rem; margin:0; color:var(--fade); line-height:1.4; }
+.game-options .random-band-options { display:grid; gap:5px; }
+.random-band-options button { display:flex; align-items:center; justify-content:space-between; min-height:44px; padding:0 12px; text-align:start; color:var(--ink); border:1px solid var(--fine); border-radius:9px; }
+.victory { width:100%; max-width:100%; padding:15px; }
+.victory-result { color:var(--fade); margin:0; font-size:.87rem; }
+.victory .share-victory { display:flex; align-items:center; justify-content:center; gap:8px; color:var(--ink); border:0; background:transparent; }
+.share-victory svg,.share-actions svg { width:18px; height:18px; flex:none; }
+.share-result-dialog { color:var(--ink); background:var(--paper); border:0; border-radius:17px; width:min(450px,calc(100vw - 28px)); max-height:calc(100dvh - 28px); padding:18px; overflow:auto; box-shadow:0 12px 36px #15141035; }
+.share-result-dialog::backdrop { background:#16151385; }
+.share-result-dialog > header { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.share-result-dialog h2 { margin:0; font-size:1.5rem; }
+.share-result-dialog h2:focus { outline:none; }
+.share-result-dialog header button { min-width:44px; min-height:44px; font-size:22px; }
+.share-result-dialog p { margin:6px 0 12px; color:var(--fade); font-size:.9rem; }
+.share-result-card { padding:17px; display:grid; gap:14px; border:1px solid var(--fine); border-radius:12px; background:var(--surface); }
+.share-brand { padding-block-end:10px; border-bottom:1px solid var(--fine); display:grid; gap:4px; }
+.share-brand > span[lang] { font-size:.78rem; color:var(--fade); }
+.share-game { display:flex; align-items:center; gap:12px; min-width:0; }
+.share-game > div { min-width:0; display:grid; gap:4px; }
+.share-game strong { font:700 1.35rem/1.2 var(--serif); overflow-wrap:anywhere; }
+.share-game div span,.share-result-card small { color:var(--fade); overflow-wrap:anywhere; font-size:.8rem; }
+.share-emblem { flex:0 0 54px; height:54px; display:grid; place-items:center; border-radius:11px; color:#fffdf6; background:#a52f1b; }
+.share-emblem[data-category=lines] { background:#346bac; }
+.share-emblem[data-category=patterns] { background:#ebbd43; color:#302408; }
+.share-emblem svg { width:34px; height:34px; }
+.share-mode { display:flex; align-items:center; gap:7px; font-size:.92rem; }
+.share-mode svg { flex:none; width:24px; height:24px; stroke:var(--red); fill:none; stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round; }
+.share-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.share-actions button { flex:1; display:flex; justify-content:center; align-items:center; gap:6px; min-height:44px; border:1px solid var(--fine); border-radius:10px; padding:6px; }
+.share-status { font-size:.8rem; color:var(--fade); }
+.share-fallback { width:100%; margin:8px 0; min-height:95px; border:1px solid var(--fine); color:var(--ink); background:var(--paper); font:inherit; }
