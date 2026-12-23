@@ -7,7 +7,7 @@ import {describeBoardHint} from './board-hint-copy.mjs';
 import { installation } from './install.mjs';
 import {
   games, gameFor, campaignKey, campaignRevision, readSave, recordCompletion, writeSave, getLevel, newSession,
-  undo, won, languages, difficulties,
+  undo, won, languages, difficulties, validSavedKey, mergeLatestPersonalBests,
 } from './session.mjs';
 import { renderBoard, renderHintPiece } from './boards.mjs';
 import { copy } from './strings.mjs';
@@ -15,6 +15,8 @@ import { playMove } from './assist.mjs';
 import { usesCellCycle } from './cell-cycles.mjs';
 import {playPolishCopy,firstCampaign,boardWidth,directKey,shareIcon,openShareResult} from './play-polish.mjs';
 import {attemptClock,timerText,resetAttempt} from './attempt-clock.mjs';
+import {recordTimedCompletion} from './personal-bests.mjs';
+import {personalBestNotice} from './personal-best-ui.mjs';
 import { assistCopy } from './assist-copy.mjs';
 import {technique,tutorialCopy} from './tutorial-copy.mjs';
 import {tutorials} from './tutorial-data.mjs';
@@ -65,15 +67,20 @@ const motion=hubMotion(root,()=>menu&&!dailyCalendar?.dialog.open&&!campaignDial
 let loadedKey, level, generation, rejectedCycle, victoryFrame, openPanel, restartDialog, catalogDate, dailyCalendar, campaignDialog;
 let zoomBoard=false;
 const clock=attemptClock();
-let clockKey=null;
-function startFresh(key){resetAttempt(save,key);clock.reset();clockKey=null;victoryFrame=null;}
+let clockKey=null,victoryRecord=null;
+function newAttempt(key){
+  // A identidade evita que outra aba grave o relógio sobre uma tentativa igual no tabuleiro.
+  return {...newSession(level),campaignRevision:campaignRevision(key),timedAttempt:save.timer,
+    attemptToken:Array.from(crypto.getRandomValues(new Uint32Array(2))).join('-')};
+}
+function startFresh(key){resetAttempt(save,key);clock.reset();clockKey=null;victoryFrame=null;victoryRecord=null;}
 function syncAttemptTimer(){const el=root.querySelector('[data-attempt-timer]');if(!el)return;el.textContent=timerText(clock.value());}
 function persistTimer(){
   if(!save.timer||!clockKey||!save.sessions[clockKey])return;
   const elapsed=clock.value(),session=save.sessions[clockKey];
   // Uma aba encerrada não pode sobrescrever créditos ou jogadas mais recentes de outra aba.
   const latest=readSave(storage),stored=latest.sessions[clockKey];
-  if(latest.timer&&latest.active===clockKey&&stored&&JSON.stringify(stored.board)===JSON.stringify(session.board)&&JSON.stringify(stored.undo)===JSON.stringify(session.undo)){
+  if(latest.timer&&latest.active===clockKey&&stored&&stored.attemptToken===session.attemptToken&&JSON.stringify(stored.board)===JSON.stringify(session.board)&&JSON.stringify(stored.undo)===JSON.stringify(session.undo)){
     stored.elapsedMs=elapsed;writeSave(storage,latest);
   }
   session.elapsedMs=elapsed;
@@ -96,7 +103,7 @@ function gameState() {
     }
     loadedKey = save.active;
   }
-  const session=save.sessions[loadedKey] ??= {...newSession(level),campaignRevision:campaignRevision(loadedKey)};
+  const session=save.sessions[loadedKey] ??= newAttempt(loadedKey);
   // Salvos antigos podem ter a paleta de Inflow em modo de ligação ou apagamento.
   if(id()==='06') session.tool='place';
   if(id()==='06'||usesCellCycle(id())) session.selected=null;
@@ -199,8 +206,8 @@ function askRestart() {
       clearPendingMove();
       openPanel=null;
       message=null;
-      save.sessions[key]={...newSession(level),campaignRevision:campaignRevision(key)};
-      clock.reset();clockKey=null;victoryFrame=null;
+      save.sessions[key]=newAttempt(key);
+      clock.reset();clockKey=null;victoryFrame=null;victoryRecord=null;
       render();
     }
     root.querySelector('[data-action="restart"]')?.focus({preventScroll:true});
@@ -404,7 +411,7 @@ function openCampaign(game,openerAction){
 const booklets=readBooklets(storage);
 let paperAddGame='25';
 let paperDialog;
-let progressTier='all';
+let progressTier='all',recordGame='all',recordMode='all',recordExpanded=false;
 function confirmDeleteBooklet(id){
   const book=booklets.books.find(entry=>entry.id===id);
   if(!book||paperDialog?.open)return;
@@ -482,13 +489,13 @@ function render() {
 
 
   if(menu){
-    victoryFrame=null;clock.pause();clockKey=null;
+    victoryFrame=null;victoryRecord=null;clock.pause();clockKey=null;
     liveStatus.textContent='';
     const stored=writeSave(storage,save);
     const date=new Date();
     catalogDate=hub==='menu'?dailyStamp(date):null;
     const view=hub==='settings'?settingsPage({t,options:languageOptions(save.lang),save,action})
-      :hub==='progress'?progressPage({t,action,games:progressOrder.map(gameFor),levelsFor:campaignLevels,completed:save.completed,tier:progressTier,date})
+      :hub==='progress'?progressPage({t,action,games:progressOrder.map(gameFor),levelsFor:campaignLevels,completed:save.completed,tier:progressTier,date,records:save.personalBests,recordGame,recordMode,recordExpanded,lang:save.lang,language})
       :hub==='paper'?paperPage({t,action,gameFor,levelsFor:campaignLevels,books:booklets.books,book:activeBook(booklets),addGame:paperAddGame,language:languages.indexOf(save.lang)})
       :gameMenu({groups,games,numbers,t,action,compact:save.compact,language,lang:save.lang,
         dailyStatus:id=>{const round=dailyPuzzle(date,id);return {...dailyStreak(save.completed,round),difficulty:round?.difficulty};},
@@ -499,6 +506,7 @@ function render() {
   }
   const s = gameState(), game = gameFor(id()), done = won(id(),level,s);
   if(clockKey!==save.active){clock.reset(s.elapsedMs??0);clockKey=save.active;}
+  if(!save.timer)s.timedAttempt=false;
   if(!save.timer||done||document.hidden)clock.pause();else clock.resume();
   if(save.timer)s.elapsedMs=clock.value();
   const [,value,seed] = save.active.split(':');
@@ -509,7 +517,15 @@ function render() {
   // Comemore a transição real, não uma recarga ou a leitura de uma fase já concluída.
   const celebrate=done&&victoryFrame?.key===save.active&&!victoryFrame.done;
   victoryFrame={key:save.active,done};
-  if(celebrate) recordCompletion(save,save.active,s.assistanceUsed===true);
+  if(celebrate){
+    recordCompletion(save,save.active,s.assistanceUsed===true);
+    mergeLatestPersonalBests(storage,save);
+    const result=recordTimedCompletion(save.personalBests,{key:save.active,ms:clock.value(),mode:s.assistanceUsed===true?'help':'solo',timed:save.timer&&s.timedAttempt===true&&!s.personalBestRecorded,level,revision:s.campaignRevision??campaignRevision(save.active)},validSavedKey);
+    // Desfazer após vencer e concluir de novo não equivale a uma nova tentativa.
+    s.personalBestRecorded=true;
+    save.personalBests=result.records;
+    victoryRecord=result.notice;
+  }
   else if(done&&!save.completed[save.active]) save.completed[save.active]=true;
   const stored=writeSave(storage,save);
   const randomForm = `<div id="random-setup" class="random" ${randomOpen?'':'hidden'}>${randomOpen?`<label for="difficulty">${t('difficulty')}</label><select id="difficulty">${difficulties.map(d=>`<option value="${d}" ${d===randomDifficulty?'selected':''}>${t(d)}</option>`).join('')}</select>${action('generate',t('generate'),{off:!!generation})}`:''}</div>`;
@@ -557,7 +573,8 @@ function render() {
     : detailText;
   const jumpToHint=!wideGame.matches&&guided?.cells?.length?action('peek-hint',t('hint-show-board'),{className:'hint-jump'}):'';
   const note = notice?`<aside class="notice${kind==='review'||guided?.wrong?' warning':''}"${guided?' data-active-hint':''}><b>${kind==='reasoning'?hintIcon:''}${t(kind)}</b>${hintMarkup}${jumpToHint}</aside>`:'';
-  const announcement=done?t('levelComplete'):notice?t(kind)+': '+detailText:'';
+  const recordNotice=personalBestNotice({notice:done?victoryRecord:null,game,t,lang:save.lang,language});
+  const announcement=done?t('levelComplete')+(recordNotice.announcement?' '+recordNotice.announcement:''):notice?t(kind)+': '+detailText:'';
   // Mantenha a região viva fora da área re-renderizada para que sua alteração seja anunciável.
   if(liveStatus.textContent!==announcement) liveStatus.textContent=announcement;
   const check=`<svg class="victory-mark" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
@@ -567,7 +584,7 @@ function render() {
   </svg>`;
   const completedMode=s.assistanceUsed===true?'share-help':save.completed[save.active]==='unassisted'?'share-solo':save.completed[save.active]==='assisted'?'share-help':'share-legacy';
   const victory=done?`<section class="victory ${celebrate?'victory-fresh':''}" aria-labelledby="victory-heading">
-    <h2 id="victory-heading">${check}${t('levelComplete')}</h2><p class="victory-result">${t(completedMode)}</p>
+    <h2 id="victory-heading">${check}${t('levelComplete')}</h2><p class="victory-result">${t(completedMode)}</p>${recordNotice.html}
     ${daily?action('menu',t('menu-catalog'),{className:'primary'}):random?action('again',t('randomAgain'),{className:'primary',off:!!generation}):
       `<nav class="phase-nav" aria-label="${t('campaign')}">${action('back-level','<span aria-hidden="true">←</span> '+t('previousLevel'),{off:campaignNeighbor(game.id,Number(value),-1)===undefined})}${action('advance',t('nextLevel')+' <span aria-hidden="true">→</span>',{off:campaignNeighbor(game.id,Number(value),1)===undefined,className:'primary'})}</nav>`}
     ${action('share-result',shareIcon+t('share-result'),{className:'share-victory',attrs:'aria-haspopup="dialog"'})}
@@ -598,7 +615,7 @@ root.addEventListener('click',event=>{
     revealHintMark(root,event.detail===0);
     return;
   }
-  if(menu&&hub==='settings'&&a==='backup-export'){downloadBackup(save,booklets);return;}
+  if(menu&&hub==='settings'&&a==='backup-export'){mergeLatestPersonalBests(storage,save);downloadBackup(save,booklets);return;}
   if(menu&&hub==='settings'&&a==='backup-import'){root.querySelector('#backup-file')?.click();return;}
   if(menu&&hub==='settings'&&a.startsWith('preference-theme-')){
     changeMenuPreference('theme',a.slice('preference-theme-'.length),`[data-action="${a}"]`);
@@ -844,11 +861,12 @@ async function importPlayerBackup(file){
   dialog.addEventListener('close',()=>{
     dialog.remove();
     if(dialog.returnValue!=='import')return;
-    const oldCompleted=save.completed,oldBooks={active:booklets.active,books:booklets.books};
+    mergeLatestPersonalBests(storage,save);
+    const oldCompleted=save.completed,oldRecords=save.personalBests,oldBooks={active:booklets.active,books:booklets.books};
     const merged=mergeBackup(save,booklets,backup);
-    save.completed=merged.completed;Object.assign(booklets,merged.booklets);
-    if(!writeSave(storage,save)||!writeBooklets(storage,booklets)){
-      save.completed=oldCompleted;Object.assign(booklets,oldBooks);
+    save.completed=merged.completed;save.personalBests=merged.personalBests;Object.assign(booklets,merged.booklets);
+    if(!writeBooklets(storage,booklets)||!writeSave(storage,save)){
+      save.completed=oldCompleted;save.personalBests=oldRecords;Object.assign(booklets,oldBooks);
       writeSave(storage,save);writeBooklets(storage,booklets);
       explain('settings-backup-save-error');return;
     }
@@ -856,7 +874,17 @@ async function importPlayerBackup(file){
   },{once:true});
   dialog.showModal();
 }
+root.addEventListener('toggle',e=>{
+  if(menu&&hub==='progress'&&e.target.id==='personal-best-details')recordExpanded=e.target.open;
+},true);
 root.addEventListener('change',e=>{
+  if(menu&&hub==='progress'&&['record-game','record-mode'].includes(e.target.id)){
+    const {id,value}=e.target;
+    recordExpanded=true;
+    if(id==='record-game'&&(value==='all'||gameFor(value)))recordGame=value;
+    else if(id==='record-mode'&&['all','solo','help'].includes(value))recordMode=value;
+    render();root.querySelector('#'+id)?.focus({preventScroll:true});return;
+  }
   if(menu&&hub==='progress'&&e.target.id==='progress-tier'){
     progressTier=e.target.value;render();root.querySelector('#progress-tier')?.focus({preventScroll:true});return;
   }

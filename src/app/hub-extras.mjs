@@ -1,3 +1,4 @@
+import {personalBestsSection} from './personal-best-ui.mjs';
 import {dailyProgress} from './settings-data.mjs';
 import {catalogIcon} from './catalog-icons.mjs';
 import {flame} from './daily-calendar.mjs';
@@ -69,7 +70,7 @@ const emblem=game=>`<span class="extra-emblem" data-category="${game.group}">${c
 const heading=(title,intro)=>`<h1 tabindex="-1">${title}</h1><p class="extra-intro">${intro}</p>`;
 const countLine=(t,counts)=>`<span>${counts.solo} ${t('progress-solo')}</span><span>${counts.help} ${t('progress-help')}</span>${counts.legacy?`<span>${counts.legacy} ${t('progress-legacy')}</span>`:''}`;
 
-export function progressPage({t,action,games,levelsFor,completed,tier,date=new Date()}){
+export function progressPage({t,action,games,levelsFor,completed,tier,date=new Date(),records,recordGame,recordMode,recordExpanded,lang='en',language=0}){
   const hasTiers=games.some(game=>levelsFor(game.id).some(entry=>entry.difficulty));
   const totals={solved:0,solo:0,help:0,legacy:0};
   const daily=dailyProgress(completed,games,date);
@@ -96,6 +97,7 @@ export function progressPage({t,action,games,levelsFor,completed,tier,date=new D
       ${[[totals.solved,'progress-total'],[totals.solo,'progress-solo'],[totals.help,'progress-help'],...(totals.legacy?[[totals.legacy,'progress-legacy']]:[])].map(([n,key])=>`<span><strong>${n}</strong><small>${t(key)}</small></span>`).join('')}
     </section>
     <h2>${t('progress-daily')}</h2><section class="progress-daily-summary">${fire}<strong>${best?.streak??0} ${t('progress-streak')}${best?.streak?' · '+best.game.title:''}</strong><span>${daily.today} / ${games.length} ${t('progress-today')}</span></section>
+    ${personalBestsSection({records,games,selection:recordGame,mode:recordMode,expanded:recordExpanded,t,lang,language})}
     <div class="progress-tools">${filter}${action('progress-reorder','<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5-5 5 5M5 12l5 5 5-5"/></svg>',{className:'progress-reorder-trigger',label:t('progress-reorder'),attrs:'aria-haspopup="dialog"'})}</div><div class="extra-progress-grid">${rows}</div></main>`;
 }
 

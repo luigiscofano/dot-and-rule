@@ -1,8 +1,7 @@
-import {renderBoard} from './boards.mjs';
-import {tutorialCases} from './tutorial-detail.mjs';
+import {ruleBoard,ruleExamples,ruleLabels} from './rule-examples.mjs';
 
 // As figuras usam um estado separado para nunca interferir na partida.
-export function openTutorial({id,title,level,frames,captions,content,t,opener}) {
+export function openTutorial({id,title,content,t,opener}) {
   const dialog=document.createElement('dialog');
   dialog.className='tutorial';
   dialog.setAttribute('aria-labelledby','tutorial-title');
@@ -15,25 +14,17 @@ export function openTutorial({id,title,level,frames,captions,content,t,opener}) 
   const example=section('tutorial-example',content.detail);
   const language=['Close','Fechar','Cerrar','Fermer'].indexOf(t('close'));
   const index=Math.max(0,language);
-  const cases=tutorialCases[id]?.[index];
-  const rules=cases?document.createElement('section'):null;
-  if(rules){
-    rules.className='tutorial-section tutorial-cases';
-    const h=document.createElement('h3');h.textContent=['Allowed and forbidden','Permitido e proibido','Permitido y prohibido','Permis et interdit'][index];
-    rules.append(h,paragraph(cases));
+  // Cada regra recebe sua própria comparação de tabuleiro e explicação.
+  // O contraste nunca exibe a resposta da fase em andamento.
+  for(const rule of ruleExamples(id)){
+    const item=document.createElement('article');item.className='tutorial-rule';
+    const explanation=paragraph(rule.copy[index]);explanation.className='tutorial-rule-caption';
+    const comparison=document.createElement('div');comparison.className='tutorial-comparison';
+    comparison.append(figure(rule,'good'),figure(rule,'bad'));
+    item.append(explanation,comparison);example.append(item);
   }
-  const firstMove=frames.findIndex(frame=>frame.focus.length);
-  // Os desenhos são quadros do exemplo didático, nunca da fase em jogo.
-  const comparison=document.createElement('div');
-  comparison.className='tutorial-comparison';
-  comparison.append(
-    figure(0,t('tutorial-before')),
-    figure(firstMove,t('tutorial-after')+' '+captions[firstMove]),
-  );
-  example.append(comparison,paragraph(content.strategy));
-  dialog.append(header,goal,actions);
-  if(rules)dialog.append(rules);
-  dialog.append(example);
+  example.append(paragraph(content.strategy));
+  dialog.append(header,goal,actions,example);
   document.body.append(dialog);
 
   function paragraph(text){
@@ -44,21 +35,17 @@ export function openTutorial({id,title,level,frames,captions,content,t,opener}) 
     const h=document.createElement('h3');h.textContent=t(key);
     region.append(h,paragraph(text));return region;
   }
-  function illustrate(target,frame){
-    const {session,focus,complete}=frame;
-    target.innerHTML=renderBoard(id,level,session,t,complete);
-    const effects=focus.map(cell=>target.querySelector(`[data-action="c${cell}"]`)).filter(Boolean);
-    for(const item of effects) item.setAttribute('data-tutorial-focus','');
-    return effects.map(item=>item.getAttribute('aria-label')).filter(Boolean);
-  }
-  function figure(i,label){
+  function figure(rule,kind){
     const container=document.createElement('figure');
+    container.className='rule-example-'+kind;
     const picture=document.createElement('div');
-    picture.className='field tutorial-picture';picture.inert=true;picture.setAttribute('aria-hidden','true');
-    const labels=illustrate(picture,frames[i]);
-    const caption=document.createElement('figcaption');caption.textContent=[label,...labels].join(' · ');
-    container.append(picture,caption);
-    return container;
+    picture.className='field tutorial-picture quick-illustration';picture.inert=true;picture.setAttribute('aria-hidden','true');
+    const valid=kind==='good', marks=valid?rule.focus:rule.badFocus;
+    picture.innerHTML=ruleBoard(id,rule.level,valid?rule.good:rule.bad,t,{focus:marks,kind,tracks:rule.tracks});
+    const caption=document.createElement('figcaption');
+    const symbol=document.createElement('span');symbol.className='rule-status';symbol.setAttribute('aria-hidden','true');symbol.textContent=valid?'✓':'×';
+    caption.append(symbol,document.createTextNode(' '+ruleLabels[valid?0:1][index]));
+    container.append(caption,picture);return container;
   }
   function makeButton(key,handler){
     const button=document.createElement('button'); button.type='button'; button.textContent=t(key);

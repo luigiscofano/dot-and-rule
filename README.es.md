@@ -1,6 +1,6 @@
 **[Jugar en el móvil](https://luigiscofano.github.io/dot-and-rule/)** · **[Jugar en el ordenador](https://luigiscofano.github.io/dot-and-rule/)**
 
-Al salir y volver a entrar en un nivel, la cuadrícula empieza de cero y se mantiene el progreso. El cronómetro opcional está en Ajustes, empieza desactivado, mide el tiempo activo y se detiene al ganar.
+Al salir y volver a entrar en un nivel, la cuadrícula empieza de cero y se mantiene el progreso. El cronómetro opcional está en Ajustes, empieza desactivado, mide el tiempo activo y se detiene al ganar. Con el cronómetro activado, cada victoria puede registrar un récord personal general, por juego, por dificultad y por juego/dificultad, distinguiendo partidas con y sin ayuda. En **Progreso → Récords personales**, filtra los mejores tiempos y consulta el origen de cada nivel. Las partidas sin cronómetro y las victorias antiguas sin tiempo medido no crean récords; las copias conservan los mejores tiempos.
 
 **Revistas preparadas:** cada juego activo tiene una edición con 40 niveles oficiales (10 fáciles, 10 medios, 10 difíciles y 10 muy difíciles), portada editorial y páginas numeradas. Selecciona 1, 2 o 4 juegos por hoja A4; las 40 soluciones compactas se presentan al final, cuatro por hoja. Para cuadrículas grandes, elige 1–2 juegos por hoja. Los cuadernos personalizados se conservan separados y permiten reordenar, añadir y retirar niveles.
 
@@ -17,6 +17,8 @@ Juega en el navegador sin iniciar sesión. En iPhone, abre Safari; para instalar
 
 En el ordenador, el tablero queda a la izquierda de Deshacer, Pista y Reglas rápidas ilustradas. En el móvil, estos controles y Cómo jugar quedan debajo del tablero. Abre el selector para cambiar de nivel y ⋯ para generar un nivel aleatorio, o cambiar el modo asistido. La flecha circular junto a Deshacer y Pista reinicia la partida actual.
 
+
+La guía ilustrada integra cada regla con una comparación de tableros correctos e incorrectos, casillas destacadas y un ejemplo resuelto en las reglas rápidas. Los ejemplos son independientes de la partida y los valida el motor.
 En Slantwise, Sight Line y Tandem, **Imprimir nivel** abre una hoja en blanco y negro con las pistas y la solución en otra página. Usa el diálogo de impresión del navegador para imprimir o guardar un PDF.
 
 [Cuaderno de papel experimental · 9 niveles imprimibles](docs/caderno-de-papel/README.md) (en portugués, aparte del catálogo principal).

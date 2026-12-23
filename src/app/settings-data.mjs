@@ -1,4 +1,5 @@
 import {validSavedKey} from './session.mjs';
+import {normalizePersonalBests,mergePersonalBests} from './personal-bests.mjs';
 import {dailyFromKey,dailyPuzzle,dailyStreak} from './daily-menu.mjs';
 import {readBooklets} from './paper-booklets.mjs';
 
@@ -15,10 +16,10 @@ export const preferenceCopy=(key,lang)=>({
   'settings-motion':['Reduce motion','Reduzir movimento','Reducir movimiento','Réduire les animations'],
   'settings-motion-help':['Also respects your device’s accessibility setting','Respeita também a acessibilidade do aparelho','Respeta también la accesibilidad del dispositivo','Respecte aussi les réglages de l’appareil'],
   'settings-data':['Data and progress','Dados e progresso','Datos y progreso','Données et progression'],
-  'settings-data-help':['Your completed puzzles and notebooks stay on this device. Save a backup to move them.','Suas conclusões e cadernos ficam neste aparelho. Crie uma cópia para transferi-los.','Tus conclusiones y cuadernos quedan en este dispositivo. Guarda una copia para transferirlos.','Vos grilles résolues et carnets restent sur cet appareil. Enregistrez une copie pour les transférer.'],
+  'settings-data-help':['Your completions, personal bests and notebooks stay on this device. Save a backup to move them.','Suas conclusões, recordes e cadernos ficam neste aparelho. Crie uma cópia para transferi-los.','Tus conclusiones, récords y cuadernos quedan en este dispositivo. Guarda una copia para transferirlos.','Vos grilles résolues, records et carnets restent sur cet appareil. Enregistrez une copie pour les transférer.'],
   'settings-export':['Export','Exportar','Exportar','Exporter'],
   'settings-import':['Import','Importar','Importar','Importer'],
-  'settings-backup-confirm':['Import saved completions and notebooks? Existing progress and notebooks will be preserved. In-progress drafts are not imported.','Importar conclusões e cadernos? O progresso e os cadernos atuais serão preservados. Rascunhos em andamento não são importados.','¿Importar conclusiones y cuadernos? Se conservarán los datos actuales. No se importan partidas en curso.','Importer les grilles résolues et carnets ? Les données actuelles seront préservées. Les parties en cours ne sont pas importées.'],
+  'settings-backup-confirm':['Import completions, personal bests and notebooks? Existing progress and notebooks will be preserved. In-progress drafts are not imported.','Importar conclusões, recordes e cadernos? O progresso e os cadernos atuais serão preservados. Rascunhos em andamento não são importados.','¿Importar conclusiones, récords y cuadernos? Se conservarán los datos actuales. No se importan partidas en curso.','Importer les grilles résolues, records et carnets ? Les données actuelles seront préservées. Les parties en cours ne sont pas importées.'],
   'settings-backup-ok':['Backup imported.','Cópia importada.','Copia importada.','Copie importée.'],
   'settings-backup-invalid':['Could not import this backup. No data was changed.','Não foi possível importar a cópia. Nenhum dado foi alterado.','No se pudo importar la copia. No se cambiaron los datos.','Impossible d’importer cette copie. Aucune donnée modifiée.'],
   'settings-backup-save-error':['Could not save the backup on this device.','Não foi possível salvar a cópia neste aparelho.','No se pudo guardar la copia en el dispositivo.','Impossible d’enregistrer la copie sur cet appareil.'],
@@ -48,6 +49,7 @@ const grade=mark=>mark==='unassisted'?3:mark==='assisted'?2:mark===true?1:0;
 export function backupData(save,booklets){
   return {format:'dot-and-rule-backup',version:1,
     completed:Object.fromEntries(Object.entries(save.completed).filter(([k,v])=>validKey(k)&&modes.has(v))),
+    personalBests:normalizePersonalBests(save.personalBests,validKey),
     booklets:JSON.parse(JSON.stringify(booklets))};
 }
 export function parseBackup(source){
@@ -68,7 +70,8 @@ export function parseBackup(source){
   const books=readBooklets({getItem:()=>JSON.stringify(backup.booklets)});
   if(books.books.length!==backup.booklets.books.length||
       books.books.some((book,i)=>book.keys.length!==backup.booklets.books[i].keys.length))throw Error('invalid notebook key');
-  return {...backup,booklets:books};
+  const personalBests=normalizePersonalBests(backup.personalBests,validKey,{strict:true});
+  return {...backup,personalBests,booklets:books};
 }
 export function mergeBackup(save,booklets,backup){
   const completed={...save.completed};
@@ -79,7 +82,8 @@ export function mergeBackup(save,booklets,backup){
     const equal=book=>book.name===incoming.name&&book.layout===incoming.layout&&book.filter===incoming.filter&&JSON.stringify(book.keys)===JSON.stringify(incoming.keys);
     if(!books.some(equal))books.push({...incoming,id:++id,keys:[...incoming.keys]});
   }
-  return {completed,booklets:{active:booklets.active??books[0]?.id??null,books}};
+  return {completed,personalBests:mergePersonalBests(save.personalBests,backup.personalBests,validKey),
+    booklets:{active:booklets.active??books[0]?.id??null,books}};
 }
 export function downloadBackup(save,books){
   const url=URL.createObjectURL(new Blob([JSON.stringify(backupData(save,books),null,2)],{type:'application/json'}));

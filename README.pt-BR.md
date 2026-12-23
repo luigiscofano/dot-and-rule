@@ -6,7 +6,7 @@
 
 Se ainda aparecer um menu antigo, [abra a edição atual](https://luigiscofano.github.io/dot-and-rule/jogar/) no mesmo navegador. Não apague os dados do site: é ali que o progresso fica salvo.
 
-O **Desafio do dia** oferece um tabuleiro distinto por jogo, todos os dias. Selecione um jogo no menu para abrir o desafio de hoje. Use o calendário ao lado do cartão para escolher outra data e o ícone de degraus para abrir **Fases**. As fases também podem ser escolhidas de dentro do jogo. O progresso diário é separado da campanha. Ao sair de uma fase e entrar novamente, o tabuleiro começa do zero e o crédito de conclusão permanece. O cronômetro opcional fica em Configurações, começa desligado, conta o tempo ativo sem impor limite e congela na vitória.
+O **Desafio do dia** oferece um tabuleiro distinto por jogo, todos os dias. Selecione um jogo no menu para abrir o desafio de hoje. Use o calendário ao lado do cartão para escolher outra data e o ícone de degraus para abrir **Fases**. As fases também podem ser escolhidas de dentro do jogo. O progresso diário é separado da campanha. Ao sair de uma fase e entrar novamente, o tabuleiro começa do zero e o crédito de conclusão permanece. O cronômetro opcional fica em Configurações, começa desligado, conta o tempo ativo sem impor limite e congela na vitória. O cronômetro permite registrar recordes pessoais nas vitórias: geral, por jogo, por dificuldade e por combinação de jogo e dificuldade, com e sem ajuda separadamente. Em **Progresso → Recordes pessoais**, filtre os tempos e veja a origem da fase. Partidas sem cronômetro e conclusões antigas sem medida de tempo não geram recordes; a cópia de segurança preserva os melhores tempos.
 
 Cada um dos 16 jogos ativos tem **100 fases de campanha**: Fácil (1–10), Médio (11–25), Difícil (26–50), Muito difícil (51–75) e Extremamente difícil (76–100). Os tabuleiros anteriores e o progresso mantêm seus IDs estáveis. Dos 800 tabuleiros anteriores, 795 permanecem intactos e cinco históricos de Inflow receberam correções para garantir solução única. As faixas foram reclassificadas; algumas posições de Inflow podem mudar sem alterar os identificadores salvos. A dificuldade segue medidas reproduzíveis próprias de cada jogo, sem pretender estimar universalmente o esforço humano. As tabelas de dez tabuleiros abaixo documentam a campanha original por ID estável, não pelas posições atuais. [Projeto e validação da campanha](docs/engenharia/campanha-50.md).
 
@@ -17,6 +17,8 @@ No computador, o tabuleiro fica à esquerda de Desfazer, Dica e Regras rápidas 
 
 Em Slantwise, Sight Line e Tandem, **Imprimir fase** abre uma folha em preto e branco com as pistas e a solução em outra página. Use a impressão do navegador para imprimir ou salvar em PDF.
 
+
+O guia ilustrado integra cada regra à comparação de tabuleiros corretos e incorretos, com casas destacadas e uma solução completa nas regras rápidas. Os exemplos são separados da fase em jogo e validados pelo motor.
 [Caderno de papel experimental · 9 fases para imprimir](docs/caderno-de-papel/README.md), à parte do catálogo principal.
 
 No celular, a dica entra em vista. Quando há uma posição marcada, **Ver no tabuleiro** leva até ela.

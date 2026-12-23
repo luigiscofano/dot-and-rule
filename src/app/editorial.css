@@ -328,3 +328,30 @@
 .attempt-timer { display:flex; align-items:center; justify-content:center; gap:7px; width:max-content; max-width:100%; margin:7px auto 0; padding:5px 10px; border-radius:8px; color:var(--fade); background:var(--card); font:600 13px/1.2 var(--mono); font-variant-numeric:tabular-nums; }
 .attempt-timer svg { width:19px; height:19px; flex:none; }
 @media(min-width:920px){.attempt-timer{margin-inline:0}}
+
+/* Exemplos de cada regra: sinal explícito e realce local, sem depender só da cor. */
+.rule-example-good { --rule-mark: #267779; }
+.rule-example-bad { --rule-mark: var(--red); }
+.rule-status { color:var(--rule-mark); font-weight:800; }
+.quick-rule-diagrams .quick-example { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; align-items:start; }
+.quick-rule-diagrams figure { margin:0; min-width:0; }
+.quick-example-caption { margin-top:5px!important; font-size:.92em; line-height:1.45; }
+.rule-plate { width:100%; min-width:0; display:grid; grid-template-columns:minmax(0,1fr); justify-items:center; gap:6px; }
+.rule-plate > :is(.board:not(.pattern-rim,.slant),.graph,.cascade,.backbeat,.print-comparison) { width:100%; }
+.rule-plate .rule-mark,.cascade .rule-mark { box-shadow:inset 0 0 0 2px var(--rule-mark); }
+.rule-example-bad .rule-mark { outline:1px dashed var(--rule-mark);outline-offset:-3px; }
+.rule-example-good .rule-mark { outline:1px solid var(--rule-mark);outline-offset:-3px; }
+.tutorial-rule { border-top:1px solid var(--fine); padding-block:12px 2px; margin-top:12px; }
+.tutorial-rule-caption { margin:0; font-weight:500; }
+.tutorial-rule .tutorial-comparison { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin:9px 0; }
+.tutorial-rule .tutorial-comparison > figure { min-width:0; margin:0; padding:8px; border-radius:10px; text-align:center; }
+.tutorial-rule .tutorial-comparison figcaption { margin:0 0 5px; }
+.tutorial-rule .tutorial-picture { overflow:visible; min-width:0; width:min(100%,215px); }
+.tutorial-rule .tutorial-picture :is(.tools,.slant-tip) { display:none; }
+@media(max-width:370px) {
+  .tutorial-rule .tutorial-comparison > figure { padding:5px; }
+  .tutorial-rule .tutorial-comparison { gap:6px; }
+}
+
+:root[data-theme=dark] .rule-example-good { --rule-mark:#83cecb; }
+@media(prefers-color-scheme:dark){ :root[data-theme=auto] .rule-example-good { --rule-mark:#83cecb; } }

@@ -1,6 +1,6 @@
 // Gerado por tools/build-offline.mjs.
 self.DOT_AND_RULE_ASSETS = {
-  "version": "43370609e0baf014",
+  "version": "be6b517cc255ebf4",
   "entries": [
     "./",
     "./assets/ampersand.svg",
@@ -48,6 +48,9 @@ self.DOT_AND_RULE_ASSETS = {
     "./src/app/opening-ink.mjs",
     "./src/app/paper-booklets.mjs",
     "./src/app/pattern-hint-copy.mjs",
+    "./src/app/personal-best-ui.mjs",
+    "./src/app/personal-bests.css",
+    "./src/app/personal-bests.mjs",
     "./src/app/play-polish.mjs",
     "./src/app/position-hint-copy.mjs",
     "./src/app/print-grids.mjs",
@@ -58,6 +61,7 @@ self.DOT_AND_RULE_ASSETS = {
     "./src/app/quick-rules.mjs",
     "./src/app/random-worker.mjs",
     "./src/app/ring-hint-copy.mjs",
+    "./src/app/rule-examples.mjs",
     "./src/app/session.mjs",
     "./src/app/settings-data.mjs",
     "./src/app/strings.mjs",

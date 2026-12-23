@@ -1,6 +1,6 @@
 **[Jouer sur mobile](https://luigiscofano.github.io/dot-and-rule/)** · **[Jouer sur ordinateur](https://luigiscofano.github.io/dot-and-rule/)**
 
-En quittant puis en rouvrant un niveau, la grille repart à zéro sans effacer sa réussite. Le chronomètre facultatif dans Réglages est désactivé par défaut, mesure le temps actif et s’arrête à la victoire.
+En quittant puis en rouvrant un niveau, la grille repart à zéro sans effacer sa réussite. Le chronomètre facultatif dans Réglages est désactivé par défaut, mesure le temps actif et s’arrête à la victoire. Quand le chronomètre est activé, une victoire peut établir un record personnel général, par jeu, par difficulté ou par jeu et difficulté, avec ou sans aide séparément. Dans **Progression → Records personnels**, filtrez les meilleurs temps et retrouvez la provenance des grilles. Les parties sans chronomètre et anciennes réussites sans mesure ne produisent aucun record ; les sauvegardes conservent les meilleurs temps.
 
 **Revues prêtes:** chaque jeu actif propose 40 niveaux officiels (10 faciles, 10 moyens, 10 difficiles et 10 très difficiles), une couverture éditoriale et des pages numérotées. Choisissez 1, 2 ou 4 grilles par feuille A4 ; les 40 solutions compactes se trouvent à la fin, quatre par feuille. Pour les grandes grilles, préférez 1–2 jeux par feuille. Les carnets personnalisés restent séparés et permettent de réorganiser, ajouter et retirer les niveaux.
 
@@ -17,6 +17,8 @@ Jouez dans le navigateur, sans compte. Sur iPhone, ouvrez Safari ; pour installe
 
 Sur ordinateur, le plateau est à gauche d’Annuler, d’Indice et des Règles rapides illustrées. Sur mobile, ces commandes et Comment jouer se trouvent sous le plateau. Ouvrez le sélecteur pour changer de niveau et ⋯ pour générer une grille, ou changer le mode assisté. La flèche circulaire à côté d’Annuler et d’Indice recommence la partie en cours.
 
+
+Le guide illustré intègre chaque règle à une comparaison de plateaux corrects et incorrects, avec les cases mises en évidence et un exemple résolu dans les règles rapides. Ces exemples sont indépendants de la partie et vérifiés par le moteur.
 Dans Slantwise, Sight Line et Tandem, **Imprimer le niveau** ouvre une fiche en noir et blanc avec les indices et la solution sur une page séparée. Utilisez la boîte de dialogue d’impression du navigateur pour imprimer ou enregistrer un PDF.
 
 [Carnet papier expérimental · 9 niveaux à imprimer](docs/caderno-de-papel/README.md) (en portugais, hors du catalogue principal).
