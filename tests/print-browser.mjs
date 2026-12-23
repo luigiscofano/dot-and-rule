@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH});
 const origin=process.env.APP_URL??'http://127.0.0.1:8765';
 try{
   for(const width of [390,1440]){
@@ -39,6 +39,17 @@ try{
     assert.equal(await page.locator('.paper-mixed-grid .paper-magazine-card').count(),3);
     await page.locator('[data-action="paper-magazine-28"]').click();
     const magazine=page.locator('.paper-preview-dialog');
+    const verifyEdition=async dialog=>{
+      assert.equal(await dialog.locator('.magazine-cover').count(),1);
+      assert.deepEqual(await dialog.locator('.magazine-rules').evaluateAll(sheets=>sheets.map(sheet=>sheet.querySelectorAll('[data-print-rule]').length)),[8,8]);
+      const ids=await dialog.locator('[data-print-rule]').evaluateAll(items=>items.map(el=>el.dataset.printRule));
+      assert.equal(new Set(ids).size,16);
+      assert.ok(await dialog.locator('.paper-print-page, .paper-print-sheet, .paper-print-sheet svg').evaluateAll(items=>items.every(el=>getComputedStyle(el).backgroundColor==='rgb(255, 255, 255)')));
+      assert.equal(await dialog.locator('article .paper-print-rules').count(),0);
+      assert.equal(await dialog.locator('.edition-rule-diagrams svg').count(),32);
+      assert.ok(await dialog.locator('.edition-rule-diagrams svg').evaluateAll(items=>items.every(el=>{const b=el.getBoundingClientRect(),p=el.closest('figure').getBoundingClientRect();return b.width>0&&b.height>0&&b.left>=p.left-1&&b.right<=p.right+1;})));
+    };
+    await verifyEdition(magazine);
     assert.equal(await magazine.locator('article').count(),40);
     assert.equal(await magazine.locator('.magazine-cover').count(),1);
     await magazine.locator('[data-magazine-layout]').selectOption('2');
@@ -47,7 +58,7 @@ try{
       await magazine.locator('[data-print-booklet]').click();
       assert.equal(await page.locator('body > .paper-print .magazine-answers').count(),10);
       const pdf=await page.pdf({format:'A4'});
-      assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)??[]).length,31);
+      assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)??[]).length,33);
       await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
     }
     await magazine.locator('form button').click();
@@ -75,12 +86,13 @@ try{
     assert.equal(await page.locator('.extra-paper-row').count(),3);
     const previewButton=page.locator('[data-action="preview-paper"]');
     const preview=page.locator('.paper-preview-dialog');
-    for(const [filter,layout,count,pages] of [['25','4',2,2],['','2',3,4],['','1',3,6]]){
+    for(const [filter,layout,count,pages] of [['25','4',2,5],['','2',3,6],['','1',3,7]]){
       await page.locator('#paper-filter').selectOption(filter);
       await page.locator('#paper-layout').selectOption(layout);
       await previewButton.click();
+      await verifyEdition(preview);
       assert.equal(await preview.locator('article').count(),count);
-      assert.match(await preview.locator('h2').textContent(),/Training <puzzles>/);
+      assert.match(await preview.locator('form h2').textContent(),/Training <puzzles>/);
       assert.doesNotMatch(await preview.textContent(),/One valid solution/);
       await preview.locator('[data-print-booklet]').click();
       if(width===1440){
@@ -101,14 +113,14 @@ try{
       await page.locator('#language').selectOption('fr');
       await page.locator('#paper-layout').selectOption('4');
       await previewButton.click();
-      assert.deepEqual(await preview.locator('.paper-print-page').evaluateAll(sheets=>sheets.map(sheet=>sheet.querySelectorAll('article').length)),[4,1]);
+      assert.deepEqual(await preview.locator('.magazine-puzzles').evaluateAll(sheets=>sheets.map(sheet=>sheet.querySelectorAll('article').length)),[4,1]);
       await preview.locator('[data-print-booklet]').click();
-      const printed=page.locator('body > .paper-print > .paper-print-page');
+      const printed=page.locator('body > .paper-print > .magazine-page');
       assert.deepEqual(await printed.evaluateAll(sheets=>sheets.map(sheet=>[...sheet.querySelectorAll('.paper-print-kicker')].map(label=>label.textContent.split(' / ')[1]))),[
         Array(4).fill('Grille de jeu'),['Grille de jeu'],Array(4).fill('Une solution valide'),['Une solution valide'],
       ]);
       const pdf=await page.pdf({format:'A4'});
-      assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)??[]).length,4);
+      assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)??[]).length,7);
       await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
       await preview.locator('form button').click();
       // Um caderno misto reúne a fase mais difícil de cada jogo em A4.
@@ -129,7 +141,7 @@ try{
       })));
       await preview.locator('[data-print-booklet]').click();
       const bookPdf=await page.pdf({format:'A4'});
-      assert.equal((bookPdf.toString('latin1').match(/\/Type\s*\/Page\b/g)??[]).length,8);
+      assert.equal((bookPdf.toString('latin1').match(/\/Type\s*\/Page\b/g)??[]).length,11);
       await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
       await preview.locator('form button').click();
     }

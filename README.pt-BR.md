@@ -43,6 +43,8 @@ A edição jogável está publicada no GitHub Pages.
 [Jogue localmente](#play) · [Coleção de jogos](#games) · [Livros](#books) · [Guias e verificação](#verification)
 
 <a id="play"></a>
+Cada revista pronta e caderno pessoal começa com capa editorial branca e duas folhas A4 de regras rápidas, oito jogos por folha (os 16 ativos). Exemplos monocromáticos corretos e incorretos acompanham as regras. Desafios mostram apenas título, fase, tabuleiro e pistas específicas, com fundo branco na prévia e no PDF. Gabaritos compactos ficam no final, quatro por folha.
+
 ## Jogue localmente
 
 Execute o comando abaixo a partir de um clone e abra o endereço local. No Windows, use `py` em vez de `python3`. Não é preciso criar conta, configurar ou fornecer dados pessoais.

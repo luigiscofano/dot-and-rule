@@ -45,6 +45,8 @@ The playable edition is published on GitHub Pages.
 [Play locally](#play) · [Game collection](#games) · [Books](#books) · [Guides and verification](#verification)
 
 <a id="play"></a>
+Every ready-made edition and personal booklet starts with a white editorial cover, then two A4 quick-reference pages with eight games each (all 16). Correct and incorrect monochrome examples accompany the concise rules. Puzzle pages contain boards, phase titles and puzzle-specific clues only, with a white background in preview and PDF; compact solutions follow four per sheet.
+
 ## Play locally
 
 Run the command below from a checkout and open the local address. On Windows, use `py` instead of `python3`. Start immediately; no account, setup or personal data is required.

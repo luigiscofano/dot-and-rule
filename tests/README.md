@@ -11,6 +11,8 @@ Use Node.js 22 or later. Run `node --test tests/logic.test.mjs` for the independ
 
 `entrance.test.mjs` cobre a rota inicial, a ordem editorial do catálogo, o catálogo completo sem faixa de filtros e o agrupamento por estilo, e os quatro idiomas. O roteiro de navegador confirma o catálogo antes do primeiro tabuleiro, mostra as três categorias e só então inicia uma partida; no Chromium também verifica a evolução dos dois traços, a pausa antes do ponto e a saída da abertura pelo teclado.
 
+`print-phase.test.mjs` e `print-browser.mjs` verificam a capa e as duas folhas de regras das revistas e cadernos, os 16 contrastes, o fundo branco, os desafios sem parágrafos repetidos, a paginação A4 real e a separação de quatro gabaritos por folha.
+
 O navegador verifica a confirmação de reinício no próprio jogo, com foco inicial na opção segura, cancelamento, Escape, confirmação e temas claro/escuro. O controle é exercitado nos 16 jogos.
 
 O navegador verifica o rodapé de autoria e a seção Sobre nos quatro idiomas, em celular e desktop, sem mostrar Sobre na área de jogo. No catálogo regular e no compacto, os créditos aparecem logo após o último jogo, sem ficar atrás da barra fixa do celular.

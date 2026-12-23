@@ -5,6 +5,7 @@ import { gameFor, games } from './session.mjs';
 import { printGrids } from './print-grids.mjs';
 import { printPatterns } from './print-patterns.mjs';
 import { printRoutes } from './print-routes.mjs';
+import {editionCover,editionRules,editionCopy} from './print-edition.mjs';
 
 const extraGames=Object.freeze({...printGrids,...printPatterns,...printRoutes});
 const originalIds=['25','28','27'];
@@ -120,7 +121,7 @@ function drawBoard(id,level,solution) {
     drawGame[id](level,solution)+'</svg>';
 }
 
-function printableSheets(key,level,language,onlyPuzzle=false) {
+function printableSheets(key,level,language,onlyPuzzle=false,withRules=true) {
   if(!canPrintPhase(key)) return null;
   const [id,number]=key.split(':');
   const phase=campaignPosition(id,Number(number));
@@ -130,11 +131,13 @@ function printableSheets(key,level,language,onlyPuzzle=false) {
   const game=extraGames[id];
   const lines=typeof game?.rules==='function'?game.rules(level):game?.rules;
   const rules=lines?(lines[language]??lines[0]):copyFor(language)[printRules[id]].replace('{count}',level.count);
+  // Ripple e Sight Line precisam do total da fase, mesmo sem o parágrafo de regras.
+  const total=!withRules&&['03','27'].includes(id)?'<p class="paper-puzzle-count">● × '+level.count+'</p>':'';
   return (onlyPuzzle?[[worksheet,null]]:[[worksheet,null],[answer,solution]]).map(([label,board])=>
     '<article class="paper-print-sheet"><p class="paper-print-kicker">Dot and Rule. / '+label+'</p>'+
     '<h1>'+gameFor(id).title+' · '+phaseLabel+' '+phase+'</h1>'+
-    '<p class="paper-print-rules">'+escapeText(rules)+'</p>'+drawBoard(id,level,board)+
-    '<p class="paper-print-credit">© Luigi Scofano de Araujo · luigiscofano.github.io/dot-and-rule/</p></article>'
+    (withRules?'<p class="paper-print-rules">'+escapeText(rules)+'</p>':total)+drawBoard(id,level,board)+
+    (withRules?'<p class="paper-print-credit">© Luigi Scofano de Araujo · luigiscofano.github.io/dot-and-rule/</p>':'')+'</article>'
   );
 }
 
@@ -142,21 +145,11 @@ export function printablePhase(key,level,language) {
   return printableSheets(key,level,language)?.join('')??null;
 }
 
-function groupSheets(sheets,layout){
-  return Array.from({length:Math.ceil(sheets.length/layout)},(_,index)=>
-    '<div class="paper-print-page" data-per-page="'+layout+'">'+
-    sheets.slice(index*layout,(index+1)*layout).join('')+'</div>').join('');
+export function printableBooklet(entries,language,onlyPuzzle=false,layout=1,title=''){
+  if(!entries.length)return null;
+  const [,subtitle]=editionCopy(language);
+  return renderEdition(entries,language,onlyPuzzle,layout,{title:title||subtitle,subtitle});
 }
-
-export function printableBooklet(entries,language,onlyPuzzle=false,layout=1){
-  const sheets=entries.map(({key,level})=>printableSheets(key,level,language,onlyPuzzle));
-  if(!sheets.length||sheets.some(sheet=>!sheet))return null;
-  // Cada seção começa em uma folha própria, mesmo se a última grade tiver espaço sobrando.
-  const perPage=[2,4].includes(layout)?layout:1;
-  return groupSheets(sheets.map(([puzzle])=>puzzle),perPage)+
-    (onlyPuzzle?'':groupSheets(sheets.map(([,answer])=>answer),perPage));
-}
-
 
 const magazineCopy=[
  ['Ready-made editions','Puzzle magazine','Contents','Solutions','10 easy · 10 medium · 10 hard · 10 very hard','40 puzzles with solutions at the end','For a clear print, select one or two puzzles per page for large grids.','Page'],
@@ -203,17 +196,20 @@ export function printableMagazine(entries,language,onlyPuzzle=false,layout=1,mix
   if(!mixedEdition&&!entries.every(e=>e.key.startsWith(id+':')))return null;
   const title=mixedEdition?.title??gameFor(id)?.title;
   if(!title)return null;
-  const [,magazine,contents,,distribution,summary]=magazineLabels(language);
-  const sheets=entries.map(({key,level})=>printableSheets(key,level,language,onlyPuzzle));
+  const [,magazine,,,distribution,summary]=magazineLabels(language);
+  return renderEdition(entries,language,onlyPuzzle,layout,{title,subtitle:magazine,
+    description:mixedEdition?.description??summary,distribution:mixedEdition?null:distribution});
+}
+
+function renderEdition(entries,language,onlyPuzzle,layout,cover){
+  const sheets=entries.map(({key,level})=>printableSheets(key,level,language,onlyPuzzle,false));
   if(sheets.some(sheet=>!sheet))return null;
   const perPage=[2,4].includes(layout)?layout:1;
-  const cover='<section class="paper-print-page magazine-cover"><p class="paper-print-kicker">DOT AND RULE. · PENCIL PUZZLES</p>'+
-    '<h1>'+escapeText(title)+'</h1><h2>'+magazine+'</h2><p>'+escapeText(mixedEdition?.description??summary)+'</p>'+
-    '<div class="magazine-cover-mark" aria-hidden="true">● ◇ ●</div>'+
-    '<hr><h2>'+contents+'</h2><p>'+escapeText(mixedEdition?.description??distribution)+'</p>'+
-    '<p class="magazine-cover-credit">© Luigi Scofano de Araujo · luigiscofano.github.io/dot-and-rule/</p></section>';
-  return cover+numberedPages(sheets.map(([puzzle])=>puzzle),perPage,'magazine-puzzles',2,language)+
-    (onlyPuzzle?'':numberedPages(sheets.map(([,answer])=>answer.replace(/<p class="paper-print-rules">[\s\S]*?<\/p>/,'').replace(/<p class="paper-print-credit">[\s\S]*?<\/p>/,'')),4,'magazine-answers',2+Math.ceil(entries.length/perPage),language));
+  // Capa e referência de 16 jogos ocupam exatamente três folhas; desafios
+  // e gabaritos começam separadamente, com quatro soluções por folha.
+  return editionCover({...cover,count:entries.length,language})+editionRules(language)+
+    numberedPages(sheets.map(([puzzle])=>puzzle),perPage,'magazine-puzzles',4,language)+
+    (onlyPuzzle?'':numberedPages(sheets.map(([,answer])=>answer),4,'magazine-answers',4+Math.ceil(entries.length/perPage),language));
 }
 
 const printCSS = [
@@ -223,34 +219,52 @@ const printCSS = [
   'html:has(body.paper-print-active), body.paper-print-active { background:#fff!important; color:#000!important; margin:0!important; color-scheme:light; display:block!important; height:auto!important; overflow:visible!important }',
   'body.paper-print-active > :not(.paper-print) { display:none!important }',
   'body.paper-print-active > .paper-print { display:block; color:#000; background:#fff; font:12pt/1.45 Arial,sans-serif }',
-  '.paper-print-sheet { break-inside:avoid }',
+  '.paper-print-sheet { break-inside:avoid; color:#000; background:#fff }',
   '.paper-print-sheet + .paper-print-sheet { break-before:page; page-break-before:always }',
   '.paper-print-sheet h1 { font:700 26pt Georgia,serif; margin:4mm 0; color:#000 }',
   '.paper-print-kicker { font:700 10pt Arial,sans-serif; letter-spacing:.06em; text-transform:uppercase }',
   '.paper-print-rules { max-width:160mm; margin:0 0 6mm }',
   '.paper-print-sheet svg { display:block; width:135mm; max-width:100%; max-height:175mm; margin:0 0 6mm }',
-  '.paper-print-page { break-inside:avoid }',
+  '.paper-print-page { break-inside:avoid; background:#fff; color:#000 }',
   '.paper-print-page + .paper-print-page { break-before:page }',
   '.paper-print-page[data-per-page="2"], .paper-print-page[data-per-page="4"] { display:grid; gap:5mm }',
   '.paper-print-page[data-per-page="4"] { grid-template-columns:repeat(2,minmax(0,1fr)) }',
-  '.paper-print-page:not([data-per-page="1"]) .paper-print-sheet { break-before:auto; page-break-before:auto; border:1px solid #999; padding:3mm }',
-  '.paper-print-page:not([data-per-page="1"]) h1 { font-size:15pt; margin:1mm 0 }',
-  '.paper-print-page:not([data-per-page="1"]) p { font-size:9pt; line-height:1.25; margin:0 0 2mm }',
-  '.paper-print-page:not([data-per-page="1"]) svg { width:min(78mm,100%); max-height:75mm; margin:0 auto 2mm }',
+  '.paper-print-page[data-per-page]:not([data-per-page="1"]) .paper-print-sheet { break-before:auto; page-break-before:auto; border:1px solid #999; padding:3mm }',
+  '.paper-print-page[data-per-page]:not([data-per-page="1"]) h1 { font-size:15pt; margin:1mm 0 }',
+  '.paper-print-page[data-per-page]:not([data-per-page="1"]) p { font-size:9pt; line-height:1.25; margin:0 0 2mm }',
+  '.paper-print-page[data-per-page]:not([data-per-page="1"]) svg { width:min(78mm,100%); max-height:75mm; margin:0 auto 2mm }',
   '.paper-print-credit { font-size:9pt }',
-  '.magazine-cover { min-height:230mm; padding:12mm 4mm; box-sizing:border-box }',
-  '.magazine-cover h1 { font:700 48pt Georgia,serif; margin:20mm 0 0 }',
-  '.magazine-cover h2 { font:700 18pt Georgia,serif }',
-  '.magazine-cover-mark { font:700 42pt Georgia,serif; margin:20mm 0; letter-spacing:8mm }',
-  '.magazine-cover-credit { font-size:9pt; margin-top:22mm }',
+  '.magazine-cover { height:245mm; padding:7mm 4mm 5mm; box-sizing:border-box; display:flex; flex-direction:column; justify-content:space-between; print-color-adjust:exact; --red:#a52f1b }',
+  '.edition-brand { display:grid; justify-items:center; color:#000; gap:2mm; border:0; padding:0 }',
+  '.edition-brand .brand { font-size:31pt; color:#000 }',
+  '.edition-brand > span:last-child { font:12pt Georgia,serif; letter-spacing:.1em }',
+  '.edition-cover-title { border-top:1px solid #b5b5b5; padding-top:12mm }',
+  '.edition-cover-title h1 { font:700 36pt/1.08 Georgia,serif; margin:3mm 0; overflow-wrap:anywhere }',
+  '.edition-kicker { font:700 10pt Arial,sans-serif; text-transform:uppercase; letter-spacing:.08em }',
+  '.edition-cover-title p { margin:2mm 0; font-size:11pt }',
+  '.edition-cover-art { display:block; width:100%; max-height:92mm; margin:0 auto }',
+  '.magazine-cover-credit { color:#000; font:9pt/1.5 Arial,sans-serif; border:0; display:block; padding:0 }',
+  '.magazine-rules { --ink:#000; --red:#111; --paper:#fff; --fine:#999; --wash:#eee; --structure:#888; --fade:#555; --rule-link:#000; --rule-positive:#000; --rule-good-wash:#fff; --rule-bad-wash:#fff; --rule-link-wash:#fff; box-sizing:border-box; height:256mm; display:flex; flex-direction:column; font:9pt/1.23 Arial,sans-serif; print-color-adjust:exact }',
+  '.magazine-rules > h2 { font:700 21pt Georgia,serif; margin:0 0 3mm; border-bottom:1px solid #999; padding-bottom:2mm }',
+  '.magazine-rules > h2 small { font:10pt Arial,sans-serif; float:right }',
+  '.edition-rule-grid { flex:1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(4,minmax(0,1fr)); column-gap:6mm; min-height:0 }',
+  '.edition-rule { min-width:0; min-height:0; display:flex; flex-direction:column; border-bottom:1px solid #ddd; padding:2mm 0 1.5mm; break-inside:avoid }',
+  '.edition-rule h3 { font:700 13pt Georgia,serif; margin:0 0 1mm }',
+  '.edition-rule p { font:8.5pt/1.24 Arial,sans-serif; margin:0 0 1mm }',
+  '.edition-rule-diagrams { flex:1; min-height:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2mm; align-items:center }',
+  '.edition-rule-diagrams figure { display:flex; flex-direction:column; align-items:center; margin:0; min-width:0; min-height:0; height:100% }',
+  '.edition-rule-diagrams figcaption { font:700 10pt/1 Arial,sans-serif; margin:0 }',
+  '.edition-rule-diagrams svg { display:block; width:100%; height:0; flex:1; max-height:38mm; background:#fff; overflow:visible }',
+  '.paper-puzzle-count { font:700 12pt/1.2 Arial,sans-serif; margin:1mm 0 2mm }',
   '.magazine-page { position:relative; padding-bottom:8mm; box-sizing:border-box }',
-  '.magazine-page-number { grid-column:1/-1; text-align:right; font-size:9pt; margin-top:3mm }',
+  '.magazine-page-number { grid-column:1/-1; display:block; color:#000; border:0; padding:0; text-align:right; font-size:9pt; margin-top:3mm }',
   '.magazine-answer-title { grid-column:1/-1; font:700 18pt Georgia,serif; margin:0 }',
-  '.magazine-answers .paper-print-sheet { padding:2mm; border:0; margin:0 }',
-  '.magazine-answers .paper-print-sheet svg { width:60mm; max-width:100%; max-height:60mm; margin:0 auto }',
-  '.magazine-answers .paper-print-sheet h1 { font-size:11pt; margin:1mm 0 }',
-  '.magazine-answers .paper-print-kicker { font-size:8pt }',
-  '.magazine-puzzles[data-per-page="4"] .paper-print-sheet svg { max-height:68mm }',
+  '.paper-print-page.magazine-answers[data-per-page] .paper-print-sheet { padding:2mm; border:0; margin:0 }',
+  '.paper-print-page.magazine-answers[data-per-page] .paper-print-sheet svg { width:60mm; max-width:100%; max-height:60mm; margin:0 auto }',
+  '.paper-print-page.magazine-answers[data-per-page] .paper-print-sheet h1 { font-size:11pt; margin:1mm 0 }',
+  '.paper-print-page.magazine-answers[data-per-page] .paper-print-kicker { font-size:8pt }',
+  '.paper-print-page.magazine-puzzles[data-per-page="4"] .paper-print-sheet svg { max-height:68mm }',
+  '.magazine-puzzles .paper-print-sheet svg,.magazine-answers .paper-print-sheet svg { background:#fff }',
   '}',
 ].join('\n');
 

@@ -45,6 +45,8 @@ Le dépôt n’est pas déployé publiquement.
 [Jouez en local](#play) · [Collection de jeux](#games) · [Livres](#books) · [Guides et vérification](#verification)
 
 <a id="play"></a>
+Chaque revue prête et carnet personnel commence par une couverture éditoriale blanche et deux feuilles A4 de règles rapides, huit jeux par feuille (les 16 actifs). Des exemples monochromes corrects et incorrects accompagnent les règles. Les grilles ne montrent que titre, niveau, plateau et indices spécifiques sur fond blanc dans l’aperçu et le PDF ; les solutions compactes suivent, quatre par feuille.
+
 ## Jouez en local
 
 Exécutez la commande depuis une copie du dépôt et ouvrez l’adresse locale. Sous Windows, utilisez `py` au lieu de `python3`. Jouez sans compte, configuration ni données personnelles.

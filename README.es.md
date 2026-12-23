@@ -45,6 +45,8 @@ El repositorio no está desplegado públicamente.
 [Juega en local](#play) · [Colección de juegos](#games) · [Libros](#books) · [Guías y verificación](#verification)
 
 <a id="play"></a>
+Cada revista preparada y cuaderno personal empieza con una portada editorial blanca y dos hojas A4 de reglas rápidas, ocho juegos por hoja (los 16 activos). Ejemplos monocromáticos correctos e incorrectos acompañan las reglas. Los desafíos solo muestran título, nivel, tablero y pistas específicas sobre fondo blanco en vista previa y PDF; las soluciones compactas van al final, cuatro por hoja.
+
 ## Juega en local
 
 Ejecuta el comando desde un clon y abre la dirección local. En Windows, usa `py` en lugar de `python3`. Puedes comenzar sin cuenta, configuración ni datos personales.

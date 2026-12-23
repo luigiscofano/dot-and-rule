@@ -132,7 +132,7 @@ A recalibração de Tandem em `campaign-tandem-calibration.mjs` segue a mesma re
 
 **Revistas prontas:** cada jogo ativo tem uma edição com 40 fases oficiais (10 fáceis, 10 médias, 10 difíceis e 10 muito difíceis), capa editorial e páginas numeradas. Selecione 1, 2 ou 4 jogos por folha A4; os 40 gabaritos compactos ficam separados no final, quatro por folha. Para grades grandes, prefira 1–2 jogos por folha. Cadernos personalizados continuam separados e permitem reorganizar, adicionar e excluir fases salvas.
 
-A função `magazineKeys` deriva as chaves oficiais de `campaignLevels` sem editar cadernos nem partidas; `printableMagazine` compõe uma capa, folhas numeradas e uma seção de gabaritos compactos. Os testes `print-phase.test.mjs` e `print-browser.mjs` cobrem o fluxo.
+A função `magazineKeys` deriva as chaves oficiais de `campaignLevels` sem editar cadernos nem partidas. `printableMagazine` e `printableBooklet` compartilham `print-edition.mjs`: capa branca com marca oficial, duas páginas A4 com oito regras e contrastes monocromáticos cada, desafios numerados sem parágrafos repetidos e gabaritos compactos (quatro por folha). Ripple e Sight Line mantêm o total de pontos como pista específica; a impressão individual conserva a sua explicação. Os testes `print-phase.test.mjs` e `print-browser.mjs` cobrem o fluxo.
 
 ### Legibilidade dos tabuleiros
 
