@@ -52,8 +52,28 @@ function impossibleStep(board,prove){
   return {status:'wrong',step:hi,move:{kind:'dots',cell:board.dots[hi-1]}};
 }
 
-function conflictHint(id,s,prove){
+function directConflict(id,l,board){
+  const all=[...new Set([...(Array.isArray(l.g)?l.g:[]),...board.dots])];
+  const adjacent=(a,b)=>Math.abs(Math.floor(a/l.w)-Math.floor(b/l.w))+Math.abs(a%l.w-b%l.w)===1;
+  if(id==='28'){
+    for(const a of all){const group=all.filter(b=>l.z[b]===l.z[a]);
+      if(group.length>2||group.length===2&&!adjacent(...group))return {key:'tandem-region',cells:group};
+      const b=all.find(b=>l.z[b]!==l.z[a]&&adjacent(a,b));if(b!==undefined)return {key:'tandem-border',cells:[a,b]};
+    }
+  }
+  if(id==='03')for(const [key,n] of Object.entries(l.c)){
+    const a=+key,b=board.dots.find(b=>Math.abs(Math.floor(a/l.w)-Math.floor(b/l.w))+Math.abs(a%l.w-b%l.w)<n);
+    if(b!==undefined)return {key:'ripple-close',cells:[a,b]};
+  }
+  if(id==='06')for(const start of board.links.keys()){
+    let i=start;const history=[];
+    while(i>=0&&i!==l.root&&board.links[i]>=0){if(history.includes(i))return{key:'inflow-cycle',cells:history.slice(history.indexOf(i))};history.push(i);i=board.links[i];}
+  }
+  return null;
+}
+function conflictHint(id,l,s,prove){
   const {board}=s;
+  const diagnosis=directConflict(id,l,board);
   if(orderedGame(id)&&board.dots.length) return impossibleStep(board,prove);
   const active=marks(board);
   const latest=s.undo?.at(-1);
@@ -65,7 +85,7 @@ function conflictHint(id,s,prove){
     const proof=prove(without(board,move));
     if(proof.status==='possible'){
       const replacement=proof.solution[move.kind]?.[move.cell];
-      return {status:'wrong',move,replacement:move.kind!=='dots'&&
+      return {status:'wrong',move,diagnosis,conflictMoves:[move],replacement:move.kind!=='dots'&&
         !pairGame(id)&&replacement!==undefined&&replacement!==move.value?replacement:undefined};
     }
   }
@@ -76,8 +96,10 @@ function conflictHint(id,s,prove){
     const smaller=without(subset,move);
     if(active.filter(m=>isOn(smaller,m)).length&&prove(smaller).status==='impossible') subset=smaller;
   }
-  const move=active.find(m=>isOn(subset,m));
-  return move?{status:'conflict',move}:{status:'unknown'};
+  const conflictMoves=active.filter(m=>isOn(subset,m));
+  const move=conflictMoves[0];
+  // Todas as marcas do subconjunto foram verificadas em conjunto pelo solucionador.
+  return move?{status:'conflict',move,conflictMoves,diagnosis}:{status:'unknown'};
 }
 
 export function boardHint(id,level,s){
@@ -85,7 +107,7 @@ export function boardHint(id,level,s){
   const prove=b=>completeBoard(id,level,b,{budget:60000});
   let proof=completeBoard(id,level,board,{budget:60000,compare:true});
   if(proof.status==='unknown') proof=completeBoard(id,level,board,{budget:240000});
-  if(proof.status==='impossible') return conflictHint(id,s,prove);
+  if(proof.status==='impossible') return conflictHint(id,level,s,prove);
   if(proof.status==='unknown'){
     const latest=s.undo?.at(-1);
     const move=latest?marks(board).find(m=>!isOn(latest,m)):null;

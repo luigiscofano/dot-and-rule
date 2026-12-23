@@ -893,3 +893,7 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
 .progress-order-dialog footer { justify-content:space-between; flex-wrap:wrap; }
 .progress-order-dialog footer button,.progress-order-dialog header button { min-height:44px; }
 .progress-order-status { min-height:1em; }
+
+/* Dica de erro comprovado: contorno forte e padrão diagonal sem cobrir a peça. */
+.field [data-board-hint=error] { outline:3px double var(--red); outline-offset:-3px; box-shadow:inset 0 0 0 1px var(--red); background-image:repeating-linear-gradient(135deg,transparent 0 8px,color-mix(in srgb,var(--red) 12%,transparent) 8px 10px); }
+.tutorial-cases {border-inline-start:3px solid var(--red);padding-inline-start:12px;overflow-wrap:anywhere;}

@@ -495,7 +495,7 @@ function render() {
     ? `${art.before}<span class="hint-piece" role="img" aria-label="${art.label}"><span aria-hidden="true">${renderHintPiece(art.name,game.id)}</span></span>${art.after}`
     : detailText;
   const jumpToHint=!wideGame.matches&&guided?.cells?.length?action('peek-hint',t('hint-show-board'),{className:'hint-jump'}):'';
-  const note = notice?`<aside class="notice${kind==='review'?' warning':''}"${guided?' data-active-hint':''}><b>${kind==='reasoning'?hintIcon:''}${t(kind)}</b>${hintMarkup}${jumpToHint}</aside>`:'';
+  const note = notice?`<aside class="notice${kind==='review'||guided?.wrong?' warning':''}"${guided?' data-active-hint':''}><b>${kind==='reasoning'?hintIcon:''}${t(kind)}</b>${hintMarkup}${jumpToHint}</aside>`:'';
   const announcement=notice?t(kind)+': '+detailText:'';
   // Mantenha a região viva fora da área re-renderizada para que sua alteração seja anunciável.
   if(liveStatus.textContent!==announcement) liveStatus.textContent=announcement;
@@ -516,7 +516,7 @@ function render() {
   root.insertAdjacentHTML('beforeend',options);
   if(openPanel==='options')showGameOptions();
   for(const cell of guided?.cells??[]) {
-    root.querySelector('.field [data-action="c'+cell+'"]')?.setAttribute('data-board-hint',detail.status==='next'?'next':'review');
+    root.querySelector('.field [data-action="c'+cell+'"]')?.setAttribute('data-board-hint',guided.wrong?'error':detail.status==='next'?'next':'review');
   }
   if(celebrate){
     const stamp=root.querySelector('.victory-fresh');

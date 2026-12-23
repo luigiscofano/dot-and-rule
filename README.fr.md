@@ -969,3 +969,8 @@ python3 tools/check-edition.py
 ```
 
 </details>
+
+
+### Règles complètes et indices d’erreur
+
+Comment jouer distingue les coups permis et interdits, dont les cas limites, dans les quatre langues. Les règles rapides incluent les totaux et contraintes essentiels. Les erreurs prouvées signalent les marques incompatibles et les régions ou extrémités concernées, expliquent la contradiction et comment réviser ; une position non vérifiée n’est pas déclarée fausse.

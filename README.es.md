@@ -969,3 +969,8 @@ python3 tools/check-edition.py
 ```
 
 </details>
+
+
+### Reglas completas y pistas de error
+
+Cómo jugar distingue jugadas permitidas y prohibidas, incluidos casos límite, en los cuatro idiomas. Las reglas rápidas incluyen totales y restricciones esenciales. Los errores demostrados señalan marcas incompatibles y regiones o extremos implicados, explicando la contradicción y cómo revisar; una posición no verificada no se considera errónea.

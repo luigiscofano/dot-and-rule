@@ -969,3 +969,8 @@ python3 tools/check-edition.py
 ```
 
 </details>
+
+
+### Complete rules and error hints
+
+How to play now distinguishes permitted and forbidden moves, including edge cases, in all four languages. Quick rules include essential totals and constraints. Proven mistakes highlight the conflicting marks and implicated regions or endpoints, explain the contradiction, and suggest how to revise; uncertain positions are never treated as incorrect.

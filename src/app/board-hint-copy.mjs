@@ -6,6 +6,12 @@ import {hintEvidenceCopy} from './hint-evidence-copy.mjs';
 // As instruções usam as mesmas coordenadas e nomes de peças do tabuleiro.
 export const boardHintCopy={
   ...Object.fromEntries(Object.entries(hintEvidenceCopy).map(([key,value])=>['bh-why-'+key,value])),
+  'bh-local-tandem-region':['This region must have exactly two side-adjacent dots.', 'Esta região precisa ter exatamente dois pontos vizinhos pelo lado.', 'Esta región debe tener exactamente dos puntos vecinos por un lado.', 'Cette région doit contenir exactement deux points voisins par un côté.'],
+  'bh-local-tandem-border':['These dots share a side across a region border, which is forbidden.', 'Estes pontos compartilham um lado através da fronteira de regiões, o que é proibido.', 'Estos puntos comparten un lado a través de una frontera de regiones, lo que está prohibido.', 'Ces points partagent un côté à travers une limite de régions, ce qui est interdit.'],
+  'bh-local-ripple-close':['The highlighted dot is closer to this clue than the distance it specifies.', 'O ponto destacado está mais perto desta pista do que a distância indicada.', 'El punto resaltado está más cerca de esta pista que la distancia indicada.', 'Le point signalé est plus proche de cet indice que la distance indiquée.'],
+  'bh-local-inflow-cycle':['The arrows in this loop return to a node already visited instead of reaching zero.', 'As setas deste ciclo voltam a um nó já visitado em vez de chegar ao zero.', 'Las flechas de este ciclo vuelven a un nodo visitado en vez de alcanzar cero.', 'Les flèches de cette boucle reviennent à un nœud déjà visité au lieu d’atteindre zéro.'],
+  'bh-proven-wrong':['Incorrect move: keeping this mark makes it impossible to satisfy all rules. Removing it restores a valid continuation.', 'Jogada errada: manter esta marca impede satisfazer todas as regras. Retirá-la restaura uma continuação válida.', 'Jugada incorrecta: conservar esta marca impide cumplir todas las reglas. Quitarla recupera una continuación válida.', 'Coup incorrect : garder cette marque empêche de respecter toutes les règles. La retirer rétablit une suite valable.'],
+  'bh-proven-conflict':['Conflict: the highlighted marks cannot all coexist in any solution. Review those marks together; this does not mean each one is wrong on its own.', 'Conflito: as marcações destacadas não podem coexistir em nenhuma solução. Revise-as em conjunto; isso não significa que cada uma esteja errada isoladamente.', 'Conflicto: las marcas resaltadas no pueden coexistir en ninguna solución. Revísalas juntas; no significa que cada una sea errónea por sí sola.', 'Conflit : les marques signalées ne peuvent coexister dans aucune solution. Examinez-les ensemble ; chacune n’est pas forcément fausse isolément.'],
   'bh-first':['First move:', 'Primeiro movimento:', 'Primer movimiento:', 'Premier coup :'],
   'bh-next':['Continue from here:', 'Continue daqui:', 'Continúa desde aquí:', 'Continuez ainsi :'],
   'bh-place':['Place this mark at {at}: {piece}.', 'Coloque esta marca em {at}: {piece}.', 'Pon esta marca en {at}: {piece}.', 'Placez cette marque en {at} : {piece}.'],
@@ -70,7 +76,17 @@ export function describeBoardHint(id,l,s,hint,t){
     id==='26'?trackLocation(l.g[cell],w,t):
     id==='08'?triangleLocation(cell,w,t):coord(a);
   const to=pair||kind==='links'?coord(b):'';
-  const cells=id==='10'?[cell*area+printIndex]:pair?[a,b]:[a];
+  const cells=id==='10'?[cell*area+printIndex]:pair?[a,b]:kind==='links'?[a,b]:[a];
+  const wrong=hint.status==='wrong'||hint.status==='conflict';
+  // O conjunto provado incompatível deve ficar inteiro em evidência, inclusive pontas e destinos.
+  if(wrong)for(const mark of hint.conflictMoves??[]){
+    if(id==='10') cells.push(mark.cell*area+rotate(mark.value,w,s.aligned?0:mark.cell));
+    else {cells.push(mark.cell);if(mark.kind==='links'||mark.kind==='shapes'&&pairGame(id))cells.push(mark.value);}
+  }
+  // Em Tandem, destaque também a região atingida, não somente uma única casa.
+  if(wrong&&hint.diagnosis)cells.push(...hint.diagnosis.cells);
+  if(wrong&&id==='28'&&l.z){const regions=new Set(cells.map(i=>l.z[i]));l.z.forEach((reg,i)=>{if(regions.has(reg))cells.push(i);});}
+  const marked=[...new Set(cells.filter(Number.isInteger))];
   const direction=kind==='links'?facing(a,b,w):'';
   const info={at,to,direction,n:hint.step,piece:piece(id,value)};
 
@@ -112,9 +128,13 @@ export function describeBoardHint(id,l,s,hint,t){
   }else if(hint.status==='conflict'){
     text=words(pair?'conflict-pair':'conflict',info);
   }else text=words('unverified');
-  if(!token) return {text,cells};
+  if(wrong&&!hint.step){
+    const reason=words(hint.status==='conflict'?'proven-conflict':'proven-wrong');
+    text=reason+' '+text+' '+(hint.diagnosis?words('local-'+hint.diagnosis.key):t('rule-'+id));
+  }
+  if(!token) return {text,cells:marked,wrong};
   const [before,after]=text.split('\uE000');
-  return {text:before+token.label+after,cells,illustration:{...token,before,after}};
+  return {text:before+token.label+after,cells:marked,wrong,illustration:{...token,before,after}};
 }
 
 function triangleLocation(i,w,t){

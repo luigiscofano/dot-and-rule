@@ -969,3 +969,8 @@ python3 tools/check-edition.py
 ```
 
 </details>
+
+
+### Regras completas e dicas de erro
+
+Como jogar distingue jogadas permitidas e proibidas, inclusive casos-limite, em quatro idiomas. Regras rápidas incluem totais e restrições essenciais. Erros comprovados destacam as marcas incompatíveis e as regiões ou pontas implicadas, explicando a contradição e como revisar; posições não verificadas não são tratadas como erradas.
