@@ -323,7 +323,7 @@
 :root[data-reduce-motion=true] .victory-fresh *,
 :root[data-reduce-motion=true] .play-layout [data-piece-arrive] { animation:none!important; }
 /* Relógio discreto, sem caixa: o tabuleiro conserva o protagonismo. */
-.attempt-timer { display:inline-flex; align-items:center; gap:5px; width:max-content; margin:8px 0 0; padding:0; color:var(--fade); font:500 13px/1.3 "Helvetica Neue",Arial,sans-serif; font-variant-numeric:tabular-nums; }
+.attempt-timer { display:inline-flex; align-items:center; gap:5px; width:max-content; margin:8px 0 0; padding:0; color:var(--fade); font:700 13px/1.3 "Helvetica Neue",Arial,sans-serif; font-variant-numeric:tabular-nums; }
 .attempt-timer svg { width:15px; height:15px; flex:none; }
 
 /* Exemplos de cada regra: sinal explícito e realce local, sem depender só da cor. */

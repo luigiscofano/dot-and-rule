@@ -21,7 +21,12 @@ const words={
   },
 };
 const word=(key,language)=>words[key][language];
-const clockIcon='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 5V2m-3 0h6m-3 7v4l4 1.8M18 5l1.4 1.5"/></svg>';
+// Mantém o desenho original do cronômetro e usa o mesmo acabamento da chama Brasa.
+let clockIconSequence=0;
+function clockIcon(){
+  const id='record-clock-brasa-'+(++clockIconSequence);
+  return `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="url(#${id})" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="4" y1="22" x2="20" y2="2"><stop stop-color="#9d281d"/><stop offset=".56" stop-color="#c44429"/><stop offset="1" stop-color="#e79547"/></linearGradient></defs><circle cx="12" cy="13" r="8"/><path d="M12 5V2m-3 0h6m-3 7v4l4 1.8M18 5l1.4 1.5"/></svg>`;
+}
 const scopeText=(scope,{game,record,t,language})=>{
   switch(scope){
     case 'overall':return words.scopes.overall[language];
@@ -41,7 +46,7 @@ export function personalBestNotice({notice,game,t,lang,language}){
   });
   return {
     announcement:[title,time,mode,...rows.map(row=>row.text)].join('. '),
-    html:`<div class="personal-best-notice" data-record-victory><div class="record-notice-heading">${clockIcon}<div><strong>${title}</strong><span>${mode}</span></div><b class="record-time">${time}</b></div><ul>${rows.map(row=>row.html).join('')}</ul></div>`,
+    html:`<div class="personal-best-notice" data-record-victory><div class="record-notice-heading">${clockIcon()}<div><strong>${title}</strong><span>${mode}</span></div><b class="record-time">${time}</b></div><ul>${rows.map(row=>row.html).join('')}</ul></div>`,
   };
 }
 export function personalBestsSection({records=[],games,selection='all',mode='all',expanded=false,t,lang='en',language=0}){
@@ -57,6 +62,6 @@ export function personalBestsSection({records=[],games,selection='all',mode='all
     return `<li class="record-row" data-record-band="${difficulty??'all'}"><span>${label}</span>${record?`<div><strong class="record-time">${recordTime(record.ms,lang)}</strong><small>${gamesById.get(record.key.split(':')[0]).title} · ${recordSource(record,t)}${priorEdition(record)?' · '+word('prior',language):''} · ${word(record.mode,language)}</small></div>`:`<span class="record-none" aria-label="${word('none',language)}">—</span>`}</li>`;
   }).join('');
   const best=personalBest(records);
-  return `<section class="personal-bests" aria-labelledby="personal-bests-title"><details id="personal-best-details"${expanded?' open':''}><summary><h2 id="personal-bests-title">${clockIcon}${word('title',language)}</h2>${best?`<small class="record-summary-time record-time">${recordTime(best.ms,lang)}</small>`:''}<svg class="record-toggle-arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m4 6 4 4 4-4"/></svg></summary><div class="record-details"><p>${word('intro',language)}</p>
+  return `<section class="personal-bests" aria-labelledby="personal-bests-title"><details id="personal-best-details"${expanded?' open':''}><summary><h2 id="personal-bests-title">${clockIcon()}${word('title',language)}</h2>${best?`<small class="record-summary-time record-time">${recordTime(best.ms,lang)}</small>`:''}<svg class="record-toggle-arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m4 6 4 4 4-4"/></svg></summary><div class="record-details"><p>${word('intro',language)}</p>
   ${records.length?`<div class="record-filters"><label for="record-game">${word('scope',language)}<select id="record-game"><option value="all">${word('allGames',language)}</option>${options}</select></label><label for="record-mode">${word('mode',language)}<select id="record-mode">${modeOptions}</select></label></div><ul class="record-list">${rows}</ul>`:`<p class="record-empty">${word('empty',language)}</p>`}</div></details></section>`;
 }
