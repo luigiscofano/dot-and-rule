@@ -38,11 +38,13 @@ try{
   await page.locator('[data-action="g28"]').tap();
   await (await revealPlayControl(page,'random')).tap();
   await page.locator('[data-action="generate"]').tap();
-  await page.getByText(/Semente/).waitFor();
-  let active=await page.locator('.eyebrow').textContent();
+  const activeKey=tab=>tab.evaluate(()=>JSON.parse(localStorage.getItem('dot-and-rule.save.v1')).active);
+  await page.locator('.phase-toggle .eyebrow').filter({hasText:/^Fácil$/}).waitFor();
+  let active=await activeKey(page);
+  assert.match(active,/^28:easy:[^:]+$/);
   await context.setOffline(true);
   await page.reload();
-  assert.equal(await page.locator('.eyebrow').textContent(),active);
+  assert.equal(await activeKey(page),active);
   await page.locator('[data-action="hint"]').tap();
   assert.match(await page.locator('.notice').textContent(),/Raciocínio/);
   // O trabalhador e seus módulos precisam estar no cache, não só o mapa anterior.
@@ -50,18 +52,19 @@ try{
   await page.locator('#difficulty').selectOption('hard');
   await page.locator('[data-action="generate"]').tap();
   await page.waitForFunction(previous=>{
-    const label=document.querySelector('.eyebrow')?.textContent;
-    return label!==previous&&label?.includes('Difícil')&&label.includes('Semente');
+    const label=document.querySelector('.phase-toggle .eyebrow')?.textContent;
+    const key=JSON.parse(localStorage.getItem('dot-and-rule.save.v1')).active;
+    return key!==previous&&key.startsWith('28:hard:')&&label==='Difícil';
   },active);
-  active=await page.locator('.eyebrow').textContent();
+  active=await activeKey(page);
   await context.setOffline(false);
   revision=2;
   await page.evaluate(async()=>{const sw=await navigator.serviceWorker.getRegistration();await sw.update();});
   const update=page.locator('[data-pwa="update"]');
   await update.waitFor();
-  assert.equal(await page.locator('.eyebrow').textContent(),active);
+  assert.equal(await activeKey(page),active);
   await Promise.all([page.waitForEvent('load'),update.tap()]);
-  assert.equal(await page.locator('.eyebrow').textContent(),active);
+  assert.equal(await activeKey(page),active);
   assert.equal(await page.locator('html').getAttribute('lang'),'pt-BR');
   // Uma aba com o cache anterior não impede a rota alternativa de abrir o pacote novo.
   revision=3;
@@ -71,7 +74,8 @@ try{
   await fresh.locator('.field').waitFor();
   assert.equal(await fresh.locator('body').getAttribute('data-release'),'3');
   assert.equal(await fresh.locator('html').getAttribute('lang'),'pt-BR');
-  assert.equal(await fresh.locator('.eyebrow').textContent(),active);
+  assert.equal(await activeKey(fresh),active);
+  assert.equal(await fresh.locator('.phase-toggle .eyebrow').textContent(),'Difícil');
   await fresh.close();
   assert.deepEqual(await page.evaluate(async()=>(await caches.keys()).filter(key=>!key.includes('/jogar/')).map(key=>key.slice(-2))),['-2']);
   await context.close();
