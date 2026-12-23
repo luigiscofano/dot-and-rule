@@ -14,7 +14,12 @@ const monthOf=stamp=>stamp.slice(0,7);
 const monthDate=month=>dateInUtc(month+'-01');
 const attributes=text=>String(text).replace(/[&"<>'\u0060]/g,char=>({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;',"'":'&#39;','`':'&#96;'}[char]));
 const check='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg>';
-export const flame='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3c1 4-2 5-2 8 2-1 3-2 3-4 4 4 6 8 3.5 11.8A6.8 6.8 0 0 1 5 15c0-2.2 1-4.2 3-6-.1 2 .6 3.3 1.8 4C8 8 12 7 13 3Z"/><path d="M12 15c-1.5 1.5-2 2.5-2 3.4a2 2 0 0 0 4 0c0-.9-.5-1.9-2-3.4Z"/></svg>';
+// IDs únicos mantêm o degradê correto quando há várias chamas no calendário.
+let flameSequence=0;
+export function flame(){
+  const id='brasa-gradient-'+(++flameSequence);
+  return `<svg viewBox="0 0 50 52" aria-hidden="true" focusable="false" class="streak-flame"><defs><linearGradient id="${id}" x1="0" y1="1" x2=".6" y2="0"><stop stop-color="#aa2c20"/><stop offset=".62" stop-color="#d34f2c"/><stop offset="1" stop-color="#ea9a48"/></linearGradient></defs><path d="M25 3C31 15 22 20 23 27C28 25 31 19 31 15C37 22 42 28 42 35C42 44 34 49 25 49C15 49 8 43 8 34C8 23 19 16 25 3Z" fill="url(#${id})"/><path d="M25 27C24 33 17 36 18 41C19 45 22 47 25 47C30 47 33 44 32 39C31 35 27 32 25 27Z" fill="#fff2d5"/></svg>`;
+}
 const calendar='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="14" height="12" rx="2"/><path d="M3 9h14M7 3v4m6-4v4m-5 5h4"/></svg>';
 
 export function shiftArchiveMonth(month,offset) {
@@ -66,7 +71,7 @@ export function calendarButton(action,lang,game,{solved=false,streak=0}={}) {
   const status=solved?' · '+strings(lang).done:'';
   const sequence=streak>1?' · '+strings(lang).streak.replace('{n}',streak):'';
   const marker=streak>1?'streak':'solved';
-  const badge=solved?`<span class="catalog-daily-mark" data-marker="${marker}" aria-hidden="true">${marker==='streak'?flame:check}</span>`:'';
+  const badge=solved?`<span class="catalog-daily-mark" data-marker="${marker}" aria-hidden="true">${marker==='streak'?flame():check}</span>`:'';
   return action('daily-calendar-'+game.id,calendar+badge,{className:'daily-calendar-trigger',
     label:attributes(title+' · '+game.title+status+sequence),attrs:`aria-haspopup="dialog" title="${attributes(title)}"`});
 }
@@ -88,7 +93,7 @@ function calendarContent({month,lang,game,earliest,today,completed}) {
     const state=cell.round?(cell.solved?t.done:t.pending):t.unavailable;
     const sequence=cell.marker==='streak'?' · '+t.streak.replace('{n}',String(cell.streak)):'';
     const label=fullDate.format(cell.date)+(cell.today?' · '+t.today:'')+' · '+state+sequence;
-    const symbol=cell.marker==='streak'?flame:cell.marker==='solved'?check:'';
+    const symbol=cell.marker==='streak'?flame():cell.marker==='solved'?check:'';
     const marker=`<span class="daily-day-marker" data-marker="${cell.marker}" aria-hidden="true">${symbol}</span>`;
     return `<td>${cell.round
       ? `<button type="button" class="daily-calendar-day" data-day="${cell.stamp}" aria-label="${attributes(label)}"${cell.today?' aria-current="date"':''}${cell.solved?' data-solved="true"':''}><span>${day}</span>${marker}</button>`
@@ -102,7 +107,7 @@ function calendarContent({month,lang,game,earliest,today,completed}) {
       <button type="button" data-month-step="1" aria-label="${t.next}"${model.next?'':' disabled'}>›</button>
     </div>
     <table aria-labelledby="daily-calendar-month"><thead><tr>${names}</tr></thead><tbody>${rows}</tbody></table>
-    ${currentStreak>1?`<div class="calendar-streak">${flame}<strong>${t.streak.replace('{n}',currentStreak)}</strong></div>`:''}`;
+    ${currentStreak>1?`<div class="calendar-streak">${flame()}<strong>${t.streak.replace('{n}',currentStreak)}</strong></div>`:''}`;
 }
 
 export function openDailyCalendar({game,lang,completed={},sessions={},now=()=>new Date(),opener,onChoose}) {

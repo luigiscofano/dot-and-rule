@@ -1,5 +1,6 @@
 import {personalBestsSection} from './personal-best-ui.mjs';
 import {dailyProgress} from './settings-data.mjs';
+import {appStreak} from './activity-streak.mjs';
 import {catalogIcon} from './catalog-icons.mjs';
 import {flame} from './daily-calendar.mjs';
 import {includedPhases,paperIds} from './paper-booklets.mjs';
@@ -8,7 +9,17 @@ import {magazineLabels,mixedMagazine,mixedMagazineIds} from './print-phase.mjs';
 const labels={
   'hub-progress':['Progress','Progresso','Progreso','Progression'],
   'hub-paper':['On Paper','No Papel','En papel','Sur papier'],
-  'progress-intro':['See how far you’ve come, game by game.','Veja onde você chegou, jogo por jogo.','Mira tu avance, juego por juego.','Suivez votre progression, jeu par jeu.'],
+  'progress-intro':['See how far you’ve come.','Veja onde você chegou.','Mira tu avance.','Suivez votre progression.'],
+  'app-streak':['Your streak','Sua sequência','Tu racha','Votre série'],
+  'app-day':['day','dia','día','jour'],
+  'app-days':['days','dias','días','jours'],
+  'single-streak':['day streak','dia de sequência','día de racha','jour de suite'],
+  'app-streak-explain':['Solve any puzzle each day to keep your streak.','Resolva qualquer puzzle a cada dia para manter a sequência.','Resuelve cualquier puzzle cada día para mantener tu racha.','Résolvez une grille chaque jour pour maintenir votre série.'],
+  'app-streak-done':['Today is complete','Hoje concluído','Hoy completado','Aujourd’hui terminé'],
+  'app-streak-pending':['Solve a puzzle today','Resolva um puzzle hoje','Resuelve un puzzle hoy','Résolvez une grille aujourd’hui'],
+  'progress-overall':['Overall progress','Progresso geral','Progreso general','Progression générale'],
+  'progress-individual':['Progress by game','Progresso por jogo','Progreso por juego','Progression par jeu'],
+  'progress-daily-summary':['Daily challenges completed today','Desafios diários concluídos hoje','Retos diarios completados hoy','Défis du jour résolus aujourd’hui'],
   'progress-solved':['Solved','Concluídas','Resueltos','Résolus'],
   'progress-solo':['Without help','Sem ajuda','Sin ayuda','Sans aide'],
   'progress-help':['With help','Com ajuda','Con ayuda','Avec aide'],
@@ -70,35 +81,49 @@ const emblem=game=>`<span class="extra-emblem" data-category="${game.group}">${c
 const heading=(title,intro)=>`<h1 tabindex="-1">${title}</h1><p class="extra-intro">${intro}</p>`;
 const countLine=(t,counts)=>`<span>${counts.solo} ${t('progress-solo')}</span><span>${counts.help} ${t('progress-help')}</span>${counts.legacy?`<span>${counts.legacy} ${t('progress-legacy')}</span>`:''}`;
 
-export function progressPage({t,action,games,levelsFor,completed,tier,date=new Date(),records,recordGame,recordMode,recordExpanded,lang='en',language=0}){
+function segments(t,counts){
+  const pct=n=>counts.total?100*n/counts.total+'%':'0%';
+  return `<span class="progress-segments" style="--solo:${pct(counts.solo)};--help:${pct(counts.help)};--legacy:${pct(counts.legacy)}"><progress max="${counts.total||1}" value="${counts.solved}" aria-label="${t('progress-solved')}"></progress></span>`;
+}
+export function progressPage({t,action,games,levelsFor,completed,activityDays,tier,date=new Date(),records,recordGame,recordMode,recordExpanded,progressExpanded=false,lang='en',language=0}){
   const hasTiers=games.some(game=>levelsFor(game.id).some(entry=>entry.difficulty));
-  const totals={solved:0,solo:0,help:0,legacy:0};
+  const totals={total:0,solved:0,solo:0,help:0,legacy:0};
   const daily=dailyProgress(completed,games,date);
-  const fire=flame;
+  const streak=appStreak(activityDays,date);
   const rows=games.map(game=>{
     const all=levelsFor(game.id),levels=all.filter(entry=>tier==='all'||entry.difficulty===tier);
-    const counts=progressCount(completed,game.id,levels);
+    const counts=progressCount(completed,game.id,levels),overall=progressCount(completed,game.id,all);
+    // O filtro de dificuldades só muda os cartões individuais, nunca o total geral.
+    for(const key of Object.keys(totals))totals[key]+=overall[key];
     if(!counts.total)return '';
-    for(const key of Object.keys(totals))totals[key]+=counts[key];
     const next=all.findIndex(entry=>!completed[game.id+':'+entry.number])+1;
     const day=daily.items.find(item=>item.game.id===game.id);
-    const pct=n=>100*n/counts.total+'%';
     return action('catalog-levels-'+game.id,`<span class="extra-row-head">${emblem(game)}<strong>${game.title}</strong><b>${counts.solved} / ${counts.total}</b></span>
-      <span class="progress-segments" style="--solo:${pct(counts.solo)};--help:${pct(counts.help)};--legacy:${pct(counts.legacy)}"><progress max="${counts.total}" value="${counts.solved}" aria-label="${t('progress-solved')}"></progress></span>
+      ${segments(t,counts)}
       <span class="extra-counts">${countLine(t,counts)}</span>
-      <span class="progress-card-detail"><span>${day.streak>0?fire:''}${day.streak} ${t('progress-streak')}${day.solved?' · ✓':''}</span><span>${next?t('progress-next')+' '+next+' →':t('progress-all-done')+' ✓'}</span></span>`,{
+      <span class="progress-card-detail"><span>${day.streak>0?flame():''}${day.streak} ${t(day.streak===1?'single-streak':'progress-streak')}${day.solved?' · ✓':''}</span><span>${next?t('progress-next')+' '+next+' →':t('progress-all-done')+' ✓'}</span></span>`,{
       className:'extra-progress-card',attrs:'aria-haspopup="dialog"',
     });
   }).join('');
   const filter=hasTiers?`<label class="extra-filter"><span>${t('difficulty')}</span><select id="progress-tier">${['all','easy','medium','hard','expert','extreme'].map(key=>`<option value="${key}" ${key===tier?'selected':''}>${t(key==='all'?'progress-all':key)}</option>`).join('')}</select></label>`:'';
-  const best=[...daily.items].sort((a,b)=>b.streak-a.streak)[0];
   return `<main class="hub-extra progress-editorial">${heading(t('hub-progress'),t('progress-intro'))}
-    <section class="extra-summary progress-totals" aria-label="${t('progress-total')}">
-      ${[[totals.solved,'progress-total'],[totals.solo,'progress-solo'],[totals.help,'progress-help'],...(totals.legacy?[[totals.legacy,'progress-legacy']]:[])].map(([n,key])=>`<span><strong>${n}</strong><small>${t(key)}</small></span>`).join('')}
+    <section class="progress-app-streak" aria-label="${t('app-streak')}">
+      ${flame()}<div><small>${t('app-streak')}</small><strong>${streak.streak} ${t(streak.streak===1?'app-day':'app-days')}</strong><p>${t('app-streak-explain')}</p></div>
+      <span class="app-streak-status" data-solved="${streak.todaySolved}">${streak.todaySolved?'✓ ':''}${t(streak.todaySolved?'app-streak-done':'app-streak-pending')}</span>
     </section>
-    <h2>${t('progress-daily')}</h2><section class="progress-daily-summary">${fire}<strong>${best?.streak??0} ${t('progress-streak')}${best?.streak?' · '+best.game.title:''}</strong><span>${daily.today} / ${games.length} ${t('progress-today')}</span></section>
+    <section class="extra-summary progress-overall" aria-label="${t('progress-overall')}">
+      <header><h2>${t('progress-overall')}</h2><strong>${totals.solved} / ${totals.total}</strong></header>
+      ${segments(t,totals)}
+      <span class="extra-counts">${countLine(t,totals)}</span>
+    </section>
+    <section class="progress-daily-summary"><strong>${t('progress-daily-summary')}</strong><span>${daily.today} / ${games.length}</span></section>
+    <details id="game-progress-details" class="game-progress-details" ${progressExpanded?'open':''}>
+      <summary><span>${t('progress-individual')}</span><small>${games.length}</small></summary>
+      <div class="progress-tools">${filter}${action('progress-reorder','<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5-5 5 5M5 12l5 5 5-5"/></svg>',{className:'progress-reorder-trigger',label:t('progress-reorder'),attrs:'aria-haspopup="dialog"'})}</div>
+      <div class="extra-progress-grid">${rows}</div>
+    </details>
     ${personalBestsSection({records,games,selection:recordGame,mode:recordMode,expanded:recordExpanded,t,lang,language})}
-    <div class="progress-tools">${filter}${action('progress-reorder','<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5-5 5 5M5 12l5 5 5-5"/></svg>',{className:'progress-reorder-trigger',label:t('progress-reorder'),attrs:'aria-haspopup="dialog"'})}</div><div class="extra-progress-grid">${rows}</div></main>`;
+    </main>`;
 }
 
 export function paperPage({t,action,gameFor,levelsFor,books,book,addGame,language=0}){

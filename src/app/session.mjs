@@ -1,4 +1,5 @@
 import {normalizePersonalBests,mergePersonalBests} from './personal-bests.mjs';
+import {normalizeActivityDays,mergeActivityDays} from './activity-streak.mjs';
 import {backbeatHint,backbeatWon,generateBackbeat} from '../logic/backbeat.mjs';
 import {extremeCalibration,extremeSeedPrefix} from '../logic/extreme-random.mjs';
 import {dailyFingerprint} from '../logic/level-fingerprint.mjs';
@@ -15,7 +16,7 @@ import {generateRotation, rotate, rotationIds, rotationWon, unionInk} from '../l
 import { campaign } from './campaign.mjs';
 import {campaignEntry,campaignLevels} from './campaign-order.mjs';
 import {migrateInflowDraft} from './campaign-inflow-repairs.mjs';
-import {archivedDailyLevel,dailyArchiveStart,dailyDifficulties,dailyFromKey,dailyV3Start,legacyDailyPuzzle} from './daily-menu.mjs';
+import {archivedDailyLevel,dailyArchiveStart,dailyDifficulties,dailyFromKey,dailyV3Start,legacyDailyPuzzle,dailyStamp} from './daily-menu.mjs';
 import { checkInflow, flowChannels } from '../logic/inflow.mjs';
 import { tandemDomains, tandemHint, tandemVictory } from '../logic/tandem.mjs';
 import { splitVoteHint, splitVoteVictory } from '../logic/split-vote.mjs';
@@ -101,7 +102,7 @@ export function campaignRevision(k) {
 const defaults = () => ({
   version: 1,
   lang: 'en', theme: 'auto', compact: false, assisted: false, sound: false, vibration: false, reduceMotion: false, timer: false, active: '28:1',
-  sessions: {}, completed: {}, personalBests: [], lastCampaign: Object.fromEntries(games.map(g=>[g.id,1])),
+  sessions: {}, completed: {}, personalBests: [], activityDays: [], lastCampaign: Object.fromEntries(games.map(g=>[g.id,1])),
   lastGroup: {position:'28',lines:'06',patterns:'29'},
 });
 export const validSavedKey = k => {
@@ -129,6 +130,7 @@ export function readSave(storage) {
     if (['light', 'dark', 'auto'].includes(raw.theme)) save.theme = raw.theme;
     const validKey=validSavedKey;
     save.personalBests=normalizePersonalBests(raw.personalBests,validKey);
+    save.activityDays=normalizeActivityDays(raw.activityDays);
     for (const [k, s] of Object.entries(raw.sessions ?? {})) {
       if (!validKey(k) || !s?.board || !Array.isArray(s.board.links) ||
           !Array.isArray(s.board.dots) || !Array.isArray(s.board.notes) ||
@@ -165,7 +167,9 @@ export function readSave(storage) {
     return save;
   } catch { return defaults(); }
 }
-export function recordCompletion(save, key, assistanceUsed) {
+export function recordCompletion(save, key, assistanceUsed, date=new Date()) {
+  // Uma fase repetida em outra data também representa um dia de jogo real.
+  save.activityDays=mergeActivityDays(save.activityDays,[dailyStamp(date)]);
   // Uma conclusão sem assistência não é rebaixada por uma nova tentativa assistida.
   if (save.completed[key] !== 'unassisted')
     save.completed[key] = assistanceUsed ? 'assisted' : 'unassisted';
@@ -177,7 +181,12 @@ export function mergeLatestPersonalBests(storage,save) {
   save.personalBests=mergePersonalBests(save.personalBests,other,validSavedKey);
 }
 export function writeSave(storage, save) {
-  try { mergeLatestPersonalBests(storage,save);storage.setItem(key, JSON.stringify(save)); return true; }
+  try {
+    mergeLatestPersonalBests(storage,save);
+    let other;try{other=JSON.parse(storage.getItem(key))?.activityDays;}catch{}
+    save.activityDays=mergeActivityDays(save.activityDays,other);
+    storage.setItem(key, JSON.stringify(save)); return true;
+  }
   catch { return false; }
 }
 

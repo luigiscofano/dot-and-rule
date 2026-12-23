@@ -421,7 +421,7 @@ function openCampaign(game,openerAction){
 const booklets=readBooklets(storage);
 let paperAddGame='25';
 let paperDialog;
-let progressTier='all',recordGame='all',recordMode='all',recordExpanded=false;
+let progressTier='all',recordGame='all',recordMode='all',recordExpanded=false,progressExpanded=false;
 function confirmDeleteBooklet(id){
   const book=booklets.books.find(entry=>entry.id===id);
   if(!book||paperDialog?.open)return;
@@ -501,9 +501,9 @@ function render() {
     liveStatus.textContent='';
     const stored=writeSave(storage,save);
     const date=new Date();
-    catalogDate=hub==='menu'?dailyStamp(date):null;
+    catalogDate=hub==='menu'||hub==='progress'?dailyStamp(date):null;
     const view=hub==='settings'?settingsPage({t,options:languageOptions(save.lang),save,action})
-      :hub==='progress'?progressPage({t,action,games:progressOrder.map(gameFor),levelsFor:campaignLevels,completed:save.completed,tier:progressTier,date,records:save.personalBests,recordGame,recordMode,recordExpanded,lang:save.lang,language})
+      :hub==='progress'?progressPage({t,action,games:progressOrder.map(gameFor),levelsFor:campaignLevels,completed:save.completed,activityDays:save.activityDays,tier:progressTier,date,progressExpanded,records:save.personalBests,recordGame,recordMode,recordExpanded,lang:save.lang,language})
       :hub==='paper'?paperPage({t,action,gameFor,levelsFor:campaignLevels,books:booklets.books,book:activeBook(booklets),addGame:paperAddGame,language:languages.indexOf(save.lang)})
       :gameMenu({groups,games,numbers,t,action,compact:save.compact,language,lang:save.lang,
         dailyStatus:id=>{const round=dailyPuzzle(date,id);return {...dailyStreak(save.completed,round),difficulty:round?.difficulty};},
@@ -635,7 +635,7 @@ root.addEventListener('click',event=>{
     progressOrderDialog=openProgressOrder({order:progressOrder,defaults:defaultProgressOrder,games,t,
       onSave:order=>{
         if(!writeProgressOrder(storage,order))return false;
-        progressOrder=order;render();return true;
+        progressOrder=order;progressExpanded=true;render();return true;
       },
       onClose:()=>{progressOrderDialog=null;root.querySelector('[data-action="progress-reorder"]')?.focus({preventScroll:true});}});
     return;
@@ -865,11 +865,11 @@ async function importPlayerBackup(file){
     dialog.remove();
     if(dialog.returnValue!=='import')return;
     mergeLatestPersonalBests(storage,save);
-    const oldCompleted=save.completed,oldRecords=save.personalBests,oldBooks={active:booklets.active,books:booklets.books};
+    const oldCompleted=save.completed,oldRecords=save.personalBests,oldDays=save.activityDays,oldBooks={active:booklets.active,books:booklets.books};
     const merged=mergeBackup(save,booklets,backup);
-    save.completed=merged.completed;save.personalBests=merged.personalBests;Object.assign(booklets,merged.booklets);
+    save.completed=merged.completed;save.personalBests=merged.personalBests;save.activityDays=merged.activityDays;Object.assign(booklets,merged.booklets);
     if(!writeBooklets(storage,booklets)||!writeSave(storage,save)){
-      save.completed=oldCompleted;save.personalBests=oldRecords;Object.assign(booklets,oldBooks);
+      save.completed=oldCompleted;save.personalBests=oldRecords;save.activityDays=oldDays;Object.assign(booklets,oldBooks);
       writeSave(storage,save);writeBooklets(storage,booklets);
       explain('settings-backup-save-error');return;
     }
@@ -879,6 +879,7 @@ async function importPlayerBackup(file){
 }
 root.addEventListener('toggle',e=>{
   if(menu&&hub==='progress'&&e.target.id==='personal-best-details')recordExpanded=e.target.open;
+  if(menu&&hub==='progress'&&e.target.id==='game-progress-details')progressExpanded=e.target.open;
 },true);
 root.addEventListener('change',e=>{
   if(menu&&hub==='progress'&&['record-game','record-mode'].includes(e.target.id)){
@@ -889,7 +890,7 @@ root.addEventListener('change',e=>{
     render();root.querySelector('#'+id)?.focus({preventScroll:true});return;
   }
   if(menu&&hub==='progress'&&e.target.id==='progress-tier'){
-    progressTier=e.target.value;render();root.querySelector('#progress-tier')?.focus({preventScroll:true});return;
+    progressTier=e.target.value;progressExpanded=true;render();root.querySelector('#progress-tier')?.focus({preventScroll:true});return;
   }
   if(menu&&hub==='paper'&&e.target.id.startsWith('paper-')){
     const {id,value}=e.target;
@@ -935,7 +936,7 @@ window.addEventListener('popstate',()=>{
 });
 function refreshDailyMenu(){
   if(dailyCalendar?.dialog.open){dailyCalendar.refresh();return;}
-  if(!menu||(hub==='menu'&&catalogDate!==dailyStamp())){
+  if(!menu||((hub==='menu'||hub==='progress')&&catalogDate!==dailyStamp())){
     const focused=document.activeElement?.dataset.action;
     render();
     if(focused)root.querySelector(`[data-action="${CSS.escape(focused)}"]`)?.focus({preventScroll:true});

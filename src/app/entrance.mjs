@@ -68,9 +68,20 @@ export function campaignSeal(counts) {
   if(counts.solo===counts.total) return 'solo';
   return counts.help>0?'help':'legacy';
 }
-const campaignStamp=`<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="2.4 2.6"/><path d="m7.5 12 3 3L17 8.5"/></svg>`;
-const campaignCrown=`<svg aria-hidden="true" focusable="false" viewBox="0 0 36 36" fill="none" stroke="#b78318" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24c-4-6 0-13 6-13 3 0 5 2 6 5 1-3 3-5 6-5 6 0 10 7 6 13M10 24c0-5 2-9 8-12 6 3 8 7 8 12M18 8v16"/><path d="M18 8c-4-1-4-5 0-2 4-3 4 1 0 2ZM6 24q12 2 24 0l-2 6q-10 2-20 0Z"/><g fill="#346bac" stroke="none"><circle cx="12" cy="28" r="1.3"/><path d="m18 25.6 2.5 2.5-2.5 2.5-2.5-2.5Z"/><circle cx="24" cy="28" r="1.3"/></g></svg>`;
-const sealMarkup=kind=>kind?`<span class="campaign-badge campaign-badge--${kind}" aria-hidden="true">${kind==='solo'?campaignCrown:campaignStamp}</span>`:'';
+// Cada selo tem seus próprios IDs: vários jogos podem estar concluídos, sem
+// reutilizar um degradê cujo SVG tenha sido removido em outra renderização.
+let badgeSequence=0;
+function campaignStamp(){
+  const id='campaign-check-'+(++badgeSequence);
+  return `<svg aria-hidden="true" focusable="false" viewBox="0 0 48 48"><defs><linearGradient id="${id}" x1="0" y1="1" x2=".7" y2="0"><stop stop-color="#28568b"/><stop offset=".7" stop-color="#437fb7"/><stop offset="1" stop-color="#76a9d0"/></linearGradient></defs><circle cx="24" cy="24" r="19" fill="url(#${id})"/><circle cx="24" cy="24" r="15.7" fill="none" stroke="#fff8e9" stroke-width="1.25" opacity=".68"/><path d="m15 24 6 6 12-13" stroke="#fffaee" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`;
+}
+function campaignCrown(){
+  const gold='campaign-crown-gold-'+(++badgeSequence),blue='campaign-crown-blue-'+badgeSequence;
+  // Preserva a geometria da coroa imperial original; só os traços e pedras
+  // recebem acabamento dourado/azul. O interior continua sem preenchimento.
+  return `<svg aria-hidden="true" focusable="false" viewBox="0 0 36 36" fill="none" stroke="url(#${gold})" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="${gold}" gradientUnits="userSpaceOnUse" x1="7" y1="30" x2="28" y2="6"><stop stop-color="#93671b"/><stop offset=".56" stop-color="#b78318"/><stop offset="1" stop-color="#d9a944"/></linearGradient><linearGradient id="${blue}" gradientUnits="userSpaceOnUse" x1="12" y1="31" x2="24" y2="25"><stop stop-color="#28568b"/><stop offset=".7" stop-color="#437fb7"/><stop offset="1" stop-color="#76a9d0"/></linearGradient></defs><path d="M6 24c-4-6 0-13 6-13 3 0 5 2 6 5 1-3 3-5 6-5 6 0 10 7 6 13M10 24c0-5 2-9 8-12 6 3 8 7 8 12M18 8v16"/><path d="M18 8c-4-1-4-5 0-2 4-3 4 1 0 2ZM6 24q12 2 24 0l-2 6q-10 2-20 0Z"/><g fill="url(#${blue})" stroke="none"><circle cx="12" cy="28" r="1.3"/><path d="m18 25.6 2.5 2.5-2.5 2.5-2.5-2.5Z"/><circle cx="24" cy="28" r="1.3"/></g></svg>`;
+}
+const sealMarkup=kind=>kind?`<span class="campaign-badge campaign-badge--${kind}" aria-hidden="true">${kind==='solo'?campaignCrown():campaignStamp()}</span>`:'';
 
 export function gameMenu({groups, games, numbers, t, action, completed, limit=()=>10, campaignProgress=()=>null, dailyStatus=()=>({}), lang, compact=false, language=0}) {
   const sections=groups.map(group=>{

@@ -47,6 +47,7 @@ jobs:
           node tests/accessibility-browser.mjs
           node tests/attempt-browser.mjs
           node tests/personal-bests-browser.mjs
+          node tests/app-streak-browser.mjs
           node tests/compact-hints-browser.mjs
           node tests/hint-recovery-browser.mjs
   cross-browser:
