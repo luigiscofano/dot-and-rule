@@ -121,3 +121,7 @@ Em Seams, Dial, Perforate e Halfway, tocar novamente na primeira ponta cancela a
 A recalibração de Halfway está em `campaign-halfway-calibration.mjs`: conserva chaves e os dez níveis introdutórios, reduz a carga dos demais e usa revisão de tabuleiro para descartar rascunhos incompatíveis sem apagar créditos de conclusão. O acervo original e o diário histórico não são reescritos.
 
 A recalibração de Tandem em `campaign-tandem-calibration.mjs` segue a mesma revisão de campanha; as dez primeiras fases não mudam, as 90 seguintes ficam mais complexas e o mapa extremo usa 16 × 16 casas.
+
+### Legibilidade dos tabuleiros
+
+Os símbolos e as pistas das grades se adaptam ao tamanho da casa, mantendo a área de interação original. Em Inflow, a seta usa somente o espaço livre entre os nós; duas setas em sentidos opostos ficam lado a lado. Sight Line destaca somente o raio geométrico da pista em foco, sem descobrir a solução; Odd Tracks destaca o trajeto público do interruptor em foco. Em Tandem, o contorno distingue pontos ainda sem par, e a marcação lateral de Backbeat realça linhas completas. As alterações são de apresentação, não de regras.

@@ -185,6 +185,8 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 <details>
 <summary>06 · Inflow</summary>
 
+Arrowheads remain clear of the numbered nodes even on dense boards; opposing arrows are drawn in separate lanes in free play.
+
 **Lines. Follow distances on a directed graph**
 
 **Rules and goal:** Direct every node to zero along the channels. A numbered node must be exactly that many edges from zero.

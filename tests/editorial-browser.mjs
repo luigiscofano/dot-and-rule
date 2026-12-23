@@ -49,6 +49,23 @@ for(const touch of [false,true]){
  }
 }
 console.log('Pop de cartões: mouse, toque, cores e movimento reduzido OK');
+
+// Verifica a geometria real na tela, incluindo a ponta da seta, sem confiar na ordem de desenho.
+async function assertInflowArrows(p){
+ const nodes=p.locator('.field .graph .node:not(:disabled)');
+ await nodes.first().click();
+ const arrows=p.locator('.field .graph .arrow');
+ assert.ok(await arrows.count()>0,'Inflow: a primeira seta aparece ao clicar');
+ assert.ok(await arrows.evaluateAll(paths=>paths.every(path=>{
+  const graph=path.closest('.graph'),nodes=graph.querySelectorAll('.node');
+  const a=nodes[Number(path.dataset.arrowFrom)].getBoundingClientRect();
+  const b=nodes[Number(path.dataset.arrowTo)].getBoundingClientRect();
+  const matrix=path.getScreenCTM(), length=path.getTotalLength();
+  return Array.from({length:25},(_,i)=>path.getPointAtLength(length*i/24).matrixTransform(matrix))
+    .every(point=>[a,b].every(rect=>Math.hypot(point.x-rect.x-rect.width/2,point.y-rect.y-rect.height/2)>=Math.min(rect.width,rect.height)/2-.5));
+ })),'Inflow: nenhuma parte da seta deve ficar atrás dos nós');
+}
+
 for(const width of [320,390,844,1440]){
  const touch=width<500;
  const p=await b.newPage({viewport:{width,height:844},hasTouch:touch,isMobile:touch,reducedMotion:'reduce',serviceWorkers:'block'});
@@ -77,6 +94,7 @@ for(const width of [320,390,844,1440]){
      assert.equal(await p.locator('.play-heading h1').textContent(),g.title);
      assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width,g.title+' '+width+' '+theme);
      assert.ok(await p.locator('.field').isVisible(),g.title);
+     if(g.id==='06') await assertInflowArrows(p);
      await p.locator('.play-menu').click();
      if(theme==='light'&&[320,1440].includes(width)){
        // Os tabuleiros maiores e as pistas mais escassas também precisam caber na tela.
@@ -88,6 +106,7 @@ for(const width of [320,390,844,1440]){
        assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width,g.title+' / fase 100 / '+width);
        const field=await p.locator('.field').boundingBox();
        assert.ok(field&&field.width>0&&field.x>=0&&field.x+field.width<=width,g.title+' / área da fase 100');
+       if(g.id==='06') await assertInflowArrows(p);
        if(g.id==='20'){
          assert.ok(await p.locator('.field .ring-peg').evaluateAll(pegs=>pegs.every((peg,i)=>{
            const a=peg.getBoundingClientRect(),r=a.width/2;
