@@ -12,6 +12,7 @@ const words={
   solo:['Without help','Sem ajuda','Sin ayuda','Sans aide'],
   help:['With help','Com ajuda','Con ayuda','Avec aide'],
   overall:['Overall','Geral','General','Général'],
+  best:['Best time','Melhor tempo','Mejor tiempo','Meilleur temps'],
   first:['First personal time','Primeiro tempo pessoal','Primer tiempo personal','Premier temps personnel'],
   improved:['New personal best!','Novo recorde pessoal!','¡Nuevo récord personal!','Nouveau record personnel !'],
   prior:['Earlier edition','Edição anterior','Edición anterior','Édition antérieure'],
@@ -62,6 +63,6 @@ export function personalBestsSection({records=[],games,selection='all',mode='all
     return `<li class="record-row" data-record-band="${difficulty??'all'}"><span>${label}</span>${record?`<div><strong class="record-time">${recordTime(record.ms,lang)}</strong><small>${gamesById.get(record.key.split(':')[0]).title} · ${recordSource(record,t)}${priorEdition(record)?' · '+word('prior',language):''} · ${word(record.mode,language)}</small></div>`:`<span class="record-none" aria-label="${word('none',language)}">—</span>`}</li>`;
   }).join('');
   const best=personalBest(records);
-  return `<section class="personal-bests" aria-labelledby="personal-bests-title"><details id="personal-best-details"${expanded?' open':''}><summary><h2 id="personal-bests-title">${clockIcon()}${word('title',language)}</h2>${best?`<small class="record-summary-time record-time">${recordTime(best.ms,lang)}</small>`:''}<svg class="record-toggle-arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m4 6 4 4 4-4"/></svg></summary><div class="record-details"><p>${word('intro',language)}</p>
+  return `<section class="personal-bests" aria-labelledby="personal-bests-title"><details id="personal-best-details"${expanded?' open':''}><summary>${clockIcon()}<div class="record-summary-copy"><h2 id="personal-bests-title">${word('title',language)}</h2><small>${best?word('best',language)+' · '+word(best.mode,language):word('none',language)}</small></div>${best?`<small class="record-summary-time record-time">${recordTime(best.ms,lang)}</small>`:''}<svg class="record-toggle-arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m4 6 4 4 4-4"/></svg></summary><div class="record-details"><p>${word('intro',language)}</p>
   ${records.length?`<div class="record-filters"><label for="record-game">${word('scope',language)}<select id="record-game"><option value="all">${word('allGames',language)}</option>${options}</select></label><label for="record-mode">${word('mode',language)}<select id="record-mode">${modeOptions}</select></label></div><ul class="record-list">${rows}</ul>`:`<p class="record-empty">${word('empty',language)}</p>`}</div></details></section>`;
 }

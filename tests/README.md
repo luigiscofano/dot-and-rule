@@ -164,7 +164,13 @@ A validação de vitória E2 em `victory-browser.mjs` conclui os 16 jogos com cl
 
 `node --test tests/app-streak.test.mjs` verifica datas reais de vitória, múltiplos jogos, repetições, virada de Brasília, backups antigos e barra geral independente de filtro. `node tests/app-streak-browser.mjs` verifica a vitória real sem cronômetro, acordeão, filtros, total e sequência nos quatro idiomas, dois temas e duas larguras.
 
+O teste `app-streak.test.mjs` também confere a janela de sete dias na virada de Brasília, estados vazios e completos, ausência de registros inventados, o agrupamento sem alterar a ordem e a chave estável da próxima fase. Em `app-streak-browser.mjs`, a navegação pelo teclado verifica abertura e foco do acordeão, o movimento reduzido, as marcas da semana, o total diário e o atalho de fase sugerida.
+
 `node --test tests/slantwise-hints.test.mjs` verifica zero, quatro interno, dois na borda, cota satisfeita, cota restante e última casa, a orientação contrária e a ausência de falsa dedução local. Percorre as 100 fases até a vitória sem repetir casas e confere as cinco faixas geradas e os quatro idiomas. `node tests/slantwise-hints-browser.mjs` reproduz os três exemplos nas fases oficiais em celular e computador, valida realces e anúncio acessível, e confere que a barra só entra pelo clique do jogador.
 
 
 `mobile-viewport.test.mjs` testa detecção por toque/iPad, alternância do viewport, gestos múltiplos e preservação de um dedo. `mobile-viewport-browser.mjs` valida a regra em Chromium e WebKit em dispositivos emulados, incluindo entrada direta, menu e rolagem; não substitui um teste físico no iPhone.
+
+O teste print-browser.mjs verifica a estante separada, filtros de categorias, inserção de intervalo sem duplicação, reordenação individual, layouts visuais e os invariantes de impressão A4 nos quatro idiomas.
+
+`play-preferences.test.mjs` verifica migração, persistência entre abas, cópias antigas/novas, quatro idiomas e layout por caderno. `play-preferences-browser.mjs` usa a entrada real em 320, 390 e 1440 px, verifica confirmação/cancelamento da dica, preferência de regras rápidas, temas claro e escuro e novos cadernos.

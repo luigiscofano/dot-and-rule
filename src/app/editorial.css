@@ -383,36 +383,128 @@
 
 /* A sequência representa vitórias no aplicativo todo; os diários de cada
    jogo continuam nos seus cartões, sem competir com o indicador principal. */
-.progress-app-streak{
-  display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:center;
-  background:var(--card);border:1px solid var(--divider);border-radius:16px;
-  margin-bottom:14px;padding:16px;
-}
-.progress-app-streak>svg{width:45px;height:48px;display:block;flex:none}
-.progress-app-streak small{color:var(--fade);font-size:14px;display:block}
-.progress-app-streak strong{display:block;font:700 clamp(25px,5vw,35px)/1.1 var(--serif);margin:3px 0}
-.progress-app-streak p{font-size:13px;color:var(--fade);margin:5px 0}
-.app-streak-status{grid-column:2;font-size:12px;color:var(--fade)}
+/* Diário de progresso: um caderno de jogo, não um painel de estatísticas.
+   O cartão de ritmo reúne as vitórias por data e as fases diárias por jogo. */
+.progress-journal{display:grid;gap:18px;align-items:start;min-width:0}
+.progress-journal>*{min-width:0;align-self:start}
+.progress-rhythm h2,.progress-suggestion h2{font:700 1.35rem/1.2 var(--serif);margin:0 0 10px}
+.progress-app-streak{display:grid;gap:12px;background:var(--card);border:1px solid var(--divider);border-radius:17px;padding:16px}
+.progress-streak-hero{display:flex;gap:12px;align-items:center;flex-wrap:wrap;min-width:0}
+.progress-streak-hero>svg{width:43px;height:48px;flex:none;display:block}
+.progress-app-streak[data-streak=false] .progress-streak-hero>svg{filter:grayscale(1);opacity:.45}
+.progress-streak-hero>div{flex:1;min-width:90px}
+.progress-streak-hero small{color:var(--fade);font-size:.83rem;display:block}
+.progress-streak-hero strong{display:block;font:700 clamp(24px,4vw,36px)/1.1 var(--serif);margin:0 0 3px}
+.app-streak-status{display:flex;align-items:center;gap:5px;background:var(--surface);color:var(--fade);border:1px solid var(--divider);border-radius:30px;padding:6px 10px;font-size:.75rem;line-height:1.25;flex:0 1 auto}
 .app-streak-status[data-solved=true]{font-weight:700;color:var(--ink)}
-.progress-overall{--progress-color:var(--red);background:var(--surface);border-color:var(--divider);border-radius:16px;padding:16px;display:grid;gap:12px}
+.app-streak-status svg{width:13px;height:13px;color:var(--red);flex:none}
+.progress-app-streak p{font-size:.78rem;line-height:1.4;color:var(--fade);margin:0}
+.progress-week{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:0;margin:2px 0 0;position:relative}
+.progress-week li{display:grid;justify-items:center;gap:6px;font-size:.73rem;color:var(--fade);min-width:0;line-height:1.2}
+.progress-week li[aria-current=date]{color:var(--ink);font-weight:700}
+.progress-week-mark{display:grid;place-items:center;width:30px;height:30px;max-width:100%;aspect-ratio:1;border:1px solid var(--fine);border-radius:50%;background:var(--surface);color:var(--fade);position:relative}
+.progress-week-mark i{width:4px;height:4px;background:currentColor;border-radius:50%}
+.progress-week li[data-played=true] .progress-week-mark{background:#a52f1b;color:#fffdf6;border-color:#a52f1b}
+.progress-week li[aria-current=date] .progress-week-mark{outline:1px solid var(--red);outline-offset:2px}
+.progress-week-mark svg{width:15px;height:15px}
+.progress-daily-summary{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--divider);padding:12px 0 0;background:transparent;border-radius:0;margin:0;line-height:1.2}
+.progress-daily-summary>span{font-size:.84rem;font-weight:700;margin:0}
+.progress-daily-summary>b{font:700 .83rem var(--mono);white-space:nowrap}
+.progress-daily-track{width:100%;position:relative;height:8px}
+.progress-daily-track progress{width:100%;height:8px;opacity:0;position:absolute;inset:0;margin:0}
+.progress-daily-track>span{display:flex;gap:2px;position:absolute;inset:0}
+.progress-daily-track i{flex:1;background:var(--divider);border-radius:2px}
+.progress-daily-track i[data-done=true][data-category=position]{background:#a52f1b}
+.progress-daily-track i[data-done=true][data-category=lines]{background:#346bac}
+.progress-daily-track i[data-done=true][data-category=patterns]{background:#c59a22}
+.progress-campaign{border:1px solid var(--divider);background:var(--surface);border-radius:16px;padding:16px}
+.progress-overall{--progress-color:#a52f1b;background:transparent;border:0;box-shadow:none;padding:0;margin:0;display:grid;gap:10px;border-radius:0}
 .progress-overall::after{display:none}
-.progress-overall header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:0;padding:0}
-.progress-overall header h2{margin:0}
-.progress-overall header strong{font:700 18px/1.2 var(--mono);white-space:nowrap}
+.progress-overall header{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;border:0;padding:0}
+.progress-overall header h2{font:700 1.35rem/1.2 var(--serif);margin:0}
+.progress-percent{color:var(--ink);font:700 .9rem var(--mono);white-space:nowrap}
+.progress-overall-count{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.progress-overall-count>strong{font:700 clamp(28px,4vw,42px)/1.05 var(--serif);color:var(--red)}
+.progress-overall-count>span{font-size:.92rem;color:var(--fade)}
 .progress-overall .progress-segments{height:12px}
-.progress-overall .extra-counts{gap:8px 16px}
-.game-progress-details{border:1px solid var(--divider);border-radius:14px;margin:0 0 14px;background:var(--surface);padding:2px 12px 12px}
-.game-progress-details:not([open]){padding-bottom:2px}
-.game-progress-details summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:52px;cursor:pointer;font:700 19px/1.2 var(--serif)}
+.progress-overall .extra-counts{gap:6px 16px}
+.progress-overall .extra-counts span{display:flex;align-items:baseline;gap:6px;font-size:.82rem}
+.progress-overall .extra-counts span::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:var(--fade)}
+.progress-overall .extra-counts span[data-progress-mode=solo]::before{background:#a52f1b}
+.progress-overall .extra-counts span[data-progress-mode=legacy]::before{background:var(--fine);outline:1px solid var(--fade)}
+.game-progress-details{border:0;border-top:1px solid var(--divider);border-radius:0;margin:14px 0 0;background:transparent;padding:0}
+.game-progress-details:not([open]){padding-bottom:0}
+.game-progress-details summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:46px;padding-top:6px;cursor:pointer;font:700 1rem/1.2 Arial, sans-serif}
 .game-progress-details summary::-webkit-details-marker{display:none}
-.game-progress-details summary small{margin-inline-start:auto;color:var(--fade);font:600 12px/1 var(--mono)}
+.game-progress-details summary small{margin-inline-start:auto;color:var(--fade);font:600 12px/1 var(--mono);white-space:nowrap}
 .game-progress-details summary::after{content:"";width:8px;height:8px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 3px 4px 5px;flex:none}
 .game-progress-details[open] summary::after{transform:rotate(225deg);margin-block-end:0}
 .game-progress-details[open] summary{border-bottom:1px solid var(--divider);margin-bottom:12px}
 .game-progress-details summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.progress-daily-summary>strong{font-size:14px}
-
-@media(max-width:480px){.game-progress-details .progress-tools{align-items:flex-end}.game-progress-details .extra-filter{display:grid;gap:4px}.game-progress-details .extra-filter select{width:100%;max-width:none}}
+.progress-category{grid-column:1/-1;display:flex;align-items:center;gap:8px;font:700 1.16rem/1.15 var(--serif);margin:11px 0 1px}
+.progress-category:first-child{margin-top:0}
+.progress-category>span{width:8px;height:8px;border-radius:50%;background:#a52f1b;flex:none}
+.progress-category[data-category=lines]>span{background:#346bac}
+.progress-category[data-category=patterns]>span{background:#c59a22}
+.progress-category::after{content:"";height:1px;background:var(--divider);flex:1}
+.progress-journal .extra-progress-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.progress-journal .extra-progress-card{border:1px solid var(--divider);box-shadow:none;background:var(--paper);padding:11px}
+.progress-journal .extra-progress-card .extra-row-head strong{font-size:1rem;overflow-wrap:anywhere}
+.progress-journal .extra-progress-card .extra-row-head b{font-size:.8rem;color:var(--fade)}
+.progress-journal .extra-progress-card .progress-card-detail{padding-top:5px}
+.progress-journal .extra-progress-card .extra-counts{font-size:.75rem}
+.progress-journal .personal-bests{margin:0;min-width:0;grid-area:records}
+.progress-journal .personal-bests details{background:var(--card);border:1px solid var(--divider);border-radius:16px}
+.progress-journal .personal-bests summary{min-height:80px;gap:10px;padding:12px;flex-wrap:wrap}
+.progress-journal .personal-bests summary>svg:first-child{width:29px;height:29px;flex:none}
+.progress-journal .record-summary-copy{min-width:0;flex:1}
+.progress-journal .record-summary-copy h2{font:700 1.14rem/1.15 var(--serif);margin:0 0 4px}
+.progress-journal .record-summary-copy small{display:block;color:var(--fade);font-size:.75rem}
+.progress-journal .record-summary-time{font:700 .93rem/1.2 var(--mono)}
+.progress-next-card{--progress-color:#a52f1b;display:grid;gap:9px;width:100%;text-align:start;padding:13px;background:var(--surface);border:1px solid var(--divider);border-radius:14px;color:var(--ink)}
+.progress-next-card:has(.extra-emblem[data-category=lines]){--progress-color:#346bac}
+.progress-next-card:has(.extra-emblem[data-category=patterns]){--progress-color:#c59a22}
+.progress-next-card .extra-row-head strong{min-width:0;overflow-wrap:anywhere;font-size:1rem}
+.progress-next-card .extra-row-head small{display:block;color:var(--fade);font:.78rem/1.4 Arial, sans-serif;margin-top:4px}
+.progress-next-card .extra-emblem{width:40px;height:40px;border-radius:10px}
+.progress-next-caption{font-size:.78rem;line-height:1.4;color:var(--fade);display:flex;justify-content:space-between;align-items:center;gap:6px}
+.progress-next-caption svg{width:18px;height:18px;flex:none;color:var(--red)}
+.progress-campaign-finished{margin:0;padding:14px;border:1px solid var(--divider);border-radius:12px;background:var(--card);display:flex;gap:8px;align-items:center;color:var(--ink)}
+.progress-campaign-finished svg{width:20px;height:20px;color:var(--red);flex:none}
+.progress-rhythm{grid-area:rhythm}
+.progress-campaign{grid-area:campaign}
+.progress-suggestion{grid-area:next}
+.progress-journal{grid-template-areas:"rhythm" "campaign" "records" "next"}
+@media(min-width:920px){
+  .progress-editorial{max-width:1080px}
+  .progress-journal{grid-template-columns:minmax(0,0.85fr) minmax(0,1.45fr);grid-template-areas:"rhythm campaign" "records campaign" "next campaign";grid-template-rows:auto auto 1fr;column-gap:22px}
+  .progress-campaign{padding:19px;margin-top:34px}
+}
+@media(max-width:480px){
+  .progress-journal{gap:15px}
+  .progress-app-streak,.progress-campaign{padding:12px}
+  .progress-week-mark{width:27px;height:27px}
+  .progress-app-streak .progress-streak-hero>svg{width:36px;height:42px}
+  .game-progress-details .progress-tools{align-items:flex-end}
+  .game-progress-details .extra-filter{display:grid;gap:4px}
+  .game-progress-details .extra-filter select{width:100%;max-width:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  :root:not([data-reduce-motion=true]) .progress-week li[data-played=true] .progress-week-mark{
+    animation:progress-ink-mark 200ms ease-out both;
+  }
+  :root:not([data-reduce-motion=true]) .progress-week li:nth-child(2) .progress-week-mark{animation-delay:20ms}
+  :root:not([data-reduce-motion=true]) .progress-week li:nth-child(3) .progress-week-mark{animation-delay:40ms}
+  :root:not([data-reduce-motion=true]) .progress-week li:nth-child(4) .progress-week-mark{animation-delay:60ms}
+  :root:not([data-reduce-motion=true]) .progress-week li:nth-child(5) .progress-week-mark{animation-delay:80ms}
+  :root:not([data-reduce-motion=true]) .progress-week li:nth-child(6) .progress-week-mark{animation-delay:100ms}
+  :root:not([data-reduce-motion=true]) .progress-week li:nth-child(7) .progress-week-mark{animation-delay:120ms}
+  @keyframes progress-ink-mark{from{transform:scale(.88);opacity:.7}to{transform:scale(1);opacity:1}}
+}
+@media(forced-colors:active){
+  .progress-week-mark,.progress-daily-track i{forced-color-adjust:none;background:Canvas;color:CanvasText;border:1px solid CanvasText}
+  .progress-week li[data-played=true] .progress-week-mark,.progress-daily-track i[data-done=true]{background:Highlight;color:HighlightText}
+}
 
 /* Cartões aprovados: exemplos curtos, com contraste explicado junto ao desenho.
    O SVG tem proporções próprias e não depende da grade da partida ou do zoom. */

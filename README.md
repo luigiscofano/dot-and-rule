@@ -6,6 +6,8 @@ Re-entering a puzzle starts with a fresh board; completion credit is kept. The o
 
 **Progress** highlights consecutive days with at least one real win in any game and difficulty (campaign, daily or random). A 1,600-level meter separates unassisted, assisted and older completions; expand **Progress by game** for the 16 individual bars, difficulty filter and custom ordering. Daily streaks remain below, per game. Victory dates start with this update and are included in backups; old completion dates cannot be reconstructed accurately. **On Paper** lets you save several named booklets on this device, add any of the 1,600 campaign levels across all 16 active games, and print one, two or four puzzles per A4 page, with answers at the end. Filter the preview and PDF to one game without changing the saved booklet. The booklet library lets you select, create and delete individual booklets with confirmation, without affecting game progress. The “Pencil Puzzles” subtitle appears in the header on every page and game screen. Progress defaults to the catalog order; use the stacked chevrons to open Reorder, then drag a raised game card or move it with arrows, save a personal order or restore the menu order. The editorial interface uses larger game emblems, rounded paper cards, solid-colored compact tiles and category-colored progress bars; the same game boards, rules, levels and print formats are preserved. Game cards lift subtly on mouse hover or sustained touch without changing their text or icon colours; reduced-motion preferences are respected. A seal over the upper-right corner of a game card marks completion of every official level: a blue check with a silver gradient frame for completed levels with help (or older records with unknown help status), and the original gold imperial outline with a gold gradient frame for levels all recorded without help. Asking for a hint now counts as help; earlier records are preserved. Every game card displays completed campaign levels out of the total, including 0/100 before the first win.
 
+**Progress diary:** the last seven official dates (Brasília clock) show actual days with wins, together with today’s daily challenges. Your campaign always shows a global percentage and separate assistance counts. Expand the games, filter or reorder them, consult timed records, or open the first unfinished level in a suggested game. This is a new board, not a resumed attempt.
+
 If an older menu is still showing, [open the current build](https://luigiscofano.github.io/dot-and-rule/jogar/) in the same browser. Do not clear site data: it stores your progress.
 
 **Daily Puzzle** offers a separate board for every game, every day. Select a game in the menu to open today’s board. Use the calendar beside its card for earlier dates, and the steps icon next to the calendar for **Levels**. The campaign picker is also available inside the game. Daily progress is saved separately from the campaign; unfinished boards remain saved in their games.
@@ -93,6 +95,10 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 </details>
 
 <a id="games"></a>
+## Play preferences
+
+Settings also offer optional confirmation before using a hint, quick rules expanded or collapsed by default, stronger board-only contrast, auxiliary markers distinguished by shape, and a 1/2/4 puzzles-per-page default for new custom notebooks. The original gameplay behavior is the default; cancellation never uses assistance or starts the hint cooldown, and existing notebooks retain their own layout. The five preferences are stored locally and included in versioned backups; older backups without them preserve current choices.
+
 ## Game collection
 
 <details>
@@ -1010,3 +1016,5 @@ The catalogue shows today's difficulty next to campaign progress. Levels opens a
 Three thematic editions complement the per-game magazines: First steps (32), Weekly challenge (28), For experts (32).
 
 </details>
+
+**On Paper library.** Open My booklets to create, edit or delete a named booklet. Pick a game and an optional end level to add a range (duplicates are skipped), expand the contiguous game groups to reorder individual levels, and choose a visual 1/2/4-puzzle A4 layout. Ready-made booklets is a separate shelf with three special editions and category filters. Existing saved layouts and print rules are unchanged.

@@ -2,6 +2,8 @@
 
 **Progression** met en avant la série de jours avec au moins une victoire réelle dans n’importe quel jeu ou difficulté (campagne, défi du jour ou aléatoire). La barre totale des 1 600 niveaux distingue les résolutions avec aide, sans aide et les anciens enregistrements ; ouvrez **Progression par jeu** pour les 16 barres, le filtre et l’ordre personnalisé. Les séries quotidiennes restent propres à chaque jeu. Les dates sont enregistrées depuis cette mise à jour et sauvegardées. La flamme Brasa, le sceau bleu à cadre argenté et la couronne originale à cadre et contour dorés utilisent de légers dégradés.
 
+**Journal de progression :** les sept dernières dates officielles (heure de Brasilia) affichent les jours de victoire réels et les défis du jour. La campagne montre le pourcentage total et les modes d’aide ; ouvrez les jeux, filtrez ou réorganisez-les, consultez les records ou choisissez le premier niveau non terminé d’un jeu suggéré. La grille repart de zéro, sans reprendre une partie.
+
 En quittant puis en rouvrant un niveau, la grille repart à zéro sans effacer sa réussite. Le chronomètre facultatif dans Réglages est désactivé par défaut, mesure le temps actif, affiche le temps en gras et s’arrête à la victoire. Quand le chronomètre est activé, une victoire peut établir un record personnel général, par jeu, par difficulté ou par jeu et difficulté, avec ou sans aide séparément. Dans **Progression → Records personnels**, filtrez les meilleurs temps et retrouvez la provenance des grilles. Les parties sans chronomètre et anciennes réussites sans mesure ne produisent aucun record ; les sauvegardes conservent les meilleurs temps.
 
 **Revues prêtes:** chaque jeu actif propose 40 niveaux officiels (10 faciles, 10 moyens, 10 difficiles et 10 très difficiles), une couverture éditoriale et des pages numérotées. Choisissez 1, 2 ou 4 grilles par feuille A4 ; les 40 solutions compactes se trouvent à la fin, quatre par feuille. Pour les grandes grilles, préférez 1–2 jeux par feuille. Les carnets personnalisés restent séparés et permettent de réorganiser, ajouter et retirer les niveaux.
@@ -95,6 +97,10 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 </details>
 
 <a id="games"></a>
+## Préférences de jeu
+
+Les paramètres permettent de confirmer une demande d’indice, de choisir si les règles rapides sont dépliées ou repliées, de renforcer le contraste du plateau seul, de distinguer les marques par leur forme et de définir 1/2/4 jeux par page pour les nouveaux carnets personnalisés. Le comportement précédent reste celui par défaut ; annuler un indice ne compte pas comme assistance et ne déclenche pas le délai d’attente. Les carnets existants conservent leur mise en page. Ces cinq préférences sont enregistrées localement et dans les sauvegardes versionnées ; les anciennes sauvegardes préservent les choix actuels.
+
 ## Collection de jeux
 
 <details>
@@ -1010,3 +1016,5 @@ Le catalogue affiche la difficulté du jour à côté de la progression. Niveaux
 Les éditions thématiques sont Premiers pas (32), Défi de la semaine (28) et Pour experts (32).
 
 </details>
+
+**Bibliothèque Sur papier.** Dans Mes carnets, créez, modifiez ou supprimez un carnet. Choisissez un jeu et un niveau final facultatif pour ajouter une plage sans doublons ; développez les groupes consécutifs pour réordonner les grilles et choisissez visuellement 1/2/4 grilles par page A4. Les Carnets prêts sont une bibliothèque séparée, avec trois éditions spéciales et filtres par catégorie.

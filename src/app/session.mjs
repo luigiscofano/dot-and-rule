@@ -100,9 +100,25 @@ export function campaignRevision(k) {
   return campaignEntry(id,Number(n))?.revision??1;
 }
 
+// O conjunto é pequeno e declarativo, compartilhado com a cópia de segurança.
+export const defaultPlayPreferences=Object.freeze({
+  confirmHint:false, quickRulesOpen:true, boardContrast:false, boardSymbols:false, paperLayout:1
+});
+const validPlayPreference=(key,value)=>key==='paperLayout'?[1,2,4].includes(value):typeof value==='boolean';
+export function readPlayPreferences(raw,{strict=false}={}){
+  if(strict&&(!raw||typeof raw!=='object'||Array.isArray(raw)))throw Error('invalid preferences');
+  const result={...defaultPlayPreferences};
+  for(const key of Object.keys(defaultPlayPreferences)){
+    if(!Object.hasOwn(raw??{},key))continue;
+    if(validPlayPreference(key,raw[key]))result[key]=raw[key];
+    else if(strict)throw Error('invalid preference');
+  }
+  return result;
+}
+
 const defaults = () => ({
   version: 1,
-  lang: 'en', theme: 'auto', compact: false, assisted: false, sound: false, vibration: false, reduceMotion: false, timer: false, active: '28:1',
+  lang: 'en', theme: 'auto', compact: false, assisted: false, sound: false, vibration: false, reduceMotion: false, timer: false, ...defaultPlayPreferences, active: '28:1',
   sessions: {}, completed: {}, personalBests: [], activityDays: [], lastCampaign: Object.fromEntries(games.map(g=>[g.id,1])),
   lastGroup: {position:'28',lines:'06',patterns:'29'},
 });
@@ -119,11 +135,17 @@ export const validSavedKey = k => {
   return /^\d{1,10}$/.test(code)&&Number(code)<=0xffffffff;
 };
 
+const playPreferenceSnapshots=new WeakMap();
+function trackPlayPreferences(save){
+  playPreferenceSnapshots.set(save,readPlayPreferences(save));
+  return save;
+}
+
 export function readSave(storage) {
   try {
     const raw = JSON.parse(storage.getItem(key));
-    if (raw?.version !== 1) return defaults();
-    const save = defaults();
+    if (raw?.version !== 1) return trackPlayPreferences(defaults());
+    const save = {...defaults(),...readPlayPreferences(raw)};
     if (languages.includes(raw.lang)) save.lang = raw.lang;
     save.assisted = raw.assisted === true;
     for(const pref of ['sound','vibration','reduceMotion','timer']) save[pref]=raw[pref]===true;
@@ -165,8 +187,8 @@ export function readSave(storage) {
       const selected = raw.lastGroup?.[g];
       if (gameFor(selected)?.group === g) save.lastGroup[g] = selected;
     }
-    return save;
-  } catch { return defaults(); }
+    return trackPlayPreferences(save);
+  } catch { return trackPlayPreferences(defaults()); }
 }
 export function recordCompletion(save, key, assistanceUsed, date=new Date()) {
   // Uma fase repetida em outra data também representa um dia de jogo real.
@@ -186,7 +208,20 @@ export function writeSave(storage, save) {
     mergeLatestPersonalBests(storage,save);
     let other;try{other=JSON.parse(storage.getItem(key))?.activityDays;}catch{}
     save.activityDays=mergeActivityDays(save.activityDays,other);
-    storage.setItem(key, JSON.stringify(save)); return true;
+    // Uma aba desatualizada pode salvar uma jogada sem apagar escolhas feitas em outra.
+    const baseline=playPreferenceSnapshots.get(save);
+    if(baseline){
+      let latest;
+      try{latest=JSON.parse(storage.getItem(key));}catch{}
+      if(latest?.version===1){
+        const preferences=readPlayPreferences(latest);
+        for(const name of Object.keys(defaultPlayPreferences))
+          if(save[name]===baseline[name]) save[name]=preferences[name];
+      }
+    }
+    storage.setItem(key, JSON.stringify(save));
+    trackPlayPreferences(save);
+    return true;
   }
   catch { return false; }
 }

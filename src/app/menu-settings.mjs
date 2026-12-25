@@ -12,6 +12,10 @@ export function settingsPage({t,options,save,action}) {
     <span class="settings-label"><span id="${id}-title">${t(label)}</span><small id="${id}-help">${t(help)}</small></span>
     <input id="${id}" type="checkbox" role="switch" aria-describedby="${id}-help" aria-labelledby="${id}-title"${value?' checked':''}>
   </label>`;
+  const select=(id,label,help,values,selected)=>`<label class="settings-row settings-row--select" for="${id}">
+    <span class="settings-label"><span>${t(label)}</span><small id="${id}-help">${t(help)}</small></span>
+    <select id="${id}" aria-labelledby="${id}-title" aria-describedby="${id}-help">${values.map(([value,key])=>`<option value="${value}"${String(selected)===String(value)?' selected':''}>${t(key)}</option>`).join('')}</select>
+  </label>`;
   return `<main class="settings-page settings-editorial" id="settings-page">
     <h1 tabindex="-1">${t('menu-settings')}</h1>
     <div class="settings-layout">
@@ -35,9 +39,20 @@ export function settingsPage({t,options,save,action}) {
           ${toggle('menu-vibration','settings-vibrate','settings-vibrate-help',save.vibration)}
           ${toggle('menu-reduceMotion','settings-motion','settings-motion-help',save.reduceMotion)}
           ${toggle('menu-timer','settings-timer','settings-timer-help',save.timer)}
+          ${toggle('menu-confirmHint','settings-confirm-hint','settings-confirm-hint-help',save.confirmHint)}
+          ${select('menu-quickRulesOpen','settings-quick-rules','settings-quick-rules-help',[[true,'settings-rules-expanded'],[false,'settings-rules-collapsed']],save.quickRulesOpen)}
         </section>
       </div>
       <div class="settings-column">
+        <section class="settings-preferences" aria-labelledby="settings-accessibility-title">
+          <h2 id="settings-accessibility-title">${t('settings-accessibility')}</h2>
+          ${toggle('menu-boardContrast','settings-board-contrast','settings-board-contrast-help',save.boardContrast)}
+          ${toggle('menu-boardSymbols','settings-board-symbols','settings-board-symbols-help',save.boardSymbols)}
+        </section>
+        <section class="settings-preferences" aria-labelledby="settings-print-title">
+          <h2 id="settings-print-title">${t('settings-print')}</h2>
+          ${select('menu-paperLayout','settings-paper-layout','settings-paper-layout-help',[[1,'settings-one-puzzle'],[2,'settings-two-puzzles'],[4,'settings-four-puzzles']],save.paperLayout)}
+        </section>
         <section class="settings-preferences settings-backup" aria-labelledby="settings-data-title">
           <h2 id="settings-data-title">${t('settings-data')}</h2>
           <p>${t('settings-data-help')}</p>

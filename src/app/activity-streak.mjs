@@ -27,3 +27,15 @@ export function appStreak(days,date=new Date()){
   }
   return {streak,todaySolved};
 }
+
+// Os sete dias são relativos à data oficial da campanha, inclusive na virada
+// do fuso de Brasília. Não deduzimos datas de vitórias a partir de fases antigas.
+export function activityWeek(days,date=new Date()){
+  const played=new Set(normalizeActivityDays(days));
+  const today=dailyStamp(date);
+  const end=Date.parse(today+'T00:00:00Z');
+  return Array.from({length:7},(_,index)=>{
+    const stamp=new Date(end-(6-index)*dayMs).toISOString().slice(0,10);
+    return {stamp,today:stamp===today,played:played.has(stamp)};
+  });
+}

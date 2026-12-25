@@ -4,6 +4,8 @@
 
 **Progresso** destaca a sequência de dias com pelo menos uma vitória real em qualquer jogo ou dificuldade (campanha, diário ou aleatório). A barra geral das 1.600 fases separa conclusões sem ajuda, com ajuda e registros antigos; expanda **Progresso por jogo** para as 16 barras individuais, filtro de dificuldade e ordenação pessoal. As sequências dos desafios diários permanecem nos cartões de cada jogo. As datas de vitória são registradas a partir desta atualização e entram nas cópias de segurança; datas antigas não são inventadas. **No Papel** permite salvar vários cadernos nomeados neste dispositivo, adicionar qualquer uma das 1.600 fases dos 16 jogos ativos e imprimir um, dois ou quatro jogos por página A4, com os gabaritos no fim. Filtre a prévia e o PDF para um só jogo sem alterar o caderno salvo. Em Meus cadernos, selecione, crie ou exclua cadernos individualmente com confirmação, sem afetar o progresso dos jogos. O subtítulo “Pencil Puzzles” aparece no cabeçalho de todas as páginas e telas de jogo. Progresso usa a ordem do catálogo por padrão: toque no ícone de duas setas para abrir Reorganizar; arraste o cartão destacado ou use as setas, salve a ordem pessoal ou restaure a ordem do menu. A interface editorial apresenta emblemas maiores, cartões de papel arredondados, blocos compactos preenchidos e barras de progresso pela cor da categoria; tabuleiros, regras, fases e impressão continuam preservados. Os cartões de jogos têm um pequeno efeito de elevação ao passar o mouse ou manter o toque, sem alterar a cor do texto ou dos ícones; a preferência por movimento reduzido é respeitada. Um selo no canto superior direito do cartão indica todas as fases oficiais concluídas: um check azul com moldura prateada em degradê se houve ajuda (ou há registro antigo sem modo conhecido), e a coroa imperial original, com contorno e moldura dourados em degradê, quando todas as fases estão registradas sem ajuda. Pedir uma dica agora também conta como ajuda; os registros anteriores são preservados. Todos os cartões exibem o contador de fases da campanha, inclusive 0/100 antes da primeira vitória.
 
+**Diário de Progresso:** os últimos sete dias oficiais (horário de Brasília) mostram as datas reais de vitória, junto aos desafios concluídos hoje. A campanha exibe a porcentagem geral e os modos de assistência; abra os jogos, filtre ou reorganize, consulte recordes medidos ou escolha a primeira fase pendente de um jogo sugerido. Ela começa com um novo tabuleiro, não uma partida retomada.
+
 Se ainda aparecer um menu antigo, [abra a edição atual](https://luigiscofano.github.io/dot-and-rule/jogar/) no mesmo navegador. Não apague os dados do site: é ali que o progresso fica salvo.
 
 O **Desafio do dia** oferece um tabuleiro distinto por jogo, todos os dias. Selecione um jogo no menu para abrir o desafio de hoje. Use o calendário ao lado do cartão para escolher outra data e o ícone de degraus para abrir **Fases**. As fases também podem ser escolhidas de dentro do jogo. O progresso diário é separado da campanha. Ao sair de uma fase e entrar novamente, o tabuleiro começa do zero e o crédito de conclusão permanece. O cronômetro opcional fica em Configurações, começa desligado, conta o tempo ativo sem impor limite, apresenta o tempo em negrito e congela na vitória. O cronômetro permite registrar recordes pessoais nas vitórias: geral, por jogo, por dificuldade e por combinação de jogo e dificuldade, com e sem ajuda separadamente. Em **Progresso → Recordes pessoais**, filtre os tempos e veja a origem da fase. Partidas sem cronômetro e conclusões antigas sem medida de tempo não geram recordes; a cópia de segurança preserva os melhores tempos.
@@ -91,6 +93,10 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 </details>
 
 <a id="games"></a>
+## Preferências de jogo
+
+Em Configurações, é possível confirmar o uso de uma dica, escolher se as regras rápidas começam abertas ou recolhidas, reforçar o contraste apenas do tabuleiro, distinguir marcações também pela forma e definir 1/2/4 jogos por página para novos cadernos personalizados. O comportamento anterior é preservado por padrão; cancelar uma dica não registra assistência nem inicia a espera. Cadernos existentes mantêm seu próprio layout. As cinco preferências ficam salvas localmente e nas cópias versionadas; cópias antigas não apagam as escolhas atuais.
+
 ## Coleção de jogos
 
 <details>
@@ -1006,3 +1012,5 @@ O catálogo mostra a dificuldade de hoje ao lado do progresso. Fases abre uma ja
 Além das revistas por jogo, as edições temáticas são Primeiros passos (32), Desafio da semana (28) e Para especialistas (32).
 
 </details>
+
+**Estante No Papel.** Em Meus cadernos, crie, edite ou exclua um caderno nomeado. Escolha o jogo e uma fase final opcional para inserir um intervalo (repetidas são ignoradas), expanda os grupos contíguos por jogo para reordenar fases individuais e escolha visualmente 1/2/4 jogos por folha A4. Cadernos prontos é uma estante separada, com três edições especiais e filtro de categoria. Layouts salvos e regras de impressão permanecem preservados.

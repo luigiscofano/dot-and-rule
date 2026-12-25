@@ -18,7 +18,7 @@ export function quickDrawing(id,lang){
   return drawings.get(key);
 }
 
-export function quickRules(id,lang,t){
+export function quickRules(id,lang,t,expanded=true){
   const [goal]=quickRuleCopy(id,lang);
-  return `<section class="quick-rules" data-rules-for="${id}" aria-labelledby="quick-rules-heading"><h2 id="quick-rules-heading">${t('quick-rules')}</h2><p class="quick-goal">${goal}</p>${quickDrawing(id,lang)}</section>`;
+  return `<details class="quick-rules" id="quick-rules-card" data-rules-for="${id}" aria-labelledby="quick-rules-heading"${expanded?' open':''}><summary><h2 id="quick-rules-heading">${t('quick-rules')}</h2></summary><p class="quick-goal">${goal}</p>${quickDrawing(id,lang)}</details>`;
 }

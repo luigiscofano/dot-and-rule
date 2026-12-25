@@ -31,18 +31,19 @@ try{
           return size.left>=0&&size.right<=window.innerWidth+1&&size.right<=bounds.right+1&&size.height>=44;
         })&&document.documentElement.scrollWidth<=window.innerWidth;
       }),lang+' barra e página sem corte');
-      for(const [name,selector] of [['progress','.progress-overall'],['paper','.extra-paper-list'],['settings','#settings-page']]){
+      for(const [name,selector] of [['progress','.progress-overall'],['paper','.paper-library'],['settings','#settings-page']]){
         await nav.locator('[data-action="view-'+name+'"]').click();
         await page.locator(selector).waitFor();
         assert.equal(new URL(page.url()).hash,'#'+name);
         if(name==='paper'){
           assert(await page.locator('.paper-library').isVisible(),lang+' biblioteca visível');
+          if(viewport.width<701){assert.equal(await page.locator('.paper-editor').isVisible(),false);await page.locator('[data-action=paper-open-1]').click();}
           assert(await page.locator('.paper-editor').isVisible(),lang+' editor visível');
           assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),lang+' No Papel sem corte');
         }
       }
       await page.goBack();
-      await page.locator('.extra-paper-list').waitFor();
+      await page.locator('.paper-workspace').waitFor();
       await page.goBack();
       await page.locator('.progress-overall').waitFor();
       await page.goBack();

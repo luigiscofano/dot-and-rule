@@ -1,12 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {appStreak,normalizeActivityDays,mergeActivityDays} from '../src/app/activity-streak.mjs';
+import {appStreak,activityWeek,normalizeActivityDays,mergeActivityDays} from '../src/app/activity-streak.mjs';
 import {recordCompletion,readSave,writeSave,games} from '../src/app/session.mjs';
 import {backupData,parseBackup,mergeBackup} from '../src/app/settings-data.mjs';
 import {readBooklets} from '../src/app/paper-booklets.mjs';
 import {progressPage,hubExtraCopy} from '../src/app/hub-extras.mjs';
 import {campaignLevels} from '../src/app/campaign-order.mjs';
 import {flame} from '../src/app/daily-calendar.mjs';
+import {copy} from '../src/app/strings.mjs';
+import {entranceCopy,catalogNumbers,catalogGroups} from '../src/app/entrance.mjs';
+import {preferenceCopy} from '../src/app/settings-data.mjs';
+import {dailyPuzzle} from '../src/app/daily-menu.mjs';
 
 const day=s=>new Date(s+'T12:00:00Z');
 test('vitórias reais de origens diferentes contam uma vez por dia, incluindo repetição',()=>{
@@ -45,11 +49,64 @@ test('total geral não muda com filtros individuais e chama usa IDs únicos',()=
   const opts={t:k=>hubExtraCopy(k,1)??k,action:(a,text)=>'<button>'+text+'</button>',games,levelsFor:campaignLevels,completed:{'28:1':'unassisted','28:2':'assisted','25:1':true},activityDays:['2026-12-23'],date:day('2026-12-23'),records:[],recordMode:'all',recordGame:'all'};
   for(const tier of ['all','easy','medium','hard','expert','extreme']){
     const markup=progressPage({...opts,tier});
-    assert.match(markup,/3 \/ 1600/);
+    assert.match(markup,/class="progress-overall-count"><strong>3<\/strong><span>\/ 1,600/);
     assert.match(markup,/max="1600" value="3"/);
     assert.match(markup,/id="game-progress-details"[^>]* >/);
     assert.equal((markup.match(/max="1600"/g)||[]).length,1);
   }
   const ids=[...Array(5)].map(()=>flame().match(/id="([^"]+)"/)[1]);
   assert.equal(new Set(ids).size,ids.length);
+});
+
+test('semana móvel usa datas reais, sete dias inclusivos e relógio oficial de Brasília',()=>{
+  const dates=['2026-12-18','2026-12-21','2026-12-24','2026-12-27','2026-02-31'];
+  const before=activityWeek(dates,new Date('2026-12-25T02:59:59Z'));
+  assert.equal(before.length,7);
+  assert.equal(before[0].stamp,'2026-12-18');
+  assert.deepEqual(before.at(-1),{stamp:'2026-12-24',today:true,played:true});
+  assert.deepEqual(before.filter(entry=>entry.played).map(entry=>entry.stamp),['2026-12-18','2026-12-21','2026-12-24']);
+  const after=activityWeek(dates,new Date('2026-12-25T03:00:00Z'));
+  assert.equal(after[0].stamp,'2026-12-19');
+  assert.deepEqual(after.at(-1),{stamp:'2026-12-25',today:true,played:false});
+  assert.equal(activityWeek([],day('2026-12-23')).filter(entry=>entry.played).length,0);
+});
+
+test('diário localiza dados reais, preserva ordem e sugere uma chave oficial, não um rascunho',()=>{
+  const gameMap=new Map(games.map(game=>[game.id,game]));
+  const ordered=[...catalogNumbers(catalogGroups,games).keys()].map(id=>gameMap.get(id));
+  const date=day('2026-12-25');
+  const daily=dailyPuzzle(date,ordered[0].id);
+  const ripple=ordered.find(game=>game.id==='03');
+  const progressKey=campaignLevels(ripple.id)[0].number;
+  const next=campaignLevels(ripple.id)[1];
+  const completed={['03:'+progressKey]:'assisted',[daily.key]:'unassisted','28:medium:1234':'assisted'};
+  const locales=['en','pt-BR','es','fr'];
+  const action=(id,markup)=>`<button data-action="${id}">${markup}</button>`;
+  const options={action,games:ordered,levelsFor:campaignLevels,completed,activityDays:[daily.date],date,tier:'all',records:[],recordMode:'all',recordGame:'all'};
+  for(const [language,lang] of locales.entries()){
+    const t=k=>copy[k]?.[language]??entranceCopy(k,language)??hubExtraCopy(k,language)??preferenceCopy(k,language)??k;
+    const markup=progressPage({...options,t,lang,language});
+    assert.match(markup,/data-day="2026-12-25" data-played="true" aria-current="date"/);
+    assert.equal((markup.match(/data-day="/g)||[]).length,7);
+    assert.match(markup,/class="progress-daily-track"><progress max="16" value="1"/);
+    assert.match(markup,/max="1600" value="1"/);
+    assert.match(markup,new RegExp('data-action="progress-next-03:'+next.number+'"'));
+    assert.ok(markup.includes(t('level')+' 2'));
+    assert.ok(markup.includes(t('progress-next-title')));
+    assert.ok(markup.includes(t('progress-next-caption')));
+    assert.doesNotMatch(markup,/>undefined</);
+    const interleaved=[ordered[0],ordered[5],...ordered.slice(1,5),...ordered.slice(6)];
+    const custom=progressPage({...options,t,lang,language,games:interleaved});
+    assert.equal((custom.match(/class="progress-category"/g)||[]).length,0);
+    assert.deepEqual([...custom.matchAll(/data-action="catalog-levels-(\d+)"/g)].map(match=>match[1]),interleaved.map(game=>game.id));
+    const empty=progressPage({...options,t,lang,language,completed:{},activityDays:[]});
+    assert.match(empty,/max="1600" value="0"/);
+    assert.match(empty,/data-streak="false"/);
+    assert.match(empty,new RegExp('data-action="progress-next-28:'+campaignLevels('28')[0].number+'"'));
+    const finished=Object.fromEntries(ordered.flatMap(game=>campaignLevels(game.id).map(({number})=>[game.id+':'+number,'unassisted'])));
+    const all=progressPage({...options,t,lang,language,completed:finished});
+    assert.match(all,/max="1600" value="1600"/);
+    assert.doesNotMatch(all,/data-action="progress-next-\d+/);
+    assert.ok(all.includes(t('progress-campaign-finished')));
+  }
 });
