@@ -30,7 +30,7 @@ En Slantwise, Sight Line y Tandem, **Imprimir nivel** abre una hoja en blanco y 
 
 [Cuaderno de papel experimental · 9 niveles imprimibles](docs/caderno-de-papel/README.md) (en portugués, aparte del catálogo principal).
 
-En el móvil, la pista y la posición resaltada entran en la vista sin otro toque; en tableros altos, la tarjeta puede subir junto al tablero sin cubrirlo. Las coordenadas visibles son breves (F/C), con sus nombres completos en el texto accesible. La pista señala una acción y su breve razón lógica, sin repetir todas las reglas. La tarjeta conserva el fondo de papel y un azul tranquilo; el contorno discontinuo indica un paso y el doble con rayas indica revisión, sin una alerta roja de derrota.
+En el móvil, la pista y la posición resaltada entran en la vista sin otro toque; en tableros altos, la tarjeta puede subir junto al tablero sin cubrirlo. Las coordenadas visibles son breves (F/C), con sus nombres completos en el texto accesible. La pista señala una acción y su breve razón lógica, sin repetir todas las reglas. La tarjeta conserva el fondo de papel y un azul tranquilo; el contorno discontinuo indica un paso y el doble con rayas indica revisión, sin una alerta roja de derrota. Una pista satisfecha recibe un contorno continuo y fondo con el color de la categoría del juego; deshacer o contradecir la cuenta elimina el realce. La marca refleja el tablero actual, no la solución.
 
 <p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>
 
@@ -728,9 +728,9 @@ Los 100 niveles de campaña se recalibran: 2 parejas en 1–10, 3 en 11–25, 4 
 
 **Reglas y objetivo:** Encuentra los puntos ocultos. Cada flecha cuenta los puntos hasta el borde en su dirección, incluso a través de otras pistas.
 
-**Símbolos y pistas:** Las flechas marcan la dirección y sus números cuentan los puntos del rayo; una pista subrayada ya tiene la cantidad pedida.
+**Símbolos y pistas:** Las flechas marcan la dirección y sus números cuentan los puntos del rayo; una pista con contorno y fondo de color ya tiene la cantidad pedida.
 
-**Controles:** Toca varias veces: marca → × (nota) → vacío. Una pista subrayada ya ve tantos puntos como indica. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+**Controles:** Toca varias veces: marca → × (nota) → vacío. Una pista con contorno y fondo de color ya ve tantos puntos como indica. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 **Primer enfoque:** Sigue cada rayo en la dirección de la flecha. Sigue hasta el borde: las otras pistas no bloquean el rayo.
 
