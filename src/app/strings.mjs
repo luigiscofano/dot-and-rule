@@ -1,3 +1,4 @@
+import {newGameCopy} from './new-game-copy.mjs';
 import {boardHintCopy} from './board-hint-copy.mjs';
 import {junctionHintCopy} from './junction-hint-copy.mjs';
 import {positionHintCopy} from './position-hint-copy.mjs';
@@ -8,6 +9,7 @@ import {deductionHintCopy} from './deduction-hint-copy.mjs';
 
 // Use chaves iguais em todos os idiomas; nomes de jogos são dados invariáveis.
 export const copy = {
+  ...newGameCopy,
   'about-project':['About the project','Sobre o projeto','Sobre el proyecto','À propos du projet'],
   'about-project-text':[
     'Luigi Scofano de Araujo created “Dot and Rule.” to bring pencil puzzles to the screen without losing what makes them work on paper. You can solve them digitally or with a pencil and paper, just like a sudoku.',

@@ -7,7 +7,7 @@ import {progressCount} from '../src/app/hub-extras.mjs';
 import {renderBoard} from '../src/app/boards.mjs';
 
 test('menu é a rota padrão e só aceita rotas de jogos do catálogo',()=>{
-  for(const value of ['', '#play', '#game-00', '#game-31', '#game-01-extra']) assert.equal(gameFromHash(value),null);
+  for(const value of ['', '#play', '#game-00', '#game-33', '#game-01-extra']) assert.equal(gameFromHash(value),null);
   for(const {id} of games) assert.equal(gameFromHash('#game-'+id),id);
 });
 test('o menu exibe todos os jogos em ordem editorial, em três seções de categoria',()=>{
@@ -18,7 +18,7 @@ test('o menu exibe todos os jogos em ordem editorial, em três seções de categ
     action:(id,label,options)=>`<button id="${id}" ${options.attrs??''}>${label}</button>`,completed:()=>0});
   assert.equal((html.match(/id="g\d+"/g)??[]).length,games.length);
   assert.deepEqual([...html.matchAll(/id="g(\d+)"/g)].map(match=>match[1]),[
-    '28','27','24','01','03','25','07','06','13','21','26','30','22','29','08','20',
+    '28','27','24','01','03','31','25','07','06','13','21','26','30','22','29','08','20','32',
   ]);
   assert.equal(games.find(game=>game.id==='21').group,'lines');
   assert.equal(games.find(game=>game.id==='22').group,'patterns');
@@ -152,7 +152,7 @@ test('o contador de todas as fases aparece em todos os cartões, inclusive com z
     const html=gameMenu({groups,games,numbers:catalogNumbers(groups,games),t:k=>k,compact,
       action:(id,label)=>`<button id="${id}">${label}</button>`,
       campaignProgress:id=>({total:campaignLevels(id).length,solved:id==='28'?2:0,solo:id==='28'?2:0,help:0})});
-    assert.equal((html.match(/class="guide-progress">0\/100<\/small>/g)||[]).length,15);
+    assert.equal((html.match(/class="guide-progress">0\/100<\/small>/g)||[]).length,17);
     assert.equal((html.match(/class="guide-progress">2\/100<\/small>/g)||[]).length,1);
   }
 });
@@ -163,8 +163,8 @@ test('calendário e fases conservam geometria e referência de degradê exclusiv
     action:(id,body,options)=>`<button id="${id}" aria-label="${options.label??''}">${body}</button>`,
     completed:()=>0,dailyStatus:()=>({solved:true,streak:2})});
   const both=render(false)+render(true),ids=[...both.matchAll(/<linearGradient id="(catalog-control-gradient-\d+)"/g)].map(match=>match[1]);
-  assert.equal(ids.length,64);
-  assert.equal(new Set(ids).size,64);
+  assert.equal(ids.length,72);
+  assert.equal(new Set(ids).size,72);
   for(const id of ids)assert.ok(both.includes('stroke="url(#'+id+')"'));
   for(const game of games){
     for(const [action,shape,width] of [['daily-calendar-','M3 9h14M7 3v4m6-4v4m-5 5h4','1.5'],['catalog-levels-','M4 14.5h4v-4h4v-4h4M4 17h12','1.45']]){

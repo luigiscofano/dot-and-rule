@@ -8,7 +8,7 @@ import {readBooklets,writeBooklets,includedPhases,paperIds} from '../src/app/pap
 import {catalogNumbers,gameMenu} from '../src/app/entrance.mjs';
 
 test('jogos legados saem do catálogo e preservam campanhas e partidas locais',()=>{
-  assert.equal(games.length,16);
+  assert.equal(games.length,18);
   const day=new Date('2026-12-21T00:00:00Z');
   const groups=['position','lines','patterns'];
   const menu=gameMenu({groups,games,numbers:catalogNumbers(groups,games),completed:()=>0,

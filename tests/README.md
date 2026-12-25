@@ -13,7 +13,7 @@ Use Node.js 22 or later. Run `node --test tests/logic.test.mjs` for the independ
 
 `print-browser.mjs` também verifica a superfície unificada dos cadernos pessoais em 320, 390 e 1440 px, nos quatro idiomas e dois temas, com criação, edição, reordenação, prévia de 1/2/4 fases, exclusão e recriação.
 
-`print-phase.test.mjs` e `print-browser.mjs` verificam a capa e as duas folhas de regras das revistas e cadernos, os 16 contrastes, o fundo branco, os desafios sem parágrafos repetidos, a paginação A4 real e a separação de quatro gabaritos por folha.
+`print-phase.test.mjs` e `print-browser.mjs` verificam a capa e as duas folhas de regras das revistas e cadernos, os 18 contrastes, o fundo branco, os desafios sem parágrafos repetidos, a paginação A4 real e a separação de quatro gabaritos por folha.
 
 `compact-hints-browser.mjs` audita os contornos internos das 16 peças, níveis iniciais e finais, celular e computador, claro e escuro; verifica também a região incompatível real de Perforate e a geometria das setas de Inflow.
 
@@ -160,7 +160,7 @@ A suíte de navegador cobre as três páginas do hub, a persistência de idioma/
 
 Os testes de regras ilustradas conferem que todos os jogos possuem pelo menos dois contrastes (solução correta e configuração que viola uma regra), verificados pelo validador real, textos nos quatro idiomas e figuras inertes. A validação visual cobre regras rápidas e Como jogar em diferentes larguras.
 
-A validação de vitória E2 em `victory-browser.mjs` conclui os 16 jogos com clique real no celular e computador. Verifica o centro da grade, assinatura autêntica, camada inerte, remoção após o efeito ou navegação, ausência de repetição após recarga, e movimento reduzido do sistema e das configurações.
+A validação de vitória E2 em `victory-browser.mjs` conclui os 18 jogos com clique real no celular e computador. Verifica o centro da grade, assinatura autêntica, camada inerte, remoção após o efeito ou navegação, ausência de repetição após recarga, e movimento reduzido do sistema e das configurações.
 
 `node --test tests/app-streak.test.mjs` verifica datas reais de vitória, múltiplos jogos, repetições, virada de Brasília, backups antigos e barra geral independente de filtro. `node tests/app-streak-browser.mjs` verifica a vitória real sem cronômetro, acordeão, filtros, total e sequência nos quatro idiomas, dois temas e duas larguras.
 
@@ -174,3 +174,5 @@ O teste `app-streak.test.mjs` também confere a janela de sete dias na virada de
 O teste print-browser.mjs verifica a estante separada, filtros de categorias, inserção de intervalo sem duplicação, reordenação individual, layouts visuais e os invariantes de impressão A4 nos quatro idiomas.
 
 `play-preferences.test.mjs` verifica migração, persistência entre abas, cópias antigas/novas, quatro idiomas e layout por caderno. `play-preferences-browser.mjs` usa a entrada real em 320, 390 e 1440 px, verifica confirmação/cancelamento da dica, preferência de regras rápidas, temas claro e escuro e novos cadernos.
+
+**Crownwake e Silk Mill:** `node --test tests/crownwake.test.mjs tests/silkmill.test.mjs` verifica oráculos independentes, 100 fases por jogo e 60 desafios de reserva por jogo. `quick-rules.test.mjs` cobre os 18 jogos e a consistência do texto nos quatro idiomas e na impressão. Os registros históricos de 16 jogos acima descrevem a edição anterior.

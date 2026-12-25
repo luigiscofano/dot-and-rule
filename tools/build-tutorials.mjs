@@ -61,7 +61,7 @@ function steps(id,l) {
   }
 }
 
-const tutorials=Object.fromEntries(games.map(({id,generate})=>{
+const tutorials=Object.fromEntries(games.filter(({id})=>!['31','32'].includes(id)).map(({id,generate})=>{
   // Ripple precisa mostrar mais de uma marca para ensinar a cobertura mínima.
   const seed=id==='03'?347848:347843+Number(id);
   // Exemplo muda de semente se algum tabuleiro oficial coincidir com ele.
@@ -75,7 +75,7 @@ const tutorials=Object.fromEntries(games.map(({id,generate})=>{
 }));
 const url=new URL('../src/app/tutorial-data.mjs',import.meta.url);
 const rows=Object.entries(tutorials).map(([id,data])=>'  '+JSON.stringify(id)+': '+JSON.stringify(data));
-const code='// Gerado por node tools/build-tutorials.mjs. Não edite manualmente.\nexport const tutorials = {\n'+rows.join(',\n')+'\n};\n';
+const code='// Gerado por node tools/build-tutorials.mjs. Não edite manualmente.\nimport {newTutorials} from \'./new-game-tutorials.mjs\';\nexport const tutorials = {\n  ...newTutorials,\n'+rows.join(',\n')+'\n};\n';
 if(process.argv.includes('--check')) {
   if(await readFile(url,'utf8')!==code) throw new Error('Atualize os exemplos dos tutoriais.');
 }else await writeFile(url,code);

@@ -11,12 +11,13 @@ import {layoutSize} from '../src/logic/placement.mjs';
 import {games01to10} from '../docs/edition/game-notes-first.mjs';
 import {games11to20} from '../docs/edition/games-11-20.mjs';
 import {games21to29} from '../docs/edition/game-notes-last.mjs';
+import {newGameNotes} from '../docs/edition/new-game-notes.mjs';
 import {backbeatNotes} from '../docs/edition/backbeat-notes.mjs';
 import {tactics} from '../docs/edition/tactics.mjs';
 
 // As fichas leem campanhas, geradores e tutoriais canônicos; não copiam respostas.
 const dimensions=(id, level)=>{
-  if(['12','20'].includes(id)) return {w:level.w,h:null,geometry:'ring'};
+  if(['12','20','31'].includes(id)) return {w:level.w,h:null,geometry:'ring'};
   if(id==='08') return {w:level.w,h:null,geometry:'triangle'};
   if(id==='16') {const [w,h]=layoutSize(id,level);return {w,h};}
   return {w:level.w,h:level.h??level.w};
@@ -34,7 +35,7 @@ const result=games.map(({id,title,group,generate})=>{
     const {level}=generate(2026,difficulty);
     return {difficulty,...dimensions(id,level),...(id==='30'?{model:level}:{}),metrics:signals(id,level),markup:renderBoard(id,level,newSession(level),key=>copy[key]?.[0]??key,false)};
   });
-  const notes={...games01to10,...games11to20,...games21to29,'30':backbeatNotes}[id];
+  const notes={...games01to10,...games11to20,...games21to29,'30':backbeatNotes,...newGameNotes}[id];
   const translations=languages.map((language,i)=>{
     const t=key=>copy[key]?.[i];
     const rule=t('rule-'+id), guide=t('guide-'+id), initial=technique[id]?.[i];

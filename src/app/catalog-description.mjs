@@ -1,5 +1,7 @@
 // Chamadas curtas do menu: não substituem as regras completas do jogo.
 const descriptions = {
+  '31':['Count steps to the next crown.','Conte os passos até a próxima coroa.','Cuenta los pasos hasta la siguiente corona.','Comptez les pas jusqu’à la prochaine couronne.'],
+  '32':['Weave symbols through the grid.','Entrelace símbolos pelo tabuleiro.','Entreteje símbolos por la cuadrícula.','Tissez les symboles à travers la grille.'],
   '01':['Reflect the marks across the axis.','Reflita as marcas no eixo.','Refleja las marcas en el eje.','Reflétez les marques par rapport à l’axe.'],
   '02':['Mark what doesn’t overlap.','Marque o que não coincide.','Marca lo que no coincide.','Marquez ce qui ne coïncide pas.'],
   '03':['Find the hidden dots.','Descubra onde vão os pontos.','Encuentra los puntos ocultos.','Trouvez les points cachés.'],

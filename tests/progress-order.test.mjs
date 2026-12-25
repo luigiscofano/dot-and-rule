@@ -6,7 +6,7 @@ import {moveProgressGame,normalizeProgressOrder,readProgressOrder,writeProgressO
 
 test('ordem editorial, personalização e persistência não alteram o catálogo',()=>{
   const defaults=[...catalogNumbers(['position','lines','patterns'],games).keys()];
-  assert.deepEqual(defaults,['28','27','24','01','03','25','07','06','13','21','26','30','22','29','08','20']);
+  assert.deepEqual(defaults,['28','27','24','01','03','31','25','07','06','13','21','26','30','22','29','08','20','32']);
   let raw=null;
   const storage={getItem:()=>raw,setItem:(_,value)=>{raw=value;}};
   assert.deepEqual(readProgressOrder(storage,defaults),defaults);

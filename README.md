@@ -4,7 +4,7 @@ Re-entering a puzzle starts with a fresh board; completion credit is kept. The o
 
 **Ready-made magazines:** every active game has an edition with 40 official puzzles (10 easy, 10 medium, 10 hard, 10 very hard), an editorial cover and numbered pages. Select 1, 2 or 4 puzzles per A4 sheet; the 40 compact solutions appear separately at the end, four per sheet. Choose 1–2 puzzles per sheet for larger boards. Personalized notebooks remain separate and allow reordering, adding and deleting saved phases.
 
-**Progress** highlights consecutive days with at least one real win in any game and difficulty (campaign, daily or random). A 1,600-level meter separates unassisted, assisted and older completions; expand **Progress by game** for the 16 individual bars, difficulty filter and custom ordering. Daily streaks remain below, per game. Victory dates start with this update and are included in backups; old completion dates cannot be reconstructed accurately. **On Paper** lets you save several named booklets on this device, add any of the 1,600 campaign levels across all 16 active games, and print one, two or four puzzles per A4 page, with answers at the end. Filter the preview and PDF to one game without changing the saved booklet. The booklet library lets you select, create and delete individual booklets with confirmation, without affecting game progress. The “Pencil Puzzles” subtitle appears in the header on every page and game screen. Progress defaults to the catalog order; use the stacked chevrons to open Reorder, then drag a raised game card or move it with arrows, save a personal order or restore the menu order. The editorial interface uses larger game emblems, rounded paper cards, solid-colored compact tiles and category-colored progress bars; the same game boards, rules, levels and print formats are preserved. Game cards lift subtly on mouse hover or sustained touch without changing their text or icon colours; reduced-motion preferences are respected. A seal over the upper-right corner of a game card marks completion of every official level: a blue check with a silver gradient frame for completed levels with help (or older records with unknown help status), and the original gold imperial outline with a gold gradient frame for levels all recorded without help. Asking for a hint now counts as help; earlier records are preserved. Every game card displays completed campaign levels out of the total, including 0/100 before the first win.
+**Progress** highlights consecutive days with at least one real win in any game and difficulty (campaign, daily or random). A 1,800-level meter separates unassisted, assisted and older completions; expand **Progress by game** for the 16 individual bars, difficulty filter and custom ordering. Daily streaks remain below, per game. Victory dates start with this update and are included in backups; old completion dates cannot be reconstructed accurately. **On Paper** lets you save several named booklets on this device, add any of the 1,800 campaign levels across all 18 active games, and print one, two or four puzzles per A4 page, with answers at the end. Filter the preview and PDF to one game without changing the saved booklet. The booklet library lets you select, create and delete individual booklets with confirmation, without affecting game progress. The “Pencil Puzzles” subtitle appears in the header on every page and game screen. Progress defaults to the catalog order; use the stacked chevrons to open Reorder, then drag a raised game card or move it with arrows, save a personal order or restore the menu order. The editorial interface uses larger game emblems, rounded paper cards, solid-colored compact tiles and category-colored progress bars; the same game boards, rules, levels and print formats are preserved. Game cards lift subtly on mouse hover or sustained touch without changing their text or icon colours; reduced-motion preferences are respected. A seal over the upper-right corner of a game card marks completion of every official level: a blue check with a silver gradient frame for completed levels with help (or older records with unknown help status), and the original gold imperial outline with a gold gradient frame for levels all recorded without help. Asking for a hint now counts as help; earlier records are preserved. Every game card displays completed campaign levels out of the total, including 0/100 before the first win.
 
 **Progress diary:** the last seven official dates (Brasília clock) show actual days with wins, together with today’s daily challenges. Your campaign always shows a global percentage and separate assistance counts. Expand the games, filter or reorder them, consult timed records, or open the first unfinished level in a suggested game. This is a new board, not a resumed attempt.
 
@@ -12,7 +12,7 @@ If an older menu is still showing, [open the current build](https://luigiscofano
 
 **Daily Puzzle** offers a separate board for every game, every day. Select a game in the menu to open today’s board. Use the calendar beside its card for earlier dates, and the steps icon next to the calendar for **Levels**. The campaign picker is also available inside the game. Daily progress is saved separately from the campaign; unfinished boards remain saved in their games.
 
-Each of the 16 active games has **100 campaign levels**: Easy (1–10), Medium (11–25), Hard (26–50), Very hard (51–75) and Extremely hard (76–100). Previous boards and saved progress retain their stable IDs. Of the 800 previous boards, 795 are unchanged and five historical Inflow boards were repaired to enforce a unique solution. Difficulty bands were reassigned; a few Inflow positions may move without changing saved identifiers. Difficulty follows reproducible, game-specific measures rather than a universal estimate of human effort. The ten-board tables below document the original campaign by stable ID, not its current displayed positions. [Campaign design and verification](docs/engenharia/campanha-50.md).
+Each of the 18 active games has **100 campaign levels**: Easy (1–10), Medium (11–25), Hard (26–50), Very hard (51–75) and Extremely hard (76–100). Previous boards and saved progress retain their stable IDs. Of the 800 previous boards, 795 are unchanged and five historical Inflow boards were repaired to enforce a unique solution. Difficulty bands were reassigned; a few Inflow positions may move without changing saved identifiers. Difficulty follows reproducible, game-specific measures rather than a universal estimate of human effort. The ten-board tables below document the original campaign by stable ID, not its current displayed positions. [Campaign design and verification](docs/engenharia/campanha-50.md).
 
 Since 22 December 2026, daily boards have been generated independently of the campaign. New daily boards are checked against all 100 campaign levels and the daily archive for the same game. The board is shared by all players and changes at midnight in São Paulo (America/Sao_Paulo). Difficulty rotates among Easy, Medium, Hard, Very hard and Extremely hard.
 Play in your browser. No sign-in required. On iPhone, open in Safari; to install, tap Share → Add to Home Screen.
@@ -946,6 +946,28 @@ Retired from the live catalogue; preserved with rules, strategy and level design
 
 </details>
 
+<details>
+<summary>31 · Crownwake</summary>
+
+[Crownwake](docs/crownwake.md) — 100 phases. The centre sets the required crown total; count from each numbered seat to the first other crown, clockwise if crowned and counterclockwise otherwise.
+
+[![Crownwake](docs/edition/31-crownwake/practice.png)](docs/edition/31-crownwake/practice.png)
+
+[PDF](docs/edition/31-crownwake/manual.pdf) · [README](docs/edition/31-crownwake/README.md) · [Source](src/logic/crownwake.mjs)
+
+</details>
+
+<details>
+<summary>32 · Silk Mill</summary>
+
+[Silk Mill](docs/edition/32-silk-mill/ENGINE.md) — 100 phases. Different symbols: cross keeps paths straight; curves swap paths. Equal symbols: diamond transforms both circle → triangle → square → circle. Empty tiles are unfinished.
+
+[![Silk Mill](docs/edition/32-silk-mill/practice.png)](docs/edition/32-silk-mill/practice.png)
+
+[PDF](docs/edition/32-silk-mill/manual.pdf) · [README](docs/edition/32-silk-mill/README.md) · [Source](src/logic/silkmill.mjs)
+
+</details>
+
 <a id="books"></a>
 ## Books
 
@@ -1013,8 +1035,10 @@ How to play now distinguishes permitted and forbidden moves, including edge case
 
 The catalogue shows today's difficulty next to campaign progress. Levels opens an overlay with all five bands and a shortcut to the first unsolved level; the board stays in place. Calendar streaks use the same Brasa gradient flame throughout. Page transitions move only the newly opened page, respecting reduced motion.
 
-Three thematic editions complement the per-game magazines: First steps (32), Weekly challenge (28), For experts (32).
+Three thematic editions complement the per-game magazines: First steps (36), Weekly challenge (28), For experts (36).
 
 </details>
 
 **On Paper library.** Open My booklets to create, edit or delete a named booklet. Pick a game and an optional end level to add a range (duplicates are skipped), expand the contiguous game groups to reorder individual levels, and choose a visual 1/2/4-puzzle A4 layout. Ready-made booklets is a separate shelf with three special editions and category filters. Existing saved layouts and print rules are unchanged.
+
+`node --test tests/crownwake.test.mjs tests/silkmill.test.mjs`

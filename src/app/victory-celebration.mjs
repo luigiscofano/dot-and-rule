@@ -88,7 +88,7 @@ function drawCelebration(time,orbit,confetti,badge,reveal,finalDot){
 // centro da grade mesmo se a janela ou o tamanho do tabuleiro mudar.
 function boardHost(root){
   const field=root.querySelector('.play-layout .field');
-  return field?.querySelector(':scope > .board, :scope > .graph, :scope > .cascade, :scope > .game-ring, :scope > .backbeat > .board');
+  return field?.querySelector(':scope > .board, :scope > .graph, :scope > .cascade, :scope > .game-ring, :scope > .backbeat > .board, :scope > .crownwake-board, :scope > .silk-board');
 }
 export function celebrateVictory(root,{reducedMotion=false}={}){
   const prefersReduced=matchMedia('(prefers-reduced-motion: reduce)');

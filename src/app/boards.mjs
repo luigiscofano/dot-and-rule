@@ -1,3 +1,4 @@
+import {crownwakeBoard,silkMillBoard,crownGlyph,silkGlyph} from './new-game-boards.mjs';
 import {ringIds, pulseTargets, pulses} from '../logic/rings.mjs';
 import {coverIds, rect, seamCount, underpassClue} from '../logic/covers.mjs';
 import {range} from '../logic/generate.mjs';
@@ -150,6 +151,8 @@ function cascade(l,s,t,done) {
 const slash = v => '<span aria-hidden="true" class="diagonal '+(v?'ascending':'descending')+'"></span>';
 // O cartão reutiliza o desenho da peça, mas não acrescenta controles ao tabuleiro.
 export function renderHintPiece(name,id){
+  if(name==="crown-piece")return crownGlyph;
+  if(name.startsWith("silk-"))return silkGlyph(["silk-straight","silk-bend","silk-diamond"].indexOf(name)+1);
   const index=['dot','triangle','square'].indexOf(name);
   if(index>=0) return symbol(index);
   if(name==='cross') return crossed;
@@ -420,6 +423,8 @@ function backbeatBoard({w,h,givens,quotas},s,t,done){
   return `<div class="backbeat" style="--n:${w};--h:${h}"><div class="backbeat-totals">${totals}</div><div class="board">${cells}</div><div class="backbeat-row-counts">${rowCounts}</div></div>`;
 }
 export function renderBoard(id, level, session, t, done) {
+  if(id==="31")return crownwakeBoard(level,session,t,done);
+  if(id==="32")return silkMillBoard(level,session,t,done);
   if(id==='30') return backbeatBoard(level,session,t,done);
   if(ringIds.includes(id)) return circularBoard(id,level,session,t,done);
   if(coverIds.includes(id)) return coverBoard(id,level,session,t,done);

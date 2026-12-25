@@ -1,3 +1,7 @@
+import {printCrown,printSilk} from './new-game-boards.mjs';
+import {newRules} from './new-game-copy.mjs';
+import {solveCrownwake} from '../logic/crownwake.mjs';
+import {solveSilkMill} from '../logic/silkmill.mjs';
 import {campaignEntry,campaignPosition} from './campaign-order.mjs';
 import { solveDeduction } from '../logic/deductions.mjs';
 import { solveTandem } from '../logic/tandem.mjs';
@@ -7,7 +11,9 @@ import { printPatterns } from './print-patterns.mjs';
 import { printRoutes } from './print-routes.mjs';
 import {editionCover,editionRules,editionCopy} from './print-edition.mjs';
 
-const extraGames=Object.freeze({...printGrids,...printPatterns,...printRoutes});
+const extraGames=Object.freeze({...printGrids,...printPatterns,...printRoutes,
+  "31":{rules:newRules["31"],draw:printCrown,solve:l=>solveCrownwake(l,{limit:1})[0]},
+  "32":{rules:newRules["32"],draw:printSilk,solve:l=>solveSilkMill(l,{}, {limit:1}).solutions[0]}});
 const originalIds=['25','28','27'];
 export const printGameIds=Object.freeze(games.map(({id})=>id));
 
@@ -167,9 +173,9 @@ export function magazineKeys(id,levels){
 }
 // Edições variadas para começar, praticar durante uma semana ou desafiar especialistas.
 const mixedEditions={
-  intro:{name:['First steps','Primeiros passos','Primeros pasos','Premiers pas'],tiers:['easy','easy'],description:['32 easy puzzles','32 puzzles fáceis','32 puzzles fáciles','32 grilles faciles']},
+  intro:{name:['First steps','Primeiros passos','Primeros pasos','Premiers pas'],tiers:['easy','easy'],description:[`${2*printGameIds.length} easy puzzles`,`${2*printGameIds.length} puzzles fáceis`,`${2*printGameIds.length} puzzles fáciles`,`${2*printGameIds.length} grilles faciles`]},
   week:{name:['Weekly challenge','Desafio da semana','Reto de la semana','Défi de la semaine'],tiers:['easy','medium','hard','expert'],description:['28 puzzles · 7 days','28 puzzles · 7 dias','28 puzzles · 7 días','28 grilles · 7 jours']},
-  experts:{name:['For experts','Para especialistas','Para expertos','Pour experts'],tiers:['expert','extreme'],description:['32 advanced puzzles','32 puzzles avançados','32 puzzles avanzados','32 grilles avancées']},
+  experts:{name:['For experts','Para especialistas','Para expertos','Pour experts'],tiers:['expert','extreme'],description:[`${2*printGameIds.length} advanced puzzles`,`${2*printGameIds.length} puzzles avançados`,`${2*printGameIds.length} puzzles avanzados`,`${2*printGameIds.length} grilles avancées`]},
 };
 export const mixedMagazineIds=Object.freeze(Object.keys(mixedEditions));
 export function mixedMagazine(id,language,levelsFor){
@@ -247,7 +253,7 @@ const printCSS = [
   '.magazine-rules { --ink:#000; --red:#111; --paper:#fff; --fine:#999; --wash:#eee; --structure:#888; --fade:#555; --rule-link:#000; --rule-positive:#000; --rule-good-wash:#fff; --rule-bad-wash:#fff; --rule-link-wash:#fff; box-sizing:border-box; height:256mm; display:flex; flex-direction:column; font:9pt/1.23 Arial,sans-serif; print-color-adjust:exact }',
   '.magazine-rules > h2 { font:700 21pt Georgia,serif; margin:0 0 3mm; border-bottom:1px solid #999; padding-bottom:2mm }',
   '.magazine-rules > h2 small { font:10pt Arial,sans-serif; float:right }',
-  '.edition-rule-grid { flex:1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(4,minmax(0,1fr)); column-gap:6mm; min-height:0 }',
+  '.edition-rule-grid { flex:1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(5,minmax(0,1fr)); column-gap:6mm; min-height:0 }',
   '.edition-rule { min-width:0; min-height:0; display:flex; flex-direction:column; border-bottom:1px solid #ddd; padding:2mm 0 1.5mm; break-inside:avoid }',
   '.edition-rule h3 { font:700 13pt Georgia,serif; margin:0 0 1mm }',
   '.edition-rule p { font:8.5pt/1.24 Arial,sans-serif; margin:0 0 1mm }',

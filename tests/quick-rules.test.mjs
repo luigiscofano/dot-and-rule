@@ -9,6 +9,8 @@ import {revealHintNotice} from '../src/app/hint-viewport.mjs';
 import {games} from '../src/app/session.mjs';
 import {copy} from '../src/app/strings.mjs';
 import {childShape} from '../src/logic/deductions.mjs';
+import {newRules} from '../src/app/new-game-copy.mjs';
+import {editionRules} from '../src/app/print-edition.mjs';
 
 test('regras rápidas mostram a configuração resolvida e o contraste, sem controles',()=>{
   for(const {id} of games)for(const [i,lang] of ['en','pt-BR','es','fr'].entries()){
@@ -22,6 +24,7 @@ test('regras rápidas mostram a configuração resolvida e o contraste, sem cont
     assert.match(html,/rule-example-bad/);
     assert.doesNotMatch(html,/<button|data-action=/,id);
     assert.equal((html.match(/class="quick-illustration"/g)||[]).length,2);
+    if(['31','32'].includes(id))assert.equal((html.match(/class="quick-change"/g)||[]).length,2);
   }
 });
 
@@ -80,7 +83,7 @@ test('cartão abaixo de uma grade alta sobe para perto da casa, sem botão nem s
   assert.ok(moved);assert.deepEqual(shifts,[['note','nearest']]);
 });
 
-test('as prévias aprovadas usam solução válida e um contraste específico para os 16 jogos',()=>{
+test('as prévias aprovadas usam solução válida e um contraste específico para todos os jogos',()=>{
   for(const {id} of games){
     const ex=quickRuleExample(id);
     assert.ok(won(id,ex.level,ex.good),id);
@@ -98,4 +101,21 @@ test('as prévias aprovadas usam solução válida e um contraste específico pa
   const ripple=quickRuleExample('03');
   assert.equal(ripple.good.board.dots.length,1);
   assert.ok(!won('03',ripple.level,{...ripple.good,board:{...ripple.good.board,dots:[]}}));
+});
+
+test('Crownwake e Silk Mill mantêm a explicação clara no app e nas duas folhas de regras',()=>{
+  for(const [i,lang] of ['en','pt-BR','es','fr'].entries()){
+    const edition=editionRules(i);
+    for(const id of ['31','32']){
+      assert.equal(quickRuleCopy(id,lang)[0],newRules[id][i]);
+      assert.ok(edition.includes(newRules[id][i]),id+' '+lang);
+    }
+  }
+  const crown=newRules['31'][1];
+  assert.match(crown,/horário se tiver coroa, anti-horário se não tiver/);
+  assert.match(crown,/Não conte o próprio assento/);
+  const silk=newRules['32'][1];
+  assert.match(silk,/cruz segue reto e as curvas trocam os caminhos/);
+  assert.match(silk,/losango é obrigatório/);
+  assert.match(silk,/círculo para triângulo, triângulo para quadrado ou quadrado para círculo/);
 });

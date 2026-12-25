@@ -33,14 +33,14 @@ try{
     await page.locator('.field').waitFor();
     assert.equal(await page.locator('[data-action="print-phase"]').count(),0);
     await page.goto(origin+'/#paper');
-    assert.equal(await page.locator('#paper-add-game option').count(),16);
-    assert.equal(await page.locator('#paper-filter option').count(),17);
+    assert.equal(await page.locator('#paper-add-game option').count(),18);
+    assert.equal(await page.locator('#paper-filter option').count(),19);
 
-    const displayOrder=['28','27','24','01','03','25','07','06','13','21','26','30','22','29','08','20'];
+    const displayOrder=['28','27','24','01','03','31','25','07','06','13','21','26','30','22','29','08','20','32'];
     assert.deepEqual(await page.locator('#paper-add-game option').evaluateAll(options=>options.map(o=>o.value)),displayOrder);
     assert.deepEqual(await page.locator('#paper-filter option').evaluateAll(options=>options.map(o=>o.value).filter(Boolean)),displayOrder);
     await page.locator('.paper-tabs [data-action=paper-tab-ready]').click();
-    assert.equal(await page.locator('.paper-magazine-grid .paper-magazine-card').count(),16);
+    assert.equal(await page.locator('.paper-magazine-grid .paper-magazine-card').count(),18);
     assert.deepEqual(await page.locator('.paper-magazine-grid .paper-magazine-card').evaluateAll(cards=>cards.map(c=>c.dataset.action.slice(-2))),displayOrder);
     for(const [id,category] of [['21','lines'],['22','patterns']]){
       assert.equal(await page.locator('[data-action=paper-magazine-'+id+'] .paper-mini-cover').getAttribute('data-category'),category);
@@ -50,12 +50,12 @@ try{
     const magazine=page.locator('.paper-preview-dialog');
     const verifyEdition=async dialog=>{
       assert.equal(await dialog.locator('.magazine-cover').count(),1);
-      assert.deepEqual(await dialog.locator('.magazine-rules').evaluateAll(sheets=>sheets.map(sheet=>sheet.querySelectorAll('[data-print-rule]').length)),[8,8]);
+      assert.deepEqual(await dialog.locator('.magazine-rules').evaluateAll(sheets=>sheets.map(sheet=>sheet.querySelectorAll('[data-print-rule]').length)),[9,9]);
       const ids=await dialog.locator('[data-print-rule]').evaluateAll(items=>items.map(el=>el.dataset.printRule));
-      assert.equal(new Set(ids).size,16);
+      assert.equal(new Set(ids).size,18);
       assert.ok(await dialog.locator('.paper-print-page, .paper-print-sheet, .paper-print-sheet svg').evaluateAll(items=>items.every(el=>getComputedStyle(el).backgroundColor==='rgb(255, 255, 255)')));
       assert.equal(await dialog.locator('article .paper-print-rules').count(),0);
-      assert.equal(await dialog.locator('.edition-rule-diagrams svg').count(),32);
+      assert.equal(await dialog.locator('.edition-rule-diagrams svg').count(),36);
       assert.ok(await dialog.locator('.edition-rule-diagrams svg').evaluateAll(items=>items.every(el=>{const b=el.getBoundingClientRect(),p=el.closest('figure').getBoundingClientRect();return b.width>0&&b.height>0&&b.left>=p.left-1&&b.right<=p.right+1;})));
     };
     await verifyEdition(magazine);
@@ -149,14 +149,16 @@ try{
       }
       await page.locator('[data-action=paper-layout-4]').click();
       await previewButton.click();
-      assert.equal(await preview.locator('article').count(),16);
+      assert.equal(ids.length,18);
+      assert.equal(await preview.locator('article').count(),ids.length);
       assert.ok(await preview.locator('article svg').evaluateAll(boards=>boards.every(board=>{
         const bounds=board.getBoundingClientRect(),page=board.closest('article').getBoundingClientRect();
         return bounds.width>0&&bounds.height>0&&bounds.left>=page.left-1&&bounds.right<=page.right+1;
       })));
       await preview.locator('[data-print-booklet]').click();
       const bookPdf=await page.pdf({format:'A4'});
-      assert.equal((bookPdf.toString('latin1').match(/\/Type\s*\/Page\b/g)??[]).length,11);
+      // Capa, duas páginas de regras, folhas de jogos e de gabaritos.
+      assert.equal((bookPdf.toString('latin1').match(/\/Type\s*\/Page\b/g)??[]).length,3+2*Math.ceil(ids.length/4));
       await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
       await preview.locator('form button').click();
     }
@@ -213,7 +215,7 @@ try{
             })&&document.documentElement.scrollWidth<=innerWidth+1;
         });
         await page.locator('.paper-tabs [data-action=paper-tab-ready]').click();
-        assert.equal(await page.locator('.paper-magazines .paper-magazine-card').count(),19);
+        assert.equal(await page.locator('.paper-magazines .paper-magazine-card').count(),21);
         await page.locator('[data-action=paper-category-lines]').click();
         assert.equal(await page.locator('.paper-magazine-grid .paper-magazine-card').count(),5);
         await page.locator('.paper-tabs [data-action=paper-tab-mine]').click();

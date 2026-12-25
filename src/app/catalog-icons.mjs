@@ -1,6 +1,8 @@
 // Símbolos editoriais: cada objeto remete à regra, sem reproduzir o tabuleiro.
 // As chaves são os IDs estáveis, não a posição exibida no catálogo.
 const shapes = Object.freeze({
+  '31': `<path d="M4 8l6 5 6-9 6 9 6-5-3 15H7zM8 27h16"/>`,
+  '32': `<path d="M4 4h24v24H4zM16 4v7m0 10v7M4 16h7m10 0h7M16 11l5 5-5 5-5-5z"/>`,
   '01': `<path d="M16 5v22m0-13C12 6 4 6 4 13c0 4 5 5 7 4-4 2-3 7 1 7 2 0 3-2 4-5m0-5c4-8 12-8 12-1 0 4-5 5-7 4 4 2 3 7-1 7-2 0-3-2-4-5"/>`, // Mirror Line
   '02': `<path fill="currentColor" stroke="none" d="m10 23-5-5a3 3 0 0 1 0-4L16 4a3 3 0 0 1 4 0l7 7a3 3 0 0 1 0 4l-8 8Zm2-13-6 6 6 5h6l3-3Z"/><path d="M11 24h11m3 3h3m-9 1h2"/>`, // Blackout
   '03': `<path fill="currentColor" stroke="none" d="M16 3c2.3 4.4 6 7 6 11.4a6 6 0 0 1-12 0C10 10 13.7 7.4 16 3Zm-3 10.9a3.2 3.2 0 0 0 3 3.2v-1.6c-1 .1-1.7-.6-1.7-1.6Z"/><path d="M8 17.5c-3.4 1-5.5 2.7-5.5 4.5 0 3.4 6 6 13.5 6s13.5-2.6 13.5-6c0-1.8-2.1-3.5-5.5-4.5M9 22c1.6.9 4.2 1.5 7 1.5s5.4-.6 7-1.5"/>`, // Ripple

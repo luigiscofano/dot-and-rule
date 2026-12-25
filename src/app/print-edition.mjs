@@ -2,6 +2,7 @@ import {catalogNumbers,wordmark} from './entrance.mjs';
 import {games} from './session.mjs';
 import {quickRuleCopy,quickRuleExample} from './quick-rule-data.mjs';
 import {quickRulePlate} from './quick-rule-plates.mjs';
+import {newRules} from './new-game-copy.mjs';
 import {printPatterns} from './print-patterns.mjs';
 import {printRoutes} from './print-routes.mjs';
 
@@ -52,6 +53,8 @@ function ruleEntry(id,language){
   return `<div class="edition-rule" data-print-rule="${id}"><h3>${gameTitle(id)}</h3><p>${esc(rule)}</p><div class="edition-rule-diagrams"><figure><figcaption>✓</figcaption>${plate('good')}</figure><figure><figcaption>×</figcaption>${plate('bad')}</figure></div></div>`;
 }
 const paperCopy={
+  '31':newRules['31'],
+  '32':newRules['32'],
   '03':['Use the fewest possible dots (the stated total). Each clue gives the distance, in horizontal and vertical steps, to the nearest dot.',
     'Use o menor número possível de pontos (total indicado). Cada pista indica a distância em passos horizontais e verticais até o ponto mais próximo.',
     'Usa la menor cantidad posible de puntos (total indicado). Cada pista indica la distancia en pasos horizontales y verticales al punto más cercano.',
@@ -67,5 +70,5 @@ const paperCopy={
 const gameTitle=id=>esc(games.find(game=>game.id===id).title);
 export function editionRules(language){
   const [title,,,,page]=editionCopy(language),order=[...catalogNumbers(['position','lines','patterns'],games).keys()];
-  return [0,1].map(index=>`<section class="paper-print-page magazine-rules" data-rules-page="${index+1}"><h2>${title} <small>${index+1}/2</small></h2><div class="edition-rule-grid">${order.slice(index*8,index*8+8).map(id=>ruleEntry(id,language)).join('')}</div><footer class="magazine-page-number">${page} ${index+2}</footer></section>`).join('');
+  return [0,1].map(index=>`<section class="paper-print-page magazine-rules" data-rules-page="${index+1}"><h2>${title} <small>${index+1}/2</small></h2><div class="edition-rule-grid">${order.slice(index*9,index*9+9).map(id=>ruleEntry(id,language)).join('')}</div><footer class="magazine-page-number">${page} ${index+2}</footer></section>`).join('');
 }

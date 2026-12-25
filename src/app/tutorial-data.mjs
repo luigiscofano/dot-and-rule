@@ -1,5 +1,7 @@
 // Gerado por node tools/build-tutorials.mjs. Não edite manualmente.
+import {newTutorials} from './new-game-tutorials.mjs';
 export const tutorials = {
+  ...newTutorials,
   "13": {"seed":347856,"level":{"w":4,"h":4,"c":[[0,0,2],[0,1,1],[1,1,1],[1,2,0],[2,1,2],[2,2,1]]},"steps":[{"moves":[["cell",0],["cell",1]],"focus":[0,1]},{"moves":[["cell",2],["cell",6]],"focus":[2,6]},{"moves":[["cell",3],["cell",7]],"focus":[3,7]},{"moves":[["cell",4],["cell",5]],"focus":[4,5]},{"moves":[["cell",8],["cell",12]],"focus":[8,12]},{"moves":[["cell",9],["cell",10]],"focus":[9,10]},{"moves":[["cell",11],["cell",15]],"focus":[11,15]},{"moves":[["cell",13],["cell",14]],"focus":[13,14]}]},
   "20": {"seed":347863,"level":{"w":6,"v":[5,3,6,2,4,1],"c":[5,7,9]},"steps":[{"moves":[["cell",0],["cell",3]],"focus":[0,3]},{"moves":[["cell",1],["cell",2]],"focus":[1,2]},{"moves":[["cell",4],["cell",5]],"focus":[4,5]}]},
   "21": {"seed":347864,"level":{"w":3,"c":[2,0,1,1,1,0],"givens":{"1":1,"2":0,"4":0,"7":0,"8":0}},"steps":[{"moves":[["cell",0],["shape",0]],"focus":[0]},{"moves":[["cell",3],["shape",0]],"focus":[3]},{"moves":[["cell",5],["shape",0]],"focus":[5]},{"moves":[["cell",6],["shape",1]],"focus":[6]}]},

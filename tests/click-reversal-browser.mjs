@@ -9,7 +9,7 @@ import {solveRings} from '../src/logic/rings.mjs';
 import {solveHalfway} from '../src/logic/paired-routes.mjs';
 
 const pairs=['13','20','22','24'];
-const singles=['01','03','06','07','08','21','25','26','27','28','29','30'];
+const singles=['01','03','06','07','08','21','25','26','27','28','29','30','31','32'];
 const engine=({chromium,firefox,webkit})[process.env.DAR_BROWSER??'chromium'];
 const browser=await engine.launch({headless:true});
 const url=process.env.APP_URL??'http://127.0.0.1:8765';
@@ -54,7 +54,7 @@ try{
               const s=newSession(level);
               return playMove(id,level,s,'cycle',i).reason===null&&cellMark(id,s,i)!==null;
             });
-            steps=id==='08'?4:3;
+            steps=['08','32'].includes(id)?4:3;
           }else if(id==='06'){
             const graph=flowChannels(level);
             i=graph.findIndex((options,i)=>i!==level.root&&options.length);
@@ -70,7 +70,7 @@ try{
           assert.deepEqual((await session()).board,initial.board,id);
         }
       }
-      console.log('Cliques reversíveis: 16 jogos, '+(phone?'toque':'mouse'));
+      console.log('Cliques reversíveis: 18 jogos, '+(phone?'toque':'mouse'));
     }finally{await page.close();}
   }
 }finally{await browser.close();}

@@ -20,7 +20,7 @@ const interactions={
   '17':['c0'], '20':['c0','c1'],
   '21':['c0'], '22':['c6','c0'], '23':['c6'], '24':['c7','c1'],
   '25':['c0'], '26':['l3','c0'], '27':['c0'],
-  '28':['first-cell','first-cell'], '29':['first-cell','first-cell'], '30':['first-cell'],
+  '28':['first-cell','first-cell'], '29':['first-cell','first-cell'], '30':['first-cell'], '31':['c0'], '32':['c1'],
 };
 const layout=[
   {device:'desktop',viewport:{width:1440,height:1000},hasTouch:false,isMobile:false},
@@ -65,6 +65,8 @@ const moment={
   '28':'Hipótese marcada sem confirmar uma ligação.',
   '29':'Primeiro símbolo numa grade de pistas compartilhadas.',
   '30':'Primeira batida na grade de intervalos e cotas por coluna.',
+  '31':'Uma coroa colocada no anel de assentos.',
+  '32':'Primeira peça editável no cruzamento de dois fios.',
 };
 const thumbnail=(record,label)=>`[![${label}](${record.preview})](${record.file})`;
 function galleryMarkdown(){

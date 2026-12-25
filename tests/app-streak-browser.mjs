@@ -21,7 +21,7 @@ try{
     const details=page.locator('#game-progress-details'),grid=details.locator('.extra-progress-grid');
     const total=page.locator('.progress-overall progress');
     await total.waitFor({state:'attached'});
-    assert.equal(await total.getAttribute('max'),'1600');assert.equal(await total.getAttribute('value'),'3');
+    assert.equal(await total.getAttribute('max'),'1800');assert.equal(await total.getAttribute('value'),'3');
     assert.equal(await details.evaluate(el=>el.open),false);assert.equal(await grid.isVisible(),false);
     assert.match(await page.locator('.progress-app-streak strong').textContent(),/^2 /);
     const week=page.locator('.progress-week');
@@ -34,10 +34,10 @@ try{
     const summary=details.locator('summary');
     await summary.focus();await summary.press('Enter');await grid.waitFor();
     assert.equal(await summary.evaluate(el=>document.activeElement===el),true);
-    assert.equal(await grid.locator('.extra-progress-card').count(),16);
+    assert.equal(await grid.locator('.extra-progress-card').count(),18);
     await page.locator('#progress-tier').selectOption('extreme');
     assert.equal(await details.evaluate(el=>el.open),true);
-    assert.equal(await total.getAttribute('max'),'1600');assert.equal(await total.getAttribute('value'),'3');
+    assert.equal(await total.getAttribute('max'),'1800');assert.equal(await total.getAttribute('value'),'3');
     assert.equal(await grid.locator('progress').first().getAttribute('max'),'25');
     await page.locator('#progress-tier').selectOption('all');
     await details.locator('summary').click();

@@ -1,6 +1,6 @@
 **[Jugar en el móvil](https://luigiscofano.github.io/dot-and-rule/)** · **[Jugar en el ordenador](https://luigiscofano.github.io/dot-and-rule/)**
 
-**Progreso** muestra la racha de días con al menos una victoria real en cualquier juego o dificultad (campaña, diario o aleatorio). La barra global de 1.600 niveles distingue victorias con ayuda, sin ayuda y registros antiguos; abre **Progreso por juego** para las 16 barras, el filtro y el orden personalizado. Las rachas diarias permanecen en cada juego. Las fechas de victoria se registran desde esta actualización y se incluyen en las copias de seguridad. La llama Brasa, la marca azul con marco plateado y la corona original con contorno y marco dorados utilizan degradados suaves.
+**Progreso** muestra la racha de días con al menos una victoria real en cualquier juego o dificultad (campaña, diario o aleatorio). La barra global de 1.800 niveles distingue victorias con ayuda, sin ayuda y registros antiguos; abre **Progreso por juego** para las 18 barras, el filtro y el orden personalizado. Las rachas diarias permanecen en cada juego. Las fechas de victoria se registran desde esta actualización y se incluyen en las copias de seguridad. La llama Brasa, la marca azul con marco plateado y la corona original con contorno y marco dorados utilizan degradados suaves.
 
 **Diario de progreso:** los últimos siete días oficiales (hora de Brasilia) muestran las fechas reales de victoria junto con los retos de hoy. La campaña muestra el porcentaje global y los tipos de ayuda; abre los juegos, filtra o reordena, consulta tus récords o elige el primer nivel pendiente de un juego sugerido. Empieza un tablero nuevo, no una partida reanudada.
 
@@ -8,13 +8,13 @@ Al salir y volver a entrar en un nivel, la cuadrícula empieza de cero y se mant
 
 **Revistas preparadas:** cada juego activo tiene una edición con 40 niveles oficiales (10 fáciles, 10 medios, 10 difíciles y 10 muy difíciles), portada editorial y páginas numeradas. Selecciona 1, 2 o 4 juegos por hoja A4; las 40 soluciones compactas se presentan al final, cuatro por hoja. Para cuadrículas grandes, elige 1–2 juegos por hoja. Los cuadernos personalizados se conservan separados y permiten reordenar, añadir y retirar niveles.
 
-**Progreso** muestra los niveles de campaña resueltos por juego, distinguiendo los resultados con ayuda, sin ayuda y antiguos. **En papel** permite guardar varios cuadernos con nombre en este dispositivo, añadir cualquiera de los 1.600 niveles de campaña de los 16 juegos activos e imprimir uno, dos o cuatro juegos por página A4, con soluciones al final. Puedes filtrar la vista previa y el PDF a un solo juego sin cambiar el cuaderno guardado. En Mis cuadernos, selecciona, crea o elimina cuadernos individualmente con confirmación, sin afectar el progreso de los juegos. El subtítulo «Pencil Puzzles» aparece en la cabecera de todas las páginas y pantallas de juego. Progreso usa por defecto el orden del catálogo; pulsa el icono de dos flechas para abrir Reordenar; arrastra la tarjeta elevada o usa las flechas, guarda tu orden o restaura el del menú. La interfaz editorial presenta emblemas mayores, tarjetas de papel redondeadas, bloques compactos de color y barras de progreso por categoría; conserva tableros, reglas, niveles e impresión. Las tarjetas se elevan sutilmente al pasar el ratón o mantener el toque, sin cambiar el color del texto ni de los iconos; se respeta la preferencia de movimiento reducido. Un sello en la esquina superior derecha de la tarjeta indica que se han completado todos los niveles oficiales: una marca azul con marco plateado si hubo ayuda (o existen registros antiguos sin estado conocido) y la corona imperial original con marco y contorno dorados si todos constan sin ayuda. Pedir una pista ahora también cuenta como ayuda; se conservan los registros anteriores. Todas las tarjetas muestran el contador de niveles de campaña, incluso 0/100 antes de la primera victoria.
+**Progreso** muestra los niveles de campaña resueltos por juego, distinguiendo los resultados con ayuda, sin ayuda y antiguos. **En papel** permite guardar varios cuadernos con nombre en este dispositivo, añadir cualquiera de los 1.800 niveles de campaña de los 18 juegos activos e imprimir uno, dos o cuatro juegos por página A4, con soluciones al final. Puedes filtrar la vista previa y el PDF a un solo juego sin cambiar el cuaderno guardado. En Mis cuadernos, selecciona, crea o elimina cuadernos individualmente con confirmación, sin afectar el progreso de los juegos. El subtítulo «Pencil Puzzles» aparece en la cabecera de todas las páginas y pantallas de juego. Progreso usa por defecto el orden del catálogo; pulsa el icono de dos flechas para abrir Reordenar; arrastra la tarjeta elevada o usa las flechas, guarda tu orden o restaura el del menú. La interfaz editorial presenta emblemas mayores, tarjetas de papel redondeadas, bloques compactos de color y barras de progreso por categoría; conserva tableros, reglas, niveles e impresión. Las tarjetas se elevan sutilmente al pasar el ratón o mantener el toque, sin cambiar el color del texto ni de los iconos; se respeta la preferencia de movimiento reducido. Un sello en la esquina superior derecha de la tarjeta indica que se han completado todos los niveles oficiales: una marca azul con marco plateado si hubo ayuda (o existen registros antiguos sin estado conocido) y la corona imperial original con marco y contorno dorados si todos constan sin ayuda. Pedir una pista ahora también cuenta como ayuda; se conservan los registros anteriores. Todas las tarjetas muestran el contador de niveles de campaña, incluso 0/100 antes de la primera victoria.
 
 Si aún aparece el menú antiguo, [abre la edición actual](https://luigiscofano.github.io/dot-and-rule/jogar/) en el mismo navegador. No borres los datos del sitio: allí se guarda tu progreso.
 
 El **Reto del día** ofrece un tablero distinto por juego, todos los días. Selecciona un juego en el menú para abrir el reto de hoy. Usa el calendario junto a la tarjeta para elegir otra fecha y el icono de escalones para abrir **Niveles**. También puedes elegir un nivel dentro del juego. El progreso se guarda por separado y las partidas pendientes siguen guardadas en sus juegos.
 
-Cada uno de los 16 juegos activos tiene **100 niveles de campaña**: Fácil (1–10), Medio (11–25), Difícil (26–50), Muy difícil (51–75) y Extremadamente difícil (76–100). Los tableros anteriores y el progreso conservan sus identificadores. De los 800 tableros anteriores, 795 no cambian y cinco tableros históricos de Inflow se corrigieron para garantizar una solución única. Se reclasificaron las dificultades; algunas posiciones de Inflow pueden cambiar sin alterar los identificadores guardados. La dificultad sigue medidas reproducibles propias de cada juego, no una estimación universal del esfuerzo humano. Las tablas de diez tableros documentan la campaña original mediante identificadores estables, no las posiciones actuales. [Diseño y validación de la campaña](docs/engenharia/campanha-50.md).
+Cada uno de los 18 juegos activos tiene **100 niveles de campaña**: Fácil (1–10), Medio (11–25), Difícil (26–50), Muy difícil (51–75) y Extremadamente difícil (76–100). Los tableros anteriores y el progreso conservan sus identificadores. De los 800 tableros anteriores, 795 no cambian y cinco tableros históricos de Inflow se corrigieron para garantizar una solución única. Se reclasificaron las dificultades; algunas posiciones de Inflow pueden cambiar sin alterar los identificadores guardados. La dificultad sigue medidas reproducibles propias de cada juego, no una estimación universal del esfuerzo humano. Las tablas de diez tableros documentan la campaña original mediante identificadores estables, no las posiciones actuales. [Diseño y validación de la campaña](docs/engenharia/campanha-50.md).
 
 Desde el 22 de diciembre de 2026, los tableros diarios se generan desde cero. Los nuevos tableros diarios se comparan con los 100 niveles de la campaña y el archivo diario del mismo juego. El tablero es igual para todos y cambia a medianoche de São Paulo (America/Sao_Paulo). La dificultad varía entre Fácil, Medio, Difícil, Muy difícil y Extremadamente difícil.
 Juega en el navegador sin iniciar sesión. En iPhone, abre Safari; para instalar, pulsa Compartir → Añadir a pantalla de inicio.
@@ -40,7 +40,7 @@ Colección editorial de pasatiempos de lápiz y papel, con juegos de lógica vis
 
 [![Tandem · Capturas reales](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-La referencia aprobada contiene 145 tableros. La aplicación vincula 16 motores a 100 tableros de campaña por juego y cinco niveles con semilla (Fácil, Medio, Difícil, Muy difícil y Extremadamente difícil; [cómo se verifica la dificultad](docs/engenharia/dificuldade-muito-dificil.md)). Un tablero jugable aún puede estar en evaluación de dificultad.
+La referencia aprobada contiene 145 tableros. La aplicación vincula 18 motores a 100 tableros de campaña por juego y cinco niveles con semilla (Fácil, Medio, Difícil, Muy difícil y Extremadamente difícil; [cómo se verifica la dificultad](docs/engenharia/dificuldade-muito-dificil.md)). Un tablero jugable aún puede estar en evaluación de dificultad.
 
 Las nuevas partidas Muy difícil se comparan con el nivel 10 original de cada juego por tamaño y por complejidad de sus pistas o recorridos.
 
@@ -51,7 +51,7 @@ El repositorio no está desplegado públicamente.
 <a id="play"></a>
 La biblioteca de cuadernos personales, el nombre, el contenido y las opciones de impresión comparten una misma superficie con separadores discretos. Las revistas preparadas permanecen en su propia estantería.
 
-Cada revista preparada y cuaderno personal empieza con una portada editorial blanca y dos hojas A4 de reglas rápidas, ocho juegos por hoja (los 16 activos). Ejemplos monocromáticos correctos e incorrectos acompañan las reglas. Los desafíos solo muestran título, nivel, tablero y pistas específicas sobre fondo blanco en vista previa y PDF; las soluciones compactas van al final, cuatro por hoja.
+Cada revista preparada y cuaderno personal empieza con una portada editorial blanca y dos hojas A4 de reglas rápidas, nueve juegos por hoja (los 16 activos). Ejemplos monocromáticos correctos e incorrectos acompañan las reglas. Los desafíos solo muestran título, nivel, tablero y pistas específicas sobre fondo blanco en vista previa y PDF; las soluciones compactas van al final, cuatro por hoja.
 
 Los contornos de ayuda quedan dentro de las piezas, incluso en los bordes del tablero y junto al eje del espejo. Inflow colorea todo el canal activo de azul y separa las flechas opuestas; un rectángulo incompatible de Perforate tiene perímetro rojo y rayado interior, con la tarjeta de ayuda neutra.
 
@@ -946,6 +946,28 @@ Retirados del catálogo jugable; conservados con reglas, estrategias y diseño d
 
 </details>
 
+<details>
+<summary>31 · Crownwake</summary>
+
+[Crownwake](docs/crownwake.md) — 100 fases. El centro indica el total de coronas; cuenta desde cada asiento numerado hasta la primera otra corona en sentido horario si tiene corona y antihorario si no.
+
+[![Crownwake](docs/edition/31-crownwake/practice.png)](docs/edition/31-crownwake/practice.png)
+
+[PDF](docs/edition/31-crownwake/manual.pdf) · [README](docs/edition/31-crownwake/README.md) · [Source](src/logic/crownwake.mjs)
+
+</details>
+
+<details>
+<summary>32 · Silk Mill</summary>
+
+[Silk Mill](docs/edition/32-silk-mill/ENGINE.md) — 100 fases. Símbolos distintos: la cruz mantiene los caminos rectos y las curvas los intercambian. Símbolos iguales: el rombo transforma ambos en el ciclo círculo → triángulo → cuadrado → círculo. Una casilla vacía queda por resolver.
+
+[![Silk Mill](docs/edition/32-silk-mill/practice.png)](docs/edition/32-silk-mill/practice.png)
+
+[PDF](docs/edition/32-silk-mill/manual.pdf) · [README](docs/edition/32-silk-mill/README.md) · [Source](src/logic/silkmill.mjs)
+
+</details>
+
 <a id="books"></a>
 ## Libros
 
@@ -1013,8 +1035,10 @@ Cómo jugar distingue jugadas permitidas y prohibidas, incluidos casos límite, 
 
 El catálogo muestra la dificultad de hoy junto al progreso. Niveles abre un cuadro con las cinco dificultades y un acceso al primer nivel sin resolver, sin desplazar el tablero. La racha usa la misma llama en el calendario y las tarjetas. Las transiciones solo mueven la nueva página y respetan la preferencia de movimiento reducido.
 
-Las revistas temáticas son Primeros pasos (32), Reto de la semana (28) y Para expertos (32).
+Las revistas temáticas son Primeros pasos (36), Reto de la semana (28) y Para expertos (36).
 
 </details>
 
 **Estantería En papel.** En Mis cuadernos, crea, edita o elimina un cuaderno. Elige un juego y un nivel final opcional para insertar un intervalo sin duplicados; expande los grupos consecutivos para reordenar niveles y elige visualmente 1/2/4 grillas por hoja A4. Cuadernos preparados es una estantería separada con tres ediciones especiales y filtros por categoría.
+
+`node --test tests/crownwake.test.mjs tests/silkmill.test.mjs`

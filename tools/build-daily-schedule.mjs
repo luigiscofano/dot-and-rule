@@ -1,7 +1,7 @@
 import {campaignLevels} from '../src/app/campaign-order.mjs';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {dailyArchiveStart} from '../src/app/daily-calendar.mjs';
-import {legacyDailyPuzzle as dailyPuzzle} from '../src/app/daily-menu.mjs';
+import {dailyCatalogStart,dailyV3Start,legacyDailyPuzzle as dailyPuzzle} from '../src/app/daily-menu.mjs';
 import {games,getLevel,newSession,won} from '../src/app/session.mjs';
 import {generateBlackout} from '../src/logic/prints.mjs';
 import {expertBenchmark} from '../src/logic/expert-levels.mjs';
@@ -28,7 +28,7 @@ for(const game of selected){
   const solved=level=>won(id,level,newSession(level));
   for(const {data} of campaignLevels(id))seen.add(dailyFingerprint(id,data));
   const historicalEnd=Object.keys(current).sort()[0]??from;
-  for(let t=Date.parse(dailyArchiveStart+'T00:00:00Z');t<Date.parse(historicalEnd+'T00:00:00Z');t+=dayMs){
+  for(let t=Date.parse(dailyArchiveStart+'T00:00:00Z');dailyCatalogStart(id)===dailyV3Start&&t<Date.parse(historicalEnd+'T00:00:00Z');t+=dayMs){
     const legacy=dailyPuzzle(new Date(t),id);
     seen.add(dailyFingerprint(id,getLevel(legacy.key)));
   }
@@ -50,7 +50,7 @@ for(const game of selected){
   const benchmark=expertBenchmark(id,game.finalLevel).pressure;
   for(let offset=0;offset<days;offset++){
     const date=stamp(origin+offset*dayMs);
-    if(current[date])continue; // Uma data já criada nunca troca de mapa.
+    if(date<dailyCatalogStart(id)||current[date])continue; // Uma data já criada nunca troca de mapa.
     const difficulty=scheduledTier(date,id), extreme=difficulty==='extreme';
     if(extreme) upperExpert??=cut();
     let accepted=null;
@@ -60,7 +60,7 @@ for(const game of selected){
       // entre as duas estampas, sem introduzir uma regra nova.
       const generator=extreme&&id==='02'?{...game,generateExpert:seed=>
         generateBlackout(seed,'hard',{width:12,shared:69,unique:66})}:game;
-      const candidate=evaluateCandidate(generator,extreme?'expert':difficulty,n,solved);
+      const candidate=evaluateCandidate(generator,extreme&& !['31','32'].includes(id)?'expert':difficulty,n,solved);
       if(!candidate||extreme&&!isExtremePressure(candidate.campaignPressure,benchmark,upperExpert))continue;
       if(!acceptNovelDaily(seen,id,candidate.level))continue;
       accepted={difficulty,level:candidate.level,seed:candidate.seed,attempts:attempt+1,

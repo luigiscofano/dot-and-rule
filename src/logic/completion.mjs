@@ -1,3 +1,5 @@
+import {solveCrownwake} from './crownwake.mjs';
+import {solveSilkMill} from './silkmill.mjs';
 import {solveMirror,solveBlackout} from './prints.mjs';
 import {deductionIds,dotGames,solveDeduction} from './deductions.mjs';
 import {ringIds,solveRings} from './rings.mjs';
@@ -33,6 +35,8 @@ export function completeBoard(id,level,{dots,shapes,links},{budget=60000,compare
   const proofResult=(key,{solutions,exhaustive},normalise)=>
     solutions.length?list(key,solutions,normalise,exhaustive!==false):exhaustive===false?unknown:impossible;
   const numeric=values=>omitGivens(values,level.givens);
+  if(id==='31')return list('shapes',solveCrownwake(level,{placed:Array.from({length:level.size},(_,i)=>shapes[i]??0),limit}),numeric);
+  if(id==='32')return proofResult('shapes',solveSilkMill(level,shapes,opts),numeric);
   if(id==='01'||id==='02'){
     const target=(id==='01'?solveMirror:solveBlackout)(level);
     return dots.every(i=>target.includes(i))?list('dots',[target.filter(i=>!level.g?.includes(i))]):impossible;

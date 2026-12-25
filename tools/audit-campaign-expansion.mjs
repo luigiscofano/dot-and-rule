@@ -18,7 +18,8 @@ const {campaignExpansion}=await import(path);
 const ledger=JSON.parse(readFileSync(process.argv[3]??'data/daily-bootstrap.json'));
 const gameResults=[];
 for(const {id,title} of games){
-  const levels=process.argv[2]===undefined&&id==='03'?campaignLevels(id):campaignExpansion[id];
+  const levels=process.argv[2]===undefined&&['03','31','32'].includes(id)?campaignLevels(id):campaignExpansion[id];
+  if(['31','32'].includes(id)){assert.equal(levels.length,100);for(let i=0;i<levels.length;i++){const {data,evidence,difficulty}=levels[i];assert.equal(difficulty,i<10?'easy':i<25?'medium':i<50?'hard':i<75?'expert':'extreme');assert(puzzleProof(id,data).unique);assert(!won(id,data,newSession(data)));if(i)assert(evidence.score>levels[i-1].evidence.score);}console.log(title,'100 OK');continue;}
   const original=campaign.find(x=>x.id===id).levels;
   assert.equal(levels?.length,100,title);
   assert.deepEqual(levels.map(x=>x.number).sort((a,b)=>a-b),Array.from({length:100},(_,i)=>i+1),title);

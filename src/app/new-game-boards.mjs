@@ -1,0 +1,50 @@
+// Vetores compartilhados entre tabuleiro, exemplos didáticos e impressão.
+export const crownGlyph='<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l7 6 6-10 6 10 7-6-4 16H7zM8 28h16"/></svg>';
+const tilePaths=['','M16 0V32M0 16H32','M16 0Q16 16 32 16M0 16Q16 16 16 32','M16 0V9M16 23V32M0 16H9M23 16H32M16 9l7 7-7 7-7-7z'];
+export const silkGlyph=n=>n?'<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="'+tilePaths[n]+'"/></svg>':'';
+export const silkSymbol=n=>'<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round">'+(['','<circle cx="16" cy="16" r="10"/>','<path d="M16 5 27 26H5Z"/>','<rect x="6" y="6" width="20" height="20" rx="1"/>'][n]??'')+'</svg>';
+const symbolName=n=>['','circle','triangle','square'][n];
+const tileName=n=>['empty','silk-straight','silk-bend','silk-diamond'][n??0];
+const label=(s)=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+export function crownwakeBoard(l,s,t,done){
+  const n=l.size,clues=new Map(l.clues.map(({seat,value})=>[seat,value]));
+  const pos=(i,r)=>[50+r*Math.sin(i*2*Math.PI/n),50-r*Math.cos(i*2*Math.PI/n)];
+  const marks=s.board.shapes,count=Object.values(marks).filter(v=>v===1).length;
+  const pegs=Array.from({length:n},(_,i)=>{
+    const [x,y]=pos(i,32),[cx,cy]=pos(i,45),v=marks[i],clue=clues.get(i);
+    return `<div class="crown-seat" style="left:${x}%;top:${y}%"><button data-action="c${i}" class="ring-peg ${v?'played':''}" aria-label="${label(t('ring-position')+' '+(i+1)+', '+t(v===1?'crown-piece':v===2?'cross':'empty')+(clue!==undefined?', '+clue:''))}" ${done?'disabled':''}>${v===1?crownGlyph:v===2?'<span class="exclusion-mark">×</span>':'<span class="crown-seat-dot"></span>'}</button></div>${clue===undefined?'':`<span class="crown-clue" style="left:${cx}%;top:${cy}%">${clue}</span>`}`;
+  }).join('');
+  return `<div class="crownwake-board" style="--seat-size:${Math.min(17,150/n)}%"><svg viewBox="0 0 100 100" class="new-game-ring" aria-hidden="true"><circle cx="50" cy="50" r="32" fill="none" stroke="var(--fine)" stroke-width=".6"/>${l.clues.map(({seat})=>{const [a,b]=pos(seat,32),[x,y]=pos(seat,45);return `<path d="M${a} ${b}L${x} ${y}" stroke="var(--fine)" stroke-width=".8"/>`;}).join('')}</svg><div class="crown-center">${crownGlyph}<strong>${count}/${l.crowns}</strong></div>${pegs}</div>`;
+}
+export function silkMillBoard(l,s,t,done){
+ const {w,h,inp,out,givens}=l,side=[];
+ const symbol=(n,side,i)=>`<span class="silk-symbol" role="img" aria-label="${label(t(side)+' '+(i+1)+': '+t(symbolName(n)))}">${silkSymbol(n)}</span>`;
+ for(let r=-1;r<=h;r++)for(let c=-1;c<=w;c++){
+  if((r===-1||r===h)&&(c===-1||c===w)){side.push('<span></span>');continue;}
+  if(r===-1){side.push(symbol(inp[c],'silk-input',c));continue;}
+  if(c===-1){side.push(symbol(inp[w+r],'silk-input',r));continue;}
+  if(r===h){side.push(symbol(out[c],'silk-output',c));continue;}
+  if(c===w){side.push(symbol(out[w+r],'silk-output',r));continue;}
+  const i=r*w+c,v=givens?.[i]??s.board.shapes[i],fixed=Object.hasOwn(givens??{},i);
+  side.push(`<button data-action="c${i}" class="cell silk-tile ${fixed?'fixed':v?'played':'vacant'}" aria-label="${label(t('row')+' '+(r+1)+', '+t('col')+' '+(c+1)+', '+t(tileName(v))+(fixed?', '+t('fixed'):''))}" ${done||fixed?'disabled':''}>${silkGlyph(v)||'<span class="crown-seat-dot"></span>'}</button>`);
+ }
+ return `<div class="silk-board" style="--silk-cols:${w+2}">${side.join('')}</div>`;
+}
+// Na impressão, os símbolos nunca dependem da cor ou do estado do navegador.
+export function printCrown(l,sol){
+ const pos=(i,r)=>[100+r*Math.sin(i*2*Math.PI/l.size),100-r*Math.cos(i*2*Math.PI/l.size)];
+ const rad=Math.min(15,110/l.size);
+ const circle=(x,y,r,fill='white')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="#111" stroke-width="1.25"/>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 210 210" fill="#111" font-family="Arial"><circle cx="100" cy="100" r="64" stroke="#111" fill="none"/>${l.clues.map(({seat,value})=>{const [x,y]=pos(seat,89),[a,b]=pos(seat,64);return `<path d="M${a} ${b} L${x} ${y}" stroke="#111"/>${circle(x,y,8)}<text x="${x}" y="${y+4}" font-size="11" text-anchor="middle">${value}</text>`;}).join('')}${Array.from({length:l.size},(_,i)=>{const [x,y]=pos(i,64);return circle(x,y,rad)+(sol?.[i]===1?`<g transform="translate(${x-rad*.7} ${y-rad*.7}) scale(${rad*1.4/32})" stroke="#111" fill="none" stroke-width="2.4">${crownGlyph.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>`:sol?.[i]===2?`<text x="${x}" y="${y+4}" text-anchor="middle">×</text>`:'');}).join('')}<text x="100" y="105" font-size="15" text-anchor="middle">♛ × ${l.crowns}</text></svg>`;
+}
+export function printSilk(l,sol){
+ const {w,h,inp,out,givens}=l,cell=32,parts=[];
+ const vector=(s,x,y,z)=>s?'<g transform="translate('+x+' '+y+') scale('+z/32+')" stroke="#111" fill="none" stroke-width="2.4" stroke-linejoin="round">'+s.replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</g>':'';
+ for(let r=-1;r<=h;r++)for(let c=-1;c<=w;c++){
+  const x=(c+1)*cell,y=(r+1)*cell;
+  if((r===-1||r===h)&&(c===-1||c===w))continue;
+  if(r===-1||r===h||c===-1||c===w){const n=r===-1?inp[c]:r===h?out[c]:c===-1?inp[w+r]:out[w+r];parts.push(vector(silkSymbol(n),x+4,y+4,24));continue;}
+  const i=r*w+c,v=givens?.[i]??sol?.[i];parts.push(`<rect x="${x}" y="${y}" width="32" height="32" fill="#fff" stroke="#111"/>`+vector(silkGlyph(v),x,y,32));
+ }
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${(w+2)*cell} ${(h+2)*cell}">${parts.join('')}</svg>`;
+}

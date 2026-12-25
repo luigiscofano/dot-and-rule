@@ -21,12 +21,12 @@ na geração de novas partidas.
 
 ## Figuras ampliadas e critérios de leitura
 
-Os 16 manuais ativos incorporam exemplos do renderizador web. Os seis volumes descrevem o catálogo ativo; os jogos retirados estão em um acervo separado.
+Os 18 manuais ativos incorporam exemplos do renderizador web. Os seis volumes registram a edição editorial anterior; os jogos retirados estão em um acervo separado.
 O ID de cada jogo vem da edição original e continua o mesmo; por isso a sequência tem lacunas.
 Cada manual mostra as etapas do tutorial, com contorno tracejado indicando
 o gesto e um estado final verificado pelo motor; compara os tabuleiros
 ainda não resolvidos dos tabuleiros originais com IDs 01, 05 e 10 e apresenta três amostras
-aleatórias com semente 2026. As fichas não incluem gabaritos da campanha. Estes PDFs documentam os tabuleiros originais, não as 100 fases por jogo da edição atual. A página No Papel permite montar cadernos com todas as fases atuais e gabaritos separados. Veja [a progressão atual](../engenharia/campanha-50.md).
+aleatórias com semente 2026. As fichas não incluem gabaritos da campanha. Os PDFs históricos documentam os tabuleiros originais; as fichas de Crownwake e Silk Mill também relacionam suas 100 fases atuais. A página No Papel permite montar cadernos com todas as fases atuais e gabaritos separados. Veja [a progressão atual](../engenharia/campanha-50.md).
 As diferenças de tamanho e métricas devem ser lidas por jogo, nunca
 como uma escala comum ou como avaliação de pessoas.
 
@@ -76,6 +76,8 @@ redação, atualize as fontes, reexporte e confira links, exemplos e páginas.
 | 29 | [Split Vote](29-split-vote/README.md) | [PDF](29-split-vote/manual.pdf) |
 
 | 30 | [Backbeat](30-backbeat/README.md) | [PDF](30-backbeat/manual.pdf) |
+| 31 | [Crownwake](31-crownwake/README.md) | [PDF](31-crownwake/manual.pdf) |
+| 32 | [Silk Mill](32-silk-mill/README.md) | [PDF](32-silk-mill/manual.pdf) |
 
 ## Jogos legados
 

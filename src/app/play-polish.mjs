@@ -29,6 +29,7 @@ export const boardWidth=({w,h})=>Math.max(350,Math.min(660,80*Math.max(w??4,h??w
 export function directKey(id,key){
   if(!usesCellCycle(id)||!['0','1','2','3'].includes(key))return undefined;
   if(key==='0')return null;
+  if(['31','32'].includes(id))return key==='3'&&id==='31'?undefined:Number(key);
   if(key==='3'&&id!=='08')return undefined;
   return Number(key)-1;
 }

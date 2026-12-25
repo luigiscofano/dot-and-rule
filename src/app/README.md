@@ -1,6 +1,6 @@
 # Aplicação web e estado da partida
 
-[Voltar à raiz](../../README.md) · [Matriz dos 16 jogos](../../docs/engenharia/matriz.csv) · [Testes](../../tests/README.md)
+[Voltar à raiz](../../README.md) · [Matriz dos 18 jogos](../../docs/engenharia/matriz.csv) · [Testes](../../tests/README.md)
 
 <details>
 <summary>Como executar e o que esta etapa cobre</summary>
@@ -29,7 +29,7 @@ O menu é a rota inicial. `entrance.mjs` monta o catálogo por estilo e a abertu
 - `boards.mjs` exibe células, nós, conexões e pistas dos motores. Cascade usa a pirâmide e ciclo de três figuras; Slantwise usa números nas interseções. Sua dica local marca de azul neutro uma casa e o vértice que impõe ou exclui a diagonal, com nome acessível e instrução concisa nos quatro idiomas; o cartão continua sem preenchimento automático. Ripple e Sight Line mantêm suas pistas e contadores no tabuleiro. As pistas estáticas são identificadas; as setas ficam sobre as arestas. O ciclo peça → × → vazio está disponível onde a posição é opcional: Mirror Line, Blackout, Ripple, Rigid Line, Misprint, Pulse Ring, Margin, Sight Line e Tandem. Riscar é só uma anotação que fica no histórico; o solucionador, a assistência, os contadores e as pistas não usam o ×. Os percursos, os pares e as casas que exigem um valor mantêm os controles próprios.
 - `strings.mjs` mantém os quatro textos de cada chave. Nome, semente, tabuleiro e fase não mudam com o idioma.
 - `tutorial-detail.mjs` reúne 23 explicações em quatro idiomas, e `tutorial-dialog.mjs` mostra o antes e o depois da primeira jogada em figuras estáticas, sem reprodução no final.
-- `quick-rules.mjs`, `quick-rule-data.mjs` e `quick-rule-plates.mjs` montam cartões concisos para os 16 jogos, com objetivo, exemplos resolvido e incorreto legendados, e um lembrete da regra principal traduzidos nos quatro idiomas. Os SVGs têm dimensões independentes do tabuleiro da partida, adaptam-se aos temas e reservam espaço para pistas externas. Em Seams, a pista 1 é comparada com um e dois pares internos; Perforate mostra a cobertura completa e uma lacuna; Ripple usa um exemplo com apenas um ponto necessário. Cascade, Dial e Inflow preservam os contrastes aprovados. No computador, o tabuleiro fica à esquerda das ações e do cartão; no celular, as ações, o tutorial completo e o cartão ficam abaixo do tabuleiro.
+- `quick-rules.mjs`, `quick-rule-data.mjs` e `quick-rule-plates.mjs` montam cartões concisos para os 18 jogos, com objetivo, exemplos resolvido e incorreto legendados, e um lembrete da regra principal traduzidos nos quatro idiomas. Os SVGs têm dimensões independentes do tabuleiro da partida, adaptam-se aos temas e reservam espaço para pistas externas. Em Seams, a pista 1 é comparada com um e dois pares internos; Perforate mostra a cobertura completa e uma lacuna; Ripple usa um exemplo com apenas um ponto necessário. Cascade, Dial e Inflow preservam os contrastes aprovados. No computador, o tabuleiro fica à esquerda das ações e do cartão; no celular, as ações, o tutorial completo e o cartão ficam abaixo do tabuleiro.
 - Títulos focados ao trocar de tela não ganham contorno; controles acessados por teclado mantêm um contorno neutro, contrastante no claro e no escuro.
 - `main.mjs` orquestra foco, menus, mensagens, regras, seletores de fases e tema. O formato de armazenamento tem versão 1 e usa uma chave exclusiva; não é um formato de exportação ou sincronização.
 - Os controles de interface têm transições discretas no hover do mouse. No toque, o realce só entra após 360 ms e termina ao soltar ou arrastar. Isso não muda a ativação, não anima as casas do tabuleiro e respeita a preferência por movimento reduzido.
@@ -44,7 +44,7 @@ O menu é a rota inicial. `entrance.mjs` monta o catálogo por estilo e a abertu
 <details>
 <summary>Limites e evidência</summary>
 
-As 100 fases por jogo passaram pela calibração automatizada, que não substitui testes com jogadores. A interface, as dicas e os 16 tutoriais estão presentes nos quatro idiomas. Consulte as [fichas e os manuais](../../docs/edition/README.md), a [matriz de aceitação](../../docs/engenharia/matriz.csv) e os [testes](../../tests/README.md) para distinguir verificações automatizadas de validação manual.
+As 100 fases por jogo passaram pela calibração automatizada, que não substitui testes com jogadores. A interface, as dicas e os 18 tutoriais estão presentes nos quatro idiomas. Consulte as [fichas e os manuais](../../docs/edition/README.md), a [matriz de aceitação](../../docs/engenharia/matriz.csv) e os [testes](../../tests/README.md) para distinguir verificações automatizadas de validação manual.
 
 </details>
 
@@ -111,7 +111,7 @@ A navegação tem quatro páginas: Jogos, Progresso, No Papel e Configurações.
 Os títulos de Progresso e No Papel têm respiro próprio abaixo da marca, sem alterar o topo compacto do catálogo.
 O subtítulo tipográfico `Pencil Puzzles` aparece apenas no catálogo, separado da marca e da abertura animada.
 
-No Papel inclui todos os 16 jogos ativos, com as 100 fases oficiais de cada jogo. Os módulos `print-grids.mjs`, `print-patterns.mjs` e `print-routes.mjs` adaptam pistas e gabaritos para SVG em escala de cinza; a solução usa o motor do mesmo tabuleiro, sem alterar as regras no site. Jogos arquivados não aparecem no seletor.
+No Papel inclui todos os 18 jogos ativos, com as 100 fases oficiais de cada jogo. Os módulos `print-grids.mjs`, `print-patterns.mjs` e `print-routes.mjs` adaptam pistas e gabaritos para SVG em escala de cinza; a solução usa o motor do mesmo tabuleiro, sem alterar as regras no site. Jogos arquivados não aparecem no seletor.
 
 Blackout, Misprint e Stride foram arquivados em 22/12/2026. As 50 chaves de fase por jogo e registros históricos de diário continuam arquivados; os cadernos mantêm referências a fases retiradas, mas a interface e a exportação mostram apenas jogos ativos.
 
@@ -148,7 +148,7 @@ O botão Como jogar distingue explicitamente jogadas permitidas e proibidas, inc
 
 O seletor de campanha é compartilhado pelo catálogo e pela partida. O resumo mostra o contador real e a primeira fase não concluída; a navegação entre páginas não sobrepõe cópias da tela anterior.
 
-As edições temáticas também incluem Primeiros passos (32), Desafio da semana (28) e Para especialistas (32). O mesmo desenho de chama é reutilizado no calendário, catálogo e progresso.
+As edições temáticas também incluem Primeiros passos (36), Desafio da semana (28) e Para especialistas (36). O mesmo desenho de chama é reutilizado no calendário, catálogo e progresso.
 
 ### Tentativas e cronômetro
 
@@ -165,18 +165,20 @@ A vitória só registra tempos de tentativas realizadas com o cronômetro ativo 
 
 ### Celebração E2
 
-`victory-celebration.mjs` coloca uma camada SVG inerte no centro da grade real (inclusive a grade do Backbeat, sem seus contadores externos), apenas na transição de vitória. Três pontos orbitam, o símbolo vetorial oficial surge, o ponto final pinga e doze formas celebram temporariamente. A camada é removida por ciclo de animação e limite de tempo de 2,25 s; também some ao sair, redesenhar, ocultar a aba ou ativar movimento reduzido. O cartão de vitória e as informações de recorde mantêm a navegação e o anúncio acessível.
+`victory-celebration.mjs` coloca uma camada SVG inerte no centro da grade real (inclusive a grade do Backbeat, sem seus contadores externos, o anel de Crownwake e o tear de Silk Mill), apenas na transição de vitória. Três pontos orbitam, o símbolo vetorial oficial surge, o ponto final pinga e doze formas celebram temporariamente. A camada é removida por ciclo de animação e limite de tempo de 2,25 s; também some ao sair, redesenhar, ocultar a aba ou ativar movimento reduzido. O cartão de vitória e as informações de recorde mantêm a navegação e o anúncio acessível.
 
 
 ### Sequência do aplicativo e progresso geral
 
-`activity-streak.mjs` guarda as datas oficiais (Brasília) em que ocorreu uma transição real para vitória, inclusive campanha, diário de outra data, aleatório e repetição. Várias vitórias no mesmo dia contam uma vez. A sequência mantém o dia anterior até a virada seguinte quando hoje ainda está pendente. Conclusões antigas sem data comprovada não são convertidas em datas; o backup e a mesclagem local preservam o conjunto válido de dias, sem rebaixar conclusões. `hub-extras.mjs` apresenta o total das 1.600 fases em barra segmentada permanente; o acordeão individual mantém filtro e ordenação e começa fechado. O filtro não muda o total geral. O SVG Brasa, o check azul prateado e a coroa imperial original dourada usam degradês vetoriais com IDs únicos, sem mudar a regra dos selos ou a posição sobre o cartão.
+`activity-streak.mjs` guarda as datas oficiais (Brasília) em que ocorreu uma transição real para vitória, inclusive campanha, diário de outra data, aleatório e repetição. Várias vitórias no mesmo dia contam uma vez. A sequência mantém o dia anterior até a virada seguinte quando hoje ainda está pendente. Conclusões antigas sem data comprovada não são convertidas em datas; o backup e a mesclagem local preservam o conjunto válido de dias, sem rebaixar conclusões. `hub-extras.mjs` apresenta o total das 1.800 fases em barra segmentada permanente; o acordeão individual mantém filtro e ordenação e começa fechado. O filtro não muda o total geral. O SVG Brasa, o check azul prateado e a coroa imperial original dourada usam degradês vetoriais com IDs únicos, sem mudar a regra dos selos ou a posição sobre o cartão.
 
 
-O diário de Progresso agrupa os sete dias reais mais recentes e os desafios de hoje, apresenta a campanha global com modos de assistência e porcentagem, e abre as 16 barras no acordeão interno. Os títulos de categoria aparecem apenas se a ordem personalizada não for fragmentada. O atalho sugere a primeira fase não concluída de um jogo com progresso (ou inicia o primeiro jogo na ordem atual), sem restaurar uma tentativa e usando a chave estável da campanha. Recordes medidos permanecem em seção própria, com assistência indicada no melhor tempo. No desktop, ritmo e recordes ficam à esquerda e a campanha à direita; no celular a leitura é linear. O contraste e os estados vazios não inventam datas, vitórias ou tempos. A animação breve das marcas dos dias respeita tanto o sistema quanto a configuração interna de movimento reduzido.
+O diário de Progresso agrupa os sete dias reais mais recentes e os desafios de hoje, apresenta a campanha global com modos de assistência e porcentagem, e abre as 18 barras no acordeão interno. Os títulos de categoria aparecem apenas se a ordem personalizada não for fragmentada. O atalho sugere a primeira fase não concluída de um jogo com progresso (ou inicia o primeiro jogo na ordem atual), sem restaurar uma tentativa e usando a chave estável da campanha. Recordes medidos permanecem em seção própria, com assistência indicada no melhor tempo. No desktop, ritmo e recordes ficam à esquerda e a campanha à direita; no celular a leitura é linear. O contraste e os estados vazios não inventam datas, vitórias ou tempos. A animação breve das marcas dos dias respeita tanto o sistema quanto a configuração interna de movimento reduzido.
 
 ### Viewport de jogo por toque
 
 `mobile-viewport.mjs` detecta celulares/tablets (inclusive iPad em modo desktop), sincroniza o meta viewport somente em partidas e cancela gestos multitoque do iOS. `mobile-viewport.css` permite rolagem vertical nativa sem pinça. Ao retornar ao menu, o conteúdo original do meta viewport é restaurado. O navegador continua responsável por recursos de acessibilidade.
 
 A estante No Papel separa cadernos próprios de revistas prontas. O estado de navegação fica em main.mjs; os grupos contíguos e capas são apresentados por hub-extras.mjs. Intervalos respeitam a ordem da campanha, sem repetir chaves; a ordem individual e o layout persistente continuam no modelo original.
+
+Crownwake (31) usa assentos em anel e três estados (vazio, coroa, ×); Silk Mill (32) usa fios que seguem retos, trocam de caminho ou avançam juntos no ciclo. Ambos têm 100 fases, tutorial independente, dicas dedutivas e SVG para impressão. Consulte as fichas dos dois jogos em [Edição](../../docs/edition/README.md).

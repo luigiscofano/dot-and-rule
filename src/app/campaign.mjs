@@ -1,4 +1,8 @@
+import {crownwakeCampaign} from './campaign-crownwake.mjs';
+import {silkMillCampaign} from './campaign-silkmill.mjs';
 export const campaign = [
+  {id:"31",levels:crownwakeCampaign},
+  {id:"32",levels:silkMillCampaign},
   {
     "id": "01",
     "levels": [

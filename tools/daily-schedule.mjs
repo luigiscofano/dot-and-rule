@@ -10,7 +10,9 @@ export function scheduleSeed(material){
 }
 
 export function scheduledTier(stamp,id){
-  const day=(Date.parse(stamp+'T00:00:00Z')-start)/dayMs;
+  // Cada estreia inicia um bloco completo de cinco dificuldades.
+  const origin=['31','32'].includes(id)?Date.UTC(2026,11,25):start;
+  const day=(Date.parse(stamp+'T00:00:00Z')-origin)/dayMs;
   if(!Number.isInteger(day)||day<0)throw new RangeError('Data fora do calendário inédito.');
   const block=Math.floor(day/scheduleTiers.length);
   const weights=scheduleTiers.map(tier=>({tier,weight:scheduleSeed(id+'/'+block+'/'+tier)}));

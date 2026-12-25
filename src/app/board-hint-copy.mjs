@@ -44,6 +44,8 @@ const pieceKeys={
   '25':['downward','upward'],
   '29':['dot','triangle'],
   '30':['dot','cross'],
+  '31':['empty','crown-piece','cross'],
+  '32':['empty','silk-straight','silk-bend','silk-diamond'],
 };
 const facing=(a,b,w)=>b-a===-w?'up':b-a===w?'down':b>a?'right':'left';
 const location=(i,w,t)=>`${t('bh-row-short')}${Math.floor(i/w)+1}, ${t('bh-col-short')}${i%w+1}`;
@@ -72,7 +74,7 @@ export function describeBoardHint(id,l,s,hint,t){
   const w=l.w, area=w*w;
   const printIndex=typeof value==='number'?rotate(value,w,s.aligned?0:cell):0;
   const printLabel=cell===0?t('misprint-original'):t('misprint-rotation').replace('{angle}',cell*90);
-  const coord=i=>id==='12'?position(i||12,t):id==='20'?position(i+1,t):location(i,w,t);
+  const coord=i=>id==='12'?position(i||12,t):['20','31'].includes(id)?position(i+1,t):location(i,w,t);
   const at=id==='10'?`${printLabel} · ${coord(printIndex)}`:
     id==='26'?trackLocation(l.g[cell],w,t):
     id==='08'?triangleLocation(cell,w,t):coord(a);

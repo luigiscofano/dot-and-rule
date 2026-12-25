@@ -362,7 +362,7 @@ async function checkDailyPage(){
       await progress.waitFor();
       const progressIds=()=>progress.locator('.extra-progress-card').evaluateAll(cards=>cards.map(card=>card.dataset.action.slice(-2)));
       const originalOrder=await progressIds();
-      assert.deepEqual(originalOrder,['28','27','24','01','03','25','07','06','13','21','26','30','22','29','08','20']);
+      assert.deepEqual(originalOrder,['28','27','24','01','03','31','25','07','06','13','21','26','30','22','29','08','20','32']);
       await page.locator('[data-action="progress-reorder"]').click();
       const orderEditor=page.locator('.progress-order-dialog');
       await orderEditor.locator('li').first().locator('[data-order-down]').click();
@@ -634,7 +634,7 @@ async function checkMenuPresentation(){
       await catalog.waitFor();
       const cards=page.locator('.catalog .catalog-guide-card');
       const total=await cards.count();
-      assert.equal(total,16);
+      assert.equal(total,18);
       assert.equal(await page.locator('.catalog--compact').count(),0);
       assert.equal(await catalog.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),columns);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
@@ -656,7 +656,7 @@ async function checkMenuPresentation(){
       await checkEmblems();
       const checkSwap=async()=>{
         assert.deepEqual(await cards.evaluateAll(entries=>entries.map(card=>card.dataset.action.slice(-2))),
-          ['28','27','24','01','03','25','07','06','13','21','26','30','22','29','08','20']);
+          ['28','27','24','01','03','31','25','07','06','13','21','26','30','22','29','08','20','32']);
         for(const [id,category] of [['21','lines'],['22','patterns']]){
           const card=catalog.locator('[data-action=g'+id+']');
           assert.equal(await card.getAttribute('data-category'),category);
@@ -833,7 +833,7 @@ async function checkScreenScroll(){
     try{
       await page.goto(appUrl);
       const cards=await page.locator('.catalog .catalog-guide-card').evaluateAll(buttons=>buttons.map(button=>button.dataset.action));
-      assert.equal(cards.length,16);
+      assert.equal(cards.length,18);
       await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
       assert.ok(await page.evaluate(()=>window.scrollY)>0,'Catálogo precisa ter rolagem no teste');
       for(const action of cards.toReversed()){
@@ -1121,9 +1121,9 @@ try {
       }
     };
     await page.goto(process.env.APP_URL ?? 'http://127.0.0.1:8765');
-    assert.equal(await page.locator('.catalog .catalog-guide-card').count(),16);
+    assert.equal(await page.locator('.catalog .catalog-guide-card').count(),18);
     assert.equal(await page.locator('.field').count(),0);
-    assert.equal(await page.locator('.catalog .catalog-guide-card .guide-emblem svg[aria-hidden="true"]').count(),16);
+    assert.equal(await page.locator('.catalog .catalog-guide-card .guide-emblem svg[aria-hidden="true"]').count(),18);
     assert.equal(await page.locator('.catalog .catalog-guide-card img').count(),0);
     const catalogFits=()=>page.locator('.catalog .catalog-guide-card').evaluateAll(cards=>cards.every(card=>{
       const title=card.querySelector('.catalog-title');
@@ -1135,7 +1135,7 @@ try {
     }));
     assert.ok(await catalogFits(),'Emblema, título e frase cabem em cada cartão');
 
-    assert.deepEqual(await page.locator('.catalog .catalog-guide-card').evaluateAll(cards=>cards.map(card=>card.dataset.catalogIndex)),Array.from({length:16},(_,i)=>String(i+1).padStart(2,'0')));
+    assert.deepEqual(await page.locator('.catalog .catalog-guide-card').evaluateAll(cards=>cards.map(card=>card.dataset.catalogIndex)),Array.from({length:18},(_,i)=>String(i+1).padStart(2,'0')));
     assert.equal(await page.locator('.menu-mast').evaluate(el=>getComputedStyle(el).borderBottomStyle),'double');
     assert.equal(await page.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width>=1020?3:width>600?2:1);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -1310,7 +1310,7 @@ try {
       assert.equal(await el('g'+removed).count(),0,removed);
       await page.goto(appUrl+'#game-'+removed);
       await page.waitForURL(url=>url.hash==='');
-      assert.equal(await page.locator('.catalog .catalog-guide-card').count(),16);
+      assert.equal(await page.locator('.catalog .catalog-guide-card').count(),18);
       assert.equal(await page.locator('.field').count(),0);
     }
     await page.goto(appUrl+'#game-06');

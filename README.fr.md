@@ -1,6 +1,6 @@
 **[Jouer sur mobile](https://luigiscofano.github.io/dot-and-rule/)** · **[Jouer sur ordinateur](https://luigiscofano.github.io/dot-and-rule/)**
 
-**Progression** met en avant la série de jours avec au moins une victoire réelle dans n’importe quel jeu ou difficulté (campagne, défi du jour ou aléatoire). La barre totale des 1 600 niveaux distingue les résolutions avec aide, sans aide et les anciens enregistrements ; ouvrez **Progression par jeu** pour les 16 barres, le filtre et l’ordre personnalisé. Les séries quotidiennes restent propres à chaque jeu. Les dates sont enregistrées depuis cette mise à jour et sauvegardées. La flamme Brasa, le sceau bleu à cadre argenté et la couronne originale à cadre et contour dorés utilisent de légers dégradés.
+**Progression** met en avant la série de jours avec au moins une victoire réelle dans n’importe quel jeu ou difficulté (campagne, défi du jour ou aléatoire). La barre totale des 1 800 niveaux distingue les résolutions avec aide, sans aide et les anciens enregistrements ; ouvrez **Progression par jeu** pour les 18 barres, le filtre et l’ordre personnalisé. Les séries quotidiennes restent propres à chaque jeu. Les dates sont enregistrées depuis cette mise à jour et sauvegardées. La flamme Brasa, le sceau bleu à cadre argenté et la couronne originale à cadre et contour dorés utilisent de légers dégradés.
 
 **Journal de progression :** les sept dernières dates officielles (heure de Brasilia) affichent les jours de victoire réels et les défis du jour. La campagne montre le pourcentage total et les modes d’aide ; ouvrez les jeux, filtrez ou réorganisez-les, consultez les records ou choisissez le premier niveau non terminé d’un jeu suggéré. La grille repart de zéro, sans reprendre une partie.
 
@@ -8,13 +8,13 @@ En quittant puis en rouvrant un niveau, la grille repart à zéro sans effacer s
 
 **Revues prêtes:** chaque jeu actif propose 40 niveaux officiels (10 faciles, 10 moyens, 10 difficiles et 10 très difficiles), une couverture éditoriale et des pages numérotées. Choisissez 1, 2 ou 4 grilles par feuille A4 ; les 40 solutions compactes se trouvent à la fin, quatre par feuille. Pour les grandes grilles, préférez 1–2 jeux par feuille. Les carnets personnalisés restent séparés et permettent de réorganiser, ajouter et retirer les niveaux.
 
-**Progression** affiche les niveaux de campagne terminés par jeu, avec aide, sans aide ou sans précision pour les anciens résultats. **Sur papier** permet d’enregistrer plusieurs carnets nommés sur cet appareil, d’ajouter les 1 600 niveaux de campagne des 16 jeux actifs et d’imprimer une, deux ou quatre grilles par page A4, avec les solutions à la fin. Filtrer l’aperçu et le PDF sur un seul jeu ne modifie pas le carnet enregistré. Dans Mes carnets, sélectionnez, créez ou supprimez des carnets individuellement avec confirmation, sans modifier la progression des jeux. Le sous-titre « Pencil Puzzles » apparaît dans l’en-tête de toutes les pages et écrans de jeu. La progression suit par défaut l’ordre du catalogue ; ouvrez Réorganiser via l’icône à deux chevrons ; déplacez la carte surélevée par glissement ou par flèches, enregistrez votre ordre ou restaurez celui du menu. L’interface éditoriale propose des emblèmes agrandis, des cartes de papier arrondies, des blocs compacts colorés et des barres de progression par catégorie ; les plateaux, règles, niveaux et impressions sont conservés. Les cartes se soulèvent légèrement au survol ou lors d’un appui prolongé, sans changer la couleur du texte ni des icônes ; la préférence de mouvement réduit est respectée. Un sceau en haut à droite de la carte indique que tous les niveaux officiels sont terminés : une coche bleue à cadre argenté si une aide a été utilisée (ou si des anciens enregistrements ne précisent pas le mode) et la couronne impériale originale à cadre et contour dorés si tous sont enregistrés sans aide. Demander un indice compte désormais comme une aide ; les anciens enregistrements sont conservés. Toutes les cartes affichent le nombre de niveaux de campagne résolus, y compris 0/100 avant la première victoire.
+**Progression** affiche les niveaux de campagne terminés par jeu, avec aide, sans aide ou sans précision pour les anciens résultats. **Sur papier** permet d’enregistrer plusieurs carnets nommés sur cet appareil, d’ajouter les 1 800 niveaux de campagne des 18 jeux actifs et d’imprimer une, deux ou quatre grilles par page A4, avec les solutions à la fin. Filtrer l’aperçu et le PDF sur un seul jeu ne modifie pas le carnet enregistré. Dans Mes carnets, sélectionnez, créez ou supprimez des carnets individuellement avec confirmation, sans modifier la progression des jeux. Le sous-titre « Pencil Puzzles » apparaît dans l’en-tête de toutes les pages et écrans de jeu. La progression suit par défaut l’ordre du catalogue ; ouvrez Réorganiser via l’icône à deux chevrons ; déplacez la carte surélevée par glissement ou par flèches, enregistrez votre ordre ou restaurez celui du menu. L’interface éditoriale propose des emblèmes agrandis, des cartes de papier arrondies, des blocs compacts colorés et des barres de progression par catégorie ; les plateaux, règles, niveaux et impressions sont conservés. Les cartes se soulèvent légèrement au survol ou lors d’un appui prolongé, sans changer la couleur du texte ni des icônes ; la préférence de mouvement réduit est respectée. Un sceau en haut à droite de la carte indique que tous les niveaux officiels sont terminés : une coche bleue à cadre argenté si une aide a été utilisée (ou si des anciens enregistrements ne précisent pas le mode) et la couronne impériale originale à cadre et contour dorés si tous sont enregistrés sans aide. Demander un indice compte désormais comme une aide ; les anciens enregistrements sont conservés. Toutes les cartes affichent le nombre de niveaux de campagne résolus, y compris 0/100 avant la première victoire.
 
 Si l’ancien menu s’affiche encore, [ouvrez l’édition actuelle](https://luigiscofano.github.io/dot-and-rule/jogar/) dans le même navigateur. Ne supprimez pas les données du site : elles contiennent votre progression.
 
 Le **Défi du jour** propose une grille distincte par jeu, chaque jour. Sélectionnez un jeu dans le menu pour ouvrir le défi du jour. Utilisez le calendrier à côté de la carte pour choisir une autre date, et l’icône en escalier pour ouvrir **Niveaux**. Les niveaux sont également accessibles dans le jeu. La progression est séparée de la campagne et les parties en cours restent enregistrées dans leur jeu.
 
-Chacun des 16 jeux actifs propose **100 niveaux de campagne** : Facile (1–10), Moyen (11–25), Difficile (26–50), Très difficile (51–75) et Extrêmement difficile (76–100). Les grilles antérieures et la progression conservent leurs identifiants. Sur les 800 grilles antérieures, 795 restent intactes et cinq grilles historiques d’Inflow sont corrigées pour garantir une solution unique. Les catégories de difficulté sont reclassées ; certaines positions d’Inflow peuvent changer sans modifier les identifiants enregistrés. La difficulté suit des mesures reproductibles propres à chaque jeu, et non une estimation universelle de l’effort humain. Les tableaux de dix grilles décrivent la campagne d’origine par identifiants stables, non les positions actuelles. [Conception et validation de la campagne](docs/engenharia/campanha-50.md).
+Chacun des 18 jeux actifs propose **100 niveaux de campagne** : Facile (1–10), Moyen (11–25), Difficile (26–50), Très difficile (51–75) et Extrêmement difficile (76–100). Les grilles antérieures et la progression conservent leurs identifiants. Sur les 800 grilles antérieures, 795 restent intactes et cinq grilles historiques d’Inflow sont corrigées pour garantir une solution unique. Les catégories de difficulté sont reclassées ; certaines positions d’Inflow peuvent changer sans modifier les identifiants enregistrés. La difficulté suit des mesures reproductibles propres à chaque jeu, et non une estimation universelle de l’effort humain. Les tableaux de dix grilles décrivent la campagne d’origine par identifiants stables, non les positions actuelles. [Conception et validation de la campagne](docs/engenharia/campanha-50.md).
 
 Depuis le 22 décembre 2026, les grilles du jour sont générées indépendamment de la campagne. Les nouvelles grilles du jour sont comparées aux 100 niveaux de campagne ainsi qu’aux archives quotidiennes du même jeu. Tous les joueurs reçoivent la même grille, qui change à minuit à São Paulo (America/Sao_Paulo). Les difficultés vont de Facile à Extrêmement difficile, en passant par Moyen, Difficile et Très difficile.
 Jouez dans le navigateur, sans compte. Sur iPhone, ouvrez Safari ; pour installer, touchez Partager → Sur l’écran d’accueil.
@@ -40,7 +40,7 @@ Collection éditoriale de jeux de logique sur papier, axés sur la déduction vi
 
 [![Tandem · Captures réelles](docs/galeria/jogos/28-desktop-light.webp)](docs/galeria/jogos/28-desktop-light.webp)
 
-La référence approuvée contient 145 plateaux. L’application relie 16 moteurs à 100 plateaux de campagne par jeu et cinq niveaux avec graine (Facile, Moyen, Difficile, Très difficile et Extrêmement difficile ; [comment la difficulté est vérifiée](docs/engenharia/dificuldade-muito-dificil.md)). Un plateau jouable peut rester candidat pour la difficulté.
+La référence approuvée contient 145 plateaux. L’application relie 18 moteurs à 100 plateaux de campagne par jeu et cinq niveaux avec graine (Facile, Moyen, Difficile, Très difficile et Extrêmement difficile ; [comment la difficulté est vérifiée](docs/engenharia/dificuldade-muito-dificil.md)). Un plateau jouable peut rester candidat pour la difficulté.
 
 Les nouvelles parties Très difficile sont comparées au ancien niveau 10 de chaque jeu selon la taille du plateau et la complexité des indices ou des trajets.
 
@@ -51,7 +51,7 @@ Le dépôt n’est pas déployé publiquement.
 <a id="play"></a>
 La bibliothèque de carnets personnels, le nom, le contenu et les options d’impression partagent une même surface, avec des séparateurs discrets. Les revues prêtes restent sur leur propre étagère.
 
-Chaque revue prête et carnet personnel commence par une couverture éditoriale blanche et deux feuilles A4 de règles rapides, huit jeux par feuille (les 16 actifs). Des exemples monochromes corrects et incorrects accompagnent les règles. Les grilles ne montrent que titre, niveau, plateau et indices spécifiques sur fond blanc dans l’aperçu et le PDF ; les solutions compactes suivent, quatre par feuille.
+Chaque revue prête et carnet personnel commence par une couverture éditoriale blanche et deux feuilles A4 de règles rapides, neuf jeux par feuille (les 16 actifs). Des exemples monochromes corrects et incorrects accompagnent les règles. Les grilles ne montrent que titre, niveau, plateau et indices spécifiques sur fond blanc dans l’aperçu et le PDF ; les solutions compactes suivent, quatre par feuille.
 
 Les contours d’aide restent à l’intérieur des pièces, y compris près des bords et de l’axe du miroir. Inflow colore tout le canal actif en bleu et sépare les flèches opposées ; un rectangle incompatible de Perforate reçoit un périmètre rouge et des hachures internes, tandis que la carte d’aide reste neutre.
 
@@ -946,6 +946,28 @@ Retirés du catalogue jouable ; règles, stratégies et conception des niveaux s
 
 </details>
 
+<details>
+<summary>31 · Crownwake</summary>
+
+[Crownwake](docs/crownwake.md) — 100 niveaux. Le centre indique le total de couronnes ; comptez jusqu’à la première autre couronne dans le sens horaire si le siège est couronné, en sens inverse sinon.
+
+[![Crownwake](docs/edition/31-crownwake/practice.png)](docs/edition/31-crownwake/practice.png)
+
+[PDF](docs/edition/31-crownwake/manual.pdf) · [README](docs/edition/31-crownwake/README.md) · [Source](src/logic/crownwake.mjs)
+
+</details>
+
+<details>
+<summary>32 · Silk Mill</summary>
+
+[Silk Mill](docs/edition/32-silk-mill/ENGINE.md) — 100 niveaux. Symboles différents : la croix garde les chemins droits, les courbes les échangent. Symboles identiques : le losange transforme les deux selon le cycle cercle → triangle → carré → cercle. Une case vide reste à résoudre.
+
+[![Silk Mill](docs/edition/32-silk-mill/practice.png)](docs/edition/32-silk-mill/practice.png)
+
+[PDF](docs/edition/32-silk-mill/manual.pdf) · [README](docs/edition/32-silk-mill/README.md) · [Source](src/logic/silkmill.mjs)
+
+</details>
+
 <a id="books"></a>
 ## Livres
 
@@ -1013,8 +1035,10 @@ Comment jouer distingue les coups permis et interdits, dont les cas limites, dan
 
 Le catalogue affiche la difficulté du jour à côté de la progression. Niveaux ouvre une fenêtre contenant les cinq difficultés et un raccourci vers le premier niveau non résolu, sans déplacer le plateau. La série utilise la même flamme dans le calendrier et les cartes. Les transitions ne déplacent que la nouvelle page et respectent la préférence de mouvement réduit.
 
-Les éditions thématiques sont Premiers pas (32), Défi de la semaine (28) et Pour experts (32).
+Les éditions thématiques sont Premiers pas (36), Défi de la semaine (28) et Pour experts (36).
 
 </details>
 
 **Bibliothèque Sur papier.** Dans Mes carnets, créez, modifiez ou supprimez un carnet. Choisissez un jeu et un niveau final facultatif pour ajouter une plage sans doublons ; développez les groupes consécutifs pour réordonner les grilles et choisissez visuellement 1/2/4 grilles par page A4. Les Carnets prêts sont une bibliothèque séparée, avec trois éditions spéciales et filtres par catégorie.
+
+`node --test tests/crownwake.test.mjs tests/silkmill.test.mjs`
