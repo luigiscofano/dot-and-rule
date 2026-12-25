@@ -522,7 +522,7 @@ En Configuración se puede confirmar el uso de pistas, elegir si las reglas ráp
 
 **Símbolos y pistas:** Punto lleno y círculo vacío forman esquinas opuestas; el sombreado señala las casillas ocupadas.
 
-**Controles:** Toca las dos marcas opuestas en cualquier orden o arrastra de una a otra para previsualizar y formar el rectángulo. Un rectángulo puede medir una sola casilla de ancho o de alto. Vuelve a tocar la primera elección para cancelar. Toca cualquiera de los extremos unidos para eliminar la conexión. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+**Controles:** Toca las dos marcas opuestas en cualquier orden o arrastra de una a otra para previsualizar y formar el rectángulo. Un rectángulo puede medir una sola casilla de ancho o de alto. Vuelve a tocar la primera elección para cancelar. Toca cualquiera de los extremos unidos para eliminar la conexión. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo. El toque breve posterior al arrastre funciona aunque el navegador suprima el clic nativo.
 
 **Primer enfoque:** Lee cada pareja propuesta como parte de un rectángulo. Comprueba el espacio que reserva antes de elegir otra.
 

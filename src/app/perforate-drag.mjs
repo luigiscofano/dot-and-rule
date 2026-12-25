@@ -10,7 +10,39 @@ const dragThreshold=7;
 // cliques para confirmar o retângulo: isso poderia apagar ligações existentes.
 export function installPerforateDrag(root,{current,commit}){
   const doc=root.ownerDocument, win=doc.defaultView, touches=new Set();
-  let drag=null,suppressClick=false;
+  let drag=null,suppressClick=false,recoverSession=null,pendingTap=null;
+  // Alguns navegadores suprimem o primeiro click de toque depois de um
+  // arrasto. Comprovamos esse toque pelo ponteiro e só o completamos se o
+  // evento nativo não chegar; o clique nativo continua tendo prioridade.
+  function clearTap(){
+    if(pendingTap?.timer)win.clearTimeout(pendingTap.timer);
+    pendingTap=null;
+  }
+  function startTap(event){
+    clearTap();
+    if(!recoverSession||event.pointerType!=='touch'||event.isPrimary===false||event.button!==0||doc.querySelector('dialog[open]'))return;
+    const button=event.target.closest?.('.play-layout button[data-action]:not(:disabled):not([aria-disabled="true"])');
+    if(!button||!root.contains(button)||current()?.session!==recoverSession)return;
+    pendingTap={button,pointerId:event.pointerId,x:event.clientX,y:event.clientY,session:recoverSession,timer:null,fired:false};
+  }
+  function finishTap(event,aborted){
+    const tap=pendingTap;
+    if(!tap||tap.pointerId!==event.pointerId)return;
+    const target=doc.elementFromPoint(event.clientX,event.clientY);
+    if(aborted||!tap.button.contains(target)||Math.hypot(event.clientX-tap.x,event.clientY-tap.y)>=dragThreshold){clearTap();return;}
+    tap.timer=win.setTimeout(()=>{
+      if(pendingTap!==tap||!tap.button.isConnected||tap.button.disabled||tap.button.getAttribute('aria-disabled')==='true'||doc.querySelector('dialog[open]')||current()?.session!==tap.session){clearTap();return;}
+      tap.fired=true;recoverSession=null;
+      // A ação foi iniciada pelo toque curto real, não por um arrasto ou por
+      // uma solução automática. O click tardio deste mesmo toque é filtrado.
+      tap.button.dispatchEvent(new win.MouseEvent('click',{bubbles:true,cancelable:true,detail:1,view:win}));
+    },60);
+  }
+  function sameTap(event,tap){
+    const control=event.target.closest?.('button[data-action]');
+    return tap.button.contains(event.target)||(tap.fired&&control?.dataset.action===tap.button.dataset.action&&
+      Math.hypot(event.clientX-tap.x,event.clientY-tap.y)<dragThreshold);
+  }
   function clearPreview(){
     drag?.preview?.remove();
     if(drag)drag.preview=null;
@@ -55,12 +87,13 @@ export function installPerforateDrag(root,{current,commit}){
     if(event.pointerType==='touch')touches.add(event.pointerId);
     // Qualquer segundo contato cancela o gesto existente sem aplicar jogadas.
     if(touches.size>1||drag&&drag.pointerId!==event.pointerId){
-      cancel();
+      cancel();clearTap();
       if(current())suppressClick=true;
       return;
     }
     if(drag)return;
     suppressClick=false;
+    startTap(event);
     if(event.button!==0||event.isPrimary===false)return;
     const pin=event.target.closest?.(selector);
     if(!pin||!root.contains(pin)||doc.querySelector('dialog[open]'))return;
@@ -73,6 +106,7 @@ export function installPerforateDrag(root,{current,commit}){
     try{pin.setPointerCapture(event.pointerId);}catch{/* Eventos sintéticos podem não ter captura. */}
   },true);
   doc.addEventListener('pointermove',event=>{
+    if(pendingTap?.pointerId===event.pointerId&&Math.hypot(event.clientX-pendingTap.x,event.clientY-pendingTap.y)>=dragThreshold)clearTap();
     if(drag?.pointerId!==event.pointerId||drag.cancelled)return;
     if(!drag.board.isConnected){cancel();return;}
     if(!drag.moved&&Math.hypot(event.clientX-drag.x,event.clientY-drag.y)<dragThreshold)return;
@@ -84,22 +118,29 @@ export function installPerforateDrag(root,{current,commit}){
     if(drag?.pointerId!==event.pointerId)return;
     const moved=drag.moved||Math.hypot(event.clientX-drag.x,event.clientY-drag.y)>=dragThreshold;
     const result=moved&&!aborted?pairAt(event):null;
-    if(moved||drag.cancelled||aborted)suppressClick=true;
+    if(moved||drag.cancelled||aborted){
+      suppressClick=true;
+      if(event.pointerType==='touch')recoverSession=drag.session;
+    }
     clearPreview();
     drag=null;
     // O modo assistido continua a decidir se a peça é possível. Uma região
     // inválida mostra a mesma mensagem de revisão dos dois toques.
     if(result)commit(result.from,result.to);
   }
-  doc.addEventListener('pointerup',event=>finish(event),true);
-  doc.addEventListener('pointercancel',event=>finish(event,true),true);
+  doc.addEventListener('pointerup',event=>{finish(event);finishTap(event,false);},true);
+  doc.addEventListener('pointercancel',event=>{finish(event,true);finishTap(event,true);},true);
   doc.addEventListener('lostpointercapture',event=>{
     if(drag?.pointerId===event.pointerId){cancel();drag=null;}
   },true);
-  win.addEventListener('blur',()=>{cancel();touches.clear();drag=null;});
+  win.addEventListener('blur',()=>{cancel();clearTap();recoverSession=null;touches.clear();drag=null;});
   // Navegadores podem sintetizar click sobre a marca capturada após o arrasto.
   // O gesto seguinte volta a liberar cliques; teclado e AT não são interceptados.
   root.addEventListener('click',event=>{
+    if(pendingTap&&event.isTrusted&&event.detail!==0&&sameTap(event,pendingTap)){
+      const late=pendingTap.fired;clearTap();recoverSession=null;
+      if(late){event.preventDefault();event.stopImmediatePropagation();return;}
+    }
     if(suppressClick&&event.detail!==0&&current()&&event.target.closest?.('.play-layout')){
       event.preventDefault();event.stopImmediatePropagation();
     }

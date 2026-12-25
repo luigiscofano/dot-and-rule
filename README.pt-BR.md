@@ -518,7 +518,7 @@ Em Configurações, é possível confirmar o uso de uma dica, escolher se as reg
 
 **Símbolos e pistas:** Ponto cheio e círculo vazio são cantos opostos; retângulos sombreados indicam casas ocupadas.
 
-**Controles:** Toque nas duas marcas opostas em qualquer ordem, ou arraste de uma à outra para pré-visualizar e formar o retângulo. Um retângulo pode ter só uma casa de largura ou altura. Toque de novo na primeira escolha para cancelar. Toque em qualquer ponta ligada para remover a ligação. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+**Controles:** Toque nas duas marcas opostas em qualquer ordem, ou arraste de uma à outra para pré-visualizar e formar o retângulo. Um retângulo pode ter só uma casa de largura ou altura. Toque de novo na primeira escolha para cancelar. Toque em qualquer ponta ligada para remover a ligação. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele. O toque curto seguinte ao arrasto funciona mesmo se o navegador suprimir o clique nativo.
 
 **Primeira abordagem:** Leia cada par proposto como parte de um retângulo. Confira o espaço que ele reserva antes de escolher outro.
 

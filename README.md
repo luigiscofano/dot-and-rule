@@ -522,7 +522,7 @@ Arrowheads remain clear of the numbered nodes even on dense boards; opposing arr
 
 **Symbols and clues:** Filled dot and hollow circle mark opposite corners; shaded rectangles show occupied cells.
 
-**Controls:** Tap the two opposite marks in either order, or drag from one to the other to preview and place the rectangle. A rectangle may be one cell wide or high. Tap your first choice again to cancel. Tap either linked endpoint to remove the connection. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+**Controls:** Tap the two opposite marks in either order, or drag from one to the other to preview and place the rectangle. A rectangle may be one cell wide or high. Tap your first choice again to cancel. Tap either linked endpoint to remove the connection. On a computer, click or focus a control and press Enter; on touchscreens, tap it. The next short touch after dragging is accepted even if the browser suppresses its native click.
 
 **First approach:** Read each proposed pair as part of a rectangle. Check the space it reserves before choosing another pair.
 

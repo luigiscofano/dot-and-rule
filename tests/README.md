@@ -189,3 +189,5 @@ O teste print-browser.mjs verifica a estante separada, filtros de categorias, in
 `node tests/crownwake-marks-browser.mjs` confere o X centralizado, com dimensões proporcionais ao assento, nas fases 1 e 100, temas claro e escuro, três larguras e ciclo reversível.
 
 `node --test tests/dash-outline.test.mjs` verifica todos os 144 tamanhos de retângulo de 1 a 12 casas e os nove polígonos dos eixos e losangos. Os roteiros de navegador de Perforate e Halfway também verificam os segmentos descontínuos sem fechamento irregular.
+
+O teste de Perforate envia o primeiro toque nativo em Desfazer logo após arrastar e verifica que apenas o último retângulo desaparece, inclusive quando um clique nativo tardio poderia duplicar o desfazer.
