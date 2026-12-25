@@ -193,7 +193,7 @@ const result = configurations.map(([id, generate, seeds]) => ({
 const backbeat = JSON.parse(readFileSync(new URL('../docs/edition/30-backbeat/campaign-source.json', import.meta.url)));
 result.push({id:'30',levels:backbeat});
 const output = new URL('../src/app/campaign.mjs', import.meta.url);
-const content = 'export const campaign = ' + JSON.stringify(result, null, 2) + ';\n';
+const content = "import {crownwakeCampaign} from './campaign-crownwake.mjs';\nimport {silkMillCampaign} from './campaign-silkmill.mjs';\nexport const campaign = " + JSON.stringify(result, null, 2).replace('[\n','[\n  {id:"31",levels:crownwakeCampaign},\n  {id:"32",levels:silkMillCampaign},\n') + ';\n';
 if (process.argv.includes('--check')) {
   if (readFileSync(output, 'utf8') !== content) throw new Error('Campaign differs from its reproducible source');
 } else writeFileSync(output, content);

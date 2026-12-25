@@ -29,7 +29,7 @@ export function shiftArchiveMonth(month,offset) {
 }
 
 export function archiveStartFor(gameId,{completed={},sessions={}}={}) {
-  let earliest=dailyArchiveStart;
+  let earliest=['31','32'].includes(gameId)?'2026-12-25':dailyArchiveStart;
   // Não esconda uma partida v2 válida que já existia antes da data editorial do arquivo.
   for(const key of [...Object.keys(completed),...Object.keys(sessions)]){
     if(!key.startsWith(gameId+':daily-v2:')) continue;

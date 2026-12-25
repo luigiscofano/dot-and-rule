@@ -1,3 +1,5 @@
+import {solveCrownwake,crownwakeDeduction} from './crownwake.mjs';
+import {solveSilkMill,silkMillEvidence} from './silkmill.mjs';
 import {backbeatPressure,backbeatMetrics,solveBackbeat} from './backbeat.mjs';
 import {signals} from './difficulty-signals.mjs';
 import {solveInflow} from './inflow.mjs';
@@ -77,6 +79,8 @@ const uniqueEnumerated=solutions=>({unique:solutions.length===1});
 // Verifica a fase, não confia no índice do gerador. A busca é interrompida
 // depois do segundo estado conhecido; a existência não basta.
 export function puzzleProof(id,l){
+  if(id==='31')return uniqueEnumerated(solveCrownwake(l,{limit:2}));
+  if(id==='32'){const r=solveSilkMill(l,{},options);return {unique:r.solutions.length===1&&r.exhaustive,solution:r.solutions[0],nodes:r.nodes};}
   if(id==='01')return {unique:solveMirror(l).length>0};
   if(id==='02')return {unique:solveBlackout(l).length>0};
   if(id==='06')return inflowProof(l);
@@ -127,6 +131,8 @@ const scores={
 };
 
 export function difficultyPressure(id,l,proof){
+  if(id==='31')return crownwakeDeduction(l).score;
+  if(id==='32')return silkMillEvidence(l).score;
   if(id==='30')return backbeatPressure(backbeatMetrics(l));
   if(id==='01')return mirrorPressure(l);
   if(id==='02')return printPressure(l.w,l.v);

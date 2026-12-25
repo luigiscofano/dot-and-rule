@@ -39,15 +39,15 @@ export function wordmark(animated=false) {
 }
 
 export function gameFromHash(hash) {
-  return /^#game-(0[1-9]|1\d|2\d|30)$/.exec(hash)?.[1]??null;
+  return /^#game-(0[1-9]|1\d|2\d|3[0-2])$/.exec(hash)?.[1]??null;
 }
 
 // A vitrine começa por mecânicas distintas que são fáceis de reconhecer pelo ícone.
 export const catalogGroups=Object.freeze(['position','lines','patterns']);
 const editorialOrder = {
-  position: ['28','27','24','01','03'],
+  position: ['28','27','24','01','03','31'],
   lines: ['25','07','06','13','21'],
-  patterns: ['26','30','22','29','08','20'],
+  patterns: ['26','30','22','29','08','20','32'],
 };
 
 function gamesInGroup(games,group) {

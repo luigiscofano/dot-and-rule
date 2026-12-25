@@ -1,9 +1,12 @@
+import {newCaptions} from './new-game-copy.mjs';
+import {newRuleExample} from './new-game-tutorials.mjs';
 import {ruleExamples} from './rule-examples.mjs';
 import {won} from './session.mjs';
 
 // Ordem: objetivo, rótulo correto, rótulo incorreto, lembrete. Os rótulos
 // dizem qual condição do exemplo muda, em vez de apenas "certo" e "errado".
 const captions={
+ ...newCaptions,
  '01':[
  ['Reflect every printed dot at the same distance from the axis.','Same distance','Shifted reflection','Each dot needs its partner; no extra dots.'],
  ['Reflita todos os pontos impressos à mesma distância do eixo.','Mesma distância','Reflexo deslocado','Cada ponto precisa do seu par, sem pontos extras.'],
@@ -97,6 +100,7 @@ const miniature={
 };
 const cache=new Map();
 export function quickRuleExample(id){
+ if(id==="31"||id==="32")return newRuleExample(id);
  if(!cache.has(id)){
   let example=ruleExamples(id)[selection[id]??0];
   if(miniature[id]){

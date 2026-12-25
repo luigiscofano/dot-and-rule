@@ -20,7 +20,8 @@ test('a virada nova é meia-noite de Brasília, sem mexer nas datas históricas'
 test('todos os jogos têm as cinco dificuldades nos primeiros cinco desafios novos',()=>{
   for(const {id} of games){
     const tiers=new Set();
-    for(let d=22;d<=26;d++){
+    const start=['31','32'].includes(id)?25:22;
+    for(let d=start;d<start+5;d++){
       const round=dailyPuzzle(new Date(Date.UTC(2026,11,d,3)),id);
       const level=getLevel(round.key);
       assert.deepEqual(dailyFromKey(round.key),round);

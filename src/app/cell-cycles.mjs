@@ -4,7 +4,7 @@ const binary=[0,1];
 // O X representa uma casa descartada apenas onde se pode deixar a posição sem peça.
 const optionalDots = new Set(['01','02','03','04','09','12','15','16','17','27','28']);
 export const usesExclusionMark=id=>optionalDots.has(id);
-const options={'07':binary,'08':[0,1,2],'19':null,'21':binary,'25':binary,'28':binary,'29':binary,'30':binary};
+const options={'31':[1,2],'32':[1,2,3],'07':binary,'08':[0,1,2],'19':null,'21':binary,'25':binary,'28':binary,'29':binary,'30':binary};
 export const usesCellCycle=id=>usesExclusionMark(id)||Object.hasOwn(options,id);
 const values=(id,level)=>usesExclusionMark(id)?binary:options[id]??Array.from({length:level.w},(_,i)=>i+1);
 
@@ -25,6 +25,7 @@ export function setCellMark(id,level,s,i,mark){
   if(!usesCellCycle(id)||!Number.isInteger(i)||i<0||i>=level.w*(level.h??level.w)||
     (mark!==null&&!values(id,level).includes(mark))) return null;
   if(usesExclusionMark(id)) return setDotMark(id,level,s,i,mark);
+  if(['31','32'].includes(id)){if(Object.hasOwn(level.givens??{},i))return null;s.selected=i;return chooseShape(level,s,mark,id,{free:true});}
   const previous=s.selected;
   s.selected=null;
   chooseCell(id,level,s,i,{free:true});

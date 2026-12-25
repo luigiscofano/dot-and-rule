@@ -1,3 +1,5 @@
+import {crownwakeHint} from './crownwake.mjs';
+import {silkMillDeduction} from './silkmill.mjs';
 import {completeBoard,orderedGame,pairGame} from './completion.mjs';
 
 import {hintEvidence} from './hint-evidence.mjs';
@@ -120,7 +122,15 @@ export function boardHint(id,level,s,{recover=false}={}){
     const move=latest?marks(board).find(m=>!isOn(latest,m)):null;
     return {status:'unknown',move};
   }
-  const evidence=hintEvidence(id,level,board);
+  if(id==='31'){
+    const clue=crownwakeHint(level,board);
+    if(clue?.kind==='deduction')return {status:'next',move:{kind:'shapes',cell:clue.seat,value:clue.value},evidence:{key:clue.reason==='crown-count'?'crown-count':clue.reason==='clue-contradiction'?'crown-contradiction':'crown-clue'},unique:true,first:marks(board).length===0};
+  }
+  if(id==='32'){
+    const clue=silkMillDeduction(level,board.shapes);
+    if(Number.isInteger(clue?.cell)&&clue?.tile)return {status:'next',move:{kind:'shapes',cell:clue.cell,value:clue.tile},evidence:{key:clue.code},unique:true,first:marks(board).length===0};
+  }
+  const evidence=['31','32'].includes(id)?()=>null:hintEvidence(id,level,board);
   const move=nextMove(id,level,s,proof.solution,evidence);
   return move?{status:'next',move,first:marks(board).length===0,unique:proof.unique,
     evidence:evidence(move)}:{status:'complete'};

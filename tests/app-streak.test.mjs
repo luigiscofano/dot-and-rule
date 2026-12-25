@@ -49,10 +49,10 @@ test('total geral não muda com filtros individuais e chama usa IDs únicos',()=
   const opts={t:k=>hubExtraCopy(k,1)??k,action:(a,text)=>'<button>'+text+'</button>',games,levelsFor:campaignLevels,completed:{'28:1':'unassisted','28:2':'assisted','25:1':true},activityDays:['2026-12-23'],date:day('2026-12-23'),records:[],recordMode:'all',recordGame:'all'};
   for(const tier of ['all','easy','medium','hard','expert','extreme']){
     const markup=progressPage({...opts,tier});
-    assert.match(markup,/class="progress-overall-count"><strong>3<\/strong><span>\/ 1,600/);
-    assert.match(markup,/max="1600" value="3"/);
+    assert.match(markup,/class="progress-overall-count"><strong>3<\/strong><span>\/ 1,800/);
+    assert.match(markup,/max="1800" value="3"/);
     assert.match(markup,/id="game-progress-details"[^>]* >/);
-    assert.equal((markup.match(/max="1600"/g)||[]).length,1);
+    assert.equal((markup.match(/max="1800"/g)||[]).length,1);
   }
   const ids=[...Array(5)].map(()=>flame().match(/id="([^"]+)"/)[1]);
   assert.equal(new Set(ids).size,ids.length);
@@ -88,24 +88,24 @@ test('diário localiza dados reais, preserva ordem e sugere uma chave oficial, n
     const markup=progressPage({...options,t,lang,language});
     assert.match(markup,/data-day="2026-12-25" data-played="true" aria-current="date"/);
     assert.equal((markup.match(/data-day="/g)||[]).length,7);
-    assert.match(markup,/class="progress-daily-track"><progress max="16" value="1"/);
-    assert.match(markup,/max="1600" value="1"/);
+    assert.match(markup,/class="progress-daily-track"><progress max="18" value="1"/);
+    assert.match(markup,/max="1800" value="1"/);
     assert.match(markup,new RegExp('data-action="progress-next-03:'+next.number+'"'));
     assert.ok(markup.includes(t('level')+' 2'));
     assert.ok(markup.includes(t('progress-next-title')));
     assert.ok(markup.includes(t('progress-next-caption')));
     assert.doesNotMatch(markup,/>undefined</);
-    const interleaved=[ordered[0],ordered[5],...ordered.slice(1,5),...ordered.slice(6)];
+    const interleaved=[ordered[0],ordered[6],...ordered.slice(1,6),...ordered.slice(7)];
     const custom=progressPage({...options,t,lang,language,games:interleaved});
     assert.equal((custom.match(/class="progress-category"/g)||[]).length,0);
     assert.deepEqual([...custom.matchAll(/data-action="catalog-levels-(\d+)"/g)].map(match=>match[1]),interleaved.map(game=>game.id));
     const empty=progressPage({...options,t,lang,language,completed:{},activityDays:[]});
-    assert.match(empty,/max="1600" value="0"/);
+    assert.match(empty,/max="1800" value="0"/);
     assert.match(empty,/data-streak="false"/);
     assert.match(empty,new RegExp('data-action="progress-next-28:'+campaignLevels('28')[0].number+'"'));
     const finished=Object.fromEntries(ordered.flatMap(game=>campaignLevels(game.id).map(({number})=>[game.id+':'+number,'unassisted'])));
     const all=progressPage({...options,t,lang,language,completed:finished});
-    assert.match(all,/max="1600" value="1600"/);
+    assert.match(all,/max="1800" value="1800"/);
     assert.doesNotMatch(all,/data-action="progress-next-\d+/);
     assert.ok(all.includes(t('progress-campaign-finished')));
   }

@@ -1152,3 +1152,23 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
   .board-symbol-key .key-fixed { forced-color-adjust:none; background:CanvasText; }
   .play-layout .field[data-board-contrast=true] .cell { outline:1px solid CanvasText; outline-offset:-1px; }
 }
+
+/* Crownwake e Silk Mill: margens preservam pistas e realces completos. */
+.crownwake-board{position:relative;aspect-ratio:1;max-width:100%;width:min(100%,36rem);margin:auto}
+.new-game-ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.crown-seat{position:absolute;transform:translate(-50%,-50%);width:var(--seat-size);aspect-ratio:1}
+.crown-seat .ring-peg{width:100%;height:100%;min-width:0;min-height:0;background:var(--paper);border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;padding:15%}
+.crown-seat .ring-peg svg{width:100%;color:var(--red)}
+.crown-seat-dot{display:block;background:var(--fine);width:10%;aspect-ratio:1;border-radius:50%;margin:auto}
+.crown-clue{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:var(--ink);color:var(--paper);font-weight:bold;width:7%;aspect-ratio:1;display:grid;place-items:center;font-size:clamp(.6rem,3.3cqi,1.15rem)}
+.crown-center{position:absolute;inset:38%;display:grid;place-items:center;align-content:center;gap:.25em;border-radius:50%;border:1px solid var(--fine);font-weight:bold}
+.crown-center svg{width:34%;color:var(--red)}
+.silk-board{display:grid;grid-template-columns:repeat(var(--silk-cols),minmax(0,1fr));gap:2px;margin:auto;width:100%;max-width:36rem}
+.silk-board .cell{aspect-ratio:1;min-width:0;border:1px solid var(--fine);border-radius:4px;padding:0;display:grid;place-items:center;background:var(--paper)}
+.silk-board .cell.fixed{background:var(--ink);color:var(--paper)}
+.silk-board .cell svg{width:100%;height:100%}
+.silk-symbol{display:grid;place-items:center;aspect-ratio:1;color:var(--ink)}
+.silk-symbol svg{width:65%;height:65%}
+.hint-piece svg{width:1.1em;height:1.1em}
+
+.silk-board .cell.vacant::before{display:none}

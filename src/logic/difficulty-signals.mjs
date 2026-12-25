@@ -1,3 +1,5 @@
+import {crownwakeDeduction} from './crownwake.mjs';
+import {silkMillEvidence} from './silkmill.mjs';
 import {rippleMinimum} from './ripple-minimum.mjs';
 import {backbeatMetrics,backbeatScore} from './backbeat.mjs';
 import {pulseMetrics,dialMetrics,quarterMetrics,overprintMetrics,roundProfile} from './round-difficulty.mjs';
@@ -43,6 +45,8 @@ const latin=(id,l)=>{
 export function signals(id,l){
   const n=tileArea(l);
   switch(id){
+    case '31': {const {score,trials,rounds,contradictions}=crownwakeDeduction(l);return {score,trials,rounds,contradictions};}
+    case '32': {const {score,open,local,global,nodes,branches}=silkMillEvidence(l);return {score,open,local,global,nodes,branches};}
     case '01': return {comparisons:n,reflections:l.g.length,axisComplexity:['a','d'].includes(l.axis)?1:0,occupiedRows:coordinateSpread(l.g,l.w)};
     case '02': return {comparisons:n,overlaps:l.v[0].filter(i=>l.v[1].includes(i)).length,inkEntries:sum(l.v.map(v=>v.length))};
     case '03': return {grid:n,...deduce(id,l,n-entries(l.c)),hiddenDots:rippleMinimum(l).count};
@@ -87,6 +91,7 @@ export function signals(id,l){
 
 // Combina volume e interferência. Usar apenas dentro do mesmo jogo.
 export const perceptionScore={
+  "31":x=>x.score, "32":x=>x.score,
   ...roundProfile,
   '30':backbeatScore,
   ...patternProfile,

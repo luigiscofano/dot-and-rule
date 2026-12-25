@@ -67,5 +67,5 @@ const paperCopy={
 const gameTitle=id=>esc(games.find(game=>game.id===id).title);
 export function editionRules(language){
   const [title,,,,page]=editionCopy(language),order=[...catalogNumbers(['position','lines','patterns'],games).keys()];
-  return [0,1].map(index=>`<section class="paper-print-page magazine-rules" data-rules-page="${index+1}"><h2>${title} <small>${index+1}/2</small></h2><div class="edition-rule-grid">${order.slice(index*8,index*8+8).map(id=>ruleEntry(id,language)).join('')}</div><footer class="magazine-page-number">${page} ${index+2}</footer></section>`).join('');
+  return [0,1].map(index=>`<section class="paper-print-page magazine-rules" data-rules-page="${index+1}"><h2>${title} <small>${index+1}/2</small></h2><div class="edition-rule-grid">${order.slice(index*9,index*9+9).map(id=>ruleEntry(id,language)).join('')}</div><footer class="magazine-page-number">${page} ${index+2}</footer></section>`).join('');
 }

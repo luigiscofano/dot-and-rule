@@ -1,3 +1,5 @@
+import {crownwakeFingerprint} from './crownwake.mjs';
+import {silkMillFingerprint} from './silkmill.mjs';
 import {rippleMinimum} from './ripple-minimum.mjs';
 
 // A assinatura compara as pistas visíveis, não a semente nem a ordem de gravação.
@@ -5,6 +7,8 @@ const sortedNumbers=values=>[...values].sort((a,b)=>a-b);
 const sortedRows=rows=>[...rows].sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b),'en'));
 
 export function dailyFingerprint(id,level){
+  if(id==='31')return crownwakeFingerprint(level);
+  if(id==='32')return silkMillFingerprint(level);
   const visible={...level};
   if(id==='03')visible.count=rippleMinimum(level).count;
   for(const key of ['g','solid','hollow','points']){

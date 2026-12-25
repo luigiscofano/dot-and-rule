@@ -32,8 +32,8 @@ export async function checkCatalogControls(browser,origin){
           clipped:s.x<v.x||s.y<v.y||s.x+s.width>v.width||s.y+s.height>v.height||
             box.left<buttonBox.left-1||box.right>buttonBox.right+1||box.top<buttonBox.top-1||box.bottom>buttonBox.bottom+1};
       }));
-      assert.equal(observed.length,32);
-      assert.equal(new Set(observed.map(icon=>icon.id)).size,32);
+      assert.equal(observed.length,36);
+      assert.equal(new Set(observed.map(icon=>icon.id)).size,36);
       for(const icon of observed){
         const game=games.find(g=>g.id===icon.action.slice(-2));
         assert.equal(icon.category,game.group);

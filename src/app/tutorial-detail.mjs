@@ -1,5 +1,7 @@
+import {newRules} from './new-game-copy.mjs';
 // Exemplo de raciocínio para cada jogo, na ordem en, pt-BR, es, fr.
 export const tutorialDetail={
+  ...newRules,
  '01':[
   'If a printed dot is two spaces from the axis, place its partner two spaces away on the opposite side. For a vertical axis the row stays the same; for a horizontal axis the column stays the same. Leave cells without a partner unmarked.',
   'Se o ponto impresso está a duas casas do eixo, coloque seu reflexo a duas casas do outro lado. No eixo vertical, a linha não muda; no horizontal, a coluna não muda. Não marque casas sem um ponto correspondente.',
@@ -119,6 +121,7 @@ export const tutorialDetail={
 
 // Casos permitidos, proibidos e condição de conclusão, em quatro idiomas.
 export const tutorialCases = {
+ ...newRules,
   "13": [
     "Allowed: horizontal and vertical links between adjacent dots. A pair straddling a clue block does not count there. Not allowed: diagonal or long links, reusing an endpoint, leaving an unpaired dot, or a clue with the wrong number of whole pairs.",
     "Permitido: unir pontos adjacentes na vertical ou horizontal. Um par que atravessa a borda do bloco da pista não conta. Proibido: ligação diagonal ou longa, reutilizar ponta, deixar ponto sem par ou errar a quantidade de pares inteiros de uma pista.",

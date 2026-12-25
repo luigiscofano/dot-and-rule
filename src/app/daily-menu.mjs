@@ -52,6 +52,7 @@ export function legacyDailyPuzzle(date,id) {
 }
 
 export function dailyPuzzleForStamp(stamp,id){
+  if(['31','32'].includes(id)&&stamp<'2026-12-25')return null;
   if(stamp<dailyV3Start)return legacyDailyPuzzle(new Date(stamp+'T00:00:00Z'),id);
   const day=utcDay(new Date(stamp+'T00:00:00Z'));
   const game=id??activeRotation[((day%activeRotation.length)+activeRotation.length)%activeRotation.length];
@@ -75,7 +76,7 @@ export function dailyFromKey(key) {
   const [,id,mode,stamp]=match;
   const date=new Date(stamp+'T00:00:00Z');
   if(!Number.isFinite(date.getTime())||date.toISOString().slice(0,10)!==stamp) return null;
-  if(mode==='daily-v2') return legacyDailyPuzzle(date,id);
+  if(mode==='daily-v2') return ['31','32'].includes(id)?null:legacyDailyPuzzle(date,id);
   if(mode==='daily-v3') return stamp>=dailyV3Start?dailyPuzzleForStamp(stamp,id):null;
   // Mantém o desafio antigo jogável para quem já tinha uma partida salva.
   const modulus=rotation.length*phaseCycle.length;

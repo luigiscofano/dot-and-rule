@@ -1,9 +1,11 @@
+import {printCrown,printSilk} from './new-game-boards.mjs';
 import {trackDots,trackCells} from '../logic/pattern-grids.mjs';
 import {tandemPairs} from './session.mjs';
 
 // Desenhos vetoriais dos exemplos didáticos aprovados. O viewBox reserva margem
 // para pistas externas e realces; as peças usam as mesmas coordenadas do motor.
 export function quickRulePlate(id,example,kind,lang) {
+  if(id==="31"||id==="32")return (id==="31"?printCrown:printSilk)(example.level,example[kind].board.shapes).replace("<svg ","<svg class=\"quick-rule-plate\" ").replaceAll("#111","var(--ink)").replaceAll("white","var(--paper)").replaceAll("#fff","var(--paper)");
   const ink='var(--ink)',red='var(--red)',blue='var(--rule-link)',teal='var(--rule-positive)',paper='var(--paper)',faint='var(--fine)',shade='var(--wash)';
   const p=[];const add=s=>p.push(s);
   const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');

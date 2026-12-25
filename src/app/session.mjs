@@ -1,3 +1,5 @@
+import {generateCrownwake,crownwakeWon,crownwakeHint} from '../logic/crownwake.mjs';
+import {generateSilkMill,silkMillVictory,silkMillHint,silkMillEvidence} from '../logic/silkmill.mjs';
 import {normalizeRipple} from '../logic/ripple-minimum.mjs';
 import {normalizePersonalBests,mergePersonalBests} from './personal-bests.mjs';
 import {normalizeActivityDays,mergeActivityDays} from './activity-streak.mjs';
@@ -39,6 +41,7 @@ function isPublishedLevel(id,level){
     const published=[...campaignLevels(id).map(entry=>entry.data),...Object.keys(dailyStock[id]??{}).map(stamp=>archivedDailyLevel(id,stamp))];
     // Os dois dias da edição v2 também pertencem ao calendário público.
     for(let date=Date.parse(dailyArchiveStart);date<Date.parse(dailyV3Start);date+=86400000){
+      if(['31','32'].includes(id))continue;
       published.push(getLevel(legacyDailyPuzzle(new Date(date),id).key));
     }
     publishedFingerprints.set(id,new Set(published.map(data=>dailyFingerprint(id,data))));
@@ -70,12 +73,15 @@ const gameDefinitions = [
   { id: '28', title: 'Tandem', group: 'position', generate: generateTandem },
   { id: '29', title: 'Split Vote', group: 'patterns', generate: generateSplitVote },
   { id: '30', title: 'Backbeat', group: 'patterns', generate: generateBackbeat },
+  { id: '31', title: 'Crownwake', group: 'position', generate:generateCrownwake },
+  { id: '32', title: 'Silk Mill', group: 'patterns', generate:(seed,difficulty)=>{const level=generateSilkMill(seed,difficulty);return {level,evidence:silkMillEvidence(level)};} },
 ].map(game=>({...game,
   finalLevel:campaign.find(entry=>entry.id===game.id).levels[9].data,
-  generate:(seed,difficulty,...args)=>game.generate(seed,difficulty==='expert'?'hard':difficulty,...args),
-  generateExpert:seed=>game.id==='06'?generateInflowSeeded(seed,'expert',expertOptions[game.id]):
+  generate:(seed,difficulty,...args)=>game.generate(seed,['31','32'].includes(game.id)?difficulty:difficulty==='expert'?'hard':difficulty,...args),
+  generateExpert:seed=>['31','32'].includes(game.id)?game.generate(seed,'expert'):game.id==='06'?generateInflowSeeded(seed,'expert',expertOptions[game.id]):
     game.generate(seed,'hard',expertOptions[game.id]),
   generateExtreme:seed=>{
+    if(['31','32'].includes(game.id))return game.generate(seed,'extreme');
     const options=extremeCalibration[game.id]?.options;
     if(!options)throw new RangeError('Jogo sem faixa extrema calibrada');
     return game.id==='06'?generateInflowSeeded(seed,'expert',options):game.generate(seed,'hard',options);
@@ -128,7 +134,7 @@ export const validSavedKey = k => {
   if(parts.length===2)return /^[1-9]\d*$/.test(value)&&Boolean(campaignEntry(id,Number(value)));
   if(value==='daily'||value==='daily-v2'||value==='daily-v3')return Boolean(dailyFromKey(k));
   if(parts.length!==3||!difficulties.includes(value))return false;
-  if(value==='extreme'&&(!extremeCalibration[id]||!seed.startsWith(extremeSeedPrefix)))return false;
+  if(value==='extreme'&&((!extremeCalibration[id]&&!['31','32'].includes(id))||!seed.startsWith(extremeSeedPrefix)))return false;
   const prefix=value==='extreme'?extremeSeedPrefix:value==='expert'&&seed.startsWith(expertSeedPrefix)?expertSeedPrefix:
     id==='06'&&seed.startsWith(inflowSeedPrefix)?inflowSeedPrefix:'';
   const code=seed.slice(prefix.length);
@@ -328,6 +334,12 @@ function removePair(s,i){
 }
 
 export function chooseCell(id, level, s, i, {free=false, priorCycle}={}) {
+  if(['31','32'].includes(id)){
+    if(!Number.isInteger(i)||i<0||i>=level.w*level.h||Object.hasOwn(level.givens??{},i))return null;
+    const shapes={...s.board.shapes},n=(shapes[i]??0)+1;
+    if(n>(id==='31'?2:3))delete shapes[i];else shapes[i]=n;
+    commit(s,{shapes});s.selected=null;return null;
+  }
   if(ringIds.includes(id)){
     if(!Number.isInteger(i)||i<0||i>=level.w) return null;
     if(id==='12'){
@@ -505,6 +517,7 @@ export function chooseCell(id, level, s, i, {free=false, priorCycle}={}) {
 }
 
 export function chooseShape(level, s, shape, id='29', {free=false}={}) {
+  if(['31','32'].includes(id)){const i=s.selected;if(i===null||Object.hasOwn(level.givens??{},i))return null;const shapes={...s.board.shapes};if(shape===null)delete shapes[i];else shapes[i]=shape;commit(s,{shapes});s.selected=null;return null;}
   const values=id==='19'?Array.from({length:level.w},(_,i)=>i+1):id==='08'?[0,1,2]:[0,1];
   if (s.selected === null || (shape!==null&&!values.includes(shape))) return null;
   if ((id==='30'||patternIds.includes(id))&&Object.hasOwn(level.givens??{},s.selected)) return null;
@@ -529,6 +542,8 @@ export function chooseShape(level, s, shape, id='29', {free=false}={}) {
 }
 
 export function hint(id, level, s) {
+  if(id==='31'){const reason=crownwakeHint(level,s.board)?.reason;return reason==='crown-count'?'bh-why-crown-count':reason==='clue-contradiction'?'bh-why-crown-contradiction':'bh-why-crown-clue';}
+  if(id==='32'){const reason=silkMillHint(level,s.board.shapes);return 'bh-why-'+(['silk-equal-input','silk-equal-output','silk-wire-constraint','silk-global-constraint'].includes(reason)?reason:'silk-wire-constraint');}
   if(id==='30') return backbeatHint(level,s.board.shapes);
   if(id==='12') return pulseReason(level,s.board.dots);
   if(id==='14') return quarterReason(level,s.board.shapes);
@@ -551,6 +566,8 @@ export function hint(id, level, s) {
   return splitVoteHint(level, s.board.shapes);
 }
 export function won(id, level, s) {
+  if(id==='31')return crownwakeWon(level,Array.from({length:level.size},(_,i)=>s.board.shapes[i]??0));
+  if(id==='32')return silkMillVictory(level,s.board.shapes);
   if(id==='30') return backbeatWon(level,s.board.shapes);
   if(ringIds.includes(id)) return ringsWon(id,level,s.board);
   if(coverIds.includes(id)) return coversWon(id,level,s.board.shapes);

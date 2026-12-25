@@ -27,12 +27,12 @@ function winningBoard(id,level,solution){
   else if(id==='03'||id==='27')session.board.dots=solution.flatMap((v,i)=>v===1?[i]:[]);
   else if(id==='23')session.board.dots=solution.slice(1);
   else if(['01','02','26'].includes(id))session.board.dots=solution;
-  else if(['08','21','29','30'].includes(id))session.board.shapes=Object.fromEntries(Object.entries(solution).filter(([cell])=>!Object.hasOwn(level.givens,cell)));
+  else if(['08','21','29','30','32'].includes(id))session.board.shapes=Object.fromEntries(Object.entries(solution).filter(([cell])=>!Object.hasOwn(level.givens,cell)));
   else session.board.shapes={...solution};
   return session;
 }
 
-test('as 1600 fases têm tabuleiro, texto legível e gabarito separado',()=>{
+test('as 1800 fases têm tabuleiro, texto legível e gabarito separado',()=>{
   let checked=0;
   for(const {id,title} of games){
     for(const [index,{number}] of campaignLevels(id).entries()){
@@ -55,7 +55,7 @@ test('as 1600 fases têm tabuleiro, texto legível e gabarito separado',()=>{
       checked++;
     }
   }
-  assert.equal(checked,1600);
+  assert.equal(checked,1800);
 });
 
 test('a ação e os títulos da folha são traduzidos',()=>{
@@ -126,14 +126,14 @@ test('revista: capa localizada, 40 desafios e respostas menores em dez folhas pr
   assert.equal(printableMagazine(entries.slice(0,39),1),null);
 });
 
-test('qualquer caderno começa com uma capa e exatamente duas referências dos 16 jogos, sem regras repetidas',()=>{
+test('qualquer caderno começa com uma capa e exatamente duas referências dos 18 jogos, sem regras repetidas',()=>{
   const entries=['03:1','27:1'].map(key=>({key,level:getLevel(key)}));
   for(const language of [0,1,2,3]){
     for(const layout of [1,2,4]){
       const html=printableBooklet(entries,language,false,layout,'Meu <caderno>');
       assert.equal((html.match(/class="paper-print-page magazine-cover"/g)??[]).length,1);
       const rules=html.split('data-rules-page="').slice(1);
-      assert.deepEqual(rules.map(sheet=>(sheet.match(/data-print-rule="/g)??[]).length),[8,8]);
+      assert.deepEqual(rules.map(sheet=>(sheet.match(/data-print-rule="/g)??[]).length),[9,9]);
       assert.deepEqual([...html.matchAll(/data-print-rule="(\d+)"/g)].map(m=>m[1]).sort(),games.map(g=>g.id).sort());
       assert.equal((html.match(/class="paper-puzzle-count"/g)??[]).length,4);
       assert.doesNotMatch(html,/class="paper-print-rules"|Meu <caderno>/);
