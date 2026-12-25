@@ -1056,7 +1056,8 @@ async function checkProjectCredits(){
       for(const {action,icon,width,label} of compactIcons){
         const control=page.locator(`.guide-card [data-action="${action}"]`);
         assert.equal(await readIcon(control),icon);
-        assert.equal((await control.locator(':scope > svg').boundingBox()).width,width);
+        // Firefox pode representar o mesmo tamanho CSS com alguns milionésimos de pixel de diferença.
+        assert.ok(Math.abs((await control.locator(':scope > svg').boundingBox()).width-width)<0.05,'O tamanho do ícone permanece igual nos dois modos');
         assert.equal(await control.getAttribute('aria-label'),label);
       }
       await settings.click();
