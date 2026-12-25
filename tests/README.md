@@ -178,3 +178,6 @@ O teste print-browser.mjs verifica a estante separada, filtros de categorias, in
 **Crownwake e Silk Mill:** `node --test tests/crownwake.test.mjs tests/silkmill.test.mjs` verifica oráculos independentes, 100 fases por jogo e 60 desafios de reserva por jogo. `quick-rules.test.mjs` cobre os 18 jogos e a consistência do texto nos quatro idiomas e na impressão. Os registros históricos de 16 jogos acima descrevem a edição anterior.
 
 `node tests/play-ludo-browser.mjs` percorre os 18 jogos em 320, 390 e 1440 px, claro e escuro: valida cores das categorias, área dos botões, borda das regras, dica neutra, abertura dos diálogos e retirada da identidade Ludo na saída. Compara os estilos computados e a geometria de Menu, Progresso, No Papel, Configurações e do seletor aberto pelo catálogo com a folha Ludo habilitada e desabilitada; as quatro páginas devem permanecer idênticas. A suíte principal executa essa verificação também em Firefox e WebKit.
+
+
+`node --test tests/halfway-calibration.test.mjs` certifica os 100 novos mapas de Halfway, a progressão estrita, os limites de pares/cruzamentos, as soluções e o bloqueio de interseções em modo livre e assistido, sem perder crédito histórico.

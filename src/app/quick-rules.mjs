@@ -18,7 +18,8 @@ export function quickDrawing(id,lang){
   return drawings.get(key);
 }
 
-export function quickRules(id,lang,t,expanded=true){
+export function quickRules(id,lang,t,expanded=true,level){
   const [goal]=quickRuleCopy(id,lang);
-  return `<details class="quick-rules" id="quick-rules-card" data-rules-for="${id}" aria-labelledby="quick-rules-heading"${expanded?' open':''}><summary><h2 id="quick-rules-heading">${t('quick-rules')}</h2></summary><p class="quick-goal">${goal}</p>${quickDrawing(id,lang)}</details>`;
+  const currentGoal=id==='24'&&level?.noCrossings?goal+' '+t('halfway-no-cross'):goal;
+  return `<details class="quick-rules" id="quick-rules-card" data-rules-for="${id}" aria-labelledby="quick-rules-heading"${expanded?' open':''}><summary><h2 id="quick-rules-heading">${t('quick-rules')}</h2></summary><p class="quick-goal">${currentGoal}</p>${quickDrawing(id,lang)}</details>`;
 }

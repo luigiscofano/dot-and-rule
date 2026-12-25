@@ -29,6 +29,19 @@ export function solveStride(l,prefix=[],{limit=2,budget=60000}={}) {
 
 // Trabalha em coordenadas dobradas para representar meios de casas sem arredondar.
 export function midpoint(a,b,w){return [col(a,w)+col(b,w),row(a,w)+row(b,w)];}
+// Uma interseção inclui toque ou sobreposição colinear. Coordenadas inteiras
+// evitam arredondar cruzamentos diagonais ou confundir retas quase paralelas.
+export function halfwayLinksCross(first,second,w){
+  const xy=i=>[col(i,w),row(i,w)];
+  const [a,b]=first.map(xy),[c,d]=second.map(xy);
+  const orientation=([x,y],[u,v],[s,t])=>(u-x)*(t-y)-(v-y)*(s-x);
+  const between=(p,q,r)=>r[0]>=Math.min(p[0],q[0])&&r[0]<=Math.max(p[0],q[0])&&r[1]>=Math.min(p[1],q[1])&&r[1]<=Math.max(p[1],q[1]);
+  const o1=orientation(a,b,c),o2=orientation(a,b,d),o3=orientation(c,d,a),o4=orientation(c,d,b);
+  if(o1===0&&between(a,b,c)||o2===0&&between(a,b,d)||o3===0&&between(c,d,a)||o4===0&&between(c,d,b))return true;
+  return o1*o2<0&&o3*o4<0;
+}
+export const halfwayCrossings=(pairs,w)=>pairs.reduce((n,p,i)=>n+pairs.slice(i+1).filter(q=>halfwayLinksCross(p,q,w)).length,0);
+export const halfwayCanAddLink=(level,pairs,pair)=>!level.noCrossings||pairs.every(existing=>!halfwayLinksCross(existing,pair,level.w));
 export function halfwayOptions(l,a) {
   return l.hollow.flatMap(b=>{
     const [x,y]=midpoint(a,b,l.w);
@@ -43,7 +56,7 @@ export function solveHalfway(l,pairs=[],{limit=2,budget=60000}={}) {
   let nodes=0,exhaustive=true;
   for(const [a,b] of pairs){
     const found=domains.get(a)?.find(x=>x.b===b);
-    if(!found||assignments.has(a)||ends.has(b)||diamonds.has(found.diamond)) return {solutions,nodes,exhaustive};
+    if(!found||assignments.has(a)||ends.has(b)||diamonds.has(found.diamond)||!halfwayCanAddLink(l,[...assignments],[a,b])) return {solutions,nodes,exhaustive};
     assignments.set(a,b);ends.add(b);diamonds.add(found.diamond);
   }
   function visit(){
@@ -54,7 +67,7 @@ export function solveHalfway(l,pairs=[],{limit=2,budget=60000}={}) {
         solutions.push(l.solid.map(a=>[a,assignments.get(a)]));
       return;
     }
-    const remaining=l.solid.filter(x=>!assignments.has(x)).map(a=>[a,domains.get(a).filter(x=>!ends.has(x.b)&&!diamonds.has(x.diamond))]);
+    const remaining=l.solid.filter(x=>!assignments.has(x)).map(a=>[a,domains.get(a).filter(x=>!ends.has(x.b)&&!diamonds.has(x.diamond)&&halfwayCanAddLink(l,[...assignments],[a,x.b]))]);
     remaining.sort((a,b)=>a[1].length-b[1].length);
     const [a,choices]=remaining[0];
     for(const {b,diamond} of choices){

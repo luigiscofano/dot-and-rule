@@ -569,7 +569,7 @@ Les paramètres permettent de confirmer une demande d’indice, de choisir si le
 
 **Position. Associez les extrémités par symétrie centrale exacte.**
 
-**Règles et objectif:** Reliez chaque point plein à un cercle vide. Chaque lien doit avoir un losange en son milieu exact. Utilisez chaque losange une fois. Les liens peuvent se croiser.
+**Règles et objectif:** Reliez chaque point plein à un cercle vide. Chaque lien doit avoir un losange en son milieu exact. Utilisez chaque losange une fois. Dans la campagne, les croisements sont interdits aux niveaux 1–25 ; ils sont permis ensuite.
 
 **Symboles et indices:** Points pleins et cercles vides sont les extrémités ; les losanges sont les milieux obligatoires, pas des étapes. Si un milieu partage une case avec une extrémité, un losange plus grand entoure le point ou le cercle sans le masquer. Un contour pointillé indique un milieu déjà utilisé.
 
@@ -577,13 +577,13 @@ Les paramètres permettent de confirmer une demande d’indice, de choisir si le
 
 **Première approche:** Le losange doit se trouver au milieu exact du segment, pas seulement dessus. Le segment peut être diagonal.
 
-**Erreur courante:** Traverser un losange ne suffit pas s’il est décentré. Croiser un autre segment n’enfreint pas la règle.
+**Erreur courante:** Traverser un losange ne suffit pas s’il est décentré. Croiser un autre segment est interdit aux niveaux 1–25 de la campagne.
 
-**Stratégie avancée:** Pour chaque losange, imaginez le symétrique d’un point plein par rapport à lui et vérifiez si son image est un cercle vide encore libre. Si deux segments convoitent un losange ou une extrémité, voyez si l’un possède une autre possibilité. Les segments peuvent se croiser, mais pas partager d’extrémité ni de milieu.
+**Stratégie avancée:** Pour chaque losange, imaginez le symétrique d’un point plein par rapport à lui et vérifiez si son image est un cercle vide encore libre. Si deux segments convoitent un losange ou une extrémité, voyez si l’un possède une autre possibilité. Dans la campagne, les croisements sont permis à partir du niveau 26 ; les extrémités ou milieux ne sont jamais partagés.
 
 **Progression:** Commencez par réfléchir les extrémités autour de losanges isolés. Ensuite, plusieurs paires convoitent le même milieu ; réserver des extrémités et des losanges libres devient déterminant.
 
-La campagne actuelle de 100 niveaux de Halfway conserve les dix plateaux introductifs et réduit la surcharge visuelle : les niveaux avancés ne dépassent pas 8 × 8 ou 12 paires. Tous ont une solution unique et une chaîne de correspondances forcées. Le crédit de réussite et les défis quotidiens historiques sont conservés ; les brouillons incompatibles sont réinitialisés.
+Les 100 niveaux de campagne sont recalibrés : 2 paires aux niveaux 1–10, 3 aux 11–25, 4 aux 26–50, 5 aux 51–75, 6 aux 76–95 et 7 uniquement aux cinq derniers. Les 25 premiers interdisent les croisements même sans aide ; ensuite ils augmentent progressivement, jusqu’à trois aux cinq derniers. Aucune grille ne dépasse 6 × 6. Toutes ont une solution unique par liens forcés ; les défis historiques et les crédits restent intacts.
 
 [![Diagramme indépendant d’entraînement: Halfway](docs/edition/24-halfway/practice.png)](docs/edition/24-halfway/practice.png)
 

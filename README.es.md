@@ -569,7 +569,7 @@ En Configuración se puede confirmar el uso de pistas, elegir si las reglas ráp
 
 **Posición. Empareja extremos mediante simetría central exacta.**
 
-**Reglas y objetivo:** Une cada punto lleno con un círculo vacío. Cada conexión debe tener un rombo en su punto medio exacto. Usa cada rombo una vez. Las líneas pueden cruzarse.
+**Reglas y objetivo:** Une cada punto lleno con un círculo vacío. Cada conexión debe tener un rombo en su punto medio exacto. Usa cada rombo una vez. En la campaña, los niveles 1–25 prohíben los cruces; los demás los permiten.
 
 **Símbolos y pistas:** Los puntos llenos y los círculos vacíos son extremos; los rombos son puntos medios obligatorios, no paradas. Cuando un punto medio comparte casilla con un extremo, un rombo más grande rodea el punto o el círculo sin taparlo. El contorno discontinuo indica un punto medio usado.
 
@@ -577,13 +577,13 @@ En Configuración se puede confirmar el uso de pistas, elegir si las reglas ráp
 
 **Primer enfoque:** El rombo debe estar en el centro exacto del segmento, no solo sobre él. La conexión puede ser diagonal.
 
-**Error común:** Pasar por un rombo no basta si no está en el centro del segmento. Cruzar otro segmento no infringe la regla.
+**Error común:** Pasar por un rombo no basta si no está en el centro del segmento. Cruzar otro segmento está prohibido en los niveles 1–25 de la campaña.
 
-**Estrategia avanzada:** Para cada rombo, imagina el reflejo de un punto lleno respecto a él y comprueba si la imagen es un círculo vacío libre. Si dos segmentos se disputan un rombo o un extremo, mira si alguno tiene otra opción. Las líneas pueden cruzarse, pero no compartir extremos ni centros.
+**Estrategia avanzada:** Para cada rombo, imagina el reflejo de un punto lleno respecto a él y comprueba si la imagen es un círculo vacío libre. Si dos segmentos se disputan un rombo o un extremo, mira si alguno tiene otra opción. En la campaña, los cruces solo se permiten desde el nivel 26; compartir extremos o centros nunca.
 
 **Progresión:** Empieza reflejando extremos alrededor de rombos aislados. Después, varias parejas pueden disputar un mismo punto medio; reservar extremos y rombos libres resulta decisivo.
 
-La campaña actual de 100 fases de Halfway conserva los diez tableros introductorios y reduce la saturación visual: las fases avanzadas no superan 8 × 8 ni 12 parejas. Todas tienen solución única y una cadena de conexiones forzadas. El crédito de finalización y los desafíos diarios históricos se conservan; los borradores incompatibles de tableros sustituidos se reinician.
+Los 100 niveles de campaña se recalibran: 2 parejas en 1–10, 3 en 11–25, 4 en 26–50, 5 en 51–75, 6 en 76–95 y 7 solo en los últimos cinco. Los primeros 25 prohíben cruces incluso sin ayuda; después aumentan gradualmente, hasta tres cruces en los cinco últimos. Ningún tablero excede 6 × 6. Todos tienen solución única por conexiones forzadas; se conservan los diarios históricos y créditos.
 
 [![Diagrama independiente de práctica: Halfway](docs/edition/24-halfway/practice.png)](docs/edition/24-halfway/practice.png)
 
