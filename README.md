@@ -569,7 +569,7 @@ Arrowheads remain clear of the numbered nodes even on dense boards; opposing arr
 
 **Position. Match endpoints with exact central symmetry.**
 
-**Rules and goal:** Pair each filled dot with an open circle. Each link must have a diamond at its exact midpoint. Use each diamond once. Links may cross.
+**Rules and goal:** Pair each filled dot with an open circle. Each link must have a diamond at its exact midpoint. Use each diamond once. Campaign levels 1–25 forbid crossings; later levels allow them.
 
 **Symbols and clues:** Filled dots and hollow circles are endpoints; diamonds are required midpoints, not waypoints. When a midpoint shares a square with an endpoint, a larger outlined diamond surrounds the dot or circle without covering it. A dashed outline marks a used midpoint.
 
@@ -577,13 +577,13 @@ Arrowheads remain clear of the numbered nodes even on dense boards; opposing arr
 
 **First approach:** A diamond must be exactly halfway along the link, not merely somewhere on it. The link may be diagonal.
 
-**Common mistake:** A segment passing through a diamond does not count if the diamond is off centre. Crossing another segment is not a violation.
+**Common mistake:** A segment passing through a diamond does not count if the diamond is off centre. Crossing another segment is prohibited in campaign levels 1–25.
 
-**Advanced approach:** For each diamond, imagine reflecting a filled dot across it and check whether the image is an unused hollow circle. If two links contend for a diamond or an endpoint, see whether one of them has another option. Crossing lines are allowed; shared endpoints or midpoints are not.
+**Advanced approach:** For each diamond, imagine reflecting a filled dot across it and check whether the image is an unused hollow circle. If two links contend for a diamond or an endpoint, see whether one of them has another option. Campaign levels 26–100 allow crossings; no level allows sharing endpoints or midpoints.
 
 **Progression:** Start by reflecting endpoints around isolated diamonds. Later, several pairs can share a potential midpoint; preserving unique endpoints and unused diamonds becomes decisive.
 
-The current 100-level Halfway campaign keeps the ten introductory boards and reduces visual crowding: later boards never exceed 8 × 8 or 12 pairs. Every phase has a unique solution and a chain of forced matches; completion credit and historical daily puzzles are retained. An incompatible draft of a replaced board starts fresh.
+All 100 campaign levels are recalibrated: 2 pairs in levels 1–10, 3 in 11–25, 4 in 26–50, 5 in 51–75, 6 in 76–95 and 7 only in the final five. The first 25 forbid crossings, even without assistance; later crossings increase gradually, with at most three in the last five levels. Boards never exceed 6 × 6. Every board has a unique solution by forced links; historical dailies and completion credits remain intact.
 
 [![Independent practice diagram: Halfway](docs/edition/24-halfway/practice.png)](docs/edition/24-halfway/practice.png)
 

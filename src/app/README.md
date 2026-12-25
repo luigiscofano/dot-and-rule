@@ -187,3 +187,6 @@ Crownwake (31) usa assentos em anel e três estados (vazio, coroa, ×); Silk Mil
 ### Ludo, somente durante a partida
 
 `play-ludo.css` é carregado após as folhas editoriais; o atributo `data-play-category` no elemento do aplicativo é definido a partir de `game.group` em cada renderização de partida e removido nas páginas gerais. Isso restringe a cor, as bordas e os relevos aos controles de jogo e aos diálogos que a partida abre, preservando o tema claro/escuro, as dicas neutras, a geometria do tabuleiro, o catálogo e a impressão.
+
+
+Halfway usa `campaign-halfway-relaxed.mjs` para os 100 mapas recalibrados. O modelo de fase indica `noCrossings` nas posições 1–25, consumido pelo solver, pela validação de clique e pelas regras rápidas específicas. O mapa intermediário anterior continua no módulo histórico; revisões de campanha mantêm créditos e reiniciam rascunhos incompatíveis.

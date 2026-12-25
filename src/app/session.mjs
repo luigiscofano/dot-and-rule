@@ -29,7 +29,7 @@ import { deductionIds, dotGames, deductionStatus, deductionHint, generateDeducti
 import { generatePlacement, layoutSize, placementIds, placementStatus } from '../logic/placement.mjs';
 import { generatePattern, patternIds, patternHint, patternStatus } from '../logic/pattern-grids.mjs';
 import { generateRigid, solveRigid } from '../logic/rigid-line.mjs';
-import { generateStride, generateHalfway, solveStride, strideOptions, solveHalfway } from '../logic/paired-routes.mjs';
+import { generateStride, generateHalfway, solveStride, strideOptions, solveHalfway, halfwayCanAddLink } from '../logic/paired-routes.mjs';
 import { generateTrail, solveTrail, trailIds, trailNext } from '../logic/trails.mjs';
 import {routeHint} from '../logic/route-hints.mjs';
 import {pickCalibrated} from '../logic/random-bands.mjs';
@@ -443,6 +443,7 @@ export function chooseCell(id, level, s, i, {free=false, priorCycle}={}) {
     if(s.selected===null){s.selected=i;return null;}
     if(level.solid.includes(i)===level.solid.includes(s.selected)){s.selected=i;return null;}
     const [a,b]=level.solid.includes(i)?[i,s.selected]:[s.selected,i];
+    if(!halfwayCanAddLink(level,pairs,[a,b]))return 'halfway-no-cross';
     if(!free){
       const proof=solveHalfway(level,[...pairs,[a,b]],{limit:1});
       if(proof.exhaustive&&!proof.solutions.length) return 'halfway-conflict';

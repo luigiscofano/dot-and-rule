@@ -1,5 +1,5 @@
 import {coverPieces,seamCells} from './covers.mjs';
-import {halfwayOptions,strideOptions} from './paired-routes.mjs';
+import {halfwayOptions,strideOptions,halfwayCanAddLink,halfwayLinksCross} from './paired-routes.mjs';
 
 const allCells=l=>Array.from({length:l.w*(l.h??l.w)},(_,i)=>i);
 const pairKey=(a,b)=>a+':'+b;
@@ -77,20 +77,20 @@ export function strideHint(level,dots){
 }
 
 export function halfwayLinkHint(level,shapes){
-  const solid=new Set(level.solid), hollow=new Set(level.hollow), diamonds=new Set(level.c.map((_,i)=>i));
+  const solid=new Set(level.solid), hollow=new Set(level.hollow), diamonds=new Set(level.c.map((_,i)=>i)),placed=[];
   for(const [index,b] of Object.entries(shapes)){
     const a=+index, option=halfwayOptions(level,a).find(option=>option.b===b);
-    if(!solid.has(a)||!hollow.has(b)||!option||!diamonds.has(option.diamond))return 'halfway-conflict';
-    solid.delete(a);hollow.delete(b);diamonds.delete(option.diamond);
+    if(!solid.has(a)||!hollow.has(b)||!option||!diamonds.has(option.diamond)||!halfwayCanAddLink(level,placed,[a,b]))return 'halfway-conflict';
+    solid.delete(a);hollow.delete(b);diamonds.delete(option.diamond);placed.push([a,b]);
   }
-  const candidates=[...solid].flatMap(a=>halfwayOptions(level,a).filter(({b,diamond})=>hollow.has(b)&&diamonds.has(diamond)).map(e=>({...e,a})));
+  const candidates=[...solid].flatMap(a=>halfwayOptions(level,a).filter(({b,diamond})=>hollow.has(b)&&diamonds.has(diamond)&&halfwayCanAddLink(level,placed,[a,b])).map(e=>({...e,a})));
   const ends=[...neighborhoods([...solid],candidates,(e,a)=>e.a===a),...neighborhoods([...hollow],candidates,(e,b)=>e.b===b)];
   const middles=neighborhoods([...diamonds],candidates,(e,d)=>e.diamond===d);
   const domains=[...ends,...middles];
   if(domains.some(x=>!x.length))return 'halfway-no-domain';
   if(ends.some(x=>x.length===1))return 'halfway-single-free';
   if(middles.some(x=>x.length===1))return 'halfway-single-midpoint';
-  const collide=(x,y)=>x.a===y.a||x.b===y.b||x.diamond===y.diamond;
+  const collide=(x,y)=>x.a===y.a||x.b===y.b||x.diamond===y.diamond||Boolean(level.noCrossings&&halfwayLinksCross([x.a,x.b],[y.a,y.b],level.w));
   if(candidates.some(e=>domains.some(domain=>!domain.includes(e)&&domain.every(f=>collide(e,f)))))return 'halfway-compare';
   return 'halfway-center';
 }

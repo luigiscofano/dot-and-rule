@@ -135,10 +135,10 @@ export const printRoutes=Object.freeze({
     'Pars du cercle vide et visite chaque point une fois. Lis les distances de gauche à droite, puis de haut en bas. Avance d’autant de cases à l’horizontale ou à la verticale, sans sauter de point.',
   ]},
   '24':{solve:oneRoute(solveHalfway),draw:halfway,rules:[
-    'Connect each filled dot to one hollow circle with a straight line. Each line must have a diamond exactly at its midpoint. Use each circle and each diamond once.',
-    'Ligue cada ponto cheio a um círculo vazio com uma reta. Cada reta precisa ter um losango exatamente no ponto médio. Use cada círculo e cada losango uma vez.',
-    'Une cada punto lleno a un círculo vacío con una recta. Cada recta debe tener un rombo exactamente en su punto medio. Usa cada círculo y cada rombo una sola vez.',
-    'Relie chaque point plein à un cercle vide par un segment. Chaque segment doit avoir un losange exactement en son milieu. Utilise chaque cercle et chaque losange une seule fois.',
+    'Connect each filled dot to one hollow circle with a straight line. Each line must have a diamond exactly at its midpoint. Use each circle and each diamond once. Campaign levels 1–25 do not allow crossings.',
+    'Ligue cada ponto cheio a um círculo vazio com uma reta. Cada reta precisa ter um losango exatamente no ponto médio. Use cada círculo e cada losango uma vez. Na campanha, não cruze linhas nas fases 1–25.',
+    'Une cada punto lleno a un círculo vacío con una recta. Cada recta debe tener un rombo exactamente en su punto medio. Usa cada círculo y cada rombo una sola vez. No cruces líneas en los niveles 1–25 de la campaña.',
+    'Relie chaque point plein à un cercle vide par un segment. Chaque segment doit avoir un losange exactement en son milieu. Utilise chaque cercle et chaque losange une seule fois. Pas de croisements aux niveaux 1–25 de la campagne.',
   ]},
 });
 

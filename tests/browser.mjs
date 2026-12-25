@@ -1481,7 +1481,7 @@ try {
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
     }
     for(const [id,name,moves] of [
-      ['24','Halfway',['c7','c1','c3','c2']],
+      ['24','Halfway',solveHalfway(getLevel('24:1')).solutions[0].flat().map(i=>'c'+i)],
     ]) {
       await press('menu');
       await press('g'+id);

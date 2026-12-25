@@ -177,10 +177,10 @@ const cases={
    'Une un extremo lleno y uno vacío. Usa cada extremo y cada rombo exactamente una vez.',
    'Reliez un point plein à un point vide. Utilisez chaque extrémité et losange exactement une fois.']),
   c([0,3,12,14],shapes({0:12,3:14}),[
-   'Segments may cross: what matters is that they have different diamonds exactly at their midpoints.',
-   'Segmentos podem se cruzar: o importante é que cada um tenha seu próprio losango no ponto médio exato.',
-   'Los segmentos pueden cruzarse; lo importante es que tengan rombos distintos en sus puntos medios.',
-   'Les segments peuvent se croiser ; chacun doit avoir son propre losange exactement au milieu.'],
+   'From hard campaign levels, segments may cross: what matters is that they have different diamonds exactly at their midpoints.',
+   'Nas fases difíceis ou superiores da campanha, segmentos podem se cruzar: o importante é que cada um tenha seu próprio losango no ponto médio exato.',
+   'Desde los niveles difíciles de la campaña, los segmentos pueden cruzarse; lo importante es que tengan rombos distintos en sus puntos medios.',
+   'À partir des niveaux difficiles de la campagne, les segments peuvent se croiser ; chacun doit avoir son propre losange exactement au milieu.'],
    {fixture:{level:{w:4,solid:[0,3],hollow:[12,14],c:[[2,3],[3,3]]},board:{shapes:{0:14,3:12}}}})
  ],
  '25':[

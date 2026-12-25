@@ -1,13 +1,13 @@
-import {halfwayOptions} from '../src/logic/paired-routes.mjs';
+import {halfwayOptions,halfwayLinksCross} from '../src/logic/paired-routes.mjs';
 
 // Uma ligação candidata consome uma ponta cheia, uma vazia e um losango.
 // Resolve usando domínios unitários e exclui alternativas que bloqueariam
 // um símbolo inteiro; não utiliza busca por tentativas.
 export function halfwayDeductionProfile(level){
   const remaining=[...level.solid.map(x=>'a:'+x),...level.hollow.map(x=>'b:'+x),...level.c.map((_,i)=>'d:'+i)];
-  let edges=level.solid.flatMap(a=>halfwayOptions(level,a).map(({b,diamond})=>({keys:['a:'+a,'b:'+b,'d:'+diamond]})));
+  let edges=level.solid.flatMap(a=>halfwayOptions(level,a).map(({b,diamond})=>({pair:[a,b],keys:['a:'+a,'b:'+b,'d:'+diamond]})));
   const total=edges.length,maxChoices=Math.max(...remaining.map(key=>edges.filter(e=>e.keys.includes(key)).length));
-  const conflicts=(a,b)=>a.keys.some(key=>b.keys.includes(key));
+  const conflicts=(a,b)=>a.keys.some(key=>b.keys.includes(key))||Boolean(level.noCrossings&&halfwayLinksCross(a.pair,b.pair,level.w));
   let comparisons=0,steps=0;
   while(remaining.length){
     const domains=remaining.map(k=>edges.filter(e=>e.keys.includes(k)));

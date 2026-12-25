@@ -76,3 +76,6 @@ O roteiro da galeria captura o catálogo diretamente na abertura, sem abrir uma 
 - `node tools/build-halfway-calibration.mjs` regenera os mapas de Halfway e preserva a ordem dos IDs. `halfway-deduction-profile.mjs` verifica ligações forçadas sem busca por tentativas; a auditoria geral lê os mapas efetivos da campanha.
 
 Crownwake e Silk Mill estreiam no calendário em 25/12/2026 e têm, cada um, blocos próprios de cinco faixas e o mesmo horizonte de reposição dos demais jogos. Os 60 exemplos certificados de reserva por jogo não retroagem no histórico nem reutilizam tabuleiros de campanha. `python tools/build-edition.py --games 31,32 --capture` gera as novas fichas com os renderizadores reais.
+
+
+`node tools/build-halfway-relaxed.mjs` gera a campanha atual inteira de Halfway, com pares curtos, 2–7 pares, 3×3–6×6, proibição de interseções nas posições 1–25, cruzamentos progressivos depois e soluções únicas por deduções forçadas. O construtor mantém os ID estáveis e elimina duplicatas do acervo histórico e simetrias.

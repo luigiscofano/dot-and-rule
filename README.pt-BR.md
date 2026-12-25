@@ -565,7 +565,7 @@ Em Configurações, é possível confirmar o uso de uma dica, escolher se as reg
 
 **Posição. Associe pontas por simetria central exata.**
 
-**Regras e objetivo:** Ligue cada ponto cheio a um círculo vazio. Cada ligação precisa de um losango no seu ponto médio exato. Use cada losango uma vez. Linhas podem cruzar.
+**Regras e objetivo:** Ligue cada ponto cheio a um círculo vazio. Cada ligação precisa de um losango no seu ponto médio exato. Use cada losango uma vez. Na campanha, as fases 1–25 não permitem cruzamentos; as demais permitem.
 
 **Símbolos e pistas:** Pontos cheios e círculos vazios são pontas; os losangos são pontos médios obrigatórios, não paradas. Quando o ponto médio divide a casa com uma extremidade, um losango maior contorna o ponto ou círculo sem cobri-lo. O contorno tracejado indica um ponto médio usado.
 
@@ -573,13 +573,13 @@ Em Configurações, é possível confirmar o uso de uma dica, escolher se as reg
 
 **Primeira abordagem:** O losango precisa estar no meio exato do segmento, não só sobre ele. A ligação pode ser diagonal.
 
-**Erro comum:** Passar por um losango não vale se ele estiver fora do centro do segmento. Cruzar outro segmento não viola a regra.
+**Erro comum:** Passar por um losango não vale se ele estiver fora do centro do segmento. Cruzar outro segmento é proibido nas fases 1–25 da campanha.
 
-**Estratégia avançada:** Para cada losango, imagine o reflexo de um ponto cheio em relação a ele e confira se a imagem é um círculo vazio ainda livre. Se dois segmentos disputam um losango ou uma ponta, veja se algum deles tem outra opção. As linhas podem cruzar; compartilhar pontas ou pontos médios, não.
+**Estratégia avançada:** Para cada losango, imagine o reflexo de um ponto cheio em relação a ele e confira se a imagem é um círculo vazio ainda livre. Se dois segmentos disputam um losango ou uma ponta, veja se algum deles tem outra opção. Na campanha, as linhas só podem cruzar a partir da fase 26; compartilhar pontas ou pontos médios, nunca.
 
 **Progressão:** Comece refletindo pontas em torno de losangos isolados. Depois, vários pares podem disputar o mesmo ponto médio; preservar pontas e losangos ainda livres passa a decidir o jogo.
 
-A campanha atual de 100 fases de Halfway preserva os dez tabuleiros introdutórios e reduz proporcionalmente a sobrecarga visual: as fases avançadas não ultrapassam 8 × 8 nem 12 pares. Todas têm solução única e uma cadeia de ligações forçadas, sem adivinhação. O crédito de conclusão e os diários históricos são preservados; rascunhos incompatíveis de tabuleiros substituídos recomeçam.
+Todas as 100 fases da campanha foram recalibradas: 2 pares nas fases 1–10, 3 nas 11–25, 4 nas 26–50, 5 nas 51–75, 6 nas 76–95 e 7 somente nas cinco últimas. As primeiras 25 proíbem cruzamentos, mesmo sem ajuda; depois a quantidade cresce gradualmente, com até três cruzamentos nas cinco últimas. Nenhum tabuleiro excede 6 × 6. Todas têm solução única por ligações forçadas; diários históricos e créditos de conclusão são preservados.
 
 [![Diagrama independente de prática: Halfway](docs/edition/24-halfway/practice.png)](docs/edition/24-halfway/practice.png)
 

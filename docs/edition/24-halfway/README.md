@@ -8,7 +8,7 @@
 <summary>English · Position</summary>
 
 ### Rules and goal
-Pair each filled dot with an open circle. Each link must have a diamond at its exact midpoint. Use each diamond once. Links may cross.
+Pair each filled dot with an open circle. Each link must have a diamond at its exact midpoint. Use each diamond once. Campaign levels 1–25 prohibit crossings; later levels allow them.
 
 ### Controls
 Select either endpoint and then one of the opposite kind. The link can run at any angle. Tap your first choice again to cancel. Tap either linked endpoint to remove the connection. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
@@ -20,18 +20,16 @@ A diamond must be exactly halfway along the link, not merely somewhere on it. Th
 Match endpoints with exact central symmetry.
 
 ### Symbols and clues
-Filled dots and hollow circles are endpoints; diamonds are required midpoints, not waypoints. When a midpoint shares a square with an endpoint, the web board uses a larger outlined diamond with an open centre; its dashed state indicates a used midpoint.
+Filled dots and hollow circles are endpoints; diamonds are required midpoints, not waypoints. A diamond surrounding an endpoint remains a distinct midpoint; a dashed outline marks a used midpoint.
 
 ### Common mistake
-A segment passing through a diamond does not count if the diamond is off centre. Crossing another segment is not a violation.
+A segment passing through a diamond does not count if the diamond is off centre. Crossing another segment is prohibited in campaign levels 1–25.
 
 ### Progression
-Start by reflecting endpoints around isolated diamonds. Later, several pairs can share a potential midpoint; preserving unique endpoints and unused diamonds becomes decisive.
-
-The current 100-level Halfway campaign keeps the ten introductory boards and reduces visual crowding: later boards never exceed 8 × 8 or 12 pairs. Every phase has a unique solution and a chain of forced matches; completion credit and historical daily puzzles are retained. An incompatible draft of a replaced board starts fresh.
+All 100 campaign levels are recalibrated: 2 pairs in levels 1–10, 3 in 11–25, 4 in 26–50, 5 in 51–75, 6 in 76–95 and 7 only in the final five. The first 25 forbid crossings, even without assistance; later crossings increase gradually, with at most three in the last five levels. Boards never exceed 6 × 6. Every board has a unique solution by forced links; historical dailies and completion credits remain intact.
 
 ### Advanced approach
-For each diamond, imagine reflecting a filled dot across it and check whether the image is an unused hollow circle. If two links contend for a diamond or an endpoint, see whether one of them has another option. Crossing lines are allowed; shared endpoints or midpoints are not.
+For each diamond, imagine reflecting a filled dot across it and check whether the image is an unused hollow circle. If two links contend for a diamond or an endpoint, see whether one of them has another option. Campaign levels 26–100 allow crossings; no level allows sharing endpoints or midpoints.
 
 ### Practice board
 Before and after · 347867
@@ -59,7 +57,7 @@ Before and after · 347867
 | Medium | 6 × 6 | 6 |  |
 | Hard | 7 × 7 | 10 |  |
 
-These are historical original board snapshots and a fixed random sample, not the current revised campaign or a human difficulty rating.
+These are snapshots of the original boards and a fixed random sample, not a human difficulty rating.
 
 ### Strategy in action
 [Manual PDF](manual.pdf) · These moves solve a separate practice board, not a campaign level.
@@ -73,7 +71,7 @@ A fixed seed makes the example reproducible. Difficulty is selected by the engin
 <summary>Português brasileiro · Posição</summary>
 
 ### Regras e objetivo
-Ligue cada ponto cheio a um círculo vazio. Cada ligação precisa de um losango no seu ponto médio exato. Use cada losango uma vez. Linhas podem cruzar.
+Ligue cada ponto cheio a um círculo vazio. Cada ligação precisa de um losango no seu ponto médio exato. Use cada losango uma vez. Na campanha, as fases 1–25 não permitem cruzamentos; nas demais, são permitidos.
 
 ### Controles
 Selecione uma ponta e depois uma do outro tipo. A ligação pode ter qualquer inclinação. Toque de novo na primeira escolha para cancelar. Toque em qualquer ponta ligada para remover a ligação. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
@@ -85,18 +83,16 @@ O losango precisa estar no meio exato do segmento, não só sobre ele. A ligaç�
 Associe pontas por simetria central exata.
 
 ### Símbolos e pistas
-Pontos cheios e círculos vazios são pontas; os losangos são pontos médios obrigatórios, não paradas.
+Pontos cheios e círculos vazios são pontas; os losangos são pontos médios obrigatórios, não paradas. Um losango que contorna uma ponta continua sendo um ponto médio distinto; o traço interrompido indica uso.
 
 ### Erro comum
-Passar por um losango não vale se ele estiver fora do centro do segmento. Cruzar outro segmento não viola a regra.
+Passar por um losango não vale se ele estiver fora do centro do segmento. Cruzar outro segmento é proibido nas fases 1–25 da campanha.
 
 ### Progressão
-Comece refletindo pontas em torno de losangos isolados. Depois, vários pares podem disputar o mesmo ponto médio; preservar pontas e losangos ainda livres passa a decidir o jogo.
-
-A campanha atual de 100 fases de Halfway preserva os dez tabuleiros introdutórios e reduz proporcionalmente a sobrecarga visual: as fases avançadas não ultrapassam 8 × 8 nem 12 pares. Todas têm solução única e uma cadeia de ligações forçadas, sem adivinhação. O crédito de conclusão e os diários históricos são preservados; rascunhos incompatíveis de tabuleiros substituídos recomeçam.
+Todas as 100 fases da campanha foram recalibradas: 2 pares nas fases 1–10, 3 nas 11–25, 4 nas 26–50, 5 nas 51–75, 6 nas 76–95 e 7 somente nas cinco últimas. As primeiras 25 proíbem cruzamentos, mesmo sem ajuda; depois a quantidade cresce gradualmente, com até três cruzamentos nas cinco últimas. Nenhum tabuleiro excede 6 × 6. Todas têm solução única por ligações forçadas; diários históricos e créditos de conclusão são preservados.
 
 ### Estratégia avançada
-Para cada losango, imagine o reflexo de um ponto cheio em relação a ele e confira se a imagem é um círculo vazio ainda livre. Se dois segmentos disputam um losango ou uma ponta, veja se algum deles tem outra opção. As linhas podem cruzar; compartilhar pontas ou pontos médios, não.
+Para cada losango, imagine o reflexo de um ponto cheio em relação a ele e confira se a imagem é um círculo vazio ainda livre. Se dois segmentos disputam um losango ou uma ponta, veja se algum deles tem outra opção. Na campanha, as linhas só podem cruzar a partir da fase 26; compartilhar pontas ou pontos médios, nunca.
 
 ### Tabuleiro de prática
 Antes e depois · 347867
@@ -124,7 +120,7 @@ Antes e depois · 347867
 | Médio | 6 × 6 | 6 |  |
 | Difícil | 7 × 7 | 10 |  |
 
-São retratos da campanha atual e de uma amostra aleatória fixa, não uma medição da dificuldade humana.
+São retratos dos tabuleiros originais e de uma amostra aleatória fixa, não uma medição da dificuldade humana.
 
 ### Estratégia em ação
 [Manual PDF](manual.pdf) · Os lances resolvem um tabuleiro independente de prática, não uma fase da campanha.
@@ -138,7 +134,7 @@ Uma semente fixa torna a amostra reproduzível. O motor seleciona a faixa; a mé
 <summary>Español · Posición</summary>
 
 ### Reglas y objetivo
-Une cada punto lleno con un círculo vacío. Cada conexión debe tener un rombo en su punto medio exacto. Usa cada rombo una vez. Las líneas pueden cruzarse.
+Une cada punto lleno con un círculo vacío. Cada conexión debe tener un rombo en su punto medio exacto. Usa cada rombo una vez. En la campaña, no cruces líneas en los niveles 1–25; después se permiten.
 
 ### Controles
 Selecciona un extremo y luego otro del tipo opuesto. La conexión puede tener cualquier inclinación. Vuelve a tocar la primera elección para cancelar. Toca cualquiera de los extremos unidos para eliminar la conexión. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
@@ -150,18 +146,16 @@ El rombo debe estar en el centro exacto del segmento, no solo sobre él. La cone
 Empareja extremos mediante simetría central exacta.
 
 ### Símbolos y pistas
-Los puntos llenos y los círculos vacíos son extremos; los rombos son puntos medios obligatorios, no paradas.
+Los puntos llenos y los círculos vacíos son extremos; los rombos son puntos medios obligatorios, no paradas. Un rombo alrededor de un extremo sigue siendo un punto medio distinto; el contorno punteado indica uso.
 
 ### Error común
-Pasar por un rombo no basta si no está en el centro del segmento. Cruzar otro segmento no infringe la regla.
+Pasar por un rombo no basta si no está en el centro del segmento. Cruzar otro segmento está prohibido en los niveles 1–25 de la campaña.
 
 ### Progresión
-Empieza reflejando extremos alrededor de rombos aislados. Después, varias parejas pueden disputar un mismo punto medio; reservar extremos y rombos libres resulta decisivo.
-
-La campaña actual de 100 fases de Halfway conserva los diez tableros introductorios y reduce la saturación visual: las fases avanzadas no superan 8 × 8 ni 12 parejas. Todas tienen solución única y una cadena de conexiones forzadas. El crédito de finalización y los desafíos diarios históricos se conservan; los borradores incompatibles de tableros sustituidos se reinician.
+Los 100 niveles de campaña se recalibran: 2 parejas en 1–10, 3 en 11–25, 4 en 26–50, 5 en 51–75, 6 en 76–95 y 7 solo en los últimos cinco. Los primeros 25 prohíben cruces incluso sin ayuda; después aumentan gradualmente, hasta tres cruces en los cinco últimos. Ningún tablero excede 6 × 6. Todos tienen solución única por conexiones forzadas; se conservan los diarios históricos y créditos.
 
 ### Estrategia avanzada
-Para cada rombo, imagina el reflejo de un punto lleno respecto a él y comprueba si la imagen es un círculo vacío libre. Si dos segmentos se disputan un rombo o un extremo, mira si alguno tiene otra opción. Las líneas pueden cruzarse, pero no compartir extremos ni centros.
+Para cada rombo, imagina el reflejo de un punto lleno respecto a él y comprueba si la imagen es un círculo vacío libre. Si dos segmentos se disputan un rombo o un extremo, mira si alguno tiene otra opción. En la campaña, los cruces solo se permiten desde el nivel 26; compartir extremos o centros nunca.
 
 ### Tablero de práctica
 Antes y después · 347867
@@ -189,7 +183,7 @@ Antes y después · 347867
 | Medio | 6 × 6 | 6 |  |
 | Difícil | 7 × 7 | 10 |  |
 
-Son retratos de la campaña actual y de una muestra aleatoria fija, no una medida de dificultad humana.
+Son retratos de los tableros originales y de una muestra aleatoria fija, no una medida de dificultad humana.
 
 ### Estrategia en acción
 [Manual PDF](manual.pdf) · Las jugadas resuelven un tablero de práctica independiente, no un nivel de la campaña.
@@ -203,7 +197,7 @@ Una semilla fija hace reproducible la muestra. El motor elige la franja; el indi
 <summary>Français · Position</summary>
 
 ### Règles et objectif
-Reliez chaque point plein à un cercle vide. Chaque lien doit avoir un losange en son milieu exact. Utilisez chaque losange une fois. Les liens peuvent se croiser.
+Reliez chaque point plein à un cercle vide. Chaque lien doit avoir un losange en son milieu exact. Utilisez chaque losange une fois. Dans la campagne, les croisements sont interdits aux niveaux 1–25 ; ensuite ils sont permis.
 
 ### Commandes
 Sélectionnez une extrémité, puis une autre du type opposé. Le lien peut avoir n’importe quelle inclinaison. Touchez à nouveau le premier choix pour annuler. Touchez l’une des extrémités reliées pour supprimer la liaison. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
@@ -215,18 +209,16 @@ Le losange doit se trouver au milieu exact du segment, pas seulement dessus. Le 
 Associez les extrémités par symétrie centrale exacte.
 
 ### Symboles et indices
-Points pleins et cercles vides sont les extrémités ; les losanges sont les milieux obligatoires, pas des étapes.
+Points pleins et cercles vides sont les extrémités ; les losanges sont les milieux obligatoires, pas des étapes. Un losange autour d’une extrémité reste un milieu distinct ; le contour interrompu indique son utilisation.
 
 ### Erreur courante
-Traverser un losange ne suffit pas s’il est décentré. Croiser un autre segment n’enfreint pas la règle.
+Traverser un losange ne suffit pas s’il est décentré. Croiser un autre segment est interdit aux niveaux 1–25 de la campagne.
 
 ### Progression
-Commencez par réfléchir les extrémités autour de losanges isolés. Ensuite, plusieurs paires convoitent le même milieu ; réserver des extrémités et des losanges libres devient déterminant.
-
-La campagne actuelle de 100 niveaux de Halfway conserve les dix plateaux introductifs et réduit la surcharge visuelle : les niveaux avancés ne dépassent pas 8 × 8 ou 12 paires. Tous ont une solution unique et une chaîne de correspondances forcées. Le crédit de réussite et les défis quotidiens historiques sont conservés ; les brouillons incompatibles sont réinitialisés.
+Les 100 niveaux de campagne sont recalibrés : 2 paires aux niveaux 1–10, 3 aux 11–25, 4 aux 26–50, 5 aux 51–75, 6 aux 76–95 et 7 uniquement aux cinq derniers. Les 25 premiers interdisent les croisements même sans aide ; ensuite ils augmentent progressivement, jusqu’à trois aux cinq derniers. Aucune grille ne dépasse 6 × 6. Toutes ont une solution unique par liens forcés ; les défis historiques et les crédits restent intacts.
 
 ### Stratégie avancée
-Pour chaque losange, imaginez le symétrique d’un point plein par rapport à lui et vérifiez si son image est un cercle vide encore libre. Si deux segments convoitent un losange ou une extrémité, voyez si l’un possède une autre possibilité. Les segments peuvent se croiser, mais pas partager d’extrémité ni de milieu.
+Pour chaque losange, imaginez le symétrique d’un point plein par rapport à lui et vérifiez si son image est un cercle vide encore libre. Si deux segments convoitent un losange ou une extrémité, voyez si l’un possède une autre possibilité. Dans la campagne, les croisements sont permis à partir du niveau 26 ; les extrémités ou milieux ne sont jamais partagés.
 
 ### Plateau d’entraînement
 Avant et après · 347867
@@ -254,7 +246,7 @@ Avant et après · 347867
 | Moyen | 6 × 6 | 6 |  |
 | Difficile | 7 × 7 | 10 |  |
 
-Il s’agit d’un état de la campagne et d’un échantillon fixe, non d’une mesure de la difficulté humaine.
+Il s’agit des plateaux d’origine et d’un échantillon fixe, non d’une mesure de la difficulté humaine.
 
 ### Stratégie en action
 [Manuel PDF](manual.pdf) · Ces coups résolvent un plateau d’entraînement distinct, pas un niveau de campagne.

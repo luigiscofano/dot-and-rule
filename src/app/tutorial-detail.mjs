@@ -147,10 +147,10 @@ export const tutorialCases = {
     "Permis : rectangle avec un point plein et un cercle vide aux coins opposés, même une case de large ou de haut. Les bords peuvent se toucher. Interdit : troisième marque, réutilisation, chevauchement ou cases non couvertes à la fin."
   ],
   "24": [
-    "Allowed: a segment at any angle and crossings between links; its exact geometric midpoint must coincide with a diamond. Not allowed: two ends of the same kind, a diamond merely on the segment but not at its midpoint, reusing any endpoint or diamond, or leaving one unpaired.",
-    "Permitido: segmento em qualquer ângulo e cruzamento de ligações; seu ponto médio geométrico exato precisa coincidir com um losango. Proibido: pontas do mesmo tipo, losango no segmento mas fora do meio, reutilizar ponta ou losango ou deixar algum sem par.",
-    "Permitido: segmento en cualquier ángulo y cruces; su punto medio geométrico debe coincidir con un rombo. Prohibido: extremos del mismo tipo, rombo fuera del punto medio, reutilizar extremo o rombo, o dejar alguno sin pareja.",
-    "Permis : segment à tout angle et croisements ; son milieu géométrique exact doit coïncider avec un losange. Interdit : extrémités du même type, losange hors milieu, réutiliser une extrémité ou un losange, ou laisser un élément sans paire."
+    "Allowed: a segment at any angle; campaign levels 1–25 forbid intersections, later levels permit crossings; its exact geometric midpoint must coincide with a diamond. Not allowed: two ends of the same kind, a diamond merely on the segment but not at its midpoint, reusing any endpoint or diamond, or leaving one unpaired.",
+    "Permitido: segmento em qualquer ângulo; na campanha, cruzamentos só a partir da fase 26; seu ponto médio geométrico exato precisa coincidir com um losango. Proibido: pontas do mesmo tipo, losango no segmento mas fora do meio, reutilizar ponta ou losango ou deixar algum sem par.",
+    "Permitido: segmento en cualquier ángulo; los cruces en la campaña solo a partir del nivel 26; su punto medio geométrico debe coincidir con un rombo. Prohibido: extremos del mismo tipo, rombo fuera del punto medio, reutilizar extremo o rombo, o dejar alguno sin pareja.",
+    "Permis : segment à tout angle ; dans la campagne, croisements à partir du niveau 26 ; son milieu géométrique exact doit coïncider avec un losange. Interdit : extrémités du même type, losange hors milieu, réutiliser une extrémité ou un losange, ou laisser un élément sans paire."
   ],
   "25": [
     "Allowed: / or \\\\ in every cell; meeting diagonals at a corner is allowed if its printed count is respected. Border corners have fewer incident cells. Not allowed: two diagonals in a cell, blanks at completion, or a numbered vertex receiving too few or too many ends.",

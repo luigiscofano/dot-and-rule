@@ -80,20 +80,31 @@ A recalibração de Tandem é reproduzível com `node tools/build-tandem-calibra
 
 ## Recalibração de Halfway
 
+A revisão de 25 de dezembro de 2026 reduz drasticamente a campanha
+inteira, incluindo as dez fases introdutórias. Mantém os números estáveis
+e os créditos de conclusão, substitui os mapas por 100 tabuleiros
+inéditos e conserva os dois acervos históricos anteriores.
 
-A campanha conserva a ordem e os dez tabuleiros fáceis publicados. Os
-90 outros mapas são inéditos e menos densos, com dimensões máximas de
-8 × 8 e 12 pares. Os 100 podem ser resolvidos por ligações forçadas
-(única alternativa para uma ponta ou losango); a prova de unicidade
-independente também esgota cada busca. A nota média do motor por faixa
-passa de 18,6 para 15,5 em Médio, 76,3 para 25,8 em Difícil, 145,4
-para 37,8 em Muito difícil e 190,2 para 51 em Extremamente difícil. A
-última fase passa de 29 para 12 pares, de 124 para 29 ligações
-candidatas e de 564 para 13 nós de prova. A medida ordinal permanece
-estritamente crescente e não é tempo de resolução medido em jogadores.
+| Faixa | Pares | Maior número de cruzamentos | Nota média anterior → nova |
+|---|---:|---:|---:|
+| Fácil (1–10) | 2 | 0 | 9,50 → 6,00 |
+| Médio (11–25) | 3 | 0 | 15,47 → 9,93 |
+| Difícil (26–50) | 4 | 1 | 25,84 → 12,96 |
+| Muito difícil (51–75) | 5 | 2 | 37,80 → 15,96 |
+| Extremamente difícil (76–100) | 6; 7 apenas em 96–100 | 2; 3 apenas em 96–100 | 50,96 → 21,24 |
 
-A versão anterior fica intacta em `campaign.mjs` e `campaign-expansion.mjs`.
-O módulo `campaign-halfway-calibration.mjs` aplica a versão atual com os
-mesmos IDs e uma revisão adicional dos mapas substituídos. As vitórias
-antigas mantêm o crédito; rascunhos incompatíveis recomeçam e os dez
-tabuleiros intactos e os diários históricos conservam a revisão.
+Os mapas têm grades de 3 × 3 a 6 × 6, pares curtos e solução única
+por ligações forçadas, sem adivinhação. Nas fases 1–25, a restrição de
+não cruzamento se aplica tanto ao motor quanto às ações da partida livre
+e assistida; cruzamentos, toques entre segmentos e sobreposições não são
+permitidos. Nos demais níveis, cruzamentos são permitidos, mas
+quantidades e densidade da solução são limitadas pela calibração.
+A medida ordinal permanece estritamente crescente (métrica editorial,
+não uma avaliação empírica de tempo ou dificuldade humana).
+
+`campaign-halfway-calibration.mjs` conserva a revisão intermediária e
+`campaign-halfway-relaxed.mjs` é a campanha atual, construída por
+`tools/build-halfway-relaxed.mjs`. As revisões distintas limpam somente
+rascunhos incompatíveis; vitórias e diários já registrados permanecem.
+A geração aleatória antiga e o calendário diário publicado mantêm a
+identidade das sementes e mapas históricos.

@@ -23,10 +23,10 @@ const captions={
  ['Coloca dos puntos vecinos por lado en cada región.','Parejas separadas','Parejas se tocan','Entre regiones distintas solo se permite tocar en diagonal.'],
  ['Placez deux points voisins par un côté dans chaque région.','Paires séparées','Paires se touchant','Entre régions différentes, seul le contact diagonal est permis.']],
  '24':[
- ['Join each filled dot to a hollow circle; use each diamond once.','Diamond in the middle','Diamond off-centre','Links are straight and may cross.'],
- ['Ligue cada ponto cheio a um círculo vazio; use cada losango uma vez.','Losango no meio','Losango fora do meio','As linhas são retas e podem se cruzar.'],
- ['Une cada punto lleno a un círculo vacío; usa cada rombo una vez.','Rombo en el centro','Rombo descentrado','Las líneas son rectas y pueden cruzarse.'],
- ['Reliez chaque point plein à un cercle vide ; utilisez chaque losange une fois.','Losange au milieu','Losange décentré','Les traits sont droits et peuvent se croiser.']],
+ ['Join each filled dot to a hollow circle with a diamond at its exact midpoint. Use each diamond once.','Diamond in the middle','Diamond off-centre','Campaign: no crossings in levels 1–25.'],
+ ['Ligue cada ponto cheio a um círculo vazio, com um losango no meio exato. Use cada losango uma vez.','Losango no meio','Losango fora do meio','Campanha: sem cruzamentos nas fases 1–25.'],
+ ['Une cada punto lleno a un círculo vacío, con un rombo en el centro exacto. Usa cada rombo una vez.','Rombo en el centro','Rombo descentrado','Campaña: sin cruces en los niveles 1–25.'],
+ ['Reliez chaque point plein à un cercle vide, avec un losange au milieu exact. Utilisez chaque losange une fois.','Losange au milieu','Losange décentré','Campagne : pas de croisements aux niveaux 1–25.']],
  '25':[
  ['Draw one diagonal per cell. Each number counts the ends at its vertex.','Zero has no ends','One end at zero','Both vertices touched by each diagonal count.'],
  ['Desenhe uma diagonal por casa. Cada número conta as pontas que chegam ao vértice.','Zero sem pontas','Uma ponta no zero','Os dois vértices tocados por cada diagonal contam.'],

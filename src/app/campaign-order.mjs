@@ -3,6 +3,7 @@ import {campaign} from './campaign.mjs';
 import {campaignExpansion} from './campaign-expansion.mjs';
 import {repairInflowCampaign} from './campaign-inflow-repairs.mjs';
 import {halfwayCalibration} from './campaign-halfway-calibration.mjs';
+import {halfwayRelaxed} from './campaign-halfway-relaxed.mjs';
 import {tandemCalibration} from './campaign-tandem-calibration.mjs';
 
 // O número salvo continua identificando o mesmo tabuleiro, mesmo quando
@@ -14,9 +15,11 @@ const definitions=new Map(campaign.map(({id,levels})=>{
     return {...entry,difficulty,data:id==='06'?repairInflowCampaign(number,entry.data):entry.data};
   })??levels;
   // Os mapas históricos continuam disponíveis para auditar e reabrir os diários.
-  const calibration=id==='24'?halfwayCalibration:id==='28'?tandemCalibration:id==='03'?rippleCalibration.levels:null;
+  const calibration=id==='24'?halfwayRelaxed:id==='28'?tandemCalibration:id==='03'?rippleCalibration.levels:null;
   let ordered=original.map(entry=>calibration?.[entry.number]?{
-    ...entry,data:calibration[entry.number],rebalance:true,revision:(entry.revision??1)+1,
+    ...entry,data:calibration[entry.number],rebalance:true,
+    // Halfway já teve uma revisão intermediária em parte dos IDs.
+    revision:(entry.revision??1)+(id==='24'&&halfwayCalibration[entry.number]?2:1),
   }:entry);
   if(id==='03'){
     const byNumber=new Map(ordered.map(entry=>[entry.number,entry]));
