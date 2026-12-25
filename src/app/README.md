@@ -193,3 +193,5 @@ Crownwake (31) usa assentos em anel e três estados (vazio, coroa, ×); Silk Mil
 Halfway usa `campaign-halfway-relaxed.mjs` para os 100 mapas recalibrados. O modelo de fase indica `noCrossings` nas posições 1–25, consumido pelo solver, pela validação de clique e pelas regras rápidas específicas. O mapa intermediário anterior continua no módulo histórico; revisões de campanha mantêm créditos e reiniciam rascunhos incompatíveis.
 
 `dash-outline.mjs` gera os traços vetoriais e as junções de cantos separados, com intervalos uniformes. É compartilhado pela prévia de arraste, pelos contornos de Mirror Line e pelos losangos usados de Halfway. Não altera a jogabilidade.
+
+`perforate-drag.mjs` confirma somente um gesto curto posterior ao arrasto quando o navegador não emite seu clique nativo. O controle e o estado da partida precisam continuar válidos; um clique nativo tardio nunca é executado uma segunda vez.

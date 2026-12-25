@@ -120,12 +120,41 @@ try{
       await drag(0,1,{preview:false}); // Partida de marca já ligada.
       await drag(7,6,{preview:false}); // Chegada numa marca já ligada.
       assert.deepEqual(await state(),{shapes:{0:6},undo:1,selected:null});
-      await page.locator('[data-action="undo"]').click();
+      const undoButton=page.locator('[data-action="undo"]');
+      if(touch){
+        // Regressão observada na publicação: um toque real logo após o
+        // arrasto precisa desfazer uma vez, sem exigir um segundo toque.
+        await undoButton.scrollIntoViewIfNeeded();
+        const r=await undoButton.boundingBox(),position={x:r.x+r.width/2,y:r.y+r.height/2};
+        await input('touchStart',[position]);await input('touchEnd');
+        await page.waitForFunction(()=>{const s=JSON.parse(localStorage.getItem('dot-and-rule.save.v1'));return Object.keys(s.sessions[s.active].board.shapes).length===0;});
+        await page.waitForTimeout(150);
+      }else await undoButton.click();
       assert.deepEqual(await state(),{shapes:{},undo:0,selected:null});
+      if(touch){
+        await drag(0,6,{preview:true});await drag(7,1,{preview:true});
+        assert.deepEqual(await state(),{shapes:{0:6,7:1},undo:2,selected:null});
+        await undoButton.scrollIntoViewIfNeeded();
+        const b=await undoButton.boundingBox(),start={x:b.x+b.width/2,y:b.y+b.height/2};
+        await input('touchStart',[start]);await input('touchMove',[{x:start.x,y:start.y-60}]);await input('touchEnd');
+        await page.waitForTimeout(150);
+        assert.deepEqual(await state(),{shapes:{0:6,7:1},undo:2,selected:null},'Rolagem sobre o controle não é um toque curto');
+        // Dois retângulos tornam detectável um segundo Desfazer indevido.
+        const undoTouch=async expected=>{
+          await undoButton.scrollIntoViewIfNeeded();
+          const r=await undoButton.boundingBox(),position={x:r.x+r.width/2,y:r.y+r.height/2};
+          await input('touchStart',[position]);await input('touchEnd');
+          await page.waitForFunction(n=>{const s=JSON.parse(localStorage.getItem('dot-and-rule.save.v1'));return Object.keys(s.sessions[s.active].board.shapes).length===n;},expected);
+          await page.waitForTimeout(350); // Detecta eventual clique tardio duplicado.
+        };
+        await undoTouch(1);assert.deepEqual(await state(),{shapes:{0:6},undo:1,selected:null});
+        await undoTouch(0);assert.deepEqual(await state(),{shapes:{},undo:0,selected:null});
+      }
       // O gesto oposto e o clique continuam interoperáveis.
       await drag(0,1,{preview:true}); // Modo livre permite esta hipótese.
       assert.deepEqual(await state(),{shapes:{0:1},undo:1,selected:null});
       await tap(1); // A remoção por toque continua funcionando.
+      await page.waitForFunction(()=>{const s=JSON.parse(localStorage.getItem('dot-and-rule.save.v1'));return Object.keys(s.sessions[s.active].board.shapes).length===0;});
       assert.deepEqual((await state()).shapes,{});
       await tap(0);await tap(6);
       assert.deepEqual((await state()).shapes,{0:6});
