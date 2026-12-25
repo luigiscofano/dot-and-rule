@@ -12,14 +12,14 @@ The [acceptance matrix](referencia/dados/matriz.csv) is the supplied starting po
 
 ## Development
 
-The independent application contains 16 games, 1,600 stable campaign levels and 64 calibrated game/difficulty combinations. The current matrix links the evidence; the engineering notes preserve earlier milestones as historical records.
-[Board validation, generator report and regression coverage](engenharia/README.md) · [Current 16-game acceptance matrix](engenharia/matriz.csv).
+The independent application contains 18 games, 1,800 stable campaign levels and five difficulty bands per game. The current matrix links the evidence; the engineering notes preserve earlier milestones as historical records.
+[Board validation, generator report and regression coverage](engenharia/README.md) · [Current 18-game acceptance matrix](engenharia/matriz.csv).
 
 A edição atual não inclui Beacon Run, Offset, Overprint, Fold, Core ou Reverse. Os IDs dos demais jogos e seus tabuleiros são os mesmos da edição anterior. A referência original permanece arquivada para reprodução histórica.
 
 ## Edição completa
 
-- [16 fichas, manuais e seis volumes editoriais](edition/README.md)
+- [18 fichas, manuais e seis volumes editoriais](edition/README.md)
 - [Caderno de papel experimental · prévia, regras, nove fases e gabaritos](caderno-de-papel/README.md)
 - [Galeria de capturas reais](galeria/README.md)
 - [README histórico de implementação](engenharia/historico/README-etapas.md)
