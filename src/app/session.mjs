@@ -14,7 +14,7 @@ import {dialReason,overprintReason,pulseReason,quarterReason} from '../logic/rin
 import {positionHint} from '../logic/position-hints.mjs';
 import {halfwayLinkHint,perforateHint,seamsHint,strideHint} from '../logic/link-hints.mjs';
 import {dialPair, generateRings, ringIds, ringsWon} from '../logic/rings.mjs';
-import {chooseCoverPair, coverIds, coversWon, generateCovers, underpassClue} from '../logic/covers.mjs';
+import {chooseCoverPair, coverIds, coversWon, generateCovers, perforateDragPair, underpassClue} from '../logic/covers.mjs';
 import {generateRotation, rotate, rotationIds, rotationWon, unionInk} from '../logic/rotation-prints.mjs';
 import { campaign } from './campaign.mjs';
 import {campaignEntry,campaignLevels} from './campaign-order.mjs';
@@ -331,6 +331,17 @@ function removePair(s,i){
   commit(s,{shapes});
   s.selected=null;
   return true;
+}
+
+// Uma única confirmação e uma única entrada no histórico para todo o arrasto;
+// a pré-seleção de dois toques não interfere nem é apagada por uma soltura inválida.
+export function choosePerforateDrag(level,s,from,to,options){
+  const pair=perforateDragPair(level,s.board.shapes,from,to,options);
+  if(!pair)return null;
+  if(pair.error)return pair.error;
+  commit(s,{shapes:pair.next});
+  s.selected=null;
+  return null;
 }
 
 export function chooseCell(id, level, s, i, {free=false, priorCycle}={}) {

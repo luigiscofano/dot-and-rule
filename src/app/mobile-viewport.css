@@ -9,3 +9,19 @@ html[data-touch-play] dialog,
 html[data-touch-play] button {
   touch-action:pan-y;
 }
+
+/* Só nas marcas de Perforate o toque inicia um arrasto; nas casas vazias
+   e fora do tabuleiro continua sendo possível rolar a página. */
+.play-layout .cover-22 .printed-pin:not(:disabled) {
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.play-layout .cover-22 .perforate-preview {
+  fill:var(--board-blue);
+  fill-opacity:.065;
+  stroke:var(--board-blue);
+  stroke-width:.06;
+  stroke-dasharray:.12 .08;
+  pointer-events:none;
+}

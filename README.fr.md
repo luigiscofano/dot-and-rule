@@ -522,7 +522,7 @@ Les paramètres permettent de confirmer une demande d’indice, de choisir si le
 
 **Symboles et indices:** Point plein et cercle vide forment des coins opposés ; les rectangles ombrés indiquent les cases occupées.
 
-**Commandes:** Touchez les marques opposées dans n’importe quel ordre. Un rectangle peut faire une seule case de large ou de haut. Touchez à nouveau le premier choix pour annuler. Touchez l’une des extrémités reliées pour supprimer la liaison. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+**Commandes:** Touchez les deux marques opposées dans n’importe quel ordre ou faites glisser de l’une à l’autre pour prévisualiser et former le rectangle. Un rectangle peut faire une seule case de large ou de haut. Touchez à nouveau le premier choix pour annuler. Touchez l’une des extrémités reliées pour supprimer la liaison. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 **Première approche:** Lisez chaque paire proposée comme partie d’un rectangle. Vérifiez l’espace qu’il réserve avant de choisir une autre paire.
 

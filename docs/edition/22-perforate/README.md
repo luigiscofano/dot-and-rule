@@ -5,13 +5,13 @@
 [![Practice board: before and after](practice.png)](practice.png)
 
 <details>
-<summary>English · Lines</summary>
+<summary>English · Patterns</summary>
 
 ### Rules and goal
 Use a solid dot and a hollow circle as opposite corners. Cover the board with rectangles that do not overlap or contain extra marks.
 
 ### Controls
-Tap the two opposite marks in either order. A rectangle may be one cell wide or high. Tap your first choice again to cancel. Tap either linked endpoint to remove the connection. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+Tap the two opposite marks in either order, or drag from one to the other to preview and place the rectangle. A rectangle may be one cell wide or high. Tap your first choice again to cancel. Tap either linked endpoint to remove the connection. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 ### First approach
 Read each proposed pair as part of a rectangle. Check the space it reserves before choosing another pair.
@@ -57,7 +57,7 @@ Before and after · 347865
 | Medium | 6 × 6 | 8 |  |
 | Hard | 8 × 8 | 10 |  |
 
-These are snapshots of the current campaign and a fixed random sample, not a human difficulty rating.
+These are snapshots of the original boards and a fixed random sample, not a human difficulty rating.
 
 ### Strategy in action
 [Manual PDF](manual.pdf) · These moves solve a separate practice board, not a campaign level.
@@ -68,13 +68,13 @@ A fixed seed makes the example reproducible. Difficulty is selected by the engin
 </details>
 
 <details>
-<summary>Português brasileiro · Linhas</summary>
+<summary>Português brasileiro · Padrões</summary>
 
 ### Regras e objetivo
 Use um ponto cheio e um círculo vazio como cantos opostos. Cubra a grade com retângulos sem sobreposição nem marcas extras.
 
 ### Controles
-Toque nas marcas opostas em qualquer ordem. Um retângulo pode ter só uma casa de largura ou altura. Toque de novo na primeira escolha para cancelar. Toque em qualquer ponta ligada para remover a ligação. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+Toque nas duas marcas opostas em qualquer ordem, ou arraste de uma à outra para pré-visualizar e formar o retângulo. Um retângulo pode ter só uma casa de largura ou altura. Toque de novo na primeira escolha para cancelar. Toque em qualquer ponta ligada para remover a ligação. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 ### Primeira abordagem
 Leia cada par proposto como parte de um retângulo. Confira o espaço que ele reserva antes de escolher outro.
@@ -120,7 +120,7 @@ Antes e depois · 347865
 | Médio | 6 × 6 | 8 |  |
 | Difícil | 8 × 8 | 10 |  |
 
-São retratos da campanha atual e de uma amostra aleatória fixa, não uma medição da dificuldade humana.
+São retratos dos tabuleiros originais e de uma amostra aleatória fixa, não uma medição da dificuldade humana.
 
 ### Estratégia em ação
 [Manual PDF](manual.pdf) · Os lances resolvem um tabuleiro independente de prática, não uma fase da campanha.
@@ -131,13 +131,13 @@ Uma semente fixa torna a amostra reproduzível. O motor seleciona a faixa; a mé
 </details>
 
 <details>
-<summary>Español · Líneas</summary>
+<summary>Español · Patrones</summary>
 
 ### Reglas y objetivo
 Usa un punto lleno y un círculo vacío como esquinas opuestas. Cubre el tablero con rectángulos sin solapes ni marcas adicionales.
 
 ### Controles
-Toca las marcas opuestas en cualquier orden. Un rectángulo puede medir una sola casilla de ancho o de alto. Vuelve a tocar la primera elección para cancelar. Toca cualquiera de los extremos unidos para eliminar la conexión. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+Toca las dos marcas opuestas en cualquier orden o arrastra de una a otra para previsualizar y formar el rectángulo. Un rectángulo puede medir una sola casilla de ancho o de alto. Vuelve a tocar la primera elección para cancelar. Toca cualquiera de los extremos unidos para eliminar la conexión. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 ### Primer enfoque
 Lee cada pareja propuesta como parte de un rectángulo. Comprueba el espacio que reserva antes de elegir otra.
@@ -183,7 +183,7 @@ Antes y después · 347865
 | Medio | 6 × 6 | 8 |  |
 | Difícil | 8 × 8 | 10 |  |
 
-Son retratos de la campaña actual y de una muestra aleatoria fija, no una medida de dificultad humana.
+Son retratos de los tableros originales y de una muestra aleatoria fija, no una medida de dificultad humana.
 
 ### Estrategia en acción
 [Manual PDF](manual.pdf) · Las jugadas resuelven un tablero de práctica independiente, no un nivel de la campaña.
@@ -194,13 +194,13 @@ Una semilla fija hace reproducible la muestra. El motor elige la franja; el indi
 </details>
 
 <details>
-<summary>Français · Lignes</summary>
+<summary>Français · Motifs</summary>
 
 ### Règles et objectif
 Utilisez un point plein et un cercle vide comme coins opposés. Couvrez la grille de rectangles sans chevauchement ni marque supplémentaire.
 
 ### Commandes
-Touchez les marques opposées dans n’importe quel ordre. Un rectangle peut faire une seule case de large ou de haut. Touchez à nouveau le premier choix pour annuler. Touchez l’une des extrémités reliées pour supprimer la liaison. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+Touchez les deux marques opposées dans n’importe quel ordre ou faites glisser de l’une à l’autre pour prévisualiser et former le rectangle. Un rectangle peut faire une seule case de large ou de haut. Touchez à nouveau le premier choix pour annuler. Touchez l’une des extrémités reliées pour supprimer la liaison. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 ### Première approche
 Lisez chaque paire proposée comme partie d’un rectangle. Vérifiez l’espace qu’il réserve avant de choisir une autre paire.
@@ -246,7 +246,7 @@ Avant et après · 347865
 | Moyen | 6 × 6 | 8 |  |
 | Difficile | 8 × 8 | 10 |  |
 
-Il s’agit d’un état de la campagne et d’un échantillon fixe, non d’une mesure de la difficulté humaine.
+Il s’agit des plateaux d’origine et d’un échantillon fixe, non d’une mesure de la difficulté humaine.
 
 ### Stratégie en action
 [Manuel PDF](manual.pdf) · Ces coups résolvent un plateau d’entraînement distinct, pas un niveau de campagne.
