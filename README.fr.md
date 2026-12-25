@@ -1035,7 +1035,7 @@ Comment jouer distingue les coups permis et interdits, dont les cas limites, dan
 
 Le catalogue affiche la difficulté du jour à côté de la progression. Niveaux ouvre une fenêtre contenant les cinq difficultés et un raccourci vers le premier niveau non résolu, sans déplacer le plateau. La série utilise la même flamme dans le calendrier et les cartes. Les transitions ne déplacent que la nouvelle page et respectent la préférence de mouvement réduit.
 
-Les éditions thématiques sont Premiers pas (32), Défi de la semaine (28) et Pour experts (32).
+Les éditions thématiques sont Premiers pas (36), Défi de la semaine (28) et Pour experts (36).
 
 </details>
 

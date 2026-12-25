@@ -148,7 +148,7 @@ O botão Como jogar distingue explicitamente jogadas permitidas e proibidas, inc
 
 O seletor de campanha é compartilhado pelo catálogo e pela partida. O resumo mostra o contador real e a primeira fase não concluída; a navegação entre páginas não sobrepõe cópias da tela anterior.
 
-As edições temáticas também incluem Primeiros passos (32), Desafio da semana (28) e Para especialistas (32). O mesmo desenho de chama é reutilizado no calendário, catálogo e progresso.
+As edições temáticas também incluem Primeiros passos (36), Desafio da semana (28) e Para especialistas (36). O mesmo desenho de chama é reutilizado no calendário, catálogo e progresso.
 
 ### Tentativas e cronômetro
 

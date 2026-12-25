@@ -55,7 +55,7 @@ function walk(id,level,max=250){
   assert.equal(boardHint(id,level,s).status,'complete');
 }
 
-test('dicas executáveis do primeiro ao último movimento nas 1600 fases da campanha',()=>{
+test('dicas executáveis do primeiro ao último movimento nas 1800 fases da campanha',()=>{
   for(const {id} of games) for(const {data} of campaignLevels(id)) walk(id,data);
 });
 
@@ -227,4 +227,13 @@ test('conjunto incompatível não culpa marca isolada e não repete a regra gera
     assert.ok(text.length<190&& !text.includes(t('rule-28')));
     assert.ok(text.includes(t('bh-review-together')));
   }
+});
+
+test('Crownwake encerra as dicas assim que as coroas satisfazem todas as pistas',()=>{
+  const level=getLevel('31:1'),s=newSession(level);
+  const solution=completeBoard('31',level,s.board).solution.shapes;
+  for(const [cell,value] of Object.entries(solution))if(value===1)s.board.shapes[cell]=value;
+  assert.equal(won('31',level,s),true);
+  assert.equal(boardHint('31',level,s).status,'complete');
+  assert.ok(Object.keys(s.board.shapes).length<level.size);
 });

@@ -28,10 +28,11 @@ test('resultado compartilhável não inclui o tabuleiro ou dados do navegador',(
 import {mixedMagazine,mixedMagazineIds} from '../src/app/print-phase.mjs';
 import {campaignLevels} from '../src/app/campaign-order.mjs';
 test('edições temáticas têm quantidade correta e fases oficiais distintas',()=>{
-  const counts=[32,28,32];
+  const counts=[36,28,36];
   for(let i=0;i<mixedMagazineIds.length;i++){
     const edition=mixedMagazine(mixedMagazineIds[i],1,campaignLevels);
     assert.equal(edition.keys.length,counts[i]);
     assert.equal(new Set(edition.keys).size,counts[i]);
+    assert.match(edition.description,new RegExp(`^${counts[i]}\\b`));
   }
 });

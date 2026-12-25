@@ -99,10 +99,11 @@ test('Inflow: independent search resolves the five references and generated boar
 });
 
 import { campaign } from '../src/app/campaign.mjs';
-test('Candidate campaigns contain ten distinct solvable boards each', () => {
+test('Candidate campaigns retain all distinct solvable reference and new boards', () => {
   for (const {id, levels} of campaign) {
-    assert.equal(levels.length, 10);
-    assert.equal(new Set(levels.map(x => JSON.stringify(x.data))).size, 10);
+    const count=['31','32'].includes(id)?100:10;
+    assert.equal(levels.length, count);
+    assert.equal(new Set(levels.map(x => JSON.stringify(x.data))).size, count);
     for (const {data} of levels) {
       assert.equal('sol' in data, false);
       if (id === '06') assert.ok(checkInflow(data, solveInflow(data).links).valid);

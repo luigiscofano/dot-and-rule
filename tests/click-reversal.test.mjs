@@ -28,7 +28,7 @@ test('cada jogo ativo suporta retornar ao estado vazio ou cancelar a ação loca
         return playMove(id,level,trial,'cycle',i).reason===null&&cellMark(id,trial,i)!==null;
       });
       assert.ok(Number.isInteger(i),id);
-      const marks=[0,1,...(id==='08'?[2]:[]),null];
+      const marks=id==='31'?[1,2,null]:id==='32'?[1,2,3,null]:[0,1,...(id==='08'?[2]:[]),null];
       for(const mark of marks){
         assert.equal(playMove(id,level,s,'cycle',i).reason,null,id);
         assert.equal(cellMark(id,s,i),mark,id);
@@ -50,7 +50,7 @@ test('cada jogo ativo suporta retornar ao estado vazio ou cancelar a ação loca
     }else assert.fail('Controle não auditado: '+id);
     verified.push(id);
   }
-  assert.equal(verified.length,12);
+  assert.equal(verified.length,14);
 });
 
 for(const id of pairs)test(id+' cancela seleção e remove pares por ambas as pontas sem afetar outras jogadas',()=>{

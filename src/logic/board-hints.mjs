@@ -1,5 +1,5 @@
-import {crownwakeHint} from './crownwake.mjs';
-import {silkMillDeduction} from './silkmill.mjs';
+import {crownwakeHint,crownwakeWon} from './crownwake.mjs';
+import {silkMillDeduction,silkMillVictory} from './silkmill.mjs';
 import {completeBoard,orderedGame,pairGame} from './completion.mjs';
 
 import {hintEvidence} from './hint-evidence.mjs';
@@ -113,6 +113,8 @@ function conflictHint(id,l,s,prove){
 
 export function boardHint(id,level,s,{recover=false}={}){
   const {board}=s;
+  // Crownwake aceita vencer sem marcar todos os assentos vazios com ×.
+  if((id==='31'&&crownwakeWon(level,board))||(id==='32'&&silkMillVictory(level,board.shapes)))return {status:'complete'};
   const prove=b=>completeBoard(id,level,b,{budget:60000});
   let proof=completeBoard(id,level,board,{budget:60000,compare:true});
   if(proof.status==='unknown') proof=completeBoard(id,level,board,{budget:240000});

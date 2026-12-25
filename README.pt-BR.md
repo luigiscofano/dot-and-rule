@@ -1031,7 +1031,7 @@ Como jogar distingue jogadas permitidas e proibidas, inclusive casos-limite, em 
 
 O catálogo mostra a dificuldade de hoje ao lado do progresso. Fases abre uma janela com as cinco dificuldades e um atalho para a primeira fase ainda não resolvida, sem deslocar o tabuleiro. A sequência usa a mesma chama no calendário e nos cartões. As transições movem apenas a nova página e respeitam a preferência por movimento reduzido.
 
-Além das revistas por jogo, as edições temáticas são Primeiros passos (32), Desafio da semana (28) e Para especialistas (32).
+Além das revistas por jogo, as edições temáticas são Primeiros passos (36), Desafio da semana (28) e Para especialistas (36).
 
 </details>
 

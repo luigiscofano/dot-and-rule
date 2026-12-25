@@ -173,9 +173,9 @@ export function magazineKeys(id,levels){
 }
 // Edições variadas para começar, praticar durante uma semana ou desafiar especialistas.
 const mixedEditions={
-  intro:{name:['First steps','Primeiros passos','Primeros pasos','Premiers pas'],tiers:['easy','easy'],description:['32 easy puzzles','32 puzzles fáceis','32 puzzles fáciles','32 grilles faciles']},
+  intro:{name:['First steps','Primeiros passos','Primeros pasos','Premiers pas'],tiers:['easy','easy'],description:[`${2*printGameIds.length} easy puzzles`,`${2*printGameIds.length} puzzles fáceis`,`${2*printGameIds.length} puzzles fáciles`,`${2*printGameIds.length} grilles faciles`]},
   week:{name:['Weekly challenge','Desafio da semana','Reto de la semana','Défi de la semaine'],tiers:['easy','medium','hard','expert'],description:['28 puzzles · 7 days','28 puzzles · 7 dias','28 puzzles · 7 días','28 grilles · 7 jours']},
-  experts:{name:['For experts','Para especialistas','Para expertos','Pour experts'],tiers:['expert','extreme'],description:['32 advanced puzzles','32 puzzles avançados','32 puzzles avanzados','32 grilles avancées']},
+  experts:{name:['For experts','Para especialistas','Para expertos','Pour experts'],tiers:['expert','extreme'],description:[`${2*printGameIds.length} advanced puzzles`,`${2*printGameIds.length} puzzles avançados`,`${2*printGameIds.length} puzzles avanzados`,`${2*printGameIds.length} grilles avancées`]},
 };
 export const mixedMagazineIds=Object.freeze(Object.keys(mixedEditions));
 export function mixedMagazine(id,language,levelsFor){

@@ -1035,7 +1035,7 @@ How to play now distinguishes permitted and forbidden moves, including edge case
 
 The catalogue shows today's difficulty next to campaign progress. Levels opens an overlay with all five bands and a shortcut to the first unsolved level; the board stays in place. Calendar streaks use the same Brasa gradient flame throughout. Page transitions move only the newly opened page, respecting reduced motion.
 
-Three thematic editions complement the per-game magazines: First steps (32), Weekly challenge (28), For experts (32).
+Three thematic editions complement the per-game magazines: First steps (36), Weekly challenge (28), For experts (36).
 
 </details>
 
