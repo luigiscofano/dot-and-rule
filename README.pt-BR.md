@@ -26,7 +26,7 @@ O guia ilustrado integra cada regra à comparação de tabuleiros corretos e inc
 Os cartões de regras rápidas usam dois desenhos vetoriais pequenos e legendados, com uma configuração permitida e outra proibida e um lembrete curto.
 [Caderno de papel experimental · 9 fases para imprimir](docs/caderno-de-papel/README.md), à parte do catálogo principal.
 
-No celular, a dica e a casa realçada entram em vista sem outro toque; em tabuleiros altos, o cartão pode subir para junto do tabuleiro, sem sobreposição. As coordenadas visíveis são curtas (L/C), com os nomes completos no anúncio acessível. A dica informa uma ação e seu motivo lógico breve, sem repetir as regras completas. O cartão mantém o fundo de papel e o azul calmo; contorno tracejado indica próximo passo e contorno duplo hachurado indica revisão, sem alerta vermelho de derrota.
+No celular, a dica e a casa realçada entram em vista sem outro toque; em tabuleiros altos, o cartão pode subir para junto do tabuleiro, sem sobreposição. As coordenadas visíveis são curtas (L/C), com os nomes completos no anúncio acessível. A dica informa uma ação e seu motivo lógico breve, sem repetir as regras completas. O cartão mantém o fundo de papel e o azul calmo; contorno tracejado indica próximo passo e contorno duplo hachurado indica revisão, sem alerta vermelho de derrota. Uma pista atendida ganha um aro contínuo e fundo na cor da categoria do jogo; desfazer ou contradizer a contagem remove o realce. O marcador usa o tabuleiro atual, não o gabarito.
 
 <p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>
 
@@ -724,9 +724,9 @@ Todas as 100 fases da campanha foram recalibradas: 2 pares nas fases 1–10, 3 n
 
 **Regras e objetivo:** Encontre os pontos ocultos. Cada seta conta os pontos na sua direção até a borda, mesmo através de outras pistas.
 
-**Símbolos e pistas:** Setas indicam a direção e os números indicam a quantidade de pontos no raio; uma pista sublinhada já tem a contagem pedida.
+**Símbolos e pistas:** Setas indicam a direção e os números indicam a quantidade de pontos no raio; uma pista com aro colorido e fundo realçado já tem a contagem pedida.
 
-**Controles:** Toque na mesma casa para alternar: marca → × (anotação) → vazio. Uma pista sublinhada já enxerga o número de pontos que pede. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+**Controles:** Toque na mesma casa para alternar: marca → × (anotação) → vazio. Uma pista com aro colorido e fundo realçado já enxerga o número de pontos que pede. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 **Primeira abordagem:** Siga cada raio na direção da seta. Siga até a borda: outras pistas não bloqueiam o raio.
 

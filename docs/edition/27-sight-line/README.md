@@ -11,7 +11,7 @@
 Find the hidden dots. Each arrow counts dots in its direction up to the edge, even through other clues.
 
 ### Controls
-Tap repeatedly: mark → × (note) → empty. An underlined clue already sees as many dots as it asks for. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+Tap repeatedly: mark → × (note) → empty. An outlined, tinted clue already sees the requested number of dots. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 ### First approach
 Trace each ray in the direction of its arrow. Follow it to the edge: other clues do not block the ray.
@@ -20,7 +20,7 @@ Trace each ray in the direction of its arrow. Follow it to the edge: other clues
 Combine overlapping lines of sight.
 
 ### Symbols and clues
-Arrows give direction and their numbers give the dot count on that ray; an underlined clue already has its count.
+Arrows give direction and their numbers give the dot count on that ray; an outlined, tinted clue already has its count.
 
 ### Common mistake
 Other clues never stop a ray, but clue cells do not themselves hold hidden dots. A dot can satisfy more than one arrow.
@@ -74,7 +74,7 @@ A fixed seed makes the example reproducible. Difficulty is selected by the engin
 Encontre os pontos ocultos. Cada seta conta os pontos na sua direção até a borda, mesmo através de outras pistas.
 
 ### Controles
-Toque na mesma casa para alternar: marca → × (anotação) → vazio. Uma pista sublinhada já enxerga o número de pontos que pede. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+Toque na mesma casa para alternar: marca → × (anotação) → vazio. Uma pista com aro colorido e fundo realçado já enxerga o número de pontos que pede. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 ### Primeira abordagem
 Siga cada raio na direção da seta. Siga até a borda: outras pistas não bloqueiam o raio.
@@ -83,7 +83,7 @@ Siga cada raio na direção da seta. Siga até a borda: outras pistas não bloqu
 Combine linhas de visão que se cruzam.
 
 ### Símbolos e pistas
-Setas indicam a direção e os números indicam a quantidade de pontos no raio; uma pista sublinhada já tem a contagem pedida.
+Setas indicam a direção e os números indicam a quantidade de pontos no raio; uma pista com aro colorido e fundo realçado já tem a contagem pedida.
 
 ### Erro comum
 Outras pistas não param o raio, mas suas casas não guardam pontos ocultos. Um ponto pode atender mais de uma seta.
@@ -137,7 +137,7 @@ Uma semente fixa torna a amostra reproduzível. O motor seleciona a faixa; a mé
 Encuentra los puntos ocultos. Cada flecha cuenta los puntos hasta el borde en su dirección, incluso a través de otras pistas.
 
 ### Controles
-Toca varias veces: marca → × (nota) → vacío. Una pista subrayada ya ve tantos puntos como indica. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+Toca varias veces: marca → × (nota) → vacío. Una pista con contorno y fondo de color ya ve tantos puntos como indica. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 ### Primer enfoque
 Sigue cada rayo en la dirección de la flecha. Sigue hasta el borde: las otras pistas no bloquean el rayo.
@@ -146,7 +146,7 @@ Sigue cada rayo en la dirección de la flecha. Sigue hasta el borde: las otras p
 Combina líneas de visión que se cruzan.
 
 ### Símbolos y pistas
-Las flechas marcan la dirección y sus números cuentan los puntos del rayo; una pista subrayada ya tiene la cantidad pedida.
+Las flechas marcan la dirección y sus números cuentan los puntos del rayo; una pista con contorno y fondo de color ya tiene la cantidad pedida.
 
 ### Error común
 Otras pistas no detienen el rayo, pero sus casillas no guardan puntos ocultos. Un punto puede satisfacer más de una flecha.
@@ -200,7 +200,7 @@ Una semilla fija hace reproducible la muestra. El motor elige la franja; el indi
 Trouvez les points cachés. Chaque flèche compte les points jusqu’au bord dans sa direction, même au-delà des autres indices.
 
 ### Commandes
-Touchez plusieurs fois : marque → × (note) → vide. Un indice souligné voit déjà le nombre de points demandé. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+Touchez plusieurs fois : marque → × (note) → vide. Un indice entouré et teinté voit déjà le nombre de points demandé. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 ### Première approche
 Suivez chaque rayon dans le sens de sa flèche. Allez jusqu’au bord : les autres indices ne bloquent pas le rayon.
@@ -209,7 +209,7 @@ Suivez chaque rayon dans le sens de sa flèche. Allez jusqu’au bord : les autr
 Combinez des lignes de visée qui se croisent.
 
 ### Symboles et indices
-Les flèches donnent la direction et leur nombre indique le total de points sur le rayon ; un indice souligné a déjà atteint son compte.
+Les flèches donnent la direction et leur nombre indique le total de points sur le rayon ; un indice entouré et teinté a déjà atteint son compte.
 
 ### Erreur courante
 Les autres indices n’arrêtent jamais un rayon, mais leurs cases n’abritent pas de points cachés. Un point peut satisfaire plusieurs flèches.

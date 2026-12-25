@@ -28,7 +28,7 @@ For Slantwise, Sight Line and Tandem, **Print level** opens a black-and-white wo
 
 [Experimental paper puzzle booklet · 9 printable levels](docs/caderno-de-papel/README.md) (Portuguese; separate from the main catalogue).
 
-On mobile, the hint and its marked position come into view automatically, with no extra button; on a tall board the card can move immediately above it. The visible hint uses short coordinates (R/C), while its accessible announcement expands them. A hint gives one action and its brief logical reason, without repeating the full rules. The same calm blue marks next steps and incompatible areas on a paper-colored card; dashed and double outlines distinguish them without a defeat-style red warning.
+On mobile, the hint and its marked position come into view automatically, with no extra button; on a tall board the card can move immediately above it. The visible hint uses short coordinates (R/C), while its accessible announcement expands them. A hint gives one action and its brief logical reason, without repeating the full rules. The same calm blue marks next steps and incompatible areas on a paper-colored card; dashed and double outlines distinguish them without a defeat-style red warning. A satisfied clue gains a continuous, tinted outline in its game category colour; undoing or contradicting the count removes it. The marker reflects the current board, not the answer.
 
 <p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>
 
@@ -728,9 +728,9 @@ All 100 campaign levels are recalibrated: 2 pairs in levels 1–10, 3 in 11–25
 
 **Rules and goal:** Find the hidden dots. Each arrow counts dots in its direction up to the edge, even through other clues.
 
-**Symbols and clues:** Arrows give direction and their numbers give the dot count on that ray; an underlined clue already has its count.
+**Symbols and clues:** Arrows give direction and their numbers give the dot count on that ray; an outlined, tinted clue already has its count.
 
-**Controls:** Tap repeatedly: mark → × (note) → empty. An underlined clue already sees as many dots as it asks for. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+**Controls:** Tap repeatedly: mark → × (note) → empty. An outlined, tinted clue already sees the requested number of dots. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 **First approach:** Trace each ray in the direction of its arrow. Follow it to the edge: other clues do not block the ray.
 

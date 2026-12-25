@@ -30,7 +30,7 @@ Dans Slantwise, Sight Line et Tandem, **Imprimer le niveau** ouvre une fiche en 
 
 [Carnet papier expérimental · 9 niveaux à imprimer](docs/caderno-de-papel/README.md) (en portugais, hors du catalogue principal).
 
-Sur mobile, l’indice et la case signalée entrent dans la vue sans autre geste ; pour une grille haute, la carte peut remonter près du plateau sans le couvrir. Les coordonnées visibles sont courtes (L/C) et leurs noms complets restent dans l’annonce accessible. L’indice donne un coup et sa brève raison logique, sans répéter toutes les règles. La carte conserve le fond papier et un bleu doux ; un contour pointillé indique le prochain coup, un contour double hachuré une révision, sans alerte rouge de défaite.
+Sur mobile, l’indice et la case signalée entrent dans la vue sans autre geste ; pour une grille haute, la carte peut remonter près du plateau sans le couvrir. Les coordonnées visibles sont courtes (L/C) et leurs noms complets restent dans l’annonce accessible. L’indice donne un coup et sa brève raison logique, sans répéter toutes les règles. La carte conserve le fond papier et un bleu doux ; un contour pointillé indique le prochain coup, un contour double hachuré une révision, sans alerte rouge de défaite. Un indice satisfait reçoit un contour continu et un fond teinté dans la couleur de la catégorie du jeu ; annuler ou contredire le compte supprime le marquage. Il reflète le plateau actuel, non la solution.
 
 <p align="center"><img src="assets/wordmark.svg" width="350" alt="Dot and Rule."></p>
 
@@ -728,9 +728,9 @@ Les 100 niveaux de campagne sont recalibrés : 2 paires aux niveaux 1–10, 3 au
 
 **Règles et objectif:** Trouvez les points cachés. Chaque flèche compte les points jusqu’au bord dans sa direction, même au-delà des autres indices.
 
-**Symboles et indices:** Les flèches donnent la direction et leur nombre indique le total de points sur le rayon ; un indice souligné a déjà atteint son compte.
+**Symboles et indices:** Les flèches donnent la direction et leur nombre indique le total de points sur le rayon ; un indice entouré et teinté a déjà atteint son compte.
 
-**Commandes:** Touchez plusieurs fois : marque → × (note) → vide. Un indice souligné voit déjà le nombre de points demandé. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+**Commandes:** Touchez plusieurs fois : marque → × (note) → vide. Un indice entouré et teinté voit déjà le nombre de points demandé. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 **Première approche:** Suivez chaque rayon dans le sens de sa flèche. Allez jusqu’au bord : les autres indices ne bloquent pas le rayon.
 

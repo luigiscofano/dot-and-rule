@@ -15,6 +15,8 @@ Use Node.js 22 or later. Run `node --test tests/logic.test.mjs` for the independ
 
 `print-phase.test.mjs` e `print-browser.mjs` verificam a capa e as duas folhas de regras das revistas e cadernos, os 18 contrastes, o fundo branco, os desafios sem parágrafos repetidos, a paginação A4 real e a separação de quatro gabaritos por folha.
 
+`clue-feedback.test.mjs` verifica pistas atendidas em 12 jogos, quatro amostras por campanha e estados parciais, inválidos e desfeitos. `clue-feedback-browser.mjs` recarrega sessões reais das fases iniciais e extremas, conferindo aro, contraste, legibilidade e sem rolagem horizontal nos temas claro/escuro em 320, 390 e 1440 px; também toca/clique em Ripple e desfaz a jogada.
+
 `compact-hints-browser.mjs` audita os contornos internos das 16 peças, níveis iniciais e finais, celular e computador, claro e escuro; verifica também a região incompatível real de Perforate e a geometria das setas de Inflow.
 
 O navegador verifica a confirmação de reinício no próprio jogo, com foco inicial na opção segura, cancelamento, Escape, confirmação e temas claro/escuro. O controle é exercitado nos 16 jogos.

@@ -1,3 +1,5 @@
+import {crownwakeDistance} from '../logic/crownwake.mjs';
+import {silkMillFlow} from '../logic/silkmill.mjs';
 // Vetores compartilhados entre tabuleiro, exemplos didáticos e impressão.
 export const crownGlyph='<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l7 6 6-10 6 10 7-6-4 16H7zM8 28h16"/></svg>';
 // O X do assento tem geometria própria: não é o pequeno marcador lateral dos outros anéis.
@@ -8,25 +10,37 @@ export const silkSymbol=n=>'<svg viewBox="0 0 32 32" aria-hidden="true" fill="no
 const symbolName=n=>['','circle','triangle','square'][n];
 const tileName=n=>['empty','silk-straight','silk-bend','silk-diamond'][n??0];
 const label=(s)=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+const matchedLabel=(t,met)=>met?', '+t('matched'):'';
 export function crownwakeBoard(l,s,t,done){
   const n=l.size,clues=new Map(l.clues.map(({seat,value})=>[seat,value]));
   const pos=(i,r)=>[50+r*Math.sin(i*2*Math.PI/n),50-r*Math.cos(i*2*Math.PI/n)];
   const marks=s.board.shapes,count=Object.values(marks).filter(v=>v===1).length;
+  const cells=Array.from({length:n},(_,i)=>marks[i]??0);
+  const metClue=(i,clue)=>{
+    if(clue===undefined||crownwakeDistance(cells,i)!==clue)return false;
+    // Sem todas as coroas, exige a direção definida e os assentos vazios
+    // do percurso explicitamente riscados. Não presume nenhum futuro lance.
+    if(count===l.crowns)return true;
+    if(!cells[i])return false;
+    const direction=cells[i]===1?1:-1;
+    return Array.from({length:clue-1},(_,j)=>cells[(i+direction*(j+1)+n)%n]).every(v=>v===2);
+  };
   const pegs=Array.from({length:n},(_,i)=>{
-    const [x,y]=pos(i,32),[cx,cy]=pos(i,45),v=marks[i],clue=clues.get(i);
-    return `<div class="crown-seat" style="left:${x}%;top:${y}%"><button data-action="c${i}" class="ring-peg ${v?'played':''}" aria-label="${label(t('ring-position')+' '+(i+1)+', '+t(v===1?'crown-piece':v===2?'cross':'empty')+(clue!==undefined?', '+clue:''))}" ${done?'disabled':''}>${v===1?crownGlyph:v===2?crownExclusionGlyph:'<span class="crown-seat-dot"></span>'}</button></div>${clue===undefined?'':`<span class="crown-clue" style="left:${cx}%;top:${cy}%">${clue}</span>`}`;
+    const [x,y]=pos(i,32),[cx,cy]=pos(i,45),v=marks[i],clue=clues.get(i),met=metClue(i,clue);
+    return `<div class="crown-seat" style="left:${x}%;top:${y}%"><button data-action="c${i}" class="ring-peg ${v?'played':''}" aria-label="${label(t('ring-position')+' '+(i+1)+', '+t(v===1?'crown-piece':v===2?'cross':'empty')+(clue!==undefined?', '+clue:'')+matchedLabel(t,met))}" ${done?'disabled':''}>${v===1?crownGlyph:v===2?crownExclusionGlyph:'<span class="crown-seat-dot"></span>'}</button></div>${clue===undefined?'':`<span class="crown-clue${met?' clue-met':''}" aria-hidden="true" style="left:${cx}%;top:${cy}%">${clue}</span>`}`;
   }).join('');
-  return `<div class="crownwake-board" style="--seat-size:${Math.min(17,150/n)}%"><svg viewBox="0 0 100 100" class="new-game-ring" aria-hidden="true"><circle cx="50" cy="50" r="32" fill="none" stroke="var(--fine)" stroke-width=".6"/>${l.clues.map(({seat})=>{const [a,b]=pos(seat,32),[x,y]=pos(seat,45);return `<path d="M${a} ${b}L${x} ${y}" stroke="var(--fine)" stroke-width=".8"/>`;}).join('')}</svg><div class="crown-center">${crownGlyph}<strong>${count}/${l.crowns}</strong></div>${pegs}</div>`;
+  return `<div class="crownwake-board" style="--seat-size:${Math.min(17,150/n)}%"><svg viewBox="0 0 100 100" class="new-game-ring" aria-hidden="true"><circle cx="50" cy="50" r="32" fill="none" stroke="var(--fine)" stroke-width=".6"/>${l.clues.map(({seat})=>{const [a,b]=pos(seat,32),[x,y]=pos(seat,45);return `<path d="M${a} ${b}L${x} ${y}" stroke="var(--fine)" stroke-width=".8"/>`;}).join('')}</svg><div class="crown-center${count===l.crowns?' clue-met':''}" role="img" aria-label="${label(t('crown-piece')+': '+count+'/'+l.crowns+matchedLabel(t,count===l.crowns))}">${crownGlyph}<strong>${count}/${l.crowns}</strong></div>${pegs}</div>`;
 }
 export function silkMillBoard(l,s,t,done){
  const {w,h,inp,out,givens}=l,side=[];
- const symbol=(n,side,i)=>`<span class="silk-symbol" role="img" aria-label="${label(t(side)+' '+(i+1)+': '+t(symbolName(n)))}">${silkSymbol(n)}</span>`;
+ const flow=silkMillFlow(l,s.board.shapes);
+ const symbol=(n,side,i,met=false)=>`<span class="silk-symbol${met?' clue-met':''}" role="img" aria-label="${label(t(side)+' '+(i+1)+': '+t(symbolName(n))+matchedLabel(t,met))}">${silkSymbol(n)}</span>`;
  for(let r=-1;r<=h;r++)for(let c=-1;c<=w;c++){
   if((r===-1||r===h)&&(c===-1||c===w)){side.push('<span></span>');continue;}
   if(r===-1){side.push(symbol(inp[c],'silk-input',c));continue;}
   if(c===-1){side.push(symbol(inp[w+r],'silk-input',r));continue;}
-  if(r===h){side.push(symbol(out[c],'silk-output',c));continue;}
-  if(c===w){side.push(symbol(out[w+r],'silk-output',r));continue;}
+  if(r===h){side.push(symbol(out[c],'silk-output',c,flow.bottom[c]===out[c]));continue;}
+  if(c===w){side.push(symbol(out[w+r],'silk-output',r,flow.right[r]===out[w+r]));continue;}
   const i=r*w+c,v=givens?.[i]??s.board.shapes[i],fixed=Object.hasOwn(givens??{},i);
   side.push(`<button data-action="c${i}" class="cell silk-tile ${fixed?'fixed':v?'played':'vacant'}" aria-label="${label(t('row')+' '+(r+1)+', '+t('col')+' '+(c+1)+', '+t(tileName(v))+(fixed?', '+t('fixed'):''))}" ${done||fixed?'disabled':''}>${silkGlyph(v)||'<span class="crown-seat-dot"></span>'}</button>`);
  }
