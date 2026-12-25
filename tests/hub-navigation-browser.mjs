@@ -37,7 +37,7 @@ try{
         assert.equal(new URL(page.url()).hash,'#'+name);
         if(name==='paper'){
           assert(await page.locator('.paper-library').isVisible(),lang+' biblioteca visível');
-          if(viewport.width<701){assert.equal(await page.locator('.paper-editor').isVisible(),false);await page.locator('[data-action=paper-open-1]').click();}
+          assert.equal(await page.locator('.paper-editor').isVisible(),false);await page.locator('[data-action=paper-open-1]').click();
           assert(await page.locator('.paper-editor').isVisible(),lang+' editor visível');
           assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),lang+' No Papel sem corte');
         }

@@ -27,6 +27,19 @@ const shellLabels = {
   'today-short':['Today','Hoje','Hoy','Auj.'],
   'next-unfinished':['Play next unsolved level','Jogar próxima fase','Jugar siguiente nivel','Jouer au prochain niveau'],
   'all-complete':['All campaign levels completed','Todas as fases concluídas','Todos los niveles completados','Tous les niveaux terminés'],
+  'catalog-featured':['Play today','Jogue hoje','Juega hoy','Jouez aujourd’hui'],
+  'catalog-featured-title':['A little time to think.','Uma pausa para pensar.','Un momento para pensar.','Une pause pour réfléchir.'],
+  'catalog-featured-description':['{n} new puzzles every day, at your pace.','{n} desafios novos a cada dia, no seu ritmo.','{n} retos nuevos cada día, a tu ritmo.','{n} nouveaux défis chaque jour, à votre rythme.'],
+  'catalog-featured-play':['Play {game}','Jogar {game}','Jugar {game}','Jouer à {game}'],
+  'catalog-all':['All games','Todos os jogos','Todos los juegos','Tous les jeux'],
+  'catalog-count':['{n} games','{n} jogos','{n} juegos','{n} jeux'],
+  'catalog-position':['Positions','Posições','Posiciones','Positions'],
+  'catalog-lines':['Lines','Traços','Trazos','Tracés'],
+  'catalog-patterns':['Patterns','Padrões','Patrones','Motifs'],
+  'catalog-position-note':['Find where to place','Descubra onde colocar','Descubre dónde colocar','Trouvez où placer'],
+  'catalog-lines-note':['Orient and connect','Oriente e conecte','Orienta y conecta','Orientez et reliez'],
+  'catalog-patterns-note':['Find the combination','Descubra a combinação','Descubre la combinación','Trouvez la combinaison'],
+  'catalog-calendar-label':['Daily','Dia','Día','Jour'],
   progress:['levels completed','fases concluídas','niveles completados','niveaux terminés'],
 };
 export const entranceCopy=(key,lang)=>shellLabels[key]?.[lang];
@@ -82,15 +95,34 @@ function campaignCrown(){
   // recebem acabamento dourado/azul. O interior continua sem preenchimento.
   return `<svg aria-hidden="true" focusable="false" viewBox="0 0 36 36" fill="none" stroke="url(#${gold})" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="${gold}" gradientUnits="userSpaceOnUse" x1="7" y1="30" x2="28" y2="6"><stop stop-color="#93671b"/><stop offset=".56" stop-color="#b78318"/><stop offset="1" stop-color="#d9a944"/></linearGradient><linearGradient id="${blue}" gradientUnits="userSpaceOnUse" x1="12" y1="31" x2="24" y2="25"><stop stop-color="#28568b"/><stop offset=".7" stop-color="#437fb7"/><stop offset="1" stop-color="#76a9d0"/></linearGradient></defs><path d="M6 24c-4-6 0-13 6-13 3 0 5 2 6 5 1-3 3-5 6-5 6 0 10 7 6 13M10 24c0-5 2-9 8-12 6 3 8 7 8 12M18 8v16"/><path d="M18 8c-4-1-4-5 0-2 4-3 4 1 0 2ZM6 24q12 2 24 0l-2 6q-10 2-20 0Z"/><g fill="url(#${blue})" stroke="none"><circle cx="12" cy="28" r="1.3"/><path d="m18 25.6 2.5 2.5-2.5 2.5-2.5-2.5Z"/><circle cx="24" cy="28" r="1.3"/></g></svg>`;
 }
-const sealMarkup=kind=>kind?`<span class="campaign-badge campaign-badge--${kind}" aria-hidden="true">${kind==='solo'?campaignCrown():campaignStamp()}</span>`:'';
+export const sealMarkup=kind=>kind?`<span class="campaign-badge campaign-badge--${kind}" aria-hidden="true">${kind==='solo'?campaignCrown():campaignStamp()}</span>`:'';
 
 export function gameMenu({groups, games, numbers, t, action, completed, limit=()=>10, campaignProgress=()=>null, dailyStatus=()=>({}), lang, compact=false, language=0}) {
+  // O destaque usa desafios disponíveis de verdade e uma ação distinta dos cartões.
+  const today=new Map(games.map(game=>[game.id,dailyStatus(game.id)]));
+  const available=games.filter(game=>today.get(game.id)?.difficulty);
+  const featured=available.find(game=>game.id==='25'&&!today.get(game.id).solved)
+    ??available.find(game=>!today.get(game.id).solved)
+    ??available.find(game=>game.id==='25')??available[0];
+  const art=groups.map((group,index)=>{
+    const game=games.find(game=>game.id===({position:'31',lines:'25',patterns:'32'})[group])
+      ??games.find(game=>game.group===group);
+    return game?'<div class="oficina-art-tile tile-'+index+'">'+catalogIcon(game.id)+'</div>':'';
+  }).join('');
+  const featuredMarkup=featured?`<section class="oficina-home-hero" aria-labelledby="featured-title">
+    <div class="oficina-hero-copy"><span class="oficina-hero-kicker"><span aria-hidden="true">●</span> ${t('catalog-featured')}</span>
+      <h2 id="featured-title">${t('catalog-featured-title')}</h2>
+      <p>${t('catalog-featured-description').replace('{n}',available.length)}</p>
+      ${action('featured-daily-'+featured.id,t('catalog-featured-play').replace('{game}',featured.title)+' <span aria-hidden="true">→</span>',{className:'oficina-hero-cta',label:t('catalog-featured-play').replace('{game}',featured.title)+' · '+t('menu-daily')})}
+    </div>
+    <div class="oficina-hero-art" aria-hidden="true">${art}<span class="spark spark-a">✦</span><span class="spark spark-b">✦</span></div>
+  </section>`:'';
   const sections=groups.map(group=>{
     const shelf=gamesInGroup(games,group);
     const entries=shelf.map(game=>{
       const counts=campaignProgress(game.id);
       const count=counts?.solved??completed(game.id);
-      const daily=dailyStatus(game.id);
+      const daily=today.get(game.id)??{};
       const progress=`<span class="guide-meta"><small class="guide-progress">${count}/${counts?.total??limit(game.id)}</small>${daily.difficulty?`<span class="guide-difficulty">· ${t('today-short')}: ${t(daily.difficulty)}</span>`: ''}</span>`;
       const seal=campaignSeal(counts);
       const sealLabel=seal?t('campaign-complete-'+seal):'';
@@ -101,16 +133,18 @@ export function gameMenu({groups, games, numbers, t, action, completed, limit=()
           className:'catalog-guide-card',
           attrs:`data-category="${game.group}" data-catalog-index="${numbers.get(game.id)}"`,
           label:`${game.title} · ${t('menu-daily')}${sealLabel?' · '+sealLabel:''}`,
-        })}${calendarButton(action,lang,game,daily)}${action('catalog-levels-'+game.id,catalogControlIcon('levels',game.group),{
+        })}${calendarButton(action,lang,game,daily,t('catalog-calendar-label'))}${action('catalog-levels-'+game.id,catalogControlIcon('levels',game.group)+`<span class="catalog-control-label" aria-hidden="true">${t('campaign-short')}</span>`,{
         className:'catalog-levels-trigger',label:t('campaign-levels')+' · '+game.title,attrs:`aria-haspopup="dialog" title="${t('campaign-levels')}"`,
       })}${sealMarkup(seal)}</div>`;
     }).join('');
     return `<section class="guide-shelf" data-category="${group}">
-      <h2><span aria-hidden="true" class="catalog-dot"></span>${t(group)}</h2>
+      <h2><span aria-hidden="true" class="catalog-dot"></span>${t('catalog-'+group)} <small class="oficina-shelf-note">${t('catalog-'+group+'-note')}</small></h2>
       <div class="guide-entries">${entries}</div></section>`;
   }).join('');
   return `<main class="home-menu">
     <h1 class="visually-hidden" tabindex="-1">${t('heading')}</h1>
+    ${featuredMarkup}
+    <div class="oficina-catalog-head"><h2>${t('catalog-all')}</h2><span>${t('catalog-count').replace('{n}',games.length)}</span></div>
     <div class="catalog${compact?' catalog--compact':''}">${sections}</div>
   </main>`;
 }

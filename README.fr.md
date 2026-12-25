@@ -1,10 +1,10 @@
 **[Jouer sur mobile](https://luigiscofano.github.io/dot-and-rule/)** · **[Jouer sur ordinateur](https://luigiscofano.github.io/dot-and-rule/)**
 
-**Écrans de jeu · Ludo :** les trois couleurs de catégorie identifient le défi du jour, le point du titre et le bord des règles rapides. Les commandes tactiles et la carte de victoire plus vivante préservent la grille, les indices, les aides bleues et les règles. Le catalogue, la progression, le papier et les paramètres conservent leur design précédent ; l’impression reste monochrome.
+**Oficina Viva :** la marque originale et les familles rouge, bleue et jaune guident toute l’interface. Les cartes sur ordinateur ont des dimensions uniformes et passent à la ligne si nécessaire ; un véritable défi quotidien propose un point de départ facultatif. En partie, le titre ne comporte que le nom du jeu et le point de catégorie, avec coups colorés, commandes tactiles, aides bleues neutres et passage clair au niveau suivant. Les quatre pages ont une navigation cohérente ; l’impression reste blanche et monochrome.
 
 **Progression** met en avant la série de jours avec au moins une victoire réelle dans n’importe quel jeu ou difficulté (campagne, défi du jour ou aléatoire). La barre totale des 1 800 niveaux distingue les résolutions avec aide, sans aide et les anciens enregistrements ; ouvrez **Progression par jeu** pour les 18 barres, le filtre et l’ordre personnalisé. Les séries quotidiennes restent propres à chaque jeu. Les dates sont enregistrées depuis cette mise à jour et sauvegardées. La flamme Brasa, le sceau bleu à cadre argenté et la couronne originale à cadre et contour dorés utilisent de légers dégradés.
 
-**Journal de progression :** les sept dernières dates officielles (heure de Brasilia) affichent les jours de victoire réels et les défis du jour. La campagne montre le pourcentage total et les modes d’aide ; ouvrez les jeux, filtrez ou réorganisez-les, consultez les records ou choisissez le premier niveau non terminé d’un jeu suggéré. La grille repart de zéro, sans reprendre une partie.
+**Progression :** les sept dates officielles les plus récentes (heure de Brasilia) montrent les victoires réelles et les défis du jour, suivis de la campagne globale, des détails repliables par jeu et des records personnels. Il n’y a pas de carte de reprise suggérée. Sur papier, créez un carnet, choisissez-le dans la bibliothèque ou explorez les revues prêtes ; l’éditeur réunit le contenu et les options d’impression.
 
 En quittant puis en rouvrant un niveau, la grille repart à zéro sans effacer sa réussite. Le chronomètre facultatif dans Réglages est désactivé par défaut, mesure le temps actif, affiche le temps en gras et s’arrête à la victoire. Quand le chronomètre est activé, une victoire peut établir un record personnel général, par jeu, par difficulté ou par jeu et difficulté, avec ou sans aide séparément. Dans **Progression → Records personnels**, filtrez les meilleurs temps et retrouvez la provenance des grilles. Les parties sans chronomètre et anciennes réussites sans mesure ne produisent aucun record ; les sauvegardes conservent les meilleurs temps.
 
@@ -82,7 +82,7 @@ L’anglais est la langue initiale ; le portugais brésilien, l’espagnol et le
 
 L’application affiche les jeux juste sous la marque, regroupés par catégorie. La vue par défaut présente une colonne sur mobile et quatre cartes par rangée sur ordinateur. Sélectionnez un titre dans le catalogue, qui affiche tous les jeux regroupés par style. Le bouton Menu revient au catalogue sans effacer la progression. Ouvrir un jeu, changer de niveau ou revenir au catalogue ramène en haut de l’écran. L’ouverture respecte la préférence de réduction des animations. Le logo complet reste visible un instant avant de laisser place au menu. Dans chaque jeu, l’en-tête indique le niveau ou la difficulté du niveau aléatoire ; la graine reste interne. Dans l’en-tête, la lune active le mode sombre et le soleil active le mode clair, avec des icônes monochromes. Aucun panneau de tour n’apparaît par défaut ; sélectionnez Aide pour afficher le panneau de raisonnement.
 
-La catégorie bleue Lignes présente, dans cet ordre, Slantwise, Underpass, Inflow, Seams et Wave. Perforate occupe la troisième place dans la catégorie jaune Motifs. L’ordre par défaut de Progression et les listes de jeux Sur papier suivent le menu, sans modifier les ordres personnalisés ni les carnets enregistrés. Halfway est troisième dans la catégorie rouge Position, et Dial clôt la catégorie jaune Motifs. Dans les paramètres, la grille compacte utilise des cartes légères : Calendrier et Niveaux partagent une rangée sous le nom sur tous les écrans. Vous pouvez aussi régler la langue ou l’apparence. Le navigateur retient ces préférences. La section À propos du projet se trouve à côté de la carte Préférences sur ordinateur et en dessous sur mobile. Les icônes de calendrier et d’escaliers conservent leur dessin et leurs dimensions, avec un trait en dégradé rouge, bleu ou doré de la catégorie en thème clair et sombre.
+La catégorie bleue Tracés présente, dans cet ordre, Slantwise, Underpass, Inflow, Seams et Wave. Perforate occupe la troisième place dans la catégorie jaune Motifs. L’ordre par défaut de Progression et les listes de jeux Sur papier suivent le menu, sans modifier les ordres personnalisés ni les carnets enregistrés. Halfway est troisième dans la catégorie rouge Positions, et Silk Mill clôt la catégorie jaune Motifs. Dans les paramètres, la grille compacte utilise des cartes légères : Calendrier et Niveaux partagent une rangée sous le nom sur tous les écrans. Vous pouvez aussi régler la langue ou l’apparence. Le navigateur retient ces préférences. La section À propos du projet se trouve à côté de la carte Préférences sur ordinateur et en dessous sur mobile. Les icônes de calendrier et d’escaliers conservent leur dessin et leurs dimensions, avec un trait en dégradé rouge, bleu ou doré de la catégorie en thème clair et sombre.
 
 Le mode libre est le mode par défaut. Activez Mode assisté dans le jeu pour bloquer un coup qui rend le plateau impossible à résoudre, sans révéler la solution. Si la vérification ne permet pas de conclure, le jeu le signale. Indice, Annuler et Recommencer restent des commandes distinctes. Recommencer demande une confirmation dans le jeu sans effacer les niveaux terminés. L’Indice analyse la grille actuelle : il propose le premier coup, montre un coup qui permet de continuer ou signale un coup incompatible à revoir. Avec au moins trois décisions dont l’incompatibilité est prouvée, l’Indice peut restaurer la dernière position atteinte qui avait encore une solution, même si la grille était vide. Annuler rétablit la position précédant cette restauration. L’Indice n’ajoute pas de pièces de la solution et ne révèle pas la réponse complète. L’indice affiche la même figure que sur la grille pour indiquer la pièce, avec un nom accessible. Le × est une annotation, pas une contrainte.
 
@@ -108,7 +108,7 @@ Les paramètres permettent de confirmer une demande d’indice, de choisir si le
 <details>
 <summary>01 · Mirror Line</summary>
 
-**Position. Symétrie perpendiculaire**
+**Positions. Symétrie perpendiculaire**
 
 **Règles et objectif:** Marquez le reflet de chaque point imprimé de l’autre côté de l’axe rouge.
 
@@ -159,7 +159,7 @@ Les paramètres permettent de confirmer une demande d’indice, de choisir si le
 <details>
 <summary>03 · Ripple</summary>
 
-**Position. Distance et exclusion**
+**Positions. Distance et exclusion**
 
 **Règles et objectif:** Utilisez le moins de points cachés possible (le compteur affiche le minimum démontré). Chaque indice donne la distance jusqu’au point le plus proche, en passant par les côtés, même sur les indices.
 
@@ -210,7 +210,7 @@ Les paramètres permettent de confirmer une demande d’indice, de choisir si le
 <details>
 <summary>06 · Inflow</summary>
 
-**Lignes. Suivez les distances dans un graphe orienté**
+**Tracés. Suivez les distances dans un graphe orienté**
 
 **Règles et objectif:** Orientez tous les nœuds vers le zéro en suivant les canaux. Chaque nombre indique le nombre exact d’arêtes jusqu’au zéro.
 
@@ -261,7 +261,7 @@ Les paramètres permettent de confirmer une demande d’indice, de choisir si le
 <details>
 <summary>07 · Underpass</summary>
 
-**Lignes. Comptez les extrémités incidentes et propagez les limites**
+**Tracés. Comptez les extrémités incidentes et propagez les limites**
 
 **Règles et objectif:** Remplissez les cases vides de traits horizontaux ou verticaux. Chaque indice compte les extrémités voisines pointées vers lui.
 
@@ -363,7 +363,7 @@ Les paramètres permettent de confirmer une demande d’indice, de choisir si le
 <details>
 <summary>13 · Seams</summary>
 
-**Lignes. Associez les voisins en conciliant des comptages locaux superposés.**
+**Tracés. Associez les voisins en conciliant des comptages locaux superposés.**
 
 **Règles et objectif:** Reliez chaque point à un voisin par un côté. Chaque indice compte les paires entières dans les quatre cases voisines.
 
@@ -465,7 +465,7 @@ Les paramètres permettent de confirmer une demande d’indice, de choisir si le
 <details>
 <summary>21 · Wave</summary>
 
-**Motifs. Croisez les changements d’orientation sur deux axes.**
+**Tracés. Croisez les changements d’orientation sur deux axes.**
 
 **Règles et objectif:** Remplissez avec des traits verticaux ou horizontaux. Chaque indice du bord compte les changements entre voisins dans sa ligne ou sa colonne.
 
@@ -516,7 +516,7 @@ Les paramètres permettent de confirmer une demande d’indice, de choisir si le
 <details>
 <summary>22 · Perforate</summary>
 
-**Lignes. Recouvrez un espace sans laisser de trous.**
+**Motifs. Recouvrez un espace sans laisser de trous.**
 
 **Règles et objectif:** Utilisez un point plein et un cercle vide comme coins opposés. Couvrez la grille de rectangles sans chevauchement ni marque supplémentaire.
 
@@ -567,7 +567,7 @@ Les paramètres permettent de confirmer une demande d’indice, de choisir si le
 <details>
 <summary>24 · Halfway</summary>
 
-**Position. Associez les extrémités par symétrie centrale exacte.**
+**Positions. Associez les extrémités par symétrie centrale exacte.**
 
 **Règles et objectif:** Reliez chaque point plein à un cercle vide. Chaque lien doit avoir un losange en son milieu exact. Utilisez chaque losange une fois. Dans la campagne, les croisements sont interdits aux niveaux 1–25 ; ils sont permis ensuite.
 
@@ -620,7 +620,7 @@ Les 100 niveaux de campagne sont recalibrés : 2 paires aux niveaux 1–10, 3 au
 <details>
 <summary>25 · Slantwise</summary>
 
-**Lignes. Propagez les contraintes par les sommets partagés.**
+**Tracés. Propagez les contraintes par les sommets partagés.**
 
 **Règles et objectif:** Tracez une diagonale par case. Chaque nombre indique combien d’extrémités se rejoignent à ce sommet.
 
@@ -724,7 +724,7 @@ Les 100 niveaux de campagne sont recalibrés : 2 paires aux niveaux 1–10, 3 au
 <details>
 <summary>27 · Sight Line</summary>
 
-**Position. Combinez des lignes de visée qui se croisent.**
+**Positions. Combinez des lignes de visée qui se croisent.**
 
 **Règles et objectif:** Trouvez les points cachés. Chaque flèche compte les points jusqu’au bord dans sa direction, même au-delà des autres indices.
 
@@ -775,7 +775,7 @@ Les 100 niveaux de campagne sont recalibrés : 2 paires aux niveaux 1–10, 3 au
 <details>
 <summary>28 · Tandem</summary>
 
-**Position. Éliminez les paires incompatibles de part et d’autre des frontières.**
+**Positions. Éliminez les paires incompatibles de part et d’autre des frontières.**
 
 **Règles et objectif:** Placez deux points côte à côte dans chaque région délimitée par un trait épais. Les paires de régions différentes ne peuvent se toucher qu’en diagonale.
 

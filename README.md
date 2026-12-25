@@ -4,11 +4,11 @@ Re-entering a puzzle starts with a fresh board; completion credit is kept. The o
 
 **Ready-made magazines:** every active game has an edition with 40 official puzzles (10 easy, 10 medium, 10 hard, 10 very hard), an editorial cover and numbered pages. Select 1, 2 or 4 puzzles per A4 sheet; the 40 compact solutions appear separately at the end, four per sheet. Choose 1–2 puzzles per sheet for larger boards. Personalized notebooks remain separate and allow reordering, adding and deleting saved phases.
 
-**Game screens · Ludo:** the three existing category colours now appear on the daily-puzzle control, title dot and quick-rule border. Tactile controls and a warm victory card add life without changing the board, clues, hint colours or puzzle rules. The catalogue, Progress, On Paper and Settings keep their previous design, and printing stays monochrome.
+**Oficina Viva:** the original wordmark and red, blue and yellow game families now guide the entire interface. Uniform desktop cards wrap naturally; a real daily challenge offers an optional starting point. Game screens keep just the game name and the category dot, with coloured moves, tactile controls, a neutral blue hint and a clear next-level action. The four main pages have consistent navigation and distinct actions; printing remains white and monochrome.
 
-**Progress** highlights consecutive days with at least one real win in any game and difficulty (campaign, daily or random). A 1,800-level meter separates unassisted, assisted and older completions; expand **Progress by game** for the 16 individual bars, difficulty filter and custom ordering. Daily streaks remain below, per game. Victory dates start with this update and are included in backups; old completion dates cannot be reconstructed accurately. **On Paper** lets you save several named booklets on this device, add any of the 1,800 campaign levels across all 18 active games, and print one, two or four puzzles per A4 page, with answers at the end. Filter the preview and PDF to one game without changing the saved booklet. The booklet library lets you select, create and delete individual booklets with confirmation, without affecting game progress. The “Pencil Puzzles” subtitle appears in the header on every page and game screen. Progress defaults to the catalog order; use the stacked chevrons to open Reorder, then drag a raised game card or move it with arrows, save a personal order or restore the menu order. The editorial interface uses larger game emblems, rounded paper cards, solid-colored compact tiles and category-colored progress bars; the same game boards, rules, levels and print formats are preserved. Game cards lift subtly on mouse hover or sustained touch without changing their text or icon colours; reduced-motion preferences are respected. A seal over the upper-right corner of a game card marks completion of every official level: a blue check with a silver gradient frame for completed levels with help (or older records with unknown help status), and the original gold imperial outline with a gold gradient frame for levels all recorded without help. Asking for a hint now counts as help; earlier records are preserved. Every game card displays completed campaign levels out of the total, including 0/100 before the first win.
+**Progress** highlights consecutive days with at least one real win in any game and difficulty (campaign, daily or random). A 1,800-level meter separates unassisted, assisted and older completions; expand **Progress by game** for the 18 individual bars, difficulty filter and custom ordering. Daily streaks remain below, per game. Victory dates start with this update and are included in backups; old completion dates cannot be reconstructed accurately. **On Paper** lets you save several named booklets on this device, add any of the 1,800 campaign levels across all 18 active games, and print one, two or four puzzles per A4 page, with answers at the end. Filter the preview and PDF to one game without changing the saved booklet. The booklet library lets you select, create and delete individual booklets with confirmation, without affecting game progress. The “Pencil Puzzles” subtitle appears in the header on every page and game screen. Progress defaults to the catalog order; use the stacked chevrons to open Reorder, then drag a raised game card or move it with arrows, save a personal order or restore the menu order. The editorial interface uses larger game emblems, rounded paper cards, solid-colored compact tiles and category-colored progress bars; the same game boards, rules, levels and print formats are preserved. Game cards lift subtly on mouse hover or sustained touch without changing their text or icon colours; reduced-motion preferences are respected. A seal over the upper-right corner of a game card marks completion of every official level: a blue check with a silver gradient frame for completed levels with help (or older records with unknown help status), and the original gold imperial outline with a gold gradient frame for levels all recorded without help. Asking for a hint now counts as help; earlier records are preserved. Every game card displays completed campaign levels out of the total, including 0/100 before the first win.
 
-**Progress diary:** the last seven official dates (Brasília clock) show actual days with wins, together with today’s daily challenges. Your campaign always shows a global percentage and separate assistance counts. Expand the games, filter or reorder them, consult timed records, or open the first unfinished level in a suggested game. This is a new board, not a resumed attempt.
+**Progress:** the seven most recent official dates (Brasília clock) show real days with wins and today’s daily challenges, followed by the global campaign meter, expandable game details and personal bests. There is no suggested continuation card. In On Paper, create a notebook, choose one from the shelf, or explore ready-made magazines; the separate editor keeps content and print options together.
 
 If an older menu is still showing, [open the current build](https://luigiscofano.github.io/dot-and-rule/jogar/) in the same browser. Do not clear site data: it stores your progress.
 
@@ -80,7 +80,7 @@ English is the default; Brazilian Portuguese, Spanish and French are available. 
 
 The app opens directly below the wordmark with games grouped by category. On phones the default view is a single list; on desktops the first row has four games. Select a title from the catalogue, which displays all games grouped by style. The Menu button returns to the catalogue without losing your progress. Opening a game, switching levels and returning to the catalogue always start at the top. The opening respects reduced motion. The finished logo holds briefly before the menu appears. In a game, the header shows the level or the random difficulty; the seed stays internal. The header uses line-drawn moon and sun icons to switch to dark and light mode. The game does not show a turn panel by default; select Hint to open the reasoning panel.
 
-The blue Lines category lists Slantwise, Underpass, Inflow, Seams and Wave, in that order. Perforate is third in the yellow Patterns category. The default Progress order and On Paper game lists follow the menu, while custom orders and saved booklets remain unchanged. Halfway is third in the red Position category, and Dial closes the yellow Patterns category. Settings has a compact view with light cards: Calendar and Levels sit side by side below the game name on every screen. Settings also lets you change the language or appearance. The browser remembers those preferences. About the project sits alongside the Preferences card on desktop and below it on phones. The calendar and stair-step controls keep their original shapes and dimensions, with a subtle red, blue or gold stroke gradient matching each category in light and dark themes.
+The blue Lines category lists Slantwise, Underpass, Inflow, Seams and Wave, in that order. Perforate is third in the yellow Patterns category. The default Progress order and On Paper game lists follow the menu, while custom orders and saved booklets remain unchanged. Halfway is third in the red Positions category, and Silk Mill closes the yellow Patterns category. Settings has a compact view with light cards: Calendar and Levels sit side by side below the game name on every screen. Settings also lets you change the language or appearance. The browser remembers those preferences. About the project sits alongside the Preferences card on desktop and below it on phones. The calendar and stair-step controls keep their original shapes and dimensions, with a subtle red, blue or gold stroke gradient matching each category in light and dark themes.
 
 Free play is the default. Turn on Assisted mode inside any game to reject a move when it proves impossible to finish the puzzle; no solution is shown. If a difficult search cannot decide, the game says it could not verify the move. Hint, Undo and Restart are separate controls. Restart asks for confirmation inside the game and leaves completed levels intact. Hint uses the current board: it shows an opening move, highlights one valid continuation after you play, or points to a conflicting move you can review. With at least three proven incompatible decisions, Hint can restore the most recent position you reached that still had a solution (even an empty board). Undo reverses the restoration. It never adds solution pieces or reveals the full solution. The hint card shows the piece to place using the same shape as the board, with accessible text. Pencil-mark × entries are notes, not constraints.
 
@@ -106,7 +106,7 @@ Settings also offer optional confirmation before using a hint, quick rules expan
 <details>
 <summary>01 · Mirror Line</summary>
 
-**Position. Perpendicular symmetry**
+**Positions. Perpendicular symmetry**
 
 **Rules and goal:** Mark the reflection of every printed dot across the red axis.
 
@@ -157,7 +157,7 @@ Settings also offer optional confirmation before using a hint, quick rules expan
 <details>
 <summary>03 · Ripple</summary>
 
-**Position. Distance and exclusion**
+**Positions. Distance and exclusion**
 
 **Rules and goal:** Use the fewest hidden dots possible (the counter shows the proven minimum). A clue is its distance to the nearest dot, counting side steps even across clues.
 
@@ -465,7 +465,7 @@ Arrowheads remain clear of the numbered nodes even on dense boards; opposing arr
 <details>
 <summary>21 · Wave</summary>
 
-**Patterns. Track transitions across two axes.**
+**Lines. Track transitions across two axes.**
 
 **Rules and goal:** Fill with vertical and horizontal strokes. Each side clue counts changes between neighbours in its row or column.
 
@@ -516,7 +516,7 @@ Arrowheads remain clear of the numbered nodes even on dense boards; opposing arr
 <details>
 <summary>22 · Perforate</summary>
 
-**Lines. Tile a space without leaving gaps.**
+**Patterns. Tile a space without leaving gaps.**
 
 **Rules and goal:** Use a solid dot and a hollow circle as opposite corners. Cover the board with rectangles that do not overlap or contain extra marks.
 
@@ -567,7 +567,7 @@ Arrowheads remain clear of the numbered nodes even on dense boards; opposing arr
 <details>
 <summary>24 · Halfway</summary>
 
-**Position. Match endpoints with exact central symmetry.**
+**Positions. Match endpoints with exact central symmetry.**
 
 **Rules and goal:** Pair each filled dot with an open circle. Each link must have a diamond at its exact midpoint. Use each diamond once. Campaign levels 1–25 forbid crossings; later levels allow them.
 
@@ -724,7 +724,7 @@ All 100 campaign levels are recalibrated: 2 pairs in levels 1–10, 3 in 11–25
 <details>
 <summary>27 · Sight Line</summary>
 
-**Position. Combine overlapping lines of sight.**
+**Positions. Combine overlapping lines of sight.**
 
 **Rules and goal:** Find the hidden dots. Each arrow counts dots in its direction up to the edge, even through other clues.
 
@@ -775,7 +775,7 @@ All 100 campaign levels are recalibrated: 2 pairs in levels 1–10, 3 in 11–25
 <details>
 <summary>28 · Tandem</summary>
 
-**Position. Eliminate incompatible pairs across regional boundaries.**
+**Positions. Eliminate incompatible pairs across regional boundaries.**
 
 **Rules and goal:** Place one side-by-side pair of dots in each bold region. Pairs in different regions may only touch diagonally.
 

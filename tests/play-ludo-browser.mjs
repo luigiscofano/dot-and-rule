@@ -8,6 +8,7 @@ const browser=await engine.launch({headless:true,executablePath:engineName==='ch
 const url=process.env.APP_URL??'http://127.0.0.1:8765/';
 const accent={position:'rgb(165, 47, 27)',lines:'rgb(52, 107, 172)',patterns:'rgb(235, 189, 67)'};
 const colorToken={position:'#a52f1b',lines:'#346bac',patterns:'#ebbd43'};
+const inactiveTint={light:{position:'rgb(248, 228, 220)',lines:'rgb(227, 238, 249)',patterns:'rgb(250, 237, 193)'},dark:{position:'rgb(73, 48, 38)',lines:'rgb(40, 57, 79)',patterns:'rgb(71, 59, 32)'}};
 
 // Captura a aparência visível com e sem a folha nova. A igualdade fora
 // da partida protege expressamente as páginas que o usuário não aprovou.
@@ -24,9 +25,9 @@ async function generalAppearance(page) {
 async function assertUnchanged(page){
   assert.equal(await page.locator('#app[data-play-category]').count(),0);
   const before=await generalAppearance(page);
-  await page.evaluate(()=>{document.querySelector('link[href$="play-ludo.css"]').disabled=true;});
-  assert.deepEqual(await generalAppearance(page),before,'A folha Ludo não modifica uma página geral ou seu diálogo');
-  await page.evaluate(()=>{document.querySelector('link[href$="play-ludo.css"]').disabled=false;});
+  await page.evaluate(()=>{document.querySelector('link[href$="play-ludo.css"]').disabled=true;document.querySelector('link[href$="oficina-play.css"]').disabled=true;});
+  assert.deepEqual(await generalAppearance(page),before,'As folhas de partida não modificam uma página geral ou seu diálogo');
+  await page.evaluate(()=>{document.querySelector('link[href$="play-ludo.css"]').disabled=false;document.querySelector('link[href$="oficina-play.css"]').disabled=false;});
 }
 
 try {
@@ -59,12 +60,15 @@ try {
         const colors=await daily.evaluate(el=>{
           const style=getComputedStyle(el);
           const r=el.getBoundingClientRect();
-          return {fill:style.backgroundColor,ink:style.color,accent:style.getPropertyValue('--play-accent').trim(),width:r.width,height:r.height};
+          return {daily:el.classList.contains('daily-phase-label'),fill:style.backgroundColor,ink:style.color,accent:style.getPropertyValue('--play-accent').trim(),width:r.width,height:r.height};
         });
         assert.equal(colors.accent,colorToken[game.group],game.title);
-        assert.equal(colors.fill,accent[game.group],game.title);
-        assert.equal(colors.ink,game.group==='patterns'?'rgb(48, 36, 8)':'rgb(255, 253, 246)');
-        assert.ok(colors.width>=44&&colors.height>=36);
+        assert.equal(colors.fill,colors.daily?accent[game.group]:inactiveTint[theme][game.group],game.title);
+        if(colors.daily)assert.equal(colors.ink,game.group==='patterns'?'rgb(48, 36, 8)':'rgb(255, 253, 246)');
+        assert.ok(colors.width>=44&&colors.height>=42);
+        const heading=page.locator('.play-heading h1');
+        assert.equal(await heading.textContent(),game.title);
+        assert.equal(await page.locator('.play-heading .oficina-emblem,.play-heading .catalog-emblem,.play-heading h1 svg').count(),0,'O nome tem apenas o ponto da categoria');
         assert.equal(await page.locator('.quick-rules').evaluate(el=>getComputedStyle(el).borderTopColor),accent[game.group]);
         assert.equal(await page.locator('.play-heading h1').evaluate(el=>getComputedStyle(el,'::after').backgroundColor),accent[game.group]);
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),game.title+' cabe em '+width);
@@ -83,7 +87,7 @@ try {
           await page.keyboard.press('Escape');
           await page.locator('[data-action=options]').click();
           await page.locator('#game-options[open]').waitFor();
-          assert.equal(await page.locator('#game-options').evaluate(el=>getComputedStyle(el).borderRadius),'18px');
+          assert.equal(await page.locator('#game-options').evaluate(el=>getComputedStyle(el).borderRadius),'20px');
           await page.keyboard.press('Escape');
         }
         await page.locator('[data-action=menu]').first().click();

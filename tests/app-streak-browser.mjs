@@ -63,11 +63,11 @@ try{
     const ids=await page.locator('linearGradient[id^="brasa-gradient-"]').evaluateAll(elements=>elements.map(el=>el.id));
     assert.equal(new Set(ids).size,ids.length);
     await page.screenshot({path:'/tmp/dar-progress-'+(phone?'phone':'desktop')+'-'+theme+'-'+lang+'.png',fullPage:true});
-    const suggestion=page.locator('.progress-next-card');
-    const nextAction=await suggestion.getAttribute('data-action');
-    const [,game,number]=nextAction.match(/^progress-next-(\d{2}):(\d+)$/);
-    await suggestion.click();await page.locator('.field').waitFor();
-    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('dot-and-rule.save.v1')).active),game+':'+number);
+    assert.equal(await page.locator('.progress-suggestion,.progress-next-card').count(),0);
+    if(!await details.evaluate(el=>el.open))await details.locator('summary').click();
+    await grid.locator('.extra-progress-card').first().click();
+    await page.locator('.catalog-campaign-dialog').waitFor();
+    await page.locator('[data-campaign-close]').click();
     await page.close();
   }
   console.log('Sequência e progresso geral: 16 contextos reais, quatro idiomas, dois temas e tamanhos.');

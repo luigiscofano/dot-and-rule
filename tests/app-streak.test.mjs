@@ -78,7 +78,6 @@ test('diário localiza dados reais, preserva ordem e sugere uma chave oficial, n
   const daily=dailyPuzzle(date,ordered[0].id);
   const ripple=ordered.find(game=>game.id==='03');
   const progressKey=campaignLevels(ripple.id)[0].number;
-  const next=campaignLevels(ripple.id)[1];
   const completed={['03:'+progressKey]:'assisted',[daily.key]:'unassisted','28:medium:1234':'assisted'};
   const locales=['en','pt-BR','es','fr'];
   const action=(id,markup)=>`<button data-action="${id}">${markup}</button>`;
@@ -90,10 +89,7 @@ test('diário localiza dados reais, preserva ordem e sugere uma chave oficial, n
     assert.equal((markup.match(/data-day="/g)||[]).length,7);
     assert.match(markup,/class="progress-daily-track"><progress max="18" value="1"/);
     assert.match(markup,/max="1800" value="1"/);
-    assert.match(markup,new RegExp('data-action="progress-next-03:'+next.number+'"'));
-    assert.ok(markup.includes(t('level')+' 2'));
-    assert.ok(markup.includes(t('progress-next-title')));
-    assert.ok(markup.includes(t('progress-next-caption')));
+    assert.doesNotMatch(markup,/progress-next-card|progress-suggestion/);
     assert.doesNotMatch(markup,/>undefined</);
     const interleaved=[ordered[0],ordered[6],...ordered.slice(1,6),...ordered.slice(7)];
     const custom=progressPage({...options,t,lang,language,games:interleaved});
@@ -102,11 +98,11 @@ test('diário localiza dados reais, preserva ordem e sugere uma chave oficial, n
     const empty=progressPage({...options,t,lang,language,completed:{},activityDays:[]});
     assert.match(empty,/max="1800" value="0"/);
     assert.match(empty,/data-streak="false"/);
-    assert.match(empty,new RegExp('data-action="progress-next-28:'+campaignLevels('28')[0].number+'"'));
+    assert.doesNotMatch(empty,/progress-next-card|progress-suggestion/);
     const finished=Object.fromEntries(ordered.flatMap(game=>campaignLevels(game.id).map(({number})=>[game.id+':'+number,'unassisted'])));
     const all=progressPage({...options,t,lang,language,completed:finished});
     assert.match(all,/max="1800" value="1800"/);
     assert.doesNotMatch(all,/data-action="progress-next-\d+/);
-    assert.ok(all.includes(t('progress-campaign-finished')));
+    assert.equal((all.match(/campaign-badge--solo/g)||[]).length,18);
   }
 });
