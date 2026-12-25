@@ -205,10 +205,11 @@ p { margin:.45em 0; }
 .field .track-switch[data-board-hint] { position:relative; --mark-inset:2px; --mark-weight:1.5px; }
 .field [data-board-hint]:focus-visible { outline:1px solid var(--ink); outline-offset:-1px; }
 .mirror-axis-mark { display:none; position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:2; }
-.mirror-axis-mark path { fill:none; stroke:var(--hint-mark,currentColor); stroke-width:4; stroke-dasharray:9 5; stroke-linejoin:round; }
+.mirror-axis-mark path { fill:none; stroke:var(--hint-mark,currentColor); stroke-width:4; stroke-linejoin:round; stroke-linecap:butt; }
+.mirror-axis-mark .mirror-outline-solid { display:none; }
 .field .on-mirror-axis[data-board-hint]::after { display:none; }
 .field .on-mirror-axis[data-board-hint] .mirror-axis-mark { display:block; }
-.field .on-mirror-axis:is([data-board-hint=review],[data-board-hint=error]) .mirror-axis-mark path { stroke-width:6; stroke-dasharray:7 3; }
+.field .on-mirror-axis:is([data-board-hint=review],[data-board-hint=error]) .mirror-axis-mark path { stroke-width:6; }
 .field .cell.selected:not([data-board-hint]) { outline-offset:calc(-1 * clamp(3px,calc(15cqi / var(--n,8)),8px)); }
 .notice b { display:flex; align-items:center; gap:6px; margin-bottom:7px; }
 footer { border-top:1px solid var(--fine); padding-top:8px; justify-content:space-between; }
@@ -276,7 +277,7 @@ footer button { min-height:44px; padding:5px 9px; }
 .halfway-board .shared-center :is(.symbol.dot,.hollow-dot) { width:min(22%,24px); }
 .halfway-board .diamond-halo { stroke:var(--paper); stroke-width:4px; }
 .halfway-board .diamond-rim { stroke:var(--ink); stroke-width:2px; }
-.halfway-board .pair-diamond.used .diamond-rim { stroke:var(--red); stroke-dasharray:3px 2px; }
+.halfway-board .pair-diamond.used .diamond-rim { stroke:var(--red); stroke-linecap:butt; }
 .distance-track { display:flex; flex-wrap:wrap; justify-content:center; gap:3px; margin:0 0 8px; }
 .distance-track span { display:grid; place-items:center; min-width:22px; min-height:26px; padding:1px 3px; border:1px solid var(--fine); font:500 12px/1 var(--mono); }
 .distance-track [aria-current] { border-color:var(--red); color:var(--red); font-weight:700; }

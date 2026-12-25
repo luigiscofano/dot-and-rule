@@ -1526,7 +1526,8 @@ try {
         for(const cell of pair)await press('c'+cell);
         const used=board.locator('.pair-diamond.shared.used');
         assert.equal(await used.count(),1);
-        assert.notEqual(await used.locator('.diamond-rim').evaluate(node=>getComputedStyle(node).strokeDasharray),'none');
+        const rim=await used.locator('.diamond-rim').getAttribute('d');
+        assert.ok((rim.match(/M/g)??[]).length>4&&!rim.includes('Z'),'Losango usado: traços separados e cantos sem emenda');
         await assertShared(2);
         await press('undo');
         assert.equal(await used.count(),0);
@@ -1582,3 +1583,6 @@ await import('./play-ludo-browser.mjs');
 
 // A marca de exclusão do Crownwake permanece proporcional e centralizada.
 await import('./crownwake-marks-browser.mjs');
+
+// Verifica contornos e artes com segmentos fechados e interrompidos.
+await import('./stroke-outline-browser.mjs');

@@ -54,6 +54,15 @@ async function start(touch,assisted=false){
     const pos=typeof to==='number'?await center(to):to;
     await move(pos);
     if(preview!==undefined)assert.equal(await board.locator('.perforate-preview').count(),Number(preview));
+    if(preview){
+      const edge=board.locator('.perforate-preview-edge'),fill=board.locator('.perforate-preview-fill');
+      const d=await edge.getAttribute('d');
+      assert.ok((d.match(/M/g)??[]).length>4&&!d.includes('Z'),'Traços separados, sem emenda na prévia');
+      assert.equal(await edge.evaluate(el=>getComputedStyle(el).strokeDasharray),'none');
+      assert.equal(await fill.evaluate(el=>getComputedStyle(el).stroke),'none');
+      const inBounds=await edge.evaluate(el=>{const b=el.getBBox(),v=el.ownerSVGElement.viewBox.baseVal;return b.x>0&&b.y>0&&b.x+b.width<v.width&&b.y+b.height<v.height;});
+      assert.ok(inBounds,'O contorno inteiro permanece dentro da grade');
+    }
     if(touch&&preview&&process.env.DAR_PERFORATE_PREVIEW)await board.screenshot({path:process.env.DAR_PERFORATE_PREVIEW});
     await end(cancel);
     assert.equal(await board.locator('.perforate-preview').count(),0);
