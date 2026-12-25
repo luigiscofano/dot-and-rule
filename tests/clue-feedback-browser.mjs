@@ -20,7 +20,7 @@ const fixture=(id,index)=>{
   assert.equal(proof.status,'possible',key);
   session.campaignRevision=campaignRevision(key);
   Object.assign(session.board,proof.solution);
-  const count=id==='30'?level.w+level.h:id==='31'?level.clues.length+1:Object.keys(level.c??level.clues??level.q??level.out).length;
+  const count=id==='30'?level.w+level.h:id==='31'?level.clues.length+1:id==='32'?2*(level.w+level.h):Object.keys(level.c??level.clues??level.q??level.out).length;
   return {id,key,number,session,count};
 };
 

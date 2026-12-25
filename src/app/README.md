@@ -182,7 +182,7 @@ O diário de Progresso agrupa os sete dias reais mais recentes e os desafios de 
 
 A estante No Papel separa cadernos próprios de revistas prontas. O estado de navegação fica em main.mjs; os grupos contíguos e capas são apresentados por hub-extras.mjs. Intervalos respeitam a ordem da campanha, sem repetir chaves; a ordem individual e o layout persistente continuam no modelo original.
 
-Crownwake (31) usa assentos em anel, pistas nas arestas para trechos entre coroas consecutivas e três estados (vazio, coroa, ×); Silk Mill (32) usa fios que seguem retos, trocam de caminho ou avançam juntos no ciclo. Ambos têm 100 fases, tutorial independente, dicas dedutivas e SVG para impressão. Consulte as fichas dos dois jogos em [Edição](../../docs/edition/README.md).
+Crownwake (31) usa assentos em anel, pistas nas arestas para trechos entre coroas consecutivas e três estados (vazio, coroa, ×); Silk Mill (32) liga símbolos iguais em qualquer margem com fios independentes: cruz, curvas e curvas espelhadas, sem ciclos nem transformação. O ciclo usa só duas peças nas fáceis; a espelhada entra no Médio. Ambos têm 100 fases, tutorial independente, dicas dedutivas e SVG para impressão. Consulte as fichas dos dois jogos em [Edição](../../docs/edition/README.md).
 
 
 ### Oficina Viva: apresentação responsiva

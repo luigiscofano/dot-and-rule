@@ -10,7 +10,7 @@ const input={
   '12':[0,[0,1,null]],
   '17':[0,[0,1,null]],'27':[0,[0,1,null]],
   '07':[1,[0,1,null]],'08':[3,[0,1,2,null]],
-  '21':[0,[0,1,null]],'25':[0,[0,1,null]],'28':[null,[0,1,null]],'29':[null,[0,1,null]],'30':[null,[0,1,null]],'31':[0,[1,2,null]],'32':[null,[1,2,3,null]],
+  '21':[0,[0,1,null]],'25':[0,[0,1,null]],'28':[null,[0,1,null]],'29':[null,[0,1,null]],'30':[null,[0,1,null]],'31':[0,[1,2,null]],'32':[null,[1,2,null]],
 };
 
 function editable(id,l,preferred){

@@ -7,6 +7,7 @@ import {dailyArchiveStart} from '../src/app/daily-calendar.mjs';
 import {games,getLevel} from '../src/app/session.mjs';
 import {dailyFingerprint} from './daily-fingerprint.mjs';
 import {isExtremePressure,scheduledTier} from './daily-schedule.mjs';
+import {migrateSilkDailyLedger} from './silk-daily-revision.mjs';
 
 const dayMs=86_400_000;
 const stamp=time=>new Date(time).toISOString().slice(0,10);
@@ -50,7 +51,7 @@ export function validateDailyLedger(ledger){
 
 if(process.argv[1]?.endsWith('/daily-ledger.mjs')){
   const [action,source='data/daily-bootstrap.json',destination]=process.argv.slice(2);
-  let ledger=migrateCrownwakeDailyLedger(JSON.parse(readFileSync(source,'utf8')));
+  let ledger=migrateSilkDailyLedger(migrateCrownwakeDailyLedger(JSON.parse(readFileSync(source,'utf8'))));
   const end=validateDailyLedger(ledger);
   if(action==='export')writeDailyModule(ledger,destination);
   else if(action==='refill'&&destination){
@@ -59,7 +60,7 @@ if(process.argv[1]?.endsWith('/daily-ledger.mjs')){
     const days=Math.max(0,Math.round((day+28*dayMs-until)/dayMs));
     if(days>0){
       if(days>366)throw new Error('Estoque vencido há mais de um ano; divida a reposição em lotes.');
-      // Reposição parte da versão migrada, não do arquivo antigo.
+      // A reposição precisa partir do acervo migrado, não do arquivo legado.
       writeFileSync(destination,JSON.stringify(ledger)+'\n');
       execFileSync(process.execPath,['tools/build-daily-schedule.mjs','--previous='+destination,
         '--from='+stamp(until+dayMs),'--days='+days,'--out='+destination],{stdio:'inherit'});

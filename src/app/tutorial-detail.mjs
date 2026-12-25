@@ -1,7 +1,8 @@
-import {newRules} from './new-game-copy.mjs';
+import {newRules,silkDetail} from './new-game-copy.mjs';
 // Exemplo de raciocínio para cada jogo, na ordem en, pt-BR, es, fr.
 export const tutorialDetail={
   ...newRules,
+ '32':silkDetail,
  '01':[
   'If a printed dot is two spaces from the axis, place its partner two spaces away on the opposite side. For a vertical axis the row stays the same; for a horizontal axis the column stays the same. Leave cells without a partner unmarked.',
   'Se o ponto impresso está a duas casas do eixo, coloque seu reflexo a duas casas do outro lado. No eixo vertical, a linha não muda; no horizontal, a coluna não muda. Não marque casas sem um ponto correspondente.',

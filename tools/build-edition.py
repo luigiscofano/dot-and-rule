@@ -121,6 +121,13 @@ def facts(game, i, random=False):
     return names[i], [(label, extent(each), str(each['metrics'][key]),
              '' if random else s[8] if each['anchor'] else s[9]) for label, each in zip(left,source)]
 
+SILK_GENERATION=[
+    'The fixed example SM-EX-01 is reproducible; the generator produces separate seeded campaign boards. Difficulty is a measured signal, not a human rating.',
+    'O exemplo fixo SM-EX-01 é reproduzível; o gerador produz outras fases por semente. A dificuldade é um sinal medido, não uma avaliação humana.',
+    'El ejemplo fijo SM-EX-01 es reproducible; el generador produce otros niveles por semilla. La dificultad es una medida, no una valoración humana.',
+    'L’exemple fixe SM-EX-01 est reproductible ; le générateur produit des niveaux distincts par graine. La difficulté est un signal mesuré, pas une note humaine.',
+]
+
 def readme(game, dest):
     id, title = game['id'], game['title']
     section = [
@@ -147,7 +154,7 @@ def readme(game, dest):
             section += ['']
         section += [LIMIT[i],'',f'### {plates.STRATEGIES[i]}',
                     f'[{s[14]}](manual.pdf) · {plates.SPOILER[i]}',
-                    plates.FOCUS[i],plates.CHALLENGE[i],plates.GENERATION[i],
+                    plates.FOCUS[i],plates.CHALLENGE[i],(SILK_GENERATION[i] if id=='32' else plates.GENERATION[i]),
                     '','</details>','']
     dest.write_text('\n'.join(section),encoding='utf-8')
 
@@ -185,7 +192,7 @@ def pdf(game, dest, practice):
             value=tr[key] + (' '+TECH[i] if key=='controls' else '')
             story += [p(label,heading),p(value),Spacer(1,7)]
         story += [p(s[5]+' · '+s[6],heading),Image(str(practice),width=375,height=375*image_ratio(practice)),
-                  p('SEED '+str(game['tutorial']['seed']),small),Spacer(1,9),PageBreak()]
+                  p(('EXAMPLE ' if game['id']=='32' else 'SEED ')+str(game['tutorial']['seed']),small),Spacer(1,9),PageBreak()]
         steps=plates.sequence(game,i)
         for start in range(0,len(steps),6):
             story += [p(game['title'],title),p(plates.STRATEGIES[i],heading),

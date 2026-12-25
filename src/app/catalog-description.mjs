@@ -1,7 +1,7 @@
 // Chamadas curtas do menu: não substituem as regras completas do jogo.
 const descriptions = {
   '31':['Measure the gaps between crowns.','Meça os trechos entre coroas.','Mide los tramos entre coronas.','Mesurez les tronçons entre les couronnes.'],
-  '32':['Weave symbols through the grid.','Entrelace símbolos pelo tabuleiro.','Entreteje símbolos por la cuadrícula.','Tissez les symboles à travers la grille.'],
+  '32':['Connect matching shapes with threads.','Una formas iguais com fios.','Une formas iguales con hilos.','Reliez des formes identiques par des fils.'],
   '01':['Reflect the marks across the axis.','Reflita as marcas no eixo.','Refleja las marcas en el eje.','Reflétez les marques par rapport à l’axe.'],
   '02':['Mark what doesn’t overlap.','Marque o que não coincide.','Marca lo que no coincide.','Marquez ce qui ne coïncide pas.'],
   '03':['Find the hidden dots.','Descubra onde vão os pontos.','Encuentra los puntos ocultos.','Trouvez les points cachés.'],

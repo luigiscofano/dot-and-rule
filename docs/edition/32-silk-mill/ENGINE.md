@@ -1,71 +1,112 @@
-# Silk Mill — motor e certificação
+# Silk Mill — motor e certificação (revisão 2)
 
-## Regras e dados
+## Regras
 
-As regras reproduzem a seção **Silk Mill** do *Caderno de invenções*, p. 17
-e p. 37 (solução e primeira dedução), e o protótipo HTML offline original.
-Cada fio tem um dos três símbolos: círculo (1), triângulo (2), quadrado (3).
-Cada célula recebe os fios de cima e da esquerda, nessa ordem:
+Cada célula contém dois fios independentes. O jogador precisa completar a
+grade e conectar todas as pontas da borda a pontas com símbolos iguais.
+Um fio pode ligar duas pontas de qualquer lado da grade, inclusive do
+mesmo lado: não há direção, entrada obrigatória ou transformação de figuras.
+Uma cruz permite cruzar dois fios sem misturá-los. É proibido fechar um
+ciclo interno, mesmo que as pistas externas do restante do tabuleiro
+coincidam.
 
-- Diferentes: peça 1 (cruz) preserva os trilhos; peça 2 (curvas) troca-os.
-- Iguais: peça 3 (losango), obrigatória, avança ambos no ciclo
-  círculo → triângulo → quadrado → círculo.
-- Peça 0 representa uma célula ainda vazia, nunca uma solução.
-- As pistas dadas são fixas. Os fios que saem devem coincidir exatamente
-  com os símbolos impressos na base e na margem direita.
+| Peça | Primeiro fio | Segundo fio |
+|---|---|---|
+| 1 · Cruz | Norte–Sul | Oeste–Leste |
+| 2 · Curvas | Norte–Leste | Oeste–Sul |
+| 3 · Curvas espelhadas | Norte–Oeste | Sul–Leste |
 
-O formato `{w,h,inp,out,givens,solution,kind}` guarda as dimensões,
-entradas (topo, esquerda), saídas (base, direita), peças fixas indexadas a
-partir de zero e solução certificada. As posições seguem a ordem por linhas.
+A casa vazia não faz parte da solução; peças fixas não podem ser alteradas.
+Nos níveis fáceis, somente as duas primeiras peças são oferecidas. A
+terceira entra gradualmente nos médios e, a partir dos difíceis, é
+comprovadamente necessária. A partida não exige um total artificial de
+curvas de cada tipo: são as pistas que determinam a peça.
+
+O formato `{w,h,inp,out,givens,tiles,solution,kind}` mantém as dimensões,
+os símbolos das margens (`inp`: topo e esquerda; `out`: baixo e direita),
+as peças fixas indexadas por linha a partir de zero e as peças oferecidas.
+Os nomes históricos `inp`/`out` não impõem direção. Os valores dos símbolos
+são círculo (1), triângulo (2) e quadrado (3). A solução armazenada é usada
+na certificação, não na jogabilidade nem nas dicas.
+
+O exemplo fixo **SM-EX-01**, aprovado no 25/12/2026, tem três peças
+impressas nos índices 0, 4, 5. As margens são:
+- topo: quadrado, quadrado, círculo;
+- esquerda: quadrado, círculo, triângulo;
+- baixo: quadrado, triângulo, triângulo;
+- direita: triângulo, círculo, círculo.
+
+O solucionador e o oráculo independente certificam uma única solução para
+essas margens e peças fixas. O exemplo ensina as três peças sem revelar
+uma fase oficial.
 
 ## Solver e dicas
 
-O solver aplica consistência de arcos à relação finita das 15 transições
-válidas, incluindo os quatro fios e a peça de cada célula. Isso permite
-propagar a partir das entradas ou saídas, sem privilegiar apenas o início
-do tear. Depois, se necessário, divide o domínio de uma peça com menor
-número de alternativas. Limites de busca nunca equivalem a uma prova de
-inexistência ou unicidade.
+Cada aresta interna é um vértice compartilhado pelas duas células vizinhas.
+As margens têm grau um e guardam um símbolo fixo. A aplicação de uma peça
+une dois pares de arestas, sem unir os fios entre si. Uma estrutura de união
+reversível mantém:
 
-Uma dica local expõe o encontro de símbolos iguais, a origem de saídas
-iguais ou a restrição acumulada de fios conhecidos. Quando não há
-dedução local, testa cada alternativa de uma peça contra as restrições
-completas antes de afirmar que a peça é obrigatória. A simulação parcial
-não inventa fios desconhecidos e aponta incompatibilidades de peças e saídas.
+- componentes e rótulos dos caminhos parciais;
+- quantidade de pontas da borda já conectadas;
+- rejeição de união entre símbolos diferentes, fechamento de ciclo ou
+  mais de duas pontas;
+- restauração exata do estado ao testar uma alternativa.
+
+O solver propaga peças com apenas uma conexão legal; quando necessário
+divide a menor escolha restante. Respeita o limite de busca: um limite
+atingido nunca prova impossibilidade ou unicidade. Uma dica local exclui
+as conexões que já contradizem um fio conhecido. Se ainda houver
+alternativas, prova que nenhuma completa a grade antes de afirmar uma peça
+obrigatória. As duas pontas só recebem destaque de pista atendida quando
+estão realmente conectadas, independentemente de suas margens.
 
 ## Campanha e dificuldade
 
-100 tabuleiros: 10 fáceis (3×3), 15 médios (4×3), 25 difíceis (4×4),
-25 muito difíceis (5×4) e 25 extremos (5×5). A geração cria um tear válido,
-obtém as saídas pelas regras, acrescenta pistas até eliminar alternativas
-reais e seleciona uma amostra distribuída em ordem estritamente crescente
-da pontuação: área, deduções globais necessárias, casas livres, ramificação
-e passagens de propagação. Não é uma medição empírica do tempo humano.
+São 100 fases únicas com dificuldade ordenada por área, quantidade de
+espelhadas na solução, deduções globais, casas abertas e ramificações.
+A geração rejeita ciclos, distribui os três símbolos entre os fios e
+adiciona apenas pistas necessárias à unicidade (podendo manter algumas
+extras nas fáceis). Curvas espelhadas em casas editáveis tornam-se
+obrigatórias naturalmente pela solução única.
 
-| Faixa | Casas livres | Deduções globais | Nós pesquisados | Passagens |
-|---|---:|---:|---:|---:|
-| Fácil | 5–8 | 0–1 | 1–3 | 3–10 |
-| Médio | 7–12 | 0–2 | 1–7 | 3–13 |
-| Difícil | 10–16 | 0–3 | 1–11 | 3–18 |
-| Muito difícil | 13–20 | 0–5 | 1–25 | 2–42 |
-| Extremo | 15–24 | 0–6 | 1–21 | 7–34 |
+| Faixa | Fases | Grade | Casas livres | Espelhadas editáveis | Média de espelhadas abertas | Deduções globais |
+|---|---:|---|---:|---:|---:|---:|
+| Fácil | 10 | 3×3 | 4–8 | 0 | 0,0 | 0–1 |
+| Médio | 15 | 4×3 | 6–10 | 1–3 | 1,9 | 0–6 |
+| Difícil | 25 | 4×4 | 8–11 | 2–5 | 3,8 | 1–6 |
+| Muito difícil | 25 | 5×4 | 10–13 | 4–7 | 5,3 | 2–7 |
+| Extremo | 25 | 5×5 | 12–14 | 5–9 | 6,5 | 3–8 |
 
-A reserva tem 60 desafios certificados. O calendário público começa em 25/12/2026, usa a mesma data final de reposição dos demais jogos e programa as cinco dificuldades em blocos de cinco dias. Campanha e
-diários não repetem tabuleiro (considerando rotação cíclica dos rótulos e
-transposição) nem arranjo de solução (considerando transposição). A
-geração por semente é determinística. Após o período certificado, o sistema
-de diários deve continuar conferindo unicidade e exclusão de repetições.
+A dificuldade usa evidência lógica e estrutural; não é uma medida empírica
+do tempo humano.
 
-## Reproduzir e testar
+Os 60 diários certificados seguem os blocos das cinco dificuldades,
+sem repetir a campanha nem os arranjos de solução (considerando as oito
+simetrias da grade, a troca das curvas em uma reflexão e a renomeação dos
+símbolos). O estoque público mantém as datas e as faixas existentes. A migração idempotente converte também o acervo remoto da revisão antiga na exportação ou reposição, sem alterar outros jogos.
+O gerador aleatório usa as mesmas regras e passa pela validação de
+unicidade e faixa, rejeitando tabuleiros já publicados.
+
+A revisão 2 altera regras, mapas e peças, portanto não reaproveita
+rascunhos da revisão 1 em campanha, diário ou aleatório. As conclusões e
+créditos históricos permanecem associados às chaves estáveis.
+
+## Reprodução e testes
 
 ```sh
 node tools/build-silkmill.mjs
+node tools/daily-ledger.mjs export data/daily-bootstrap.json src/app/daily-stock.mjs
+node tools/build-silkmill.mjs --check
 node --test tests/silkmill.test.mjs
+node tests/silkmill-browser.mjs
 ```
 
-O teste valida a primeira fase original e as 15 transições. Um oráculo
-independente baseado no avanço linha a linha conta soluções reais de cada
-uma das 100 fases e dos 60 diários. Cada alternativa excluída em cada
-dica da campanha também é testada individualmente pelo oráculo. Verifica
-certificação, determinismo, distribuição das faixas, pontuação crescente,
-assinaturas distintas, conflitos, e vitória pela simulação concreta.
+O teste usa um segundo algoritmo, que enumera as peças e percorre componentes
+de portas, sem utilizar a estrutura reversível do solver. Certifica as 100
+fases, os 60 diários, as alternativas de cada dica, a ausência de repetições,
+a proibição de ciclos, as conexões nas mesmas margens e o uso obrigatório
+de espelhadas em células livres a partir do Médio (inclusive todas as
+fases a partir de 26). A auditoria do navegador testa ciclos de cliques,
+a legenda por dificuldade, a aparência das peças fixas e das margens,
+dicas, undo, vitória e os quatro idiomas.

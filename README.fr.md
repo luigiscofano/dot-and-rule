@@ -962,7 +962,7 @@ Retirés du catalogue jouable ; règles, stratégies et conception des niveaux s
 <details>
 <summary>32 · Silk Mill</summary>
 
-[Silk Mill](docs/edition/32-silk-mill/ENGINE.md) — 100 niveaux. Symboles différents : la croix garde les chemins droits, les courbes les échangent. Symboles identiques : le losange transforme les deux selon le cycle cercle → triangle → carré → cercle. Une case vide reste à résoudre.
+[Silk Mill](docs/edition/32-silk-mill/ENGINE.md) — 100 niveaux. Reliez des symboles identiques des bords avec des fils indépendants : croix, courbes ou courbes miroir. Remplissez chaque case et évitez les boucles internes. Les niveaux faciles utilisent les deux premières pièces ; les courbes miroir arrivent en Moyen et sont nécessaires dès Difficile.
 
 [![Silk Mill](docs/edition/32-silk-mill/practice.png)](docs/edition/32-silk-mill/practice.png)
 

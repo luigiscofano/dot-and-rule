@@ -858,8 +858,9 @@ root.addEventListener('click',event=>{
         ({'12':'pulse','14':'turn','26':'track'}[game]??'mark');
       return t('tutorial-'+motion)+(frames[i+1].complete?' '+t('tutorial-done'):'');
     })];
-    openTutorial({id:game,title:gameFor(game).title,level:example,frames,captions,
-      content:{goal:t('rule-'+game), gesture:t('guide-'+game), detail:tutorialDetail[game][languages.indexOf(save.lang)],
+    const silkEasy=game==='32'&&level.tiles?.length===2,suffix=silkEasy?'-easy':'';
+    openTutorial({id:game,title:gameFor(game).title,level:example,frames,captions,silkEasy,
+      content:{goal:t('rule-'+game+suffix), gesture:t('guide-'+game+suffix), detail:tutorialDetail[game][languages.indexOf(save.lang)],
         strategy:technique[game][languages.indexOf(save.lang)]},t,opener:root.querySelector('[data-action="tutorial"]')});
     return;
   }

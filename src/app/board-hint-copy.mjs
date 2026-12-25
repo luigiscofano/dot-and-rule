@@ -45,7 +45,7 @@ const pieceKeys={
   '29':['dot','triangle'],
   '30':['dot','cross'],
   '31':['empty','crown-piece','cross'],
-  '32':['empty','silk-straight','silk-bend','silk-diamond'],
+  '32':['empty','silk-straight','silk-bend','silk-mirror'],
 };
 const facing=(a,b,w)=>b-a===-w?'up':b-a===w?'down':b>a?'right':'left';
 const location=(i,w,t)=>`${t('bh-row-short')}${Math.floor(i/w)+1}, ${t('bh-col-short')}${i%w+1}`;

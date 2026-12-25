@@ -1,5 +1,5 @@
 import {newRuleExample} from './new-game-tutorials.mjs';
-import {newRules} from './new-game-copy.mjs';
+import {newRules,silkEasyRules} from './new-game-copy.mjs';
 import {tutorials} from './tutorial-data.mjs';
 import {makeTutorialFrames} from './tutorial-frames.mjs';
 import {renderBoard} from './boards.mjs';
@@ -289,8 +289,8 @@ function solvedFor(id){
 
 // As duas variantes são independentes do estado de jogo. Checa a solução com
 // o mesmo validador utilizado pela partida, inclusive para os exemplos mínimos.
-export function ruleExamples(id){
-  if(["31","32"].includes(id))return [0,1].map(variant=>({...newRuleExample(id,variant),copy:newRules[id]}));
+export function ruleExamples(id,{silkEasy=false}={}){
+  if(["31","32"].includes(id))return [0,1].map(variant=>({...newRuleExample(id,variant,silkEasy&&id==="32"),copy:silkEasy&&id==="32"?silkEasyRules:newRules[id]}));
   return (cases[id]??[]).map(({focus,patch,copy,fixture,badFocus,tracks})=>{
     const initial=fixture
       ? {level:structuredClone(fixture.level),session:{...structuredClone(solvedFor(id).session),board:{links:[],dots:[],notes:[],shapes:{},...structuredClone(fixture.board)}}}

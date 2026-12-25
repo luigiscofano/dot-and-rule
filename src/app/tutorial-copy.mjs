@@ -1,8 +1,9 @@
-import {newRules} from './new-game-copy.mjs';
+import {newRules,silkStrategy} from './new-game-copy.mjs';
 // Ordem fixa: en, pt-BR, es, fr. Cada nota orienta uma dedução e distingue
 // a pista de uma interpretação que daria uma jogada incorreta.
 export const technique={
   ...newRules,
+  '32':silkStrategy,
  '01':['Trace a perpendicular to the axis. Count the same distance on the other side; do not rotate the pattern.','Trace uma perpendicular ao eixo. Conte a mesma distância do outro lado; não gire o padrão.','Traza una perpendicular al eje. Cuenta la misma distancia al otro lado; no gires el patrón.','Tracez une perpendiculaire à l’axe. Reportez la même distance de l’autre côté ; ne tournez pas le motif.'],
  '02':['Compare the same position on both sheets. Ink in both cancels; only a difference leaves a mark.','Compare a mesma posição nas duas folhas. Tinta nas duas se anula; só uma diferença deixa marca.','Compara la misma posición en ambas hojas. La tinta en las dos se anula; solo una diferencia deja marca.','Comparez la même position sur les deux feuilles. Deux marques s’annulent ; seule une différence laisse une trace.'],
  '03':['Use distance along rows and columns, not diagonals. Compare the possible locations nearest to each numbered clue.','Conte a distância por linhas e colunas, não pelas diagonais. Compare as posições possíveis mais próximas de cada pista numérica.','Cuenta la distancia por filas y columnas, no en diagonal. Compara las posiciones posibles más cercanas a cada pista numérica.','Comptez la distance par lignes et colonnes, sans diagonale. Comparez les positions possibles les plus proches de chaque indice chiffré.'],

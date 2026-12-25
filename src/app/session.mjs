@@ -1,5 +1,5 @@
 import {generateCrownwake,crownwakeWon,crownwakeHint} from '../logic/crownwake.mjs';
-import {generateSilkMill,silkMillVictory,silkMillHint,silkMillEvidence} from '../logic/silkmill.mjs';
+import {generateSilkMill,silkMillVictory,silkMillHint,silkMillEvidence,silkMillTiles} from '../logic/silkmill.mjs';
 import {normalizeRipple} from '../logic/ripple-minimum.mjs';
 import {normalizePersonalBests,mergePersonalBests} from './personal-bests.mjs';
 import {normalizeActivityDays,mergeActivityDays} from './activity-streak.mjs';
@@ -100,7 +100,7 @@ export const campaignKey = (id, n) => id + ':' + n;
 
 export function campaignRevision(k) {
   const [id,n,seed]=k.split(':');
-  if(id==='31')return 2; // As pistas passaram dos assentos para as arestas.
+  if(id==='31'||id==='32')return 2; // As regras foram revistas; rascunhos antigos não são compatíveis.
   const daily=dailyFromKey(k);
   if(daily) return daily.phase ? campaign.find(game=>game.id===daily.id).levels.find(entry=>entry.number===daily.phase)?.revision??1 : 1;
   if(seed!==undefined) return 1;
@@ -179,7 +179,7 @@ export function readSave(storage) {
       if(!validKey(k)||![true,'assisted','unassisted'].includes(completion))continue;
       const draft=raw.sessions?.[k];
       const [id,n,seed]=k.split(':');
-      const rebalance=id==='31'||(seed===undefined&&campaignEntry(id,Number(n))?.rebalance);
+      const rebalance=id==='31'||id==='32'||(seed===undefined&&campaignEntry(id,Number(n))?.rebalance);
       if(draft&&(draft.campaignRevision??1)!==campaignRevision(k)&&!rebalance)continue;
       save.completed[k]=completion;
     }
@@ -348,8 +348,9 @@ export function choosePerforateDrag(level,s,from,to,options){
 export function chooseCell(id, level, s, i, {free=false, priorCycle}={}) {
   if(['31','32'].includes(id)){
     if(!Number.isInteger(i)||i<0||i>=level.w*level.h||Object.hasOwn(level.givens??{},i))return null;
-    const shapes={...s.board.shapes},n=(shapes[i]??0)+1;
-    if(n>(id==='31'?2:3))delete shapes[i];else shapes[i]=n;
+    const shapes={...s.board.shapes},cycle=[0,...(id==='31'?[1,2]:silkMillTiles(level))];
+    const n=cycle[(cycle.indexOf(shapes[i]??0)+1)%cycle.length];
+    if(!n)delete shapes[i];else shapes[i]=n;
     commit(s,{shapes});s.selected=null;return null;
   }
   if(ringIds.includes(id)){
@@ -530,7 +531,7 @@ export function chooseCell(id, level, s, i, {free=false, priorCycle}={}) {
 }
 
 export function chooseShape(level, s, shape, id='29', {free=false}={}) {
-  if(['31','32'].includes(id)){const i=s.selected;if(i===null||Object.hasOwn(level.givens??{},i))return null;const shapes={...s.board.shapes};if(shape===null)delete shapes[i];else shapes[i]=shape;commit(s,{shapes});s.selected=null;return null;}
+  if(['31','32'].includes(id)){const i=s.selected;if(i===null||Object.hasOwn(level.givens??{},i)||shape!==null&&!(id==='31'?[1,2]:silkMillTiles(level)).includes(shape))return null;const shapes={...s.board.shapes};if(shape===null)delete shapes[i];else shapes[i]=shape;commit(s,{shapes});s.selected=null;return null;}
   const values=id==='19'?Array.from({length:level.w},(_,i)=>i+1):id==='08'?[0,1,2]:[0,1];
   if (s.selected === null || (shape!==null&&!values.includes(shape))) return null;
   if ((id==='30'||patternIds.includes(id))&&Object.hasOwn(level.givens??{},s.selected)) return null;
@@ -556,7 +557,7 @@ export function chooseShape(level, s, shape, id='29', {free=false}={}) {
 
 export function hint(id, level, s) {
   if(id==='31'){const reason=crownwakeHint(level,s.board)?.reason;return reason==='crown-count'?'bh-why-crown-count':reason==='clue-contradiction'?'bh-why-crown-contradiction':'bh-why-crown-clue';}
-  if(id==='32'){const reason=silkMillHint(level,s.board.shapes);return 'bh-why-'+(['silk-equal-input','silk-equal-output','silk-wire-constraint','silk-global-constraint'].includes(reason)?reason:'silk-wire-constraint');}
+  if(id==='32'){const reason=silkMillHint(level,s.board.shapes);return 'bh-why-'+(['silk-wire-constraint','silk-global-constraint'].includes(reason)?reason:'silk-wire-constraint');}
   if(id==='30') return backbeatHint(level,s.board.shapes);
   if(id==='12') return pulseReason(level,s.board.dots);
   if(id==='14') return quarterReason(level,s.board.shapes);

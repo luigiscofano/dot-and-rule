@@ -962,7 +962,7 @@ Retired from the live catalogue; preserved with rules, strategy and level design
 <details>
 <summary>32 · Silk Mill</summary>
 
-[Silk Mill](docs/edition/32-silk-mill/ENGINE.md) — 100 phases. Different symbols: cross keeps paths straight; curves swap paths. Equal symbols: diamond transforms both circle → triangle → square → circle. Empty tiles are unfinished.
+[Silk Mill](docs/edition/32-silk-mill/ENGINE.md) — 100 phases. Connect identical border symbols with independent threads; use straight crossings, curves or mirrored curves. Every cell must be filled and internal loops are forbidden. Easy levels use the first two pieces; mirrored curves enter in Medium and are necessary from Hard.
 
 [![Silk Mill](docs/edition/32-silk-mill/practice.png)](docs/edition/32-silk-mill/practice.png)
 
