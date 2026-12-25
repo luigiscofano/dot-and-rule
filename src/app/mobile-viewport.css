@@ -18,10 +18,12 @@ html[data-touch-play] button {
   -webkit-user-select:none;
 }
 .play-layout .cover-22 .perforate-preview {
-  fill:var(--board-blue);
-  fill-opacity:.065;
-  stroke:var(--board-blue);
-  stroke-width:.06;
-  stroke-dasharray:.12 .08;
   pointer-events:none;
+}
+.play-layout .cover-22 .perforate-preview-fill {
+  fill:var(--board-blue); fill-opacity:.065; stroke:none;
+}
+.play-layout .cover-22 .perforate-preview-edge {
+  fill:none; stroke:var(--board-blue); stroke-width:.06;
+  stroke-linecap:butt; stroke-linejoin:miter;
 }

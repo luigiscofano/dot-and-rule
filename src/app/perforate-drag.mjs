@@ -1,4 +1,5 @@
 import {perforateDragPair,rect} from '../logic/covers.mjs';
+import {dashedRectangle} from './dash-outline.mjs';
 
 const selector='.play-layout .cover-22 .printed-pin:not(:disabled)';
 const cell=pin=>Number(pin.dataset.action.slice(1));
@@ -37,9 +38,16 @@ export function installPerforateDrag(root,{current,commit}){
     const result=pairAt(event);
     if(!result?.pair.next)return;
     const {x,y,w,h}=rect(result.level.w,result.from,result.to);
-    const shape=doc.createElementNS(svg,'rect');
-    for(const [key,value] of Object.entries({class:'perforate-preview',x:x+.1,y:y+.1,width:w-.2,height:h-.2}))
-      shape.setAttribute(key,String(value));
+    const shape=doc.createElementNS(svg,'g');
+    shape.setAttribute('class','perforate-preview');
+    const fill=doc.createElementNS(svg,'rect'),edge=doc.createElementNS(svg,'path');
+    // A área colorida não tem borda: os segmentos desenham cada canto uma vez.
+    const bounds={x:x+.1,y:y+.1,width:w-.2,height:h-.2};
+    for(const [key,value] of Object.entries(bounds))fill.setAttribute(key,String(value));
+    fill.setAttribute('class','perforate-preview-fill');
+    edge.setAttribute('class','perforate-preview-edge');
+    edge.setAttribute('d',dashedRectangle(bounds.x,bounds.y,bounds.width,bounds.height,{dash:.12,gap:.08}));
+    shape.append(fill,edge);
     drag.board.querySelector('.drawing')?.append(shape);
     drag.preview=shape;
   }

@@ -1,3 +1,4 @@
+import {dashedPolygon,solidPolygon} from './dash-outline.mjs';
 import {crownwakeBoard,silkMillBoard,crownGlyph,silkGlyph} from './new-game-boards.mjs';
 import {ringIds, pulseTargets, pulses} from '../logic/rings.mjs';
 import {coverIds, rect, seamCount, underpassClue} from '../logic/covers.mjs';
@@ -111,12 +112,13 @@ function printGrid(id,l,s,t,done) {
     const r=Math.floor(i/l.w),c=i%l.w;
     const axisCell=l.axis==='v'?2*c===l.w-1:l.axis==='h'?2*r===l.w-1:l.axis==='d'?r===c:l.axis==='a'?r+c===l.w-1:false;
     const outlines={
-      v:'M 14 14 H 40 V 86 H 14 Z M 60 14 H 86 V 86 H 60 Z',
-      h:'M 14 14 H 86 V 40 H 14 Z M 14 60 H 86 V 86 H 14 Z',
-      d:'M 38 14 H 86 V 62 Z M 14 38 V 86 H 62 Z',
-      a:'M 14 14 H 62 L 14 62 Z M 86 38 V 86 H 38 Z'
+      v:[[[14,14],[40,14],[40,86],[14,86]],[[60,14],[86,14],[86,86],[60,86]]],
+      h:[[[14,14],[86,14],[86,40],[14,40]],[[14,60],[86,60],[86,86],[14,86]]],
+      d:[[[38,14],[86,14],[86,62]],[[14,38],[14,86],[62,86]]],
+      a:[[[14,14],[62,14],[14,62]],[[86,38],[86,86],[38,86]]]
     };
-    const mark=axisCell?`<svg class="mirror-axis-mark" viewBox="0 0 100 100" aria-hidden="true"><path d="${outlines[l.axis]}"/></svg>`:'';
+    const polygons=outlines[l.axis];
+    const mark=axisCell?`<svg class="mirror-axis-mark" viewBox="0 0 100 100" aria-hidden="true"><path class="mirror-outline-solid" d="${polygons.map(solidPolygon).join(' ')}"/><path class="mirror-outline-dashed" d="${polygons.map(points=>dashedPolygon(points)).join(' ')}"/></svg>`:'';
     return cell(i,l.w,t,(print?symbol(0):dotBody(state))+mark,print?[t('dot'),t('fixed')]:[t(state)],
       (print?'fixed':dotClass(state))+(axisCell?' on-mirror-axis':''),done||Boolean(print));
   }).join('');
@@ -285,8 +287,9 @@ function pathBoard(id,l,s,t,done){
     const found=pairs.some(pair=>midpoint(...pair,w).every((v,i)=>v===[x,y][i]));
     const shared=x%2===0&&y%2===0&&sharedCenters.has(x/2+y/2*w);
     // O contorno tem centro transparente para não cobrir o ponto ou o círculo.
-    const outline='M20 2 38 20 20 38 2 20Z';
-    return `<svg class="pair-diamond${found?' used':''}${shared?' shared':''}" viewBox="0 0 40 40" role="img" aria-label="${t(found?'used-midpoint':'midpoint')}: ${t('row')} ${1+y/2}, ${t('col')} ${1+x/2}" style="left:${(x+1)*50/w}%;top:${(y+1)*50/w}%"><path class="diamond-halo" d="${outline}" vector-effect="non-scaling-stroke"/><path class="diamond-rim" d="${outline}" vector-effect="non-scaling-stroke"/></svg>`;
+    const vertices=[[20,2],[38,20],[20,38],[2,20]],outline=solidPolygon(vertices);
+    const rim=found?dashedPolygon(vertices,{dash:5,gap:5}):outline;
+    return `<svg class="pair-diamond${found?' used':''}${shared?' shared':''}" viewBox="0 0 40 40" role="img" aria-label="${t(found?'used-midpoint':'midpoint')}: ${t('row')} ${1+y/2}, ${t('col')} ${1+x/2}" style="left:${(x+1)*50/w}%;top:${(y+1)*50/w}%"><path class="diamond-halo" d="${outline}" vector-effect="non-scaling-stroke"/><path class="diamond-rim" d="${rim}" vector-effect="non-scaling-stroke"/></svg>`;
   }).join(''):'';
   return distances+`<div class="board path-board ${rigid?'pattern-rim rigid-board':halfway?'halfway-board':''}" style="--n:${w}">${cells}${lineLayer(w,h,pairs.map(([a,b])=>segment(a,b,w,'route')).join(''))}${clues}${diamonds}</div>`;
 }

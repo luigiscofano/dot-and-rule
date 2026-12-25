@@ -13,7 +13,7 @@ export function quickRulePlate(id,example,kind,lang) {
     // Mesmo espaço interno dos desenhos de impressão: o realce nunca
     // intercepta as pistas externas, nem ultrapassa a casa ou o anel.
     const color=kind==='good'?'var(--rule-positive)':'var(--red)';
-    const border=`class="quick-change" fill="none" stroke="${color}" stroke-width="1.8" stroke-dasharray="3 2"`;
+    const border=`class="quick-change" fill="none" stroke="${color}" stroke-width="1.8"`;
     const marks=focus.map(i=>{
       if(id==='31'){
         const angle=i*2*Math.PI/l.size,rad=Math.min(15,110/l.size)-2;
