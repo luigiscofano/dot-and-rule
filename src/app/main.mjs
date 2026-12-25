@@ -165,6 +165,7 @@ function routeFromLocation(fresh=true){
   campaignDialog?.close();
   paperDialog?.close();
   hub=hubPages.find(page=>hubHashes[page]===location.hash)||'menu';
+  if(hub==='paper')paperEditing=false;
   const [base,stamp,...rest]=location.hash.split('/');
   const selected=rest.length===0?gameFor(gameFromHash(base))?.id:null;
   const archived=selected&&stamp?archiveRound(selected,stamp,{earliest:archiveStartFor(selected,save)}):null;
@@ -412,7 +413,7 @@ function openCampaign(game,openerAction){
 }
 // Os IDs dos tabuleiros seguem a campanha; editar o caderno não altera partidas.
 const booklets=readBooklets(storage);
-let paperAddGame='25';
+let paperAddGame='25',paperTab='mine',paperEditing=false,paperCategory='all';
 let paperDialog;
 let progressTier='all',recordGame='all',recordMode='all',recordExpanded=false,progressExpanded=false;
 function confirmDeleteBooklet(id){
@@ -436,6 +437,7 @@ function confirmDeleteBooklet(id){
     if(paperDialog===dialog)paperDialog=null;
     if(!menu||hub!=='paper')return;
     if(dialog.returnValue==='delete'&&deleteBooklet(booklets,id)){
+      paperEditing=false;
       updatePaper(booklets.active?`[data-action="paper-open-${booklets.active}"]`:'[data-action="paper-new"]');
     }else root.querySelector(`[data-action="paper-delete-${id}"]`)?.focus({preventScroll:true});
   },{once:true});
@@ -499,7 +501,7 @@ function render() {
     catalogDate=hub==='menu'||hub==='progress'?dailyStamp(date):null;
     const view=hub==='settings'?settingsPage({t,options:languageOptions(save.lang),save,action})
       :hub==='progress'?progressPage({t,action,games:progressOrder.map(gameFor),levelsFor:campaignLevels,completed:save.completed,activityDays:save.activityDays,tier:progressTier,date,progressExpanded,records:save.personalBests,recordGame,recordMode,recordExpanded,lang:save.lang,language})
-      :hub==='paper'?paperPage({t,action,gameFor,levelsFor:campaignLevels,books:booklets.books,book:activeBook(booklets),addGame:paperAddGame,language:languages.indexOf(save.lang)})
+      :hub==='paper'?paperPage({t,action,gameFor,levelsFor:campaignLevels,books:booklets.books,book:activeBook(booklets),addGame:paperAddGame,language:languages.indexOf(save.lang),paperTab,paperEditing,category:paperCategory})
       :gameMenu({groups,games,numbers,t,action,compact:save.compact,language,lang:save.lang,
         dailyStatus:id=>{const round=dailyPuzzle(date,id);return {...dailyStreak(save.completed,round),difficulty:round?.difficulty};},
         campaignProgress:id=>progressCount(save.completed,id,campaignLevels(id))});
@@ -652,18 +654,29 @@ root.addEventListener('click',event=>{
     return;
   }
   if(menu&&hub==='paper'){
+    if(a==='paper-tab-mine'||a==='paper-tab-ready'){
+      paperTab=a.slice('paper-tab-'.length);paperEditing=false;render();
+      root.querySelector(`[data-action="${a}"]`)?.focus({preventScroll:true});window.scrollTo(0,0);return;
+    }
+    if(a==='paper-back'){paperEditing=false;render();window.scrollTo(0,0);root.querySelector('[data-action="paper-new"]')?.focus({preventScroll:true});return;}
+    if(a.startsWith('paper-category-')){
+      const category=a.slice('paper-category-'.length);
+      if(category==='all'||catalogGroups.includes(category)){paperCategory=category;render();root.querySelector(`[data-action="${a}"]`)?.focus({preventScroll:true});}return;
+    }
+    if(/^paper-layout-[124]$/.test(a)){const book=activeBook(booklets);if(book){book.layout=Number(a.slice(-1));updatePaper(`[data-action="${a}"]`,root.querySelector('#paper-add-level')?.value);}return;}
     if(a==='preview-paper'){previewPaper();return;}
     if(a.startsWith('paper-magazine-')){const edition=a.slice('paper-magazine-'.length);if(paperIds.includes(edition)||mixedMagazineIds.includes(edition)){previewPaper(edition);return;}}
     if(a==='paper-new'){
       createBooklet(booklets);
+      paperEditing=true;
       updatePaper('#paper-name');
       return;
     }
     if(/^paper-open-\d+$/.test(a)){
       const id=Number(a.slice('paper-open-'.length));
       if(booklets.books.some(book=>book.id===id)){
-        booklets.active=id;
-        updatePaper(`[data-action="${a}"]`);
+        booklets.active=id;paperEditing=true;
+        updatePaper('#paper-name');
       }
       return;
     }
@@ -672,9 +685,16 @@ root.addEventListener('click',event=>{
       return;
     }
     if(a==='paper-add'){
-      const level=root.querySelector('#paper-add-level').value;
-      if(addPaperPhase(activeBook(booklets),campaignKey(paperAddGame,Number(level))))updatePaper('[data-action="paper-add"]',level);
-      else root.querySelector('#paper-status').textContent=t('paper-duplicate');
+      const level=root.querySelector('#paper-add-level').value,end=root.querySelector('#paper-add-end').value;
+      const levels=campaignLevels(paperAddGame),first=levels.findIndex(e=>e.number===Number(level)),last=end?levels.findIndex(e=>e.number===Number(end)):first;
+      const status=root.querySelector('#paper-status');
+      if(first<0||last<first){status.textContent=t('paper-range-invalid');return;}
+      const count=levels.slice(first,last+1).filter(entry=>addPaperPhase(activeBook(booklets),campaignKey(paperAddGame,entry.number))).length;
+      if(count){
+        updatePaper('[data-action="paper-add"]',level);
+        const done=root.querySelector('#paper-status');
+        if(!done.textContent)done.textContent=t('paper-added')+': '+count+(count<last-first+1?' · '+t('paper-partial'):'');
+      }else status.textContent=t('paper-duplicate');
       return;
     }
     if(/^paper-(up|down)-\d{2}:\d+$/.test(a)){
@@ -845,7 +865,7 @@ function updatePaper(focus,lastLevel){
   render();
   if(lastLevel&&root.querySelector('#paper-add-level'))root.querySelector('#paper-add-level').value=lastLevel;
   root.querySelector(focus)?.focus({preventScroll:true});
-  if(!stored)root.querySelector('#paper-status').textContent=t('paper-unsaved');
+  if(!stored){const status=root.querySelector('#paper-status');if(status)status.textContent=t('paper-unsaved');}
 }
 
 root.addEventListener('input',({target})=>{
@@ -855,6 +875,7 @@ root.addEventListener('input',({target})=>{
   const row=root.querySelector(`[data-book-id="${book.id}"]`);
   const name=book.name||t('paper-booklet')+' '+book.id;
   row.querySelector('.paper-library-name').textContent=name;
+  row.querySelector('.paper-mini-cover > strong').textContent=name;
   row.querySelector('.paper-library-delete').setAttribute('aria-label',t('paper-delete')+' · '+name);
   if(!writeBooklets(storage,booklets))root.querySelector('#paper-status').textContent=t('paper-unsaved');
 });
@@ -912,10 +933,9 @@ root.addEventListener('change',e=>{
       root.querySelector('#paper-add-game')?.focus({preventScroll:true});
       return;
     }
-    if(id==='paper-layout'&&[1,2,4].includes(Number(value)))book.layout=Number(value);
-    else if(id==='paper-filter'&&(!value||paperIds.includes(value)))book.filter=value;
+    if(id==='paper-filter'&&(!value||paperIds.includes(value)))book.filter=value;
     else return;
-    updatePaper('#'+id,root.querySelector('#paper-add-level').value);
+    updatePaper('#'+id,root.querySelector('#paper-add-level')?.value);
     return;
   }
   if(menu&&hub==='settings'&&e.target.id==='menu-language') changeMenuPreference('lang',e.target.value,'#menu-language');

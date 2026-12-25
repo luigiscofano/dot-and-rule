@@ -1010,3 +1010,5 @@ Le catalogue affiche la difficulté du jour à côté de la progression. Niveaux
 Les éditions thématiques sont Premiers pas (32), Défi de la semaine (28) et Pour experts (32).
 
 </details>
+
+**Bibliothèque Sur papier.** Dans Mes carnets, créez, modifiez ou supprimez un carnet. Choisissez un jeu et un niveau final facultatif pour ajouter une plage sans doublons ; développez les groupes consécutifs pour réordonner les grilles et choisissez visuellement 1/2/4 grilles par page A4. Les Carnets prêts sont une bibliothèque séparée, avec trois éditions spéciales et filtres par catégorie.

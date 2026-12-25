@@ -1010,3 +1010,5 @@ El catálogo muestra la dificultad de hoy junto al progreso. Niveles abre un cua
 Las revistas temáticas son Primeros pasos (32), Reto de la semana (28) y Para expertos (32).
 
 </details>
+
+**Estantería En papel.** En Mis cuadernos, crea, edita o elimina un cuaderno. Elige un juego y un nivel final opcional para insertar un intervalo sin duplicados; expande los grupos consecutivos para reordenar niveles y elige visualmente 1/2/4 grillas por hoja A4. Cuadernos preparados es una estantería separada con tres ediciones especiales y filtros por categoría.

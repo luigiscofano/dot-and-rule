@@ -176,3 +176,5 @@ A vitória só registra tempos de tentativas realizadas com o cronômetro ativo 
 ### Viewport de jogo por toque
 
 `mobile-viewport.mjs` detecta celulares/tablets (inclusive iPad em modo desktop), sincroniza o meta viewport somente em partidas e cancela gestos multitoque do iOS. `mobile-viewport.css` permite rolagem vertical nativa sem pinça. Ao retornar ao menu, o conteúdo original do meta viewport é restaurado. O navegador continua responsável por recursos de acessibilidade.
+
+A estante No Papel separa cadernos próprios de revistas prontas. O estado de navegação fica em main.mjs; os grupos contíguos e capas são apresentados por hub-extras.mjs. Intervalos respeitam a ordem da campanha, sem repetir chaves; a ordem individual e o layout persistente continuam no modelo original.

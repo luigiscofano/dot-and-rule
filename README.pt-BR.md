@@ -1006,3 +1006,5 @@ O catálogo mostra a dificuldade de hoje ao lado do progresso. Fases abre uma ja
 Além das revistas por jogo, as edições temáticas são Primeiros passos (32), Desafio da semana (28) e Para especialistas (32).
 
 </details>
+
+**Estante No Papel.** Em Meus cadernos, crie, edite ou exclua um caderno nomeado. Escolha o jogo e uma fase final opcional para inserir um intervalo (repetidas são ignoradas), expanda os grupos contíguos por jogo para reordenar fases individuais e escolha visualmente 1/2/4 jogos por folha A4. Cadernos prontos é uma estante separada, com três edições especiais e filtro de categoria. Layouts salvos e regras de impressão permanecem preservados.

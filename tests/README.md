@@ -168,3 +168,5 @@ A validação de vitória E2 em `victory-browser.mjs` conclui os 16 jogos com cl
 
 
 `mobile-viewport.test.mjs` testa detecção por toque/iPad, alternância do viewport, gestos múltiplos e preservação de um dedo. `mobile-viewport-browser.mjs` valida a regra em Chromium e WebKit em dispositivos emulados, incluindo entrada direta, menu e rolagem; não substitui um teste físico no iPhone.
+
+O teste print-browser.mjs verifica a estante separada, filtros de categorias, inserção de intervalo sem duplicação, reordenação individual, layouts visuais e os invariantes de impressão A4 nos quatro idiomas.

@@ -324,11 +324,11 @@ async function checkDailyPage(){
         await swipe('.home-menu',[-95,4]);
         await page.locator('.progress-overall').waitFor();
         await swipe('.hub-extra',[-95,4]);
-        await page.locator('.extra-paper-list').waitFor();
+        await page.locator('.paper-workspace').waitFor();
         await swipe('.hub-extra',[-95,4]);
         await page.locator('#settings-page').waitFor();
         await swipe('#settings-page',[105,-3]);
-        await page.locator('.extra-paper-list').waitFor();
+        await page.locator('.paper-workspace').waitFor();
         await navigation.locator('[data-action="view-settings"]').tap();
       }else{
         assert.notEqual(await navigation.evaluate(el=>getComputedStyle(el).position),'fixed');
@@ -409,9 +409,10 @@ async function checkDailyPage(){
       await phases.waitFor();
       await phases.locator('[data-campaign-close]').click();
       await navigation.locator('[data-action="view-paper"]').click();
-      await page.locator('.extra-paper-list').waitFor();
+      await page.locator('.paper-workspace').waitFor();
       assert.match(await page.locator('.extra-intro').textContent(),/print/);
       await checkHubTitleSpacing();
+      if(!await page.locator('.paper-editor').isVisible())await page.locator('[data-action=paper-open-1]').click();
       await page.locator('[data-action="paper-remove-27:7"]').click();
       const paperSlantwise=page.locator('#paper-add-level');
       assert.equal(await paperSlantwise.locator('option').count(),100);
