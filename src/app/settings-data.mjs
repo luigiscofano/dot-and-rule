@@ -1,4 +1,4 @@
-import {validSavedKey} from './session.mjs';
+import {validSavedKey,readPlayPreferences} from './session.mjs';
 import {normalizePersonalBests,mergePersonalBests} from './personal-bests.mjs';
 import {normalizeActivityDays,mergeActivityDays} from './activity-streak.mjs';
 import {dailyFromKey,dailyPuzzle,dailyStreak} from './daily-menu.mjs';
@@ -16,11 +16,33 @@ export const preferenceCopy=(key,lang)=>({
   'settings-timer-label':['Elapsed time','Tempo decorrido','Tiempo transcurrido','Temps écoulé'],
   'settings-motion':['Reduce motion','Reduzir movimento','Reducir movimiento','Réduire les animations'],
   'settings-motion-help':['Also respects your device’s accessibility setting','Respeita também a acessibilidade do aparelho','Respeta también la accesibilidad del dispositivo','Respecte aussi les réglages de l’appareil'],
+  'settings-confirm-hint':['Confirm before asking for a hint','Confirmar antes de usar dica','Confirmar antes de pedir una pista','Confirmer avant de demander un indice'],
+  'settings-confirm-hint-help':['Prevent accidental use of hints.','Evitar pedir uma dica por acidente.','Evita pedir una pista por accidente.','Éviter de demander un indice par erreur.'],
+  'settings-hint-ask':['Use a hint?','Usar uma dica?','¿Usar una pista?','Utiliser un indice ?'],
+  'settings-hint-detail':['A hint counts as assistance in this attempt.','Uma dica conta como ajuda nesta tentativa.','Una pista cuenta como ayuda en este intento.','Un indice compte comme aide dans cette tentative.'],
+  'settings-hint-yes':['Use hint','Usar dica','Usar pista','Utiliser l’indice'],
+  'settings-quick-rules':['Quick rules','Regras rápidas','Reglas rápidas','Règles rapides'],
+  'settings-quick-rules-help':['Choose how the card opens during play.','Escolha como o cartão aparece durante o jogo.','Elige cómo se abre la tarjeta durante el juego.','Choisissez comment la fiche apparaît pendant le jeu.'],
+  'settings-rules-expanded':['Expanded','Abertas','Desplegadas','Dépliées'],
+  'settings-rules-collapsed':['Collapsed','Recolhidas','Plegadas','Repliées'],
+  'settings-accessibility':['Accessibility','Acessibilidade','Accesibilidad','Accessibilité'],
+  'settings-board-contrast':['Board contrast','Contraste do tabuleiro','Contraste del tablero','Contraste de la grille'],
+  'settings-board-contrast-help':['Strengthen lines, clues and outlines.','Reforçar traços, pistas e contornos.','Refuerza líneas, pistas y contornos.','Renforcer les traits, les indices et les contours.'],
+  'settings-board-symbols':['Auxiliary symbols','Símbolos auxiliares','Símbolos auxiliares','Repères visuels'],
+  'settings-board-symbols-help':['Distinguish board marks by shape, not just colour.','Distinguir indicações também pela forma.','Distingue marcas también por su forma.','Distinguer les marques aussi par leur forme.'],
+  'settings-symbol-fixed':['Printed clue','Pista impressa','Pista impresa','Indice imprimé'],
+  'settings-symbol-player':['Player mark','Marca do jogador','Marca del jugador','Marque du joueur'],
+  'settings-print':['Printing','Impressão','Impresión','Impression'],
+  'settings-paper-layout':['Puzzles per page (default)','Jogos por página (padrão)','Puzzles por página (predeterminado)','Grilles par page (par défaut)'],
+  'settings-paper-layout-help':['Applies only to new booklets.','Vale apenas para novos cadernos.','Solo se aplica a cuadernos nuevos.','Uniquement pour les nouveaux carnets.'],
+  'settings-one-puzzle':['1 puzzle','1 jogo','1 puzzle','1 grille'],
+  'settings-two-puzzles':['2 puzzles','2 jogos','2 puzzles','2 grilles'],
+  'settings-four-puzzles':['4 puzzles','4 jogos','4 puzzles','4 grilles'],
   'settings-data':['Data and progress','Dados e progresso','Datos y progreso','Données et progression'],
-  'settings-data-help':['Your completions, personal bests and notebooks stay on this device. Save a backup to move them.','Suas conclusões, recordes e cadernos ficam neste aparelho. Crie uma cópia para transferi-los.','Tus conclusiones, récords y cuadernos quedan en este dispositivo. Guarda una copia para transferirlos.','Vos grilles résolues, records et carnets restent sur cet appareil. Enregistrez une copie pour les transférer.'],
+  'settings-data-help':['Your completions, personal bests, notebooks and play preferences stay on this device. Save a backup to move them.','Suas conclusões, recordes, cadernos e preferências de jogo ficam neste aparelho. Crie uma cópia para transferi-los.','Tus conclusiones, récords, cuadernos y preferencias de juego quedan en este dispositivo. Guarda una copia para transferirlos.','Vos grilles résolues, records, carnets et préférences de jeu restent sur cet appareil. Enregistrez une copie pour les transférer.'],
   'settings-export':['Export','Exportar','Exportar','Exporter'],
   'settings-import':['Import','Importar','Importar','Importer'],
-  'settings-backup-confirm':['Import completions, personal bests and notebooks? Existing progress and notebooks will be preserved. In-progress drafts are not imported.','Importar conclusões, recordes e cadernos? O progresso e os cadernos atuais serão preservados. Rascunhos em andamento não são importados.','¿Importar conclusiones, récords y cuadernos? Se conservarán los datos actuales. No se importan partidas en curso.','Importer les grilles résolues, records et carnets ? Les données actuelles seront préservées. Les parties en cours ne sont pas importées.'],
+  'settings-backup-confirm':['Import completions, personal bests and notebooks? Existing progress and notebooks will be preserved. In-progress drafts are not imported. Included play preferences replace the corresponding settings.','Importar conclusões, recordes e cadernos? O progresso e os cadernos atuais serão preservados. Rascunhos em andamento não são importados. As preferências de jogo incluídas substituem os ajustes correspondentes.','¿Importar conclusiones, récords y cuadernos? Se conservarán los datos actuales. No se importan partidas en curso. Las preferencias de juego incluidas sustituyen los ajustes correspondientes.','Importer les grilles résolues, records et carnets ? Les données actuelles seront préservées. Les parties en cours ne sont pas importées. Les préférences de jeu incluses remplacent les réglages correspondants.'],
   'settings-backup-ok':['Backup imported.','Cópia importada.','Copia importada.','Copie importée.'],
   'settings-backup-invalid':['Could not import this backup. No data was changed.','Não foi possível importar a cópia. Nenhum dado foi alterado.','No se pudo importar la copia. No se cambiaron los datos.','Impossible d’importer cette copie. Aucune donnée modifiée.'],
   'settings-backup-save-error':['Could not save the backup on this device.','Não foi possível salvar a cópia neste aparelho.','No se pudo guardar la copia en el dispositivo.','Impossible d’enregistrer la copie sur cet appareil.'],
@@ -46,12 +68,14 @@ const validKey=k=>typeof k==='string'&&validSavedKey(k);
 const grade=mark=>mark==='unassisted'?3:mark==='assisted'?2:mark===true?1:0;
 
 // O arquivo é deliberadamente limitado a dados declarativos, sem importar
-// objetos de tabuleiro arbitrários nem preferências executáveis.
+// objetos de tabuleiro arbitrários nem preferências executáveis. Os ajustes
+// opcionais são validados e backups antigos não precisam contê-los.
 export function backupData(save,booklets){
   return {format:'dot-and-rule-backup',version:1,
     completed:Object.fromEntries(Object.entries(save.completed).filter(([k,v])=>validKey(k)&&modes.has(v))),
     personalBests:normalizePersonalBests(save.personalBests,validKey),
     activityDays:normalizeActivityDays(save.activityDays),
+    playPreferences:readPlayPreferences(save),
     booklets:JSON.parse(JSON.stringify(booklets))};
 }
 export function parseBackup(source){
@@ -73,7 +97,8 @@ export function parseBackup(source){
   if(books.books.length!==backup.booklets.books.length||
       books.books.some((book,i)=>book.keys.length!==backup.booklets.books[i].keys.length))throw Error('invalid notebook key');
   const personalBests=normalizePersonalBests(backup.personalBests,validKey,{strict:true});
-  return {...backup,personalBests,activityDays:normalizeActivityDays(backup.activityDays,{strict:true}),booklets:books};
+  const playPreferences=Object.hasOwn(backup,'playPreferences')?readPlayPreferences(backup.playPreferences,{strict:true}):undefined;
+  return {...backup,personalBests,activityDays:normalizeActivityDays(backup.activityDays,{strict:true}),booklets:books,playPreferences};
 }
 export function mergeBackup(save,booklets,backup){
   const completed={...save.completed};
@@ -84,7 +109,7 @@ export function mergeBackup(save,booklets,backup){
     const equal=book=>book.name===incoming.name&&book.layout===incoming.layout&&book.filter===incoming.filter&&JSON.stringify(book.keys)===JSON.stringify(incoming.keys);
     if(!books.some(equal))books.push({...incoming,id:++id,keys:[...incoming.keys]});
   }
-  return {completed,activityDays:mergeActivityDays(save.activityDays,backup.activityDays),personalBests:mergePersonalBests(save.personalBests,backup.personalBests,validKey),
+  return {completed,playPreferences:backup.playPreferences??readPlayPreferences(save),activityDays:mergeActivityDays(save.activityDays,backup.activityDays),personalBests:mergePersonalBests(save.personalBests,backup.personalBests,validKey),
     booklets:{active:booklets.active??books[0]?.id??null,books}};
 }
 export function downloadBackup(save,books){

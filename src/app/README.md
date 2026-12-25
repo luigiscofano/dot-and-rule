@@ -144,7 +144,7 @@ O botão Como jogar distingue explicitamente jogadas permitidas e proibidas, inc
 
 ### Progresso, preferências e cópias locais
 
-`settings-data.mjs` calcula o histórico diário usando as chaves do calendário, valida cópias versionadas e mescla conclusões e cadernos sem substituir registros melhores nem partidas em andamento. A interface permite exportar/importar JSON mediante confirmação, escolher o tema automático ou fixo e ativar sons/vibração (quando suportados) e movimento reduzido. Os três últimos ajustes começam desligados. Testes: `node --test tests/settings-progress.test.mjs`.
+`settings-data.mjs` calcula o histórico diário usando as chaves do calendário, valida cópias versionadas e mescla conclusões e cadernos sem substituir registros melhores nem partidas em andamento. A interface permite exportar/importar JSON mediante confirmação, escolher o tema automático ou fixo e ativar sons/vibração (quando suportados) e movimento reduzido. Os três últimos ajustes começam desligados. As preferências adicionais são normalizadas por `readPlayPreferences`: confirmar dica, abrir/recolher regras rápidas, contraste e símbolos opcionais no tabuleiro e layout padrão de novos cadernos. A confirmação nativa só aciona assistência e espera após aceitar; o acordeão nativo preserva a escolha durante a tentativa. Backups antigos preservam as preferências locais, novos incluem o conjunto validado. Testes: `node --test tests/play-preferences.test.mjs`. Testes existentes: `node --test tests/settings-progress.test.mjs`.
 
 O seletor de campanha é compartilhado pelo catálogo e pela partida. O resumo mostra o contador real e a primeira fase não concluída; a navegação entre páginas não sobrepõe cópias da tela anterior.
 
@@ -178,3 +178,5 @@ O diário de Progresso agrupa os sete dias reais mais recentes e os desafios de 
 ### Viewport de jogo por toque
 
 `mobile-viewport.mjs` detecta celulares/tablets (inclusive iPad em modo desktop), sincroniza o meta viewport somente em partidas e cancela gestos multitoque do iOS. `mobile-viewport.css` permite rolagem vertical nativa sem pinça. Ao retornar ao menu, o conteúdo original do meta viewport é restaurado. O navegador continua responsável por recursos de acessibilidade.
+
+A estante No Papel separa cadernos próprios de revistas prontas. O estado de navegação fica em main.mjs; os grupos contíguos e capas são apresentados por hub-extras.mjs. Intervalos respeitam a ordem da campanha, sem repetir chaves; a ordem individual e o layout persistente continuam no modelo original.

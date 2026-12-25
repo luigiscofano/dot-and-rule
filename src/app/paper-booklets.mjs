@@ -10,7 +10,7 @@ const defaultPhases=['25:1','28:4','27:7'];
 export const paperName=name=>typeof name==='string'?name.trim().slice(0,72):'';
 const saneLayout=value=>[2,4].includes(Number(value))?Number(value):1;
 
-export function readBooklets(storage){
+export function readBooklets(storage,defaultLayout=1){
   try {
     const saved=JSON.parse(storage.getItem(storageKey));
     const seen=new Set();
@@ -29,7 +29,7 @@ export function readBooklets(storage){
   } catch {
     // Um armazenamento indisponível ou inválido não impede a impressão.
   }
-  return {active:1,books:[{id:1,name:'',layout:1,filter:'',keys:[...defaultPhases]}]};
+  return {active:1,books:[{id:1,name:'',layout:saneLayout(defaultLayout),filter:'',keys:[...defaultPhases]}]};
 }
 
 export function writeBooklets(storage,state){
@@ -39,9 +39,9 @@ export function writeBooklets(storage,state){
 
 export const activeBook=state=>state.books.find(book=>book.id===state.active);
 
-export function createBooklet(state){
+export function createBooklet(state,defaultLayout=1){
   const id=state.books.reduce((last,book)=>Math.max(last,book.id),0)+1;
-  const book={id,name:'',layout:1,filter:'',keys:[]};
+  const book={id,name:'',layout:saneLayout(defaultLayout),filter:'',keys:[]};
   state.books.push(book);
   state.active=id;
   return book;

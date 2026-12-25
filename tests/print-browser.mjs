@@ -35,13 +35,15 @@ try{
     await page.goto(origin+'/#paper');
     assert.equal(await page.locator('#paper-add-game option').count(),16);
     assert.equal(await page.locator('#paper-filter option').count(),17);
-    assert.equal(await page.locator('.paper-magazine-grid .paper-magazine-card').count(),16);
+
     const displayOrder=['28','27','24','01','03','25','07','06','13','21','26','30','22','29','08','20'];
     assert.deepEqual(await page.locator('#paper-add-game option').evaluateAll(options=>options.map(o=>o.value)),displayOrder);
     assert.deepEqual(await page.locator('#paper-filter option').evaluateAll(options=>options.map(o=>o.value).filter(Boolean)),displayOrder);
+    await page.locator('.paper-tabs [data-action=paper-tab-ready]').click();
+    assert.equal(await page.locator('.paper-magazine-grid .paper-magazine-card').count(),16);
     assert.deepEqual(await page.locator('.paper-magazine-grid .paper-magazine-card').evaluateAll(cards=>cards.map(c=>c.dataset.action.slice(-2))),displayOrder);
     for(const [id,category] of [['21','lines'],['22','patterns']]){
-      assert.equal(await page.locator('[data-action=paper-magazine-'+id+'] .extra-emblem').getAttribute('data-category'),category);
+      assert.equal(await page.locator('[data-action=paper-magazine-'+id+'] .paper-mini-cover').getAttribute('data-category'),category);
     }
     assert.equal(await page.locator('.paper-mixed-grid .paper-magazine-card').count(),3);
     await page.locator('[data-action="paper-magazine-28"]').click();
@@ -69,33 +71,39 @@ try{
       await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
     }
     await magazine.locator('form button').click();
+    await page.locator('.paper-tabs [data-action=paper-tab-mine]').click();
     await page.locator('[data-action="paper-new"]').click();
     await page.locator('#paper-name').fill('Training <puzzles>');
-    await page.locator('#paper-add-level').selectOption('1');
+    // Intervalos seguem a posição da fase na campanha, não sua chave estável.
+    const firstTwo=await page.locator('#paper-add-level option').evaluateAll(options=>options.slice(0,2).map(o=>o.value));
+    await page.locator('#paper-add-level').selectOption(firstTwo[0]);
+    await page.locator('#paper-add-end').selectOption(firstTwo[1]);
     await page.locator('[data-action="paper-add"]').click();
-    await page.locator('#paper-add-level').selectOption('2');
-    await page.locator('[data-action="paper-add"]').click();
+    assert.equal(await page.locator('.extra-paper-row').count(),2);
+    await page.locator('#paper-add-level').selectOption(firstTwo[1]);
     await page.locator('[data-action="paper-add"]').click();
     assert.match(await page.locator('#paper-status').textContent(),/already in the booklet/);
     await page.locator('#paper-add-game').selectOption('28');
     await page.locator('#paper-add-level').selectOption('1');
     await page.locator('[data-action="paper-add"]').click();
-    await page.locator('#paper-layout').selectOption('4');
+    await page.locator('[data-action=paper-layout-4]').click();
     await page.locator('#paper-filter').selectOption('25');
-    const openBook=id=>page.locator(`[data-action=paper-open-${id}]`).click();
+    const shelf=async()=>{if(await page.locator('[data-action=paper-back]').isVisible())await page.locator('[data-action=paper-back]').click();};
+    const openBook=async id=>{await shelf();await page.locator('[data-action=paper-open-'+id+']').click();};
     await openBook(1);
     assert.equal(await page.locator('.extra-paper-row').count(),3);
     await openBook(2);
     await page.reload();
+    await openBook(2);
     assert.equal(await page.locator('#paper-name').inputValue(),'Training <puzzles>');
-    assert.equal(await page.locator('#paper-layout').inputValue(),'4');
+    assert.equal(await page.locator('[data-action=paper-layout-4]').getAttribute('aria-pressed'),'true');
     assert.equal(await page.locator('#paper-filter').inputValue(),'25');
     assert.equal(await page.locator('.extra-paper-row').count(),3);
     const previewButton=page.locator('[data-action="preview-paper"]');
     const preview=page.locator('.paper-preview-dialog');
     for(const [filter,layout,count,pages] of [['25','4',2,5],['','2',3,6],['','1',3,7]]){
       await page.locator('#paper-filter').selectOption(filter);
-      await page.locator('#paper-layout').selectOption(layout);
+      await page.locator('[data-action=paper-layout-'+layout+']').click();
       await previewButton.click();
       await verifyEdition(preview);
       assert.equal(await preview.locator('article').count(),count);
@@ -118,7 +126,7 @@ try{
       await page.locator('#paper-add-level').selectOption({index:99});
       await page.locator('[data-action="paper-add"]').click();
       await page.locator('#language').selectOption('fr');
-      await page.locator('#paper-layout').selectOption('4');
+      await page.locator('[data-action=paper-layout-4]').click();
       await previewButton.click();
       assert.deepEqual(await preview.locator('.magazine-puzzles').evaluateAll(sheets=>sheets.map(sheet=>sheet.querySelectorAll('article').length)),[4,1]);
       await preview.locator('[data-print-booklet]').click();
@@ -139,7 +147,7 @@ try{
         await page.locator('#paper-add-level').selectOption({index:99});
         await page.locator('[data-action="paper-add"]').click();
       }
-      await page.locator('#paper-layout').selectOption('4');
+      await page.locator('[data-action=paper-layout-4]').click();
       await previewButton.click();
       assert.equal(await preview.locator('article').count(),16);
       assert.ok(await preview.locator('article svg').evaluateAll(boards=>boards.every(board=>{
@@ -155,6 +163,7 @@ try{
     // Cancelar mantém os cadernos; excluir um caderno não mexe nos demais.
     const deleteDialog=page.locator('.paper-delete-dialog');
     const deleteButton=id=>page.locator(`[data-action=paper-delete-${id}]`);
+    await shelf();
     const initial=await page.locator('.paper-library-row').count();
     await deleteButton(1).click();
     await deleteDialog.locator('[value=cancel]').click();
@@ -167,7 +176,7 @@ try{
     assert.equal(await deleteButton(1).count(),0);
     await openBook(2);
     assert.equal(await page.locator('#paper-name').inputValue(),'Training <puzzles>');
-    await deleteButton(2).click();
+    await shelf();await deleteButton(2).click();
     await deleteDialog.locator('[value=delete]').click();
     await deleteDialog.waitFor({state:'detached'});
     if(initial===3){
@@ -196,23 +205,21 @@ try{
         await page.goto(origin+'/#paper');
         const workspace=page.locator('.paper-workspace');
         const geometry=()=>workspace.evaluate(el=>{
-          const bounds=el.getBoundingClientRect(),lib=el.querySelector('.paper-library'),editor=el.querySelector('.paper-editor');
-          const l=lib.getBoundingClientRect(),e=editor.getBoundingClientRect();
+          const bounds=el.getBoundingClientRect(),editor=el.querySelector('.paper-editor');
           const blocks=[...editor.querySelectorAll(':scope > .paper-block')];
-          const rects=blocks.map(block=>block.getBoundingClientRect());
-          const transparent=blocks.every(block=>getComputedStyle(block).backgroundColor==='rgba(0, 0, 0, 0)');
-          const separators=blocks.slice(1).every(block=>parseFloat(getComputedStyle(block).borderBlockStartWidth)===1);
-          const contiguous=rects.slice(1).every((r,i)=>Math.abs(r.top-rects[i].bottom)<=1);
-          const relation=innerWidth<=700?Math.abs(l.bottom-e.top)<=1:Math.abs(l.right-e.left)<=1;
-          return transparent&&separators&&contiguous&&relation&&!el.querySelector('.paper-panel')&&
-            [...el.querySelectorAll('button,input,select')].every(control=>{
-              const c=control.getBoundingClientRect();
-              return c.left>=bounds.left-1&&c.right<=bounds.right+1&&c.width>0&&c.height>=43;
+          return blocks.every(block=>getComputedStyle(block).backgroundColor==='rgba(0, 0, 0, 0)')&&
+            [...el.querySelectorAll('button,input,select')].filter(control=>control.getClientRects().length).every(control=>{
+              const c=control.getBoundingClientRect();return c.left>=bounds.left-1&&c.right<=bounds.right+1&&c.width>0&&c.height>=43;
             })&&document.documentElement.scrollWidth<=innerWidth+1;
         });
+        await page.locator('.paper-tabs [data-action=paper-tab-ready]').click();
         assert.equal(await page.locator('.paper-magazines .paper-magazine-card').count(),19);
+        await page.locator('[data-action=paper-category-lines]').click();
+        assert.equal(await page.locator('.paper-magazine-grid .paper-magazine-card').count(),5);
+        await page.locator('.paper-tabs [data-action=paper-tab-mine]').click();
         assert.equal(await workspace.locator('.paper-magazines').count(),0);
-        assert.ok(await geometry(),`${width}px ${lang} ${theme}: folha contínua`);
+        if(width<701)assert.equal(await page.locator('.paper-editor').isVisible(),false);
+        assert.ok(await geometry(),width+' '+lang+' '+theme+': estante sem corte');
         await page.locator('[data-action=paper-new]').click();
         await page.locator('#paper-name').fill('Caderno pessoal · 0123456789 ABCDEFGHIJKLMNOPQRSTUVWXYZ');
         await page.locator('#paper-add-game').selectOption('28');
@@ -225,16 +232,19 @@ try{
         assert.ok(await workspace.locator('.extra-paper-row').first().locator('[data-action="paper-remove-28:2"]').count());
         assert.ok(await geometry(),`${width}px ${lang} ${theme}: conteúdo e controles sem corte`);
         for(const layout of ['1','2','4']){
-          await page.locator('#paper-layout').selectOption(layout);
+          await page.locator('[data-action=paper-layout-'+layout+']').click();
           await workspace.locator('[data-action=preview-paper]').click();
           const preview=page.locator('.paper-preview-dialog');
           assert.equal(await preview.locator('article').count(),2);
           await preview.locator('form button').click();
         }
+        if(width<701)await workspace.locator('[data-action=paper-back]').click();
         await workspace.locator('[data-action=paper-open-1]').click();
         assert.equal(await workspace.locator('.extra-paper-row').count(),3);
+        if(width<701)await workspace.locator('[data-action=paper-back]').click();
         await workspace.locator('[data-action=paper-open-2]').click();
-        assert.equal(await page.locator('#paper-layout').inputValue(),'4');
+        assert.equal(await page.locator('[data-action=paper-layout-4]').getAttribute('aria-pressed'),'true');
+        if(width<701)await workspace.locator('[data-action=paper-back]').click();
         await workspace.locator('[data-action=paper-delete-2]').click();
         await page.locator('.paper-delete-dialog [value=delete]').click();
         await page.locator('.paper-delete-dialog').waitFor({state:'detached'});

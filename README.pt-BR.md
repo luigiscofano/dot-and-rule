@@ -93,6 +93,10 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 </details>
 
 <a id="games"></a>
+## Preferências de jogo
+
+Em Configurações, é possível confirmar o uso de uma dica, escolher se as regras rápidas começam abertas ou recolhidas, reforçar o contraste apenas do tabuleiro, distinguir marcações também pela forma e definir 1/2/4 jogos por página para novos cadernos personalizados. O comportamento anterior é preservado por padrão; cancelar uma dica não registra assistência nem inicia a espera. Cadernos existentes mantêm seu próprio layout. As cinco preferências ficam salvas localmente e nas cópias versionadas; cópias antigas não apagam as escolhas atuais.
+
 ## Coleção de jogos
 
 <details>
@@ -1008,3 +1012,5 @@ O catálogo mostra a dificuldade de hoje ao lado do progresso. Fases abre uma ja
 Além das revistas por jogo, as edições temáticas são Primeiros passos (32), Desafio da semana (28) e Para especialistas (32).
 
 </details>
+
+**Estante No Papel.** Em Meus cadernos, crie, edite ou exclua um caderno nomeado. Escolha o jogo e uma fase final opcional para inserir um intervalo (repetidas são ignoradas), expanda os grupos contíguos por jogo para reordenar fases individuais e escolha visualmente 1/2/4 jogos por folha A4. Cadernos prontos é uma estante separada, com três edições especiais e filtro de categoria. Layouts salvos e regras de impressão permanecem preservados.

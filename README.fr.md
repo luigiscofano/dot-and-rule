@@ -97,6 +97,10 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 </details>
 
 <a id="games"></a>
+## Préférences de jeu
+
+Les paramètres permettent de confirmer une demande d’indice, de choisir si les règles rapides sont dépliées ou repliées, de renforcer le contraste du plateau seul, de distinguer les marques par leur forme et de définir 1/2/4 jeux par page pour les nouveaux carnets personnalisés. Le comportement précédent reste celui par défaut ; annuler un indice ne compte pas comme assistance et ne déclenche pas le délai d’attente. Les carnets existants conservent leur mise en page. Ces cinq préférences sont enregistrées localement et dans les sauvegardes versionnées ; les anciennes sauvegardes préservent les choix actuels.
+
 ## Collection de jeux
 
 <details>
@@ -1012,3 +1016,5 @@ Le catalogue affiche la difficulté du jour à côté de la progression. Niveaux
 Les éditions thématiques sont Premiers pas (32), Défi de la semaine (28) et Pour experts (32).
 
 </details>
+
+**Bibliothèque Sur papier.** Dans Mes carnets, créez, modifiez ou supprimez un carnet. Choisissez un jeu et un niveau final facultatif pour ajouter une plage sans doublons ; développez les groupes consécutifs pour réordonner les grilles et choisissez visuellement 1/2/4 grilles par page A4. Les Carnets prêts sont une bibliothèque séparée, avec trois éditions spéciales et filtres par catégorie.

@@ -95,6 +95,10 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 </details>
 
 <a id="games"></a>
+## Play preferences
+
+Settings also offer optional confirmation before using a hint, quick rules expanded or collapsed by default, stronger board-only contrast, auxiliary markers distinguished by shape, and a 1/2/4 puzzles-per-page default for new custom notebooks. The original gameplay behavior is the default; cancellation never uses assistance or starts the hint cooldown, and existing notebooks retain their own layout. The five preferences are stored locally and included in versioned backups; older backups without them preserve current choices.
+
 ## Game collection
 
 <details>
@@ -1012,3 +1016,5 @@ The catalogue shows today's difficulty next to campaign progress. Levels opens a
 Three thematic editions complement the per-game magazines: First steps (32), Weekly challenge (28), For experts (32).
 
 </details>
+
+**On Paper library.** Open My booklets to create, edit or delete a named booklet. Pick a game and an optional end level to add a range (duplicates are skipped), expand the contiguous game groups to reorder individual levels, and choose a visual 1/2/4-puzzle A4 layout. Ready-made booklets is a separate shelf with three special editions and category filters. Existing saved layouts and print rules are unchanged.

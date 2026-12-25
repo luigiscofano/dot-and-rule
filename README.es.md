@@ -97,6 +97,10 @@ En la campaña, un contorno continuo indica una victoria sin modo asistido, un c
 </details>
 
 <a id="games"></a>
+## Preferencias de juego
+
+En Configuración se puede confirmar el uso de pistas, elegir si las reglas rápidas comienzan desplegadas o plegadas, reforzar el contraste solo del tablero, distinguir marcas también por su forma y elegir 1/2/4 juegos por página para cuadernos personalizados nuevos. El comportamiento anterior se conserva por defecto; cancelar una pista no registra ayuda ni inicia la espera. Los cuadernos existentes conservan su formato. Las cinco preferencias se guardan localmente y en las copias versionadas; las copias antiguas no borran las preferencias actuales.
+
 ## Colección de juegos
 
 <details>
@@ -1012,3 +1016,5 @@ El catálogo muestra la dificultad de hoy junto al progreso. Niveles abre un cua
 Las revistas temáticas son Primeros pasos (32), Reto de la semana (28) y Para expertos (32).
 
 </details>
+
+**Estantería En papel.** En Mis cuadernos, crea, edita o elimina un cuaderno. Elige un juego y un nivel final opcional para insertar un intervalo sin duplicados; expande los grupos consecutivos para reordenar niveles y elige visualmente 1/2/4 grillas por hoja A4. Cuadernos preparados es una estantería separada con tres ediciones especiales y filtros por categoría.
