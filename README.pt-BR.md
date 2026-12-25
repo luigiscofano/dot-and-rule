@@ -942,6 +942,28 @@ Retirados do catálogo jogável; preservados com regras, estratégias e design d
 
 </details>
 
+<details>
+<summary>31 · Crownwake</summary>
+
+[Crownwake](docs/crownwake.md) — 100 fases. O centro indica o total de coroas; de cada assento numerado, conte até a primeira outra coroa no sentido horário se tiver coroa e anti-horário caso contrário.
+
+[![Crownwake](docs/edition/31-crownwake/practice.png)](docs/edition/31-crownwake/practice.png)
+
+[PDF](docs/edition/31-crownwake/manual.pdf) · [README](docs/edition/31-crownwake/README.md) · [Source](src/logic/crownwake.mjs)
+
+</details>
+
+<details>
+<summary>32 · Silk Mill</summary>
+
+[Silk Mill](docs/edition/32-silk-mill/ENGINE.md) — 100 fases. Símbolos diferentes: a cruz mantém os caminhos retos, as curvas os trocam. Símbolos iguais: o losango transforma os dois no ciclo círculo → triângulo → quadrado → círculo. Casa vazia indica etapa não resolvida.
+
+[![Silk Mill](docs/edition/32-silk-mill/practice.png)](docs/edition/32-silk-mill/practice.png)
+
+[PDF](docs/edition/32-silk-mill/manual.pdf) · [README](docs/edition/32-silk-mill/README.md) · [Source](src/logic/silkmill.mjs)
+
+</details>
+
 <a id="books"></a>
 ## Livros
 
@@ -1014,10 +1036,5 @@ Além das revistas por jogo, as edições temáticas são Primeiros passos (32),
 </details>
 
 **Estante No Papel.** Em Meus cadernos, crie, edite ou exclua um caderno nomeado. Escolha o jogo e uma fase final opcional para inserir um intervalo (repetidas são ignoradas), expanda os grupos contíguos por jogo para reordenar fases individuais e escolha visualmente 1/2/4 jogos por folha A4. Cadernos prontos é uma estante separada, com três edições especiais e filtro de categoria. Layouts salvos e regras de impressão permanecem preservados.
-
-## Crownwake & Silk Mill
-
-- [Crownwake](docs/crownwake.md) — 100 fases. O centro indica o total de coroas; de cada assento numerado, conte até a primeira outra coroa no sentido horário se tiver coroa e anti-horário caso contrário.
-- [Silk Mill](docs/edition/32-silk-mill/ENGINE.md) — 100 fases. Símbolos diferentes: a cruz mantém os caminhos retos, as curvas os trocam. Símbolos iguais: o losango transforma os dois no ciclo círculo → triângulo → quadrado → círculo. Casa vazia indica etapa não resolvida.
 
 `node --test tests/crownwake.test.mjs tests/silkmill.test.mjs`

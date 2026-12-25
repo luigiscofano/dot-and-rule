@@ -946,6 +946,28 @@ Retirés du catalogue jouable ; règles, stratégies et conception des niveaux s
 
 </details>
 
+<details>
+<summary>31 · Crownwake</summary>
+
+[Crownwake](docs/crownwake.md) — 100 niveaux. Le centre indique le total de couronnes ; comptez jusqu’à la première autre couronne dans le sens horaire si le siège est couronné, en sens inverse sinon.
+
+[![Crownwake](docs/edition/31-crownwake/practice.png)](docs/edition/31-crownwake/practice.png)
+
+[PDF](docs/edition/31-crownwake/manual.pdf) · [README](docs/edition/31-crownwake/README.md) · [Source](src/logic/crownwake.mjs)
+
+</details>
+
+<details>
+<summary>32 · Silk Mill</summary>
+
+[Silk Mill](docs/edition/32-silk-mill/ENGINE.md) — 100 niveaux. Symboles différents : la croix garde les chemins droits, les courbes les échangent. Symboles identiques : le losange transforme les deux selon le cycle cercle → triangle → carré → cercle. Une case vide reste à résoudre.
+
+[![Silk Mill](docs/edition/32-silk-mill/practice.png)](docs/edition/32-silk-mill/practice.png)
+
+[PDF](docs/edition/32-silk-mill/manual.pdf) · [README](docs/edition/32-silk-mill/README.md) · [Source](src/logic/silkmill.mjs)
+
+</details>
+
 <a id="books"></a>
 ## Livres
 
@@ -1018,10 +1040,5 @@ Les éditions thématiques sont Premiers pas (32), Défi de la semaine (28) et P
 </details>
 
 **Bibliothèque Sur papier.** Dans Mes carnets, créez, modifiez ou supprimez un carnet. Choisissez un jeu et un niveau final facultatif pour ajouter une plage sans doublons ; développez les groupes consécutifs pour réordonner les grilles et choisissez visuellement 1/2/4 grilles par page A4. Les Carnets prêts sont une bibliothèque séparée, avec trois éditions spéciales et filtres par catégorie.
-
-## Crownwake & Silk Mill
-
-- [Crownwake](docs/crownwake.md) — 100 niveaux. Le centre indique le total de couronnes ; comptez jusqu’à la première autre couronne dans le sens horaire si le siège est couronné, en sens inverse sinon.
-- [Silk Mill](docs/edition/32-silk-mill/ENGINE.md) — 100 niveaux. Symboles différents : la croix garde les chemins droits, les courbes les échangent. Symboles identiques : le losange transforme les deux selon le cycle cercle → triangle → carré → cercle. Une case vide reste à résoudre.
 
 `node --test tests/crownwake.test.mjs tests/silkmill.test.mjs`

@@ -165,7 +165,7 @@ A vitória só registra tempos de tentativas realizadas com o cronômetro ativo 
 
 ### Celebração E2
 
-`victory-celebration.mjs` coloca uma camada SVG inerte no centro da grade real (inclusive a grade do Backbeat, sem seus contadores externos), apenas na transição de vitória. Três pontos orbitam, o símbolo vetorial oficial surge, o ponto final pinga e doze formas celebram temporariamente. A camada é removida por ciclo de animação e limite de tempo de 2,25 s; também some ao sair, redesenhar, ocultar a aba ou ativar movimento reduzido. O cartão de vitória e as informações de recorde mantêm a navegação e o anúncio acessível.
+`victory-celebration.mjs` coloca uma camada SVG inerte no centro da grade real (inclusive a grade do Backbeat, sem seus contadores externos, o anel de Crownwake e o tear de Silk Mill), apenas na transição de vitória. Três pontos orbitam, o símbolo vetorial oficial surge, o ponto final pinga e doze formas celebram temporariamente. A camada é removida por ciclo de animação e limite de tempo de 2,25 s; também some ao sair, redesenhar, ocultar a aba ou ativar movimento reduzido. O cartão de vitória e as informações de recorde mantêm a navegação e o anúncio acessível.
 
 
 ### Sequência do aplicativo e progresso geral

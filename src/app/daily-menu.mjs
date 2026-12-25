@@ -28,6 +28,8 @@ function mix32(value) {
 export const dailyV3Start='2026-12-22';
 const firstRollover=Date.parse(dailyV3Start+'T03:00:00Z');
 export const dailyArchiveStart='2026-12-20';
+// Jogos novos não inventam dias anteriores à sua estreia.
+export const dailyCatalogStart=id=>['31','32'].includes(id)?'2026-12-25':dailyV3Start;
 const brasiliaClock=new Intl.DateTimeFormat('en-CA',{
   timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',
 });
@@ -52,7 +54,7 @@ export function legacyDailyPuzzle(date,id) {
 }
 
 export function dailyPuzzleForStamp(stamp,id){
-  if(['31','32'].includes(id)&&stamp<'2026-12-25')return null;
+  if(dailyCatalogStart(id)>dailyV3Start&&stamp<dailyCatalogStart(id))return null;
   if(stamp<dailyV3Start)return legacyDailyPuzzle(new Date(stamp+'T00:00:00Z'),id);
   const day=utcDay(new Date(stamp+'T00:00:00Z'));
   const game=id??activeRotation[((day%activeRotation.length)+activeRotation.length)%activeRotation.length];

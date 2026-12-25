@@ -46,7 +46,7 @@ EXTRA = [
  ('Razonamiento','Símbolos y pistas','Error común','Progresión'),
  ('Raisonnement','Symboles et indices','Erreur courante','Progression'),
 ]
-MOTOR = ['prints','prints','deductions','rigid-line','trails','inflow','covers','deductions','placement','rotation-prints','trails','rings','covers','rotation-prints','rotation-prints','placement','placement','trails','pattern-grids','rings','pattern-grids','covers','paired-routes','paired-routes','deductions','pattern-grids','deductions','tandem','split-vote','backbeat']
+MOTOR = ['prints','prints','deductions','rigid-line','trails','inflow','covers','deductions','placement','rotation-prints','trails','rings','covers','rotation-prints','rotation-prints','placement','placement','trails','pattern-grids','rings','pattern-grids','covers','paired-routes','paired-routes','deductions','pattern-grids','deductions','tandem','split-vote','backbeat','crownwake','silkmill']
 FORMAT = {
  # Um sinal interpretável de cada tabuleiro, acompanhado pelo nome nos quatro idiomas.
  '01': ('reflections','source dots','pontos originais','puntos originales','points d’origine'),
@@ -78,6 +78,8 @@ FORMAT = {
  '27': ('directions','directions','direções','direcciones','directions'),
  '28': ('undecided','undecided regions','regiões em aberto','regiones pendientes','régions indécises'),
  '30': ('open','unfilled cells','casas a preencher','casillas por rellenar','cases à remplir'),
+ '31': ('score','deduction score','escore de dedução','puntuación de deducción','score de déduction'),
+ '32': ('open','open tiles','casas abertas','casillas abiertas','cases ouvertes'),
  '29': ('open','empty cells','casas vazias','casillas vacías','cases vides'),
 }
 

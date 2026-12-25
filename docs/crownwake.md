@@ -62,7 +62,7 @@ O gerador começa com uma disposição aleatória determinística de coroas, cal
 
 ## Diários
 
-A reserva contém 60 datas consecutivas a partir de 25/12/2026, incluindo todas as dificuldades. Nenhum tabuleiro ou solução circular coincide com uma fase da campanha nem com outro diário da reserva. O motor aceita uma semente e conjuntos de exclusão explícitos para gerar novos níveis com o mesmo critério. O arquivo de reserva é determinístico.
+A reserva certificada contém 60 tabuleiros, nas cinco dificuldades. O calendário público começa em 25/12/2026; o acervo diário usa o mesmo horizonte de reposição dos demais jogos e distribui uma dificuldade por dia em cada bloco de cinco. Nenhum tabuleiro ou solução circular coincide com uma fase da campanha nem com outro diário da reserva. O motor aceita uma semente e conjuntos de exclusão explícitos para gerar novos níveis com o mesmo critério. O arquivo de reserva é determinístico.
 
 ## Reprodução e testes
 

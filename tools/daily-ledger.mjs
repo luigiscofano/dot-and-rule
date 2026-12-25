@@ -1,14 +1,13 @@
 import {campaignLevels} from '../src/app/campaign-order.mjs';
 import {execFileSync} from 'node:child_process';
 import {readFileSync,writeFileSync} from 'node:fs';
-import {dailyStamp,dailyV3Start,legacyDailyPuzzle} from '../src/app/daily-menu.mjs';
+import {dailyCatalogStart,dailyStamp,dailyV3Start,legacyDailyPuzzle} from '../src/app/daily-menu.mjs';
 import {dailyArchiveStart} from '../src/app/daily-calendar.mjs';
 import {games,getLevel} from '../src/app/session.mjs';
 import {dailyFingerprint} from './daily-fingerprint.mjs';
 import {isExtremePressure,scheduledTier} from './daily-schedule.mjs';
 
 const dayMs=86_400_000;
-const start=Date.parse(dailyV3Start+'T00:00:00Z');
 const stamp=time=>new Date(time).toISOString().slice(0,10);
 export function writeDailyModule(ledger,path='src/app/daily-stock.mjs'){
   const stock=Object.fromEntries(Object.keys(ledger.games).sort().map(id=>[id,Object.fromEntries(
@@ -25,9 +24,10 @@ export function validateDailyLedger(ledger){
     throw new Error('O acervo não corresponde ao catálogo.');
   let end;
   for(const {id} of games){
+    const start=Date.parse(dailyCatalogStart(id)+'T00:00:00Z');
     const seen=new Set();
     for(const {data} of campaignLevels(id))seen.add(dailyFingerprint(id,data));
-    for(let t=Date.parse(dailyArchiveStart+'T00:00:00Z');t<start;t+=dayMs)
+    for(let t=Date.parse(dailyArchiveStart+'T00:00:00Z');dailyCatalogStart(id)===dailyV3Start&&t<start;t+=dayMs)
       seen.add(dailyFingerprint(id,getLevel(legacyDailyPuzzle(new Date(t),id).key)));
     const entries=Object.entries(ledger.games[id]??{}).sort(([a],[b])=>a.localeCompare(b));
     if(!entries.length)throw new Error('Falta estoque para '+id);

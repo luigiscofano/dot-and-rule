@@ -37,7 +37,7 @@ async function assertStage(page,title){
 }
 
 // Prepara a solução até a última jogada; a vitória ainda ocorre por clique
-// real no tabuleiro em todos os dezesseis jogos, sem chamar a animação no teste.
+// real no tabuleiro em todos os jogos, sem chamar a animação no teste.
 function almostSolved(id){
   const key=id+':1',level=getLevel(key),session=newSession(level);
   const result=completeBoard(id,level,session.board);
@@ -98,7 +98,7 @@ async function checkAllVictoryHosts(browser,appUrl,browserName){
         assert.equal(await page.locator(stageSelector).count(),0,title+' · sem resíduo ao avançar');
         assert.equal(await page.locator('.victory').count(),0,title+' · fase seguinte começa limpa');
       }
-      console.log('Celebração E2 em 16 jogos · '+(touch?'celular':'computador'));
+      console.log('Celebração E2 em '+games.length+' jogos · '+(touch?'celular':'computador'));
     }finally{await context.close();}
   }
 }

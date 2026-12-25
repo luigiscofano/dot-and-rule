@@ -946,6 +946,28 @@ Retired from the live catalogue; preserved with rules, strategy and level design
 
 </details>
 
+<details>
+<summary>31 · Crownwake</summary>
+
+[Crownwake](docs/crownwake.md) — 100 phases. The centre sets the required crown total; count from each numbered seat to the first other crown, clockwise if crowned and counterclockwise otherwise.
+
+[![Crownwake](docs/edition/31-crownwake/practice.png)](docs/edition/31-crownwake/practice.png)
+
+[PDF](docs/edition/31-crownwake/manual.pdf) · [README](docs/edition/31-crownwake/README.md) · [Source](src/logic/crownwake.mjs)
+
+</details>
+
+<details>
+<summary>32 · Silk Mill</summary>
+
+[Silk Mill](docs/edition/32-silk-mill/ENGINE.md) — 100 phases. Different symbols: cross keeps paths straight; curves swap paths. Equal symbols: diamond transforms both circle → triangle → square → circle. Empty tiles are unfinished.
+
+[![Silk Mill](docs/edition/32-silk-mill/practice.png)](docs/edition/32-silk-mill/practice.png)
+
+[PDF](docs/edition/32-silk-mill/manual.pdf) · [README](docs/edition/32-silk-mill/README.md) · [Source](src/logic/silkmill.mjs)
+
+</details>
+
 <a id="books"></a>
 ## Books
 
@@ -1018,10 +1040,5 @@ Three thematic editions complement the per-game magazines: First steps (32), Wee
 </details>
 
 **On Paper library.** Open My booklets to create, edit or delete a named booklet. Pick a game and an optional end level to add a range (duplicates are skipped), expand the contiguous game groups to reorder individual levels, and choose a visual 1/2/4-puzzle A4 layout. Ready-made booklets is a separate shelf with three special editions and category filters. Existing saved layouts and print rules are unchanged.
-
-## Crownwake & Silk Mill
-
-- [Crownwake](docs/crownwake.md) — 100 phases. The centre sets the required crown total; count from each numbered seat to the first other crown, clockwise if crowned and counterclockwise otherwise.
-- [Silk Mill](docs/edition/32-silk-mill/ENGINE.md) — 100 phases. Different symbols: cross keeps paths straight; curves swap paths. Equal symbols: diamond transforms both circle → triangle → square → circle. Empty tiles are unfinished.
 
 `node --test tests/crownwake.test.mjs tests/silkmill.test.mjs`

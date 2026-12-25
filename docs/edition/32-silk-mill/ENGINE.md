@@ -50,7 +50,7 @@ e passagens de propagação. Não é uma medição empírica do tempo humano.
 | Muito difícil | 13–20 | 0–5 | 1–25 | 2–42 |
 | Extremo | 15–24 | 0–6 | 1–21 | 7–34 |
 
-São 60 desafios diários certificados, de 25/12/2026 em diante. Campanha e
+A reserva tem 60 desafios certificados. O calendário público começa em 25/12/2026, usa a mesma data final de reposição dos demais jogos e programa as cinco dificuldades em blocos de cinco dias. Campanha e
 diários não repetem tabuleiro (considerando rotação cíclica dos rótulos e
 transposição) nem arranjo de solução (considerando transposição). A
 geração por semente é determinística. Após o período certificado, o sistema
