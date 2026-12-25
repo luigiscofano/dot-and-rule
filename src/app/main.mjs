@@ -544,6 +544,8 @@ function render() {
 
 
   if(menu){
+    // Retira o estilo da partida ao retornar a qualquer página geral.
+    delete root.dataset.playCategory;
     victoryFrame=null;victoryRecord=null;clock.pause();clockKey=null;
     liveStatus.textContent='';
     const stored=writeSave(storage,save);
@@ -560,6 +562,7 @@ function render() {
     return;
   }
   const s = gameState(), game = gameFor(id()), done = won(id(),level,s);
+  root.dataset.playCategory=game.group;
   if(clockKey!==save.active){clock.reset(s.elapsedMs??0);clockKey=save.active;}
   if(!save.timer)s.timedAttempt=false;
   if(!save.timer||done||document.hidden)clock.pause();else clock.resume();

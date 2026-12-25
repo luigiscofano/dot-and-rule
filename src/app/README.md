@@ -182,3 +182,8 @@ O diário de Progresso agrupa os sete dias reais mais recentes e os desafios de 
 A estante No Papel separa cadernos próprios de revistas prontas. O estado de navegação fica em main.mjs; os grupos contíguos e capas são apresentados por hub-extras.mjs. Intervalos respeitam a ordem da campanha, sem repetir chaves; a ordem individual e o layout persistente continuam no modelo original.
 
 Crownwake (31) usa assentos em anel e três estados (vazio, coroa, ×); Silk Mill (32) usa fios que seguem retos, trocam de caminho ou avançam juntos no ciclo. Ambos têm 100 fases, tutorial independente, dicas dedutivas e SVG para impressão. Consulte as fichas dos dois jogos em [Edição](../../docs/edition/README.md).
+
+
+### Ludo, somente durante a partida
+
+`play-ludo.css` é carregado após as folhas editoriais; o atributo `data-play-category` no elemento do aplicativo é definido a partir de `game.group` em cada renderização de partida e removido nas páginas gerais. Isso restringe a cor, as bordas e os relevos aos controles de jogo e aos diálogos que a partida abre, preservando o tema claro/escuro, as dicas neutras, a geometria do tabuleiro, o catálogo e a impressão.
