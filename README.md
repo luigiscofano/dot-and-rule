@@ -1021,7 +1021,7 @@ Three thematic editions complement the per-game magazines: First steps (32), Wee
 
 ## Crownwake & Silk Mill
 
-- [Crownwake](docs/crownwake.md) — 100 phases; directional crown distances.
-- [Silk Mill](docs/edition/32-silk-mill/ENGINE.md) — 100 phases; symbol routing.
+- [Crownwake](docs/crownwake.md) — 100 phases. The centre sets the required crown total; count from each numbered seat to the first other crown, clockwise if crowned and counterclockwise otherwise.
+- [Silk Mill](docs/edition/32-silk-mill/ENGINE.md) — 100 phases. Different symbols: cross keeps paths straight; curves swap paths. Equal symbols: diamond transforms both circle → triangle → square → circle. Empty tiles are unfinished.
 
 `node --test tests/crownwake.test.mjs tests/silkmill.test.mjs`

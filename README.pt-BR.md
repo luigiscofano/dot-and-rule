@@ -1017,7 +1017,7 @@ Além das revistas por jogo, as edições temáticas são Primeiros passos (32),
 
 ## Crownwake & Silk Mill
 
-- [Crownwake](docs/crownwake.md) — 100 phases; directional crown distances.
-- [Silk Mill](docs/edition/32-silk-mill/ENGINE.md) — 100 phases; symbol routing.
+- [Crownwake](docs/crownwake.md) — 100 fases. O centro indica o total de coroas; de cada assento numerado, conte até a primeira outra coroa no sentido horário se tiver coroa e anti-horário caso contrário.
+- [Silk Mill](docs/edition/32-silk-mill/ENGINE.md) — 100 fases. Símbolos diferentes: a cruz mantém os caminhos retos, as curvas os trocam. Símbolos iguais: o losango transforma os dois no ciclo círculo → triângulo → quadrado → círculo. Casa vazia indica etapa não resolvida.
 
 `node --test tests/crownwake.test.mjs tests/silkmill.test.mjs`

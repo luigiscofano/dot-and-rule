@@ -1021,7 +1021,7 @@ Les éditions thématiques sont Premiers pas (32), Défi de la semaine (28) et P
 
 ## Crownwake & Silk Mill
 
-- [Crownwake](docs/crownwake.md) — 100 phases; directional crown distances.
-- [Silk Mill](docs/edition/32-silk-mill/ENGINE.md) — 100 phases; symbol routing.
+- [Crownwake](docs/crownwake.md) — 100 niveaux. Le centre indique le total de couronnes ; comptez jusqu’à la première autre couronne dans le sens horaire si le siège est couronné, en sens inverse sinon.
+- [Silk Mill](docs/edition/32-silk-mill/ENGINE.md) — 100 niveaux. Symboles différents : la croix garde les chemins droits, les courbes les échangent. Symboles identiques : le losange transforme les deux selon le cycle cercle → triangle → carré → cercle. Une case vide reste à résoudre.
 
 `node --test tests/crownwake.test.mjs tests/silkmill.test.mjs`

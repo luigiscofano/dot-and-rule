@@ -1021,7 +1021,7 @@ Las revistas temáticas son Primeros pasos (32), Reto de la semana (28) y Para e
 
 ## Crownwake & Silk Mill
 
-- [Crownwake](docs/crownwake.md) — 100 phases; directional crown distances.
-- [Silk Mill](docs/edition/32-silk-mill/ENGINE.md) — 100 phases; symbol routing.
+- [Crownwake](docs/crownwake.md) — 100 fases. El centro indica el total de coronas; cuenta desde cada asiento numerado hasta la primera otra corona en sentido horario si tiene corona y antihorario si no.
+- [Silk Mill](docs/edition/32-silk-mill/ENGINE.md) — 100 fases. Símbolos distintos: la cruz mantiene los caminos rectos y las curvas los intercambian. Símbolos iguales: el rombo transforma ambos en el ciclo círculo → triángulo → cuadrado → círculo. Una casilla vacía queda por resolver.
 
 `node --test tests/crownwake.test.mjs tests/silkmill.test.mjs`

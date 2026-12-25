@@ -1,7 +1,17 @@
 // Texto único usado pelas quatro traduções, exemplos e folhas de papel.
 export const newRules={
- '31':['Place the stated number of crowns. From a crowned seat count clockwise to the next crown; from an empty seat count counterclockwise. Each clue is that distance in steps.','Coloque o total indicado de coroas. De um assento coroado, conte no sentido horário até a próxima coroa; de um vazio, conte no sentido anti-horário. Cada pista indica essa distância em passos.','Coloca el número indicado de coronas. Desde un asiento coronado, cuenta en sentido horario hasta la siguiente corona; desde uno vacío, en sentido antihorario. Cada pista indica esa distancia en pasos.','Placez le nombre indiqué de couronnes. Depuis un siège couronné, comptez dans le sens horaire jusqu’à la couronne suivante ; depuis un siège vide, dans le sens inverse. Chaque indice indique cette distance en pas.'],
- '32':['Route every symbol from top and left to the indicated exit. Different symbols may continue straight or swap; equal symbols must both advance one step in the cycle circle → triangle → square → circle.','Conduza os símbolos do topo e da esquerda às saídas indicadas. Símbolos diferentes seguem retos ou trocam de caminho; iguais devem avançar juntos no ciclo círculo → triângulo → quadrado → círculo.','Lleva los símbolos de arriba y de la izquierda a las salidas indicadas. Los diferentes siguen rectos o intercambian caminos; los iguales avanzan juntos en el ciclo círculo → triángulo → cuadrado → círculo.','Menez les symboles du haut et de gauche aux sorties indiquées. Les symboles différents continuent tout droit ou échangent leurs chemins ; les identiques avancent ensemble dans le cycle cercle → triangle → carré → cercle.']
+ '31':[
+  'Place exactly the number of crowns shown in the centre. Each numbered seat counts steps to the first other crown: clockwise if it has a crown, counterclockwise if it does not. Do not count the starting seat; × marks a seat without a crown.',
+  'Coloque exatamente o total de coroas indicado no centro. Cada assento numerado conta os passos até a primeira outra coroa: no sentido horário se tiver coroa, anti-horário se não tiver. Não conte o próprio assento; o × marca um assento sem coroa.',
+  'Coloca exactamente el total de coronas indicado en el centro. Cada asiento numerado cuenta los pasos hasta la primera otra corona: en sentido horario si tiene corona, antihorario si no. No cuentes el asiento de partida; × marca un asiento sin corona.',
+  'Placez exactement le nombre de couronnes indiqué au centre. Chaque siège numéroté compte les pas jusqu’à la première autre couronne : dans le sens horaire s’il est couronné, dans le sens inverse sinon. Ne comptez pas le siège de départ ; × marque un siège sans couronne.'
+ ],
+ '32':[
+  'Guide the symbols from the top and left to the matching exits (bottom and right). With different symbols, a cross sends each straight on and curves swap their paths. With equal symbols, a diamond is required: both change from circle to triangle, triangle to square, or square to circle. An empty tile is unfinished.',
+  'Conduza os símbolos do topo e da esquerda às saídas correspondentes (embaixo e à direita). Com símbolos diferentes, a cruz segue reto e as curvas trocam os caminhos. Com símbolos iguais, o losango é obrigatório: os dois mudam de círculo para triângulo, triângulo para quadrado ou quadrado para círculo. Uma casa vazia ainda não foi resolvida.',
+  'Guía los símbolos de arriba y de la izquierda a las salidas correspondientes (abajo y a la derecha). Con símbolos diferentes, la cruz sigue recto y las curvas intercambian caminos. Con símbolos iguales, el rombo es obligatorio: ambos cambian de círculo a triángulo, de triángulo a cuadrado o de cuadrado a círculo. Una casilla vacía aún no está resuelta.',
+  'Guidez les symboles du haut et de gauche vers les sorties correspondantes (en bas et à droite). Avec des symboles différents, la croix les laisse aller tout droit et les courbes échangent leurs chemins. Avec des symboles identiques, le losange est obligatoire : tous deux passent du cercle au triangle, du triangle au carré ou du carré au cercle. Une case vide reste à résoudre.'
+ ]
 };
 export const newGameCopy={
  'rule-31':newRules['31'],'rule-32':newRules['32'],
@@ -29,6 +39,8 @@ export const newCaptions={
  ['Haz coincidir los símbolos en las salidas.','Salidas correctas','Salida incorrecta','Iguales avanzan juntos; distintos siguen o intercambian.'],
  ['Faites correspondre les symboles aux sorties.','Sorties correctes','Sortie incorrecte','Identiques : avancent ensemble ; différents : continuent ou échangent.']]
 };
+// Reutiliza a explicação completa nas regras rápidas, sem duplicar o texto.
+for(const id of ['31','32'])newCaptions[id].forEach((caption,i)=>{caption[0]=newRules[id][i];});
 
 const reasons={
  'silk-equal-input':['The incoming symbols are equal.','Os símbolos que chegam são iguais.','Los símbolos que llegan son iguales.','Les symboles entrants sont identiques.'],
