@@ -1157,8 +1157,9 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
 .crownwake-board{position:relative;aspect-ratio:1;max-width:100%;width:min(100%,36rem);margin:auto}
 .new-game-ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .crown-seat{position:absolute;transform:translate(-50%,-50%);width:var(--seat-size);aspect-ratio:1}
-.crown-seat .ring-peg{width:100%;height:100%;min-width:0;min-height:0;background:var(--paper);border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;padding:15%}
+.crown-seat .ring-peg{position:relative;width:100%;height:100%;min-width:0;min-height:0;background:var(--paper);border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;padding:15%}
 .crown-seat .ring-peg svg{width:100%;color:var(--red)}
+.crown-seat .ring-peg .crown-exclusion{position:absolute;inset:18%;width:64%;height:64%;color:var(--fade);pointer-events:none}
 .crown-seat-dot{display:block;background:var(--fine);width:10%;aspect-ratio:1;border-radius:50%;margin:auto}
 .crown-clue{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:var(--ink);color:var(--paper);font-weight:bold;width:7%;aspect-ratio:1;display:grid;place-items:center;font-size:clamp(.6rem,3.3cqi,1.15rem)}
 .crown-center{position:absolute;inset:38%;display:grid;place-items:center;align-content:center;gap:.25em;border-radius:50%;border:1px solid var(--fine);font-weight:bold}
