@@ -22,10 +22,10 @@
   #app[data-play-category] .play-mast .catalog-mast-brand{gap:2px}
   #app[data-play-category] .play-mast .catalog-mast-subtitle{font-size:10px;text-transform:none;letter-spacing:.025em}
   #app[data-play-category] .play-layout{margin:8px 0 28px;gap:12px;align-items:start}
-  #app[data-play-category] .intro{border:1px solid var(--oficina-edge);background:var(--oficina-stage);padding:11px 10px 12px;border-radius:18px;box-shadow:0 3px 0 var(--oficina-shadow);}
-  #app[data-play-category] .play-heading{grid-template-columns:auto minmax(0,1fr) 44px;gap:9px}
+  #app[data-play-category] .intro{--oficina-intro-pad:10px;border:1px solid var(--oficina-edge);background:var(--oficina-stage);padding:11px var(--oficina-intro-pad) 12px;border-radius:18px;box-shadow:0 3px 0 var(--oficina-shadow);}
+  #app[data-play-category] .play-heading{grid-template-columns:auto minmax(0,1fr) 46px;gap:9px}
   #app[data-play-category] .play-menu{border-radius:12px;background:var(--oficina-tint);color:var(--ink);border-color:var(--oficina-edge);font-weight:750;padding:0 9px;min-width:56px;min-height:44px;box-shadow:none}
-  #app[data-play-category] .play-heading-controls .game-options-toggle{border-radius:12px;min-width:44px;background:var(--oficina-stage);border:1px solid var(--oficina-edge);box-shadow:none}
+  #app[data-play-category] .play-heading-controls .game-options-toggle{border-radius:12px;min-width:46px;min-height:46px;background:var(--oficina-stage);border:1px solid var(--oficina-edge);box-shadow:none}
   #app[data-play-category] .play-heading h1 {
     font-size:clamp(24px,6.5vw,36px);
     margin:0;
@@ -39,7 +39,7 @@
   #app[data-play-category] .play-phase .phase-toggle{background:var(--oficina-stage);border:1px solid var(--oficina-edge)}
   #app[data-play-category] .play-phase .phase-toggle .eyebrow{font:750 13px/1.2 system-ui,sans-serif;text-transform:none;letter-spacing:0;color:var(--ink)}
   #app[data-play-category] .play-phase .phase-toggle[aria-pressed=true],#app[data-play-category] .play-phase:not(:has(.daily-phase-label)) .phase-toggle{background:var(--oficina-tint);color:var(--ink);border-color:var(--oficina-mark)}
-  #app[data-play-category] .attempt-timer{margin:10px 0 0;padding:6px 11px;border-radius:999px;background:var(--oficina-bg);font-size:14px}
+  #app[data-play-category] .attempt-timer{margin:10px 0 0;margin-inline-start:calc(4px - var(--oficina-intro-pad));padding:0;background:transparent;font-size:14px}
   #app[data-play-category] .field{background:var(--oficina-stage);border:1px solid var(--oficina-edge);border-radius:17px;padding:5px;box-shadow:0 3px 0 var(--oficina-shadow);}
   #app[data-play-category] .field :is(.board,.graph){border-radius:5px}
   #app[data-play-category] .field .board:has(.cell){box-shadow:none}
@@ -79,7 +79,7 @@
   body:has(#app[data-play-category]) .tutorial-comparison>figure{background:var(--oficina-bg);border-radius:12px;border-color:var(--oficina-edge)}
   @media(min-width:920px){
     #app[data-play-category] .play-layout{gap:16px 22px;margin-top:16px;grid-template-columns:minmax(0,calc(var(--adaptive-board,660px) + 32px)) minmax(280px,390px);}
-    #app[data-play-category] .intro{padding:16px 20px}
+    #app[data-play-category] .intro{--oficina-intro-pad:20px;padding:16px var(--oficina-intro-pad)}
     #app[data-play-category] .play-heading{grid-template-columns:80px minmax(0,1fr) 48px}
     #app[data-play-category] .play-heading h1{font-size:36px;text-align:left}
     #app[data-play-category] .play-phase{max-width:360px;margin:12px 0 0}
@@ -87,5 +87,5 @@
     #app[data-play-category] .play-layout .field{justify-items:center;}
     #app[data-play-category] .play-help-slot .game-help{border:1px solid var(--oficina-edge);border-radius:13px;background:var(--oficina-stage);padding:11px 15px;box-shadow:0 3px 0 var(--oficina-shadow);font-weight:750}
   }
-  @media(max-width:360px){#app[data-play-category] .play-heading{gap:5px}#app[data-play-category] .intro{padding:8px 7px}#app[data-play-category] .play-heading h1{font-size:24px}}
+  @media(max-width:360px){#app[data-play-category] .play-heading{gap:5px}#app[data-play-category] .intro{--oficina-intro-pad:7px;padding:8px var(--oficina-intro-pad)}#app[data-play-category] .play-heading h1{font-size:24px}}
 }
