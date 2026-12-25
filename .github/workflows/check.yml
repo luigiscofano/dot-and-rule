@@ -37,6 +37,7 @@ jobs:
           done
           node tests/browser.mjs
           node tests/click-reversal-browser.mjs
+          node tests/perforate-drag-browser.mjs
           node tests/editorial-browser.mjs
           node tests/campaign-badges-browser.mjs
           node tests/expert-browser.mjs
@@ -76,4 +77,5 @@ jobs:
           done
           node tests/browser.mjs
           node tests/click-reversal-browser.mjs
+          node tests/perforate-drag-browser.mjs
           if [ "$DAR_BROWSER" = webkit ]; then node tests/mobile-viewport-browser.mjs; fi

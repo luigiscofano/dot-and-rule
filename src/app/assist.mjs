@@ -1,4 +1,4 @@
-import { chooseCell, chooseShape, redo } from './session.mjs';
+import { chooseCell, choosePerforateDrag, chooseShape, redo } from './session.mjs';
 import { nextCellMark, setCellMark } from './cell-cycles.mjs';
 import {completeBoard} from '../logic/completion.mjs';
 
@@ -16,6 +16,7 @@ export function playMove(id,level,s,kind,value,{assisted=false,priorCycle,mark}=
   const opts={free:true,priorCycle};
   const chosen=kind==='cycle'?nextCellMark(id,level,s,value,priorCycle):mark;
   const attempt=target=>kind==='shape'?chooseShape(level,target,value,id,opts):
+    kind==='perforate-pair'?(id==='22'?choosePerforateDrag(level,target,value,mark,opts):null):
     kind==='cycle'||kind==='direct'?setCellMark(id,level,target,value,chosen):chooseCell(id,level,target,value,opts);
   // Quando já há quatro emissores, o próximo toque ainda pode marcar o X.
   const limitRejection=reason=>kind==='cycle'&&reason==='pulse-four'?{reason,cycle:chosen}:{reason};

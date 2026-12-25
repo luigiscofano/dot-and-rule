@@ -32,6 +32,7 @@ import {quickRules} from './quick-rules.mjs';
 import {canPrintFromBoard,printPhase,printPhaseLabel,printableBooklet,printSheets,printableMagazine,magazineKeys,magazineLabels,mixedMagazine,mixedMagazineIds} from './print-phase.mjs';
 import {revealHintNotice} from './hint-viewport.mjs';
 import {installPlayViewport} from './mobile-viewport.mjs';
+import {installPerforateDrag} from './perforate-drag.mjs';
 import {boardKeydown,focusAfterAction} from './keyboard.mjs';
 import {catalogGroups,catalogNumbers,entranceCopy,gameFromHash,gameMenu,showOpening,themeIcon,wordmark} from './entrance.mjs';
 import {enableButtonMotion} from './button-motion.mjs';
@@ -678,6 +679,21 @@ function render() {
   }
   if(celebrate)celebrateVictory(root,{reducedMotion:save.reduceMotion});
 }
+installPerforateDrag(root,{
+  current:()=>{
+    if(menu||id()!=='22')return null;
+    const session=gameState();
+    return {level,session};
+  },
+  commit:(from,to)=>{
+    const s=gameState();
+    if(generation)cancelGeneration();
+    message=null;clearPendingMove();openPanel=null;
+    const moved=applyMove('22',s,'perforate-pair',from,to);
+    render();
+    if(moved)root.querySelector(`[data-action="c${to}"]`)?.setAttribute('data-piece-arrive','');
+  },
+});
 root.addEventListener('click',event=>{
   const pressed = event.target.closest('button[data-action]');
   if (!pressed) {

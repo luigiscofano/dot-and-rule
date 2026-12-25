@@ -63,6 +63,8 @@ A CI também conclui e recarrega cada fase inicial em Chromium.
 Overprint, a solução das âncoras, a variedade de 900 sementes, a rejeição de
 empates entre cópias e o caso da casa central impressa uma única vez.
 
+`perforate-drag.test.mjs` verifica o arrasto atômico no motor, nos dois sentidos, e a rejeição de marcas incompatíveis, sobreposição e jogadas impossíveis no modo assistido. `perforate-drag-browser.mjs` reproduz arrastos reais com mouse e toque em Chromium, cliques, cancelamento, seleção, desfazer, remoção e teclado; Firefox e WebKit verificam também o fluxo com mouse.
+
 `covers.test.mjs` verifica as cinco âncoras e cinco fases novas de cada
 jogo de cobertura, 900 sementes, desfazer/refazer, pares que cruzam a
 borda de pistas e retângulos válidos com apenas uma casa de largura.

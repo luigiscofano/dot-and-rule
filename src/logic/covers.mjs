@@ -131,6 +131,15 @@ export function chooseCoverPair(id,l,selected,i,shapes,{free=false}={}){
   return free||solveCovers(id,l,{placed:next,limit:1}).length?{next}:{error:'cover-conflict'};
 }
 
+// Arrasto só cria peças entre duas marcas livres de tipos opostos. Uma
+// soltura inválida não é um toque: não seleciona nem remove uma peça.
+export function perforateDragPair(level,shapes,from,to,{free=false}={}){
+  const opposite=(level.solid.includes(from)&&level.hollow.includes(to))||
+    (level.hollow.includes(from)&&level.solid.includes(to));
+  if(!opposite||Object.entries(shapes).some(([a,b])=>[from,to].includes(+a)||[from,to].includes(b)))return null;
+  return chooseCoverPair('22',level,from,to,shapes,{free});
+}
+
 function makeUnderpass(w,random){
   const level={w,h:w,c:{}}, all=range(w*w), shapes=all.map(()=>random(2));
   // Um conjunto aleatório de pistas cresce até cobrir as casas sem vizinha numerada.
