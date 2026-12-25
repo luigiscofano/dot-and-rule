@@ -24,6 +24,7 @@ test('regras rápidas mostram a configuração resolvida e o contraste, sem cont
     assert.match(html,/rule-example-bad/);
     assert.doesNotMatch(html,/<button|data-action=/,id);
     assert.equal((html.match(/class="quick-illustration"/g)||[]).length,2);
+    if(['31','32'].includes(id))assert.equal((html.match(/class="quick-change"/g)||[]).length,2);
   }
 });
 

@@ -5,7 +5,24 @@ import {tandemPairs} from './session.mjs';
 // Desenhos vetoriais dos exemplos didáticos aprovados. O viewBox reserva margem
 // para pistas externas e realces; as peças usam as mesmas coordenadas do motor.
 export function quickRulePlate(id,example,kind,lang) {
-  if(id==="31"||id==="32")return (id==="31"?printCrown:printSilk)(example.level,example[kind].board.shapes).replace("<svg ","<svg class=\"quick-rule-plate\" ").replaceAll("#111","var(--ink)").replaceAll("white","var(--paper)").replaceAll("#fff","var(--paper)");
+  if(id==='31'||id==='32'){
+    const l=example.level,focus=kind==='good'?example.focus:example.badFocus;
+    const svg=(id==='31'?printCrown:printSilk)(l,example[kind].board.shapes)
+      .replace('<svg ','<svg class="quick-rule-plate" ')
+      .replaceAll('#111','var(--ink)').replaceAll('white','var(--paper)').replaceAll('#fff','var(--paper)');
+    // Mesmo espaço interno dos desenhos de impressão: o realce nunca
+    // intercepta as pistas externas, nem ultrapassa a casa ou o anel.
+    const color=kind==='good'?'var(--rule-positive)':'var(--red)';
+    const border=`class="quick-change" fill="none" stroke="${color}" stroke-width="1.8" stroke-dasharray="3 2"`;
+    const marks=focus.map(i=>{
+      if(id==='31'){
+        const angle=i*2*Math.PI/l.size,rad=Math.min(15,110/l.size)-2;
+        return `<circle ${border} cx="${100+64*Math.sin(angle)}" cy="${100-64*Math.cos(angle)}" r="${rad}"/>`;
+      }
+      return `<rect ${border} x="${(i%l.w+1)*32+2.5}" y="${(Math.floor(i/l.w)+1)*32+2.5}" width="27" height="27" rx="2"/>`;
+    }).join('');
+    return svg.replace('</svg>',marks+'</svg>');
+  }
   const ink='var(--ink)',red='var(--red)',blue='var(--rule-link)',teal='var(--rule-positive)',paper='var(--paper)',faint='var(--fine)',shade='var(--wash)';
   const p=[];const add=s=>p.push(s);
   const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
