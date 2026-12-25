@@ -10,36 +10,32 @@ export const crownwakeDaily = {
       "crowns": 6,
       "clues": [
         {
-          "seat": 2,
+          "edge": 2,
+          "value": 3
+        },
+        {
+          "edge": 3,
           "value": 2
         },
         {
-          "seat": 3,
+          "edge": 7,
           "value": 2
         },
         {
-          "seat": 5,
+          "edge": 8,
           "value": 2
         },
         {
-          "seat": 7,
-          "value": 2
+          "edge": 11,
+          "value": 6
         },
         {
-          "seat": 8,
-          "value": 1
+          "edge": 12,
+          "value": 6
         },
         {
-          "seat": 10,
-          "value": 1
-        },
-        {
-          "seat": 13,
-          "value": 2
-        },
-        {
-          "seat": 15,
-          "value": 4
+          "edge": 16,
+          "value": 6
         }
       ],
       "solution": [
@@ -73,32 +69,28 @@ export const crownwakeDaily = {
       "crowns": 4,
       "clues": [
         {
-          "seat": 0,
+          "edge": 0,
           "value": 3
         },
         {
-          "seat": 1,
+          "edge": 2,
+          "value": 3
+        },
+        {
+          "edge": 3,
           "value": 1
         },
         {
-          "seat": 2,
-          "value": 2
-        },
-        {
-          "seat": 3,
-          "value": 1
-        },
-        {
-          "seat": 4,
+          "edge": 5,
           "value": 4
         },
         {
-          "seat": 6,
-          "value": 2
+          "edge": 6,
+          "value": 4
         },
         {
-          "seat": 9,
-          "value": 1
+          "edge": 9,
+          "value": 2
         }
       ],
       "solution": [
@@ -116,6 +108,67 @@ export const crownwakeDaily = {
     }
   ],
   "2026-12-27": [
+    "extreme",
+    {
+      "type": "crownwake",
+      "size": 19,
+      "w": 19,
+      "h": 1,
+      "crowns": 7,
+      "clues": [
+        {
+          "edge": 0,
+          "value": 6
+        },
+        {
+          "edge": 1,
+          "value": 1
+        },
+        {
+          "edge": 2,
+          "value": 1
+        },
+        {
+          "edge": 4,
+          "value": 4
+        },
+        {
+          "edge": 7,
+          "value": 4
+        },
+        {
+          "edge": 11,
+          "value": 1
+        },
+        {
+          "edge": 17,
+          "value": 6
+        }
+      ],
+      "solution": [
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2
+      ]
+    }
+  ],
+  "2026-12-28": [
     "easy",
     {
       "type": "crownwake",
@@ -125,99 +178,39 @@ export const crownwakeDaily = {
       "crowns": 4,
       "clues": [
         {
-          "seat": 0,
+          "edge": 0,
           "value": 1
         },
         {
-          "seat": 1,
+          "edge": 1,
           "value": 1
         },
         {
-          "seat": 2,
-          "value": 1
+          "edge": 2,
+          "value": 2
         },
         {
-          "seat": 3,
+          "edge": 3,
+          "value": 2
+        },
+        {
+          "edge": 4,
           "value": 4
         },
         {
-          "seat": 5,
-          "value": 2
+          "edge": 6,
+          "value": 4
         },
         {
-          "seat": 7,
-          "value": 2
+          "edge": 7,
+          "value": 4
         }
       ],
       "solution": [
-        2,
         1,
         1,
         1,
         2,
-        2,
-        2,
-        1
-      ]
-    }
-  ],
-  "2026-12-28": [
-    "extreme",
-    {
-      "type": "crownwake",
-      "size": 18,
-      "w": 18,
-      "h": 1,
-      "crowns": 8,
-      "clues": [
-        {
-          "seat": 0,
-          "value": 4
-        },
-        {
-          "seat": 2,
-          "value": 2
-        },
-        {
-          "seat": 4,
-          "value": 2
-        },
-        {
-          "seat": 6,
-          "value": 2
-        },
-        {
-          "seat": 8,
-          "value": 4
-        },
-        {
-          "seat": 10,
-          "value": 2
-        },
-        {
-          "seat": 16,
-          "value": 2
-        },
-        {
-          "seat": 17,
-          "value": 3
-        }
-      ],
-      "solution": [
-        2,
-        1,
-        1,
-        2,
-        1,
-        2,
-        1,
-        2,
-        1,
-        2,
-        2,
-        2,
-        1,
-        1,
         1,
         2,
         2,
@@ -235,36 +228,40 @@ export const crownwakeDaily = {
       "crowns": 6,
       "clues": [
         {
-          "seat": 1,
-          "value": 4
+          "edge": 1,
+          "value": 5
         },
         {
-          "seat": 2,
+          "edge": 2,
           "value": 2
         },
         {
-          "seat": 3,
-          "value": 1
-        },
-        {
-          "seat": 4,
+          "edge": 4,
           "value": 2
         },
         {
-          "seat": 6,
+          "edge": 5,
           "value": 2
         },
         {
-          "seat": 7,
-          "value": 1
-        },
-        {
-          "seat": 9,
-          "value": 1
-        },
-        {
-          "seat": 13,
+          "edge": 6,
           "value": 2
+        },
+        {
+          "edge": 8,
+          "value": 2
+        },
+        {
+          "edge": 9,
+          "value": 2
+        },
+        {
+          "edge": 11,
+          "value": 5
+        },
+        {
+          "edge": 12,
+          "value": 5
         }
       ],
       "solution": [
@@ -286,236 +283,138 @@ export const crownwakeDaily = {
     }
   ],
   "2026-12-30": [
-    "easy",
-    {
-      "type": "crownwake",
-      "size": 9,
-      "w": 9,
-      "h": 1,
-      "crowns": 4,
-      "clues": [
-        {
-          "seat": 0,
-          "value": 1
-        },
-        {
-          "seat": 1,
-          "value": 5
-        },
-        {
-          "seat": 2,
-          "value": 1
-        },
-        {
-          "seat": 3,
-          "value": 2
-        },
-        {
-          "seat": 4,
-          "value": 3
-        },
-        {
-          "seat": 6,
-          "value": 1
-        },
-        {
-          "seat": 8,
-          "value": 1
-        }
-      ],
-      "solution": [
-        1,
-        1,
-        2,
-        2,
-        2,
-        2,
-        1,
-        1,
-        2
-      ]
-    }
-  ],
-  "2026-12-31": [
-    "medium",
-    {
-      "type": "crownwake",
-      "size": 11,
-      "w": 11,
-      "h": 1,
-      "crowns": 4,
-      "clues": [
-        {
-          "seat": 0,
-          "value": 6
-        },
-        {
-          "seat": 2,
-          "value": 2
-        },
-        {
-          "seat": 3,
-          "value": 3
-        },
-        {
-          "seat": 4,
-          "value": 4
-        },
-        {
-          "seat": 5,
-          "value": 5
-        },
-        {
-          "seat": 6,
-          "value": 3
-        },
-        {
-          "seat": 10,
-          "value": 1
-        }
-      ],
-      "solution": [
-        1,
-        2,
-        2,
-        2,
-        2,
-        2,
-        1,
-        2,
-        2,
-        1,
-        1
-      ]
-    }
-  ],
-  "2027-01-01": [
-    "extreme",
-    {
-      "type": "crownwake",
-      "size": 18,
-      "w": 18,
-      "h": 1,
-      "crowns": 7,
-      "clues": [
-        {
-          "seat": 4,
-          "value": 4
-        },
-        {
-          "seat": 6,
-          "value": 3
-        },
-        {
-          "seat": 8,
-          "value": 2
-        },
-        {
-          "seat": 9,
-          "value": 3
-        },
-        {
-          "seat": 11,
-          "value": 2
-        },
-        {
-          "seat": 13,
-          "value": 2
-        },
-        {
-          "seat": 14,
-          "value": 1
-        },
-        {
-          "seat": 15,
-          "value": 3
-        }
-      ],
-      "solution": [
-        1,
-        2,
-        2,
-        2,
-        2,
-        1,
-        1,
-        2,
-        2,
-        1,
-        2,
-        2,
-        1,
-        1,
-        2,
-        1,
-        2,
-        2
-      ]
-    }
-  ],
-  "2027-01-02": [
     "expert",
     {
       "type": "crownwake",
       "size": 16,
       "w": 16,
       "h": 1,
-      "crowns": 6,
+      "crowns": 7,
       "clues": [
         {
-          "seat": 0,
-          "value": 4
-        },
-        {
-          "seat": 1,
-          "value": 3
-        },
-        {
-          "seat": 4,
-          "value": 5
-        },
-        {
-          "seat": 9,
+          "edge": 2,
           "value": 1
         },
         {
-          "seat": 10,
+          "edge": 3,
           "value": 1
         },
         {
-          "seat": 12,
-          "value": 5
+          "edge": 4,
+          "value": 8
         },
         {
-          "seat": 14,
+          "edge": 5,
+          "value": 8
+        },
+        {
+          "edge": 10,
+          "value": 8
+        },
+        {
+          "edge": 11,
+          "value": 8
+        },
+        {
+          "edge": 13,
           "value": 2
         },
         {
-          "seat": 15,
-          "value": 3
+          "edge": 14,
+          "value": 2
+        },
+        {
+          "edge": 15,
+          "value": 1
+        }
+      ],
+      "solution": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        1
+      ]
+    }
+  ],
+  "2026-12-31": [
+    "extreme",
+    {
+      "type": "crownwake",
+      "size": 20,
+      "w": 20,
+      "h": 1,
+      "crowns": 7,
+      "clues": [
+        {
+          "edge": 1,
+          "value": 1
+        },
+        {
+          "edge": 6,
+          "value": 6
+        },
+        {
+          "edge": 8,
+          "value": 2
+        },
+        {
+          "edge": 10,
+          "value": 1
+        },
+        {
+          "edge": 11,
+          "value": 1
+        },
+        {
+          "edge": 12,
+          "value": 1
+        },
+        {
+          "edge": 16,
+          "value": 8
+        },
+        {
+          "edge": 19,
+          "value": 8
         }
       ],
       "solution": [
         2,
         1,
-        2,
-        2,
         1,
         2,
         2,
         2,
         2,
+        2,
+        1,
+        2,
         1,
         1,
         1,
         1,
+        2,
+        2,
+        2,
         2,
         2,
         2
       ]
     }
   ],
-  "2027-01-03": [
+  "2027-01-01": [
     "hard",
     {
       "type": "crownwake",
@@ -525,91 +424,195 @@ export const crownwakeDaily = {
       "crowns": 5,
       "clues": [
         {
-          "seat": 2,
-          "value": 2
+          "edge": 0,
+          "value": 6
         },
         {
-          "seat": 4,
-          "value": 4
+          "edge": 2,
+          "value": 6
         },
         {
-          "seat": 5,
-          "value": 5
-        },
-        {
-          "seat": 6,
+          "edge": 3,
           "value": 1
         },
         {
-          "seat": 7,
+          "edge": 4,
           "value": 3
         },
         {
-          "seat": 8,
-          "value": 1
+          "edge": 5,
+          "value": 3
         },
         {
-          "seat": 11,
-          "value": 1
+          "edge": 6,
+          "value": 3
+        }
+      ],
+      "solution": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2
+      ]
+    }
+  ],
+  "2027-01-02": [
+    "medium",
+    {
+      "type": "crownwake",
+      "size": 10,
+      "w": 10,
+      "h": 1,
+      "crowns": 4,
+      "clues": [
+        {
+          "edge": 0,
+          "value": 2
+        },
+        {
+          "edge": 1,
+          "value": 2
+        },
+        {
+          "edge": 2,
+          "value": 2
+        },
+        {
+          "edge": 3,
+          "value": 2
+        },
+        {
+          "edge": 4,
+          "value": 5
+        },
+        {
+          "edge": 5,
+          "value": 5
+        },
+        {
+          "edge": 7,
+          "value": 5
+        },
+        {
+          "edge": 8,
+          "value": 5
         }
       ],
       "solution": [
         1,
         2,
-        2,
-        2,
-        2,
-        2,
         1,
+        2,
         1,
         2,
         2,
-        1,
+        2,
+        2,
         1
       ]
     }
   ],
-  "2027-01-04": [
+  "2027-01-03": [
     "easy",
     {
       "type": "crownwake",
       "size": 8,
       "w": 8,
       "h": 1,
-      "crowns": 4,
+      "crowns": 3,
       "clues": [
         {
-          "seat": 0,
-          "value": 2
-        },
-        {
-          "seat": 2,
-          "value": 1
-        },
-        {
-          "seat": 4,
-          "value": 1
-        },
-        {
-          "seat": 5,
-          "value": 1
-        },
-        {
-          "seat": 6,
+          "edge": 1,
           "value": 4
         },
         {
-          "seat": 7,
-          "value": 1
+          "edge": 3,
+          "value": 4
+        },
+        {
+          "edge": 4,
+          "value": 4
+        },
+        {
+          "edge": 5,
+          "value": 2
+        },
+        {
+          "edge": 6,
+          "value": 2
+        },
+        {
+          "edge": 7,
+          "value": 2
         }
       ],
       "solution": [
         2,
+        1,
+        2,
+        2,
+        2,
+        1,
+        2,
+        1
+      ]
+    }
+  ],
+  "2027-01-04": [
+    "medium",
+    {
+      "type": "crownwake",
+      "size": 10,
+      "w": 10,
+      "h": 1,
+      "crowns": 5,
+      "clues": [
+        {
+          "edge": 0,
+          "value": 2
+        },
+        {
+          "edge": 4,
+          "value": 3
+        },
+        {
+          "edge": 5,
+          "value": 3
+        },
+        {
+          "edge": 6,
+          "value": 2
+        },
+        {
+          "edge": 7,
+          "value": 2
+        },
+        {
+          "edge": 8,
+          "value": 2
+        },
+        {
+          "edge": 9,
+          "value": 2
+        }
+      ],
+      "solution": [
+        1,
         2,
         1,
         1,
         2,
+        2,
         1,
+        2,
         1,
         2
       ]
@@ -625,35 +628,39 @@ export const crownwakeDaily = {
       "crowns": 8,
       "clues": [
         {
-          "seat": 0,
+          "edge": 1,
           "value": 4
         },
         {
-          "seat": 5,
-          "value": 2
-        },
-        {
-          "seat": 7,
-          "value": 2
-        },
-        {
-          "seat": 10,
+          "edge": 4,
           "value": 1
         },
         {
-          "seat": 13,
+          "edge": 5,
           "value": 2
         },
         {
-          "seat": 14,
-          "value": 5
+          "edge": 10,
+          "value": 2
         },
         {
-          "seat": 17,
+          "edge": 11,
           "value": 3
         },
         {
-          "seat": 19,
+          "edge": 15,
+          "value": 5
+        },
+        {
+          "edge": 17,
+          "value": 5
+        },
+        {
+          "edge": 18,
+          "value": 5
+        },
+        {
+          "edge": 19,
           "value": 1
         }
       ],
@@ -682,162 +689,165 @@ export const crownwakeDaily = {
     }
   ],
   "2027-01-06": [
-    "medium",
+    "expert",
     {
       "type": "crownwake",
-      "size": 10,
-      "w": 10,
+      "size": 17,
+      "w": 17,
       "h": 1,
-      "crowns": 4,
+      "crowns": 6,
       "clues": [
         {
-          "seat": 0,
+          "edge": 0,
+          "value": 3
+        },
+        {
+          "edge": 1,
           "value": 1
         },
         {
-          "seat": 1,
+          "edge": 2,
           "value": 2
         },
         {
-          "seat": 4,
-          "value": 1
-        },
-        {
-          "seat": 5,
-          "value": 1
-        },
-        {
-          "seat": 7,
-          "value": 1
-        },
-        {
-          "seat": 8,
+          "edge": 3,
           "value": 2
         },
         {
-          "seat": 9,
+          "edge": 7,
+          "value": 5
+        },
+        {
+          "edge": 9,
+          "value": 5
+        },
+        {
+          "edge": 11,
+          "value": 4
+        },
+        {
+          "edge": 13,
+          "value": 4
+        },
+        {
+          "edge": 14,
           "value": 4
         }
       ],
       "solution": [
         2,
-        2,
+        1,
+        1,
         2,
         1,
         2,
         1,
+        2,
+        2,
+        2,
+        2,
         1,
         2,
         2,
-        1
+        2,
+        1,
+        2
       ]
     }
   ],
   "2027-01-07": [
-    "expert",
+    "hard",
     {
       "type": "crownwake",
-      "size": 15,
-      "w": 15,
+      "size": 12,
+      "w": 12,
       "h": 1,
-      "crowns": 7,
+      "crowns": 6,
       "clues": [
         {
-          "seat": 0,
+          "edge": 0,
           "value": 1
         },
         {
-          "seat": 1,
-          "value": 3
-        },
-        {
-          "seat": 3,
+          "edge": 1,
           "value": 2
         },
         {
-          "seat": 5,
+          "edge": 2,
           "value": 2
         },
         {
-          "seat": 9,
-          "value": 2
+          "edge": 4,
+          "value": 1
         },
         {
-          "seat": 10,
+          "edge": 6,
           "value": 3
         },
         {
-          "seat": 12,
-          "value": 3
+          "edge": 8,
+          "value": 4
+        },
+        {
+          "edge": 10,
+          "value": 4
         }
       ],
       "solution": [
         1,
         1,
         2,
-        2,
         1,
         1,
-        2,
         1,
         2,
         2,
+        1,
         2,
-        1,
-        1,
         2,
         2
       ]
     }
   ],
   "2027-01-08": [
-    "hard",
+    "easy",
     {
       "type": "crownwake",
-      "size": 14,
-      "w": 14,
+      "size": 9,
+      "w": 9,
       "h": 1,
-      "crowns": 6,
+      "crowns": 4,
       "clues": [
         {
-          "seat": 0,
+          "edge": 0,
           "value": 1
         },
         {
-          "seat": 1,
-          "value": 4
+          "edge": 1,
+          "value": 5
         },
         {
-          "seat": 7,
+          "edge": 3,
+          "value": 5
+        },
+        {
+          "edge": 4,
+          "value": 5
+        },
+        {
+          "edge": 6,
           "value": 1
         },
         {
-          "seat": 8,
+          "edge": 7,
           "value": 2
         },
         {
-          "seat": 10,
-          "value": 4
-        },
-        {
-          "seat": 11,
-          "value": 1
-        },
-        {
-          "seat": 12,
+          "edge": 8,
           "value": 2
-        },
-        {
-          "seat": 13,
-          "value": 1
         }
       ],
       "solution": [
-        1,
-        1,
-        2,
-        2,
-        2,
         1,
         1,
         2,
@@ -851,105 +861,97 @@ export const crownwakeDaily = {
     }
   ],
   "2027-01-09": [
-    "extreme",
-    {
-      "type": "crownwake",
-      "size": 19,
-      "w": 19,
-      "h": 1,
-      "crowns": 7,
-      "clues": [
-        {
-          "seat": 2,
-          "value": 1
-        },
-        {
-          "seat": 5,
-          "value": 2
-        },
-        {
-          "seat": 7,
-          "value": 2
-        },
-        {
-          "seat": 11,
-          "value": 2
-        },
-        {
-          "seat": 12,
-          "value": 3
-        },
-        {
-          "seat": 14,
-          "value": 2
-        },
-        {
-          "seat": 15,
-          "value": 1
-        },
-        {
-          "seat": 18,
-          "value": 3
-        }
-      ],
-      "solution": [
-        2,
-        2,
-        1,
-        1,
-        2,
-        2,
-        2,
-        1,
-        2,
-        1,
-        2,
-        2,
-        2,
-        2,
-        1,
-        2,
-        1,
-        2,
-        1
-      ]
-    }
-  ],
-  "2027-01-10": [
     "medium",
     {
       "type": "crownwake",
-      "size": 10,
-      "w": 10,
+      "size": 11,
+      "w": 11,
       "h": 1,
       "crowns": 4,
       "clues": [
         {
-          "seat": 0,
-          "value": 3
-        },
-        {
-          "seat": 2,
-          "value": 1
-        },
-        {
-          "seat": 3,
+          "edge": 1,
           "value": 2
         },
         {
-          "seat": 4,
-          "value": 3
-        },
-        {
-          "seat": 5,
-          "value": 1
-        },
-        {
-          "seat": 7,
+          "edge": 3,
           "value": 4
         },
         {
-          "seat": 9,
+          "edge": 5,
+          "value": 4
+        },
+        {
+          "edge": 6,
+          "value": 4
+        },
+        {
+          "edge": 7,
+          "value": 1
+        },
+        {
+          "edge": 8,
+          "value": 4
+        },
+        {
+          "edge": 9,
+          "value": 4
+        },
+        {
+          "edge": 10,
+          "value": 4
+        }
+      ],
+      "solution": [
+        2,
+        1,
+        2,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2
+      ]
+    }
+  ],
+  "2027-01-10": [
+    "extreme",
+    {
+      "type": "crownwake",
+      "size": 18,
+      "w": 18,
+      "h": 1,
+      "crowns": 7,
+      "clues": [
+        {
+          "edge": 0,
+          "value": 6
+        },
+        {
+          "edge": 2,
+          "value": 2
+        },
+        {
+          "edge": 3,
+          "value": 2
+        },
+        {
+          "edge": 5,
+          "value": 3
+        },
+        {
+          "edge": 8,
+          "value": 2
+        },
+        {
+          "edge": 10,
+          "value": 1
+        },
+        {
+          "edge": 11,
           "value": 2
         }
       ],
@@ -957,11 +959,19 @@ export const crownwakeDaily = {
         2,
         1,
         2,
+        1,
+        2,
+        1,
         2,
         2,
         1,
+        2,
         1,
         1,
+        2,
+        1,
+        2,
+        2,
         2,
         2
       ]
@@ -977,28 +987,24 @@ export const crownwakeDaily = {
       "crowns": 3,
       "clues": [
         {
-          "seat": 0,
-          "value": 2
+          "edge": 0,
+          "value": 4
         },
         {
-          "seat": 1,
+          "edge": 2,
+          "value": 1
+        },
+        {
+          "edge": 3,
           "value": 3
         },
         {
-          "seat": 2,
-          "value": 1
-        },
-        {
-          "seat": 3,
+          "edge": 5,
           "value": 3
         },
         {
-          "seat": 4,
-          "value": 1
-        },
-        {
-          "seat": 7,
-          "value": 1
+          "edge": 7,
+          "value": 4
         }
       ],
       "solution": [
@@ -1023,36 +1029,40 @@ export const crownwakeDaily = {
       "crowns": 6,
       "clues": [
         {
-          "seat": 0,
-          "value": 1
-        },
-        {
-          "seat": 1,
-          "value": 2
-        },
-        {
-          "seat": 3,
-          "value": 1
-        },
-        {
-          "seat": 6,
+          "edge": 0,
           "value": 4
         },
         {
-          "seat": 8,
+          "edge": 2,
+          "value": 4
+        },
+        {
+          "edge": 3,
+          "value": 1
+        },
+        {
+          "edge": 4,
           "value": 2
         },
         {
-          "seat": 9,
-          "value": 3
-        },
-        {
-          "seat": 10,
-          "value": 3
-        },
-        {
-          "seat": 15,
+          "edge": 6,
           "value": 4
+        },
+        {
+          "edge": 7,
+          "value": 4
+        },
+        {
+          "edge": 8,
+          "value": 4
+        },
+        {
+          "edge": 9,
+          "value": 4
+        },
+        {
+          "edge": 10,
+          "value": 3
         }
       ],
       "solution": [
@@ -1085,32 +1095,32 @@ export const crownwakeDaily = {
       "crowns": 5,
       "clues": [
         {
-          "seat": 1,
-          "value": 1
-        },
-        {
-          "seat": 2,
-          "value": 2
-        },
-        {
-          "seat": 4,
-          "value": 2
-        },
-        {
-          "seat": 6,
-          "value": 2
-        },
-        {
-          "seat": 7,
-          "value": 1
-        },
-        {
-          "seat": 8,
+          "edge": 1,
           "value": 4
         },
         {
-          "seat": 11,
-          "value": 3
+          "edge": 2,
+          "value": 4
+        },
+        {
+          "edge": 5,
+          "value": 2
+        },
+        {
+          "edge": 7,
+          "value": 2
+        },
+        {
+          "edge": 8,
+          "value": 4
+        },
+        {
+          "edge": 9,
+          "value": 4
+        },
+        {
+          "edge": 12,
+          "value": 1
         }
       ],
       "solution": [
@@ -1131,56 +1141,67 @@ export const crownwakeDaily = {
     }
   ],
   "2027-01-14": [
-    "expert",
+    "extreme",
     {
       "type": "crownwake",
-      "size": 15,
-      "w": 15,
+      "size": 18,
+      "w": 18,
       "h": 1,
-      "crowns": 7,
+      "crowns": 8,
       "clues": [
         {
-          "seat": 0,
-          "value": 3
+          "edge": 1,
+          "value": 1
         },
         {
-          "seat": 1,
+          "edge": 3,
           "value": 2
         },
         {
-          "seat": 3,
+          "edge": 4,
           "value": 3
         },
         {
-          "seat": 6,
+          "edge": 6,
+          "value": 3
+        },
+        {
+          "edge": 8,
           "value": 1
         },
         {
-          "seat": 7,
-          "value": 2
+          "edge": 9,
+          "value": 3
         },
         {
-          "seat": 8,
-          "value": 1
+          "edge": 12,
+          "value": 3
         },
         {
-          "seat": 10,
-          "value": 1
+          "edge": 13,
+          "value": 3
+        },
+        {
+          "edge": 14,
+          "value": 3
         }
       ],
       "solution": [
         2,
         1,
-        2,
-        1,
-        2,
-        2,
-        1,
         1,
         2,
         1,
         2,
+        2,
         1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
         1,
         2,
         2
@@ -1188,51 +1209,49 @@ export const crownwakeDaily = {
     }
   ],
   "2027-01-15": [
-    "medium",
+    "easy",
     {
       "type": "crownwake",
-      "size": 11,
-      "w": 11,
+      "size": 9,
+      "w": 9,
       "h": 1,
-      "crowns": 5,
+      "crowns": 4,
       "clues": [
         {
-          "seat": 1,
-          "value": 1
-        },
-        {
-          "seat": 2,
-          "value": 2
-        },
-        {
-          "seat": 4,
+          "edge": 1,
           "value": 3
         },
         {
-          "seat": 6,
-          "value": 2
-        },
-        {
-          "seat": 7,
-          "value": 2
-        },
-        {
-          "seat": 9,
+          "edge": 2,
           "value": 3
         },
         {
-          "seat": 10,
+          "edge": 4,
           "value": 1
+        },
+        {
+          "edge": 5,
+          "value": 2
+        },
+        {
+          "edge": 6,
+          "value": 2
+        },
+        {
+          "edge": 7,
+          "value": 3
+        },
+        {
+          "edge": 8,
+          "value": 3
         }
       ],
       "solution": [
         2,
         1,
+        2,
+        2,
         1,
-        2,
-        1,
-        2,
-        2,
         1,
         2,
         1,
@@ -1241,62 +1260,45 @@ export const crownwakeDaily = {
     }
   ],
   "2027-01-16": [
-    "extreme",
+    "medium",
     {
       "type": "crownwake",
-      "size": 20,
-      "w": 20,
+      "size": 11,
+      "w": 11,
       "h": 1,
-      "crowns": 8,
+      "crowns": 4,
       "clues": [
         {
-          "seat": 0,
-          "value": 1
-        },
-        {
-          "seat": 1,
-          "value": 1
-        },
-        {
-          "seat": 2,
-          "value": 2
-        },
-        {
-          "seat": 10,
-          "value": 5
-        },
-        {
-          "seat": 11,
-          "value": 2
-        },
-        {
-          "seat": 14,
-          "value": 1
-        },
-        {
-          "seat": 16,
+          "edge": 0,
           "value": 3
         },
         {
-          "seat": 17,
+          "edge": 1,
+          "value": 3
+        },
+        {
+          "edge": 2,
           "value": 1
+        },
+        {
+          "edge": 4,
+          "value": 4
+        },
+        {
+          "edge": 5,
+          "value": 4
+        },
+        {
+          "edge": 7,
+          "value": 3
         }
       ],
       "solution": [
         2,
-        1,
-        1,
         2,
         1,
         1,
         2,
-        2,
-        2,
-        2,
-        2,
-        1,
-        2,
-        1,
         2,
         2,
         1,
@@ -1307,86 +1309,91 @@ export const crownwakeDaily = {
     }
   ],
   "2027-01-17": [
-    "easy",
+    "hard",
     {
       "type": "crownwake",
-      "size": 8,
-      "w": 8,
+      "size": 13,
+      "w": 13,
       "h": 1,
-      "crowns": 4,
+      "crowns": 5,
       "clues": [
         {
-          "seat": 0,
-          "value": 3
+          "edge": 4,
+          "value": 4
         },
         {
-          "seat": 2,
-          "value": 2
+          "edge": 5,
+          "value": 4
         },
         {
-          "seat": 3,
+          "edge": 7,
+          "value": 5
+        },
+        {
+          "edge": 8,
+          "value": 5
+        },
+        {
+          "edge": 10,
+          "value": 5
+        },
+        {
+          "edge": 11,
           "value": 1
         },
         {
-          "seat": 4,
-          "value": 2
-        },
-        {
-          "seat": 5,
+          "edge": 12,
           "value": 1
-        },
-        {
-          "seat": 6,
-          "value": 2
         }
       ],
       "solution": [
         1,
         2,
-        2,
-        1,
         1,
         2,
+        2,
+        2,
         1,
-        2
+        2,
+        2,
+        2,
+        2,
+        1,
+        1
       ]
     }
   ],
   "2027-01-18": [
-    "hard",
+    "expert",
     {
       "type": "crownwake",
-      "size": 12,
-      "w": 12,
+      "size": 15,
+      "w": 15,
       "h": 1,
-      "crowns": 6,
+      "crowns": 7,
       "clues": [
         {
-          "seat": 0,
+          "edge": 1,
           "value": 2
         },
         {
-          "seat": 1,
+          "edge": 2,
           "value": 1
         },
         {
-          "seat": 2,
-          "value": 1
-        },
-        {
-          "seat": 3,
+          "edge": 3,
           "value": 2
         },
         {
-          "seat": 6,
-          "value": 1
+          "edge": 5,
+          "value": 4
         },
         {
-          "seat": 7,
-          "value": 3
+          "edge": 12,
+          "value": 2
         },
         {
-          "seat": 10,
+          "edge": 14,
           "value": 2
         }
       ],
@@ -1398,8 +1405,11 @@ export const crownwakeDaily = {
         2,
         1,
         2,
+        2,
+        2,
         1,
         2,
+        1,
         2,
         1,
         2
@@ -1416,32 +1426,36 @@ export const crownwakeDaily = {
       "crowns": 6,
       "clues": [
         {
-          "seat": 2,
+          "edge": 1,
+          "value": 1
+        },
+        {
+          "edge": 2,
           "value": 3
         },
         {
-          "seat": 3,
-          "value": 1
+          "edge": 3,
+          "value": 3
         },
         {
-          "seat": 5,
+          "edge": 5,
           "value": 2
         },
         {
-          "seat": 7,
-          "value": 1
+          "edge": 6,
+          "value": 2
         },
         {
-          "seat": 10,
+          "edge": 8,
+          "value": 2
+        },
+        {
+          "edge": 9,
+          "value": 2
+        },
+        {
+          "edge": 13,
           "value": 6
-        },
-        {
-          "seat": 12,
-          "value": 2
-        },
-        {
-          "seat": 13,
-          "value": 3
         }
       ],
       "solution": [
@@ -1473,36 +1487,36 @@ export const crownwakeDaily = {
       "crowns": 8,
       "clues": [
         {
-          "seat": 1,
+          "edge": 2,
           "value": 2
         },
         {
-          "seat": 6,
-          "value": 2
+          "edge": 3,
+          "value": 1
         },
         {
-          "seat": 8,
-          "value": 4
+          "edge": 4,
+          "value": 7
         },
         {
-          "seat": 11,
+          "edge": 6,
+          "value": 7
+        },
+        {
+          "edge": 8,
+          "value": 7
+        },
+        {
+          "edge": 11,
           "value": 3
         },
         {
-          "seat": 13,
+          "edge": 14,
           "value": 2
         },
         {
-          "seat": 14,
+          "edge": 16,
           "value": 2
-        },
-        {
-          "seat": 16,
-          "value": 2
-        },
-        {
-          "seat": 18,
-          "value": 1
         }
       ],
       "solution": [
@@ -1529,6 +1543,109 @@ export const crownwakeDaily = {
     }
   ],
   "2027-01-21": [
+    "hard",
+    {
+      "type": "crownwake",
+      "size": 14,
+      "w": 14,
+      "h": 1,
+      "crowns": 5,
+      "clues": [
+        {
+          "edge": 1,
+          "value": 7
+        },
+        {
+          "edge": 2,
+          "value": 3
+        },
+        {
+          "edge": 6,
+          "value": 2
+        },
+        {
+          "edge": 7,
+          "value": 1
+        },
+        {
+          "edge": 10,
+          "value": 7
+        },
+        {
+          "edge": 11,
+          "value": 7
+        },
+        {
+          "edge": 12,
+          "value": 7
+        }
+      ],
+      "solution": [
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2
+      ]
+    }
+  ],
+  "2027-01-22": [
+    "easy",
+    {
+      "type": "crownwake",
+      "size": 9,
+      "w": 9,
+      "h": 1,
+      "crowns": 3,
+      "clues": [
+        {
+          "edge": 0,
+          "value": 4
+        },
+        {
+          "edge": 3,
+          "value": 3
+        },
+        {
+          "edge": 4,
+          "value": 3
+        },
+        {
+          "edge": 5,
+          "value": 2
+        },
+        {
+          "edge": 6,
+          "value": 2
+        },
+        {
+          "edge": 7,
+          "value": 4
+        }
+      ],
+      "solution": [
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        2
+      ]
+    }
+  ],
+  "2027-01-23": [
     "medium",
     {
       "type": "crownwake",
@@ -1538,96 +1655,213 @@ export const crownwakeDaily = {
       "crowns": 4,
       "clues": [
         {
-          "seat": 0,
-          "value": 1
-        },
-        {
-          "seat": 1,
-          "value": 2
-        },
-        {
-          "seat": 4,
-          "value": 5
-        },
-        {
-          "seat": 6,
+          "edge": 3,
           "value": 3
         },
         {
-          "seat": 7,
+          "edge": 4,
           "value": 1
         },
         {
-          "seat": 8,
-          "value": 2
+          "edge": 5,
+          "value": 3
         },
         {
-          "seat": 9,
-          "value": 1
+          "edge": 6,
+          "value": 3
+        },
+        {
+          "edge": 8,
+          "value": 4
+        },
+        {
+          "edge": 9,
+          "value": 4
         }
       ],
       "solution": [
         2,
-        2,
-        2,
-        2,
-        2,
-        1,
         1,
         2,
         2,
         1,
-        1
+        1,
+        2,
+        2,
+        1,
+        2,
+        2
       ]
     }
   ],
-  "2027-01-22": [
+  "2027-01-24": [
     "easy",
     {
       "type": "crownwake",
       "size": 8,
       "w": 8,
       "h": 1,
-      "crowns": 3,
+      "crowns": 4,
       "clues": [
         {
-          "seat": 0,
-          "value": 1
-        },
-        {
-          "seat": 1,
-          "value": 4
-        },
-        {
-          "seat": 2,
-          "value": 1
-        },
-        {
-          "seat": 4,
+          "edge": 1,
           "value": 3
         },
         {
-          "seat": 5,
-          "value": 2
+          "edge": 2,
+          "value": 3
         },
         {
-          "seat": 6,
+          "edge": 3,
+          "value": 3
+        },
+        {
+          "edge": 4,
+          "value": 3
+        },
+        {
+          "edge": 5,
           "value": 1
+        },
+        {
+          "edge": 6,
+          "value": 1
+        },
+        {
+          "edge": 7,
+          "value": 3
         }
       ],
       "solution": [
         2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "2027-01-25": [
+    "expert",
+    {
+      "type": "crownwake",
+      "size": 15,
+      "w": 15,
+      "h": 1,
+      "crowns": 6,
+      "clues": [
+        {
+          "edge": 0,
+          "value": 5
+        },
+        {
+          "edge": 4,
+          "value": 5
+        },
+        {
+          "edge": 6,
+          "value": 1
+        },
+        {
+          "edge": 7,
+          "value": 3
+        },
+        {
+          "edge": 8,
+          "value": 3
+        },
+        {
+          "edge": 9,
+          "value": 3
+        },
+        {
+          "edge": 11,
+          "value": 4
+        },
+        {
+          "edge": 14,
+          "value": 1
+        }
+      ],
+      "solution": [
         1,
         2,
         2,
         2,
+        2,
         1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
         2,
         1
       ]
     }
   ],
-  "2027-01-23": [
+  "2027-01-26": [
+    "medium",
+    {
+      "type": "crownwake",
+      "size": 10,
+      "w": 10,
+      "h": 1,
+      "crowns": 4,
+      "clues": [
+        {
+          "edge": 2,
+          "value": 4
+        },
+        {
+          "edge": 3,
+          "value": 4
+        },
+        {
+          "edge": 4,
+          "value": 4
+        },
+        {
+          "edge": 5,
+          "value": 4
+        },
+        {
+          "edge": 6,
+          "value": 1
+        },
+        {
+          "edge": 7,
+          "value": 4
+        },
+        {
+          "edge": 8,
+          "value": 4
+        },
+        {
+          "edge": 9,
+          "value": 4
+        }
+      ],
+      "solution": [
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2
+      ]
+    }
+  ],
+  "2027-01-27": [
     "hard",
     {
       "type": "crownwake",
@@ -1637,326 +1871,112 @@ export const crownwakeDaily = {
       "crowns": 6,
       "clues": [
         {
-          "seat": 0,
-          "value": 2
-        },
-        {
-          "seat": 1,
+          "edge": 1,
           "value": 1
         },
         {
-          "seat": 3,
-          "value": 1
-        },
-        {
-          "seat": 5,
-          "value": 2
-        },
-        {
-          "seat": 8,
+          "edge": 3,
           "value": 3
         },
         {
-          "seat": 11,
-          "value": 3
-        },
-        {
-          "seat": 12,
-          "value": 1
-        }
-      ],
-      "solution": [
-        2,
-        1,
-        1,
-        2,
-        2,
-        1,
-        2,
-        1,
-        1,
-        2,
-        2,
-        1,
-        2
-      ]
-    }
-  ],
-  "2027-01-24": [
-    "extreme",
-    {
-      "type": "crownwake",
-      "size": 18,
-      "w": 18,
-      "h": 1,
-      "crowns": 8,
-      "clues": [
-        {
-          "seat": 1,
+          "edge": 5,
           "value": 1
         },
         {
-          "seat": 3,
+          "edge": 6,
           "value": 1
         },
         {
-          "seat": 4,
-          "value": 1
-        },
-        {
-          "seat": 5,
-          "value": 1
-        },
-        {
-          "seat": 8,
-          "value": 1
-        },
-        {
-          "seat": 11,
-          "value": 1
-        },
-        {
-          "seat": 15,
-          "value": 4
-        },
-        {
-          "seat": 17,
-          "value": 2
-        }
-      ],
-      "solution": [
-        2,
-        1,
-        1,
-        2,
-        1,
-        1,
-        1,
-        1,
-        2,
-        2,
-        1,
-        2,
-        2,
-        2,
-        2,
-        1,
-        2,
-        2
-      ]
-    }
-  ],
-  "2027-01-25": [
-    "medium",
-    {
-      "type": "crownwake",
-      "size": 10,
-      "w": 10,
-      "h": 1,
-      "crowns": 5,
-      "clues": [
-        {
-          "seat": 0,
-          "value": 1
-        },
-        {
-          "seat": 1,
-          "value": 3
-        },
-        {
-          "seat": 2,
-          "value": 1
-        },
-        {
-          "seat": 4,
-          "value": 3
-        },
-        {
-          "seat": 5,
-          "value": 1
-        },
-        {
-          "seat": 6,
-          "value": 2
-        },
-        {
-          "seat": 9,
-          "value": 2
-        }
-      ],
-      "solution": [
-        2,
-        1,
-        2,
-        2,
-        1,
-        2,
-        2,
-        1,
-        1,
-        1
-      ]
-    }
-  ],
-  "2027-01-26": [
-    "expert",
-    {
-      "type": "crownwake",
-      "size": 15,
-      "w": 15,
-      "h": 1,
-      "crowns": 7,
-      "clues": [
-        {
-          "seat": 0,
+          "edge": 9,
           "value": 5
         },
         {
-          "seat": 2,
-          "value": 1
+          "edge": 10,
+          "value": 5
         },
         {
-          "seat": 3,
-          "value": 2
+          "edge": 11,
+          "value": 5
         },
         {
-          "seat": 6,
-          "value": 1
-        },
-        {
-          "seat": 7,
-          "value": 3
-        },
-        {
-          "seat": 8,
-          "value": 1
-        },
-        {
-          "seat": 12,
-          "value": 2
+          "edge": 12,
+          "value": 5
         }
       ],
       "solution": [
         2,
         1,
         1,
-        1,
-        2,
-        1,
-        1,
-        1,
         2,
         2,
         1,
-        2,
-        2,
-        2,
-        2
-      ]
-    }
-  ],
-  "2027-01-27": [
-    "easy",
-    {
-      "type": "crownwake",
-      "size": 9,
-      "w": 9,
-      "h": 1,
-      "crowns": 4,
-      "clues": [
-        {
-          "seat": 0,
-          "value": 2
-        },
-        {
-          "seat": 1,
-          "value": 1
-        },
-        {
-          "seat": 2,
-          "value": 4
-        },
-        {
-          "seat": 4,
-          "value": 2
-        },
-        {
-          "seat": 5,
-          "value": 3
-        },
-        {
-          "seat": 7,
-          "value": 2
-        },
-        {
-          "seat": 8,
-          "value": 1
-        }
-      ],
-      "solution": [
+        1,
         1,
         2,
         1,
         2,
         2,
-        2,
-        1,
-        1,
         2
       ]
     }
   ],
   "2027-01-28": [
-    "hard",
+    "extreme",
     {
       "type": "crownwake",
-      "size": 14,
-      "w": 14,
+      "size": 20,
+      "w": 20,
       "h": 1,
-      "crowns": 6,
+      "crowns": 8,
       "clues": [
         {
-          "seat": 2,
+          "edge": 0,
+          "value": 6
+        },
+        {
+          "edge": 3,
+          "value": 6
+        },
+        {
+          "edge": 4,
+          "value": 2
+        },
+        {
+          "edge": 6,
+          "value": 1
+        },
+        {
+          "edge": 7,
+          "value": 2
+        },
+        {
+          "edge": 9,
+          "value": 3
+        },
+        {
+          "edge": 13,
           "value": 4
         },
         {
-          "seat": 3,
-          "value": 1
-        },
-        {
-          "seat": 5,
-          "value": 1
-        },
-        {
-          "seat": 6,
-          "value": 5
-        },
-        {
-          "seat": 7,
-          "value": 1
-        },
-        {
-          "seat": 10,
+          "edge": 16,
           "value": 4
-        },
-        {
-          "seat": 12,
-          "value": 5
-        },
-        {
-          "seat": 13,
-          "value": 1
         }
       ],
       "solution": [
         2,
         2,
         2,
+        2,
         1,
-        1,
+        2,
         1,
         1,
         2,
+        1,
+        2,
+        2,
+        1,
+        1,
         2,
         2,
         2,
@@ -1976,32 +1996,36 @@ export const crownwakeDaily = {
       "crowns": 4,
       "clues": [
         {
-          "seat": 0,
+          "edge": 0,
           "value": 2
         },
         {
-          "seat": 2,
+          "edge": 1,
           "value": 2
         },
         {
-          "seat": 3,
-          "value": 1
+          "edge": 2,
+          "value": 2
         },
         {
-          "seat": 4,
+          "edge": 4,
           "value": 3
         },
         {
-          "seat": 6,
+          "edge": 5,
+          "value": 3
+        },
+        {
+          "edge": 6,
+          "value": 3
+        },
+        {
+          "edge": 7,
           "value": 2
         },
         {
-          "seat": 7,
+          "edge": 8,
           "value": 2
-        },
-        {
-          "seat": 8,
-          "value": 1
         }
       ],
       "solution": [
@@ -2018,187 +2042,59 @@ export const crownwakeDaily = {
     }
   ],
   "2027-01-30": [
-    "expert",
-    {
-      "type": "crownwake",
-      "size": 17,
-      "w": 17,
-      "h": 1,
-      "crowns": 6,
-      "clues": [
-        {
-          "seat": 0,
-          "value": 3
-        },
-        {
-          "seat": 6,
-          "value": 1
-        },
-        {
-          "seat": 7,
-          "value": 2
-        },
-        {
-          "seat": 8,
-          "value": 2
-        },
-        {
-          "seat": 10,
-          "value": 4
-        },
-        {
-          "seat": 11,
-          "value": 1
-        },
-        {
-          "seat": 13,
-          "value": 3
-        },
-        {
-          "seat": 14,
-          "value": 3
-        }
-      ],
-      "solution": [
-        1,
-        2,
-        2,
-        1,
-        2,
-        1,
-        2,
-        2,
-        1,
-        2,
-        1,
-        2,
-        2,
-        2,
-        1,
-        2,
-        2
-      ]
-    }
-  ],
-  "2027-01-31": [
-    "extreme",
-    {
-      "type": "crownwake",
-      "size": 19,
-      "w": 19,
-      "h": 1,
-      "crowns": 8,
-      "clues": [
-        {
-          "seat": 0,
-          "value": 2
-        },
-        {
-          "seat": 3,
-          "value": 1
-        },
-        {
-          "seat": 8,
-          "value": 4
-        },
-        {
-          "seat": 9,
-          "value": 1
-        },
-        {
-          "seat": 10,
-          "value": 1
-        },
-        {
-          "seat": 11,
-          "value": 2
-        },
-        {
-          "seat": 16,
-          "value": 3
-        },
-        {
-          "seat": 18,
-          "value": 2
-        }
-      ],
-      "solution": [
-        1,
-        2,
-        1,
-        2,
-        1,
-        2,
-        2,
-        2,
-        2,
-        1,
-        1,
-        1,
-        2,
-        1,
-        2,
-        2,
-        1,
-        2,
-        2
-      ]
-    }
-  ],
-  "2027-02-01": [
     "medium",
     {
       "type": "crownwake",
       "size": 11,
       "w": 11,
       "h": 1,
-      "crowns": 5,
+      "crowns": 4,
       "clues": [
         {
-          "seat": 0,
-          "value": 2
+          "edge": 0,
+          "value": 5
         },
         {
-          "seat": 4,
+          "edge": 1,
+          "value": 5
+        },
+        {
+          "edge": 3,
+          "value": 5
+        },
+        {
+          "edge": 4,
           "value": 1
         },
         {
-          "seat": 5,
-          "value": 2
-        },
-        {
-          "seat": 6,
-          "value": 2
-        },
-        {
-          "seat": 7,
-          "value": 1
-        },
-        {
-          "seat": 8,
-          "value": 1
-        },
-        {
-          "seat": 9,
+          "edge": 7,
           "value": 4
+        },
+        {
+          "edge": 9,
+          "value": 1
+        },
+        {
+          "edge": 10,
+          "value": 5
         }
       ],
       "solution": [
         2,
         2,
+        2,
+        2,
         1,
         1,
         2,
         2,
-        1,
         2,
         1,
-        1,
-        2
+        1
       ]
     }
   ],
-  "2027-02-02": [
+  "2027-01-31": [
     "hard",
     {
       "type": "crownwake",
@@ -2208,32 +2104,87 @@ export const crownwakeDaily = {
       "crowns": 6,
       "clues": [
         {
-          "seat": 1,
-          "value": 5
+          "edge": 0,
+          "value": 1
         },
         {
-          "seat": 3,
+          "edge": 1,
           "value": 2
         },
         {
-          "seat": 4,
+          "edge": 4,
+          "value": 2
+        },
+        {
+          "edge": 5,
+          "value": 1
+        },
+        {
+          "edge": 6,
           "value": 3
         },
         {
-          "seat": 5,
+          "edge": 10,
           "value": 4
         },
         {
-          "seat": 6,
+          "edge": 11,
+          "value": 4
+        }
+      ],
+      "solution": [
+        1,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2
+      ]
+    }
+  ],
+  "2027-02-01": [
+    "expert",
+    {
+      "type": "crownwake",
+      "size": 17,
+      "w": 17,
+      "h": 1,
+      "crowns": 7,
+      "clues": [
+        {
+          "edge": 1,
+          "value": 3
+        },
+        {
+          "edge": 4,
           "value": 1
         },
         {
-          "seat": 8,
+          "edge": 5,
+          "value": 5
+        },
+        {
+          "edge": 7,
+          "value": 5
+        },
+        {
+          "edge": 14,
+          "value": 4
+        },
+        {
+          "edge": 15,
+          "value": 1
+        },
+        {
+          "edge": 16,
           "value": 2
-        },
-        {
-          "seat": 10,
-          "value": 1
         }
       ],
       "solution": [
@@ -2241,10 +2192,80 @@ export const crownwakeDaily = {
         1,
         2,
         2,
+        1,
+        1,
+        2,
+        2,
         2,
         2,
         1,
         1,
+        2,
+        2,
+        2,
+        1,
+        1
+      ]
+    }
+  ],
+  "2027-02-02": [
+    "extreme",
+    {
+      "type": "crownwake",
+      "size": 20,
+      "w": 20,
+      "h": 1,
+      "crowns": 7,
+      "clues": [
+        {
+          "edge": 3,
+          "value": 3
+        },
+        {
+          "edge": 7,
+          "value": 8
+        },
+        {
+          "edge": 10,
+          "value": 8
+        },
+        {
+          "edge": 13,
+          "value": 3
+        },
+        {
+          "edge": 14,
+          "value": 3
+        },
+        {
+          "edge": 15,
+          "value": 2
+        },
+        {
+          "edge": 17,
+          "value": 1
+        },
+        {
+          "edge": 18,
+          "value": 2
+        }
+      ],
+      "solution": [
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
         1,
         2,
         1,
@@ -2254,183 +2275,119 @@ export const crownwakeDaily = {
     }
   ],
   "2027-02-03": [
-    "easy",
-    {
-      "type": "crownwake",
-      "size": 9,
-      "w": 9,
-      "h": 1,
-      "crowns": 4,
-      "clues": [
-        {
-          "seat": 0,
-          "value": 1
-        },
-        {
-          "seat": 3,
-          "value": 3
-        },
-        {
-          "seat": 4,
-          "value": 1
-        },
-        {
-          "seat": 5,
-          "value": 2
-        },
-        {
-          "seat": 6,
-          "value": 3
-        },
-        {
-          "seat": 7,
-          "value": 1
-        },
-        {
-          "seat": 8,
-          "value": 2
-        }
-      ],
-      "solution": [
-        1,
-        1,
-        2,
-        1,
-        2,
-        2,
-        1,
-        2,
-        2
-      ]
-    }
-  ],
-  "2027-02-04": [
-    "extreme",
-    {
-      "type": "crownwake",
-      "size": 18,
-      "w": 18,
-      "h": 1,
-      "crowns": 7,
-      "clues": [
-        {
-          "seat": 1,
-          "value": 1
-        },
-        {
-          "seat": 3,
-          "value": 3
-        },
-        {
-          "seat": 5,
-          "value": 5
-        },
-        {
-          "seat": 7,
-          "value": 2
-        },
-        {
-          "seat": 9,
-          "value": 2
-        },
-        {
-          "seat": 11,
-          "value": 2
-        },
-        {
-          "seat": 13,
-          "value": 3
-        },
-        {
-          "seat": 16,
-          "value": 1
-        }
-      ],
-      "solution": [
-        1,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        1,
-        2,
-        1,
-        2,
-        1,
-        2,
-        1,
-        2,
-        2,
-        1,
-        1
-      ]
-    }
-  ],
-  "2027-02-05": [
     "expert",
     {
       "type": "crownwake",
       "size": 16,
       "w": 16,
       "h": 1,
-      "crowns": 6,
+      "crowns": 7,
       "clues": [
         {
-          "seat": 2,
+          "edge": 0,
           "value": 1
         },
         {
-          "seat": 3,
+          "edge": 1,
           "value": 1
         },
         {
-          "seat": 4,
-          "value": 5
-        },
-        {
-          "seat": 6,
+          "edge": 2,
           "value": 2
         },
         {
-          "seat": 9,
+          "edge": 5,
           "value": 2
         },
         {
-          "seat": 10,
-          "value": 1
+          "edge": 10,
+          "value": 6
         },
         {
-          "seat": 11,
-          "value": 1
+          "edge": 11,
+          "value": 6
         },
         {
-          "seat": 12,
-          "value": 5
+          "edge": 13,
+          "value": 2
         }
       ],
       "solution": [
-        2,
-        1,
-        2,
         1,
         1,
-        2,
-        2,
-        2,
+        1,
         2,
         1,
         2,
         1,
+        2,
+        2,
+        2,
+        2,
+        2,
         1,
         2,
-        2,
+        1,
         2
       ]
     }
   ],
-  "2027-02-06": [
+  "2027-02-04": [
+    "easy",
+    {
+      "type": "crownwake",
+      "size": 9,
+      "w": 9,
+      "h": 1,
+      "crowns": 3,
+      "clues": [
+        {
+          "edge": 0,
+          "value": 4
+        },
+        {
+          "edge": 1,
+          "value": 4
+        },
+        {
+          "edge": 3,
+          "value": 4
+        },
+        {
+          "edge": 4,
+          "value": 4
+        },
+        {
+          "edge": 5,
+          "value": 4
+        },
+        {
+          "edge": 6,
+          "value": 1
+        },
+        {
+          "edge": 7,
+          "value": 4
+        },
+        {
+          "edge": 8,
+          "value": 4
+        }
+      ],
+      "solution": [
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2
+      ]
+    }
+  ],
+  "2027-02-05": [
     "medium",
     {
       "type": "crownwake",
@@ -2440,44 +2397,112 @@ export const crownwakeDaily = {
       "crowns": 4,
       "clues": [
         {
-          "seat": 0,
-          "value": 2
+          "edge": 0,
+          "value": 1
         },
         {
-          "seat": 2,
-          "value": 4
-        },
-        {
-          "seat": 4,
+          "edge": 2,
           "value": 6
         },
         {
-          "seat": 6,
-          "value": 1
+          "edge": 3,
+          "value": 6
         },
         {
-          "seat": 7,
-          "value": 1
+          "edge": 4,
+          "value": 6
         },
         {
-          "seat": 8,
-          "value": 7
+          "edge": 5,
+          "value": 6
         },
         {
-          "seat": 9,
+          "edge": 7,
+          "value": 2
+        },
+        {
+          "edge": 9,
           "value": 1
         }
       ],
       "solution": [
+        1,
+        1,
         2,
         2,
         2,
         2,
         2,
         1,
+        2,
+        1
+      ]
+    }
+  ],
+  "2027-02-06": [
+    "extreme",
+    {
+      "type": "crownwake",
+      "size": 18,
+      "w": 18,
+      "h": 1,
+      "crowns": 7,
+      "clues": [
+        {
+          "edge": 0,
+          "value": 2
+        },
+        {
+          "edge": 3,
+          "value": 2
+        },
+        {
+          "edge": 5,
+          "value": 2
+        },
+        {
+          "edge": 6,
+          "value": 3
+        },
+        {
+          "edge": 7,
+          "value": 3
+        },
+        {
+          "edge": 12,
+          "value": 2
+        },
+        {
+          "edge": 14,
+          "value": 4
+        },
+        {
+          "edge": 15,
+          "value": 4
+        },
+        {
+          "edge": 16,
+          "value": 4
+        }
+      ],
+      "solution": [
         1,
+        2,
         1,
+        2,
         1,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        2,
+        2,
         2
       ]
     }
@@ -2492,32 +2517,32 @@ export const crownwakeDaily = {
       "crowns": 5,
       "clues": [
         {
-          "seat": 0,
+          "edge": 1,
           "value": 2
         },
         {
-          "seat": 2,
+          "edge": 2,
           "value": 1
         },
         {
-          "seat": 4,
-          "value": 1
+          "edge": 3,
+          "value": 5
         },
         {
-          "seat": 7,
-          "value": 4
+          "edge": 6,
+          "value": 5
         },
         {
-          "seat": 8,
+          "edge": 9,
           "value": 3
         },
         {
-          "seat": 9,
-          "value": 1
+          "edge": 10,
+          "value": 3
         },
         {
-          "seat": 10,
-          "value": 2
+          "edge": 11,
+          "value": 1
         }
       ],
       "solution": [
@@ -2537,104 +2562,58 @@ export const crownwakeDaily = {
     }
   ],
   "2027-02-08": [
-    "easy",
-    {
-      "type": "crownwake",
-      "size": 8,
-      "w": 8,
-      "h": 1,
-      "crowns": 3,
-      "clues": [
-        {
-          "seat": 0,
-          "value": 2
-        },
-        {
-          "seat": 1,
-          "value": 3
-        },
-        {
-          "seat": 3,
-          "value": 5
-        },
-        {
-          "seat": 4,
-          "value": 1
-        },
-        {
-          "seat": 5,
-          "value": 1
-        },
-        {
-          "seat": 7,
-          "value": 1
-        }
-      ],
-      "solution": [
-        2,
-        2,
-        2,
-        2,
-        1,
-        1,
-        1,
-        2
-      ]
-    }
-  ],
-  "2027-02-09": [
     "extreme",
     {
       "type": "crownwake",
       "size": 18,
       "w": 18,
       "h": 1,
-      "crowns": 8,
+      "crowns": 7,
       "clues": [
         {
-          "seat": 0,
+          "edge": 0,
+          "value": 5
+        },
+        {
+          "edge": 4,
+          "value": 2
+        },
+        {
+          "edge": 5,
+          "value": 1
+        },
+        {
+          "edge": 7,
+          "value": 2
+        },
+        {
+          "edge": 11,
           "value": 4
         },
         {
-          "seat": 1,
-          "value": 1
+          "edge": 12,
+          "value": 4
         },
         {
-          "seat": 2,
-          "value": 1
+          "edge": 14,
+          "value": 5
         },
         {
-          "seat": 3,
-          "value": 1
+          "edge": 15,
+          "value": 5
         },
         {
-          "seat": 9,
-          "value": 3
-        },
-        {
-          "seat": 10,
-          "value": 2
-        },
-        {
-          "seat": 12,
-          "value": 2
-        },
-        {
-          "seat": 14,
+          "edge": 16,
           "value": 5
         }
       ],
       "solution": [
         2,
         1,
-        1,
-        1,
-        1,
         2,
         1,
         2,
-        2,
-        2,
+        1,
         1,
         2,
         1,
@@ -2642,126 +2621,72 @@ export const crownwakeDaily = {
         1,
         2,
         2,
+        2,
+        1,
+        2,
+        2,
+        2
+      ]
+    }
+  ],
+  "2027-02-09": [
+    "expert",
+    {
+      "type": "crownwake",
+      "size": 15,
+      "w": 15,
+      "h": 1,
+      "crowns": 7,
+      "clues": [
+        {
+          "edge": 0,
+          "value": 1
+        },
+        {
+          "edge": 6,
+          "value": 7
+        },
+        {
+          "edge": 8,
+          "value": 7
+        },
+        {
+          "edge": 10,
+          "value": 7
+        },
+        {
+          "edge": 12,
+          "value": 2
+        },
+        {
+          "edge": 13,
+          "value": 2
+        },
+        {
+          "edge": 14,
+          "value": 2
+        }
+      ],
+      "solution": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        1,
         2
       ]
     }
   ],
   "2027-02-10": [
-    "expert",
-    {
-      "type": "crownwake",
-      "size": 17,
-      "w": 17,
-      "h": 1,
-      "crowns": 6,
-      "clues": [
-        {
-          "seat": 0,
-          "value": 8
-        },
-        {
-          "seat": 4,
-          "value": 4
-        },
-        {
-          "seat": 6,
-          "value": 6
-        },
-        {
-          "seat": 8,
-          "value": 3
-        },
-        {
-          "seat": 10,
-          "value": 2
-        },
-        {
-          "seat": 13,
-          "value": 2
-        },
-        {
-          "seat": 15,
-          "value": 2
-        },
-        {
-          "seat": 16,
-          "value": 1
-        }
-      ],
-      "solution": [
-        1,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        1,
-        2,
-        2,
-        1,
-        1,
-        1,
-        2,
-        1,
-        2
-      ]
-    }
-  ],
-  "2027-02-11": [
-    "medium",
-    {
-      "type": "crownwake",
-      "size": 10,
-      "w": 10,
-      "h": 1,
-      "crowns": 5,
-      "clues": [
-        {
-          "seat": 1,
-          "value": 1
-        },
-        {
-          "seat": 2,
-          "value": 1
-        },
-        {
-          "seat": 3,
-          "value": 6
-        },
-        {
-          "seat": 5,
-          "value": 2
-        },
-        {
-          "seat": 6,
-          "value": 3
-        },
-        {
-          "seat": 7,
-          "value": 4
-        },
-        {
-          "seat": 9,
-          "value": 1
-        }
-      ],
-      "solution": [
-        1,
-        1,
-        1,
-        1,
-        2,
-        2,
-        2,
-        2,
-        2,
-        1
-      ]
-    }
-  ],
-  "2027-02-12": [
     "hard",
     {
       "type": "crownwake",
@@ -2771,102 +2696,35 @@ export const crownwakeDaily = {
       "crowns": 5,
       "clues": [
         {
-          "seat": 0,
-          "value": 2
-        },
-        {
-          "seat": 4,
-          "value": 1
-        },
-        {
-          "seat": 5,
-          "value": 2
-        },
-        {
-          "seat": 6,
-          "value": 3
-        },
-        {
-          "seat": 9,
-          "value": 3
-        },
-        {
-          "seat": 11,
-          "value": 2
-        },
-        {
-          "seat": 12,
-          "value": 5
-        },
-        {
-          "seat": 13,
-          "value": 1
-        }
-      ],
-      "solution": [
-        2,
-        2,
-        2,
-        1,
-        2,
-        2,
-        2,
-        1,
-        1,
-        1,
-        2,
-        2,
-        1,
-        2
-      ]
-    }
-  ],
-  "2027-02-13": [
-    "expert",
-    {
-      "type": "crownwake",
-      "size": 16,
-      "w": 16,
-      "h": 1,
-      "crowns": 7,
-      "clues": [
-        {
-          "seat": 1,
-          "value": 2
-        },
-        {
-          "seat": 3,
+          "edge": 0,
           "value": 6
         },
         {
-          "seat": 4,
+          "edge": 3,
+          "value": 6
+        },
+        {
+          "edge": 4,
+          "value": 6
+        },
+        {
+          "edge": 7,
           "value": 1
         },
         {
-          "seat": 7,
+          "edge": 10,
           "value": 4
         },
         {
-          "seat": 9,
-          "value": 1
+          "edge": 11,
+          "value": 4
         },
         {
-          "seat": 10,
-          "value": 1
-        },
-        {
-          "seat": 11,
-          "value": 1
-        },
-        {
-          "seat": 14,
-          "value": 3
+          "edge": 12,
+          "value": 2
         }
       ],
       "solution": [
-        2,
-        1,
-        2,
         1,
         2,
         2,
@@ -2876,67 +2734,15 @@ export const crownwakeDaily = {
         1,
         1,
         1,
-        1,
+        2,
+        2,
         2,
         1,
         2
       ]
     }
   ],
-  "2027-02-14": [
-    "medium",
-    {
-      "type": "crownwake",
-      "size": 11,
-      "w": 11,
-      "h": 1,
-      "crowns": 5,
-      "clues": [
-        {
-          "seat": 0,
-          "value": 4
-        },
-        {
-          "seat": 3,
-          "value": 3
-        },
-        {
-          "seat": 4,
-          "value": 2
-        },
-        {
-          "seat": 6,
-          "value": 3
-        },
-        {
-          "seat": 8,
-          "value": 2
-        },
-        {
-          "seat": 9,
-          "value": 1
-        },
-        {
-          "seat": 10,
-          "value": 1
-        }
-      ],
-      "solution": [
-        1,
-        2,
-        2,
-        2,
-        1,
-        2,
-        1,
-        2,
-        2,
-        1,
-        1
-      ]
-    }
-  ],
-  "2027-02-15": [
+  "2027-02-11": [
     "easy",
     {
       "type": "crownwake",
@@ -2946,34 +2752,247 @@ export const crownwakeDaily = {
       "crowns": 4,
       "clues": [
         {
-          "seat": 0,
-          "value": 2
-        },
-        {
-          "seat": 2,
+          "edge": 0,
           "value": 1
         },
         {
-          "seat": 3,
-          "value": 3
+          "edge": 1,
+          "value": 1
         },
         {
-          "seat": 5,
+          "edge": 2,
+          "value": 5
+        },
+        {
+          "edge": 5,
+          "value": 5
+        },
+        {
+          "edge": 6,
+          "value": 5
+        }
+      ],
+      "solution": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1
+      ]
+    }
+  ],
+  "2027-02-12": [
+    "medium",
+    {
+      "type": "crownwake",
+      "size": 10,
+      "w": 10,
+      "h": 1,
+      "crowns": 5,
+      "clues": [
+        {
+          "edge": 0,
+          "value": 1
+        },
+        {
+          "edge": 1,
+          "value": 1
+        },
+        {
+          "edge": 2,
           "value": 2
         },
         {
-          "seat": 6,
+          "edge": 3,
+          "value": 2
+        },
+        {
+          "edge": 4,
+          "value": 5
+        },
+        {
+          "edge": 5,
+          "value": 5
+        },
+        {
+          "edge": 6,
+          "value": 5
+        }
+      ],
+      "solution": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1
+      ]
+    }
+  ],
+  "2027-02-13": [
+    "easy",
+    {
+      "type": "crownwake",
+      "size": 8,
+      "w": 8,
+      "h": 1,
+      "crowns": 4,
+      "clues": [
+        {
+          "edge": 0,
+          "value": 1
+        },
+        {
+          "edge": 1,
+          "value": 2
+        },
+        {
+          "edge": 2,
+          "value": 2
+        },
+        {
+          "edge": 3,
+          "value": 1
+        },
+        {
+          "edge": 5,
+          "value": 4
+        },
+        {
+          "edge": 7,
+          "value": 4
+        }
+      ],
+      "solution": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2
+      ]
+    }
+  ],
+  "2027-02-14": [
+    "expert",
+    {
+      "type": "crownwake",
+      "size": 16,
+      "w": 16,
+      "h": 1,
+      "crowns": 6,
+      "clues": [
+        {
+          "edge": 3,
+          "value": 7
+        },
+        {
+          "edge": 4,
+          "value": 1
+        },
+        {
+          "edge": 5,
           "value": 3
         },
         {
-          "seat": 7,
+          "edge": 6,
+          "value": 3
+        },
+        {
+          "edge": 10,
+          "value": 3
+        },
+        {
+          "edge": 11,
           "value": 1
+        },
+        {
+          "edge": 12,
+          "value": 1
+        },
+        {
+          "edge": 13,
+          "value": 7
+        },
+        {
+          "edge": 15,
+          "value": 7
+        }
+      ],
+      "solution": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2
+      ]
+    }
+  ],
+  "2027-02-15": [
+    "medium",
+    {
+      "type": "crownwake",
+      "size": 11,
+      "w": 11,
+      "h": 1,
+      "crowns": 4,
+      "clues": [
+        {
+          "edge": 1,
+          "value": 2
+        },
+        {
+          "edge": 2,
+          "value": 2
+        },
+        {
+          "edge": 3,
+          "value": 3
+        },
+        {
+          "edge": 4,
+          "value": 3
+        },
+        {
+          "edge": 5,
+          "value": 3
+        },
+        {
+          "edge": 7,
+          "value": 3
+        },
+        {
+          "edge": 8,
+          "value": 3
         }
       ],
       "solution": [
         2,
         1,
+        2,
         1,
+        2,
+        2,
         1,
         2,
         2,
@@ -2992,35 +3011,39 @@ export const crownwakeDaily = {
       "crowns": 7,
       "clues": [
         {
-          "seat": 0,
+          "edge": 0,
           "value": 8
         },
         {
-          "seat": 8,
-          "value": 1
-        },
-        {
-          "seat": 9,
+          "edge": 9,
           "value": 3
         },
         {
-          "seat": 11,
-          "value": 2
-        },
-        {
-          "seat": 12,
-          "value": 1
-        },
-        {
-          "seat": 13,
-          "value": 1
-        },
-        {
-          "seat": 14,
+          "edge": 10,
           "value": 3
         },
         {
-          "seat": 16,
+          "edge": 11,
+          "value": 3
+        },
+        {
+          "edge": 12,
+          "value": 1
+        },
+        {
+          "edge": 13,
+          "value": 1
+        },
+        {
+          "edge": 14,
+          "value": 3
+        },
+        {
+          "edge": 16,
+          "value": 3
+        },
+        {
+          "edge": 17,
           "value": 2
         }
       ],
@@ -3057,32 +3080,28 @@ export const crownwakeDaily = {
       "crowns": 6,
       "clues": [
         {
-          "seat": 1,
+          "edge": 1,
           "value": 1
         },
         {
-          "seat": 2,
+          "edge": 4,
           "value": 4
         },
         {
-          "seat": 4,
-          "value": 2
-        },
-        {
-          "seat": 6,
+          "edge": 6,
           "value": 1
         },
         {
-          "seat": 7,
+          "edge": 7,
           "value": 4
         },
         {
-          "seat": 8,
-          "value": 1
+          "edge": 8,
+          "value": 4
         },
         {
-          "seat": 10,
-          "value": 3
+          "edge": 9,
+          "value": 4
         }
       ],
       "solution": [
@@ -3102,102 +3121,105 @@ export const crownwakeDaily = {
     }
   ],
   "2027-02-18": [
-    "easy",
+    "hard",
     {
       "type": "crownwake",
-      "size": 9,
-      "w": 9,
+      "size": 14,
+      "w": 14,
       "h": 1,
-      "crowns": 4,
+      "crowns": 5,
       "clues": [
         {
-          "seat": 1,
-          "value": 4
+          "edge": 0,
+          "value": 3
         },
         {
-          "seat": 2,
+          "edge": 1,
+          "value": 3
+        },
+        {
+          "edge": 2,
+          "value": 2
+        },
+        {
+          "edge": 3,
+          "value": 2
+        },
+        {
+          "edge": 5,
+          "value": 3
+        },
+        {
+          "edge": 6,
+          "value": 3
+        },
+        {
+          "edge": 7,
           "value": 5
         },
         {
-          "seat": 3,
-          "value": 1
+          "edge": 9,
+          "value": 5
         },
         {
-          "seat": 4,
-          "value": 1
-        },
-        {
-          "seat": 5,
-          "value": 1
-        },
-        {
-          "seat": 6,
-          "value": 6
-        },
-        {
-          "seat": 8,
-          "value": 2
+          "edge": 10,
+          "value": 5
         }
       ],
       "solution": [
         2,
         2,
-        2,
-        1,
-        1,
-        1,
         1,
         2,
-        2
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1
       ]
     }
   ],
   "2027-02-19": [
-    "medium",
+    "easy",
     {
       "type": "crownwake",
-      "size": 10,
-      "w": 10,
+      "size": 8,
+      "w": 8,
       "h": 1,
-      "crowns": 4,
+      "crowns": 3,
       "clues": [
         {
-          "seat": 0,
-          "value": 2
+          "edge": 0,
+          "value": 6
         },
         {
-          "seat": 1,
+          "edge": 2,
+          "value": 6
+        },
+        {
+          "edge": 4,
           "value": 1
         },
         {
-          "seat": 2,
-          "value": 5
-        },
-        {
-          "seat": 4,
-          "value": 2
-        },
-        {
-          "seat": 6,
-          "value": 4
-        },
-        {
-          "seat": 7,
+          "edge": 5,
           "value": 1
         },
         {
-          "seat": 8,
-          "value": 2
+          "edge": 7,
+          "value": 6
         }
       ],
       "solution": [
+        2,
+        2,
+        2,
+        2,
         1,
-        2,
-        1,
-        2,
-        2,
-        2,
-        2,
         1,
         1,
         2
@@ -3214,31 +3236,31 @@ export const crownwakeDaily = {
       "crowns": 6,
       "clues": [
         {
-          "seat": 1,
+          "edge": 2,
           "value": 1
         },
         {
-          "seat": 5,
-          "value": 2
-        },
-        {
-          "seat": 6,
-          "value": 2
-        },
-        {
-          "seat": 7,
-          "value": 1
-        },
-        {
-          "seat": 8,
+          "edge": 5,
           "value": 3
         },
         {
-          "seat": 10,
+          "edge": 6,
           "value": 2
         },
         {
-          "seat": 11,
+          "edge": 8,
+          "value": 3
+        },
+        {
+          "edge": 11,
+          "value": 5
+        },
+        {
+          "edge": 12,
+          "value": 5
+        },
+        {
+          "edge": 14,
           "value": 5
         }
       ],
@@ -3262,118 +3284,124 @@ export const crownwakeDaily = {
     }
   ],
   "2027-02-21": [
-    "extreme",
+    "medium",
     {
       "type": "crownwake",
-      "size": 18,
-      "w": 18,
+      "size": 10,
+      "w": 10,
       "h": 1,
-      "crowns": 8,
+      "crowns": 4,
       "clues": [
         {
-          "seat": 5,
-          "value": 2
-        },
-        {
-          "seat": 7,
+          "edge": 0,
           "value": 4
         },
         {
-          "seat": 9,
-          "value": 6
+          "edge": 1,
+          "value": 3
         },
         {
-          "seat": 10,
+          "edge": 2,
+          "value": 3
+        },
+        {
+          "edge": 3,
+          "value": 3
+        },
+        {
+          "edge": 4,
           "value": 2
         },
         {
-          "seat": 12,
+          "edge": 6,
           "value": 1
         },
         {
-          "seat": 14,
-          "value": 2
+          "edge": 7,
+          "value": 4
         },
         {
-          "seat": 15,
-          "value": 1
-        },
-        {
-          "seat": 17,
-          "value": 2
+          "edge": 8,
+          "value": 4
         }
       ],
       "solution": [
         2,
         1,
         2,
-        1,
-        2,
-        2,
-        2,
-        2,
-        2,
         2,
         1,
         2,
         1,
         1,
-        1,
         2,
-        1,
-        1
+        2
       ]
     }
   ],
   "2027-02-22": [
-    "hard",
+    "extreme",
     {
       "type": "crownwake",
-      "size": 13,
-      "w": 13,
+      "size": 19,
+      "w": 19,
       "h": 1,
-      "crowns": 5,
+      "crowns": 7,
       "clues": [
         {
-          "seat": 1,
+          "edge": 1,
+          "value": 11
+        },
+        {
+          "edge": 4,
+          "value": 11
+        },
+        {
+          "edge": 5,
+          "value": 11
+        },
+        {
+          "edge": 6,
+          "value": 11
+        },
+        {
+          "edge": 8,
+          "value": 11
+        },
+        {
+          "edge": 11,
           "value": 1
         },
         {
-          "seat": 2,
+          "edge": 12,
           "value": 2
         },
         {
-          "seat": 3,
-          "value": 3
-        },
-        {
-          "seat": 4,
+          "edge": 15,
           "value": 1
         },
         {
-          "seat": 6,
-          "value": 4
-        },
-        {
-          "seat": 7,
+          "edge": 18,
           "value": 1
-        },
-        {
-          "seat": 10,
-          "value": 2
         }
       ],
       "solution": [
         1,
         2,
         2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
         1,
         2,
-        2,
         1,
-        2,
-        2,
-        2,
+        1,
         1,
         2,
         1

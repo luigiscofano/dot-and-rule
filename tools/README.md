@@ -79,3 +79,7 @@ Crownwake e Silk Mill estreiam no calendário em 25/12/2026 e têm, cada um, blo
 
 
 `node tools/build-halfway-relaxed.mjs` gera a campanha atual inteira de Halfway, com pares curtos, 2–7 pares, 3×3–6×6, proibição de interseções nas posições 1–25, cruzamentos progressivos depois e soluções únicas por deduções forçadas. O construtor mantém os ID estáveis e elimina duplicatas do acervo histórico e simetrias.
+
+Na revisão 2 de Crownwake, o gerador certifica comprimentos dos trechos entre coroas consecutivas, eliminando duplicatas por reflexão e rotação; as pistas são indexadas por aresta.
+
+A revisão de Crownwake migra o acervo persistente de pistas nos assentos para pistas nas arestas antes da validação, exportação e reposição. Datas e faixas permanecem estáveis; a execução repetida não troca os mapas já revisados.

@@ -5,14 +5,9 @@ import {crownwakeDistance,crownwakeWon,solveCrownwake,crownwakeDeduction,crownwa
 import {crownwakeCampaign} from '../src/app/campaign-crownwake.mjs';
 import {crownwakeDaily} from '../src/app/daily-crownwake.mjs';
 
-const prototypes=[
-  [[2,1,2,2,1,2,1,2],[null,null,1,2,2,null,3,null],3],
-  [[2,1,2,2,1,1,2,1,2,2],[3,3,null,null,1,2,null,null,null,null],4],
-  [[1,1,1,2,2,2,1,2,2,1,2,2],[null,null,4,null,null,null,3,null,2,3,null,null],5],
-  [[1,2,2,1,2,1,1,2,2,1,2,1,2,2],[3,1,null,null,1,1,3,null,null,null,null,null,1,null],6],
-].map(([solution,clues,crowns])=>({size:solution.length,crowns,solution,
-  clues:clues.flatMap((value,seat)=>value===null?[]:[{seat,value}])}));
-
+const example={size:8,w:8,h:1,crowns:3,
+  clues:[{edge:1,value:2},{edge:2,value:3}],
+  solution:[1,2,1,2,2,1,2,2]};
 // Oráculo independente: enumera combinações de coroas e calcula a
 // distância circular diretamente, sem usar máscaras ou propagação do motor.
 function bruteForce(level){
@@ -20,10 +15,12 @@ function bruteForce(level){
   function search(start,chosen){
     if(chosen.length===crowns){
       const set=new Set(chosen);
-      const okay=clues.every(({seat,value})=>{
-        const offsets=chosen.filter(i=>i!==seat).map(i=>set.has(seat)?(i-seat+size)%size:(seat-i+size)%size);
-        return Math.min(...offsets)===value;
+      const gaps=Array(size);
+      chosen.forEach((a,i)=>{
+        const b=chosen[(i+1)%chosen.length],length=(b-a+size)%size;
+        for(let j=0;j<length;j++)gaps[(a+j)%size]=length;
       });
+      const okay=clues.every(({edge,value})=>gaps[edge]===value);
       if(okay)valid.push(Array.from({length:size},(_,i)=>set.has(i)?1:2));
       return;
     }
@@ -32,21 +29,16 @@ function bruteForce(level){
   search(0,[]);return valid;
 }
 
-test('Crownwake mantém exatamente a regra e os quatro exemplos do Caderno de Invenções',()=>{
-  for(const level of prototypes){
-    assert.deepEqual(solveCrownwake(level),[level.solution]);
-    assert.deepEqual(bruteForce(level),[level.solution]);
-    assert(crownwakeWon(level,level.solution));
-  }
-  assert.deepEqual(crownwakeCampaign[0].data.solution,prototypes[0].solution);
-  // O assento coroado não conta a si próprio, e o vazio procura o lado oposto.
-  const ring=[1,2,2,1,2,2,2,2];
-  assert.equal(crownwakeDistance(ring,0),3);
-  assert.equal(crownwakeDistance(ring,3),5);
-  assert.equal(crownwakeDistance(ring,2),2);
-  assert.equal(crownwakeDistance(ring,4),1);
+test('Crownwake usa os trechos entre coroas e o exemplo aprovado tem solução única',()=>{
+  assert.deepEqual(solveCrownwake(example),[example.solution]);
+  assert.deepEqual(bruteForce(example),[example.solution]);
+  assert(crownwakeWon(example,example.solution));
+  assert.deepEqual(example.solution.map((_,i)=>crownwakeDistance(example.solution,i)),[2,2,3,3,3,3,3,3]);
+  assert.equal(crownwakeDistance([1,0,0,0],0),null);
+  const rotated=[...example.solution.slice(1),example.solution[0]];
+  assert.equal(crownwakeDistance(rotated,0),2);
+  assert.deepEqual(solveCrownwake({...example,clues:[{seat:1,value:2}]}),[]);
 });
-
 test('100 fases + 60 diários têm solução única independente, dedução e identidade distintas',()=>{
   const all=[...crownwakeCampaign.map(e=>e.data),...Object.values(crownwakeDaily).map(e=>e[1])];
   assert.equal(crownwakeCampaign.length,100);assert.equal(Object.keys(crownwakeDaily).length,60);
@@ -90,12 +82,12 @@ test('dificuldade progressiva por tamanho, densidade média de pistas e esforço
 });
 
 test('marcação incorreta e conflito não dependem de consultar a resposta guardada',()=>{
-  const l=prototypes[0],cells=Array(l.size).fill(0);
-  cells[0]=1; // O assento 0 deve ficar vazio.
+  const l=example,cells=Array(l.size).fill(0);
+  cells[1]=1; // O assento 1 deve ficar vazio.
   const data={...l};delete data.solution;
   assert(!crownwakeWon(data,cells));
   const h=crownwakeHint(data,cells);
-  assert.equal(h.kind,'conflict');assert.deepEqual(h.seats,[0]);assert.equal(h.value,0);
+  assert.equal(h.kind,'conflict');assert.deepEqual(h.seats,[1]);assert.equal(h.value,0);
   const shapes=Object.fromEntries(l.solution.map((v,i)=>[i,v]));
   assert(crownwakeWon(data,{shapes}));
 });
@@ -110,4 +102,24 @@ test('geração determinística nas cinco faixas com exclusão de campanha',()=>
     assert(!excludeSolutions.includes(crownwakeSolutionFingerprint(a.level)));
     assert.deepEqual(bruteForce(a.level),[a.level.solution]);
   }
+});
+
+test('revisão 2 invalida rascunhos antigos de campanha, diário e aleatório sem apagar créditos',async()=>{
+  const {campaignRevision,getLevel,readSave,newSession}=await import('../src/app/session.mjs');
+  const keys=['31:1','31:daily-v3:2026-12-25','31:easy:123'];
+  const sessions=Object.fromEntries(keys.map(key=>{
+    const session=newSession(getLevel(key));session.campaignRevision=1;session.board.shapes[0]=1;
+    return [key,session];
+  }));
+  const completed=Object.fromEntries(keys.map((key,i)=>[key,i%2?'assisted':'unassisted']));
+  const raw=JSON.stringify({version:1,sessions,completed,active:keys[0]});
+  const save=readSave({getItem:()=>raw});
+  for(const key of keys){
+    assert.equal(campaignRevision(key),2);
+    assert.equal(save.sessions[key],undefined);
+    assert.equal(save.completed[key],completed[key]);
+  }
+  const {dailyStock}=await import('../src/app/daily-stock.mjs');
+  for(const [date,[difficulty,level]] of Object.entries(dailyStock['31']))
+    assert.deepEqual([difficulty,level],crownwakeDaily[date]);
 });

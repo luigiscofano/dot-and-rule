@@ -951,7 +951,7 @@ Retired from the live catalogue; preserved with rules, strategy and level design
 <details>
 <summary>31 · Crownwake</summary>
 
-[Crownwake](docs/crownwake.md) — 100 phases. The centre sets the required crown total; count from each numbered seat to the first other crown, clockwise if crowned and counterclockwise otherwise. The optional X is centred inside the seat.
+[Crownwake](docs/crownwake.md) — 100 phases. The centre sets the required crown total; each number on an edge counts steps across the section between consecutive crowns. An optional × marks an empty seat.
 
 [![Crownwake](docs/edition/31-crownwake/practice.png)](docs/edition/31-crownwake/practice.png)
 

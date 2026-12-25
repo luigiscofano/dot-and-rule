@@ -1,15 +1,16 @@
-import {writeFileSync} from 'node:fs';
+import {readFileSync,writeFileSync} from 'node:fs';
 import {generateCrownwake,crownwakeFingerprint,crownwakeSolutionFingerprint,crownwakeDeduction,solveCrownwake} from '../src/logic/crownwake.mjs';
-import {seeded,shuffle,range} from '../src/logic/generate.mjs';
+import {seeded} from '../src/logic/generate.mjs';
 
+import {scheduledTier} from './daily-schedule.mjs';
 const bands=[['easy',10],['medium',15],['hard',25],['expert',25],['extreme',25]];
 const levels=[],used=[],solutions=[];
 const seedRandom=seeded(3120261225);
 const original={type:'crownwake',size:8,w:8,h:1,crowns:3,
-  clues:[{seat:2,value:1},{seat:3,value:2},{seat:4,value:2},{seat:6,value:3}]};
+  clues:[{edge:1,value:2},{edge:2,value:3}]};
 original.solution=solveCrownwake(original)[0];
 const proof=crownwakeDeduction(original);
-const first={level:original,evidence:{unique:true,deducible:true,seats:8,clues:4,
+const first={level:original,evidence:{unique:true,deducible:true,seats:8,clues:2,
   contradictions:proof.contradictions,trials:proof.trials,rounds:proof.rounds,score:proof.score}};
 const remember=level=>{used.push(crownwakeFingerprint(level));solutions.push(crownwakeSolutionFingerprint(level));};
 remember(original);
@@ -27,24 +28,36 @@ for(const [difficulty,total] of bands){
       candidate=generateCrownwake(seed,difficulty,{exclude:used,excludeSolutions:solutions});
     }catch{continue;}
     const score=candidate.evidence.score;
-    if(score<=lastScore||scores.has(score)||(difficulty==='easy'&&score<first.evidence.score))continue;
+    if(score<=lastScore||scores.has(score))continue;
     candidates.push({seed,...candidate});scores.add(score);remember(candidate.level);
   }
-  if(candidates.length!==total)throw new Error('Faixa não completada: '+difficulty);
+  if(candidates.length!==total)throw new Error('Faixa não completada: '+difficulty+' '+JSON.stringify(candidates.map(x=>[x.evidence.score,x.level.size,x.level.crowns])));
   candidates.sort((a,b)=>a.evidence.score-b.evidence.score);
-  for(const {level,seed,evidence} of candidates)levels.push({number:levels.length+1,seed,difficulty,revision:1,evidence,data:level});
+  for(const {level,seed,evidence} of candidates)levels.push({number:levels.length+1,seed,difficulty,revision:2,rebalance:true,evidence,data:level});
   lastScore=levels.at(-1).evidence.score;
 }
 writeFileSync(new URL('../src/app/campaign-crownwake.mjs',import.meta.url),'// Campanha certificada pelo motor; não editar manualmente.\nexport const crownwakeCampaign = '+JSON.stringify(levels,null,2)+';\n');
 const daily={};
 const rand=seeded(20261225);
 for(let day=0;day<60;day++){
-  const difficulty=shuffle(bands.map(b=>b[0]),seeded(20261225+Math.floor(day/5)))[day%5];
   const stamp=new Date(Date.UTC(2026,11,25+day)).toISOString().slice(0,10);
+  const difficulty=scheduledTier(stamp,'31');
   const {level}=generateCrownwake(rand(0xffffffff),difficulty,{exclude:used,excludeSolutions:solutions});
   remember(level);daily[stamp]=[difficulty,level];
 }
 writeFileSync(new URL('../src/app/daily-crownwake.mjs',import.meta.url),'// Diários certificados, distintos da campanha e entre si.\nexport const crownwakeDaily = '+JSON.stringify(daily,null,2)+';\n');
+// O estoque real do aplicativo usa o calendário comum; preserva os outros jogos.
+const ledgerPath=new URL('../data/daily-bootstrap.json',import.meta.url);
+const ledger=JSON.parse(readFileSync(ledgerPath));
+for(const date of Object.keys(ledger.games['31'])){
+  const [difficulty,level]=daily[date];
+  const pressure=crownwakeDeduction(level).score;
+  const benchmark=levels[9].evidence.score;
+  const upperExpert=levels.filter(e=>e.difficulty==='expert').at(-1).evidence.score;
+  ledger.games['31'][date]={difficulty,level,seed:'certified-v2-'+date,attempts:1,
+    ...(difficulty==='extreme'?{pressure,benchmark,upperExpert}:{})};
+}
+writeFileSync(ledgerPath,JSON.stringify(ledger)+'\n');
 console.log('Campanha:',levels.length,'Diários:',Object.keys(daily).length,'Chaves:',new Set(used).size,'Soluções circulares:',new Set(solutions).size);
 console.table(bands.map(([difficulty])=>{
   const group=levels.filter(l=>l.difficulty===difficulty);

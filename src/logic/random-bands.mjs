@@ -10,7 +10,7 @@ import {reserveSeeds} from './random-reserve.mjs';
 // Cortes editoriais v1: ponto médio entre as medianas das duas amostras
 // de referência para cada par de faixas adjacentes.
 export const randomCuts=Object.freeze({
-  '31':[990,1190], '32':[1100000000,1400000000],
+  '31':[95000,115000], '32':[1100000000,1400000000],
   '01':[45,85], // Mirror Line
   '02':[60,133], // Blackout
   '03':[38,53], // Ripple

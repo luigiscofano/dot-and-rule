@@ -194,3 +194,5 @@ O teste de Perforate envia o primeiro toque nativo em Desfazer logo após arrast
 
 
 `tests/oficina-menu-browser.mjs` verifica as duas grades responsivas, dimensões uniformes de cartões, quebra de linha, convite diário real, navegação e quatro idiomas. `node tests/oficina-hub-browser.mjs` percorre Progresso e No Papel em 320/390/1440 px, três temas e quatro idiomas, sem sugestão de continuar, verificando selos, 1.800 fases, cadernos, revistas e impressão.
+
+A revisão 2 de Crownwake certifica os trechos de arestas por enumeração independente, inclusive o exemplo de oito assentos aprovado; confere também as pistas atendidas apenas quando o trecho está confirmado.

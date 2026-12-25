@@ -1592,3 +1592,6 @@ await import('./crownwake-marks-browser.mjs');
 
 // Verifica contornos e artes com segmentos fechados e interrompidos.
 await import('./stroke-outline-browser.mjs');
+
+// Pistas do Crownwake ficam nas arestas, sem colisões com os assentos.
+if(browserName==='chromium') await import('./crownwake-segments-browser.mjs');

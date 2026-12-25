@@ -24,7 +24,7 @@ test('regras rápidas mostram a configuração resolvida e o contraste, sem cont
     assert.match(html,/rule-example-bad/);
     assert.doesNotMatch(html,/<button|data-action=/,id);
     assert.equal((html.match(/class="quick-illustration"/g)||[]).length,2);
-    if(['31','32'].includes(id))assert.equal((html.match(/class="quick-change"/g)||[]).length,2);
+    if(['31','32'].includes(id))assert.equal((html.match(/class="quick-change"/g)||[]).length,id==='31'?3:2);
   }
 });
 
@@ -112,8 +112,8 @@ test('Crownwake e Silk Mill mantêm a explicação clara no app e nas duas folha
     }
   }
   const crown=newRules['31'][1];
-  assert.match(crown,/horário se tiver coroa, anti-horário se não tiver/);
-  assert.match(crown,/Não conte o próprio assento/);
+  assert.match(crown,/trecho entre duas coroas consecutivas/);
+  assert.match(crown,/número em uma aresta/);
   const silk=newRules['32'][1];
   assert.match(silk,/cruz segue reto e as curvas trocam os caminhos/);
   assert.match(silk,/losango é obrigatório/);

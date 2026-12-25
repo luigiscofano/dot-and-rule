@@ -12,25 +12,28 @@ const profile=[
   {sizes:[18,19,20],crowns:[7,8],density:.40},
 ];
 
-// Uma pista tem somente duas interpretações: coroa no próprio assento
-// (horário) ou vazio (anti-horário), sem contar o assento de partida.
-export function crownwakeDistance(state,seat){
-  const n=state.length,dir=state[seat]===1?1:-1;
-  for(let d=1;d<n;d++) if(state[mod(seat+dir*d,n)]===1) return d;
-  return null;
+// Cada aresta pertence ao arco entre as primeiras coroas encontradas
+// nos dois lados. Os extremos contam como assentos, a pista conta passos.
+export function crownwakeDistance(state,edge){
+  const n=state.length;
+  let left=0,right=1;
+  while(left<n&&state[mod(edge-left,n)]!==1)left++;
+  while(right<=n&&state[mod(edge+right,n)]!==1)right++;
+  return left+right<n?left+right:null;
 }
 
 const boardCells=(board,n)=>Array.isArray(board)?board:board?.cells??range(n).map(i=>board?.shapes?.[i]??0);
 const validLevel=l=>Number.isInteger(l.size)&&l.size>=3&&l.size<=24&&
   Number.isInteger(l.crowns)&&l.crowns>=2&&l.crowns<l.size&&
-  Array.isArray(l.clues)&&new Set(l.clues.map(c=>c.seat)).size===l.clues.length&&
-  l.clues.every(({seat,value})=>Number.isInteger(seat)&&seat>=0&&seat<l.size&&Number.isInteger(value)&&value>=1&&value<l.size);
+  Array.isArray(l.clues)&&new Set(l.clues.map(c=>c.edge)).size===l.clues.length&&
+  l.clues.every(({edge,value})=>Number.isInteger(edge)&&edge>=0&&edge<l.size&&Number.isInteger(value)&&value>=1&&value<l.size);
 function compile(level){
-  return level.clues.map(({seat,value})=>({
-    seat,value,options:[1,-1].map(dir=>{
-      let yes=dir===1?mask(seat):0,no=dir===-1?mask(seat):0;
-      for(let d=1;d<value;d++) no|=mask(mod(seat+dir*d,level.size));
-      yes|=mask(mod(seat+dir*value,level.size));
+  return level.clues.map(({edge,value})=>({
+    edge,value,options:range(value).map(offset=>{
+      const start=mod(edge-offset,level.size);
+      const yes=mask(start)|mask(mod(start+value,level.size));
+      let no=0;
+      for(let d=1;d<value;d++)no|=mask(mod(start+d,level.size));
       return {yes,no};
     })
   }));
@@ -43,14 +46,14 @@ const toMasks=(cells,n)=>{
 };
 const expand=(yes,n)=>range(n).map(i=>yes&mask(i)?1:2);
 
-// Propagação das pistas e da quantidade total. Quando as duas leituras
-// continuam possíveis, as posições exigidas por ambas já são obrigatórias.
+// Propagação da contagem total e dos arcos possíveis de cada pista.
+// Posições comuns a todos os arcos viáveis são obrigatórias.
 function propagate(level,clues,initial,{trace=false,metrics}={}){
   let {yes,no}=initial;
   const all=(1<<level.size)-1,steps=[];
   let changed=true;
-  function force(a,b,reason,clueSeats=[]){
-    if(trace&&(a&~yes||b&~no))steps.push({yes:a&~yes,no:b&~no,reason,clueSeats});
+  function force(a,b,reason,clueEdges=[]){
+    if(trace&&(a&~yes||b&~no))steps.push({yes:a&~yes,no:b&~no,reason,clueEdges});
     if(metrics)metrics.forced+=countBits(a&~yes)+countBits(b&~no);
     yes|=a;no|=b;
   }
@@ -64,8 +67,7 @@ function propagate(level,clues,initial,{trace=false,metrics}={}){
       const surviving=clue.options.filter(o=>!(o.yes&(no|o.no))&&!(o.no&yes)&&
         countBits(yes|o.yes)<=level.crowns&&countBits(no|o.no)<=level.size-level.crowns);
       if(!surviving.length)return {valid:false,steps};
-      if(surviving.length===1)force(surviving[0].yes,surviving[0].no,'clue-direction',[clue.seat]);
-      else force(surviving[0].yes&surviving[1].yes,surviving[0].no&surviving[1].no,'clue-common',[clue.seat]);
+      force(surviving.reduce((m,o)=>m&o.yes,all),surviving.reduce((m,o)=>m&o.no,all),surviving.length===1?'clue-segment':'clue-common',[clue.edge]);
     }
     changed=before!==(yes|no);
   }
@@ -85,7 +87,7 @@ export function solveCrownwake(level,{placed=[],limit=2}={}){
     if(!p.valid)return;
     if((p.yes|p.no)===all){
       const values=expand(p.yes,level.size);
-      if(level.clues.every(c=>crownwakeDistance(values,c.seat)===c.value))solutions.push(values);
+      if(level.clues.every(c=>crownwakeDistance(values,c.edge)===c.value))solutions.push(values);
       return;
     }
     const bit=mask(order.find(i=>!((p.yes|p.no)&mask(i))));
@@ -99,7 +101,7 @@ export function solveCrownwake(level,{placed=[],limit=2}={}){
 export function crownwakeWon(level,board){
   if(!validLevel(level))return false;
   const cells=boardCells(board,level.size),state=toMasks(cells,level.size);
-  return !!state&&countBits(state.yes)===level.crowns&&level.clues.every(c=>crownwakeDistance(cells,c.seat)===c.value);
+  return !!state&&countBits(state.yes)===level.crowns&&level.clues.every(c=>crownwakeDistance(cells,c.edge)===c.value);
 }
 
 // A certificação de dedutibilidade usa propagação e contradição de uma
@@ -123,14 +125,14 @@ export function crownwakeDeduction(level,board){
       if(!a.valid&&!b.valid)return {solved:false,steps,contradictions,trials,rounds:metrics.rounds};
       if(!a.valid||!b.valid){
         const yes=!b.valid?bit:0,no=!a.valid?bit:0;
-        steps.push({yes,no,reason:'clue-contradiction',clueSeats:clues.filter(c=>c.options.some(o=>(o.yes|o.no)&bit)).map(c=>c.seat)});
+        steps.push({yes,no,reason:'clue-contradiction',clueEdges:clues.filter(c=>c.options.some(o=>(o.yes|o.no)&bit)).map(c=>c.edge)});
         state={yes:state.yes|yes,no:state.no|no};contradictions++;found=true;break;
       }
     }
     if(!found)return {solved:false,steps,contradictions,trials,rounds:metrics.rounds};
   }
   const solution=expand(state.yes,level.size);
-  return {solved:crownwakeWon(level,solution),steps,solution,contradictions,trials,rounds:metrics.rounds,score:level.size*100+contradictions*12+trials+metrics.rounds+Math.round((1-level.clues.length/level.size)*10)};
+  return {solved:crownwakeWon(level,solution),steps,solution,contradictions,trials,rounds:metrics.rounds,score:level.size*10000+contradictions*300+trials*20+metrics.rounds*5+(level.size-level.clues.length)*10+level.clues.reduce((sum,c)=>sum+c.value,0)};
 }
 
 export function crownwakeHint(level,board){
@@ -146,12 +148,12 @@ export function crownwakeHint(level,board){
       if(solveCrownwake(level,{placed:core,limit:1}).length)core[i]=value;
     }
     const seats=range(level.size).filter(i=>core[i]);
-    return {kind:'conflict',seat:seats[0],seats,value:0,reason:'conflicting-marks',clueSeats:[]};
+    return {kind:'conflict',seat:seats[0],seats,value:0,reason:'conflicting-marks',clueEdges:[]};
   }
   const deduction=crownwakeDeduction(level,cells);
   for(const step of deduction.steps){
     const seat=range(level.size).find(i=>cells[i]===0&&((step.yes|step.no)&mask(i)));
-    if(seat!==undefined)return {kind:'deduction',seat,value:step.yes&mask(seat)?1:2,reason:step.reason,clueSeats:step.clueSeats};
+    if(seat!==undefined)return {kind:'deduction',seat,value:step.yes&mask(seat)?1:2,reason:step.reason,clueEdges:step.clueEdges};
   }
   return null;
 }
@@ -159,12 +161,12 @@ export function crownwakeHint(level,board){
 const rotations=a=>a.map((_,i)=>a.slice(i).concat(a.slice(0,i)).join(','));
 export function crownwakeFingerprint(level){
   const clues=Array(level.size).fill(0);
-  level.clues.forEach(c=>clues[c.seat]=c.value);
-  return [level.size,level.crowns,rotations(clues).sort()[0]].join(':');
+  level.clues.forEach(c=>clues[c.edge]=c.value);
+  return [level.size,level.crowns,rotations(clues).concat(rotations([...clues].reverse())).sort()[0]].join(':');
 }
 export function crownwakeSolutionFingerprint(level){
   const solution=level.solution??solveCrownwake(level,{limit:1})[0];
-  return solution?[level.size,level.crowns,rotations(solution).sort()[0]].join(':'):null;
+  return solution?[level.size,level.crowns,rotations(solution).concat(rotations([...solution].reverse())).sort()[0]].join(':'):null;
 }
 export function generateCrownwake(seed,difficulty,{exclude=[],size,crowns,minClues,excludeSolutions=[]}={}){
   const rank=ranks.indexOf(difficulty);
@@ -174,15 +176,15 @@ export function generateCrownwake(seed,difficulty,{exclude=[],size,crowns,minClu
     const n=size??p.sizes[random(p.sizes.length)],k=crowns??p.crowns[random(p.crowns.length)];
     const solution=Array(n).fill(2);
     shuffle(range(n),random).slice(0,k).forEach(i=>solution[i]=1);
-    const full=range(n).map(seat=>({seat,value:crownwakeDistance(solution,seat)}));
+    const full=range(n).map(edge=>({edge,value:crownwakeDistance(solution,edge)}));
     const level={type:'crownwake',size:n,w:n,h:1,crowns:k,clues:[...full],solution};
     if(blockedSolutions.has(crownwakeSolutionFingerprint(level)))continue;
     if(solveCrownwake(level).length!==1)continue;
-    const target=minClues??Math.max(3,Math.ceil(n*p.density));
+    const target=minClues??Math.max(2,Math.ceil(n*p.density)+(random(3)-1));
     for(const clue of shuffle(full,random)){
       if(level.clues.length<=target)break;
       const previous=level.clues;
-      level.clues=previous.filter(c=>c.seat!==clue.seat);
+      level.clues=previous.filter(c=>c.edge!==clue.edge);
       if(solveCrownwake(level).length!==1||!crownwakeDeduction(level).solved)level.clues=previous;
     }
     const proof=crownwakeDeduction(level);

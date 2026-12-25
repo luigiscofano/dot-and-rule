@@ -60,7 +60,9 @@ function almostSolved(id){
     }else{
       last=Number(cell);
       // O clique avança do símbolo anterior para o último símbolo da solução.
-      if(value===0)delete session.board.shapes[cell];
+      // Coroa e fios começam em 1; o estado anterior ao primeiro símbolo
+      // é ausência de marca, não o número 0 usado nos ciclos binários.
+      if(value===0||(['31','32'].includes(id)&&value===1))delete session.board.shapes[cell];
       else session.board.shapes[cell]=value-1;
     }
   }

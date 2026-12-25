@@ -951,7 +951,7 @@ Retirés du catalogue jouable ; règles, stratégies et conception des niveaux s
 <details>
 <summary>31 · Crownwake</summary>
 
-[Crownwake](docs/crownwake.md) — 100 niveaux. Le centre indique le total de couronnes ; comptez jusqu’à la première autre couronne dans le sens horaire si le siège est couronné, en sens inverse sinon. Le × facultatif est centré dans le siège.
+[Crownwake](docs/crownwake.md) — 100 niveaux. Le centre indique le total de couronnes ; chaque nombre sur une arête compte les pas du tronçon entre couronnes consécutives. Le × facultatif marque un siège vide.
 
 [![Crownwake](docs/edition/31-crownwake/practice.png)](docs/edition/31-crownwake/practice.png)
 

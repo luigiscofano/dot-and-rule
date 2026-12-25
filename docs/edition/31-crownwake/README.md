@@ -5,31 +5,31 @@
 [![Practice board: before and after](practice.png)](practice.png)
 
 <details>
-<summary>English · Position</summary>
+<summary>English · Positions</summary>
 
 ### Rules and goal
-Place exactly the number of crowns shown in the centre. Each numbered seat counts steps to the first other crown: clockwise if it has a crown, counterclockwise if it does not. Do not count the starting seat; × marks a seat without a crown.
+Place exactly the number of crowns shown in the centre. Each number on an edge gives the number of steps along that section between consecutive crowns. × marks a seat without a crown.
 
 ### Controls
 Tap to crown, cross out or clear. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 ### First approach
-Place exactly the number of crowns shown in the centre. Each numbered seat counts steps to the first other crown: clockwise if it has a crown, counterclockwise if it does not. Do not count the starting seat; × marks a seat without a crown.
+Place exactly the number of crowns shown in the centre. Each number on an edge gives the number of steps along that section between consecutive crowns. × marks a seat without a crown.
 
 ### Reasoning skill
-Reason about the same distance in two possible directions.
+Combine sections of fixed length between consecutive crowns.
 
 ### Symbols and clues
-Centre: exact crown total. Number: distance in seats. Crown: clockwise; ×: counterclockwise.
+Centre: exact crown total. Edge number: steps between consecutive crowns. ×: empty seat.
 
 ### Common mistake
-Do not count the starting seat or skip the first crown encountered.
+Do not skip a crown or count seats instead of steps.
 
 ### Progression
 The campaign grows from 8 to 20 seats; later clues are sparser and deductions interdependent.
 
 ### Advanced approach
-Try both directions of a clue. Any shared consequence is forced; discard a direction if it gives the wrong crown total.
+List the possible sections spanning the numbered edge. Any crown or empty seat common to all of them is forced.
 
 ### Practice board
 Before and after · 347874
@@ -38,114 +38,114 @@ Before and after · 347874
 
 | # | Size | deduction score | |
 |---|---|---:|---|
-| 01 | 8 positions | 853 | Seeded board |
-| 02 | 8 positions | 865 | Seeded board |
-| 03 | 9 positions | 904 | Seeded board |
-| 04 | 9 positions | 905 | Seeded board |
-| 05 | 9 positions | 919 | Seeded board |
-| 06 | 9 positions | 920 | Seeded board |
-| 07 | 9 positions | 921 | Seeded board |
-| 08 | 9 positions | 934 | Seeded board |
-| 09 | 9 positions | 935 | Seeded board |
-| 10 | 9 positions | 936 | Seeded board |
-| 11 | 10 positions | 1005 | Seeded board |
-| 12 | 10 positions | 1006 | Seeded board |
-| 13 | 10 positions | 1007 | Seeded board |
-| 14 | 10 positions | 1020 | Seeded board |
-| 15 | 10 positions | 1021 | Seeded board |
-| 16 | 10 positions | 1022 | Seeded board |
-| 17 | 10 positions | 1023 | Seeded board |
-| 18 | 10 positions | 1037 | Seeded board |
-| 19 | 10 positions | 1050 | Seeded board |
-| 20 | 11 positions | 1121 | Seeded board |
-| 21 | 11 positions | 1122 | Seeded board |
-| 22 | 11 positions | 1137 | Seeded board |
-| 23 | 11 positions | 1138 | Seeded board |
-| 24 | 11 positions | 1152 | Seeded board |
-| 25 | 11 positions | 1183 | Seeded board |
-| 26 | 12 positions | 1207 | Seeded board |
-| 27 | 12 positions | 1221 | Seeded board |
-| 28 | 12 positions | 1222 | Seeded board |
-| 29 | 12 positions | 1223 | Seeded board |
-| 30 | 12 positions | 1236 | Seeded board |
-| 31 | 12 positions | 1237 | Seeded board |
-| 32 | 12 positions | 1253 | Seeded board |
-| 33 | 12 positions | 1267 | Seeded board |
-| 34 | 12 positions | 1275 | Seeded board |
-| 35 | 13 positions | 1322 | Seeded board |
-| 36 | 13 positions | 1323 | Seeded board |
-| 37 | 13 positions | 1324 | Seeded board |
-| 38 | 13 positions | 1338 | Seeded board |
-| 39 | 13 positions | 1353 | Seeded board |
-| 40 | 13 positions | 1385 | Seeded board |
-| 41 | 14 positions | 1407 | Seeded board |
-| 42 | 14 positions | 1408 | Seeded board |
-| 43 | 14 positions | 1409 | Seeded board |
-| 44 | 14 positions | 1421 | Seeded board |
-| 45 | 14 positions | 1422 | Seeded board |
-| 46 | 14 positions | 1423 | Seeded board |
-| 47 | 14 positions | 1437 | Seeded board |
-| 48 | 14 positions | 1438 | Seeded board |
-| 49 | 14 positions | 1452 | Seeded board |
-| 50 | 14 positions | 1469 | Seeded board |
-| 51 | 15 positions | 1522 | Seeded board |
-| 52 | 15 positions | 1524 | Seeded board |
-| 53 | 15 positions | 1539 | Seeded board |
-| 54 | 15 positions | 1541 | Seeded board |
-| 55 | 15 positions | 1543 | Seeded board |
-| 56 | 15 positions | 1569 | Seeded board |
-| 57 | 15 positions | 1570 | Seeded board |
-| 58 | 15 positions | 1584 | Seeded board |
-| 59 | 15 positions | 1612 | Seeded board |
-| 60 | 15 positions | 1614 | Seeded board |
-| 61 | 16 positions | 1623 | Seeded board |
-| 62 | 16 positions | 1625 | Seeded board |
-| 63 | 16 positions | 1626 | Seeded board |
-| 64 | 16 positions | 1639 | Seeded board |
-| 65 | 15 positions | 1644 | Seeded board |
-| 66 | 16 positions | 1687 | Seeded board |
-| 67 | 16 positions | 1698 | Seeded board |
-| 68 | 17 positions | 1722 | Seeded board |
-| 69 | 17 positions | 1723 | Seeded board |
-| 70 | 17 positions | 1739 | Seeded board |
-| 71 | 17 positions | 1744 | Seeded board |
-| 72 | 17 positions | 1754 | Seeded board |
-| 73 | 17 positions | 1757 | Seeded board |
-| 74 | 17 positions | 1830 | Seeded board |
-| 75 | 17 positions | 1838 | Seeded board |
-| 76 | 18 positions | 1841 | Seeded board |
-| 77 | 18 positions | 1854 | Seeded board |
-| 78 | 18 positions | 1860 | Seeded board |
-| 79 | 18 positions | 1870 | Seeded board |
-| 80 | 18 positions | 1877 | Seeded board |
-| 81 | 18 positions | 1885 | Seeded board |
-| 82 | 18 positions | 1886 | Seeded board |
-| 83 | 18 positions | 1900 | Seeded board |
-| 84 | 19 positions | 1924 | Seeded board |
-| 85 | 19 positions | 1926 | Seeded board |
-| 86 | 18 positions | 1954 | Seeded board |
-| 87 | 19 positions | 1955 | Seeded board |
-| 88 | 19 positions | 1959 | Seeded board |
-| 89 | 19 positions | 1989 | Seeded board |
-| 90 | 19 positions | 2002 | Seeded board |
-| 91 | 19 positions | 2006 | Seeded board |
-| 92 | 19 positions | 2010 | Seeded board |
-| 93 | 19 positions | 2019 | Seeded board |
-| 94 | 19 positions | 2022 | Seeded board |
-| 95 | 20 positions | 2024 | Seeded board |
-| 96 | 19 positions | 2034 | Seeded board |
-| 97 | 20 positions | 2038 | Seeded board |
-| 98 | 20 positions | 2040 | Seeded board |
-| 99 | 19 positions | 2049 | Seeded board |
-| 100 | 20 positions | 2081 | Seeded board |
+| 01 | 8 positions | 80035 | Seeded board |
+| 02 | 8 positions | 80051 | Seeded board |
+| 03 | 8 positions | 80053 | Seeded board |
+| 04 | 8 positions | 80752 | Seeded board |
+| 05 | 8 positions | 80770 | Seeded board |
+| 06 | 9 positions | 90044 | Seeded board |
+| 07 | 9 positions | 90060 | Seeded board |
+| 08 | 9 positions | 90073 | Seeded board |
+| 09 | 9 positions | 90397 | Seeded board |
+| 10 | 9 positions | 90404 | Seeded board |
+| 11 | 10 positions | 100056 | Seeded board |
+| 12 | 10 positions | 100063 | Seeded board |
+| 13 | 10 positions | 100066 | Seeded board |
+| 14 | 10 positions | 100068 | Seeded board |
+| 15 | 10 positions | 100070 | Seeded board |
+| 16 | 10 positions | 100071 | Seeded board |
+| 17 | 10 positions | 100415 | Seeded board |
+| 18 | 11 positions | 110065 | Seeded board |
+| 19 | 11 positions | 110068 | Seeded board |
+| 20 | 11 positions | 110069 | Seeded board |
+| 21 | 11 positions | 110072 | Seeded board |
+| 22 | 11 positions | 110075 | Seeded board |
+| 23 | 11 positions | 110078 | Seeded board |
+| 24 | 11 positions | 110082 | Seeded board |
+| 25 | 11 positions | 110419 | Seeded board |
+| 26 | 12 positions | 120082 | Seeded board |
+| 27 | 12 positions | 120087 | Seeded board |
+| 28 | 12 positions | 120099 | Seeded board |
+| 29 | 12 positions | 120101 | Seeded board |
+| 30 | 12 positions | 120778 | Seeded board |
+| 31 | 13 positions | 130092 | Seeded board |
+| 32 | 13 positions | 130095 | Seeded board |
+| 33 | 13 positions | 130098 | Seeded board |
+| 34 | 13 positions | 130102 | Seeded board |
+| 35 | 13 positions | 130103 | Seeded board |
+| 36 | 13 positions | 130110 | Seeded board |
+| 37 | 13 positions | 130113 | Seeded board |
+| 38 | 13 positions | 130450 | Seeded board |
+| 39 | 13 positions | 130788 | Seeded board |
+| 40 | 13 positions | 130795 | Seeded board |
+| 41 | 13 positions | 130798 | Seeded board |
+| 42 | 13 positions | 131299 | Seeded board |
+| 43 | 14 positions | 140098 | Seeded board |
+| 44 | 14 positions | 140100 | Seeded board |
+| 45 | 14 positions | 140101 | Seeded board |
+| 46 | 14 positions | 140111 | Seeded board |
+| 47 | 14 positions | 140125 | Seeded board |
+| 48 | 14 positions | 140453 | Seeded board |
+| 49 | 14 positions | 140454 | Seeded board |
+| 50 | 14 positions | 141142 | Seeded board |
+| 51 | 15 positions | 150104 | Seeded board |
+| 52 | 15 positions | 150109 | Seeded board |
+| 53 | 15 positions | 150115 | Seeded board |
+| 54 | 15 positions | 150118 | Seeded board |
+| 55 | 15 positions | 150120 | Seeded board |
+| 56 | 15 positions | 150124 | Seeded board |
+| 57 | 15 positions | 150466 | Seeded board |
+| 58 | 15 positions | 150471 | Seeded board |
+| 59 | 15 positions | 150831 | Seeded board |
+| 60 | 15 positions | 151503 | Seeded board |
+| 61 | 16 positions | 160118 | Seeded board |
+| 62 | 16 positions | 160120 | Seeded board |
+| 63 | 16 positions | 160123 | Seeded board |
+| 64 | 16 positions | 160128 | Seeded board |
+| 65 | 16 positions | 160130 | Seeded board |
+| 66 | 16 positions | 160134 | Seeded board |
+| 67 | 16 positions | 160529 | Seeded board |
+| 68 | 16 positions | 160820 | Seeded board |
+| 69 | 16 positions | 161510 | Seeded board |
+| 70 | 17 positions | 170137 | Seeded board |
+| 71 | 17 positions | 170146 | Seeded board |
+| 72 | 17 positions | 170169 | Seeded board |
+| 73 | 17 positions | 170837 | Seeded board |
+| 74 | 17 positions | 170846 | Seeded board |
+| 75 | 17 positions | 171872 | Seeded board |
+| 76 | 18 positions | 180139 | Seeded board |
+| 77 | 18 positions | 180140 | Seeded board |
+| 78 | 18 positions | 180144 | Seeded board |
+| 79 | 18 positions | 180153 | Seeded board |
+| 80 | 18 positions | 180166 | Seeded board |
+| 81 | 18 positions | 180494 | Seeded board |
+| 82 | 18 positions | 180574 | Seeded board |
+| 83 | 18 positions | 180834 | Seeded board |
+| 84 | 19 positions | 190140 | Seeded board |
+| 85 | 19 positions | 190147 | Seeded board |
+| 86 | 19 positions | 190151 | Seeded board |
+| 87 | 19 positions | 190160 | Seeded board |
+| 88 | 19 positions | 190161 | Seeded board |
+| 89 | 19 positions | 190166 | Seeded board |
+| 90 | 19 positions | 191861 | Seeded board |
+| 91 | 19 positions | 192905 | Seeded board |
+| 92 | 19 positions | 193397 | Seeded board |
+| 93 | 20 positions | 200176 | Seeded board |
+| 94 | 20 positions | 200178 | Seeded board |
+| 95 | 20 positions | 200181 | Seeded board |
+| 96 | 20 positions | 200531 | Seeded board |
+| 97 | 20 positions | 200863 | Seeded board |
+| 98 | 20 positions | 201294 | Seeded board |
+| 99 | 20 positions | 202416 | Seeded board |
+| 100 | 20 positions | 203840 | Seeded board |
 
 ### Sample seed 2026
 
 | # | Size | deduction score | |
 |---|---|---:|---|
-| Easy | 8 positions | 805 |  |
-| Medium | 10 positions | 1021 |  |
-| Hard | 12 positions | 1207 |  |
+| Easy | 8 positions | 80387 |  |
+| Medium | 10 positions | 100078 |  |
+| Hard | 12 positions | 120090 |  |
 
 These are snapshots of the original boards and a fixed random sample, not a human difficulty rating.
 
@@ -158,31 +158,31 @@ A fixed seed makes the example reproducible. Difficulty is selected by the engin
 </details>
 
 <details>
-<summary>Português brasileiro · Posição</summary>
+<summary>Português brasileiro · Posições</summary>
 
 ### Regras e objetivo
-Coloque exatamente o total de coroas indicado no centro. Cada assento numerado conta os passos até a primeira outra coroa: no sentido horário se tiver coroa, anti-horário se não tiver. Não conte o próprio assento; o × marca um assento sem coroa.
+Coloque exatamente o total de coroas indicado no centro. Cada número em uma aresta indica a quantidade de passos naquele trecho entre duas coroas consecutivas. O × marca um assento sem coroa.
 
 ### Controles
 Toque para coroar, riscar ou apagar. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 ### Primeira abordagem
-Coloque exatamente o total de coroas indicado no centro. Cada assento numerado conta os passos até a primeira outra coroa: no sentido horário se tiver coroa, anti-horário se não tiver. Não conte o próprio assento; o × marca um assento sem coroa.
+Coloque exatamente o total de coroas indicado no centro. Cada número em uma aresta indica a quantidade de passos naquele trecho entre duas coroas consecutivas. O × marca um assento sem coroa.
 
 ### Raciocínio
-Compare as duas direções possíveis de cada distância.
+Combine trechos de comprimento fixo entre coroas consecutivas.
 
 ### Símbolos e pistas
-Centro: total de coroas. Número: distância em assentos. Coroa: horário; ×: anti-horário.
+Centro: total de coroas. Número na aresta: passos entre coroas consecutivas. ×: assento sem coroa.
 
 ### Erro comum
-Não conte o próprio assento nem pule a primeira coroa encontrada.
+Não pule uma coroa nem conte assentos em vez de passos.
 
 ### Progressão
 A campanha cresce de 8 a 20 assentos; nas últimas fases há menos pistas e mais deduções combinadas.
 
 ### Estratégia avançada
-Teste as duas direções da pista. Uma consequência comum é obrigatória; descarte a direção que inviabiliza o total de coroas.
+Liste os trechos possíveis que abrangem a aresta numerada. Uma coroa ou assento vazio comum a todos é obrigatório.
 
 ### Tabuleiro de prática
 Antes e depois · 347874
@@ -191,114 +191,114 @@ Antes e depois · 347874
 
 | # | Tamanho | escore de dedução | |
 |---|---|---:|---|
-| 01 | 8 posições | 853 | Tabuleiro semeado |
-| 02 | 8 posições | 865 | Tabuleiro semeado |
-| 03 | 9 posições | 904 | Tabuleiro semeado |
-| 04 | 9 posições | 905 | Tabuleiro semeado |
-| 05 | 9 posições | 919 | Tabuleiro semeado |
-| 06 | 9 posições | 920 | Tabuleiro semeado |
-| 07 | 9 posições | 921 | Tabuleiro semeado |
-| 08 | 9 posições | 934 | Tabuleiro semeado |
-| 09 | 9 posições | 935 | Tabuleiro semeado |
-| 10 | 9 posições | 936 | Tabuleiro semeado |
-| 11 | 10 posições | 1005 | Tabuleiro semeado |
-| 12 | 10 posições | 1006 | Tabuleiro semeado |
-| 13 | 10 posições | 1007 | Tabuleiro semeado |
-| 14 | 10 posições | 1020 | Tabuleiro semeado |
-| 15 | 10 posições | 1021 | Tabuleiro semeado |
-| 16 | 10 posições | 1022 | Tabuleiro semeado |
-| 17 | 10 posições | 1023 | Tabuleiro semeado |
-| 18 | 10 posições | 1037 | Tabuleiro semeado |
-| 19 | 10 posições | 1050 | Tabuleiro semeado |
-| 20 | 11 posições | 1121 | Tabuleiro semeado |
-| 21 | 11 posições | 1122 | Tabuleiro semeado |
-| 22 | 11 posições | 1137 | Tabuleiro semeado |
-| 23 | 11 posições | 1138 | Tabuleiro semeado |
-| 24 | 11 posições | 1152 | Tabuleiro semeado |
-| 25 | 11 posições | 1183 | Tabuleiro semeado |
-| 26 | 12 posições | 1207 | Tabuleiro semeado |
-| 27 | 12 posições | 1221 | Tabuleiro semeado |
-| 28 | 12 posições | 1222 | Tabuleiro semeado |
-| 29 | 12 posições | 1223 | Tabuleiro semeado |
-| 30 | 12 posições | 1236 | Tabuleiro semeado |
-| 31 | 12 posições | 1237 | Tabuleiro semeado |
-| 32 | 12 posições | 1253 | Tabuleiro semeado |
-| 33 | 12 posições | 1267 | Tabuleiro semeado |
-| 34 | 12 posições | 1275 | Tabuleiro semeado |
-| 35 | 13 posições | 1322 | Tabuleiro semeado |
-| 36 | 13 posições | 1323 | Tabuleiro semeado |
-| 37 | 13 posições | 1324 | Tabuleiro semeado |
-| 38 | 13 posições | 1338 | Tabuleiro semeado |
-| 39 | 13 posições | 1353 | Tabuleiro semeado |
-| 40 | 13 posições | 1385 | Tabuleiro semeado |
-| 41 | 14 posições | 1407 | Tabuleiro semeado |
-| 42 | 14 posições | 1408 | Tabuleiro semeado |
-| 43 | 14 posições | 1409 | Tabuleiro semeado |
-| 44 | 14 posições | 1421 | Tabuleiro semeado |
-| 45 | 14 posições | 1422 | Tabuleiro semeado |
-| 46 | 14 posições | 1423 | Tabuleiro semeado |
-| 47 | 14 posições | 1437 | Tabuleiro semeado |
-| 48 | 14 posições | 1438 | Tabuleiro semeado |
-| 49 | 14 posições | 1452 | Tabuleiro semeado |
-| 50 | 14 posições | 1469 | Tabuleiro semeado |
-| 51 | 15 posições | 1522 | Tabuleiro semeado |
-| 52 | 15 posições | 1524 | Tabuleiro semeado |
-| 53 | 15 posições | 1539 | Tabuleiro semeado |
-| 54 | 15 posições | 1541 | Tabuleiro semeado |
-| 55 | 15 posições | 1543 | Tabuleiro semeado |
-| 56 | 15 posições | 1569 | Tabuleiro semeado |
-| 57 | 15 posições | 1570 | Tabuleiro semeado |
-| 58 | 15 posições | 1584 | Tabuleiro semeado |
-| 59 | 15 posições | 1612 | Tabuleiro semeado |
-| 60 | 15 posições | 1614 | Tabuleiro semeado |
-| 61 | 16 posições | 1623 | Tabuleiro semeado |
-| 62 | 16 posições | 1625 | Tabuleiro semeado |
-| 63 | 16 posições | 1626 | Tabuleiro semeado |
-| 64 | 16 posições | 1639 | Tabuleiro semeado |
-| 65 | 15 posições | 1644 | Tabuleiro semeado |
-| 66 | 16 posições | 1687 | Tabuleiro semeado |
-| 67 | 16 posições | 1698 | Tabuleiro semeado |
-| 68 | 17 posições | 1722 | Tabuleiro semeado |
-| 69 | 17 posições | 1723 | Tabuleiro semeado |
-| 70 | 17 posições | 1739 | Tabuleiro semeado |
-| 71 | 17 posições | 1744 | Tabuleiro semeado |
-| 72 | 17 posições | 1754 | Tabuleiro semeado |
-| 73 | 17 posições | 1757 | Tabuleiro semeado |
-| 74 | 17 posições | 1830 | Tabuleiro semeado |
-| 75 | 17 posições | 1838 | Tabuleiro semeado |
-| 76 | 18 posições | 1841 | Tabuleiro semeado |
-| 77 | 18 posições | 1854 | Tabuleiro semeado |
-| 78 | 18 posições | 1860 | Tabuleiro semeado |
-| 79 | 18 posições | 1870 | Tabuleiro semeado |
-| 80 | 18 posições | 1877 | Tabuleiro semeado |
-| 81 | 18 posições | 1885 | Tabuleiro semeado |
-| 82 | 18 posições | 1886 | Tabuleiro semeado |
-| 83 | 18 posições | 1900 | Tabuleiro semeado |
-| 84 | 19 posições | 1924 | Tabuleiro semeado |
-| 85 | 19 posições | 1926 | Tabuleiro semeado |
-| 86 | 18 posições | 1954 | Tabuleiro semeado |
-| 87 | 19 posições | 1955 | Tabuleiro semeado |
-| 88 | 19 posições | 1959 | Tabuleiro semeado |
-| 89 | 19 posições | 1989 | Tabuleiro semeado |
-| 90 | 19 posições | 2002 | Tabuleiro semeado |
-| 91 | 19 posições | 2006 | Tabuleiro semeado |
-| 92 | 19 posições | 2010 | Tabuleiro semeado |
-| 93 | 19 posições | 2019 | Tabuleiro semeado |
-| 94 | 19 posições | 2022 | Tabuleiro semeado |
-| 95 | 20 posições | 2024 | Tabuleiro semeado |
-| 96 | 19 posições | 2034 | Tabuleiro semeado |
-| 97 | 20 posições | 2038 | Tabuleiro semeado |
-| 98 | 20 posições | 2040 | Tabuleiro semeado |
-| 99 | 19 posições | 2049 | Tabuleiro semeado |
-| 100 | 20 posições | 2081 | Tabuleiro semeado |
+| 01 | 8 posições | 80035 | Tabuleiro semeado |
+| 02 | 8 posições | 80051 | Tabuleiro semeado |
+| 03 | 8 posições | 80053 | Tabuleiro semeado |
+| 04 | 8 posições | 80752 | Tabuleiro semeado |
+| 05 | 8 posições | 80770 | Tabuleiro semeado |
+| 06 | 9 posições | 90044 | Tabuleiro semeado |
+| 07 | 9 posições | 90060 | Tabuleiro semeado |
+| 08 | 9 posições | 90073 | Tabuleiro semeado |
+| 09 | 9 posições | 90397 | Tabuleiro semeado |
+| 10 | 9 posições | 90404 | Tabuleiro semeado |
+| 11 | 10 posições | 100056 | Tabuleiro semeado |
+| 12 | 10 posições | 100063 | Tabuleiro semeado |
+| 13 | 10 posições | 100066 | Tabuleiro semeado |
+| 14 | 10 posições | 100068 | Tabuleiro semeado |
+| 15 | 10 posições | 100070 | Tabuleiro semeado |
+| 16 | 10 posições | 100071 | Tabuleiro semeado |
+| 17 | 10 posições | 100415 | Tabuleiro semeado |
+| 18 | 11 posições | 110065 | Tabuleiro semeado |
+| 19 | 11 posições | 110068 | Tabuleiro semeado |
+| 20 | 11 posições | 110069 | Tabuleiro semeado |
+| 21 | 11 posições | 110072 | Tabuleiro semeado |
+| 22 | 11 posições | 110075 | Tabuleiro semeado |
+| 23 | 11 posições | 110078 | Tabuleiro semeado |
+| 24 | 11 posições | 110082 | Tabuleiro semeado |
+| 25 | 11 posições | 110419 | Tabuleiro semeado |
+| 26 | 12 posições | 120082 | Tabuleiro semeado |
+| 27 | 12 posições | 120087 | Tabuleiro semeado |
+| 28 | 12 posições | 120099 | Tabuleiro semeado |
+| 29 | 12 posições | 120101 | Tabuleiro semeado |
+| 30 | 12 posições | 120778 | Tabuleiro semeado |
+| 31 | 13 posições | 130092 | Tabuleiro semeado |
+| 32 | 13 posições | 130095 | Tabuleiro semeado |
+| 33 | 13 posições | 130098 | Tabuleiro semeado |
+| 34 | 13 posições | 130102 | Tabuleiro semeado |
+| 35 | 13 posições | 130103 | Tabuleiro semeado |
+| 36 | 13 posições | 130110 | Tabuleiro semeado |
+| 37 | 13 posições | 130113 | Tabuleiro semeado |
+| 38 | 13 posições | 130450 | Tabuleiro semeado |
+| 39 | 13 posições | 130788 | Tabuleiro semeado |
+| 40 | 13 posições | 130795 | Tabuleiro semeado |
+| 41 | 13 posições | 130798 | Tabuleiro semeado |
+| 42 | 13 posições | 131299 | Tabuleiro semeado |
+| 43 | 14 posições | 140098 | Tabuleiro semeado |
+| 44 | 14 posições | 140100 | Tabuleiro semeado |
+| 45 | 14 posições | 140101 | Tabuleiro semeado |
+| 46 | 14 posições | 140111 | Tabuleiro semeado |
+| 47 | 14 posições | 140125 | Tabuleiro semeado |
+| 48 | 14 posições | 140453 | Tabuleiro semeado |
+| 49 | 14 posições | 140454 | Tabuleiro semeado |
+| 50 | 14 posições | 141142 | Tabuleiro semeado |
+| 51 | 15 posições | 150104 | Tabuleiro semeado |
+| 52 | 15 posições | 150109 | Tabuleiro semeado |
+| 53 | 15 posições | 150115 | Tabuleiro semeado |
+| 54 | 15 posições | 150118 | Tabuleiro semeado |
+| 55 | 15 posições | 150120 | Tabuleiro semeado |
+| 56 | 15 posições | 150124 | Tabuleiro semeado |
+| 57 | 15 posições | 150466 | Tabuleiro semeado |
+| 58 | 15 posições | 150471 | Tabuleiro semeado |
+| 59 | 15 posições | 150831 | Tabuleiro semeado |
+| 60 | 15 posições | 151503 | Tabuleiro semeado |
+| 61 | 16 posições | 160118 | Tabuleiro semeado |
+| 62 | 16 posições | 160120 | Tabuleiro semeado |
+| 63 | 16 posições | 160123 | Tabuleiro semeado |
+| 64 | 16 posições | 160128 | Tabuleiro semeado |
+| 65 | 16 posições | 160130 | Tabuleiro semeado |
+| 66 | 16 posições | 160134 | Tabuleiro semeado |
+| 67 | 16 posições | 160529 | Tabuleiro semeado |
+| 68 | 16 posições | 160820 | Tabuleiro semeado |
+| 69 | 16 posições | 161510 | Tabuleiro semeado |
+| 70 | 17 posições | 170137 | Tabuleiro semeado |
+| 71 | 17 posições | 170146 | Tabuleiro semeado |
+| 72 | 17 posições | 170169 | Tabuleiro semeado |
+| 73 | 17 posições | 170837 | Tabuleiro semeado |
+| 74 | 17 posições | 170846 | Tabuleiro semeado |
+| 75 | 17 posições | 171872 | Tabuleiro semeado |
+| 76 | 18 posições | 180139 | Tabuleiro semeado |
+| 77 | 18 posições | 180140 | Tabuleiro semeado |
+| 78 | 18 posições | 180144 | Tabuleiro semeado |
+| 79 | 18 posições | 180153 | Tabuleiro semeado |
+| 80 | 18 posições | 180166 | Tabuleiro semeado |
+| 81 | 18 posições | 180494 | Tabuleiro semeado |
+| 82 | 18 posições | 180574 | Tabuleiro semeado |
+| 83 | 18 posições | 180834 | Tabuleiro semeado |
+| 84 | 19 posições | 190140 | Tabuleiro semeado |
+| 85 | 19 posições | 190147 | Tabuleiro semeado |
+| 86 | 19 posições | 190151 | Tabuleiro semeado |
+| 87 | 19 posições | 190160 | Tabuleiro semeado |
+| 88 | 19 posições | 190161 | Tabuleiro semeado |
+| 89 | 19 posições | 190166 | Tabuleiro semeado |
+| 90 | 19 posições | 191861 | Tabuleiro semeado |
+| 91 | 19 posições | 192905 | Tabuleiro semeado |
+| 92 | 19 posições | 193397 | Tabuleiro semeado |
+| 93 | 20 posições | 200176 | Tabuleiro semeado |
+| 94 | 20 posições | 200178 | Tabuleiro semeado |
+| 95 | 20 posições | 200181 | Tabuleiro semeado |
+| 96 | 20 posições | 200531 | Tabuleiro semeado |
+| 97 | 20 posições | 200863 | Tabuleiro semeado |
+| 98 | 20 posições | 201294 | Tabuleiro semeado |
+| 99 | 20 posições | 202416 | Tabuleiro semeado |
+| 100 | 20 posições | 203840 | Tabuleiro semeado |
 
 ### Amostra com semente 2026
 
 | # | Tamanho | escore de dedução | |
 |---|---|---:|---|
-| Fácil | 8 posições | 805 |  |
-| Médio | 10 posições | 1021 |  |
-| Difícil | 12 posições | 1207 |  |
+| Fácil | 8 posições | 80387 |  |
+| Médio | 10 posições | 100078 |  |
+| Difícil | 12 posições | 120090 |  |
 
 São retratos dos tabuleiros originais e de uma amostra aleatória fixa, não uma medição da dificuldade humana.
 
@@ -311,31 +311,31 @@ Uma semente fixa torna a amostra reproduzível. O motor seleciona a faixa; a mé
 </details>
 
 <details>
-<summary>Español · Posición</summary>
+<summary>Español · Posiciones</summary>
 
 ### Reglas y objetivo
-Coloca exactamente el total de coronas indicado en el centro. Cada asiento numerado cuenta los pasos hasta la primera otra corona: en sentido horario si tiene corona, antihorario si no. No cuentes el asiento de partida; × marca un asiento sin corona.
+Coloca exactamente el total de coronas indicado en el centro. Cada número en una arista indica los pasos de ese tramo entre dos coronas consecutivas. × marca un asiento sin corona.
 
 ### Controles
 Toca para coronar, tachar o borrar. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 ### Primer enfoque
-Coloca exactamente el total de coronas indicado en el centro. Cada asiento numerado cuenta los pasos hasta la primera otra corona: en sentido horario si tiene corona, antihorario si no. No cuentes el asiento de partida; × marca un asiento sin corona.
+Coloca exactamente el total de coronas indicado en el centro. Cada número en una arista indica los pasos de ese tramo entre dos coronas consecutivas. × marca un asiento sin corona.
 
 ### Razonamiento
-Compara las dos direcciones posibles de cada distancia.
+Combina tramos de longitud fija entre coronas consecutivas.
 
 ### Símbolos y pistas
-Centro: total de coronas. Número: distancia en asientos. Corona: horario; ×: antihorario.
+Centro: total de coronas. Número en arista: pasos entre coronas consecutivas. ×: asiento vacío.
 
 ### Error común
-No cuentes el asiento inicial ni saltes la primera corona encontrada.
+No saltes una corona ni cuentes asientos en lugar de pasos.
 
 ### Progresión
 La campaña crece de 8 a 20 asientos; al final hay menos pistas y deducciones combinadas.
 
 ### Estrategia avanzada
-Prueba las dos direcciones de una pista. Una consecuencia común es obligatoria; descarta la que impide el total.
+Enumera los tramos posibles que contienen la arista numerada. Toda corona o asiento vacío común a todos es obligatorio.
 
 ### Tablero de práctica
 Antes y después · 347874
@@ -344,114 +344,114 @@ Antes y después · 347874
 
 | # | Tamaño | puntuación de deducción | |
 |---|---|---:|---|
-| 01 | 8 posiciones | 853 | Tablero con semilla |
-| 02 | 8 posiciones | 865 | Tablero con semilla |
-| 03 | 9 posiciones | 904 | Tablero con semilla |
-| 04 | 9 posiciones | 905 | Tablero con semilla |
-| 05 | 9 posiciones | 919 | Tablero con semilla |
-| 06 | 9 posiciones | 920 | Tablero con semilla |
-| 07 | 9 posiciones | 921 | Tablero con semilla |
-| 08 | 9 posiciones | 934 | Tablero con semilla |
-| 09 | 9 posiciones | 935 | Tablero con semilla |
-| 10 | 9 posiciones | 936 | Tablero con semilla |
-| 11 | 10 posiciones | 1005 | Tablero con semilla |
-| 12 | 10 posiciones | 1006 | Tablero con semilla |
-| 13 | 10 posiciones | 1007 | Tablero con semilla |
-| 14 | 10 posiciones | 1020 | Tablero con semilla |
-| 15 | 10 posiciones | 1021 | Tablero con semilla |
-| 16 | 10 posiciones | 1022 | Tablero con semilla |
-| 17 | 10 posiciones | 1023 | Tablero con semilla |
-| 18 | 10 posiciones | 1037 | Tablero con semilla |
-| 19 | 10 posiciones | 1050 | Tablero con semilla |
-| 20 | 11 posiciones | 1121 | Tablero con semilla |
-| 21 | 11 posiciones | 1122 | Tablero con semilla |
-| 22 | 11 posiciones | 1137 | Tablero con semilla |
-| 23 | 11 posiciones | 1138 | Tablero con semilla |
-| 24 | 11 posiciones | 1152 | Tablero con semilla |
-| 25 | 11 posiciones | 1183 | Tablero con semilla |
-| 26 | 12 posiciones | 1207 | Tablero con semilla |
-| 27 | 12 posiciones | 1221 | Tablero con semilla |
-| 28 | 12 posiciones | 1222 | Tablero con semilla |
-| 29 | 12 posiciones | 1223 | Tablero con semilla |
-| 30 | 12 posiciones | 1236 | Tablero con semilla |
-| 31 | 12 posiciones | 1237 | Tablero con semilla |
-| 32 | 12 posiciones | 1253 | Tablero con semilla |
-| 33 | 12 posiciones | 1267 | Tablero con semilla |
-| 34 | 12 posiciones | 1275 | Tablero con semilla |
-| 35 | 13 posiciones | 1322 | Tablero con semilla |
-| 36 | 13 posiciones | 1323 | Tablero con semilla |
-| 37 | 13 posiciones | 1324 | Tablero con semilla |
-| 38 | 13 posiciones | 1338 | Tablero con semilla |
-| 39 | 13 posiciones | 1353 | Tablero con semilla |
-| 40 | 13 posiciones | 1385 | Tablero con semilla |
-| 41 | 14 posiciones | 1407 | Tablero con semilla |
-| 42 | 14 posiciones | 1408 | Tablero con semilla |
-| 43 | 14 posiciones | 1409 | Tablero con semilla |
-| 44 | 14 posiciones | 1421 | Tablero con semilla |
-| 45 | 14 posiciones | 1422 | Tablero con semilla |
-| 46 | 14 posiciones | 1423 | Tablero con semilla |
-| 47 | 14 posiciones | 1437 | Tablero con semilla |
-| 48 | 14 posiciones | 1438 | Tablero con semilla |
-| 49 | 14 posiciones | 1452 | Tablero con semilla |
-| 50 | 14 posiciones | 1469 | Tablero con semilla |
-| 51 | 15 posiciones | 1522 | Tablero con semilla |
-| 52 | 15 posiciones | 1524 | Tablero con semilla |
-| 53 | 15 posiciones | 1539 | Tablero con semilla |
-| 54 | 15 posiciones | 1541 | Tablero con semilla |
-| 55 | 15 posiciones | 1543 | Tablero con semilla |
-| 56 | 15 posiciones | 1569 | Tablero con semilla |
-| 57 | 15 posiciones | 1570 | Tablero con semilla |
-| 58 | 15 posiciones | 1584 | Tablero con semilla |
-| 59 | 15 posiciones | 1612 | Tablero con semilla |
-| 60 | 15 posiciones | 1614 | Tablero con semilla |
-| 61 | 16 posiciones | 1623 | Tablero con semilla |
-| 62 | 16 posiciones | 1625 | Tablero con semilla |
-| 63 | 16 posiciones | 1626 | Tablero con semilla |
-| 64 | 16 posiciones | 1639 | Tablero con semilla |
-| 65 | 15 posiciones | 1644 | Tablero con semilla |
-| 66 | 16 posiciones | 1687 | Tablero con semilla |
-| 67 | 16 posiciones | 1698 | Tablero con semilla |
-| 68 | 17 posiciones | 1722 | Tablero con semilla |
-| 69 | 17 posiciones | 1723 | Tablero con semilla |
-| 70 | 17 posiciones | 1739 | Tablero con semilla |
-| 71 | 17 posiciones | 1744 | Tablero con semilla |
-| 72 | 17 posiciones | 1754 | Tablero con semilla |
-| 73 | 17 posiciones | 1757 | Tablero con semilla |
-| 74 | 17 posiciones | 1830 | Tablero con semilla |
-| 75 | 17 posiciones | 1838 | Tablero con semilla |
-| 76 | 18 posiciones | 1841 | Tablero con semilla |
-| 77 | 18 posiciones | 1854 | Tablero con semilla |
-| 78 | 18 posiciones | 1860 | Tablero con semilla |
-| 79 | 18 posiciones | 1870 | Tablero con semilla |
-| 80 | 18 posiciones | 1877 | Tablero con semilla |
-| 81 | 18 posiciones | 1885 | Tablero con semilla |
-| 82 | 18 posiciones | 1886 | Tablero con semilla |
-| 83 | 18 posiciones | 1900 | Tablero con semilla |
-| 84 | 19 posiciones | 1924 | Tablero con semilla |
-| 85 | 19 posiciones | 1926 | Tablero con semilla |
-| 86 | 18 posiciones | 1954 | Tablero con semilla |
-| 87 | 19 posiciones | 1955 | Tablero con semilla |
-| 88 | 19 posiciones | 1959 | Tablero con semilla |
-| 89 | 19 posiciones | 1989 | Tablero con semilla |
-| 90 | 19 posiciones | 2002 | Tablero con semilla |
-| 91 | 19 posiciones | 2006 | Tablero con semilla |
-| 92 | 19 posiciones | 2010 | Tablero con semilla |
-| 93 | 19 posiciones | 2019 | Tablero con semilla |
-| 94 | 19 posiciones | 2022 | Tablero con semilla |
-| 95 | 20 posiciones | 2024 | Tablero con semilla |
-| 96 | 19 posiciones | 2034 | Tablero con semilla |
-| 97 | 20 posiciones | 2038 | Tablero con semilla |
-| 98 | 20 posiciones | 2040 | Tablero con semilla |
-| 99 | 19 posiciones | 2049 | Tablero con semilla |
-| 100 | 20 posiciones | 2081 | Tablero con semilla |
+| 01 | 8 posiciones | 80035 | Tablero con semilla |
+| 02 | 8 posiciones | 80051 | Tablero con semilla |
+| 03 | 8 posiciones | 80053 | Tablero con semilla |
+| 04 | 8 posiciones | 80752 | Tablero con semilla |
+| 05 | 8 posiciones | 80770 | Tablero con semilla |
+| 06 | 9 posiciones | 90044 | Tablero con semilla |
+| 07 | 9 posiciones | 90060 | Tablero con semilla |
+| 08 | 9 posiciones | 90073 | Tablero con semilla |
+| 09 | 9 posiciones | 90397 | Tablero con semilla |
+| 10 | 9 posiciones | 90404 | Tablero con semilla |
+| 11 | 10 posiciones | 100056 | Tablero con semilla |
+| 12 | 10 posiciones | 100063 | Tablero con semilla |
+| 13 | 10 posiciones | 100066 | Tablero con semilla |
+| 14 | 10 posiciones | 100068 | Tablero con semilla |
+| 15 | 10 posiciones | 100070 | Tablero con semilla |
+| 16 | 10 posiciones | 100071 | Tablero con semilla |
+| 17 | 10 posiciones | 100415 | Tablero con semilla |
+| 18 | 11 posiciones | 110065 | Tablero con semilla |
+| 19 | 11 posiciones | 110068 | Tablero con semilla |
+| 20 | 11 posiciones | 110069 | Tablero con semilla |
+| 21 | 11 posiciones | 110072 | Tablero con semilla |
+| 22 | 11 posiciones | 110075 | Tablero con semilla |
+| 23 | 11 posiciones | 110078 | Tablero con semilla |
+| 24 | 11 posiciones | 110082 | Tablero con semilla |
+| 25 | 11 posiciones | 110419 | Tablero con semilla |
+| 26 | 12 posiciones | 120082 | Tablero con semilla |
+| 27 | 12 posiciones | 120087 | Tablero con semilla |
+| 28 | 12 posiciones | 120099 | Tablero con semilla |
+| 29 | 12 posiciones | 120101 | Tablero con semilla |
+| 30 | 12 posiciones | 120778 | Tablero con semilla |
+| 31 | 13 posiciones | 130092 | Tablero con semilla |
+| 32 | 13 posiciones | 130095 | Tablero con semilla |
+| 33 | 13 posiciones | 130098 | Tablero con semilla |
+| 34 | 13 posiciones | 130102 | Tablero con semilla |
+| 35 | 13 posiciones | 130103 | Tablero con semilla |
+| 36 | 13 posiciones | 130110 | Tablero con semilla |
+| 37 | 13 posiciones | 130113 | Tablero con semilla |
+| 38 | 13 posiciones | 130450 | Tablero con semilla |
+| 39 | 13 posiciones | 130788 | Tablero con semilla |
+| 40 | 13 posiciones | 130795 | Tablero con semilla |
+| 41 | 13 posiciones | 130798 | Tablero con semilla |
+| 42 | 13 posiciones | 131299 | Tablero con semilla |
+| 43 | 14 posiciones | 140098 | Tablero con semilla |
+| 44 | 14 posiciones | 140100 | Tablero con semilla |
+| 45 | 14 posiciones | 140101 | Tablero con semilla |
+| 46 | 14 posiciones | 140111 | Tablero con semilla |
+| 47 | 14 posiciones | 140125 | Tablero con semilla |
+| 48 | 14 posiciones | 140453 | Tablero con semilla |
+| 49 | 14 posiciones | 140454 | Tablero con semilla |
+| 50 | 14 posiciones | 141142 | Tablero con semilla |
+| 51 | 15 posiciones | 150104 | Tablero con semilla |
+| 52 | 15 posiciones | 150109 | Tablero con semilla |
+| 53 | 15 posiciones | 150115 | Tablero con semilla |
+| 54 | 15 posiciones | 150118 | Tablero con semilla |
+| 55 | 15 posiciones | 150120 | Tablero con semilla |
+| 56 | 15 posiciones | 150124 | Tablero con semilla |
+| 57 | 15 posiciones | 150466 | Tablero con semilla |
+| 58 | 15 posiciones | 150471 | Tablero con semilla |
+| 59 | 15 posiciones | 150831 | Tablero con semilla |
+| 60 | 15 posiciones | 151503 | Tablero con semilla |
+| 61 | 16 posiciones | 160118 | Tablero con semilla |
+| 62 | 16 posiciones | 160120 | Tablero con semilla |
+| 63 | 16 posiciones | 160123 | Tablero con semilla |
+| 64 | 16 posiciones | 160128 | Tablero con semilla |
+| 65 | 16 posiciones | 160130 | Tablero con semilla |
+| 66 | 16 posiciones | 160134 | Tablero con semilla |
+| 67 | 16 posiciones | 160529 | Tablero con semilla |
+| 68 | 16 posiciones | 160820 | Tablero con semilla |
+| 69 | 16 posiciones | 161510 | Tablero con semilla |
+| 70 | 17 posiciones | 170137 | Tablero con semilla |
+| 71 | 17 posiciones | 170146 | Tablero con semilla |
+| 72 | 17 posiciones | 170169 | Tablero con semilla |
+| 73 | 17 posiciones | 170837 | Tablero con semilla |
+| 74 | 17 posiciones | 170846 | Tablero con semilla |
+| 75 | 17 posiciones | 171872 | Tablero con semilla |
+| 76 | 18 posiciones | 180139 | Tablero con semilla |
+| 77 | 18 posiciones | 180140 | Tablero con semilla |
+| 78 | 18 posiciones | 180144 | Tablero con semilla |
+| 79 | 18 posiciones | 180153 | Tablero con semilla |
+| 80 | 18 posiciones | 180166 | Tablero con semilla |
+| 81 | 18 posiciones | 180494 | Tablero con semilla |
+| 82 | 18 posiciones | 180574 | Tablero con semilla |
+| 83 | 18 posiciones | 180834 | Tablero con semilla |
+| 84 | 19 posiciones | 190140 | Tablero con semilla |
+| 85 | 19 posiciones | 190147 | Tablero con semilla |
+| 86 | 19 posiciones | 190151 | Tablero con semilla |
+| 87 | 19 posiciones | 190160 | Tablero con semilla |
+| 88 | 19 posiciones | 190161 | Tablero con semilla |
+| 89 | 19 posiciones | 190166 | Tablero con semilla |
+| 90 | 19 posiciones | 191861 | Tablero con semilla |
+| 91 | 19 posiciones | 192905 | Tablero con semilla |
+| 92 | 19 posiciones | 193397 | Tablero con semilla |
+| 93 | 20 posiciones | 200176 | Tablero con semilla |
+| 94 | 20 posiciones | 200178 | Tablero con semilla |
+| 95 | 20 posiciones | 200181 | Tablero con semilla |
+| 96 | 20 posiciones | 200531 | Tablero con semilla |
+| 97 | 20 posiciones | 200863 | Tablero con semilla |
+| 98 | 20 posiciones | 201294 | Tablero con semilla |
+| 99 | 20 posiciones | 202416 | Tablero con semilla |
+| 100 | 20 posiciones | 203840 | Tablero con semilla |
 
 ### Muestra con semilla 2026
 
 | # | Tamaño | puntuación de deducción | |
 |---|---|---:|---|
-| Fácil | 8 posiciones | 805 |  |
-| Medio | 10 posiciones | 1021 |  |
-| Difícil | 12 posiciones | 1207 |  |
+| Fácil | 8 posiciones | 80387 |  |
+| Medio | 10 posiciones | 100078 |  |
+| Difícil | 12 posiciones | 120090 |  |
 
 Son retratos de los tableros originales y de una muestra aleatoria fija, no una medida de dificultad humana.
 
@@ -464,31 +464,31 @@ Una semilla fija hace reproducible la muestra. El motor elige la franja; el indi
 </details>
 
 <details>
-<summary>Français · Position</summary>
+<summary>Français · Positions</summary>
 
 ### Règles et objectif
-Placez exactement le nombre de couronnes indiqué au centre. Chaque siège numéroté compte les pas jusqu’à la première autre couronne : dans le sens horaire s’il est couronné, dans le sens inverse sinon. Ne comptez pas le siège de départ ; × marque un siège sans couronne.
+Placez exactement le nombre de couronnes indiqué au centre. Chaque nombre sur une arête indique le nombre de pas de ce tronçon entre deux couronnes consécutives. × marque un siège sans couronne.
 
 ### Commandes
 Touchez pour couronner, barrer ou effacer. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 ### Première approche
-Placez exactement le nombre de couronnes indiqué au centre. Chaque siège numéroté compte les pas jusqu’à la première autre couronne : dans le sens horaire s’il est couronné, dans le sens inverse sinon. Ne comptez pas le siège de départ ; × marque un siège sans couronne.
+Placez exactement le nombre de couronnes indiqué au centre. Chaque nombre sur une arête indique le nombre de pas de ce tronçon entre deux couronnes consécutives. × marque un siège sans couronne.
 
 ### Raisonnement
-Comparez les deux directions possibles de chaque distance.
+Combinez les tronçons de longueur fixe entre couronnes consécutives.
 
 ### Symboles et indices
-Centre : total de couronnes. Nombre : distance en sièges. Couronne : horaire ; × : sens inverse.
+Centre : total de couronnes. Nombre sur une arête : pas entre couronnes consécutives. × : siège vide.
 
 ### Erreur courante
-Ne comptez pas le siège de départ et ne sautez pas la première couronne rencontrée.
+Ne sautez pas de couronne et comptez les pas, pas les sièges.
 
 ### Progression
 La campagne passe de 8 à 20 sièges ; les derniers niveaux combinent des indices plus rares.
 
 ### Stratégie avancée
-Testez les deux directions d’un indice. Une conséquence commune est imposée ; écartez la direction incompatible avec le total.
+Énumérez les tronçons possibles contenant l’arête numérotée. Toute couronne ou place vide commune est imposée.
 
 ### Plateau d’entraînement
 Avant et après · 347874
@@ -497,114 +497,114 @@ Avant et après · 347874
 
 | # | Taille | score de déduction | |
 |---|---|---:|---|
-| 01 | 8 positions | 853 | Plateau avec graine |
-| 02 | 8 positions | 865 | Plateau avec graine |
-| 03 | 9 positions | 904 | Plateau avec graine |
-| 04 | 9 positions | 905 | Plateau avec graine |
-| 05 | 9 positions | 919 | Plateau avec graine |
-| 06 | 9 positions | 920 | Plateau avec graine |
-| 07 | 9 positions | 921 | Plateau avec graine |
-| 08 | 9 positions | 934 | Plateau avec graine |
-| 09 | 9 positions | 935 | Plateau avec graine |
-| 10 | 9 positions | 936 | Plateau avec graine |
-| 11 | 10 positions | 1005 | Plateau avec graine |
-| 12 | 10 positions | 1006 | Plateau avec graine |
-| 13 | 10 positions | 1007 | Plateau avec graine |
-| 14 | 10 positions | 1020 | Plateau avec graine |
-| 15 | 10 positions | 1021 | Plateau avec graine |
-| 16 | 10 positions | 1022 | Plateau avec graine |
-| 17 | 10 positions | 1023 | Plateau avec graine |
-| 18 | 10 positions | 1037 | Plateau avec graine |
-| 19 | 10 positions | 1050 | Plateau avec graine |
-| 20 | 11 positions | 1121 | Plateau avec graine |
-| 21 | 11 positions | 1122 | Plateau avec graine |
-| 22 | 11 positions | 1137 | Plateau avec graine |
-| 23 | 11 positions | 1138 | Plateau avec graine |
-| 24 | 11 positions | 1152 | Plateau avec graine |
-| 25 | 11 positions | 1183 | Plateau avec graine |
-| 26 | 12 positions | 1207 | Plateau avec graine |
-| 27 | 12 positions | 1221 | Plateau avec graine |
-| 28 | 12 positions | 1222 | Plateau avec graine |
-| 29 | 12 positions | 1223 | Plateau avec graine |
-| 30 | 12 positions | 1236 | Plateau avec graine |
-| 31 | 12 positions | 1237 | Plateau avec graine |
-| 32 | 12 positions | 1253 | Plateau avec graine |
-| 33 | 12 positions | 1267 | Plateau avec graine |
-| 34 | 12 positions | 1275 | Plateau avec graine |
-| 35 | 13 positions | 1322 | Plateau avec graine |
-| 36 | 13 positions | 1323 | Plateau avec graine |
-| 37 | 13 positions | 1324 | Plateau avec graine |
-| 38 | 13 positions | 1338 | Plateau avec graine |
-| 39 | 13 positions | 1353 | Plateau avec graine |
-| 40 | 13 positions | 1385 | Plateau avec graine |
-| 41 | 14 positions | 1407 | Plateau avec graine |
-| 42 | 14 positions | 1408 | Plateau avec graine |
-| 43 | 14 positions | 1409 | Plateau avec graine |
-| 44 | 14 positions | 1421 | Plateau avec graine |
-| 45 | 14 positions | 1422 | Plateau avec graine |
-| 46 | 14 positions | 1423 | Plateau avec graine |
-| 47 | 14 positions | 1437 | Plateau avec graine |
-| 48 | 14 positions | 1438 | Plateau avec graine |
-| 49 | 14 positions | 1452 | Plateau avec graine |
-| 50 | 14 positions | 1469 | Plateau avec graine |
-| 51 | 15 positions | 1522 | Plateau avec graine |
-| 52 | 15 positions | 1524 | Plateau avec graine |
-| 53 | 15 positions | 1539 | Plateau avec graine |
-| 54 | 15 positions | 1541 | Plateau avec graine |
-| 55 | 15 positions | 1543 | Plateau avec graine |
-| 56 | 15 positions | 1569 | Plateau avec graine |
-| 57 | 15 positions | 1570 | Plateau avec graine |
-| 58 | 15 positions | 1584 | Plateau avec graine |
-| 59 | 15 positions | 1612 | Plateau avec graine |
-| 60 | 15 positions | 1614 | Plateau avec graine |
-| 61 | 16 positions | 1623 | Plateau avec graine |
-| 62 | 16 positions | 1625 | Plateau avec graine |
-| 63 | 16 positions | 1626 | Plateau avec graine |
-| 64 | 16 positions | 1639 | Plateau avec graine |
-| 65 | 15 positions | 1644 | Plateau avec graine |
-| 66 | 16 positions | 1687 | Plateau avec graine |
-| 67 | 16 positions | 1698 | Plateau avec graine |
-| 68 | 17 positions | 1722 | Plateau avec graine |
-| 69 | 17 positions | 1723 | Plateau avec graine |
-| 70 | 17 positions | 1739 | Plateau avec graine |
-| 71 | 17 positions | 1744 | Plateau avec graine |
-| 72 | 17 positions | 1754 | Plateau avec graine |
-| 73 | 17 positions | 1757 | Plateau avec graine |
-| 74 | 17 positions | 1830 | Plateau avec graine |
-| 75 | 17 positions | 1838 | Plateau avec graine |
-| 76 | 18 positions | 1841 | Plateau avec graine |
-| 77 | 18 positions | 1854 | Plateau avec graine |
-| 78 | 18 positions | 1860 | Plateau avec graine |
-| 79 | 18 positions | 1870 | Plateau avec graine |
-| 80 | 18 positions | 1877 | Plateau avec graine |
-| 81 | 18 positions | 1885 | Plateau avec graine |
-| 82 | 18 positions | 1886 | Plateau avec graine |
-| 83 | 18 positions | 1900 | Plateau avec graine |
-| 84 | 19 positions | 1924 | Plateau avec graine |
-| 85 | 19 positions | 1926 | Plateau avec graine |
-| 86 | 18 positions | 1954 | Plateau avec graine |
-| 87 | 19 positions | 1955 | Plateau avec graine |
-| 88 | 19 positions | 1959 | Plateau avec graine |
-| 89 | 19 positions | 1989 | Plateau avec graine |
-| 90 | 19 positions | 2002 | Plateau avec graine |
-| 91 | 19 positions | 2006 | Plateau avec graine |
-| 92 | 19 positions | 2010 | Plateau avec graine |
-| 93 | 19 positions | 2019 | Plateau avec graine |
-| 94 | 19 positions | 2022 | Plateau avec graine |
-| 95 | 20 positions | 2024 | Plateau avec graine |
-| 96 | 19 positions | 2034 | Plateau avec graine |
-| 97 | 20 positions | 2038 | Plateau avec graine |
-| 98 | 20 positions | 2040 | Plateau avec graine |
-| 99 | 19 positions | 2049 | Plateau avec graine |
-| 100 | 20 positions | 2081 | Plateau avec graine |
+| 01 | 8 positions | 80035 | Plateau avec graine |
+| 02 | 8 positions | 80051 | Plateau avec graine |
+| 03 | 8 positions | 80053 | Plateau avec graine |
+| 04 | 8 positions | 80752 | Plateau avec graine |
+| 05 | 8 positions | 80770 | Plateau avec graine |
+| 06 | 9 positions | 90044 | Plateau avec graine |
+| 07 | 9 positions | 90060 | Plateau avec graine |
+| 08 | 9 positions | 90073 | Plateau avec graine |
+| 09 | 9 positions | 90397 | Plateau avec graine |
+| 10 | 9 positions | 90404 | Plateau avec graine |
+| 11 | 10 positions | 100056 | Plateau avec graine |
+| 12 | 10 positions | 100063 | Plateau avec graine |
+| 13 | 10 positions | 100066 | Plateau avec graine |
+| 14 | 10 positions | 100068 | Plateau avec graine |
+| 15 | 10 positions | 100070 | Plateau avec graine |
+| 16 | 10 positions | 100071 | Plateau avec graine |
+| 17 | 10 positions | 100415 | Plateau avec graine |
+| 18 | 11 positions | 110065 | Plateau avec graine |
+| 19 | 11 positions | 110068 | Plateau avec graine |
+| 20 | 11 positions | 110069 | Plateau avec graine |
+| 21 | 11 positions | 110072 | Plateau avec graine |
+| 22 | 11 positions | 110075 | Plateau avec graine |
+| 23 | 11 positions | 110078 | Plateau avec graine |
+| 24 | 11 positions | 110082 | Plateau avec graine |
+| 25 | 11 positions | 110419 | Plateau avec graine |
+| 26 | 12 positions | 120082 | Plateau avec graine |
+| 27 | 12 positions | 120087 | Plateau avec graine |
+| 28 | 12 positions | 120099 | Plateau avec graine |
+| 29 | 12 positions | 120101 | Plateau avec graine |
+| 30 | 12 positions | 120778 | Plateau avec graine |
+| 31 | 13 positions | 130092 | Plateau avec graine |
+| 32 | 13 positions | 130095 | Plateau avec graine |
+| 33 | 13 positions | 130098 | Plateau avec graine |
+| 34 | 13 positions | 130102 | Plateau avec graine |
+| 35 | 13 positions | 130103 | Plateau avec graine |
+| 36 | 13 positions | 130110 | Plateau avec graine |
+| 37 | 13 positions | 130113 | Plateau avec graine |
+| 38 | 13 positions | 130450 | Plateau avec graine |
+| 39 | 13 positions | 130788 | Plateau avec graine |
+| 40 | 13 positions | 130795 | Plateau avec graine |
+| 41 | 13 positions | 130798 | Plateau avec graine |
+| 42 | 13 positions | 131299 | Plateau avec graine |
+| 43 | 14 positions | 140098 | Plateau avec graine |
+| 44 | 14 positions | 140100 | Plateau avec graine |
+| 45 | 14 positions | 140101 | Plateau avec graine |
+| 46 | 14 positions | 140111 | Plateau avec graine |
+| 47 | 14 positions | 140125 | Plateau avec graine |
+| 48 | 14 positions | 140453 | Plateau avec graine |
+| 49 | 14 positions | 140454 | Plateau avec graine |
+| 50 | 14 positions | 141142 | Plateau avec graine |
+| 51 | 15 positions | 150104 | Plateau avec graine |
+| 52 | 15 positions | 150109 | Plateau avec graine |
+| 53 | 15 positions | 150115 | Plateau avec graine |
+| 54 | 15 positions | 150118 | Plateau avec graine |
+| 55 | 15 positions | 150120 | Plateau avec graine |
+| 56 | 15 positions | 150124 | Plateau avec graine |
+| 57 | 15 positions | 150466 | Plateau avec graine |
+| 58 | 15 positions | 150471 | Plateau avec graine |
+| 59 | 15 positions | 150831 | Plateau avec graine |
+| 60 | 15 positions | 151503 | Plateau avec graine |
+| 61 | 16 positions | 160118 | Plateau avec graine |
+| 62 | 16 positions | 160120 | Plateau avec graine |
+| 63 | 16 positions | 160123 | Plateau avec graine |
+| 64 | 16 positions | 160128 | Plateau avec graine |
+| 65 | 16 positions | 160130 | Plateau avec graine |
+| 66 | 16 positions | 160134 | Plateau avec graine |
+| 67 | 16 positions | 160529 | Plateau avec graine |
+| 68 | 16 positions | 160820 | Plateau avec graine |
+| 69 | 16 positions | 161510 | Plateau avec graine |
+| 70 | 17 positions | 170137 | Plateau avec graine |
+| 71 | 17 positions | 170146 | Plateau avec graine |
+| 72 | 17 positions | 170169 | Plateau avec graine |
+| 73 | 17 positions | 170837 | Plateau avec graine |
+| 74 | 17 positions | 170846 | Plateau avec graine |
+| 75 | 17 positions | 171872 | Plateau avec graine |
+| 76 | 18 positions | 180139 | Plateau avec graine |
+| 77 | 18 positions | 180140 | Plateau avec graine |
+| 78 | 18 positions | 180144 | Plateau avec graine |
+| 79 | 18 positions | 180153 | Plateau avec graine |
+| 80 | 18 positions | 180166 | Plateau avec graine |
+| 81 | 18 positions | 180494 | Plateau avec graine |
+| 82 | 18 positions | 180574 | Plateau avec graine |
+| 83 | 18 positions | 180834 | Plateau avec graine |
+| 84 | 19 positions | 190140 | Plateau avec graine |
+| 85 | 19 positions | 190147 | Plateau avec graine |
+| 86 | 19 positions | 190151 | Plateau avec graine |
+| 87 | 19 positions | 190160 | Plateau avec graine |
+| 88 | 19 positions | 190161 | Plateau avec graine |
+| 89 | 19 positions | 190166 | Plateau avec graine |
+| 90 | 19 positions | 191861 | Plateau avec graine |
+| 91 | 19 positions | 192905 | Plateau avec graine |
+| 92 | 19 positions | 193397 | Plateau avec graine |
+| 93 | 20 positions | 200176 | Plateau avec graine |
+| 94 | 20 positions | 200178 | Plateau avec graine |
+| 95 | 20 positions | 200181 | Plateau avec graine |
+| 96 | 20 positions | 200531 | Plateau avec graine |
+| 97 | 20 positions | 200863 | Plateau avec graine |
+| 98 | 20 positions | 201294 | Plateau avec graine |
+| 99 | 20 positions | 202416 | Plateau avec graine |
+| 100 | 20 positions | 203840 | Plateau avec graine |
 
 ### Exemple avec la graine 2026
 
 | # | Taille | score de déduction | |
 |---|---|---:|---|
-| Facile | 8 positions | 805 |  |
-| Moyen | 10 positions | 1021 |  |
-| Difficile | 12 positions | 1207 |  |
+| Facile | 8 positions | 80387 |  |
+| Moyen | 10 positions | 100078 |  |
+| Difficile | 12 positions | 120090 |  |
 
 Il s’agit des plateaux d’origine et d’un échantillon fixe, non d’une mesure de la difficulté humaine.
 
