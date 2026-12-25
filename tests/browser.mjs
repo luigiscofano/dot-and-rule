@@ -1579,3 +1579,6 @@ if(browserName==='chromium') await import('./completion-browser.mjs');
 
 // O estilo Ludo é restrito à partida em todos os navegadores.
 await import('./play-ludo-browser.mjs');
+
+// A marca de exclusão do Crownwake permanece proporcional e centralizada.
+await import('./crownwake-marks-browser.mjs');

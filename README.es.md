@@ -951,7 +951,7 @@ Retirados del catálogo jugable; conservados con reglas, estrategias y diseño d
 <details>
 <summary>31 · Crownwake</summary>
 
-[Crownwake](docs/crownwake.md) — 100 fases. El centro indica el total de coronas; cuenta desde cada asiento numerado hasta la primera otra corona en sentido horario si tiene corona y antihorario si no.
+[Crownwake](docs/crownwake.md) — 100 fases. El centro indica el total de coronas; cuenta desde cada asiento numerado hasta la primera otra corona en sentido horario si tiene corona y antihorario si no. La × opcional se centra en el asiento.
 
 [![Crownwake](docs/edition/31-crownwake/practice.png)](docs/edition/31-crownwake/practice.png)
 

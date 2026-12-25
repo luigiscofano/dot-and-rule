@@ -2,7 +2,7 @@
 
 **Categoria:** Posição. **Identificador estável:** `31`.
 
-O tabuleiro é uma mesa circular, com os assentos numerados internamente a partir do topo, no sentido horário. O jogador coloca exatamente a quantidade indicada de coroas. Cada pista mede a distância em passos até a **primeira** coroa, sem contar o próprio assento: um assento coroado lê no sentido horário; um assento vazio lê no sentido anti-horário. Pistas não proíbem uma coroa no próprio assento. O ciclo de marcação é vazio → coroa → × → vazio. Basta satisfazer as pistas com a quantidade correta de coroas; os × são opcionais e não precisam ocupar todos os demais assentos.
+O tabuleiro é uma mesa circular, com os assentos numerados internamente a partir do topo, no sentido horário. O jogador coloca exatamente a quantidade indicada de coroas. Cada pista mede a distância em passos até a **primeira** coroa, sem contar o próprio assento: um assento coroado lê no sentido horário; um assento vazio lê no sentido anti-horário. Pistas não proíbem uma coroa no próprio assento. O ciclo de marcação é vazio → coroa → × → vazio. Basta satisfazer as pistas com a quantidade correta de coroas; os × são opcionais e não precisam ocupar todos os demais assentos. No tabuleiro interativo, o × é dimensionado proporcionalmente e centralizado no assento.
 
 A mecânica e os quatro protótipos de referência foram conferidos no *Caderno de Invenções*, página 3, e no *Dot-and-Rule-Offline.html*, catálogo `crown`. O nível 1 preserva o tabuleiro original de oito assentos e três coroas. A coleção restante é inédita dentro deste conjunto; isso não é uma afirmação de novidade mundial.
 

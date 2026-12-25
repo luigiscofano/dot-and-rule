@@ -181,3 +181,5 @@ O teste print-browser.mjs verifica a estante separada, filtros de categorias, in
 
 
 `node --test tests/halfway-calibration.test.mjs` certifica os 100 novos mapas de Halfway, a progressão estrita, os limites de pares/cruzamentos, as soluções e o bloqueio de interseções em modo livre e assistido, sem perder crédito histórico.
+
+`node tests/crownwake-marks-browser.mjs` confere o X centralizado, com dimensões proporcionais ao assento, nas fases 1 e 100, temas claro e escuro, três larguras e ciclo reversível.

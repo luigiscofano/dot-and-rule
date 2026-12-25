@@ -1,5 +1,7 @@
 // Vetores compartilhados entre tabuleiro, exemplos didáticos e impressão.
 export const crownGlyph='<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l7 6 6-10 6 10 7-6-4 16H7zM8 28h16"/></svg>';
+// O X do assento tem geometria própria: não é o pequeno marcador lateral dos outros anéis.
+const crownExclusionGlyph='<svg class="crown-exclusion" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M5 5L27 27M27 5L5 27"/></svg>';
 const tilePaths=['','M16 0V32M0 16H32','M16 0Q16 16 32 16M0 16Q16 16 16 32','M16 0V9M16 23V32M0 16H9M23 16H32M16 9l7 7-7 7-7-7z'];
 export const silkGlyph=n=>n?'<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="'+tilePaths[n]+'"/></svg>':'';
 export const silkSymbol=n=>'<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round">'+(['','<circle cx="16" cy="16" r="10"/>','<path d="M16 5 27 26H5Z"/>','<rect x="6" y="6" width="20" height="20" rx="1"/>'][n]??'')+'</svg>';
@@ -12,7 +14,7 @@ export function crownwakeBoard(l,s,t,done){
   const marks=s.board.shapes,count=Object.values(marks).filter(v=>v===1).length;
   const pegs=Array.from({length:n},(_,i)=>{
     const [x,y]=pos(i,32),[cx,cy]=pos(i,45),v=marks[i],clue=clues.get(i);
-    return `<div class="crown-seat" style="left:${x}%;top:${y}%"><button data-action="c${i}" class="ring-peg ${v?'played':''}" aria-label="${label(t('ring-position')+' '+(i+1)+', '+t(v===1?'crown-piece':v===2?'cross':'empty')+(clue!==undefined?', '+clue:''))}" ${done?'disabled':''}>${v===1?crownGlyph:v===2?'<span class="exclusion-mark">×</span>':'<span class="crown-seat-dot"></span>'}</button></div>${clue===undefined?'':`<span class="crown-clue" style="left:${cx}%;top:${cy}%">${clue}</span>`}`;
+    return `<div class="crown-seat" style="left:${x}%;top:${y}%"><button data-action="c${i}" class="ring-peg ${v?'played':''}" aria-label="${label(t('ring-position')+' '+(i+1)+', '+t(v===1?'crown-piece':v===2?'cross':'empty')+(clue!==undefined?', '+clue:''))}" ${done?'disabled':''}>${v===1?crownGlyph:v===2?crownExclusionGlyph:'<span class="crown-seat-dot"></span>'}</button></div>${clue===undefined?'':`<span class="crown-clue" style="left:${cx}%;top:${cy}%">${clue}</span>`}`;
   }).join('');
   return `<div class="crownwake-board" style="--seat-size:${Math.min(17,150/n)}%"><svg viewBox="0 0 100 100" class="new-game-ring" aria-hidden="true"><circle cx="50" cy="50" r="32" fill="none" stroke="var(--fine)" stroke-width=".6"/>${l.clues.map(({seat})=>{const [a,b]=pos(seat,32),[x,y]=pos(seat,45);return `<path d="M${a} ${b}L${x} ${y}" stroke="var(--fine)" stroke-width=".8"/>`;}).join('')}</svg><div class="crown-center">${crownGlyph}<strong>${count}/${l.crowns}</strong></div>${pegs}</div>`;
 }
