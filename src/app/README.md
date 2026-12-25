@@ -144,7 +144,7 @@ O botão Como jogar distingue explicitamente jogadas permitidas e proibidas, inc
 
 ### Progresso, preferências e cópias locais
 
-`settings-data.mjs` calcula o histórico diário usando as chaves do calendário, valida cópias versionadas e mescla conclusões e cadernos sem substituir registros melhores nem partidas em andamento. A interface permite exportar/importar JSON mediante confirmação, escolher o tema automático ou fixo e ativar sons/vibração (quando suportados) e movimento reduzido. Os três últimos ajustes começam desligados. Testes: `node --test tests/settings-progress.test.mjs`.
+`settings-data.mjs` calcula o histórico diário usando as chaves do calendário, valida cópias versionadas e mescla conclusões e cadernos sem substituir registros melhores nem partidas em andamento. A interface permite exportar/importar JSON mediante confirmação, escolher o tema automático ou fixo e ativar sons/vibração (quando suportados) e movimento reduzido. Os três últimos ajustes começam desligados. As preferências adicionais são normalizadas por `readPlayPreferences`: confirmar dica, abrir/recolher regras rápidas, contraste e símbolos opcionais no tabuleiro e layout padrão de novos cadernos. A confirmação nativa só aciona assistência e espera após aceitar; o acordeão nativo preserva a escolha durante a tentativa. Backups antigos preservam as preferências locais, novos incluem o conjunto validado. Testes: `node --test tests/play-preferences.test.mjs`. Testes existentes: `node --test tests/settings-progress.test.mjs`.
 
 O seletor de campanha é compartilhado pelo catálogo e pela partida. O resumo mostra o contador real e a primeira fase não concluída; a navegação entre páginas não sobrepõe cópias da tela anterior.
 

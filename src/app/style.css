@@ -998,3 +998,67 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
   border-color:var(--hint-mark); color:var(--ink); background:var(--paper);
   font-weight:700;
 }
+
+/* Preferências locais de jogo. A cor da página e os exemplos impressos não
+   recebem estes tokens: apenas a área interativa muda quando solicitado. */
+.settings-row--select { grid-template-columns:minmax(0,1fr) minmax(90px,auto); }
+.settings-row--select select { max-width:160px; }
+@media(max-width:375px) {
+  .settings-row--select { grid-template-columns:minmax(0,1fr); }
+  .settings-row--select select { max-width:none; }
+}
+.quick-rules > summary { display:flex; align-items:center; justify-content:space-between; gap:8px; cursor:pointer; list-style:none; min-height:28px; }
+.quick-rules > summary::-webkit-details-marker { display:none; }
+.quick-rules > summary::after { content:""; flex:none; width:8px; height:8px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg); margin-inline-end:3px; }
+.quick-rules[open] > summary::after { transform:rotate(225deg); }
+.quick-rules > summary h2 { margin:0; }
+.quick-rules[open] > summary { margin-bottom:7px; }
+.quick-rules > summary:focus-visible { outline:2px solid var(--ink); outline-offset:3px; border-radius:4px; }
+.hint-confirm-dialog .primary { background:var(--ink); color:var(--paper); }
+.play-layout .field[data-board-contrast=true] {
+  --fine:#746f65; --structure:#38352f; --ink:#141510; --fade:#47433b; --red:#8d2110;
+  --wash:#e4e0d4; --rose:#f9d8cc; --paper:#fffdf6; --surface:#fffdf6; --card:#e4e0d4;
+  --hint-mark:#255371;
+  color:var(--ink);
+}
+.play-layout .field[data-board-contrast=true] :is(.graph,.board.slant,.cover-board) { --board-blue:#174e88; }
+:root[data-theme=dark] .play-layout .field[data-board-contrast=true] {
+  --fine:#ada599; --structure:#e2dccc; --ink:#fffdf6; --fade:#ded8ca; --red:#ffb196;
+  --wash:#3c3a33; --rose:#513127; --paper:#24231f; --surface:#24231f; --card:#3c3a33;
+  --hint-mark:#c0e2fa;
+}
+:root[data-theme=dark] .play-layout .field[data-board-contrast=true] :is(.graph,.board.slant,.cover-board) { --board-blue:#a6d2ff; }
+@media(prefers-color-scheme:dark) {
+  :root[data-theme=auto] .play-layout .field[data-board-contrast=true] {
+    --fine:#ada599; --structure:#e2dccc; --ink:#fffdf6; --fade:#ded8ca; --red:#ffb196;
+    --wash:#3c3a33; --rose:#513127; --paper:#24231f; --surface:#24231f; --card:#3c3a33;
+    --hint-mark:#c0e2fa;
+  }
+  :root[data-theme=auto] .play-layout .field[data-board-contrast=true] :is(.graph,.board.slant,.cover-board) { --board-blue:#a6d2ff; }
+}
+.play-layout .field[data-board-contrast=true] .cell { box-shadow:inset 0 0 0 .8px var(--fine); }
+.play-layout .field[data-board-contrast=true] .numeric { font-weight:750; }
+.play-layout .field[data-board-contrast=true] :is(.node,.ring-peg,.corner,.seam-mark) { border-color:var(--ink); }
+.play-layout .field[data-board-contrast=true] .graph .channel { stroke-width:.08; }
+.play-layout .field[data-board-contrast=true] .cell.vacant::before { background:var(--structure); }
+/* O pequeno triângulo identifica pistas e o quadrado vazado as marcas.
+   Nunca encobrem a peça central; as marcas de dica mantêm sua prioridade. */
+.play-layout .field[data-board-symbols=true] :is(.cell.fixed,.cell.printed-pin,.cell.played):not([data-board-hint])::after {
+  content:""; position:absolute; inset:2px auto auto 2px; width:clamp(3px,13%,8px); aspect-ratio:1;
+  background:var(--ink); clip-path:polygon(0 0,100% 0,0 100%); pointer-events:none; z-index:4;
+}
+.play-layout .field[data-board-symbols=true] .cell.played:not([data-board-hint])::after {
+  background:none; clip-path:none; border:1px solid var(--ink); box-sizing:border-box;
+}
+.play-layout .field[data-board-symbols=true] .graph .channel { stroke-dasharray:.075 .055; }
+.play-layout .field[data-board-symbols=true] .ring-peg.played { outline:1px dashed var(--ink); outline-offset:-3px; }
+.board-symbol-key { color:var(--fade); font-size:.78rem; display:flex; gap:4px 14px; flex-wrap:wrap; justify-content:center; margin:0; }
+.board-symbol-key span { display:inline-flex; align-items:center; gap:4px; }
+.board-symbol-key i { display:block; width:8px; height:8px; }
+.board-symbol-key .key-fixed { background:currentColor; clip-path:polygon(0 0,100% 0,0 100%); }
+.board-symbol-key .key-player { border:1px solid currentColor; }
+@media(forced-colors:active) {
+  .play-layout .field[data-board-symbols=true] :is(.cell.fixed,.cell.printed-pin):not([data-board-hint])::after,
+  .board-symbol-key .key-fixed { forced-color-adjust:none; background:CanvasText; }
+  .play-layout .field[data-board-contrast=true] .cell { outline:1px solid CanvasText; outline-offset:-1px; }
+}

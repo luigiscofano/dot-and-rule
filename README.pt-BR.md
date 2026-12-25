@@ -91,6 +91,10 @@ As fases da campanha ganham contorno contínuo quando concluídas sem usar o mod
 </details>
 
 <a id="games"></a>
+## Preferências de jogo
+
+Em Configurações, é possível confirmar o uso de uma dica, escolher se as regras rápidas começam abertas ou recolhidas, reforçar o contraste apenas do tabuleiro, distinguir marcações também pela forma e definir 1/2/4 jogos por página para novos cadernos personalizados. O comportamento anterior é preservado por padrão; cancelar uma dica não registra assistência nem inicia a espera. Cadernos existentes mantêm seu próprio layout. As cinco preferências ficam salvas localmente e nas cópias versionadas; cópias antigas não apagam as escolhas atuais.
+
 ## Coleção de jogos
 
 <details>

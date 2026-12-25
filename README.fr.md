@@ -95,6 +95,10 @@ Dans la campagne, un contour plein signale une victoire sans mode assisté, un c
 </details>
 
 <a id="games"></a>
+## Préférences de jeu
+
+Les paramètres permettent de confirmer une demande d’indice, de choisir si les règles rapides sont dépliées ou repliées, de renforcer le contraste du plateau seul, de distinguer les marques par leur forme et de définir 1/2/4 jeux par page pour les nouveaux carnets personnalisés. Le comportement précédent reste celui par défaut ; annuler un indice ne compte pas comme assistance et ne déclenche pas le délai d’attente. Les carnets existants conservent leur mise en page. Ces cinq préférences sont enregistrées localement et dans les sauvegardes versionnées ; les anciennes sauvegardes préservent les choix actuels.
+
 ## Collection de jeux
 
 <details>

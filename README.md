@@ -93,6 +93,10 @@ Campaign levels have a solid outline after an unassisted-mode win and a dotted o
 </details>
 
 <a id="games"></a>
+## Play preferences
+
+Settings also offer optional confirmation before using a hint, quick rules expanded or collapsed by default, stronger board-only contrast, auxiliary markers distinguished by shape, and a 1/2/4 puzzles-per-page default for new custom notebooks. The original gameplay behavior is the default; cancellation never uses assistance or starts the hint cooldown, and existing notebooks retain their own layout. The five preferences are stored locally and included in versioned backups; older backups without them preserve current choices.
+
 ## Game collection
 
 <details>
