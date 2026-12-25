@@ -1,0 +1,134 @@
+/* Oficina Viva: superfície de papel, ações tangíveis e hierarquia das páginas do hub. */
+:root{--oficina-bg:#fffaf1;--oficina-ink:#22231d;--oficina-border:#ded6c8;--oficina-surface:#fffdf8;--oficina-shadow:#e7dece}
+:root[data-theme=dark]{--oficina-bg:#24231f;--oficina-ink:#f7f2e8;--oficina-border:#514b42;--oficina-surface:#302e28;--oficina-shadow:#171714}
+body:has(.progress-editorial,.paper-redesign){background:var(--oficina-bg)}
+.hub-extra.progress-editorial,.hub-extra.paper-redesign{max-width:1080px;padding-top:12px}
+.hub-extra:is(.progress-editorial,.paper-redesign) :is(h1,h2,h3){font-family:Arial,sans-serif;letter-spacing:-.02em}
+.hub-extra:is(.progress-editorial,.paper-redesign) h1{font-size:32px;line-height:1.12;margin:9px 0 10px}
+.hub-extra:is(.progress-editorial,.paper-redesign) .extra-intro{font-size:14px;line-height:1.4;margin-bottom:20px}
+.progress-editorial .progress-journal{gap:17px;grid-template-areas:"rhythm" "campaign" "records"}
+.progress-editorial .progress-rhythm h2{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap;margin:0}
+.progress-editorial .progress-app-streak{border:1px solid #e4bfae;background:linear-gradient(150deg,#fbe7d5 0%,#fff3e6 70%);color:#2c241d;box-shadow:0 3px 0 #e9cbbd;border-radius:20px;padding:18px;gap:13px}
+:root[data-theme=dark] .progress-editorial .progress-app-streak{background:#4c3026;color:#fff7ed;border-color:#704838;box-shadow:0 3px 0 #211712}
+.progress-streak-hero>div{min-width:100px}
+.progress-streak-hero strong{font:800 34px/1.05 Arial,sans-serif;color:#a52f1b}
+:root[data-theme=dark] .progress-streak-hero strong{color:#ffc2a5}
+.progress-streak-hero small{font-weight:700;color:inherit}
+.progress-editorial .progress-streak-hero>svg{width:48px;height:52px}
+.progress-app-streak .app-streak-status{font-size:11px;color:#a52f1b;background:#fff8ee;border:0;padding:7px 9px;white-space:nowrap}
+.progress-app-streak p{font-size:12px;color:inherit;opacity:.85}
+.progress-app-streak .progress-week li{color:inherit;font:600 12px Arial,sans-serif}
+.progress-app-streak .progress-week-mark{width:34px;height:34px;background:#fff7ed;border:1px solid #d8beb0;color:#9a7b6c}
+.progress-app-streak .progress-week li[data-played=true] .progress-week-mark{background:#a52f1b;color:#fff}
+.progress-app-streak .progress-week li[aria-current=date] .progress-week-mark{outline:2px solid #a52f1b}
+.progress-daily-summary{border-color:#dfc6b8}
+.progress-daily-summary b{font:700 14px Arial,sans-serif}
+.progress-editorial .progress-campaign{margin-top:0;background:var(--oficina-surface);border:1px solid var(--oficina-border);border-radius:20px;box-shadow:0 3px 0 var(--oficina-shadow);padding:17px}
+.progress-editorial .progress-overall header h2{font:700 18px/1.2 Arial,sans-serif}
+.progress-overall-count strong{font:800 37px/1 Arial,sans-serif}
+.progress-percent{background:#f2e7d3;color:#453e2c;padding:7px 9px;border-radius:9px;font:700 13px Arial,sans-serif}
+.progress-overall .progress-segments{height:15px;--fade:#edbd43;--divider:#eadfd0}
+.progress-overall .extra-counts span[data-progress-mode=help]::before{background:#edbd43}
+.progress-editorial .game-progress-details{border-top:0;margin-top:15px}
+.progress-editorial .game-progress-details summary{border-radius:12px;background:var(--card);padding:13px;margin-bottom:0}
+.progress-editorial .game-progress-details[open] summary{margin-bottom:14px;border-bottom:0}
+.progress-editorial .game-progress-details>summary::after{margin-left:8px}
+.progress-editorial .progress-category{font:700 16px Arial,sans-serif}
+.progress-editorial .extra-progress-card{border-radius:14px;background:var(--oficina-surface);box-shadow:0 2px 0 var(--oficina-shadow);padding:13px}
+.progress-editorial .personal-bests details{background:var(--oficina-surface);border:1px solid var(--oficina-border);box-shadow:0 3px 0 var(--oficina-shadow);border-radius:18px}
+.progress-editorial .record-summary-copy h2{font:700 17px Arial,sans-serif}
+.paper-redesign .paper-workspace.paper-panel{padding:0;grid-template-columns:minmax(0,1fr);gap:18px}
+.paper-redesign[data-editing=false] .paper-editor{display:none}
+.paper-redesign[data-editing=true] .paper-library{display:none}
+.paper-redesign[data-editing=true] .paper-mobile-back{display:block;text-align:left;min-height:44px;color:var(--red);font-weight:700}
+.paper-redesign .paper-library{display:grid;gap:14px}
+.paper-redesign .paper-library .paper-section-heading{margin:5px 0 0}
+.paper-redesign .paper-create-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(90px,.75fr);gap:7px;align-items:center;background:#a52f1b;color:#fffaf1;border:1px solid #87301f;box-shadow:0 3px 0 #7b2715;border-radius:20px;padding:18px;min-height:178px;position:relative;overflow:hidden}
+.paper-create-copy{z-index:1;min-width:0}
+.paper-redesign .paper-create-copy h2{font:800 23px/1.07 Arial,sans-serif;max-width:10em}
+.paper-create-copy p{font-size:13px;line-height:1.35;margin:9px 0 13px;max-width:18em}
+.paper-redesign .paper-create-hero .paper-new-book{background:#fffaf1!important;color:#8f291a!important;font-weight:800;margin:0!important;box-shadow:0 3px 0 #682213;border-radius:12px!important;min-height:46px;width:max-content;max-width:100%}
+.paper-create-art{position:relative;width:100%;height:135px;isolation:isolate}
+.paper-redesign .paper-create-art .paper-mini-cover{position:absolute;width:76px;aspect-ratio:.7;top:10px;left:0;transform:rotate(-13deg);box-shadow:1px 3px 0 #5c1c13;overflow:visible}
+.paper-redesign .paper-create-art .paper-mini-cover:nth-child(2){top:20px;left:25px;transform:rotate(10deg)}
+.paper-pencil{position:absolute;width:9px;height:98px;border-radius:3px;background:linear-gradient(90deg,#d9a934 30%,#f8db76 30% 60%,#d0a138 60%);transform:rotate(26deg);left:103px;top:25px;filter:drop-shadow(1px 2px 1px #672013)}
+.paper-pencil:after{content:"";position:absolute;bottom:-11px;width:9px;height:13px;background:linear-gradient(#dcbe8b 0 65%,#292922 65%);clip-path:polygon(0 0,100% 0,50% 100%)}
+.paper-redesign .paper-library-row,.paper-redesign .paper-library-row:has([aria-pressed=true]){padding:7px;background:var(--oficina-surface);border:1px solid var(--oficina-border);box-shadow:0 3px 0 var(--oficina-shadow);border-radius:16px}
+.paper-redesign .paper-library-name{font:700 16px Arial,sans-serif}
+.paper-redesign .paper-ready-callout{margin:7px 0 0;padding:0;border:0}
+.paper-redesign .paper-ready-callout h3{font:700 18px Arial,sans-serif;margin:0 0 10px}
+.paper-redesign .paper-ready-link{border:1px solid var(--oficina-border);border-radius:16px;box-shadow:0 3px 0 var(--oficina-shadow);background:var(--oficina-surface)}
+.paper-redesign .paper-editor{border:1px solid var(--oficina-border);box-shadow:0 3px 0 var(--oficina-shadow);background:var(--oficina-surface);border-radius:20px;padding:3px}
+.paper-redesign .paper-editor h3{font:700 18px Arial,sans-serif}
+.paper-redesign .paper-editor .paper-block{padding:16px;border-color:var(--oficina-border)}
+.paper-redesign .paper-block :is(input,select){background:var(--oficina-bg);border:1px solid var(--oficina-border);border-radius:10px;min-height:44px;font-size:14px}
+.paper-redesign .paper-block [data-action=paper-add]{background:#a52f1b;color:#fffaf1;border-radius:12px;box-shadow:0 2px 0 #7c2413}
+.paper-redesign .paper-preview-summary{background:#f6e6ce;color:#34291b;border:1px solid #dfc6a1}
+.paper-redesign .paper-preview-summary p{color:#5c4b35}
+.paper-redesign .paper-preview-summary .extra-preview{background:#a52f1b;color:#fffaf1;border:0;border-radius:12px;font-weight:700;box-shadow:0 3px 0 #7b2715}
+.paper-redesign .paper-run{border:1px solid var(--oficina-border);background:var(--oficina-bg)}
+.paper-redesign .paper-magazines .paper-magazine-card{box-shadow:0 3px 0 var(--oficina-shadow);background:var(--oficina-surface);border:1px solid var(--oficina-border);border-radius:16px;padding:10px}
+@media(min-width:920px){
+.progress-editorial .progress-journal{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-areas:"rhythm campaign" "records campaign"}
+.paper-redesign .paper-library{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);column-gap:24px;align-items:start}
+.paper-redesign .paper-create-hero{grid-column:1;grid-row:1/4;padding:28px;min-height:255px;grid-template-columns:1fr .7fr}
+.paper-create-art{height:180px}
+.paper-redesign .paper-create-art .paper-mini-cover{width:102px}
+.paper-redesign .paper-create-art .paper-mini-cover:nth-child(2){left:41px}
+.paper-pencil{height:133px;left:148px}
+.paper-redesign .paper-library .paper-section-heading,.paper-redesign .paper-library-list{grid-column:2}
+.paper-redesign .paper-ready-callout{grid-column:1}
+.paper-redesign .paper-editor{max-width:900px;width:100%;margin:auto}
+}
+@media(max-width:400px){
+.paper-create-art{transform:scale(.85);transform-origin:center left}
+.progress-editorial .progress-app-streak{padding:14px}
+.progress-editorial .progress-streak-hero>svg{width:42px;height:46px}
+.progress-streak-hero strong{font-size:30px}
+.progress-app-streak .app-streak-status{font-size:10px;padding:6px}
+}
+/* Capas em miniatura: não duplicam títulos já legíveis ao lado. */
+.paper-redesign .paper-library .paper-mini-cover:not(.paper-create-art .paper-mini-cover)>b,.paper-redesign .paper-magazine-grid .paper-mini-cover>b{font-size:7px;white-space:normal;line-height:1.13}
+.paper-redesign .paper-library .paper-mini-cover:not(.paper-create-art .paper-mini-cover)>small,.paper-redesign .paper-magazine-grid .paper-mini-cover>small{font-size:5px;white-space:normal;line-height:1.1}
+.paper-redesign .paper-library .paper-mini-cover:not(.paper-create-art .paper-mini-cover)>strong,.paper-redesign .paper-magazine-grid .paper-mini-cover>strong{display:none}
+.paper-redesign .paper-library .paper-mini-cover:not(.paper-create-art .paper-mini-cover){padding:5px}
+.progress-editorial .extra-progress-card{position:relative;overflow:visible}
+.progress-editorial .extra-progress-card .campaign-badge{width:38px;height:38px;top:-19px;right:-19px}
+.progress-editorial .extra-progress-grid{padding:9px 19px 4px 0;gap:26px}
+.progress-editorial .extra-progress-card:has(.campaign-badge) .extra-row-head{padding-right:14px}
+.progress-editorial .extra-progress-card .campaign-badge svg{width:30px;height:30px}
+@media(max-width:480px){
+.progress-editorial .extra-progress-grid{padding-right:19px}
+}
+.paper-redesign .paper-mixed-grid .paper-mini-cover>b{font-size:8px;white-space:normal}
+.paper-redesign .paper-mixed-grid .paper-mini-cover>small{font:400 6px/1.15 Arial,sans-serif;white-space:normal}
+.paper-redesign .paper-mixed-grid .paper-mini-cover>strong{display:none}
+.paper-redesign .paper-mixed-grid .paper-mini-cover .paper-cover-art svg{width:72%;max-height:80px}
+.paper-redesign .paper-mixed-grid .paper-edition-copy>strong{font:700 14px/1.15 Arial,sans-serif}
+.paper-redesign .paper-mixed-grid .paper-edition-copy>small{font:400 12px/1.3 Arial,sans-serif}
+.progress-editorial .extra-progress-card{--fade:#7d7568}
+.progress-editorial .extra-progress-card .progress-segments{--fade:#edbd43}
+.progress-editorial .extra-progress-card:has(.extra-emblem[data-category=lines]){--progress-color:#346bac}
+.progress-editorial .extra-progress-card:has(.extra-emblem[data-category=patterns]){--progress-color:#c09123}
+.progress-editorial .extra-progress-card:has(.extra-emblem[data-category=patterns]) .progress-segments{--fade:#745f38}
+@media(max-width:360px){.paper-redesign .paper-create-hero{grid-template-columns:minmax(0,1fr) 84px;padding:14px}.paper-create-art{transform:scale(.65);transform-origin:left center}.paper-redesign .paper-create-copy h2{font-size:20px}.paper-redesign .paper-create-hero .paper-new-book{width:100%;overflow-wrap:anywhere}.progress-streak-hero{gap:9px}.progress-streak-hero strong{font-size:26px}}
+
+/* Contraste da sequência e dos indicadores quando o tema é escuro. */
+:root[data-theme=dark] .progress-overall-count strong{color:#ffc2a5}
+:root[data-theme=dark] .progress-editorial .extra-progress-card{--fade:#c5bdb0}
+:root[data-theme=dark] .progress-overall .progress-segments{--divider:#514b42}
+:root[data-theme=dark] .progress-editorial .progress-daily-track i:not([data-done=true]){background:#775a4b}
+:root[data-theme=dark] .progress-editorial .progress-week li[aria-current=date] .progress-week-mark{outline-color:#ffc2a5}
+.progress-editorial .progress-app-streak .app-streak-status{white-space:normal}
+.progress-editorial .progress-week-mark{height:auto;aspect-ratio:1}
+
+@media(prefers-color-scheme:dark){
+:root[data-theme=auto]{--oficina-bg:#24231f;--oficina-ink:#f7f2e8;--oficina-border:#514b42;--oficina-surface:#302e28;--oficina-shadow:#171714}
+:root[data-theme=auto] .progress-editorial .progress-app-streak{background:#4c3026;color:#fff7ed;border-color:#704838;box-shadow:0 3px 0 #211712}
+:root[data-theme=auto] .progress-streak-hero strong{color:#ffc2a5}
+:root[data-theme=auto] .progress-overall-count strong{color:#ffc2a5}
+:root[data-theme=auto] .progress-editorial .extra-progress-card{--fade:#c5bdb0}
+:root[data-theme=auto] .progress-overall .progress-segments{--divider:#514b42}
+:root[data-theme=auto] .progress-editorial .progress-daily-track i:not([data-done=true]){background:#775a4b}
+:root[data-theme=auto] .progress-editorial .progress-week li[aria-current=date] .progress-week-mark{outline-color:#ffc2a5}
+}

@@ -1,10 +1,10 @@
 **[Jugar en el móvil](https://luigiscofano.github.io/dot-and-rule/)** · **[Jugar en el ordenador](https://luigiscofano.github.io/dot-and-rule/)**
 
-**Pantallas de juego · Ludo:** los tres colores de categoría identifican el desafío diario, el punto del título y el borde de las reglas rápidas. Los controles táctiles y la tarjeta de victoria más viva conservan el tablero y las pistas, las ayudas azules y las reglas. El catálogo, Progreso, En papel y Configuración conservan su diseño anterior; la impresión sigue en blanco y negro.
+**Oficina Viva:** la marca original y las familias roja, azul y amarilla guían toda la interfaz. Las tarjetas del ordenador tienen dimensiones uniformes y pasan a otra fila cuando hace falta; un reto diario real ofrece un inicio opcional. En las partidas, solo el nombre del juego y el punto de categoría identifican el título, con jugadas de color, controles táctiles, ayudas azules neutras y avance claro. Las cuatro páginas tienen navegación coherente; la impresión sigue blanca y monocromática.
 
 **Progreso** muestra la racha de días con al menos una victoria real en cualquier juego o dificultad (campaña, diario o aleatorio). La barra global de 1.800 niveles distingue victorias con ayuda, sin ayuda y registros antiguos; abre **Progreso por juego** para las 18 barras, el filtro y el orden personalizado. Las rachas diarias permanecen en cada juego. Las fechas de victoria se registran desde esta actualización y se incluyen en las copias de seguridad. La llama Brasa, la marca azul con marco plateado y la corona original con contorno y marco dorados utilizan degradados suaves.
 
-**Diario de progreso:** los últimos siete días oficiales (hora de Brasilia) muestran las fechas reales de victoria junto con los retos de hoy. La campaña muestra el porcentaje global y los tipos de ayuda; abre los juegos, filtra o reordena, consulta tus récords o elige el primer nivel pendiente de un juego sugerido. Empieza un tablero nuevo, no una partida reanudada.
+**Progreso:** los siete días oficiales más recientes (hora de Brasilia) muestran victorias reales y los retos de hoy, seguidos por la campaña global, detalles desplegables de los juegos y récords personales. No hay tarjeta para continuar jugando. En papel permite crear un cuaderno, elegir uno de la estantería o explorar revistas preparadas; el editor reúne contenido y opciones de impresión.
 
 Al salir y volver a entrar en un nivel, la cuadrícula empieza de cero y se mantiene el progreso. El cronómetro opcional está en Ajustes, empieza desactivado, mide el tiempo activo, muestra el tiempo en negrita y se detiene al ganar. Con el cronómetro activado, cada victoria puede registrar un récord personal general, por juego, por dificultad y por juego/dificultad, distinguiendo partidas con y sin ayuda. En **Progreso → Récords personales**, filtra los mejores tiempos y consulta el origen de cada nivel. Las partidas sin cronómetro y las victorias antiguas sin tiempo medido no crean récords; las copias conservan los mejores tiempos.
 
@@ -82,7 +82,7 @@ El inglés es el idioma inicial; también hay portugués brasileño, español y 
 
 La aplicación abre con los juegos justo debajo de la marca, agrupados por categoría. La vista predeterminada tiene una columna en el móvil y cuatro tarjetas por fila en el ordenador. Selecciona un título del catálogo, que muestra todos los juegos agrupados por estilo. El botón Menu vuelve al catálogo sin perder tu progreso. Al abrir un juego, cambiar de nivel o volver al catálogo, la pantalla empieza arriba. La apertura respeta la preferencia de movimiento reducido. El logotipo completo permanece visible un instante antes de dar paso al menú. En cada juego, el encabezado indica el nivel o la dificultad del nivel aleatorio; la semilla permanece interna. En la cabecera, la luna activa el modo oscuro y el sol activa el claro, con iconos monocromos. No se muestra un panel de turno de forma predeterminada; selecciona Pista para abrir el panel de razonamiento.
 
-La categoría azul de Líneas presenta, en este orden, Slantwise, Underpass, Inflow, Seams y Wave. Perforate ocupa el tercer lugar en Patrones (amarilla). El orden predeterminado de Progreso y las listas de juegos de En papel siguen el menú, sin alterar los órdenes personalizados ni los cuadernos guardados. Halfway ocupa el tercer lugar en Posición (roja) y Dial cierra Patrones (amarilla). En Ajustes, la cuadrícula compacta usa tarjetas ligeras: Calendario y Niveles comparten una fila debajo del nombre en todas las pantallas. También puedes cambiar el idioma y la apariencia. El navegador recuerda esas preferencias. La sección Sobre el proyecto queda al lado de la tarjeta de Preferencias en ordenador y debajo en el móvil. Los iconos de calendario y escalones mantienen el dibujo y el tamaño, con un degradado de trazo rojo, azul o dorado de la categoría en los temas claro y oscuro.
+La categoría azul de Trazos presenta, en este orden, Slantwise, Underpass, Inflow, Seams y Wave. Perforate ocupa el tercer lugar en Patrones (amarilla). El orden predeterminado de Progreso y las listas de juegos de En papel siguen el menú, sin alterar los órdenes personalizados ni los cuadernos guardados. Halfway ocupa el tercer lugar en Posiciones (roja) y Silk Mill cierra Patrones (amarilla). En Ajustes, la cuadrícula compacta usa tarjetas ligeras: Calendario y Niveles comparten una fila debajo del nombre en todas las pantallas. También puedes cambiar el idioma y la apariencia. El navegador recuerda esas preferencias. La sección Sobre el proyecto queda al lado de la tarjeta de Preferencias en ordenador y debajo en el móvil. Los iconos de calendario y escalones mantienen el dibujo y el tamaño, con un degradado de trazo rojo, azul o dorado de la categoría en los temas claro y oscuro.
 
 El modo libre es el predeterminado. Activa Modo asistido dentro del juego para bloquear una jugada que impida resolver el tablero, sin revelar la solución. Si la comprobación no es concluyente, el juego lo indica. Pista, Deshacer y Reiniciar siguen siendo controles independientes. Reiniciar pide confirmación dentro del juego y no borra los niveles completados. La Pista analiza el tablero actual: sugiere el primer movimiento, resalta una jugada que permite continuar o señala una jugada incompatible para revisar. Con al menos tres decisiones comprobadamente incompatibles, Pista puede recuperar la última posición que alcanzaste y que aún tenía solución, incluso el tablero vacío. Deshacer revierte la recuperación. La Pista no añade piezas de la solución ni muestra la respuesta completa. La pista muestra la misma figura del tablero para indicar la pieza, con un nombre accesible. La × es una nota, no una restricción.
 
@@ -108,7 +108,7 @@ En Configuración se puede confirmar el uso de pistas, elegir si las reglas ráp
 <details>
 <summary>01 · Mirror Line</summary>
 
-**Posición. Simetría perpendicular**
+**Posiciones. Simetría perpendicular**
 
 **Reglas y objetivo:** Marca el reflejo de cada punto impreso al otro lado del eje rojo.
 
@@ -159,7 +159,7 @@ En Configuración se puede confirmar el uso de pistas, elegir si las reglas ráp
 <details>
 <summary>03 · Ripple</summary>
 
-**Posición. Distancia y exclusión**
+**Posiciones. Distancia y exclusión**
 
 **Reglas y objetivo:** Usa el menor número posible de puntos ocultos (el contador muestra el mínimo demostrado). Cada pista indica la distancia al punto más cercano; cuenta pasos por los lados, incluso sobre pistas.
 
@@ -210,7 +210,7 @@ En Configuración se puede confirmar el uso de pistas, elegir si las reglas ráp
 <details>
 <summary>06 · Inflow</summary>
 
-**Líneas. Sigue distancias en un grafo dirigido**
+**Trazos. Sigue distancias en un grafo dirigido**
 
 **Reglas y objetivo:** Orienta todos los nodos hacia el cero por los canales. Cada número indica la distancia exacta en aristas hasta el cero.
 
@@ -261,7 +261,7 @@ En Configuración se puede confirmar el uso de pistas, elegir si las reglas ráp
 <details>
 <summary>07 · Underpass</summary>
 
-**Líneas. Cuenta extremos incidentes y propaga límites**
+**Trazos. Cuenta extremos incidentes y propaga límites**
 
 **Reglas y objetivo:** Llena las casillas vacías con trazos horizontales o verticales. Cada pista cuenta los extremos vecinos que apuntan hacia ella.
 
@@ -363,7 +363,7 @@ En Configuración se puede confirmar el uso de pistas, elegir si las reglas ráp
 <details>
 <summary>13 · Seams</summary>
 
-**Líneas. Empareja vecinos conciliando recuentos locales superpuestos.**
+**Trazos. Empareja vecinos conciliando recuentos locales superpuestos.**
 
 **Reglas y objetivo:** Une cada punto con un vecino por un lado. Cada pista cuenta parejas enteras en las cuatro casillas vecinas.
 
@@ -465,7 +465,7 @@ En Configuración se puede confirmar el uso de pistas, elegir si las reglas ráp
 <details>
 <summary>21 · Wave</summary>
 
-**Patrones. Cruza cambios de orientación en dos ejes.**
+**Trazos. Cruza cambios de orientación en dos ejes.**
 
 **Reglas y objetivo:** Rellena con trazos verticales y horizontales. Cada pista del borde cuenta los cambios entre vecinos de su fila o columna.
 
@@ -516,7 +516,7 @@ En Configuración se puede confirmar el uso de pistas, elegir si las reglas ráp
 <details>
 <summary>22 · Perforate</summary>
 
-**Líneas. Recubre un espacio sin dejar huecos.**
+**Patrones. Recubre un espacio sin dejar huecos.**
 
 **Reglas y objetivo:** Usa un punto lleno y un círculo vacío como esquinas opuestas. Cubre el tablero con rectángulos sin solapes ni marcas adicionales.
 
@@ -567,7 +567,7 @@ En Configuración se puede confirmar el uso de pistas, elegir si las reglas ráp
 <details>
 <summary>24 · Halfway</summary>
 
-**Posición. Empareja extremos mediante simetría central exacta.**
+**Posiciones. Empareja extremos mediante simetría central exacta.**
 
 **Reglas y objetivo:** Une cada punto lleno con un círculo vacío. Cada conexión debe tener un rombo en su punto medio exacto. Usa cada rombo una vez. En la campaña, los niveles 1–25 prohíben los cruces; los demás los permiten.
 
@@ -620,7 +620,7 @@ Los 100 niveles de campaña se recalibran: 2 parejas en 1–10, 3 en 11–25, 4 
 <details>
 <summary>25 · Slantwise</summary>
 
-**Líneas. Propaga restricciones mediante vértices compartidos.**
+**Trazos. Propaga restricciones mediante vértices compartidos.**
 
 **Reglas y objetivo:** Traza una diagonal por casilla. Cada número cuenta los extremos que llegan a esa esquina.
 
@@ -724,7 +724,7 @@ Los 100 niveles de campaña se recalibran: 2 parejas en 1–10, 3 en 11–25, 4 
 <details>
 <summary>27 · Sight Line</summary>
 
-**Posición. Combina líneas de visión que se cruzan.**
+**Posiciones. Combina líneas de visión que se cruzan.**
 
 **Reglas y objetivo:** Encuentra los puntos ocultos. Cada flecha cuenta los puntos hasta el borde en su dirección, incluso a través de otras pistas.
 
@@ -775,7 +775,7 @@ Los 100 niveles de campaña se recalibran: 2 parejas en 1–10, 3 en 11–25, 4 
 <details>
 <summary>28 · Tandem</summary>
 
-**Posición. Descarta parejas incompatibles a través de las fronteras entre regiones.**
+**Posiciones. Descarta parejas incompatibles a través de las fronteras entre regiones.**
 
 **Reglas y objetivo:** Coloca una pareja de puntos contiguos en cada región de borde grueso. Las parejas de regiones distintas solo pueden tocarse en diagonal.
 

@@ -2,11 +2,11 @@
 
 **Revistas prontas:** cada jogo ativo tem uma edição com 40 fases oficiais (10 fáceis, 10 médias, 10 difíceis e 10 muito difíceis), capa editorial e páginas numeradas. Selecione 1, 2 ou 4 jogos por folha A4; os 40 gabaritos compactos ficam separados no final, quatro por folha. Para grades grandes, prefira 1–2 jogos por folha. Cadernos personalizados continuam separados e permitem reorganizar, adicionar e excluir fases salvas.
 
-**Telas dos jogos · Ludo:** as cores existentes de Posição, Linhas e Padrões identificam o desafio diário, o ponto do título e a borda das regras rápidas. Controles táteis e um cartão de vitória mais vivo preservam o tabuleiro, as pistas, a dica azul e as regras. Menu, Progresso, No Papel e Configurações mantêm o visual anterior; a impressão permanece monocromática.
+**Oficina Viva:** a marca original e as famílias vermelha, azul e amarela guiam toda a interface. Os cartões no computador têm dimensões uniformes e quebram linha naturalmente; um desafio diário real é um convite opcional. Nas partidas, só o nome do jogo e o ponto da categoria identificam o título, com jogadas coloridas, controles táteis, dica azul neutra e avanço claro. As quatro páginas principais têm navegação coesa e ações distintas; a impressão continua branca e monocromática.
 
 **Progresso** destaca a sequência de dias com pelo menos uma vitória real em qualquer jogo ou dificuldade (campanha, diário ou aleatório). A barra geral das 1.800 fases separa conclusões sem ajuda, com ajuda e registros antigos; expanda **Progresso por jogo** para as 18 barras individuais, filtro de dificuldade e ordenação pessoal. As sequências dos desafios diários permanecem nos cartões de cada jogo. As datas de vitória são registradas a partir desta atualização e entram nas cópias de segurança; datas antigas não são inventadas. **No Papel** permite salvar vários cadernos nomeados neste dispositivo, adicionar qualquer uma das 1.800 fases dos 18 jogos ativos e imprimir um, dois ou quatro jogos por página A4, com os gabaritos no fim. Filtre a prévia e o PDF para um só jogo sem alterar o caderno salvo. Em Meus cadernos, selecione, crie ou exclua cadernos individualmente com confirmação, sem afetar o progresso dos jogos. O subtítulo “Pencil Puzzles” aparece no cabeçalho de todas as páginas e telas de jogo. Progresso usa a ordem do catálogo por padrão: toque no ícone de duas setas para abrir Reorganizar; arraste o cartão destacado ou use as setas, salve a ordem pessoal ou restaure a ordem do menu. A interface editorial apresenta emblemas maiores, cartões de papel arredondados, blocos compactos preenchidos e barras de progresso pela cor da categoria; tabuleiros, regras, fases e impressão continuam preservados. Os cartões de jogos têm um pequeno efeito de elevação ao passar o mouse ou manter o toque, sem alterar a cor do texto ou dos ícones; a preferência por movimento reduzido é respeitada. Um selo no canto superior direito do cartão indica todas as fases oficiais concluídas: um check azul com moldura prateada em degradê se houve ajuda (ou há registro antigo sem modo conhecido), e a coroa imperial original, com contorno e moldura dourados em degradê, quando todas as fases estão registradas sem ajuda. Pedir uma dica agora também conta como ajuda; os registros anteriores são preservados. Todos os cartões exibem o contador de fases da campanha, inclusive 0/100 antes da primeira vitória.
 
-**Diário de Progresso:** os últimos sete dias oficiais (horário de Brasília) mostram as datas reais de vitória, junto aos desafios concluídos hoje. A campanha exibe a porcentagem geral e os modos de assistência; abra os jogos, filtre ou reorganize, consulte recordes medidos ou escolha a primeira fase pendente de um jogo sugerido. Ela começa com um novo tabuleiro, não uma partida retomada.
+**Progresso:** os sete dias oficiais mais recentes (horário de Brasília) mostram vitórias reais e desafios de hoje, seguidos pela campanha global, detalhes recolhíveis de cada jogo e recordes pessoais. Não há cartão de continuar jogando. Em No Papel, crie um caderno, escolha um da estante ou explore revistas prontas; o editor reúne conteúdo e opções de impressão.
 
 Se ainda aparecer um menu antigo, [abra a edição atual](https://luigiscofano.github.io/dot-and-rule/jogar/) no mesmo navegador. Não apague os dados do site: é ali que o progresso fica salvo.
 
@@ -78,7 +78,7 @@ Inglês é o padrão; também há português brasileiro, espanhol e francês. A 
 
 O app abre com os jogos logo abaixo da marca, agrupados por categoria. A visualização padrão tem uma coluna no celular e quatro cartões por linha no computador. Selecione um título no catálogo, que exibe todos os jogos agrupados por estilo. O botão Menu volta ao catálogo sem perder o progresso. Abrir um jogo, mudar de fase e voltar ao catálogo sempre leva ao topo da tela. A abertura respeita a preferência por movimento reduzido. A marca completa fica visível por um instante antes de dar lugar ao menu. Dentro de cada jogo, o cabeçalho mostra a fase ou a dificuldade da fase aleatória; a semente permanece interna. No cabeçalho, a lua ativa o modo escuro e o sol ativa o claro, com ícones de traço monocromático. A aba “Sua vez” não aparece; selecione Dica para abrir o quadro de raciocínio.
 
-Na seção azul (Linhas), a ordem é Slantwise, Underpass, Inflow, Seams e Wave. Perforate é o terceiro em Padrões (amarela). A ordem padrão de Progresso e as listas de jogos em No Papel seguem o menu, preservando as ordens personalizadas e os cadernos salvos. Halfway é o terceiro em Posição (vermelha), e Dial fecha Padrões (amarela). Em Configurações, a Grade compacta usa cartões leves: Calendário e Fases ficam lado a lado em uma faixa abaixo do nome em todas as telas. Você também pode ajustar idioma e aparência. O navegador lembra essas preferências. A seção Sobre o projeto fica ao lado do cartão de Preferências no computador e abaixo dele no celular. Os ícones de calendário e degraus preservam o desenho e o tamanho e usam um degradê discreto no traço, vermelho, azul ou amarelo da categoria, nos temas claro e escuro.
+Na seção azul (Traços), a ordem é Slantwise, Underpass, Inflow, Seams e Wave. Perforate é o terceiro em Padrões (amarela). A ordem padrão de Progresso e as listas de jogos em No Papel seguem o menu, preservando as ordens personalizadas e os cadernos salvos. Halfway é o terceiro em Posições (vermelha), e Silk Mill fecha Padrões (amarela). Em Configurações, a Grade compacta usa cartões leves: Calendário e Fases ficam lado a lado em uma faixa abaixo do nome em todas as telas. Você também pode ajustar idioma e aparência. O navegador lembra essas preferências. A seção Sobre o projeto fica ao lado do cartão de Preferências no computador e abaixo dele no celular. Os ícones de calendário e degraus preservam o desenho e o tamanho e usam um degradê discreto no traço, vermelho, azul ou amarelo da categoria, nos temas claro e escuro.
 
 O modo livre é o padrão. Ative Modo assistido dentro de qualquer jogo para bloquear uma jogada que torna o tabuleiro impossível de resolver, sem revelar a solução. Se a verificação não for conclusiva, o jogo informa isso. Dica, Desfazer e Reiniciar são controles separados. O reinício pede confirmação dentro do jogo e não apaga fases concluídas. A Dica lê o tabuleiro atual: indica o primeiro movimento, destaca uma jogada que permite continuar ou aponta uma jogada conflitante para revisar. Com pelo menos três decisões comprovadamente incompatíveis, a Dica pode restaurar a última posição que você alcançou e ainda tinha solução, mesmo que o tabuleiro estivesse vazio. Desfazer reverte essa recuperação. A Dica não acrescenta peças da solução nem mostra a resposta inteira. O cartão mostra a mesma figura do tabuleiro para indicar a peça, com nome acessível. O × é uma anotação, não uma restrição.
 
@@ -104,7 +104,7 @@ Em Configurações, é possível confirmar o uso de uma dica, escolher se as reg
 <details>
 <summary>01 · Mirror Line</summary>
 
-**Posição. Simetria perpendicular**
+**Posições. Simetria perpendicular**
 
 **Regras e objetivo:** Marque o reflexo de cada ponto impresso do outro lado do eixo vermelho.
 
@@ -155,7 +155,7 @@ Em Configurações, é possível confirmar o uso de uma dica, escolher se as reg
 <details>
 <summary>03 · Ripple</summary>
 
-**Posição. Distância e exclusão**
+**Posições. Distância e exclusão**
 
 **Regras e objetivo:** Use o menor número possível de pontos ocultos (o contador mostra o mínimo comprovado). Cada pista indica a distância ao ponto mais próximo; conte passos pelos lados, inclusive sobre pistas.
 
@@ -206,7 +206,7 @@ Em Configurações, é possível confirmar o uso de uma dica, escolher se as reg
 <details>
 <summary>06 · Inflow</summary>
 
-**Linhas. Acompanhe distâncias em grafo dirigido**
+**Traços. Acompanhe distâncias em grafo dirigido**
 
 **Regras e objetivo:** Oriente todos os nós até o zero pelos canais. Um número indica quantas arestas separam aquele nó do zero.
 
@@ -257,7 +257,7 @@ Em Configurações, é possível confirmar o uso de uma dica, escolher se as reg
 <details>
 <summary>07 · Underpass</summary>
 
-**Linhas. Conte pontas incidentes e propague limites**
+**Traços. Conte pontas incidentes e propague limites**
 
 **Regras e objetivo:** Preencha as casas vazias com traços horizontais ou verticais. Cada pista conta as pontas vizinhas voltadas para ela.
 
@@ -359,7 +359,7 @@ Em Configurações, é possível confirmar o uso de uma dica, escolher se as reg
 <details>
 <summary>13 · Seams</summary>
 
-**Linhas. Forme pares vizinhos conciliando contagens locais sobrepostas.**
+**Traços. Forme pares vizinhos conciliando contagens locais sobrepostas.**
 
 **Regras e objetivo:** Una cada ponto a um vizinho pelo lado. Cada pista conta pares inteiros nas quatro casas ao redor.
 
@@ -461,7 +461,7 @@ Em Configurações, é possível confirmar o uso de uma dica, escolher se as reg
 <details>
 <summary>21 · Wave</summary>
 
-**Padrões. Cruze mudanças de orientação em dois eixos.**
+**Traços. Cruze mudanças de orientação em dois eixos.**
 
 **Regras e objetivo:** Preencha com traços verticais e horizontais. Cada pista da borda conta as mudanças entre vizinhos na sua linha ou coluna.
 
@@ -512,7 +512,7 @@ Em Configurações, é possível confirmar o uso de uma dica, escolher se as reg
 <details>
 <summary>22 · Perforate</summary>
 
-**Linhas. Cubra um espaço sem deixar lacunas.**
+**Padrões. Cubra um espaço sem deixar lacunas.**
 
 **Regras e objetivo:** Use um ponto cheio e um círculo vazio como cantos opostos. Cubra a grade com retângulos sem sobreposição nem marcas extras.
 
@@ -563,7 +563,7 @@ Em Configurações, é possível confirmar o uso de uma dica, escolher se as reg
 <details>
 <summary>24 · Halfway</summary>
 
-**Posição. Associe pontas por simetria central exata.**
+**Posições. Associe pontas por simetria central exata.**
 
 **Regras e objetivo:** Ligue cada ponto cheio a um círculo vazio. Cada ligação precisa de um losango no seu ponto médio exato. Use cada losango uma vez. Na campanha, as fases 1–25 não permitem cruzamentos; as demais permitem.
 
@@ -616,7 +616,7 @@ Todas as 100 fases da campanha foram recalibradas: 2 pares nas fases 1–10, 3 n
 <details>
 <summary>25 · Slantwise</summary>
 
-**Linhas. Propague restrições por vértices compartilhados.**
+**Traços. Propague restrições por vértices compartilhados.**
 
 **Regras e objetivo:** Trace uma diagonal por casa. O número de cada canto conta quantas pontas chegam ali.
 
@@ -720,7 +720,7 @@ Todas as 100 fases da campanha foram recalibradas: 2 pares nas fases 1–10, 3 n
 <details>
 <summary>27 · Sight Line</summary>
 
-**Posição. Combine linhas de visão que se cruzam.**
+**Posições. Combine linhas de visão que se cruzam.**
 
 **Regras e objetivo:** Encontre os pontos ocultos. Cada seta conta os pontos na sua direção até a borda, mesmo através de outras pistas.
 
@@ -771,7 +771,7 @@ Todas as 100 fases da campanha foram recalibradas: 2 pares nas fases 1–10, 3 n
 <details>
 <summary>28 · Tandem</summary>
 
-**Posição. Elimine duplas incompatíveis através das fronteiras entre regiões.**
+**Posições. Elimine duplas incompatíveis através das fronteiras entre regiões.**
 
 **Regras e objetivo:** Forme uma dupla de pontos lado a lado em cada região de contorno grosso. Duplas de regiões diferentes só podem se tocar na diagonal.
 

@@ -1,4 +1,4 @@
-import {catalogGroups,catalogNumbers} from './entrance.mjs';
+import {catalogGroups,catalogNumbers,campaignSeal,sealMarkup} from './entrance.mjs';
 import {personalBestsSection} from './personal-best-ui.mjs';
 import {dailyProgress} from './settings-data.mjs';
 import {appStreak,activityWeek} from './activity-streak.mjs';
@@ -15,11 +15,8 @@ const labels={
   'progress-week':['Last seven days','Últimos sete dias','Últimos siete días','Sept derniers jours'],
   'progress-day-played':['Victory recorded','Vitória registrada','Victoria registrada','Victoire enregistrée'],
   'progress-day-empty':['No victory recorded','Sem vitória registrada','Sin victoria registrada','Aucune victoire enregistrée'],
-  'progress-next-title':['Next suggested level','Próxima fase sugerida','Próximo nivel sugerido','Prochain niveau suggéré'],
-  'progress-next-caption':['The first unfinished level. Start a fresh puzzle.','A primeira fase pendente. Comece um novo tabuleiro.','El primer nivel pendiente. Empieza una partida nueva.','Le premier niveau non terminé. Commencez une nouvelle grille.'],
   'progress-campaign-count':['levels','fases','niveles','niveaux'],
   'progress-campaign':['Your campaign','Sua campanha','Tu campaña','Votre campagne'],
-  'progress-campaign-finished':['You completed the entire campaign!','Você concluiu toda a campanha!','¡Has completado toda la campaña!','Vous avez terminé toute la campagne !'],
   'progress-daily-today':['Today’s challenges','Desafios de hoje','Retos de hoy','Défis du jour'],
   'progress-of':['of','de','de','sur'],
   'app-streak':['Your streak','Sua sequência','Tu racha','Votre série'],
@@ -45,6 +42,7 @@ const labels={
   'progress-down':['Move down','Mover para baixo','Mover abajo','Descendre'],
   'progress-drag':['Drag to reorder','Arrastar para reorganizar','Arrastrar para reordenar','Glisser pour réorganiser'],
   'progress-all':['All difficulties','Todas as dificuldades','Todas las dificultades','Toutes les difficultés'],
+  'paper-hub-intro':['Print and play at your own pace.','Imprima e jogue no seu ritmo.','Imprime y juega a tu ritmo.','Imprimez et jouez à votre rythme.'],
   'paper-intro':['Build a puzzle booklet to print and solve in pencil.','Monte seu caderno de puzzles para imprimir e resolver a lápis.','Prepara un cuaderno de puzzles para imprimir y resolver con lápiz.','Composez un carnet de grilles à imprimer et à résoudre au crayon.'],
   'paper-answers':['Answers on separate pages','Gabaritos em páginas separadas','Soluciones en páginas separadas','Solutions sur des pages séparées'],
   'paper-booklet':['Your booklet','Seu caderno','Tu cuaderno','Votre carnet'],
@@ -60,7 +58,7 @@ const labels={
   'paper-content':['Booklet contents','Conteúdo do caderno','Contenido del cuaderno','Contenu du carnet'],
   'paper-print-options':['Print settings','Opções de impressão','Opciones de impresión','Options d’impression'],
   'paper-level-count':['Levels','Fases','Niveles','Niveaux'],
-  'paper-new':['New booklet','Novo caderno','Nuevo cuaderno','Nouveau carnet'],
+  'paper-new':['Create a booklet','Criar caderno','Crear cuaderno','Créer un carnet'],
   'paper-layout':['Puzzles per page','Jogos por página','Juegos por página','Grilles par page'],
   'paper-filter':['Include in preview and PDF','Incluir na prévia e no PDF','Incluir en la vista previa y el PDF','Inclure dans l’aperçu et le PDF'],
   'paper-all':['All games','Todos os jogos','Todos los juegos','Tous les jeux'],
@@ -82,15 +80,14 @@ const labels={
   'paper-only-level':['Just this level','Só esta fase','Solo este nivel','Cette grille uniquement'],
   'paper-special':['Special editions','Edições especiais','Ediciones especiales','Éditions spéciales'],
   'paper-by-game':['By game','Por jogo','Por juego','Par jeu'],
-  'paper-print-ready':['Ready to print?','Pronto para imprimir?','¿Listo para imprimir?','Prêt à imprimer ?'],
   'paper-explore':['Explore ready-made magazines','Explore as revistas prontas','Explora las revistas preparadas','Découvrez les revues prêtes'],
   'paper-magazine-open':['Open','Abrir','Abrir','Ouvrir'],
   'paper-preview-print':['Preview and print','Ver prévia e imprimir','Ver e imprimir','Aperçu et impression'],
   'paper-range-invalid':['Select a valid range.','Selecione um intervalo válido.','Selecciona un intervalo válido.','Choisissez une plage valide.'],
   'paper-added':['Levels added','Fases adicionadas','Niveles añadidos','Grilles ajoutées'],
   'paper-partial':['Repeated levels were skipped.','Fases repetidas foram ignoradas.','Se omitieron niveles repetidos.','Les doublons ont été ignorés.'],
-  'paper-position':['Position','Posição','Posición','Position'],
-  'paper-lines':['Lines','Linhas','Líneas','Lignes'],
+  'paper-position':['Positions','Posições','Posiciones','Positions'],
+  'paper-lines':['Lines','Traços','Trazos','Tracés'],
   'paper-patterns':['Patterns','Padrões','Patrones','Motifs'],
   'paper-all-categories':['All','Todos','Todos','Tous'],
   'paper-puzzle':['Puzzle','Jogo','Juego','Grille'],
@@ -117,7 +114,6 @@ const emblem=game=>`<span class="extra-emblem" data-category="${game.group}">${c
 const heading=(title,intro)=>`<h1 tabindex="-1">${title}</h1><p class="extra-intro">${intro}</p>`;
 const countLine=(t,counts)=>`<span data-progress-mode="solo">${counts.solo} ${t('progress-solo')}</span><span data-progress-mode="help">${counts.help} ${t('progress-help')}</span>${counts.legacy?`<span data-progress-mode="legacy">${counts.legacy} ${t('progress-legacy')}</span>`:''}`;
 const progressCheck='<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 3 3 7-7"/></svg>';
-const progressArrow='<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 5 5 5-5 5"/></svg>';
 
 function progressWeek(t,days,lang,date){
   const weekday=new Intl.DateTimeFormat(lang,{weekday:'short',timeZone:'UTC'});
@@ -128,19 +124,6 @@ function progressWeek(t,days,lang,date){
     return `<li data-day="${day.stamp}" data-played="${day.played}"${day.today?' aria-current="date"':''} aria-label="${label}" title="${label}"><span aria-hidden="true">${escapeText(weekday.format(value).replace(/\.$/,''))}</span><span class="progress-week-mark" aria-hidden="true">${day.played?progressCheck:'<i></i>'}</span></li>`;
   }).join('')}</ol>`;
 }
-
-function nextSuggestion(t,action,rows){
-  // Prioriza jogos que já tiveram uma vitória; não afirma que há partida em curso.
-  const choice=rows.find(row=>row.overall.solved>0&&row.next)||rows.find(row=>row.next);
-  const content=choice?action('progress-next-'+choice.game.id+':'+choice.next.number,`
-    <span class="extra-row-head">${emblem(choice.game)}<strong>${choice.game.title}<small>${t('level')} ${choice.position} · ${t(choice.next.difficulty??'campaign')}</small></strong>
-    <b>${choice.overall.solved}/${choice.overall.total}</b></span>
-    ${segments(t,choice.overall)}
-    <span class="progress-next-caption">${t('progress-next-caption')} ${progressArrow}</span>`,{className:'progress-next-card',label:choice.game.title+' · '+t('next-unfinished')+' '+choice.position})
-    :`<p class="progress-campaign-finished">${progressCheck} ${t('progress-campaign-finished')}</p>`;
-  return `<section class="progress-suggestion"><h2>${t('progress-next-title')}</h2>${content}</section>`;
-}
-
 
 function segments(t,counts){
   const pct=n=>counts.total?100*n/counts.total+'%':'0%';
@@ -165,11 +148,11 @@ export function progressPage({t,action,games,levelsFor,completed,activityDays,ti
   // jogador escolheu. Uma ordem personalizada continua exatamente como salva.
   const categoryRuns=visible.map(({game})=>game.group).filter((group,i,list)=>i===0||group!==list[i-1]);
   const groupHeadings=new Set(categoryRuns).size===categoryRuns.length;
-  const gameCards=visible.map(({game,counts,position,day},index)=>{
+  const gameCards=visible.map(({game,counts,overall,position,day},index)=>{
     const category=groupHeadings&&(index===0||visible[index-1].game.group!==game.group)
-      ?`<h3 class="progress-category" data-category="${game.group}"><span aria-hidden="true"></span>${t(game.group)}</h3>`:'';
+      ?`<h3 class="progress-category" data-category="${game.group}"><span aria-hidden="true"></span>${t('paper-'+game.group)}</h3>`:'';
     return category+action('catalog-levels-'+game.id,`<span class="extra-row-head">${emblem(game)}<strong>${game.title}</strong><b>${counts.solved} / ${counts.total}</b></span>
-      ${segments(t,counts)}
+      ${segments(t,counts)}${sealMarkup(campaignSeal(overall))}
       <span class="extra-counts">${countLine(t,counts)}</span>
       <span class="progress-card-detail"><span>${day.streak>0?flame():''}${day.streak} ${t(day.streak===1?'single-streak':'progress-streak')}${day.solved?' · ✓':''}</span><span>${position?t('progress-next')+' '+position+' →':t('progress-all-done')+' ✓'}</span></span>`,{
       className:'extra-progress-card',attrs:'aria-haspopup="dialog"',
@@ -204,7 +187,6 @@ export function progressPage({t,action,games,levelsFor,completed,activityDays,ti
         </details>
       </section>
       ${personalBestsSection({records,games,selection:recordGame,mode:recordMode,expanded:recordExpanded,t,lang,language})}
-      ${nextSuggestion(t,action,rows)}
     </div>
     </main>`;
 }
@@ -220,18 +202,18 @@ export function paperPage({t,action,gameFor,levelsFor,books,book,addGame,languag
   const mixed=mixedMagazineIds.map((id,i)=>{const e=mixedMagazine(id,language,levelsFor),color=['position','lines','patterns'][i];return action('paper-magazine-'+id,`${miniCover(e.title,color,editionArt(id))}<span class="paper-edition-copy"><strong>${e.title}</strong><small>${e.description}</small></span>`,{className:'paper-magazine-card mixed-edition',attrs:'aria-haspopup="dialog"'});}).join('');
   const categoryControls=['all',...catalogGroups].map(group=>action('paper-category-'+group,t(group==='all'?'paper-all-categories':'paper-'+group),{attrs:`aria-pressed="${category===group}"`})).join('');
   const magazines=`<section class="paper-magazines" aria-labelledby="magazines-title"><h2 id="magazines-title">${t('paper-special')}</h2><div class="paper-mixed-grid">${mixed}</div><header class="paper-section-heading"><h2>${t('paper-by-game')}</h2><small>40 ${t('paper-level-count')}</small></header><div class="paper-category-filters" role="group" aria-label="${t('paper-by-game')}">${categoryControls}</div><p>${summary}</p><div class="paper-magazine-grid">${displayIds.filter(id=>category==='all'||gameFor(id).group===category).map(id=>{const game=gameFor(id);return action('paper-magazine-'+id,`${miniCover(game.title,game.group,catalogIcon(id))}<span class="paper-edition-copy"><strong>${game.title}</strong><small>40 ${t('paper-level-count')}</small><span class="paper-open-label">${t('paper-magazine-open')} ›</span></span>`,{className:'paper-magazine-card',attrs:'aria-haspopup="dialog"'});}).join('')}</div></section>`;
-  const title=heading(t('hub-paper'),t('paper-intro'));
+  const title=heading(t('hub-paper'),t('paper-hub-intro'));
   if(paperTab==='ready')return `<main class="hub-extra paper-hub paper-redesign">${title}${tabs}${magazines}</main>`;
   const name=entry=>entry.name||t('paper-booklet')+' '+entry.id;
   const trash='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12M8 6V3.5h4V6m-6 0 .8 11h6.4L14 6M9 9v5m2-5v5"/></svg>';
   const visibleKeys=entry=>entry.keys.filter(key=>paperIds.includes(key.split(':')[0]));
-  const library=`<div class="paper-library" role="group" aria-labelledby="paper-library-title"><header class="paper-section-heading"><h2 id="paper-library-title">${t('paper-shelf')}</h2><small>${books.length}</small></header>
+  const library=`<div class="paper-library" role="group" aria-labelledby="paper-library-title"><div class="paper-create-hero"><div class="paper-create-copy"><h2>${t('paper-make')}</h2><p>${t('paper-intro')}</p>${action('paper-new','+ '+t('paper-new'),{className:'primary paper-new-book'})}</div><div class="paper-create-art" aria-hidden="true">${miniCover('Puzzles','lines',editionArt('week'))}${miniCover('Puzzles','position',editionArt('intro'))}<span class="paper-pencil"></span></div></div><header class="paper-section-heading"><h2 id="paper-library-title">${t('paper-shelf')}</h2><small>${books.length}</small></header>
     ${books.length?`<ul class="paper-library-list">${books.map(entry=>{const first=visibleKeys(entry)[0]?.split(':')[0],game=first?gameFor(first):null;return `<li class="paper-library-row" data-book-id="${entry.id}">
       ${action('paper-open-'+entry.id,`${miniCover(name(entry),game?.group??'position',game?catalogIcon(first):editionArt('intro'))}<span class="paper-library-details"><span class="paper-library-name">${escapeText(name(entry))}</span><small>${visibleKeys(entry).length} ${t('paper-level-count')} · ${entry.layout} / A4</small><span class="paper-open-label">${t('paper-edit')} ›</span></span>`,{className:'paper-library-open',attrs:`aria-pressed="${entry.id===book?.id}"`})}
       ${action('paper-delete-'+entry.id,trash,{label:escapeText(t('paper-delete')+' · '+name(entry)),className:'paper-library-delete',attrs:'aria-haspopup="dialog"'})}
     </li>`;}).join('')}</ul>`:`<p class="paper-empty">${t('paper-no-books')}</p>`}
-    ${action('paper-new','+ '+t('paper-new'),{className:'primary paper-new-book'})}<div class="paper-ready-callout"><h3>${t('paper-print-ready')}</h3>${action('paper-tab-ready',`${miniCover(t('paper-tab-ready'),'patterns',editionArt('intro'))}<span><b>${t('paper-explore')}</b><small>A4 · ${t('paper-answers')}</small><span class="paper-open-label">${t('paper-tab-ready')} ›</span></span>`,{className:'paper-ready-link'})}</div></div>`;
-  if(!book)return `<main class="hub-extra paper-hub paper-redesign">${title}${tabs}<section class="paper-workspace paper-panel paper-workspace--empty" aria-labelledby="paper-library-title">${library}<p id="paper-status" role="status"></p></section></main>`;
+    <div class="paper-ready-callout"><h3>${t('paper-tab-ready')}</h3>${action('paper-tab-ready',`${miniCover(t('paper-tab-ready'),'patterns',editionArt('intro'))}<span><b>${t('paper-explore')}</b><small>A4 · ${t('paper-answers')}</small><span class="paper-open-label">${t('paper-magazine-open')} ›</span></span>`,{className:'paper-ready-link'})}</div></div>`;
+  if(!book)return `<main class="hub-extra paper-hub paper-redesign" data-editing="false">${title}<section class="paper-workspace paper-panel paper-workspace--empty" aria-labelledby="paper-library-title">${library}<p id="paper-status" role="status"></p></section></main>`;
   const count=includedPhases(book).length;
   const gameOptions=displayIds.map(id=>`<option value="${id}" ${id===addGame?'selected':''}>${gameFor(id).title}</option>`).join('');
   const levelOptions=levelsFor(addGame).map(({number,difficulty},i)=>`<option value="${number}">${t('level')} ${i+1}${difficulty?' · '+t(difficulty):''}</option>`).join('');
@@ -240,7 +222,7 @@ export function paperPage({t,action,gameFor,levelsFor,books,book,addGame,languag
   visible.forEach((key,index)=>{const [id]=key.split(':');const last=runs.at(-1);if(last?.id===id)last.items.push({key,index});else runs.push({id,items:[{key,index}]});});
   const phaseOf=key=>{const [id,number]=key.split(':');return levelsFor(id).findIndex(entry=>entry.number===Number(number))+1;};
   const rows=runs.map(({id,items})=>{const game=gameFor(id),excluded=book.filter&&book.filter!==id;return `<li class="paper-run"><details open><summary>${emblem(game)}<span><strong>${game.title}</strong><small>${items.length} ${t('paper-level-count')}${excluded?' · '+t('paper-excluded'):''}</small></span></summary><ul>${items.map(({key,index})=>`<li class="extra-paper-row"><strong>${t('level')} ${phaseOf(key)}</strong><span class="paper-row-controls">${action('paper-up-'+key,'↑',{label:t('paper-up')+' · '+game.title+' '+phaseOf(key),off:index===0})}${action('paper-down-'+key,'↓',{label:t('paper-down')+' · '+game.title+' '+phaseOf(key),off:index===visible.length-1})}${action('paper-remove-'+key,'×',{label:t('paper-remove')+' · '+game.title+' '+phaseOf(key)})}</span></li>`).join('')}</ul></details></li>`;}).join('');
-  return `<main class="hub-extra paper-hub paper-redesign" data-editing="${paperEditing}">${title}${tabs}<section class="paper-workspace paper-panel" aria-labelledby="paper-library-title">${library}<div class="paper-editor">
+  return `<main class="hub-extra paper-hub paper-redesign" data-editing="${paperEditing}">${title}<section class="paper-workspace paper-panel" aria-label="${t('hub-paper')}">${library}<div class="paper-editor">
       <section class="paper-block paper-booklet-settings" aria-labelledby="paper-booklet-title">${action('paper-back','‹ '+t('paper-back'),{className:'paper-mobile-back'})}<h3 id="paper-booklet-title">${t('paper-make')}</h3>
         <label>${t('paper-name')}<input id="paper-name" maxlength="72" value="${escapeText(book.name)}" placeholder="${escapeText(name(book))}"></label>
       </section>

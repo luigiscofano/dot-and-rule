@@ -700,7 +700,8 @@ root.addEventListener('click',event=>{
     if(openPanel==='levels'&&!event.target.closest('.play-phase')){openPanel=null;render();}
     return;
   }
-  const a=pressed.dataset.action;
+  // O destaque diário reutiliza exatamente o destino do cartão correspondente.
+  const a=pressed.dataset.action.replace(/^featured-daily-(\d{2})$/, 'g$1');
   if(a==='print-phase'&&!menu){printPhase(save.active,level,languages.indexOf(save.lang)); return;}
   if(a==='hint'){requestHint(event.detail===0);return;}
   if(menu&&hub==='settings'&&a==='backup-export'){mergeLatestPersonalBests(storage,save);downloadBackup(save,booklets);return;}
@@ -716,16 +717,6 @@ root.addEventListener('click',event=>{
     return;
   }
   if(menu&&a.startsWith('view-')){switchHub(a.slice(5));return;}
-  if(menu&&hub==='progress'&&/^progress-next-\d{2}:\d+$/.test(a)){
-    const [gameId,number]=a.slice('progress-next-'.length).split(':');
-    const key=campaignKey(gameId,Number(number));
-    if(gameFor(gameId)&&campaignEntry(gameId,Number(number))&&!save.completed[key]){
-      save.lastCampaign[gameId]=Number(number);
-      go(key);
-      renderScreen(true);
-    }
-    return;
-  }
   if(menu&&hub==='progress'&&a==='progress-reorder'){
     if(progressOrderDialog?.open)return;
     progressOrderDialog=openProgressOrder({order:progressOrder,defaults:defaultProgressOrder,games,t,
@@ -739,7 +730,7 @@ root.addEventListener('click',event=>{
   if(menu&&hub==='paper'){
     if(a==='paper-tab-mine'||a==='paper-tab-ready'){
       paperTab=a.slice('paper-tab-'.length);paperEditing=false;render();
-      root.querySelector(`[data-action="${a}"]`)?.focus({preventScroll:true});window.scrollTo(0,0);return;
+      (root.querySelector(`[data-action="${a}"]`)??root.querySelector('[data-action="paper-new"]'))?.focus({preventScroll:true});window.scrollTo(0,0);return;
     }
     if(a==='paper-back'){paperEditing=false;render();window.scrollTo(0,0);root.querySelector('[data-action="paper-new"]')?.focus({preventScroll:true});return;}
     if(a.startsWith('paper-category-')){

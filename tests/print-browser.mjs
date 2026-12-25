@@ -39,7 +39,7 @@ try{
     const displayOrder=['28','27','24','01','03','31','25','07','06','13','21','26','30','22','29','08','20','32'];
     assert.deepEqual(await page.locator('#paper-add-game option').evaluateAll(options=>options.map(o=>o.value)),displayOrder);
     assert.deepEqual(await page.locator('#paper-filter option').evaluateAll(options=>options.map(o=>o.value).filter(Boolean)),displayOrder);
-    await page.locator('.paper-tabs [data-action=paper-tab-ready]').click();
+    await page.locator('.paper-ready-link').click();
     assert.equal(await page.locator('.paper-magazine-grid .paper-magazine-card').count(),18);
     assert.deepEqual(await page.locator('.paper-magazine-grid .paper-magazine-card').evaluateAll(cards=>cards.map(c=>c.dataset.action.slice(-2))),displayOrder);
     for(const [id,category] of [['21','lines'],['22','patterns']]){
@@ -139,6 +139,7 @@ try{
       await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
       await preview.locator('form button').click();
       // Um caderno misto reúne a fase mais difícil de cada jogo em A4.
+      await shelf();
       await page.locator('[data-action="paper-new"]').click();
       const selector=page.locator('#paper-add-game');
       const ids=await selector.locator('option').evaluateAll(options=>options.map(option=>option.value));
@@ -214,13 +215,13 @@ try{
               const c=control.getBoundingClientRect();return c.left>=bounds.left-1&&c.right<=bounds.right+1&&c.width>0&&c.height>=43;
             })&&document.documentElement.scrollWidth<=innerWidth+1;
         });
-        await page.locator('.paper-tabs [data-action=paper-tab-ready]').click();
+        await page.locator('.paper-ready-link').click();
         assert.equal(await page.locator('.paper-magazines .paper-magazine-card').count(),21);
         await page.locator('[data-action=paper-category-lines]').click();
         assert.equal(await page.locator('.paper-magazine-grid .paper-magazine-card').count(),5);
         await page.locator('.paper-tabs [data-action=paper-tab-mine]').click();
         assert.equal(await workspace.locator('.paper-magazines').count(),0);
-        if(width<701)assert.equal(await page.locator('.paper-editor').isVisible(),false);
+        assert.equal(await page.locator('.paper-editor').isVisible(),false);
         assert.ok(await geometry(),width+' '+lang+' '+theme+': estante sem corte');
         await page.locator('[data-action=paper-new]').click();
         await page.locator('#paper-name').fill('Caderno pessoal · 0123456789 ABCDEFGHIJKLMNOPQRSTUVWXYZ');
@@ -240,13 +241,13 @@ try{
           assert.equal(await preview.locator('article').count(),2);
           await preview.locator('form button').click();
         }
-        if(width<701)await workspace.locator('[data-action=paper-back]').click();
+        await workspace.locator('[data-action=paper-back]').click();
         await workspace.locator('[data-action=paper-open-1]').click();
         assert.equal(await workspace.locator('.extra-paper-row').count(),3);
-        if(width<701)await workspace.locator('[data-action=paper-back]').click();
+        await workspace.locator('[data-action=paper-back]').click();
         await workspace.locator('[data-action=paper-open-2]').click();
         assert.equal(await page.locator('[data-action=paper-layout-4]').getAttribute('aria-pressed'),'true');
-        if(width<701)await workspace.locator('[data-action=paper-back]').click();
+        await workspace.locator('[data-action=paper-back]').click();
         await workspace.locator('[data-action=paper-delete-2]').click();
         await page.locator('.paper-delete-dialog [value=delete]').click();
         await page.locator('.paper-delete-dialog').waitFor({state:'detached'});

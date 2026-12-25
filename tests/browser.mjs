@@ -5,6 +5,7 @@ import {campaignRevision,chooseCell,gameFor,games,getLevel,newSession} from '../
 import {checkVictoryStamp} from './victory-browser.mjs';
 import {checkQuickRulesFit} from './quick-rules-browser.mjs';
 import {checkCatalogControls} from './catalog-controls-browser.mjs';
+import {checkOficinaMenu} from './oficina-menu-browser.mjs';
 import {dailyPuzzle,dailyPuzzleForStamp} from '../src/app/daily-menu.mjs';
 import {completeBoard} from '../src/logic/completion.mjs';
 import {midpoint,solveHalfway} from '../src/logic/paired-routes.mjs';
@@ -410,7 +411,7 @@ async function checkDailyPage(){
       await phases.locator('[data-campaign-close]').click();
       await navigation.locator('[data-action="view-paper"]').click();
       await page.locator('.paper-workspace').waitFor();
-      assert.match(await page.locator('.extra-intro').textContent(),/print/);
+      assert.match(await page.locator('.extra-intro').textContent(),/print/i);
       await checkHubTitleSpacing();
       if(!await page.locator('.paper-editor').isVisible())await page.locator('[data-action=paper-open-1]').click();
       await page.locator('[data-action="paper-remove-27:7"]').click();
@@ -680,8 +681,12 @@ async function checkMenuPresentation(){
       const mast=await page.locator('.menu-mast').boundingBox();
       const first=await cards.first().boundingBox();
       const second=await cards.nth(1).boundingBox();
-      assert.ok(first.y-mast.y-mast.height<65,'O primeiro jogo aparece logo abaixo da marca');
-      assert.ok(second.y+second.height<height-75,'Dois jogos aparecem antes da rolagem');
+      const featured=await page.locator('.oficina-home-hero').boundingBox();
+      const featuredCTA=await page.locator('.oficina-hero-cta').boundingBox();
+      assert.ok(featured.y>=mast.y+mast.height&&featured.y-mast.y-mast.height<24,'O convite diário aparece abaixo da marca');
+      assert.ok(featuredCTA.y+featuredCTA.height<first.y,'Convite diário separado do catálogo');
+      assert.ok(first.y+first.height<height-55,'O primeiro jogo continua visível antes da rolagem');
+      if(width>=390)assert.ok(second.y+second.height<height-65,'Dois jogos aparecem antes da rolagem');
       if(width>=1020){
         const third=await cards.nth(2).boundingBox(), nav=await settings.boundingBox();
         assert.equal(first.y,third.y,'A primeira fileira do desktop tem três jogos');
@@ -1078,7 +1083,7 @@ try {
   await checkGameOptions();
   await checkStartupPaper();
   await checkMenuPresentation();
-  if(browserName==='chromium')await checkCatalogControls(browser,appUrl);
+  if(browserName==='chromium'){await checkCatalogControls(browser,appUrl);await checkOficinaMenu(browser,appUrl);}
   await checkDailyMenu();
   await checkDailyPage();
   await checkHubSwipeSurface();
@@ -1136,7 +1141,7 @@ try {
     assert.ok(await catalogFits(),'Emblema, título e frase cabem em cada cartão');
 
     assert.deepEqual(await page.locator('.catalog .catalog-guide-card').evaluateAll(cards=>cards.map(card=>card.dataset.catalogIndex)),Array.from({length:18},(_,i)=>String(i+1).padStart(2,'0')));
-    assert.equal(await page.locator('.menu-mast').evaluate(el=>getComputedStyle(el).borderBottomStyle),'double');
+    assert.deepEqual(await page.locator('.menu-mast').evaluate(el=>{const style=getComputedStyle(el);return [style.borderBottomStyle,style.borderBottomWidth];}),['solid','1px'],'A marca mantém um separador fino e visível');
     assert.equal(await page.locator('.guide-entries').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width>=1020?3:width>600?2:1);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.locator('.theme-icon--moon').waitFor({state:'visible'});
@@ -1227,7 +1232,7 @@ try {
     await press('theme');
     await press('restart');
     await restartDialog.waitFor();
-    assert.equal(await restartDialog.evaluate(el=>getComputedStyle(el).backgroundColor),paper.dark);
+    assert.equal(await restartDialog.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(48, 46, 40)','O diálogo escuro acompanha a superfície Oficina Viva');
     await checkNeutralRestartFocus();
     if(touch) await restartConfirm.tap();
     else await restartConfirm.press('Enter');
