@@ -24,7 +24,7 @@
   #app[data-play-category] .play-layout{margin:8px 0 28px;gap:12px;align-items:start}
   #app[data-play-category] .intro{--oficina-intro-pad:10px;border:1px solid var(--oficina-edge);background:var(--oficina-stage);padding:11px var(--oficina-intro-pad) 12px;border-radius:18px;box-shadow:0 3px 0 var(--oficina-shadow);}
   #app[data-play-category] .play-heading{grid-template-columns:auto minmax(0,1fr) 46px;gap:9px}
-  #app[data-play-category] .play-menu{border-radius:12px;background:var(--oficina-tint);color:var(--ink);border-color:var(--oficina-edge);font-weight:750;padding:0 9px;min-width:56px;min-height:44px;box-shadow:none}
+  #app[data-play-category] .play-menu{border-radius:12px;background:var(--oficina-tint);color:var(--ink);border-color:var(--oficina-edge);font-weight:750;padding:0 9px;min-width:56px;min-height:46px;box-shadow:none}
   #app[data-play-category] .play-heading-controls .game-options-toggle{border-radius:12px;min-width:46px;min-height:46px;background:var(--oficina-stage);border:1px solid var(--oficina-edge);box-shadow:none}
   #app[data-play-category] .play-heading h1 {
     font-size:clamp(24px,6.5vw,36px);
@@ -33,7 +33,7 @@
     overflow-wrap:anywhere;
   }
   #app[data-play-category] .play-phase{display:flex;justify-content:center;gap:8px;align-items:stretch;flex-wrap:nowrap;margin:14px auto 0;max-width:none;width:100%}
-  #app[data-play-category] .play-phase .phase-daily,#app[data-play-category] .play-phase .phase-toggle{min-height:42px;flex:1;min-width:0;border-radius:12px;padding:7px 6px;font-size:12px;line-height:1.15;white-space:normal;box-shadow:0 2px 0 var(--oficina-shadow);}
+  #app[data-play-category] .play-phase .phase-daily,#app[data-play-category] .play-phase .phase-toggle{min-height:46px;flex:1;min-width:0;border-radius:12px;padding:7px 6px;font-size:12px;line-height:1.15;white-space:normal;box-shadow:0 2px 0 var(--oficina-shadow);}
   #app[data-play-category] .play-phase .phase-daily.daily-phase-label{background:var(--play-accent);color:var(--play-accent-ink);border:1px solid var(--play-accent-edge);box-shadow:0 2px 0 var(--play-accent-edge);font-size:12.5px;line-height:1.2}
   #app[data-play-category] .play-phase button.phase-daily{color:var(--oficina-mark);background:var(--oficina-tint);border:1px solid var(--oficina-mark);box-shadow:0 2px 0 var(--oficina-shadow)}
   #app[data-play-category] .play-phase .phase-toggle{background:var(--oficina-stage);border:1px solid var(--oficina-edge)}
