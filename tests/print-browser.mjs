@@ -74,11 +74,13 @@ try{
     await page.locator('.paper-tabs [data-action=paper-tab-mine]').click();
     await page.locator('[data-action="paper-new"]').click();
     await page.locator('#paper-name').fill('Training <puzzles>');
-    await page.locator('#paper-add-level').selectOption('1');
-    await page.locator('#paper-add-end').selectOption('2');
+    // Intervalos seguem a posição da fase na campanha, não sua chave estável.
+    const firstTwo=await page.locator('#paper-add-level option').evaluateAll(options=>options.slice(0,2).map(o=>o.value));
+    await page.locator('#paper-add-level').selectOption(firstTwo[0]);
+    await page.locator('#paper-add-end').selectOption(firstTwo[1]);
     await page.locator('[data-action="paper-add"]').click();
     assert.equal(await page.locator('.extra-paper-row').count(),2);
-    await page.locator('#paper-add-level').selectOption('2');
+    await page.locator('#paper-add-level').selectOption(firstTwo[1]);
     await page.locator('[data-action="paper-add"]').click();
     assert.match(await page.locator('#paper-status').textContent(),/already in the booklet/);
     await page.locator('#paper-add-game').selectOption('28');
