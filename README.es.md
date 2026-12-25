@@ -1,5 +1,7 @@
 **[Jugar en el móvil](https://luigiscofano.github.io/dot-and-rule/)** · **[Jugar en el ordenador](https://luigiscofano.github.io/dot-and-rule/)**
 
+**Pantallas de juego · Ludo:** los tres colores de categoría identifican el desafío diario, el punto del título y el borde de las reglas rápidas. Los controles táctiles y la tarjeta de victoria más viva conservan el tablero y las pistas, las ayudas azules y las reglas. El catálogo, Progreso, En papel y Configuración conservan su diseño anterior; la impresión sigue en blanco y negro.
+
 **Progreso** muestra la racha de días con al menos una victoria real en cualquier juego o dificultad (campaña, diario o aleatorio). La barra global de 1.800 niveles distingue victorias con ayuda, sin ayuda y registros antiguos; abre **Progreso por juego** para las 18 barras, el filtro y el orden personalizado. Las rachas diarias permanecen en cada juego. Las fechas de victoria se registran desde esta actualización y se incluyen en las copias de seguridad. La llama Brasa, la marca azul con marco plateado y la corona original con contorno y marco dorados utilizan degradados suaves.
 
 **Diario de progreso:** los últimos siete días oficiales (hora de Brasilia) muestran las fechas reales de victoria junto con los retos de hoy. La campaña muestra el porcentaje global y los tipos de ayuda; abre los juegos, filtra o reordena, consulta tus récords o elige el primer nivel pendiente de un juego sugerido. Empieza un tablero nuevo, no una partida reanudada.

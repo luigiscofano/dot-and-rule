@@ -1,0 +1,137 @@
+/*
+ * Ludo: somente a partida e os diálogos abertos a partir dela recebem a
+ * nova linguagem visual. Catálogo, Progresso, No Papel e Configurações
+ * conservam a aparência aprovada; não há mudanças nas peças nem nas regras.
+ */
+@media screen {
+  body:has(#app[data-play-category]) {
+    --play-accent:#a52f1b;
+    --play-accent-edge:#762513;
+    --play-accent-ink:#fffdf6;
+    --play-edge:#ded5c3;
+    --play-shadow:#e2d7c0;
+    --card:#f7f1e4;
+    --surface:#fffaf0;
+  }
+  body:has(#app[data-play-category=lines]) {
+    --play-accent:#346bac;
+    --play-accent-edge:#224978;
+  }
+  body:has(#app[data-play-category=patterns]) {
+    --play-accent:#ebbd43;
+    --play-accent-edge:#9e721e;
+    --play-accent-ink:#302408;
+  }
+  :root[data-theme=dark] body:has(#app[data-play-category]) {
+    --play-edge:#514b40;
+    --play-shadow:#151410;
+    --card:#322e27;
+    --surface:#2c2923;
+  }
+  @media(prefers-color-scheme:dark) {
+    :root[data-theme=auto] body:has(#app[data-play-category]) {
+      --play-edge:#514b40;
+      --play-shadow:#151410;
+      --card:#322e27;
+      --surface:#2c2923;
+    }
+  }
+
+  /* O ponto acrescenta a cor da categoria sem inserir texto no título. */
+  #app[data-play-category] .play-heading h1::after {
+    content:"";
+    display:inline-block;
+    width:.22em;
+    height:.22em;
+    border-radius:50%;
+    background:var(--play-accent);
+    margin-inline-start:.14em;
+    vertical-align:baseline;
+  }
+
+  #app[data-play-category] :is(.play-menu,.play-heading-controls .game-options-toggle,.game-help,.play-phase .phase-toggle) {
+    border:1px solid var(--play-edge);
+    box-shadow:0 2px 0 var(--play-shadow);
+    border-radius:13px;
+  }
+  #app[data-play-category] .play-phase .phase-daily {
+    background:var(--play-accent);
+    color:var(--play-accent-ink);
+    border:1px solid var(--play-accent-edge);
+    box-shadow:0 3px 0 var(--play-accent-edge);
+    border-radius:13px;
+    font-weight:750;
+  }
+  #app[data-play-category] .play-phase:has(.daily-phase-label) .phase-toggle {
+    border-color:var(--play-edge);
+    color:var(--ink);
+  }
+  #app[data-play-category] .play-layout .field .board:has(.cell) {
+    box-shadow:0 3px 0 var(--play-shadow);
+  }
+
+  #app[data-play-category] .play-actions button:not([data-action=hint]) {
+    border:1px solid var(--play-edge);
+    box-shadow:0 3px 0 var(--play-shadow);
+    background:var(--surface);
+  }
+  #app[data-play-category] .play-actions button[data-action=hint] {
+    background:var(--ink);
+    color:var(--paper);
+    box-shadow:0 3px 0 var(--play-shadow);
+  }
+  #app[data-play-category] .play-actions button[data-action=hint] .hint-icon {
+    color:#f3c64e;
+  }
+  :root[data-theme=dark] #app[data-play-category] .play-actions button[data-action=hint] .hint-icon {
+    color:#815400;
+  }
+  @media(prefers-color-scheme:dark) {
+    :root[data-theme=auto] #app[data-play-category] .play-actions button[data-action=hint] .hint-icon {
+      color:#815400;
+    }
+  }
+
+  #app[data-play-category] :is(.quick-rules,.notice,.victory),
+  body:has(#app[data-play-category]) :is(.tutorial,.catalog-campaign-dialog,.daily-calendar-dialog,.game-options,.restart-dialog) {
+    border:1px solid var(--play-edge);
+    border-radius:18px;
+    box-shadow:0 4px 0 var(--play-shadow);
+  }
+  #app[data-play-category] .quick-rules {
+    background:var(--card);
+    border-top:4px solid var(--play-accent);
+  }
+  /* Mantém o azul calmo da dica e da hachura, inclusive na revisão. */
+  #app[data-play-category] .play-layout :is(.notice,.notice.warning) {
+    background:var(--card);
+    border-color:var(--play-edge);
+  }
+  #app[data-play-category] .victory {
+    background:color-mix(in srgb,#ebbd43 22%,var(--paper));
+    border-color:#b58b2c;
+    box-shadow:0 4px 0 #c69b37;
+  }
+  body:has(#app[data-play-category]) .campaign-tier summary {
+    background:var(--card);
+    border:1px solid var(--play-edge);
+    border-radius:13px;
+  }
+  body:has(#app[data-play-category]) :is(.phase-picker .levels button[aria-pressed=true],.daily-calendar-dialog [aria-current=date]) {
+    background:var(--play-accent);
+    color:var(--play-accent-ink);
+    border-color:var(--play-accent-edge);
+    font-weight:700;
+  }
+  @media(hover:hover) and (prefers-reduced-motion:no-preference) {
+    #app[data-play-category] .play-actions button:not(:disabled):active {
+      transform:translateY(2px);
+      box-shadow:none;
+    }
+  }
+  /* Não força cores decorativas quando o sistema precisa de alto contraste. */
+  @media(forced-colors:active) {
+    #app[data-play-category] .play-heading h1::after { background:CanvasText; }
+    #app[data-play-category] .play-phase .phase-daily { border-color:ButtonText; }
+  }
+}
