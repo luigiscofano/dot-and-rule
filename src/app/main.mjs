@@ -641,6 +641,16 @@ root.addEventListener('click',event=>{
     return;
   }
   if(menu&&a.startsWith('view-')){switchHub(a.slice(5));return;}
+  if(menu&&hub==='progress'&&/^progress-next-\d{2}:\d+$/.test(a)){
+    const [gameId,number]=a.slice('progress-next-'.length).split(':');
+    const key=campaignKey(gameId,Number(number));
+    if(gameFor(gameId)&&campaignEntry(gameId,Number(number))&&!save.completed[key]){
+      save.lastCampaign[gameId]=Number(number);
+      go(key);
+      renderScreen(true);
+    }
+    return;
+  }
   if(menu&&hub==='progress'&&a==='progress-reorder'){
     if(progressOrderDialog?.open)return;
     progressOrderDialog=openProgressOrder({order:progressOrder,defaults:defaultProgressOrder,games,t,

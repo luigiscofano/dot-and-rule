@@ -24,7 +24,16 @@ try{
     assert.equal(await total.getAttribute('max'),'1600');assert.equal(await total.getAttribute('value'),'3');
     assert.equal(await details.evaluate(el=>el.open),false);assert.equal(await grid.isVisible(),false);
     assert.match(await page.locator('.progress-app-streak strong').textContent(),/^2 /);
-    await details.locator('summary').click();await grid.waitFor();
+    const week=page.locator('.progress-week');
+    assert.equal(await week.locator('li').count(),7);
+    assert.equal(await week.locator('[data-played=true]').count(),2);
+    assert.equal(await week.locator('[aria-current=date]').getAttribute('data-played'),'false');
+    assert.equal(await page.locator('.progress-daily-track progress').getAttribute('value'),'0');
+    assert.equal(await week.locator('[data-played=true] .progress-week-mark').first().evaluate(el=>getComputedStyle(el).animationName),'none');
+    // O teclado abre o mesmo acordeão nativo, mantém o foco e expõe o filtro.
+    const summary=details.locator('summary');
+    await summary.focus();await summary.press('Enter');await grid.waitFor();
+    assert.equal(await summary.evaluate(el=>document.activeElement===el),true);
     assert.equal(await grid.locator('.extra-progress-card').count(),16);
     await page.locator('#progress-tier').selectOption('extreme');
     assert.equal(await details.evaluate(el=>el.open),true);
@@ -45,6 +54,8 @@ try{
     assert.match(await page.locator('.progress-app-streak strong').textContent(),/^3 /);
     assert.equal(await page.locator('.app-streak-status').getAttribute('data-solved'),'true');
     assert.equal(await total.getAttribute('value'),'4');
+    assert.equal(await week.locator('[data-played=true]').count(),3);
+    assert.equal(await week.locator('[aria-current=date]').getAttribute('data-played'),'true');
     assert.equal(await page.locator('.progress-overall').evaluate(el=>getComputedStyle(el,'::after').display),'none');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     // Não há IDs de gradientes repetidos e a chama tem forma íntegra.
@@ -52,6 +63,11 @@ try{
     const ids=await page.locator('linearGradient[id^="brasa-gradient-"]').evaluateAll(elements=>elements.map(el=>el.id));
     assert.equal(new Set(ids).size,ids.length);
     await page.screenshot({path:'/tmp/dar-progress-'+(phone?'phone':'desktop')+'-'+theme+'-'+lang+'.png',fullPage:true});
+    const suggestion=page.locator('.progress-next-card');
+    const nextAction=await suggestion.getAttribute('data-action');
+    const [,game,number]=nextAction.match(/^progress-next-(\d{2}):(\d+)$/);
+    await suggestion.click();await page.locator('.field').waitFor();
+    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('dot-and-rule.save.v1')).active),game+':'+number);
     await page.close();
   }
   console.log('Sequência e progresso geral: 16 contextos reais, quatro idiomas, dois temas e tamanhos.');

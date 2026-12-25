@@ -164,6 +164,8 @@ A validação de vitória E2 em `victory-browser.mjs` conclui os 16 jogos com cl
 
 `node --test tests/app-streak.test.mjs` verifica datas reais de vitória, múltiplos jogos, repetições, virada de Brasília, backups antigos e barra geral independente de filtro. `node tests/app-streak-browser.mjs` verifica a vitória real sem cronômetro, acordeão, filtros, total e sequência nos quatro idiomas, dois temas e duas larguras.
 
+O teste `app-streak.test.mjs` também confere a janela de sete dias na virada de Brasília, estados vazios e completos, ausência de registros inventados, o agrupamento sem alterar a ordem e a chave estável da próxima fase. Em `app-streak-browser.mjs`, a navegação pelo teclado verifica abertura e foco do acordeão, o movimento reduzido, as marcas da semana, o total diário e o atalho de fase sugerida.
+
 `node --test tests/slantwise-hints.test.mjs` verifica zero, quatro interno, dois na borda, cota satisfeita, cota restante e última casa, a orientação contrária e a ausência de falsa dedução local. Percorre as 100 fases até a vitória sem repetir casas e confere as cinco faixas geradas e os quatro idiomas. `node tests/slantwise-hints-browser.mjs` reproduz os três exemplos nas fases oficiais em celular e computador, valida realces e anúncio acessível, e confere que a barra só entra pelo clique do jogador.
 
 
