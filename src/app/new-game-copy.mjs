@@ -1,10 +1,10 @@
 // Texto único usado pelas quatro traduções, exemplos e folhas de papel.
 export const newRules={
  '31':[
-  'Place exactly the number of crowns shown in the centre. Each numbered seat counts steps to the first other crown: clockwise if it has a crown, counterclockwise if it does not. Do not count the starting seat; × marks a seat without a crown.',
-  'Coloque exatamente o total de coroas indicado no centro. Cada assento numerado conta os passos até a primeira outra coroa: no sentido horário se tiver coroa, anti-horário se não tiver. Não conte o próprio assento; o × marca um assento sem coroa.',
-  'Coloca exactamente el total de coronas indicado en el centro. Cada asiento numerado cuenta los pasos hasta la primera otra corona: en sentido horario si tiene corona, antihorario si no. No cuentes el asiento de partida; × marca un asiento sin corona.',
-  'Placez exactement le nombre de couronnes indiqué au centre. Chaque siège numéroté compte les pas jusqu’à la première autre couronne : dans le sens horaire s’il est couronné, dans le sens inverse sinon. Ne comptez pas le siège de départ ; × marque un siège sans couronne.'
+  'Place exactly the number of crowns shown in the centre. Each number on an edge gives the number of steps along that section between consecutive crowns. × marks a seat without a crown.',
+  'Coloque exatamente o total de coroas indicado no centro. Cada número em uma aresta indica a quantidade de passos naquele trecho entre duas coroas consecutivas. O × marca um assento sem coroa.',
+  'Coloca exactamente el total de coronas indicado en el centro. Cada número en una arista indica los pasos de ese tramo entre dos coronas consecutivas. × marca un asiento sin corona.',
+  'Placez exactement le nombre de couronnes indiqué au centre. Chaque nombre sur une arête indique le nombre de pas de ce tronçon entre deux couronnes consécutives. × marque un siège sans couronne.'
  ],
  '32':[
   'Guide the symbols from the top and left to the matching exits (bottom and right). With different symbols, a cross sends each straight on and curves swap their paths. With equal symbols, a diamond is required: both change from circle to triangle, triangle to square, or square to circle. An empty tile is unfinished.',
@@ -17,6 +17,7 @@ export const newGameCopy={
  'rule-31':newRules['31'],'rule-32':newRules['32'],
  'guide-31':['Tap to crown, cross out or clear.','Toque para coroar, riscar ou apagar.','Toca para coronar, tachar o borrar.','Touchez pour couronner, barrer ou effacer.'],
  'guide-32':['Tap to cycle straight, bends, diamond or empty.','Toque para alternar cruz, curvas, losango ou vazio.','Toca para alternar cruz, curvas, rombo o vacío.','Touchez pour alterner croix, courbes, losange ou vide.'],
+ 'crown-edge':['edge between seats','aresta entre assentos','arista entre asientos','arête entre sièges'],
  'crown-piece':['crown','coroa','corona','couronne'],
  'silk-straight':['straight crossing','cruz','cruce recto','croix'],
  'silk-bend':['curves','curvas','curvas','courbes'],
@@ -24,15 +25,15 @@ export const newGameCopy={
  'silk-input':['input','entrada','entrada','entrée'],
  'silk-output':['output','saída','salida','sortie'],
  'circle':['circle','círculo','círculo','cercle'],
- 'bh-why-31':['The crown count and directional distances must all agree.','O total de coroas e as distâncias direcionais precisam coincidir.','El total de coronas y las distancias direccionales deben coincidir.','Le nombre de couronnes et les distances orientées doivent correspondre.'],
+ 'bh-why-31':['The crown count and section lengths must all agree.','O total de coroas e as comprimentos dos trechos precisam coincidir.','El total de coronas y las longitudes de los tramos deben coincidir.','Le nombre de couronnes et les longueurs des tronçons doivent correspondre.'],
  'bh-why-32':['The paths and the symbol cycle must match the border clues.','Os caminhos e o ciclo de símbolos precisam respeitar as pistas da borda.','Los caminos y el ciclo de símbolos deben respetar las pistas del borde.','Les chemins et le cycle des symboles doivent respecter les indices du bord.']
 };
 export const newCaptions={
  '31':[
- ['Match the crown total and every directional distance.','Distances agree','Wrong crown position','Crowned: clockwise. Empty: counterclockwise.'],
- ['Respeite o total de coroas e as distâncias.','Distâncias certas','Coroa deslocada','Coroado: horário. Vazio: anti-horário.'],
- ['Respeta el total de coronas y las distancias.','Distancias correctas','Corona desplazada','Coronado: horario. Vacío: antihorario.'],
- ['Respectez le total des couronnes et les distances.','Distances correctes','Couronne déplacée','Couronné : horaire. Vide : inverse.']],
+ ['Match the crown total and every section length.','Distances agree','Wrong crown position','Count steps between consecutive crowns, through the numbered edge.'],
+ ['Respeite o total de coroas e as distâncias.','Distâncias certas','Coroa deslocada','Conte os passos entre coroas consecutivas, passando pela aresta numerada.'],
+ ['Respeta el total de coronas y las distancias.','Distancias correctas','Corona desplazada','Cuenta los pasos entre coronas consecutivas por la arista numerada.'],
+ ['Respectez le total des couronnes et les distances.','Distances correctes','Couronne déplacée','Comptez les pas entre les couronnes consécutives par l’arête numérotée.']],
  '32':[
  ['Match the symbols at every exit.','All exits match','Wrong exit','Equal symbols advance together; different symbols continue or swap.'],
  ['Faça coincidir os símbolos nas saídas.','Saídas certas','Saída incorreta','Iguais avançam juntos; diferentes seguem ou trocam.'],
@@ -48,7 +49,7 @@ const reasons={
  'silk-wire-constraint':['Only this route matches the neighbouring symbols.','Só este caminho respeita os símbolos vizinhos.','Solo este camino respeta los símbolos vecinos.','Seul ce chemin respecte les symboles voisins.'],
  'silk-global-constraint':['The other routes cannot reach the indicated exits.','Os outros caminhos não chegam às saídas indicadas.','Los otros caminos no llegan a las salidas indicadas.','Les autres chemins ne mènent pas aux sorties indiquées.'],
  'crown-count':['The required crown count forces this seat.','O total indicado de coroas determina este assento.','El total indicado de coronas determina este asiento.','Le nombre indiqué de couronnes détermine ce siège.'],
- 'crown-clue':['The directional distance forces this seat.','A distância da pista determina este assento.','La distancia de la pista determina este asiento.','La distance de l’indice détermine ce siège.'],
+ 'crown-clue':['The length of the section forces this seat.','A distância da pista determina este assento.','La distancia de la pista determina este asiento.','La distance de l’indice détermine ce siège.'],
  'crown-contradiction':['The other choice contradicts a distance or the crown total.','A outra escolha contradiz uma distância ou o total de coroas.','La otra elección contradice una distancia o el total de coronas.','L’autre choix contredit une distance ou le total des couronnes.']
 };
 for(const [key,value] of Object.entries(reasons))newGameCopy['bh-why-'+key]=value;

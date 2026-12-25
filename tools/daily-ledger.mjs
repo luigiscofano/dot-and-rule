@@ -1,3 +1,4 @@
+import {migrateCrownwakeDailyLedger} from './crownwake-daily-migration.mjs';
 import {campaignLevels} from '../src/app/campaign-order.mjs';
 import {execFileSync} from 'node:child_process';
 import {readFileSync,writeFileSync} from 'node:fs';
@@ -49,7 +50,7 @@ export function validateDailyLedger(ledger){
 
 if(process.argv[1]?.endsWith('/daily-ledger.mjs')){
   const [action,source='data/daily-bootstrap.json',destination]=process.argv.slice(2);
-  let ledger=JSON.parse(readFileSync(source,'utf8'));
+  let ledger=migrateCrownwakeDailyLedger(JSON.parse(readFileSync(source,'utf8')));
   const end=validateDailyLedger(ledger);
   if(action==='export')writeDailyModule(ledger,destination);
   else if(action==='refill'&&destination){
@@ -58,7 +59,9 @@ if(process.argv[1]?.endsWith('/daily-ledger.mjs')){
     const days=Math.max(0,Math.round((day+28*dayMs-until)/dayMs));
     if(days>0){
       if(days>366)throw new Error('Estoque vencido há mais de um ano; divida a reposição em lotes.');
-      execFileSync(process.execPath,['tools/build-daily-schedule.mjs','--previous='+source,
+      // Reposição parte da versão migrada, não do arquivo antigo.
+      writeFileSync(destination,JSON.stringify(ledger)+'\n');
+      execFileSync(process.execPath,['tools/build-daily-schedule.mjs','--previous='+destination,
         '--from='+stamp(until+dayMs),'--days='+days,'--out='+destination],{stdio:'inherit'});
       ledger=JSON.parse(readFileSync(destination,'utf8'));
     }

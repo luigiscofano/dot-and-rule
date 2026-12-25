@@ -100,6 +100,7 @@ export const campaignKey = (id, n) => id + ':' + n;
 
 export function campaignRevision(k) {
   const [id,n,seed]=k.split(':');
+  if(id==='31')return 2; // As pistas passaram dos assentos para as arestas.
   const daily=dailyFromKey(k);
   if(daily) return daily.phase ? campaign.find(game=>game.id===daily.id).levels.find(entry=>entry.number===daily.phase)?.revision??1 : 1;
   if(seed!==undefined) return 1;
@@ -178,7 +179,7 @@ export function readSave(storage) {
       if(!validKey(k)||![true,'assisted','unassisted'].includes(completion))continue;
       const draft=raw.sessions?.[k];
       const [id,n,seed]=k.split(':');
-      const rebalance=seed===undefined&&campaignEntry(id,Number(n))?.rebalance;
+      const rebalance=id==='31'||(seed===undefined&&campaignEntry(id,Number(n))?.rebalance);
       if(draft&&(draft.campaignRevision??1)!==campaignRevision(k)&&!rebalance)continue;
       save.completed[k]=completion;
     }
