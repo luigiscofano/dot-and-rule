@@ -1,4 +1,5 @@
 import {chooseCell,chooseShape,setDotMark} from './session.mjs';
+import {silkMillTiles} from '../logic/silkmill.mjs';
 
 const binary=[0,1];
 // O X representa uma casa descartada apenas onde se pode deixar a posição sem peça.
@@ -6,7 +7,7 @@ const optionalDots = new Set(['01','02','03','04','09','12','15','16','17','27',
 export const usesExclusionMark=id=>optionalDots.has(id);
 const options={'31':[1,2],'32':[1,2,3],'07':binary,'08':[0,1,2],'19':null,'21':binary,'25':binary,'28':binary,'29':binary,'30':binary};
 export const usesCellCycle=id=>usesExclusionMark(id)||Object.hasOwn(options,id);
-const values=(id,level)=>usesExclusionMark(id)?binary:options[id]??Array.from({length:level.w},(_,i)=>i+1);
+const values=(id,level)=>id==='32'?silkMillTiles(level):usesExclusionMark(id)?binary:options[id]??Array.from({length:level.w},(_,i)=>i+1);
 
 export function cellMark(id,s,i){
   if(usesExclusionMark(id)) return s.board.dots.includes(i)?0:s.board.notes.includes(i)?1:null;

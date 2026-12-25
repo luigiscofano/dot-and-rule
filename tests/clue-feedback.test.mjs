@@ -17,7 +17,7 @@ function render(id,level,board){
   return html;
 }
 
-const clueCount=(id,l)=>id==='30'?l.w+l.h:id==='31'?l.clues.length+1:
+const clueCount=(id,l)=>id==='30'?l.w+l.h:id==='31'?l.clues.length+1:id==='32'?2*(l.w+l.h):
   Object.keys(l.c??l.clues??l.q??l.out).length;
 export const clueGames=['03','06','07','13','20','21','25','27','29','30','31','32'];
 

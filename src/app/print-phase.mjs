@@ -1,5 +1,5 @@
 import {printCrown,printSilk} from './new-game-boards.mjs';
-import {newRules} from './new-game-copy.mjs';
+import {newRules,silkEasyRules} from './new-game-copy.mjs';
 import {solveCrownwake} from '../logic/crownwake.mjs';
 import {solveSilkMill} from '../logic/silkmill.mjs';
 import {campaignEntry,campaignPosition} from './campaign-order.mjs';
@@ -13,7 +13,7 @@ import {editionCover,editionRules,editionCopy} from './print-edition.mjs';
 
 const extraGames=Object.freeze({...printGrids,...printPatterns,...printRoutes,
   "31":{rules:newRules["31"],draw:printCrown,solve:l=>solveCrownwake(l,{limit:1})[0]},
-  "32":{rules:newRules["32"],draw:printSilk,solve:l=>solveSilkMill(l,{}, {limit:1}).solutions[0]}});
+  "32":{rules:l=>l.tiles?.length===2?silkEasyRules:newRules["32"],draw:printSilk,solve:l=>solveSilkMill(l,{}, {limit:1}).solutions[0]}});
 const originalIds=['25','28','27'];
 export const printGameIds=Object.freeze(games.map(({id})=>id));
 

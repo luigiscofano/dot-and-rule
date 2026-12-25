@@ -962,7 +962,7 @@ Retirados del catálogo jugable; conservados con reglas, estrategias y diseño d
 <details>
 <summary>32 · Silk Mill</summary>
 
-[Silk Mill](docs/edition/32-silk-mill/ENGINE.md) — 100 fases. Símbolos distintos: la cruz mantiene los caminos rectos y las curvas los intercambian. Símbolos iguales: el rombo transforma ambos en el ciclo círculo → triángulo → cuadrado → círculo. Una casilla vacía queda por resolver.
+[Silk Mill](docs/edition/32-silk-mill/ENGINE.md) — 100 fases. Une símbolos iguales de los bordes con hilos independientes: cruz, curvas o curvas reflejadas. Completa todas las casillas y evita ciclos internos. Los niveles fáciles usan las dos primeras piezas; las curvas reflejadas aparecen en Medio y son necesarias desde Difícil.
 
 [![Silk Mill](docs/edition/32-silk-mill/practice.png)](docs/edition/32-silk-mill/practice.png)
 

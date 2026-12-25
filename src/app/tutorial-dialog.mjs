@@ -1,7 +1,8 @@
 import {ruleBoard,ruleExamples,ruleLabels} from './rule-examples.mjs';
+import {silkGlyph} from './new-game-boards.mjs';
 
 // As figuras usam um estado separado para nunca interferir na partida.
-export function openTutorial({id,title,content,t,opener}) {
+export function openTutorial({id,title,content,t,opener,silkEasy=false}) {
   const dialog=document.createElement('dialog');
   dialog.className='tutorial';
   dialog.setAttribute('aria-labelledby','tutorial-title');
@@ -11,12 +12,22 @@ export function openTutorial({id,title,content,t,opener}) {
   header.append(titleNode,close);
   const goal=section('tutorial-goal',content.goal);
   const actions=section('tutorial-actions',content.gesture);
+  if(id==='32'){
+    const pieces=document.createElement('div');pieces.className='silk-piece-key';
+    const keys=['silk-straight','silk-bend','silk-mirror'].slice(0,silkEasy?2:3);
+    for(const [i,key] of keys.entries()){
+      const entry=document.createElement('span');
+      entry.innerHTML=silkGlyph(i+1);
+      entry.append(document.createTextNode(t(key)));pieces.append(entry);
+    }
+    actions.append(pieces);
+  }
   const example=section('tutorial-example',content.detail);
   const language=['Close','Fechar','Cerrar','Fermer'].indexOf(t('close'));
   const index=Math.max(0,language);
   // Cada regra recebe sua própria comparação de tabuleiro e explicação.
   // O contraste nunca exibe a resposta da fase em andamento.
-  for(const rule of ruleExamples(id)){
+  for(const rule of ruleExamples(id,{silkEasy})){
     const item=document.createElement('article');item.className='tutorial-rule';
     const explanation=paragraph(rule.copy[index]);explanation.className='tutorial-rule-caption';
     const comparison=document.createElement('div');comparison.className='tutorial-comparison';

@@ -83,3 +83,7 @@ Crownwake e Silk Mill estreiam no calendário em 25/12/2026 e têm, cada um, blo
 Na revisão 2 de Crownwake, o gerador certifica comprimentos dos trechos entre coroas consecutivas, eliminando duplicatas por reflexão e rotação; as pistas são indexadas por aresta.
 
 A revisão de Crownwake migra o acervo persistente de pistas nos assentos para pistas nas arestas antes da validação, exportação e reposição. Datas e faixas permanecem estáveis; a execução repetida não troca os mapas já revisados.
+
+Na revisão 2 de Silk Mill, `node tools/build-silkmill.mjs` regenera a campanha de 100 fases e os 60 diários certificados com fios independentes, sem ciclos internos; atualiza somente o estoque de Silk Mill, preservando as outras datas e faixas. Exporte a fila com `node tools/daily-ledger.mjs export data/daily-bootstrap.json src/app/daily-stock.mjs`. `node tools/build-silkmill.mjs --check` verifica os artefatos byte a byte.
+
+A migração idempotente `tools/silk-daily-revision.mjs` também converte o acervo de Silk Mill da branch diária na exportação e antes da reposição, sem tocar os outros jogos ou trocar datas/faixas. O CLI usa a cópia migrada para a nova extensão do calendário.

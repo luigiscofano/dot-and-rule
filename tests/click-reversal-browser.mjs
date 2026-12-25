@@ -54,7 +54,7 @@ try{
               const s=newSession(level);
               return playMove(id,level,s,'cycle',i).reason===null&&cellMark(id,s,i)!==null;
             });
-            steps=['08','32'].includes(id)?4:3;
+            steps=id==='32'?level.tiles.length+1:id==='08'?4:3;
           }else if(id==='06'){
             const graph=flowChannels(level);
             i=graph.findIndex((options,i)=>i!==level.root&&options.length);

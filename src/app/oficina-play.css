@@ -52,7 +52,8 @@
   #app[data-play-category] .field .cell.played[data-board-hint=error]{color:var(--oficina-error)}
   #app[data-play-category] .field .track-switch[aria-pressed=true]{background:var(--oficina-mark);color:var(--paper)}
   #app[data-play-category] .field .cell.selected:not([data-board-hint]){background:var(--oficina-tint);outline-color:var(--oficina-mark)}
-  #app[data-play-category] .field :is(.silk-tile.played,.ring-peg.played){color:var(--oficina-mark)}
+  #app[data-play-category] .field .ring-peg.played{color:var(--oficina-mark)}
+  #app[data-play-category] .field .silk-tile.played:not([data-board-hint=error]){background:var(--oficina-tint);color:var(--ink);border-color:var(--oficina-mark)}
   #app[data-play-category] .field .dot-total{font-weight:700;color:var(--fade)}
   #app[data-play-category] .play-sidebar{gap:14px}
   #app[data-play-category] .play-actions{display:grid;grid-template-columns:1fr 1fr 48px;gap:9px}

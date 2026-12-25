@@ -171,7 +171,7 @@ const slash = v => '<span aria-hidden="true" class="diagonal '+(v?'ascending':'d
 // O cartão reutiliza o desenho da peça, mas não acrescenta controles ao tabuleiro.
 export function renderHintPiece(name,id){
   if(name==="crown-piece")return crownGlyph;
-  if(name.startsWith("silk-"))return silkGlyph(["silk-straight","silk-bend","silk-diamond"].indexOf(name)+1);
+  if(name.startsWith("silk-"))return silkGlyph(["silk-straight","silk-bend","silk-mirror"].indexOf(name)+1);
   const index=['dot','triangle','square'].indexOf(name);
   if(index>=0) return symbol(index);
   if(name==='cross') return crossed;

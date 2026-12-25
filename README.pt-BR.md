@@ -958,7 +958,7 @@ Retirados do catálogo jogável; preservados com regras, estratégias e design d
 <details>
 <summary>32 · Silk Mill</summary>
 
-[Silk Mill](docs/edition/32-silk-mill/ENGINE.md) — 100 fases. Símbolos diferentes: a cruz mantém os caminhos retos, as curvas os trocam. Símbolos iguais: o losango transforma os dois no ciclo círculo → triângulo → quadrado → círculo. Casa vazia indica etapa não resolvida.
+[Silk Mill](docs/edition/32-silk-mill/ENGINE.md) — 100 fases. Una símbolos iguais das margens com fios independentes: cruz, curvas ou curvas espelhadas. Todas as casas precisam de uma peça; ciclos internos são proibidos. As fases fáceis usam as duas primeiras peças; as curvas espelhadas entram no Médio e são necessárias desde o Difícil.
 
 [![Silk Mill](docs/edition/32-silk-mill/practice.png)](docs/edition/32-silk-mill/practice.png)
 

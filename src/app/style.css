@@ -1174,3 +1174,7 @@ button.button-held:not(:disabled,[aria-disabled=true]) {
 .hint-piece svg{width:1.1em;height:1.1em}
 
 .silk-board .cell.vacant::before{display:none}
+/* Legenda didática: cada desenho é o mesmo vetor usado durante a partida. */
+.silk-piece-key{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.silk-piece-key span{display:grid;justify-items:center;gap:5px;flex:1;min-width:65px;font-size:.78rem;text-align:center}
+.silk-piece-key svg{width:36px;height:36px;padding:4px;border:1px solid var(--fine);border-radius:5px;background:var(--paper);color:var(--ink)}

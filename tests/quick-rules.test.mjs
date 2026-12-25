@@ -115,7 +115,9 @@ test('Crownwake e Silk Mill mantêm a explicação clara no app e nas duas folha
   assert.match(crown,/trecho entre duas coroas consecutivas/);
   assert.match(crown,/número em uma aresta/);
   const silk=newRules['32'][1];
-  assert.match(silk,/cruz segue reto e as curvas trocam os caminhos/);
-  assert.match(silk,/losango é obrigatório/);
-  assert.match(silk,/círculo para triângulo, triângulo para quadrado ou quadrado para círculo/);
+  assert.match(silk,/dois fios independentes/);
+  assert.match(silk,/curvas espelhadas \(cima–esquerda, baixo–direita\)/);
+  assert.match(silk,/símbolos iguais nas bordas, sem ciclos internos/);
+  assert.doesNotMatch(silk,/losango|transforma/i);
+  assert.doesNotMatch(quickRuleCopy('32','pt-BR',true)[0],/espelhadas/);
 });

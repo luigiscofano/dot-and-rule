@@ -1,4 +1,4 @@
-import {newCaptions} from './new-game-copy.mjs';
+import {newCaptions,silkEasyCaptions} from './new-game-copy.mjs';
 import {newRuleExample} from './new-game-tutorials.mjs';
 import {ruleExamples} from './rule-examples.mjs';
 import {won} from './session.mjs';
@@ -88,7 +88,7 @@ const captions={
  ['Coloca tres puntos equidistantes por fila. Respeta el total de cada columna.','Intervalos iguales','Intervalos desiguales','Marca las demás casillas con ×.'],
  ['Placez trois points régulièrement espacés par ligne. Respectez le total de chaque colonne.','Intervalles égaux','Intervalles inégaux','Marquez toutes les autres cases d’une ×.']],
 };
-export const quickRuleCopy=(id,lang)=>captions[id]?.[Math.max(0,['en','pt-BR','es','fr'].indexOf(lang))];
+export const quickRuleCopy=(id,lang,silkEasy=false)=>(id==='32'&&silkEasy?silkEasyCaptions:captions[id])?.[Math.max(0,['en','pt-BR','es','fr'].indexOf(lang))];
 
 // Os demais jogos reaproveitam contrastes já verificados no tutorial; os três
 // exemplos mínimos abaixo foram aprovados em prévias e isolam a condição central.
@@ -99,8 +99,8 @@ const miniature={
  '22':{level:{w:3,h:2,solid:[0,4],hollow:[2,3]},good:{shapes:{0:3,4:2}},bad:{shapes:{0:2,4:3}},focus:[0,1,2,3,4,5],badFocus:[5]},
 };
 const cache=new Map();
-export function quickRuleExample(id){
- if(id==="31"||id==="32")return newRuleExample(id);
+export function quickRuleExample(id,silkEasy=false){
+ if(id==="31"||id==="32")return newRuleExample(id,0,silkEasy);
  if(!cache.has(id)){
   let example=ruleExamples(id)[selection[id]??0];
   if(miniature[id]){
