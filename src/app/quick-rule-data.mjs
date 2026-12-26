@@ -78,10 +78,10 @@ const captions={
  ['Acciona las flechas para llenar todos los círculos.','Todos llenos','Franja vacía','Una flecha invierte toda su franja; dos inversiones se anulan.'],
  ['Actionnez les flèches pour remplir tous les cercles.','Tous remplis','Piste vide','Une flèche inverse toute sa piste ; deux inversions s’annulent.']],
  '29':[
- ['Fill every cell with ● or △. Each clue covers the four surrounding cells.','2 dots + 2 triangles','3 triangles with clue =','The = clue asks for 2 of each; ● or △ asks for 3 of that symbol and 1 of the other.'],
- ['Preencha tudo com ● e △. Cada pista rege as quatro casas ao redor.','2 pontos + 2 triângulos','3 triângulos com pista =','A pista = pede 2 de cada; ● ou △ pede 3 do símbolo e 1 do outro.'],
- ['Rellena todo con ● y △. Cada pista abarca sus cuatro casillas.','2 puntos + 2 triángulos','3 triángulos con pista =','La pista = pide 2 de cada; ● o △ pide 3 de ese símbolo y 1 del otro.'],
- ['Remplissez tout de ● ou △. Chaque indice couvre les quatre cases autour.','2 points + 2 triangles','3 triangles avec indice =','L’indice = exige 2 de chaque ; ● ou △ exige 3 du symbole et 1 de l’autre.']],
+ ['Fill every cell with ● or △. Each clue covers the four surrounding cells.','2 dots + 2 triangles','3 triangles with clue =','The = clue asks for 2 of each; ● or △ asks for 3 or 4 of that symbol.'],
+ ['Preencha tudo com ● e △. Cada pista rege as quatro casas ao redor.','2 pontos + 2 triângulos','3 triângulos com pista =','A pista = pede 2 de cada; ● ou △ pede 3 ou 4 do símbolo mostrado.'],
+ ['Rellena todo con ● y △. Cada pista abarca sus cuatro casillas.','2 puntos + 2 triángulos','3 triángulos con pista =','La pista = pide 2 de cada; ● o △ pide 3 o 4 del símbolo indicado.'],
+ ['Remplissez tout de ● ou △. Chaque indice couvre les quatre cases autour.','2 points + 2 triangles','3 triangles avec indice =','L’indice = exige 2 de chaque ; ● ou △ exige 3 ou 4 du symbole indiqué.']],
  '30':[
  ['Place three equally spaced dots per row. Match each column total.','Equal spacing','Unequal spacing','Mark every other cell with ×.'],
  ['Marque três pontos igualmente espaçados por linha. Respeite o total de cada coluna.','Intervalos iguais','Intervalos desiguais','Todas as outras casas recebem ×.'],

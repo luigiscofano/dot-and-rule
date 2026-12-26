@@ -99,6 +99,7 @@ test('Inflow: independent search resolves the five references and generated boar
 });
 
 import { campaign } from '../src/app/campaign.mjs';
+import {solveHistoricalSplitVote} from '../tools/split-vote-historical.mjs';
 test('Candidate campaigns retain all distinct solvable reference and new boards', () => {
   for (const {id, levels} of campaign) {
     const count=['31','32'].includes(id)?100:10;
@@ -108,7 +109,7 @@ test('Candidate campaigns retain all distinct solvable reference and new boards'
       assert.equal('sol' in data, false);
       if (id === '06') assert.ok(checkInflow(data, solveInflow(data).links).valid);
       if (id === '28' || id === '29') {
-        const proof = (id === '28' ? solveTandem : solveSplitVote)(data);
+        const proof = (id === '28' ? solveTandem : solveHistoricalSplitVote)(data);
         assert.equal(proof.solutions.length, 1);
         assert.equal(proof.exhaustive, true);
       }

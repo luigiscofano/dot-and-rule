@@ -117,10 +117,10 @@ export const printGrids={
   'Remplissez toutes les cases avec les trois formes montrées. Regardez les deux pièces juste au-dessus : si elles diffèrent, dessinez la forme manquante ; si elles sont identiques, prenez la suivante dans le cycle.',
  ]},
  '29':{solve:level=>solutionOf(solveSplitVote(level,{},searchOptions)),draw:split,rules:[
-  'Fill each cell with a dot or triangle. Each circled clue counts its four adjacent corners: a dot needs three dots, = two of each, and a triangle three triangles.',
-  'Preencha cada casa com ponto ou triângulo. Cada pista circulada vale para as quatro casas que a tocam: ponto pede três pontos, = dois de cada, triângulo três triângulos.',
-  'Rellena cada casilla con un punto o un triángulo. Cada pista circular vale para las cuatro casillas que toca: punto pide tres puntos, = dos de cada, triángulo tres triángulos.',
-  'Remplissez chaque case par un point ou un triangle. Chaque indice encerclé concerne les quatre cases qui le touchent : point pour trois points, = pour deux de chaque, triangle pour trois triangles.',
+  'Fill each cell with a dot or triangle. Each circled clue counts its four adjacent corners: a dot needs three or four dots, = exactly two of each, and a triangle three or four triangles.',
+  'Preencha cada casa com ponto ou triângulo. Cada pista circulada vale para as quatro casas que a tocam: ponto pede três ou quatro pontos, = exatamente dois de cada, triângulo três ou quatro triângulos.',
+  'Rellena cada casilla con un punto o un triángulo. Cada pista circular vale para las cuatro casillas que toca: punto pide tres o cuatro puntos, = exactamente dos de cada, triángulo tres o cuatro triángulos.',
+  'Remplissez chaque case par un point ou un triangle. Chaque indice encerclé concerne les quatre cases qui le touchent : point pour trois ou quatre points, = pour exactement deux de chaque, triangle pour trois ou quatre triangles.',
  ]},
  '30':{solve:level=>solutionOf(solveBackbeat(level,{},searchOptions)),draw:backbeat,rules:[
   'Place exactly three equally spaced dots in each row. The number above a column is its total of dots. Mark every other cell with an ×; keep all printed marks.',

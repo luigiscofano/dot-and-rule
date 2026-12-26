@@ -109,10 +109,10 @@ export const tutorialDetail={
   'Une puntos horizontal o verticalmente dentro de la misma región delimitada. Dos puntos de regiones diferentes no pueden compartir un lado, aunque ambas parejas estén completas. Tocarse por una esquina sí se permite.',
   'Associez les points horizontalement ou verticalement dans la même région délimitée. Deux points de régions différentes ne peuvent partager un côté, même si les deux paires sont terminées. Un contact par un coin est permis.'],
  '29':[
-  'Around a triangular clue, place three triangles and one dot. Around an equals sign, place two of each. A shared cell must satisfy every clue touching it; when three corners of a clue are known, use its count to deduce the fourth.',
-  'Ao redor de uma pista triangular, coloque três triângulos e um ponto. Ao redor de um sinal de igualdade, coloque dois de cada. Uma casa compartilhada precisa respeitar todas as pistas que a tocam; com três cantos preenchidos, use a contagem para deduzir o quarto.',
-  'Alrededor de una pista triangular, pon tres triángulos y un punto. Alrededor del signo igual, pon dos de cada. Una casilla compartida debe respetar todas las pistas que la tocan; con tres esquinas conocidas, deduce la cuarta.',
-  'Autour d’un indice triangulaire, placez trois triangles et un point. Autour du signe égal, placez deux de chaque. Une case partagée doit respecter tous les indices qui la touchent ; trois coins connus permettent de déduire le quatrième.'],
+  'A triangle or dot clue needs three or four of its own symbol. An equals sign needs exactly two of each. With three matching symbols already placed, the fourth may be either; another overlapping clue can decide it.',
+  'Uma pista de triângulo ou ponto exige três ou quatro do seu símbolo. O sinal de igualdade exige dois de cada. Com três símbolos iguais já colocados, o quarto pode ser qualquer um; outra pista sobreposta pode decidir.',
+  'Una pista de triángulo o punto exige tres o cuatro de su símbolo. El signo igual exige dos de cada. Con tres símbolos iguales, el cuarto puede ser cualquiera; otra pista superpuesta puede decidirlo.',
+  'Un indice triangle ou point exige trois ou quatre de son symbole. Le signe égal impose deux de chaque. Avec trois symboles identiques, le quatrième peut être quelconque ; un autre indice peut imposer sa valeur.'],
  '30':[
   'Beats in columns 1, 3 and 5 have equal gaps; beats in 1, 2 and 4 do not. A column target of 2 needs exactly two beats in that column across all rows. Crosses are not beats, but every non-beat cell must carry a cross to finish.',
   'Batidas nas colunas 1, 3 e 5 têm intervalos iguais; em 1, 2 e 4, não têm. Um total 2 no topo da coluna exige exatamente duas batidas nela, somando todas as linhas. O × não é batida, mas toda casa sem batida precisa dele para concluir.',
@@ -178,10 +178,10 @@ export const tutorialCases = {
     "Permis : exactement deux points voisins par un côté dans chaque région ; les points fixes comptent. Les paires de régions distinctes peuvent se toucher uniquement en diagonale ou rester éloignées. Interdit : paire diagonale dans une région, plus ou moins de deux points, contact latéral entre régions. × est une note effaçable."
   ],
   "29": [
-    "Allowed: a dot clue means 3 dots and 1 triangle; a triangle clue means 3 triangles and 1 dot; equals means 2 of each. A cell can belong to several clue blocks. Not allowed: another count, changing a printed shape, a third symbol, or an empty cell at the end.",
-    "Permitido: pista ● significa 3 pontos e 1 triângulo; △ significa 3 triângulos e 1 ponto; = significa 2 de cada. Uma casa pode pertencer a vários blocos. Proibido: outra contagem, alterar símbolo impresso, usar terceiro símbolo ou deixar vazios ao terminar.",
-    "Permitido: pista ● significa 3 puntos y 1 triángulo; △, 3 triángulos y 1 punto; =, 2 de cada. Una casilla puede pertenecer a varios bloques. Prohibido: otra cuenta, cambiar símbolo impreso, usar uno tercero o dejar vacíos.",
-    "Permis : indice ● signifie 3 points et 1 triangle ; △, 3 triangles et 1 point ; =, 2 de chaque. Une case peut appartenir à plusieurs blocs. Interdit : autre total, modifier un symbole donné, utiliser un troisième symbole ou laisser un vide."
+    "Allowed: a dot clue means 3 or 4 dots; a triangle clue means 3 or 4 triangles; equals means exactly 2 of each. A cell can belong to several clue blocks. Not allowed: another count, changing a printed shape, a third symbol, or an empty cell at the end.",
+    "Permitido: pista ● significa 3 ou 4 pontos; △ significa 3 ou 4 triângulos; = significa exatamente 2 de cada. Uma casa pode pertencer a vários blocos. Proibido: outra contagem, alterar símbolo impresso, usar terceiro símbolo ou deixar vazios ao terminar.",
+    "Permitido: pista ● significa 3 o 4 puntos; △, 3 o 4 triángulos; =, exactamente 2 de cada. Una casilla puede pertenecer a varios bloques. Prohibido: otra cuenta, cambiar símbolo impreso, usar uno tercero o dejar vacíos.",
+    "Permis : indice ● signifie 3 ou 4 points ; △, 3 ou 4 triangles ; =, exactement 2 de chaque. Une case peut appartenir à plusieurs blocs. Interdit : autre total, modifier un symbole donné, utiliser un troisième symbole ou laisser un vide."
   ],
   "30": [
     "Allowed: three beats at columns a, a+d, a+2d with positive d; different rows may use different spacings. Column totals count beats only, including given beats. Not allowed: unequal gaps, more or fewer than three beats, altering givens, incorrect column totals or leaving undecided cells. Mark all nonbeats ×.",

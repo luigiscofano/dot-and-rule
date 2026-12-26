@@ -59,6 +59,9 @@ test('Wave exige preencher toda a linha; Split Vote exige as quatro figuras',()=
   assert.equal(countMet(render('29',split,{shapes:{1:1,3:1}})),0);
   assert.equal(countMet(render('29',split,{shapes:{1:1,3:1,4:0}})),1);
   assert.equal(countMet(render('29',split,{shapes:{1:1,3:1,4:1}})),0);
+  assert.equal(countMet(render('29',{...split,q:{0:1}},{shapes:{1:0,3:0,4:0}})),1);
+  assert.equal(countMet(render('29',{...split,q:{0:3},givens:{0:1}},{shapes:{1:1,3:1,4:1}})),1);
+  assert.equal(countMet(render('29',{...split,q:{0:1}},{shapes:{1:0,3:0}})),0);
 });
 
 test('Crownwake exige os extremos e o trecho definido ou o total de coroas',()=>{

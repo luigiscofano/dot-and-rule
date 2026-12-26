@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
+import {solveHistoricalSplitVote} from '../tools/split-vote-historical.mjs';
 import {campaign} from '../src/app/campaign.mjs';
 import {generateSplitVote,generateTandem} from '../src/logic/generate.mjs';
 import {solveSplitVote,splitVoteVictory} from '../src/logic/split-vote.mjs';
@@ -43,8 +44,8 @@ function canonical(id,level){
 const checks=[
   {id:'28', generate:generateTandem, solve:l=>solveTandem(l,[]), initiallyWon:l=>tandemVictory(l,[]), measures:tandemMetrics,
     originalData:({w,z,g})=>({w,z,g}), fingerprints:['9bc9dac3ea1f651b346fffd43e75034c1286cf7ce7974268dcf6f0893f4c9de6','aebbdbc10eb1b8d1cd21aa3e69da86379ce4f6e1c578324986946efa83d28a4a','d7ec9aec30ff30adf5b221dc1de829ea43c37088dea8495241860c13730bdb0b']},
-  {id:'29', generate:generateSplitVote, solve:l=>solveSplitVote(l), initiallyWon:l=>splitVoteVictory(l,{}), measures:splitMetrics,
-    originalData:({w,q,g,sol})=>({w,q,givens:Object.fromEntries(g.map(i=>[i,sol[i]]))}), fingerprints:['428956a501a0bee37e665cd0eeacc7123c03d886a086c9bab4a09214ea05fab2','9e40773a88dc49fb5bedcadca127c1d6d4e8b623ff31d29b2d3dd7c52a5e1ce4','b4ce7eac180935d2700f7b8d4f0d0aa61e0e862e82f1ee4e9ccf4f85b349cb22']},
+  {id:'29', generate:generateSplitVote, solve:l=>solveHistoricalSplitVote(l), initiallyWon:l=>splitVoteVictory(l,{}), measures:splitMetrics,
+    originalData:({w,q,g,sol})=>({w,q,givens:Object.fromEntries(g.map(i=>[i,sol[i]]))}), fingerprints:['721f304a0328b9fded3f17eeb3c685dd9b72e4ea880925406c93d4295abca6f1','f65b707c1850934653ce13b39246411d4cc9676600a2269dd6676b6b489f3082','b729587213fcc4db376dc8959394a1c26dc4c991521704d8690c80b33593c6f5']},
 ];
 
 for(const {id,generate,solve,initiallyWon,measures,originalData,fingerprints} of checks){
@@ -65,7 +66,7 @@ for(const {id,generate,solve,initiallyWon,measures,originalData,fingerprints} of
     }
   });
 
-  test(id+' mantém tabuleiros de sementes existentes no modo aleatório',()=>{
+  test(id+' reproduz tabuleiros atuais com sementes fixas',()=>{
     for(const [index,difficulty] of ['easy','medium','hard'].entries()){
       const boards=Array.from({length:12},(_,i)=>generate(Math.imul(i+1,2654435761)>>>0,difficulty).level);
       const hash=createHash('sha256').update(JSON.stringify(boards)).digest('hex');

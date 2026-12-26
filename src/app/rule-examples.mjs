@@ -242,22 +242,24 @@ const cases={
    'Un troisième point dans une région est interdit, même à côté d’une paire valide. × est une note facultative.'])
  ],
  '29':[
-  c([0,1,3,4],shapes({4:1}),[
+  c([0,1,2,3],shapes({3:1}),[
    'An = clue means two dots and two triangles in its four-cell block, including given shapes.',
    'Uma pista = significa dois pontos e dois triângulos em seu bloco de quatro casas, incluindo os fixos.',
    'Una pista = significa dos puntos y dos triángulos en su bloque de cuatro casillas, incluidos los fijos.',
-   'Un indice = signifie deux points et deux triangles dans son bloc de quatre cases, données comprises.']),
-  c([4,5,7,8],shapes({8:1}),[
-   'A dot clue means 3 dots and 1 triangle; any other proportion breaks it. Blocks may overlap.',
-   'Pista de ponto significa 3 pontos e 1 triângulo; outra proporção não vale. Blocos podem se sobrepor.',
-   'Una pista de punto significa 3 puntos y 1 triángulo; cualquier otra proporción falla. Los bloques pueden superponerse.',
-   'Un indice point exige 3 points et 1 triangle ; toute autre proportion est incorrecte. Les blocs peuvent se recouvrir.']),
-  c([0,1,2,3],shapes({1:0}),[
-   'A triangle clue means 3 triangles and 1 dot. Fill every square with one of the two shapes.',
-   'Pista de triângulo significa 3 triângulos e 1 ponto. Preencha toda casa com uma das duas formas.',
-   'Una pista de triángulo significa 3 triángulos y 1 punto. Rellena cada casilla con una de las dos figuras.',
-   'Un indice triangle exige 3 triangles et 1 point. Remplissez chaque case avec une des deux formes.'],
-   {fixture:{level:{w:2,q:{0:3},givens:{}},board:{shapes:{0:1,1:1,2:1,3:0}}}})
+   'Un indice = signifie deux points et deux triangles dans son bloc de quatre cases, données comprises.'],
+   {fixture:{level:{w:2,q:{0:2},givens:{}},board:{shapes:{0:1,1:1,2:0,3:0}}}}),
+  c([0,1,2,3],shapes({2:1,3:1}),[
+   'A dot clue accepts three or four dots. Two dots do not form a majority.',
+   'Uma pista de ponto aceita três ou quatro pontos. Dois pontos não formam maioria.',
+   'Una pista de punto admite tres o cuatro puntos. Dos puntos no son mayoría.',
+   'Un indice point accepte trois ou quatre points. Deux points ne sont pas majoritaires.'],
+   {fixture:{level:{w:2,q:{0:1},givens:{}},board:{shapes:{0:0,1:0,2:0,3:0}}}}),
+  c([0,1,2,3],shapes({2:0,3:0}),[
+   'A triangle clue accepts three or four triangles. Fill every square with one of the two shapes.',
+   'Uma pista de triângulo aceita três ou quatro triângulos. Preencha toda casa com uma das duas formas.',
+   'Una pista de triángulo admite tres o cuatro triángulos. Rellena cada casilla con una de las dos figuras.',
+   'Un indice triangle accepte trois ou quatre triangles. Remplissez chaque case avec une des deux formes.'],
+   {fixture:{level:{w:2,q:{0:3},givens:{}},board:{shapes:{0:1,1:1,2:1,3:1}}}})
  ],
  '30':[
   c([0,1,2,3,4],shapes({2:1,4:0}),[

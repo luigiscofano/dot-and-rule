@@ -15,6 +15,7 @@ jobs:
       - run: node --test tests/*.test.mjs
       - run: node tools/build-campaign.mjs --check
       - run: node tools/build-silkmill.mjs --check
+      - run: node tools/build-split-vote-majority.mjs --check
       - run: node tools/build-tutorials.mjs --check
       - run: node tools/campaign-audit.mjs > /tmp/campaign-audit.json
       - run: node tools/generator-audit.mjs --seeds=3 > /tmp/generator-audit.md
@@ -39,6 +40,7 @@ jobs:
           node tests/browser.mjs
           node tests/click-reversal-browser.mjs
           node tests/silkmill-browser.mjs
+          node tests/split-vote-majority-browser.mjs
           node tests/perforate-drag-browser.mjs
           node tests/editorial-browser.mjs
           node tests/campaign-badges-browser.mjs

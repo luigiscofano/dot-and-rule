@@ -195,3 +195,5 @@ Halfway usa `campaign-halfway-relaxed.mjs` para os 100 mapas recalibrados. O mod
 `dash-outline.mjs` gera os traços vetoriais e as junções de cantos separados, com intervalos uniformes. É compartilhado pela prévia de arraste, pelos contornos de Mirror Line e pelos losangos usados de Halfway. Não altera a jogabilidade.
 
 `perforate-drag.mjs` confirma somente um gesto curto posterior ao arrasto quando o navegador não emite seu clique nativo. O controle e o estado da partida precisam continuar válidos; um clique nativo tardio nunca é executado uma segunda vez.
+
+- Split Vote interpreta cada pista como maioria real (três **ou quatro** símbolos iguais, ou exatamente dois de cada em =). O mesmo intervalo valida assistência, vitória, realce visual e texto acessível. A revisão recalibra mapas não dedutíveis, preservando IDs, larguras, faixas e créditos; rascunhos de versões incompatíveis não são restaurados.

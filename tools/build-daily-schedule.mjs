@@ -60,7 +60,7 @@ for(const game of selected){
       // entre as duas estampas, sem introduzir uma regra nova.
       const generator=extreme&&id==='02'?{...game,generateExpert:seed=>
         generateBlackout(seed,'hard',{width:12,shared:69,unique:66})}:game;
-      const candidate=evaluateCandidate(generator,extreme&& !['31','32'].includes(id)?'expert':difficulty,n,solved);
+      const candidate=evaluateCandidate(generator,extreme&& !['29','31','32'].includes(id)?'expert':difficulty,n,solved);
       if(!candidate||extreme&&!isExtremePressure(candidate.campaignPressure,benchmark,upperExpert))continue;
       if(!acceptNovelDaily(seen,id,candidate.level))continue;
       accepted={difficulty,level:candidate.level,seed:candidate.seed,attempts:attempt+1,

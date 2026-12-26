@@ -8,19 +8,19 @@
 <summary>English · Patterns</summary>
 
 ### Rules and goal
-Fill with ● and △. Each clue covers the four surrounding cells: three of the symbol shown, or two of each for =.
+Fill with ● and △. Each clue covers the four surrounding cells: three or four of the symbol shown, or exactly two of each for =.
 
 ### Controls
-Press the same cell to cycle: dot, triangle, then blank. Choose a symbol first only to place it directly in the next cell. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
+Use clues that touch only one unfilled corner first. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
 ### First approach
-Compare two overlapping clues. Remove their shared cells mentally to see what each clue tells you about its own cells.
+Compare the allowed ranges in overlapping clues. Establish which symbols are still forced, without treating a majority as an exact count.
 
 ### Reasoning skill
 Compare overlapping four-cell quotas.
 
 ### Symbols and clues
-Fill cells with ● or △; a circle or triangle clue asks for three of its own symbol; = asks for two of each.
+Fill cells with ● or △; a circle or triangle clue asks for three or four of its own symbol; = asks for exactly two of each.
 
 ### Common mistake
 An equals clue constrains the whole four-cell block; it does not require matching diagonals or any particular arrangement.
@@ -29,7 +29,7 @@ An equals clue constrains the whole four-cell block; it does not require matchin
 Begin by completing a nearly full clue. Later, overlapping blocks leave several cells open at once; comparing their quotas can force symbols far from the initial givens.
 
 ### Advanced approach
-Express every clue as a count of filled circles out of four: a circle means three, a triangle means one, and an equals sign means two. Subtract the quotas of two adjacent clues; their shared cells cancel. A difference of two then forces both private cells of the higher-count block to be circles and both private cells of the other to be triangles.
+Think in ranges: a dot clue allows three or four dots; a triangle clue allows zero or one dot; equality requires two. Check what each overlapping block can still contain. Three matching symbols alone cannot determine the fourth; use another clue.
 
 ### Practice board
 Before and after · 347872
@@ -39,15 +39,15 @@ Before and after · 347872
 | # | Size | empty cells | |
 |---|---|---:|---|
 | 01 | 3 × 3 | 5 | Reference |
-| 02 | 4 × 4 | 7 | Seeded board |
-| 03 | 4 × 4 | 10 | Reference |
+| 02 | 4 × 4 | 6 | Seeded board |
+| 03 | 4 × 4 | 10 | Seeded board |
 | 04 | 4 × 4 | 11 | Seeded board |
-| 05 | 4 × 4 | 12 | Reference |
+| 05 | 4 × 4 | 12 | Seeded board |
 | 06 | 5 × 5 | 16 | Seeded board |
-| 07 | 5 × 5 | 20 | Reference |
+| 07 | 5 × 5 | 19 | Seeded board |
 | 08 | 6 × 6 | 26 | Seeded board |
-| 09 | 6 × 6 | 32 | Reference |
-| 10 | 7 × 7 | 39 | Seeded board |
+| 09 | 6 × 6 | 30 | Seeded board |
+| 10 | 7 × 7 | 37 | Seeded board |
 
 ### Sample seed 2026
 
@@ -57,7 +57,7 @@ Before and after · 347872
 | Medium | 4 × 4 | 9 |  |
 | Hard | 5 × 5 | 16 |  |
 
-These are snapshots of the current campaign and a fixed random sample, not a human difficulty rating.
+These are snapshots of the original boards and a fixed random sample, not a human difficulty rating.
 
 ### Strategy in action
 [Manual PDF](manual.pdf) · These moves solve a separate practice board, not a campaign level.
@@ -71,19 +71,19 @@ A fixed seed makes the example reproducible. Difficulty is selected by the engin
 <summary>Português brasileiro · Padrões</summary>
 
 ### Regras e objetivo
-Preencha com ● e △. Cada pista vale para as quatro casas ao redor: três do símbolo mostrado, ou dois de cada para =.
+Preencha com ● e △. Cada pista vale para as quatro casas ao redor: três ou quatro do símbolo mostrado, ou exatamente dois de cada para =.
 
 ### Controles
-Acione a mesma casa para alternar: ponto, triângulo e vazio. Escolha um símbolo antes apenas para aplicá-lo direto na próxima casa. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
+Comece pelas pistas que tocam apenas um canto ainda vazio. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
 ### Primeira abordagem
-Compare duas pistas que se sobrepõem. Desconte mentalmente as casas em comum para entender o que cada pista diz sobre as suas casas exclusivas.
+Compare os intervalos permitidos em pistas sobrepostas. Veja quais símbolos são obrigatórios, sem tratar maioria como contagem exata.
 
 ### Raciocínio
 Compare totais em blocos sobrepostos de quatro casas.
 
 ### Símbolos e pistas
-Preencha as casas com ● ou △; pista de círculo ou triângulo pede três do seu símbolo; = pede duas de cada.
+Preencha as casas com ● ou △; pista de círculo ou triângulo pede três ou quatro do seu símbolo; = pede duas de cada.
 
 ### Erro comum
 O sinal de igual restringe o bloco inteiro de quatro casas; não exige diagonais iguais nem um arranjo específico.
@@ -92,7 +92,7 @@ O sinal de igual restringe o bloco inteiro de quatro casas; não exige diagonais
 Comece completando uma pista quase satisfeita. Depois, blocos sobrepostos deixam várias casas livres de uma vez; comparar suas metas pode forçar símbolos longe dos dados iniciais.
 
 ### Estratégia avançada
-Converta cada pista em uma contagem de círculos cheios entre quatro casas: círculo vale três, triângulo vale um e o sinal de igual vale dois. Subtraia as metas de duas pistas adjacentes; as casas comuns se anulam. Uma diferença de dois força as duas casas exclusivas do bloco de maior contagem a serem círculos e as duas do outro a serem triângulos.
+Trabalhe com intervalos: ponto permite três ou quatro pontos; triângulo permite zero ou um ponto; igualdade exige dois. Confira o que cabe em cada bloco sobreposto. Três símbolos iguais não determinam o quarto sozinhos: use outra pista.
 
 ### Tabuleiro de prática
 Antes e depois · 347872
@@ -102,15 +102,15 @@ Antes e depois · 347872
 | # | Tamanho | casas vazias | |
 |---|---|---:|---|
 | 01 | 3 × 3 | 5 | Referência |
-| 02 | 4 × 4 | 7 | Tabuleiro semeado |
-| 03 | 4 × 4 | 10 | Referência |
+| 02 | 4 × 4 | 6 | Tabuleiro semeado |
+| 03 | 4 × 4 | 10 | Tabuleiro semeado |
 | 04 | 4 × 4 | 11 | Tabuleiro semeado |
-| 05 | 4 × 4 | 12 | Referência |
+| 05 | 4 × 4 | 12 | Tabuleiro semeado |
 | 06 | 5 × 5 | 16 | Tabuleiro semeado |
-| 07 | 5 × 5 | 20 | Referência |
+| 07 | 5 × 5 | 19 | Tabuleiro semeado |
 | 08 | 6 × 6 | 26 | Tabuleiro semeado |
-| 09 | 6 × 6 | 32 | Referência |
-| 10 | 7 × 7 | 39 | Tabuleiro semeado |
+| 09 | 6 × 6 | 30 | Tabuleiro semeado |
+| 10 | 7 × 7 | 37 | Tabuleiro semeado |
 
 ### Amostra com semente 2026
 
@@ -120,7 +120,7 @@ Antes e depois · 347872
 | Médio | 4 × 4 | 9 |  |
 | Difícil | 5 × 5 | 16 |  |
 
-São retratos da campanha atual e de uma amostra aleatória fixa, não uma medição da dificuldade humana.
+São retratos dos tabuleiros originais e de uma amostra aleatória fixa, não uma medição da dificuldade humana.
 
 ### Estratégia em ação
 [Manual PDF](manual.pdf) · Os lances resolvem um tabuleiro independente de prática, não uma fase da campanha.
@@ -134,19 +134,19 @@ Uma semente fixa torna a amostra reproduzível. O motor seleciona a faixa; a mé
 <summary>Español · Patrones</summary>
 
 ### Reglas y objetivo
-Rellena con ● y △. Cada pista abarca las cuatro casillas de alrededor: tres del símbolo indicado, o dos de cada para =.
+Rellena con ● y △. Cada pista abarca las cuatro casillas de alrededor: tres o cuatro del símbolo indicado, o exactamente dos de cada para =.
 
 ### Controles
-Pulsa la misma casilla para alternar: punto, triángulo y vacío. Elige antes un símbolo solo para colocarlo directamente en la siguiente casilla. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
+Empieza por las pistas que solo tocan una esquina vacía. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
 ### Primer enfoque
-Compara dos pistas que se superponen. Descuenta mentalmente las casillas comunes para ver qué dice cada pista de sus casillas exclusivas.
+Compara los intervalos permitidos de pistas superpuestas. Busca símbolos obligatorios, sin tratar la mayoría como cuenta exacta.
 
 ### Razonamiento
 Compara totales en bloques superpuestos de cuatro casillas.
 
 ### Símbolos y pistas
-Rellena con ● o △; una pista de círculo o triángulo pide tres de su símbolo; = pide dos de cada.
+Rellena con ● o △; una pista de círculo o triángulo pide tres o cuatro de su símbolo; = pide dos de cada.
 
 ### Error común
 El signo igual restringe el bloque completo de cuatro casillas; no exige diagonales iguales ni ninguna disposición concreta.
@@ -155,7 +155,7 @@ El signo igual restringe el bloque completo de cuatro casillas; no exige diagona
 Empieza completando una pista casi resuelta. Más adelante, los bloques superpuestos dejan varias casillas abiertas a la vez; comparar sus metas puede forzar símbolos lejos de los datos iniciales.
 
 ### Estrategia avanzada
-Convierte cada pista en una cuenta de círculos llenos entre cuatro casillas: círculo significa tres, triángulo significa uno y el signo igual significa dos. Resta las metas de dos pistas adyacentes; las casillas comunes se cancelan. Una diferencia de dos obliga a que las dos casillas exclusivas del bloque mayor sean círculos y las otras dos sean triángulos.
+Usa intervalos: un punto permite tres o cuatro puntos; un triángulo permite cero o un punto; la igualdad exige dos. Comprueba qué cabe en cada bloque superpuesto. Tres símbolos iguales no determinan por sí solos el cuarto: usa otra pista.
 
 ### Tablero de práctica
 Antes y después · 347872
@@ -165,15 +165,15 @@ Antes y después · 347872
 | # | Tamaño | casillas vacías | |
 |---|---|---:|---|
 | 01 | 3 × 3 | 5 | Referencia |
-| 02 | 4 × 4 | 7 | Tablero con semilla |
-| 03 | 4 × 4 | 10 | Referencia |
+| 02 | 4 × 4 | 6 | Tablero con semilla |
+| 03 | 4 × 4 | 10 | Tablero con semilla |
 | 04 | 4 × 4 | 11 | Tablero con semilla |
-| 05 | 4 × 4 | 12 | Referencia |
+| 05 | 4 × 4 | 12 | Tablero con semilla |
 | 06 | 5 × 5 | 16 | Tablero con semilla |
-| 07 | 5 × 5 | 20 | Referencia |
+| 07 | 5 × 5 | 19 | Tablero con semilla |
 | 08 | 6 × 6 | 26 | Tablero con semilla |
-| 09 | 6 × 6 | 32 | Referencia |
-| 10 | 7 × 7 | 39 | Tablero con semilla |
+| 09 | 6 × 6 | 30 | Tablero con semilla |
+| 10 | 7 × 7 | 37 | Tablero con semilla |
 
 ### Muestra con semilla 2026
 
@@ -183,7 +183,7 @@ Antes y después · 347872
 | Medio | 4 × 4 | 9 |  |
 | Difícil | 5 × 5 | 16 |  |
 
-Son retratos de la campaña actual y de una muestra aleatoria fija, no una medida de dificultad humana.
+Son retratos de los tableros originales y de una muestra aleatoria fija, no una medida de dificultad humana.
 
 ### Estrategia en acción
 [Manual PDF](manual.pdf) · Las jugadas resuelven un tablero de práctica independiente, no un nivel de la campaña.
@@ -197,19 +197,19 @@ Una semilla fija hace reproducible la muestra. El motor elige la franja; el indi
 <summary>Français · Motifs</summary>
 
 ### Règles et objectif
-Remplissez la grille avec ● et △. Chaque indice concerne les quatre cases voisines : trois du symbole indiqué, ou deux de chaque pour =.
+Remplissez la grille avec ● et △. Chaque indice concerne les quatre cases voisines : trois ou quatre du symbole indiqué, ou exactement deux de chaque pour =.
 
 ### Commandes
-Actionnez la même case pour alterner : point, triangle, puis vide. Choisissez d’abord un symbole seulement pour le placer directement dans la prochaine case. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
+Commencez par les indices qui ne touchent qu’un seul coin vide. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
 ### Première approche
-Comparez deux indices qui se recouvrent. Retranchez mentalement les cases communes pour isoler ce que dit chaque indice sur ses cases propres.
+Comparez les intervalles permis par des indices superposés. Repérez les symboles obligatoires sans traiter la majorité comme un compte exact.
 
 ### Raisonnement
 Comparez les quotas de blocs de quatre cases qui se recouvrent.
 
 ### Symboles et indices
-Remplissez avec ● ou △ ; un indice cercle ou triangle demande trois de son symbole ; = en demande deux de chaque.
+Remplissez avec ● ou △ ; un indice cercle ou triangle demande trois ou quatre de son symbole ; = en demande deux de chaque.
 
 ### Erreur courante
 Le signe égal s’applique au bloc entier de quatre cases ; il n’impose ni diagonales identiques ni disposition particulière.
@@ -218,7 +218,7 @@ Le signe égal s’applique au bloc entier de quatre cases ; il n’impose ni di
 Commencez par compléter un indice presque satisfait. Ensuite, plusieurs cases de blocs superposés restent libres à la fois ; comparer les quotas peut imposer des symboles loin des données initiales.
 
 ### Stratégie avancée
-Exprimez chaque indice en nombre de cercles pleins parmi quatre cases : cercle signifie trois, triangle signifie un, égal signifie deux. Soustrayez les objectifs de deux indices adjacents : les cases communes s’annulent. Un écart de deux impose des cercles dans les deux cases propres au bloc le plus riche en cercles, et des triangles dans les deux autres.
+Raisonnez par intervalles : un point permet trois ou quatre points ; un triangle permet zéro ou un point ; égal impose deux. Vérifiez chaque bloc superposé. Trois symboles identiques ne déterminent pas le quatrième : utilisez un autre indice.
 
 ### Plateau d’entraînement
 Avant et après · 347872
@@ -228,15 +228,15 @@ Avant et après · 347872
 | # | Taille | cases vides | |
 |---|---|---:|---|
 | 01 | 3 × 3 | 5 | Référence |
-| 02 | 4 × 4 | 7 | Plateau avec graine |
-| 03 | 4 × 4 | 10 | Référence |
+| 02 | 4 × 4 | 6 | Plateau avec graine |
+| 03 | 4 × 4 | 10 | Plateau avec graine |
 | 04 | 4 × 4 | 11 | Plateau avec graine |
-| 05 | 4 × 4 | 12 | Référence |
+| 05 | 4 × 4 | 12 | Plateau avec graine |
 | 06 | 5 × 5 | 16 | Plateau avec graine |
-| 07 | 5 × 5 | 20 | Référence |
+| 07 | 5 × 5 | 19 | Plateau avec graine |
 | 08 | 6 × 6 | 26 | Plateau avec graine |
-| 09 | 6 × 6 | 32 | Référence |
-| 10 | 7 × 7 | 39 | Plateau avec graine |
+| 09 | 6 × 6 | 30 | Plateau avec graine |
+| 10 | 7 × 7 | 37 | Plateau avec graine |
 
 ### Exemple avec la graine 2026
 
@@ -246,7 +246,7 @@ Avant et après · 347872
 | Moyen | 4 × 4 | 9 |  |
 | Difficile | 5 × 5 | 16 |  |
 
-Il s’agit d’un état de la campagne et d’un échantillon fixe, non d’une mesure de la difficulté humaine.
+Il s’agit des plateaux d’origine et d’un échantillon fixe, non d’une mesure de la difficulté humaine.
 
 ### Stratégie en action
 [Manuel PDF](manual.pdf) · Ces coups résolvent un plateau d’entraînement distinct, pas un niveau de campagne.
