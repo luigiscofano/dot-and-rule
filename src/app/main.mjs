@@ -728,9 +728,10 @@ root.addEventListener('click',event=>{
     return;
   }
   if(menu&&hub==='paper'){
-    if(a==='paper-tab-mine'||a==='paper-tab-ready'){
-      paperTab=a.slice('paper-tab-'.length);paperEditing=false;render();
-      (root.querySelector(`[data-action="${a}"]`)??root.querySelector('[data-action="paper-new"]'))?.focus({preventScroll:true});window.scrollTo(0,0);return;
+    if(a==='paper-tab-mine'||a==='paper-tab-ready'||a==='paper-explore-ready'){
+      // A chamada da estante e as abas levam à mesma página, com foco na aba ativa.
+      paperTab=a==='paper-tab-mine'?'mine':'ready';paperEditing=false;render();
+      root.querySelector(`.paper-tabs [data-action="paper-tab-${paperTab}"]`)?.focus({preventScroll:true});window.scrollTo(0,0);return;
     }
     if(a==='paper-back'){paperEditing=false;render();window.scrollTo(0,0);root.querySelector('[data-action="paper-new"]')?.focus({preventScroll:true});return;}
     if(a.startsWith('paper-category-')){

@@ -11,13 +11,19 @@ const luminance=rgb=>rgb.match(/\d+/g).map(Number).map(n=>n/255).map(n=>n<=.0404
 const contrast=(a,b)=>(Math.max(luminance(a),luminance(b))+.05)/(Math.min(luminance(a),luminance(b))+.05);
 
 export async function checkCatalogControls(browser,origin){
-  const dates=['2026-12-23','2026-12-22'],completed={};
+  const dates=['2026-12-26','2026-12-25'],completed={};
   for(const date of dates)completed[dailyPuzzleForStamp(date,'28').key]='unassisted';
   completed[dailyPuzzleForStamp(dates[0],'06').key]='unassisted';
-  for(const width of [390,1440])for(const mode of ['light','dark'])for(const compact of [false,true]){
+  // Alterna as três condições em todas as categorias, sem usar o progresso real.
+  for(const [index,game] of games.entries()){
+    if(['28','06'].includes(game.id))continue;
+    if(index%3!==0)completed[dailyPuzzleForStamp(dates[0],game.id).key]='unassisted';
+    if(index%3===2)completed[dailyPuzzleForStamp(dates[1],game.id).key]='unassisted';
+  }
+  for(const width of [320,390,920,1440])for(const mode of ['light','dark'])for(const compact of [false,true]){
     const page=await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce',serviceWorkers:'block',colorScheme:mode});
     try{
-      await page.clock.install({time:new Date('2026-12-23T20:00:00Z')});
+      await page.clock.install({time:new Date('2026-12-26T20:00:00Z')});
       await page.addInitScript(({mode,compact,completed})=>localStorage.setItem('dot-and-rule.save.v1',JSON.stringify({version:1,lang:'pt-BR',theme:mode,compact,completed})),{mode,compact,completed});
       await page.goto(origin);
       await page.locator('.catalog').waitFor();
@@ -49,6 +55,19 @@ export async function checkCatalogControls(browser,origin){
         button:el.parentElement.dataset.action,svg:el.querySelector('svg').getBoundingClientRect().width,box:el.getBoundingClientRect().width})));
       assert.ok(badges.some(b=>b.button==='daily-calendar-28'&&b.mark==='streak'&&b.svg===11&&b.box===15));
       assert.ok(badges.some(b=>b.button==='daily-calendar-06'&&b.mark==='solved'));
+      // Cada elemento tem área independente: não basta que o botão inteiro caiba no cartão.
+      for(const lang of ['pt-BR','en','es','fr']){
+        await page.locator('#language').selectOption(lang);
+        const geometry=await page.locator('.catalog .guide-card > :is(.daily-calendar-trigger,.catalog-levels-trigger)').evaluateAll(buttons=>buttons.map(button=>{
+          const bounds=button.getBoundingClientRect(),icon=button.querySelector('.catalog-control-icon').getBoundingClientRect();
+          const label=button.querySelector('.catalog-control-label').getBoundingClientRect();
+          const badge=button.querySelector('.catalog-daily-mark')?.getBoundingClientRect();
+          const contains=b=>b.left>=bounds.left-.1&&b.right<=bounds.right+.1&&b.top>=bounds.top-.1&&b.bottom<=bounds.bottom+.1;
+          return {action:button.dataset.action,ok:contains(icon)&&contains(label)&&label.top>=icon.bottom+2&&
+            (!badge||(contains(badge)&&badge.left>=icon.right+2&&label.top>=badge.bottom+2))};
+        }));
+        assert.ok(geometry.every(entry=>entry.ok),JSON.stringify({width,mode,compact,lang,geometry:geometry.filter(entry=>!entry.ok)}));
+      }
       // Os destinos e foco permanecem acessíveis pelo teclado.
       for(const [action,dialog] of [['daily-calendar-28','.daily-calendar-dialog'],['catalog-levels-28','.catalog-campaign-dialog']]){
         const button=page.locator('[data-action='+action+']');

@@ -1046,3 +1046,5 @@ Las revistas temáticas son Primeros pasos (36), Reto de la semana (28) y Para e
 **Estantería En papel.** En Mis cuadernos, crea, edita o elimina un cuaderno. Elige un juego y un nivel final opcional para insertar un intervalo sin duplicados; expande los grupos consecutivos para reordenar niveles y elige visualmente 1/2/4 grillas por hoja A4. Cuadernos preparados es una estantería separada con tres ediciones especiales y filtros por categoría.
 
 `node --test tests/crownwake.test.mjs tests/silkmill.test.mjs`
+
+El atajo Día muestra la racha o marca de finalización junto al calendario, con la etiqueta en una fila separada. En papel, **Mis cuadernos** y **Cuadernos preparados** permanecen visibles tanto en la estantería como en el editor; cambiar de pestaña conserva los cuadernos guardados.

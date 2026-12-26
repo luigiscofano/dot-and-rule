@@ -41,6 +41,7 @@ jobs:
           node tests/click-reversal-browser.mjs
           node tests/silkmill-browser.mjs
           node tests/split-vote-majority-browser.mjs
+          node tests/split-vote-booklet-browser.mjs
           node tests/perforate-drag-browser.mjs
           node tests/editorial-browser.mjs
           node tests/campaign-badges-browser.mjs

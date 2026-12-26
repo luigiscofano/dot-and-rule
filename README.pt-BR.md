@@ -1042,3 +1042,5 @@ Além das revistas por jogo, as edições temáticas são Primeiros passos (36),
 **Estante No Papel.** Em Meus cadernos, crie, edite ou exclua um caderno nomeado. Escolha o jogo e uma fase final opcional para inserir um intervalo (repetidas são ignoradas), expanda os grupos contíguos por jogo para reordenar fases individuais e escolha visualmente 1/2/4 jogos por folha A4. Cadernos prontos é uma estante separada, com três edições especiais e filtro de categoria. Layouts salvos e regras de impressão permanecem preservados.
 
 `node --test tests/crownwake.test.mjs tests/silkmill.test.mjs`
+
+O atalho Dia mantém o selo de sequência ou conclusão ao lado do calendário, com o rótulo em uma linha separada. Em No Papel, as abas **Meus cadernos** e **Cadernos prontos** ficam visíveis na estante e no editor; alternar entre elas preserva os cadernos salvos.
