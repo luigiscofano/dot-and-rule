@@ -1044,3 +1044,5 @@ Les éditions thématiques sont Premiers pas (36), Défi de la semaine (28) et P
 **Bibliothèque Sur papier.** Dans Mes carnets, créez, modifiez ou supprimez un carnet. Choisissez un jeu et un niveau final facultatif pour ajouter une plage sans doublons ; développez les groupes consécutifs pour réordonner les grilles et choisissez visuellement 1/2/4 grilles par page A4. Les Carnets prêts sont une bibliothèque séparée, avec trois éditions spéciales et filtres par catégorie.
 
 `node --test tests/crownwake.test.mjs tests/silkmill.test.mjs`
+
+Le raccourci Jour affiche le sceau de série ou de réussite à côté du calendrier, avec le libellé sur une ligne distincte. Sur papier, **Mes carnets** et **Carnets prêts** restent visibles dans la bibliothèque et l’éditeur ; changer d’onglet conserve les carnets enregistrés.

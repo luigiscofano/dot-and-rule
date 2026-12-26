@@ -1044,3 +1044,5 @@ Three thematic editions complement the per-game magazines: First steps (36), Wee
 **On Paper library.** Open My booklets to create, edit or delete a named booklet. Pick a game and an optional end level to add a range (duplicates are skipped), expand the contiguous game groups to reorder individual levels, and choose a visual 1/2/4-puzzle A4 layout. Ready-made booklets is a separate shelf with three special editions and category filters. Existing saved layouts and print rules are unchanged.
 
 `node --test tests/crownwake.test.mjs tests/silkmill.test.mjs`
+
+The Daily shortcut keeps its streak or completion badge beside the calendar, with the label on a separate row. In On Paper, **My booklets** and **Ready-made booklets** remain visible in the library and editor; switching tabs preserves saved booklets.

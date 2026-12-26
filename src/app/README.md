@@ -195,3 +195,5 @@ Halfway usa `campaign-halfway-relaxed.mjs` para os 100 mapas recalibrados. O mod
 `dash-outline.mjs` gera os traços vetoriais e as junções de cantos separados, com intervalos uniformes. É compartilhado pela prévia de arraste, pelos contornos de Mirror Line e pelos losangos usados de Halfway. Não altera a jogabilidade.
 
 `perforate-drag.mjs` confirma somente um gesto curto posterior ao arrasto quando o navegador não emite seu clique nativo. O controle e o estado da partida precisam continuar válidos; um clique nativo tardio nunca é executado uma segunda vez.
+
+O atalho Dia usa uma grade: calendário e selo de conclusão/Brasa na primeira linha, rótulo na segunda, sem sobreposição. Em No Papel, as abas Meus cadernos e Cadernos prontos compartilham posição, estado selecionado e foco em todos os estados (estante vazia, biblioteca, editor e revistas); alternar não descarta os dados salvos.
