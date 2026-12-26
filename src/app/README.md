@@ -196,4 +196,5 @@ Halfway usa `campaign-halfway-relaxed.mjs` para os 100 mapas recalibrados. O mod
 
 `perforate-drag.mjs` confirma somente um gesto curto posterior ao arrasto quando o navegador não emite seu clique nativo. O controle e o estado da partida precisam continuar válidos; um clique nativo tardio nunca é executado uma segunda vez.
 
+- Split Vote interpreta cada pista como maioria real (três **ou quatro** símbolos iguais, ou exatamente dois de cada em =). O mesmo intervalo valida assistência, vitória, realce visual e texto acessível. A revisão recalibra mapas não dedutíveis, preservando IDs, larguras, faixas e créditos; rascunhos de versões incompatíveis não são restaurados.
 O atalho Dia usa uma grade: calendário e selo de conclusão/Brasa na primeira linha, rótulo na segunda, sem sobreposição. Em No Papel, as abas Meus cadernos e Cadernos prontos compartilham posição, estado selecionado e foco em todos os estados (estante vazia, biblioteca, editor e revistas); alternar não descarta os dados salvos.

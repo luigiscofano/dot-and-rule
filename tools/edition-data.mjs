@@ -1,6 +1,7 @@
 import {games,languages,legacyDifficulties,newSession} from '../src/app/session.mjs';
 import {usesExclusionMark} from '../src/app/cell-cycles.mjs';
 import {campaign} from '../src/app/campaign.mjs';
+import {campaignEntry} from '../src/app/campaign-order.mjs';
 import {copy} from '../src/app/strings.mjs';
 import {technique,tutorialCopy} from '../src/app/tutorial-copy.mjs';
 import {tutorials} from '../src/app/tutorial-data.mjs';
@@ -26,8 +27,9 @@ const result=games.map(({id,title,group,generate})=>{
   const {seed,level,steps}=tutorials[id];
   const frames=makeTutorialFrames(id,level,steps);
   if(!frames.at(-1).complete) throw new Error('Exemplo editorial não termina: '+title);
-  const levels=campaign.find(g=>g.id===id).levels.map(({number,data,originalLevel})=>({
-    number,anchor:originalLevel!==undefined,...dimensions(id,data),metrics:signals(id,data),
+  const originals=campaign.find(g=>g.id===id).levels;
+  const levels=(id==='29'?originals.map(e=>campaignEntry(id,e.number)):originals).map(({number,data,originalLevel,rebalance})=>({
+    number,anchor:originalLevel!==undefined&&!rebalance,...dimensions(id,data),metrics:signals(id,data),
     ...(id==='30'?{model:data}:{}),
     ...([1,5,10].includes(number)?{markup:renderBoard(id,data,newSession(data),key=>copy[key]?.[0]??key,false)}:{})
   }));

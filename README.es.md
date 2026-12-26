@@ -826,19 +826,21 @@ Los 100 niveles de campaña se recalibran: 2 parejas en 1–10, 3 en 11–25, 4 
 <details>
 <summary>29 · Split Vote</summary>
 
+**Revisión de mayoría:** cuatro símbolos iguales también satisfacen una pista de mayoría. Los 100 niveles tienen solución única deducible sin adivinar; solo 81 necesitaron reemplazo. Se conservan los identificadores, las franjas, los tamaños y los créditos.
+
 **Patrones. Compara totales en bloques superpuestos de cuatro casillas.**
 
-**Reglas y objetivo:** Rellena con ● y △. Cada pista abarca las cuatro casillas de alrededor: tres del símbolo indicado, o dos de cada para =.
+**Reglas y objetivo:** Rellena con ● y △. Cada pista abarca las cuatro casillas de alrededor: tres o cuatro del símbolo indicado, o exactamente dos de cada para =.
 
-**Símbolos y pistas:** Rellena con ● o △; una pista de círculo o triángulo pide tres de su símbolo; = pide dos de cada.
+**Símbolos y pistas:** Rellena con ● o △; una pista de círculo o triángulo pide tres o cuatro de su símbolo; = pide dos de cada.
 
 **Controles:** Pulsa la misma casilla para alternar: punto, triángulo y vacío. Elige antes un símbolo solo para colocarlo directamente en la siguiente casilla. En el ordenador, haz clic o enfoca un control y pulsa Intro; en pantallas táctiles, tócalo.
 
-**Primer enfoque:** Compara dos pistas que se superponen. Descuenta mentalmente las casillas comunes para ver qué dice cada pista de sus casillas exclusivas.
+**Primer enfoque:** Compara los intervalos permitidos de pistas superpuestas. Busca símbolos obligatorios, sin tratar la mayoría como cuenta exacta.
 
 **Error común:** El signo igual restringe el bloque completo de cuatro casillas; no exige diagonales iguales ni ninguna disposición concreta.
 
-**Estrategia avanzada:** Convierte cada pista en una cuenta de círculos llenos entre cuatro casillas: círculo significa tres, triángulo significa uno y el signo igual significa dos. Resta las metas de dos pistas adyacentes; las casillas comunes se cancelan. Una diferencia de dos obliga a que las dos casillas exclusivas del bloque mayor sean círculos y las otras dos sean triángulos.
+**Estrategia avanzada:** Usa intervalos: un punto permite tres o cuatro puntos; un triángulo permite cero o un punto; la igualdad exige dos. Comprueba qué cabe en cada bloque superpuesto. Tres símbolos iguales no determinan por sí solos el cuarto: usa otra pista.
 
 **Progresión:** Empieza completando una pista casi resuelta. Más adelante, los bloques superpuestos dejan varias casillas abiertas a la vez; comparar sus metas puede forzar símbolos lejos de los datos iniciales.
 

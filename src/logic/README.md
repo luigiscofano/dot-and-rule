@@ -8,7 +8,7 @@ The initial independent rule modules cover Inflow, Tandem and Split Vote. They r
 
 - Inflow checks legal channels, cycles and exact distances; it accepts any valid routing.
 - Tandem enumerates adjacent pairs per region and checks support across region boundaries.
-- Split Vote propagates the minimum and maximum triangle count for each 2×2 block.
+- Split Vote propagates intervals of triangle counts for each 2×2 block: 0–1 for a dot, exactly 2 for equality, and 3–4 for a triangle. Unanimity is valid; the win check evaluates every visible clue, never a saved answer.
 - The original reasoning-only hints remain for reference tests. The active button uses `board-hints.mjs` and `completion.mjs` to suggest one concrete action or highlight a verified conflict, without changing the board.
 - Bounded search differentiates an exhausted budget from proof of uniqueness. Solver effort is not a human difficulty rating.
 

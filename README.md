@@ -826,19 +826,21 @@ All 100 campaign levels are recalibrated: 2 pairs in levels 1–10, 3 in 11–25
 <details>
 <summary>29 · Split Vote</summary>
 
+**Majority revision:** Four equal symbols satisfy a majority clue. All 100 campaign boards have a unique solution established by logical deductions without guessing; only 81 boards required replacement. Stable IDs, difficulty bands, dimensions and completion credits are preserved.
+
 **Patterns. Compare overlapping four-cell quotas.**
 
-**Rules and goal:** Fill with ● and △. Each clue covers the four surrounding cells: three of the symbol shown, or two of each for =.
+**Rules and goal:** Fill with ● and △. Each clue covers the four surrounding cells: three or four of the symbol shown, or exactly two of each for =.
 
-**Symbols and clues:** Fill cells with ● or △; a circle or triangle clue asks for three of its own symbol; = asks for two of each.
+**Symbols and clues:** Fill cells with ● or △; a circle or triangle clue asks for three or four of its own symbol; = asks for exactly two of each.
 
 **Controls:** Press the same cell to cycle: dot, triangle, then blank. Choose a symbol first only to place it directly in the next cell. On a computer, click or focus a control and press Enter; on touchscreens, tap it.
 
-**First approach:** Compare two overlapping clues. Remove their shared cells mentally to see what each clue tells you about its own cells.
+**First approach:** Compare the allowed ranges in overlapping clues. Establish which symbols are still forced, without treating a majority as an exact count.
 
 **Common mistake:** An equals clue constrains the whole four-cell block; it does not require matching diagonals or any particular arrangement.
 
-**Advanced approach:** Express every clue as a count of filled circles out of four: a circle means three, a triangle means one, and an equals sign means two. Subtract the quotas of two adjacent clues; their shared cells cancel. A difference of two then forces both private cells of the higher-count block to be circles and both private cells of the other to be triangles.
+**Advanced approach:** Think in ranges: a dot clue allows three or four dots; a triangle clue allows zero or one dot; equality requires two. Check what each overlapping block can still contain. Three matching symbols alone cannot determine the fourth; use another clue.
 
 **Progression:** Begin by completing a nearly full clue. Later, overlapping blocks leave several cells open at once; comparing their quotas can force symbols far from the initial givens.
 

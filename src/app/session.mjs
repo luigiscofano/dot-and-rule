@@ -76,7 +76,7 @@ const gameDefinitions = [
   { id: '31', title: 'Crownwake', group: 'position', generate:generateCrownwake },
   { id: '32', title: 'Silk Mill', group: 'patterns', generate:(seed,difficulty)=>{const level=generateSilkMill(seed,difficulty);return {level,evidence:silkMillEvidence(level)};} },
 ].map(game=>({...game,
-  finalLevel:campaign.find(entry=>entry.id===game.id).levels[9].data,
+  finalLevel:game.id==='29'?campaignEntry('29',10).data:campaign.find(entry=>entry.id===game.id).levels[9].data,
   generate:(seed,difficulty,...args)=>game.generate(seed,['31','32'].includes(game.id)?difficulty:difficulty==='expert'?'hard':difficulty,...args),
   generateExpert:seed=>['31','32'].includes(game.id)?game.generate(seed,'expert'):game.id==='06'?generateInflowSeeded(seed,'expert',expertOptions[game.id]):
     game.generate(seed,'hard',expertOptions[game.id]),
@@ -102,8 +102,9 @@ export function campaignRevision(k) {
   const [id,n,seed]=k.split(':');
   if(id==='31'||id==='32')return 2; // As regras foram revistas; rascunhos antigos não são compatíveis.
   const daily=dailyFromKey(k);
+  if(id==='29'&&daily)return 2; // Os diários podem ter sido substituídos pela regra majoritária.
   if(daily) return daily.phase ? campaign.find(game=>game.id===daily.id).levels.find(entry=>entry.number===daily.phase)?.revision??1 : 1;
-  if(seed!==undefined) return 1;
+  if(seed!==undefined) return id==='29'?2:1;
   return campaignEntry(id,Number(n))?.revision??1;
 }
 
@@ -179,7 +180,7 @@ export function readSave(storage) {
       if(!validKey(k)||![true,'assisted','unassisted'].includes(completion))continue;
       const draft=raw.sessions?.[k];
       const [id,n,seed]=k.split(':');
-      const rebalance=id==='31'||id==='32'||(seed===undefined&&campaignEntry(id,Number(n))?.rebalance);
+      const rebalance=id==='31'||id==='32'||id==='29'||(seed===undefined&&campaignEntry(id,Number(n))?.rebalance);
       if(draft&&(draft.campaignRevision??1)!==campaignRevision(k)&&!rebalance)continue;
       save.completed[k]=completion;
     }
@@ -243,7 +244,7 @@ export function getLevel(k) {
     // A campanha pode corrigir pistas sem reescrever o desafio v1 de um dia passado.
     if(daily.phase){
       const level=campaign.find(game=>game.id===daily.id).levels.find(entry=>entry.number===daily.phase).data;
-      return id==='03'?normalizeRipple(level):level;
+      return id==='03'?normalizeRipple(level):id==='29'?campaignEntry(id,daily.phase).data:level;
     }
     if(value==='daily-v3')return archivedDailyLevel(id,daily.date);
     if(id==='03'&&rippleV2[daily.date])return rippleV2[daily.date];

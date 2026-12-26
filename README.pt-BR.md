@@ -822,19 +822,21 @@ Todas as 100 fases da campanha foram recalibradas: 2 pares nas fases 1–10, 3 n
 <details>
 <summary>29 · Split Vote</summary>
 
+**Revisão de maioria:** quatro símbolos iguais também atendem à pista de maioria. As 100 fases têm solução única determinada por deduções lógicas sem adivinhar; apenas 81 precisaram ser refeitas. IDs, faixas, dimensões e créditos de conclusão foram preservados.
+
 **Padrões. Compare totais em blocos sobrepostos de quatro casas.**
 
-**Regras e objetivo:** Preencha com ● e △. Cada pista vale para as quatro casas ao redor: três do símbolo mostrado, ou dois de cada para =.
+**Regras e objetivo:** Preencha com ● e △. Cada pista vale para as quatro casas ao redor: três ou quatro do símbolo mostrado, ou exatamente dois de cada para =.
 
-**Símbolos e pistas:** Preencha as casas com ● ou △; pista de círculo ou triângulo pede três do seu símbolo; = pede duas de cada.
+**Símbolos e pistas:** Preencha as casas com ● ou △; pista de círculo ou triângulo pede três ou quatro do seu símbolo; = pede duas de cada.
 
 **Controles:** Acione a mesma casa para alternar: ponto, triângulo e vazio. Escolha um símbolo antes apenas para aplicá-lo direto na próxima casa. No computador, clique ou foque o controle e pressione Enter; na tela de toque, toque nele.
 
-**Primeira abordagem:** Compare duas pistas que se sobrepõem. Desconte mentalmente as casas em comum para entender o que cada pista diz sobre as suas casas exclusivas.
+**Primeira abordagem:** Compare os intervalos permitidos em pistas sobrepostas. Veja quais símbolos são obrigatórios, sem tratar maioria como contagem exata.
 
 **Erro comum:** O sinal de igual restringe o bloco inteiro de quatro casas; não exige diagonais iguais nem um arranjo específico.
 
-**Estratégia avançada:** Converta cada pista em uma contagem de círculos cheios entre quatro casas: círculo vale três, triângulo vale um e o sinal de igual vale dois. Subtraia as metas de duas pistas adjacentes; as casas comuns se anulam. Uma diferença de dois força as duas casas exclusivas do bloco de maior contagem a serem círculos e as duas do outro a serem triângulos.
+**Estratégia avançada:** Trabalhe com intervalos: ponto permite três ou quatro pontos; triângulo permite zero ou um ponto; igualdade exige dois. Confira o que cabe em cada bloco sobreposto. Três símbolos iguais não determinam o quarto sozinhos: use outra pista.
 
 **Progressão:** Comece completando uma pista quase satisfeita. Depois, blocos sobrepostos deixam várias casas livres de uma vez; comparar suas metas pode forçar símbolos longe dos dados iniciais.
 

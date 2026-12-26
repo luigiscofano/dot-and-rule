@@ -826,19 +826,21 @@ Les 100 niveaux de campagne sont recalibrés : 2 paires aux niveaux 1–10, 3 au
 <details>
 <summary>29 · Split Vote</summary>
 
+**Révision de la majorité :** quatre symboles identiques satisfont un indice de majorité. Les 100 niveaux ont une solution unique déductible sans deviner ; seuls 81 ont dû être remplacés. Les identifiants, bandes, dimensions et crédits sont conservés.
+
 **Motifs. Comparez les quotas de blocs de quatre cases qui se recouvrent.**
 
-**Règles et objectif:** Remplissez la grille avec ● et △. Chaque indice concerne les quatre cases voisines : trois du symbole indiqué, ou deux de chaque pour =.
+**Règles et objectif:** Remplissez la grille avec ● et △. Chaque indice concerne les quatre cases voisines : trois ou quatre du symbole indiqué, ou exactement deux de chaque pour =.
 
-**Symboles et indices:** Remplissez avec ● ou △ ; un indice cercle ou triangle demande trois de son symbole ; = en demande deux de chaque.
+**Symboles et indices:** Remplissez avec ● ou △ ; un indice cercle ou triangle demande trois ou quatre de son symbole ; = en demande deux de chaque.
 
 **Commandes:** Actionnez la même case pour alterner : point, triangle, puis vide. Choisissez d’abord un symbole seulement pour le placer directement dans la prochaine case. Sur ordinateur, cliquez ou placez le focus puis appuyez sur Entrée ; sur écran tactile, touchez la commande.
 
-**Première approche:** Comparez deux indices qui se recouvrent. Retranchez mentalement les cases communes pour isoler ce que dit chaque indice sur ses cases propres.
+**Première approche:** Comparez les intervalles permis par des indices superposés. Repérez les symboles obligatoires sans traiter la majorité comme un compte exact.
 
 **Erreur courante:** Le signe égal s’applique au bloc entier de quatre cases ; il n’impose ni diagonales identiques ni disposition particulière.
 
-**Stratégie avancée:** Exprimez chaque indice en nombre de cercles pleins parmi quatre cases : cercle signifie trois, triangle signifie un, égal signifie deux. Soustrayez les objectifs de deux indices adjacents : les cases communes s’annulent. Un écart de deux impose des cercles dans les deux cases propres au bloc le plus riche en cercles, et des triangles dans les deux autres.
+**Stratégie avancée:** Raisonnez par intervalles : un point permet trois ou quatre points ; un triangle permet zéro ou un point ; égal impose deux. Vérifiez chaque bloc superposé. Trois symboles identiques ne déterminent pas le quatrième : utilisez un autre indice.
 
 **Progression:** Commencez par compléter un indice presque satisfait. Ensuite, plusieurs cases de blocs superposés restent libres à la fois ; comparer les quotas peut imposer des symboles loin des données initiales.
 

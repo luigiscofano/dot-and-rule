@@ -1,3 +1,4 @@
+import {migrateSplitVoteDailyLedger} from './split-vote-daily-revision.mjs';
 import {migrateCrownwakeDailyLedger} from './crownwake-daily-migration.mjs';
 import {campaignLevels} from '../src/app/campaign-order.mjs';
 import {execFileSync} from 'node:child_process';
@@ -51,7 +52,7 @@ export function validateDailyLedger(ledger){
 
 if(process.argv[1]?.endsWith('/daily-ledger.mjs')){
   const [action,source='data/daily-bootstrap.json',destination]=process.argv.slice(2);
-  let ledger=migrateSilkDailyLedger(migrateCrownwakeDailyLedger(JSON.parse(readFileSync(source,'utf8'))));
+  let ledger=migrateSplitVoteDailyLedger(migrateSilkDailyLedger(migrateCrownwakeDailyLedger(JSON.parse(readFileSync(source,'utf8')))));
   const end=validateDailyLedger(ledger);
   if(action==='export')writeDailyModule(ledger,destination);
   else if(action==='refill'&&destination){

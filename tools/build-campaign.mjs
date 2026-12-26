@@ -1,8 +1,9 @@
+import {generateHistoricalSplitVote} from './split-vote-historical.mjs';
 import {generateRings} from '../src/logic/rings.mjs';
 import {generateCovers} from '../src/logic/covers.mjs';
 import {generateRotation,misprintLevel} from '../src/logic/rotation-prints.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { generateTandem, generateSplitVote, generateInflow } from '../src/logic/generate.mjs';
+import { generateTandem, generateInflow } from '../src/logic/generate.mjs';
 
 import { generateMirror, generateBlackout } from '../src/logic/prints.mjs';
 
@@ -40,7 +41,7 @@ const configurations = [
   ['26', (...a) => generatePattern('26',...a), [307218383, 2577237092, 2124068882, 2738232447, 629209093]],
   ['27', (...a) => generateDeduction('27',...a), [436834248, 3360443539, 3481690544, 3842287941, 3724184554]],
   ['28', generateTandem, [3563399793, 3732907767, 771387122, 1839686080, 1933217873]],
-  ['29', generateSplitVote, [788035344, 3703402946, 1309899026, 944203558, 4246848077]],
+  ['29', generateHistoricalSplitVote, [788035344, 3703402946, 1309899026, 944203558, 4246848077]],
 ];
 const difficulty = ['easy', 'easy', 'medium', 'medium', 'hard'];
 // Faixas intermediárias sob medida apenas na campanha, sem alterar as sementes aleatórias existentes.

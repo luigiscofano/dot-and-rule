@@ -3,6 +3,7 @@ import {crownwakeBoard,silkMillBoard,crownGlyph,silkGlyph} from './new-game-boar
 import {ringIds, pulseTargets, pulses} from '../logic/rings.mjs';
 import {coverIds, rect, seamCount, underpassClue} from '../logic/covers.mjs';
 import {range} from '../logic/generate.mjs';
+import {splitClueMet} from '../logic/split-vote.mjs';
 import {inkTotals, rotate, tileCounts, unionInk} from '../logic/rotation-prints.mjs';
 import {trailIds,trailNext} from '../logic/trails.mjs';
 import {midpoint} from "../logic/paired-routes.mjs";
@@ -60,7 +61,7 @@ function split(l, s, t, done) {
   }).join('');
   const clues = Object.entries(l.q).map(([index,n]) => {
     const i=Number(index), block=[i,i+1,i+l.w,i+l.w+1].map(j=>l.givens[j]??s.board.shapes[j]);
-    const met=block.every(v=>v!==undefined)&&block.filter(v=>v===1).length===n;
+    const met=splitClueMet(n,block);
     return `<span role="img" class="vote${met?' clue-met':''}" aria-label="${t(['','threeDots','twoEach','threeTriangles'][n])}: ${coord(i,l.w,t)}${matchedLabel(t,met)}" style="left:${100*(i%l.w+1)/l.w}%;top:${100*(Math.floor(i/l.w)+1)/l.w}%">${['','●','=','△'][n]}</span>`;
   }).join('');
   return `<div class="board split-board" style="--n:${l.w}">${cells}${clues}</div>`;

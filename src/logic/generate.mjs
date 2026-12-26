@@ -79,14 +79,15 @@ export function generateSplitVote(seed, difficulty, options={}) {
     for (const i of cells) {
       if (i % w === w - 1 || i >= w * (w - 1)) continue;
       const sum = target[i] + target[i + 1] + target[i + w] + target[i + w + 1];
-      if (sum > 0 && sum < 4) q[i] = sum;
+      q[i] = sum < 2 ? 1 : sum > 2 ? 3 : 2;
     }
     const level = { w, q, givens: Object.fromEntries(cells.map(i => [i, target[i]])) };
     const minimumOpen = options.minimumOpen??[4, 8, 14][rank], targetOpen = options.targetOpen??(minimumOpen + rank);
     for (const i of shuffle(cells, random)) {
       if (cells.length - Object.keys(level.givens).length >= targetOpen) break;
       delete level.givens[i];
-      if (!unique(solveSplitVote(level))) level.givens[i] = target[i];
+      // Só retire uma pista fixa se as cotas ainda determinarem todas as casas.
+      if (!unique(solveSplitVote(level, {}, {budget:1}))) level.givens[i] = target[i];
     }
     const open = cells.length - Object.keys(level.givens).length;
     if (open < minimumOpen) continue;
