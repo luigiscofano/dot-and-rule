@@ -165,3 +165,5 @@ A lógica é formatada sem modificar operações, literais, IDs, pistas ou dados
 ## Separação de responsabilidades
 
 Os motores continuam sem dependência dos renderizadores. A adaptação de jogadas da aplicação utiliza `session-cell-actions.mjs`, `session-moves.mjs` e `session-evaluation.mjs`; a fachada `session.mjs` mantém as funções públicas. Consulte a [arquitetura](../../docs/engenharia/arquitetura-app.md).
+
+Os seis motores auditados usam fachadas com a API original. Os arquivos `*-core.mjs` modelam e verificam regras; `*-generation.mjs` geram fases pela mesma semente; Silk Mill separa ainda `*-solver.mjs` e, junto a Crownwake, `*-certification.mjs`. Rode `node tools/check-engine-equivalence.mjs COMMIT_BASE` e `node tools/compare-engine-generation.mjs PASTA_BASE`. Consulte a [auditoria do código](../../docs/engenharia/auditoria-codigo.md).

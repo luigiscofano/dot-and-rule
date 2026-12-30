@@ -208,3 +208,5 @@ Estilos, módulos de apresentação e testes usam formatação padronizada. Os t
 As fachadas `session.mjs` e `boards.mjs` conservam as APIs públicas. `main.mjs` coordena a navegação e delega a apresentação ao `play-view.mjs` e `hub-view.mjs`, as operações dos cadernos ao `paper-controller.mjs`, a seleção de fases ao `campaign-dialog.mjs`, a dica ao `hint-controller.mjs` e a geração ao `random-controller.mjs`. Consulte a [arquitetura](../../docs/engenharia/arquitetura-app.md).
 
 O progresso e a impressão também têm fachadas estáveis: `hub-extras.mjs` delega textos e páginas, enquanto `print-phase.mjs` delega catálogo, tabuleiros, composição de folhas e saída nativa.
+
+As regras dos seis motores recém-auditados continuam acessadas pelos mesmos imports públicos, sem alterar desenhos, sessões ou estilos. Consulte a [auditoria de todo o código](../../docs/engenharia/auditoria-codigo.md).

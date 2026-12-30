@@ -99,3 +99,5 @@ Use `npm run format:check` para ferramentas JS e `python -m black --line-length 
 `check-modular-equivalence.mjs` compara declarações relocadas e referências léxicas, reconstitui o despacho de jogadas e confere literais visuais; `compare-session-actions.mjs` executa as duas versões em paralelo lógico. O manifesto de cache continua produzido por `build-offline.mjs`. Consulte a [arquitetura](../docs/engenharia/arquitetura-app.md).
 
 `compare-print-format.mjs` compara as folhas, revistas e cadernos das duas versões, incluindo HTML/SVG e soluções calculadas.
+
+`audit-maintained-code.mjs` inventaria arquivos, declarações CSS, etapas de CI e funções, inclusive Python por meio de `audit-python-functions.py`. `check-engine-equivalence.mjs` e `compare-engine-generation.mjs` verificam as fachadas e a equivalência da geração após a terceira revisão. Consulte a [auditoria](../docs/engenharia/auditoria-codigo.md).
