@@ -208,3 +208,9 @@ O teste catalog-controls-browser.mjs verifica os limites e a separação entre �
 ## Código legível e verificação de equivalência
 
 A regressão da formatação compara DOM e capturas de todas as telas em duas larguras e temas, jogadas, dados salvos e atualização offline. Use `DAR_BASE_DIR=/copia/da/base node tests/refactor-equivalence-browser.mjs` após instalar Playwright. O teste da paleta ignora espaços sintaticamente insignificantes do CSS, não os valores e seletores. Consulte o [procedimento detalhado](../docs/engenharia/qualidade-codigo.md).
+
+## Separação de responsabilidades
+
+Na segunda revisão, `node tools/compare-session-actions.mjs PASTA_BASE` confere movimentos livres e assistidos, seleção, histórico e respostas nos jogos ativos e históricos; `node tools/check-modular-equivalence.mjs COMMIT_BASE` demonstra a equivalência das declarações relocadas e reconstrói o despachante de células. O roteiro comparativo no navegador continua verificando o produto real. Consulte a [arquitetura](../docs/engenharia/arquitetura-app.md).
+
+A comparação de impressão percorre 336 publicações nos quatro idiomas com os layouts disponíveis, incluindo soluções calculadas, revistas e cadernos.

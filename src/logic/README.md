@@ -161,3 +161,7 @@ O botão Como jogar distingue explicitamente jogadas permitidas e proibidas, inc
 ## Código legível e verificação de equivalência
 
 A lógica é formatada sem modificar operações, literais, IDs, pistas ou dados canônicos. A reserva gerada continua sob responsabilidade do gerador. Comentários explicativos devem ser em português brasileiro. Consulte o [procedimento detalhado](../../docs/engenharia/qualidade-codigo.md).
+
+## Separação de responsabilidades
+
+Os motores continuam sem dependência dos renderizadores. A adaptação de jogadas da aplicação utiliza `session-cell-actions.mjs`, `session-moves.mjs` e `session-evaluation.mjs`; a fachada `session.mjs` mantém as funções públicas. Consulte a [arquitetura](../../docs/engenharia/arquitetura-app.md).

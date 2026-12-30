@@ -202,3 +202,9 @@ O atalho Dia usa uma grade: calendário e selo de conclusão/Brasa na primeira l
 ## Código legível e verificação de equivalência
 
 Estilos, módulos de apresentação e testes usam formatação padronizada. Os templates de HTML/SVG conservam os seus literais, inclusive espaços internos. Não altere IDs de ações, chaves de armazenamento, ordem do CSS ou formato de dados ao refatorar. Consulte o [procedimento detalhado](../../docs/engenharia/qualidade-codigo.md).
+
+## Separação de responsabilidades
+
+As fachadas `session.mjs` e `boards.mjs` conservam as APIs públicas. `main.mjs` coordena a navegação e delega a apresentação ao `play-view.mjs` e `hub-view.mjs`, as operações dos cadernos ao `paper-controller.mjs`, a seleção de fases ao `campaign-dialog.mjs`, a dica ao `hint-controller.mjs` e a geração ao `random-controller.mjs`. Consulte a [arquitetura](../../docs/engenharia/arquitetura-app.md).
+
+O progresso e a impressão também têm fachadas estáveis: `hub-extras.mjs` delega textos e páginas, enquanto `print-phase.mjs` delega catálogo, tabuleiros, composição de folhas e saída nativa.

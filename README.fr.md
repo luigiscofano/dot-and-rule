@@ -1052,3 +1052,5 @@ Le raccourci Jour affiche le sceau de série ou de réussite à côté du calend
 ## Qualité du code
 
 Le développement utilise du JS/CSS et du Python lisibles, avec des commentaires utiles en portugais brésilien. Installez les outils figés avec `npm ci` et `python -m pip install -r requirements-dev.txt`. Exécutez `npm run format:check` et `python -m black --line-length 100 --check tools/*.py`. Aucune dépendance n'est ajoutée en production. Consultez le [guide du formatage, des données générées et de l’équivalence](docs/engenharia/qualidade-codigo.md).
+
+L'application sépare les contrôleurs des cahiers, indices, sélection des niveaux et génération aléatoire. Les façades gardent leurs imports existants. Consultez [l'architecture de l'application](docs/engenharia/arquitetura-app.md).
