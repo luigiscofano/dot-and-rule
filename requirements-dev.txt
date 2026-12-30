@@ -1,0 +1,2 @@
+# Formatação dos scripts Python; não é uma dependência do aplicativo.
+black==25.9.0

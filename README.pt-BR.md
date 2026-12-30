@@ -1044,3 +1044,7 @@ Além das revistas por jogo, as edições temáticas são Primeiros passos (36),
 `node --test tests/crownwake.test.mjs tests/silkmill.test.mjs`
 
 O atalho Dia mantém o selo de sequência ou conclusão ao lado do calendário, com o rótulo em uma linha separada. Em No Papel, as abas **Meus cadernos** e **Cadernos prontos** ficam visíveis na estante e no editor; alternar entre elas preserva os cadernos salvos.
+
+## Qualidade do código
+
+O desenvolvimento usa JS/CSS e Python legíveis, com comentários úteis em português brasileiro. Instale as ferramentas fixadas com `npm ci` e `python -m pip install -r requirements-dev.txt`. Execute `npm run format:check` e `python -m black --line-length 100 --check tools/*.py`. Não há nova dependência em produção. Consulte [formatação, dados gerados e testes de equivalência](docs/engenharia/qualidade-codigo.md).

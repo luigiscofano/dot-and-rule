@@ -1048,3 +1048,7 @@ Les éditions thématiques sont Premiers pas (36), Défi de la semaine (28) et P
 `node --test tests/crownwake.test.mjs tests/silkmill.test.mjs`
 
 Le raccourci Jour affiche le sceau de série ou de réussite à côté du calendrier, avec le libellé sur une ligne distincte. Sur papier, **Mes carnets** et **Carnets prêts** restent visibles dans la bibliothèque et l’éditeur ; changer d’onglet conserve les carnets enregistrés.
+
+## Qualité du code
+
+Le développement utilise du JS/CSS et du Python lisibles, avec des commentaires utiles en portugais brésilien. Installez les outils figés avec `npm ci` et `python -m pip install -r requirements-dev.txt`. Exécutez `npm run format:check` et `python -m black --line-length 100 --check tools/*.py`. Aucune dépendance n'est ajoutée en production. Consultez le [guide du formatage, des données générées et de l’équivalence](docs/engenharia/qualidade-codigo.md).

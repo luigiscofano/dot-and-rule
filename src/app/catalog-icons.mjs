@@ -25,10 +25,10 @@ const shapes = Object.freeze({
   '26': `<path d="M3 13l26 7M4 11.8l-.7 2.7M28.7 18.7l-.7 2.8M16 16.5 10.8 26h10.4L16 16.5M7 27h18"/><circle cx="7.2" cy="9.2" r="3.4"/><circle cx="24.8" cy="13.8" r="3.4" fill="currentColor"/>`, // Odd Tracks — gangorra
   '29': `<path fill="currentColor" fill-rule="evenodd" stroke="none" d="M4 16h24v12H4Zm6 3v2h12v-2Z"/><path d="m10 16-2-7 12-5 5 12m-13-4 2 1 3-4"/>`, // Split Vote
   '30': `<path fill="currentColor" fill-rule="evenodd" stroke="none" d="m6 27 5-20h10l5 20Zm4-4h12L19 9h-6Z"/><path d="m16 22 7-14"/><g fill="currentColor" stroke="none"><circle cx="6" cy="5" r="1.45"/><circle cx="16" cy="3" r="1.45"/><circle cx="26" cy="5" r="1.45"/></g>`, // Backbeat
-  '12': `<path d="m12 7 1-4h6l1 4m-8 18 1 4h6l1-4"/><circle cx="16" cy="16" r="10"/><path d="M8 16h4l2-4 3 8 2-4h5"/>`, // Pulse Ring
+  '12': `<path d="m12 7 1-4h6l1 4m-8 18 1 4h6l1-4"/><circle cx="16" cy="16" r="10"/><path d="M8 16h4l2-4 3 8 2-4h5"/>` // Pulse Ring
 });
 
 export function catalogIcon(id) {
-  if (!Object.hasOwn(shapes,id)) return '';
+  if (!Object.hasOwn(shapes, id)) return '';
   return `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${shapes[id]}</svg>`;
 }

@@ -1,0 +1,22 @@
+# Dados gerados e publicados: sua representação é controlada pelos geradores.
+offline-assets.js
+src/app/campaign.mjs
+src/app/campaign-expansion.mjs
+src/app/campaign-crownwake.mjs
+src/app/campaign-halfway-calibration.mjs
+src/app/campaign-halfway-relaxed.mjs
+src/app/campaign-silkmill.mjs
+src/app/campaign-split-vote-calibration.mjs
+src/app/campaign-tandem-calibration.mjs
+src/app/daily-crownwake.mjs
+src/app/daily-silkmill.mjs
+src/app/daily-stock.mjs
+src/app/ripple-calibration.mjs
+src/app/tutorial-data.mjs
+src/logic/random-reserve.mjs
+
+# Registro histórico e ativos de publicação não fazem parte do código mantido.
+docs/
+assets/
+data/
+node_modules/

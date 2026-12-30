@@ -223,3 +223,7 @@ as 87 combinações e identifica quedas em sinais específicos nas
 
 O [guia de assistência](modo-assistido.md) descreve os estados de prova,
 o comportamento do modo livre e os limites das buscas.
+
+## Qualidade do código
+
+[Convenções, formatação e verificações de equivalência antes de publicar](qualidade-codigo.md).
