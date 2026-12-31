@@ -186,7 +186,7 @@ O teste print-browser.mjs verifica a estante separada, filtros de categorias, in
 `node tests/play-ludo-browser.mjs` percorre os 18 jogos em 320, 390 e 1440 px, claro e escuro: valida cores das categorias, área dos botões, borda das regras, dica neutra, abertura dos diálogos e o título com ponto colorido, sem emblema decorativo. Compara os estilos computados e a geometria de Menu, Progresso, No Papel, Configurações e do seletor aberto pelo catálogo com as folhas específicas das partidas habilitadas e desabilitadas; o escopo não deve vazar para as outras páginas. A suíte principal executa essa verificação também em Firefox e WebKit.
 
 
-`node --test tests/halfway-calibration.test.mjs` certifica os 100 novos mapas de Halfway, a progressão estrita, os limites de pares/cruzamentos, as soluções e o bloqueio de interseções em modo livre e assistido, sem perder crédito histórico.
+`node --test tests/halfway-calibration.test.mjs` certifica os 100 novos mapas de Halfway, unicidade também por enumeração independente, progressão não decrescente, redução de pelo menos 30% da carga editorial em cada faixa e limites de pares, grades, cruzamentos e centros compartilhados. Testa resolução por ações reais do motor, dicas, impressão, créditos e recordes anteriores. `node tests/halfway-accessible-browser.mjs` resolve posições representativas das cinco faixas nas telas de celular e computador e verifica controles e persistência.
 
 `node tests/crownwake-marks-browser.mjs` confere o X centralizado, com dimensões proporcionais ao assento, nas fases 1 e 100, temas claro e escuro, três larguras e ciclo reversível.
 

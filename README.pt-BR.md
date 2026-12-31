@@ -579,7 +579,7 @@ Em Configurações, é possível confirmar o uso de uma dica, escolher se as reg
 
 **Progressão:** Comece refletindo pontas em torno de losangos isolados. Depois, vários pares podem disputar o mesmo ponto médio; preservar pontas e losangos ainda livres passa a decidir o jogo.
 
-Todas as 100 fases da campanha foram recalibradas: 2 pares nas fases 1–10, 3 nas 11–25, 4 nas 26–50, 5 nas 51–75, 6 nas 76–95 e 7 somente nas cinco últimas. As primeiras 25 proíbem cruzamentos, mesmo sem ajuda; depois a quantidade cresce gradualmente, com até três cruzamentos nas cinco últimas. Nenhum tabuleiro excede 6 × 6. Todas têm solução única por ligações forçadas; diários históricos e créditos de conclusão são preservados.
+As 100 fases da campanha ficaram muito mais acessíveis: um par nas fases 1–10, dois nas 11–50, três nas 51–75 e quatro nas 76–100. Grades de 3 × 3 a 5 × 5. As primeiras 25 continuam proibindo cruzamentos; as soluções até a fase 75 não têm nenhum. Somente as duas últimas têm centros compartilhados, com no máximo duas interseções na solução. Todas têm solução única por ligações forçadas, sem adivinhação. A carga editorial medida caiu aproximadamente 40–54% em todas as faixas. Diários publicados, sementes aleatórias anteriores e créditos de conclusão permanecem intactos.
 
 [![Diagrama independente de prática: Halfway](docs/edition/24-halfway/practice.png)](docs/edition/24-halfway/practice.png)
 

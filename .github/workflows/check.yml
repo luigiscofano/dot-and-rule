@@ -158,6 +158,7 @@ jobs:
             sleep 1
           done
           node tests/browser.mjs
+          node tests/halfway-accessible-browser.mjs
           node tests/click-reversal-browser.mjs
           node tests/silkmill-browser.mjs
           node tests/split-vote-majority-browser.mjs
@@ -203,6 +204,7 @@ jobs:
             sleep 1
           done
           node tests/browser.mjs
+          node tests/halfway-accessible-browser.mjs
           node tests/click-reversal-browser.mjs
           node tests/silkmill-browser.mjs
           node tests/perforate-drag-browser.mjs

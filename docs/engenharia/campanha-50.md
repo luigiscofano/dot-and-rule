@@ -103,8 +103,41 @@ A medida ordinal permanece estritamente crescente (métrica editorial,
 não uma avaliação empírica de tempo ou dificuldade humana).
 
 `campaign-halfway-calibration.mjs` conserva a revisão intermediária e
-`campaign-halfway-relaxed.mjs` é a campanha atual, construída por
+`campaign-halfway-relaxed.mjs` conserva a edição de 25/12, construída por
 `tools/build-halfway-relaxed.mjs`. As revisões distintas limpam somente
 rascunhos incompatíveis; vitórias e diários já registrados permanecem.
 A geração aleatória antiga e o calendário diário publicado mantêm a
 identidade das sementes e mapas históricos.
+
+
+### Edição mais acessível — 31 de dezembro de 2026
+
+Após novo pedido de reduzir drasticamente a dificuldade, os 100 tabuleiros
+foram substituídos por problemas mais curtos com até quatro pares.
+Os identificadores, as cinco faixas (10/15/25/25/25), as regras de
+cruzamento e os créditos são mantidos.
+
+| Faixa | Pares | Nota média anterior → nova | Redução da métrica |
+|---|---:|---:|---:|
+| Fácil | 1 | 6,00 → 3,00 | 50,0% |
+| Médio | 2 | 9,93 → 6,00 | 39,6% |
+| Difícil | 2 | 12,96 → 6,00 | 53,7% |
+| Muito difícil | 3 | 15,96 → 9,16 | 42,6% |
+| Extremo | 4 | 21,24 → 12,24 | 42,4% |
+
+As grades vão de 3 × 3 a 5 × 5. As fases 1–25 continuam com
+`noCrossings`, e até a fase 75 nenhuma solução cruza ou toca outra
+ligação. Só os dois últimos mapas apresentam centros compartilhados,
+com até duas interseções na solução. Todos os mapas são únicos,
+certificados também por uma enumeração independente de pontas, e
+resolvíveis por ligações forçadas sem adivinhação. Exercícios diferentes
+podem ter a mesma carga objetiva; a progressão é não decrescente, sem
+criar uma dificuldade artificial. Essa métrica não é tempo empiricamente
+medido em jogadores.
+
+O construtor `tools/build-halfway-accessible.mjs` gera
+`campaign-halfway-accessible.mjs`, preservando a edição anterior.
+Os recordes de mapas revisados mantêm a identificação de edição anterior,
+créditos e dias de atividade não mudam, e rascunhos incompatíveis
+reiniciam no novo mapa. Desafios diários e geração por semente
+permanecem intactos.
