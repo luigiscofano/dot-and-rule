@@ -18,7 +18,7 @@
 <details>
 <summary>Capturas e documentação</summary>
 
-O roteiro da galeria captura o catálogo diretamente na abertura, sem abrir uma partida para chegar ao menu.
+O roteiro da galeria captura o catálogo diretamente na abertura, sem abrir uma partida para chegar ao menu. Na nova primeira fase de Halfway, registra a seleção de um círculo sem resolver o único par.
 
 - `capture-gallery.mjs` registra telas reais em Playwright, inclusive o diálogo de seleção das cem fases; `gallery-webp.py` produz imagens otimizadas e o índice; `check-gallery.py` verifica a entrega.
 - `edition-data.mjs` reúne dados canônicos e textos em quatro idiomas.

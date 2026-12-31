@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { chromium, firefox, webkit } from 'playwright';
 import { getLevel, newSession, won } from '../src/app/session.mjs';
+import { campaignLevels } from '../src/app/campaign-order.mjs';
+import { revealPlayControl } from './play-controls.mjs';
 import { flowChannels } from '../src/logic/inflow.mjs';
 import { usesCellCycle, cellMark } from '../src/app/cell-cycles.mjs';
 import { playMove } from '../src/app/assist.mjs';
@@ -51,9 +53,19 @@ try {
       });
     try {
       for (const id of [...singles, ...pairs]) {
-        const level = getLevel(id + ':1');
+        // O Halfway começa com um único par. Para desfazer sem bloquear o
+        // tabuleiro pela vitória, use uma fase com pelo menos três pares.
+        const fixture =
+          id === '24' ? campaignLevels(id).find(({ data }) => data.solid.length >= 3) : null;
+        if (id === '24') assert.ok(fixture, 'Halfway precisa de uma fase com três pares');
+        const level = fixture?.data ?? getLevel(id + ':1');
         await page.goto(url + '#game-' + id);
         await page.locator('.field').waitFor();
+        if (fixture) {
+          const control = await revealPlayControl(page, 'l' + fixture.number);
+          await (phone ? control.tap() : control.click());
+          await page.locator('.catalog-campaign-dialog').waitFor({ state: 'detached' });
+        }
         console.log('Auditando', id, phone ? 'toque' : 'mouse');
         const initial = await session();
         if (pairs.includes(id)) {
