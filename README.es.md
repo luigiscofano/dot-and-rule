@@ -1054,3 +1054,5 @@ El atajo Día muestra la racha o marca de finalización junto al calendario, con
 El desarrollo usa JS/CSS y Python legibles, con comentarios útiles en portugués brasileño. Instale las herramientas fijadas con `npm ci` y `python -m pip install -r requirements-dev.txt`. Ejecute `npm run format:check` y `python -m black --line-length 100 --check tools/*.py`. No hay nuevas dependencias en producción. Consulte la [guía de formato, datos generados y equivalencia](docs/engenharia/qualidade-codigo.md).
 
 La aplicación separa los controladores de cuadernos, pistas, selección de niveles y generación aleatoria; las fachadas conservan las importaciones existentes. Consulte la [arquitectura de la aplicación](docs/engenharia/arquitetura-app.md).
+
+Los motores de Silk Mill, Crownwake, deducciones, coberturas, rutas y patrones separan generación, resolución y certificación, conservando las importaciones públicas y los resultados por semilla. Consulte el [inventario y la auditoría del código](docs/engenharia/auditoria-codigo.md).

@@ -214,3 +214,5 @@ A regressão da formatação compara DOM e capturas de todas as telas em duas la
 Na segunda revisão, `node tools/compare-session-actions.mjs PASTA_BASE` confere movimentos livres e assistidos, seleção, histórico e respostas nos jogos ativos e históricos; `node tools/check-modular-equivalence.mjs COMMIT_BASE` demonstra a equivalência das declarações relocadas e reconstrói o despachante de células. O roteiro comparativo no navegador continua verificando o produto real. Consulte a [arquitetura](../docs/engenharia/arquitetura-app.md).
 
 A comparação de impressão percorre 336 publicações nos quatro idiomas com os layouts disponíveis, incluindo soluções calculadas, revistas e cadernos.
+
+A terceira revisão também confere o inventário de declarações dos motores e 49 saídas determinísticas de geração. Use `node tools/check-engine-equivalence.mjs COMMIT_BASE` e `node tools/compare-engine-generation.mjs PASTA_BASE`, além das provas de campanha, sessão, impressão e navegador. Consulte a [auditoria](../docs/engenharia/auditoria-codigo.md).

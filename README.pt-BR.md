@@ -1050,3 +1050,5 @@ O atalho Dia mantém o selo de sequência ou conclusão ao lado do calendário, 
 O desenvolvimento usa JS/CSS e Python legíveis, com comentários úteis em português brasileiro. Instale as ferramentas fixadas com `npm ci` e `python -m pip install -r requirements-dev.txt`. Execute `npm run format:check` e `python -m black --line-length 100 --check tools/*.py`. Não há nova dependência em produção. Consulte [formatação, dados gerados e testes de equivalência](docs/engenharia/qualidade-codigo.md).
 
 A aplicação agora separa controladores de cadernos, dicas, seleção de fases e geração aleatória; as fachadas dos tabuleiros e da sessão preservam os imports existentes. Consulte a [arquitetura da aplicação](docs/engenharia/arquitetura-app.md).
+
+Os motores de Silk Mill, Crownwake, deduções, coberturas, trilhas e padrões separam geração, solução e certificação e preservam as importações públicas e as sementes. Consulte o [inventário e a auditoria do código](docs/engenharia/auditoria-codigo.md).

@@ -16,6 +16,7 @@ jobs:
           python-version: '3.12'
       - run: npm ci --ignore-scripts
       - run: npm run format:check
+      - run: node tools/audit-maintained-code.mjs --json > /tmp/auditoria-codigo.json
       - run: python -m pip install -r requirements-dev.txt
       - run: python -m black --line-length 100 --check tools/*.py
   refactor-parity:
@@ -68,6 +69,34 @@ jobs:
           node tools/compare-session-actions.mjs "$RUNNER_TEMP/modular-base"
           node tools/compare-print-format.mjs "$RUNNER_TEMP/modular-base"
           DAR_BASE_DIR="$RUNNER_TEMP/modular-base" node tests/refactor-equivalence-browser.mjs
+  engine-parity:
+    # Esta rodada permite a separação de motores e nomes locais, não diferenças
+    # nos contratos, nos dados, na lógica de busca ou nas saídas do produto.
+    if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'refatoracao/motores-auditados')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: npm install --no-save --package-lock=false playwright@1.55.1
+      - run: npx playwright install --with-deps chromium
+      - name: Comparar motores, geração e experiência antes/depois
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/engine-base" "$BASE_SHA"
+          node tools/check-engine-equivalence.mjs "$BASE_SHA"
+          node tools/compare-engine-generation.mjs "$RUNNER_TEMP/engine-base"
+          node tools/compare-campaign-format.mjs "$RUNNER_TEMP/engine-base"
+          node tools/compare-session-actions.mjs "$RUNNER_TEMP/engine-base"
+          node tools/compare-print-format.mjs "$RUNNER_TEMP/engine-base"
+          node tools/audit-maintained-code.mjs --json > "$RUNNER_TEMP/auditoria-codigo.json"
+          DAR_BASE_DIR="$RUNNER_TEMP/engine-base" node tests/refactor-equivalence-browser.mjs
   reference:
     runs-on: ubuntu-latest
     steps:

@@ -229,3 +229,5 @@ o comportamento do modo livre e os limites das buscas.
 [Convenções, formatação e verificações de equivalência antes de publicar](qualidade-codigo.md).
 
 - [Arquitetura da aplicação e prova de equivalência da segunda revisão](arquitetura-app.md).
+
+- [Inventário por arquivo, relatório por função e auditoria dos motores na terceira revisão](auditoria-codigo.md).

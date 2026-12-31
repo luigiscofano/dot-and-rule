@@ -99,3 +99,7 @@ ela confere declarações relocadas, referências léxicas e o despachante
 reconstituído, verifica os literais de apresentação e executa ambas as versões
 em campanhas, jogadas e navegador. Não desative a prova da primeira revisão
 para aceitar mudanças de arquitetura.
+
+## Terceira revisão: motores e inventário
+
+A [auditoria técnica](auditoria-codigo.md) descreve a separação da geração das regras, os vínculos léxicos comparados e as funções ainda densas por razões documentadas. O workflow `engine-parity` mantém as verificações de produto e acrescenta a comparação dos geradores.

@@ -1054,3 +1054,5 @@ The Daily shortcut keeps its streak or completion badge beside the calendar, wit
 Development uses readable JS/CSS and Python, with purposeful Brazilian Portuguese comments. Install the pinned development tools with `npm ci` and `python -m pip install -r requirements-dev.txt`. Run `npm run format:check` and `python -m black --line-length 100 --check tools/*.py`. This does not add a production dependency. See [formatting, generated assets and parity checks](docs/engenharia/qualidade-codigo.md).
 
 The application now has explicit controllers for printing, hints, campaign selection and random generation; session and board modules retain their original public imports. See the [application architecture](docs/engenharia/arquitetura-app.md).
+
+The puzzle engines for Silk Mill, Crownwake, deductions, covers, trails, and pattern grids separate generation from solving and certification, keeping the same public imports and seeded results. See the [source inventory and audit](docs/engenharia/auditoria-codigo.md).
