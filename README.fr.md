@@ -1056,3 +1056,5 @@ Le développement utilise du JS/CSS et du Python lisibles, avec des commentaires
 L'application sépare les contrôleurs des cahiers, indices, sélection des niveaux et génération aléatoire. Les façades gardent leurs imports existants. Consultez [l'architecture de l'application](docs/engenharia/arquitetura-app.md).
 
 Les moteurs de Silk Mill, Crownwake, déductions, couvertures, parcours et motifs séparent génération, résolution et certification, sans modifier les imports publics ni les résultats des graines. Consultez l’[inventaire et l’audit du code](docs/engenharia/auditoria-codigo.md).
+
+La quatrième révision sépare les commandes, le rendu du catalogue/de la partie et les couches SVG des règles rapides. Consultez l’[équivalence des flux et dessins](docs/engenharia/fluxos-e-desenhos.md).

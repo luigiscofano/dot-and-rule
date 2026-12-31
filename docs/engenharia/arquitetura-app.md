@@ -141,3 +141,7 @@ intactos quando a quebra de linha poderia mudar o resultado. Isso explica
 algumas linhas longas restantes: não representam funções compactadas nem
 uma versão minificada. O código de execução foi separado por responsabilidade
 e os parâmetros de funções de renderização/jogada usam nomes descritivos.
+
+## Fluxos e ilustrações
+
+As duas rotinas de renderização (hub e partida) agora são explícitas. O clique passa, em ordem, pelos controles comuns, páginas gerais, controles da partida e ações do tabuleiro. O renderizador de regras rápidas separa as primitivas da geometria comum e das camadas de regra específicas. Consulte a [quarta revisão](fluxos-e-desenhos.md) para a prova de equivalência.

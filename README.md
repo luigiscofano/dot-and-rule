@@ -1056,3 +1056,5 @@ Development uses readable JS/CSS and Python, with purposeful Brazilian Portugues
 The application now has explicit controllers for printing, hints, campaign selection and random generation; session and board modules retain their original public imports. See the [application architecture](docs/engenharia/arquitetura-app.md).
 
 The puzzle engines for Silk Mill, Crownwake, deductions, covers, trails, and pattern grids separate generation from solving and certification, keeping the same public imports and seeded results. See the [source inventory and audit](docs/engenharia/auditoria-codigo.md).
+
+The fourth review separates the command dispatch, hub/game rendering and quick-rule SVG drawing layers. See the [flow and illustration parity checks](docs/engenharia/fluxos-e-desenhos.md).

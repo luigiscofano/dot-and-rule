@@ -210,3 +210,5 @@ As fachadas `session.mjs` e `boards.mjs` conservam as APIs públicas. `main.mjs`
 O progresso e a impressão também têm fachadas estáveis: `hub-extras.mjs` delega textos e páginas, enquanto `print-phase.mjs` delega catálogo, tabuleiros, composição de folhas e saída nativa.
 
 As regras dos seis motores recém-auditados continuam acessadas pelos mesmos imports públicos, sem alterar desenhos, sessões ou estilos. Consulte a [auditoria de todo o código](../../docs/engenharia/auditoria-codigo.md).
+
+A delegação de clique separa ações comuns, páginas gerais, controles da partida e jogadas. O desenho didático de regras rápidas utiliza as primitivas de `quick-rule-drawing.mjs`, a geometria comum de `quick-rule-board.mjs`, as camadas específicas e as variantes circulares/de tear. A fachada `quick-rule-plates.mjs` conserva a assinatura. Consulte a [prova de fluxos e desenhos](../../docs/engenharia/fluxos-e-desenhos.md).

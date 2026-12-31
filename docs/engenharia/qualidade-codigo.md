@@ -103,3 +103,7 @@ para aceitar mudanças de arquitetura.
 ## Terceira revisão: motores e inventário
 
 A [auditoria técnica](auditoria-codigo.md) descreve a separação da geração das regras, os vínculos léxicos comparados e as funções ainda densas por razões documentadas. O workflow `engine-parity` mantém as verificações de produto e acrescenta a comparação dos geradores.
+
+## Quarta revisão: apresentação e controle
+
+A [prova de fluxos e desenhos](fluxos-e-desenhos.md) recompõe integralmente o main e testa as ilustrações das regras rápidas. O workflow `flow-parity` utiliza estas verificações sem remover as modalidades anteriores.

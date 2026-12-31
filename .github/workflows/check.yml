@@ -97,6 +97,32 @@ jobs:
           node tools/compare-print-format.mjs "$RUNNER_TEMP/engine-base"
           node tools/audit-maintained-code.mjs --json > "$RUNNER_TEMP/auditoria-codigo.json"
           DAR_BASE_DIR="$RUNNER_TEMP/engine-base" node tests/refactor-equivalence-browser.mjs
+  flow-parity:
+    # Reconstrói os handlers originais antes de executar o aplicativo real.
+    if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'refatoracao/fluxos-e-desenhos')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: npm install --no-save --package-lock=false playwright@1.55.1
+      - run: npx playwright install --with-deps chromium
+      - name: Comparar a ordem de efeitos e os desenhos didáticos
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/flow-base" "$BASE_SHA"
+          node tools/check-flow-equivalence.mjs "$BASE_SHA"
+          node tools/compare-rule-plates.mjs "$RUNNER_TEMP/flow-base"
+          node tools/compare-campaign-format.mjs "$RUNNER_TEMP/flow-base"
+          node tools/compare-session-actions.mjs "$RUNNER_TEMP/flow-base"
+          node tools/compare-print-format.mjs "$RUNNER_TEMP/flow-base"
+          DAR_BASE_DIR="$RUNNER_TEMP/flow-base" node tests/refactor-equivalence-browser.mjs
   reference:
     runs-on: ubuntu-latest
     steps:

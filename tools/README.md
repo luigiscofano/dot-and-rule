@@ -101,3 +101,5 @@ Use `npm run format:check` para ferramentas JS e `python -m black --line-length 
 `compare-print-format.mjs` compara as folhas, revistas e cadernos das duas versões, incluindo HTML/SVG e soluções calculadas.
 
 `audit-maintained-code.mjs` inventaria arquivos, declarações CSS, etapas de CI e funções, inclusive Python por meio de `audit-python-functions.py`. `check-engine-equivalence.mjs` e `compare-engine-generation.mjs` verificam as fachadas e a equivalência da geração após a terceira revisão. Consulte a [auditoria](../docs/engenharia/auditoria-codigo.md).
+
+`check-flow-equivalence.mjs` reconstrói a árvore original completa do main a partir dos novos controladores. `compare-rule-plates.mjs` compara cada ilustração didática em quatro idiomas. Consulte a [quarta revisão](../docs/engenharia/fluxos-e-desenhos.md).

@@ -231,3 +231,5 @@ o comportamento do modo livre e os limites das buscas.
 - [Arquitetura da aplicação e prova de equivalência da segunda revisão](arquitetura-app.md).
 
 - [Inventário por arquivo, relatório por função e auditoria dos motores na terceira revisão](auditoria-codigo.md).
+
+- [Quarta revisão: fluxos de apresentação e desenhos didáticos](fluxos-e-desenhos.md).
