@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { playMove } from '../src/app/assist.mjs';
 import { usesCellCycle, cellMark } from '../src/app/cell-cycles.mjs';
 import { getLevel, games, newSession, undo } from '../src/app/session.mjs';
+import { campaignLevels } from '../src/app/campaign-order.mjs';
 import { flowChannels } from '../src/logic/inflow.mjs';
 import { solveCovers } from '../src/logic/covers.mjs';
 import { solveRings } from '../src/logic/rings.mjs';
@@ -64,7 +65,12 @@ test('cada jogo ativo suporta retornar ao estado vazio ou cancelar a ação loca
 
 for (const id of pairs)
   test(id + ' cancela seleção e remove pares por ambas as pontas sem afetar outras jogadas', () => {
-    const level = getLevel(id + ':1'),
+    // O primeiro mapa de Halfway tem só um par; escolha uma fase com
+    // três pares para testar a remoção sem perder outra ligação.
+    const fixture =
+      id === '24' ? campaignLevels(id).find(({ data }) => data.solid.length >= 3) : null;
+    if (id === '24') assert.ok(fixture, 'Halfway precisa de uma fase com três pares');
+    const level = fixture?.data ?? getLevel(id + ':1'),
       [first, second] = pairSolution(id, level);
     for (const assisted of [false, true])
       for (const endpoint of first) {
