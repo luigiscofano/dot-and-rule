@@ -526,42 +526,51 @@ function render() {
   const mast = `<header class="${viewingHub ? 'menu-mast' : 'play-mast'}">${mastBrand}${viewingHub || wideGame.matches ? settings : ''}</header>`;
 
   if (viewingHub) {
-    // Retira o estilo da partida ao retornar a qualquer página geral.
-    delete root.dataset.playCategory;
-    victoryFrame = null;
-    victoryRecord = null;
-    clock.pause();
-    clockKey = null;
-    liveStatus.textContent = '';
-    const stored = writeSave(storage, save);
-    const date = new Date();
-    catalogDate = hub === 'menu' || hub === 'progress' ? dailyStamp(date) : null;
-    const view = renderHubView({
-      hub,
-      t,
-      save,
-      language,
-      languageOptions,
-      date,
-      groups,
-      numbers,
-      progress: {
-        progressOrder,
-        progressTier,
-        progressExpanded,
-        recordGame,
-        recordMode,
-        recordExpanded
-      },
-      paperController
-    });
-    root.innerHTML =
-      mast +
-      hubNavigation(action, t, hub) +
-      view +
-      (!stored ? `<p role="status">${t('saveError')}</p>` : '');
+    renderHubScreen(mast, language);
     return;
   }
+  renderActiveGame(mast, language);
+}
+// Renderização das páginas gerais, sem depender do tabuleiro ativo.
+function renderHubScreen(mast, language) {
+  // Retira o estilo da partida ao retornar a qualquer página geral.
+  delete root.dataset.playCategory;
+  victoryFrame = null;
+  victoryRecord = null;
+  clock.pause();
+  clockKey = null;
+  liveStatus.textContent = '';
+  const stored = writeSave(storage, save);
+  const date = new Date();
+  catalogDate = hub === 'menu' || hub === 'progress' ? dailyStamp(date) : null;
+  const view = renderHubView({
+    hub,
+    t,
+    save,
+    language,
+    languageOptions,
+    date,
+    groups,
+    numbers,
+    progress: {
+      progressOrder,
+      progressTier,
+      progressExpanded,
+      recordGame,
+      recordMode,
+      recordExpanded
+    },
+    paperController
+  });
+  root.innerHTML =
+    mast +
+    hubNavigation(action, t, hub) +
+    view +
+    (!stored ? `<p role="status">${t('saveError')}</p>` : '');
+  return;
+}
+// Renderização da partida: relógio, vitória, persistência e apresentação.
+function renderActiveGame(mast, language) {
   const session = gameState(),
     game = gameFor(currentGameId()),
     done = won(currentGameId(), level, session);
@@ -621,6 +630,7 @@ function render() {
     controls: { t, id: currentGameId, renderHint: hintController.render, showGameOptions }
   });
 }
+
 installPerforateDrag(root, {
   current: () => {
     if (viewingHub || currentGameId() !== '22') return null;
@@ -640,33 +650,24 @@ installPerforateDrag(root, {
 });
 // A delegação mantém os controles válidos quando uma tela é recriada em render().
 // Primeiro resolve navegação e diálogos, depois as jogadas e o histórico.
-root.addEventListener('click', (event) => {
-  const pressed = event.target.closest('button[data-action]');
-  if (!pressed) {
-    if (openPanel === 'levels' && !event.target.closest('.play-phase')) {
-      openPanel = null;
-      render();
-    }
-    return;
-  }
-  // O destaque diário reutiliza exatamente o destino do cartão correspondente.
-  const actionId = pressed.dataset.action.replace(/^featured-daily-(\d{2})$/, 'g$1');
+// Ações globais, impressão, dica, exportação e preferências.
+function handleCommonClick(actionId, event) {
   if (actionId === 'print-phase' && !viewingHub) {
     printPhase(save.active, level, languages.indexOf(save.lang));
-    return;
+    return true;
   }
   if (actionId === 'hint') {
     hintController.request(event.detail === 0);
-    return;
+    return true;
   }
   if (viewingHub && hub === 'settings' && actionId === 'backup-export') {
     mergeLatestPersonalBests(storage, save);
     downloadBackup(save, booklets);
-    return;
+    return true;
   }
   if (viewingHub && hub === 'settings' && actionId === 'backup-import') {
     root.querySelector('#backup-file')?.click();
-    return;
+    return true;
   }
   if (viewingHub && hub === 'settings' && actionId.startsWith('preference-theme-')) {
     changeMenuPreference(
@@ -674,20 +675,25 @@ root.addEventListener('click', (event) => {
       actionId.slice('preference-theme-'.length),
       `[data-action="${actionId}"]`
     );
-    return;
+    return true;
   }
   if (actionId === 'theme') {
     save.theme = isDark() ? 'light' : 'dark';
     render();
     if (event.detail === 0) root.querySelector('[data-action="theme"]')?.focus();
-    return;
+    return true;
   }
+  return false;
+}
+
+// Navegação, progresso, papel, campanha e calendário.
+function handleHubClick(actionId, event) {
   if (viewingHub && actionId.startsWith('view-')) {
     switchHub(actionId.slice(5));
-    return;
+    return true;
   }
   if (viewingHub && hub === 'progress' && actionId === 'progress-reorder') {
-    if (progressOrderDialog?.open) return;
+    if (progressOrderDialog?.open) return true;
     progressOrderDialog = openProgressOrder({
       order: progressOrder,
       defaults: defaultProgressOrder,
@@ -705,9 +711,9 @@ root.addEventListener('click', (event) => {
         root.querySelector('[data-action="progress-reorder"]')?.focus({ preventScroll: true });
       }
     });
-    return;
+    return true;
   }
-  if (viewingHub && hub === 'paper' && paperController.handleClick(actionId)) return;
+  if (viewingHub && hub === 'paper' && paperController.handleClick(actionId)) return true;
   if (
     viewingHub &&
     (hub === 'menu' || hub === 'progress') &&
@@ -715,10 +721,10 @@ root.addEventListener('click', (event) => {
   ) {
     const game = gameFor(actionId.slice(-2));
     if (game) campaignSelection.show(game, actionId);
-    return;
+    return true;
   }
   if (viewingHub && hub === 'menu' && /^daily-calendar-\d{2}$/.test(actionId)) {
-    if (dailyCalendar?.dialog.open) return;
+    if (dailyCalendar?.dialog.open) return true;
     const game = gameFor(actionId.slice(-2));
     if (game) {
       const calendar = openDailyCalendar({
@@ -742,7 +748,7 @@ root.addEventListener('click', (event) => {
         { once: true }
       );
     }
-    return;
+    return true;
   }
   if (actionId === 'menu' || (viewingHub && hub === 'menu' && /^g\d{2}$/.test(actionId))) {
     randomGeneration.cancel();
@@ -752,27 +758,32 @@ root.addEventListener('click', (event) => {
       routeFromLocation();
     } else {
       const game = gameFor(actionId.slice(1));
-      if (!game) return;
+      if (!game) return true;
       const today = dailyPuzzle(new Date(), game.id);
       if (today) go(today.key);
       else {
         campaignSelection.show(game, actionId);
-        return;
+        return true;
       }
     }
     renderScreen(event.detail === 0);
-    return;
+    return true;
   }
+  return false;
+}
+
+// Controles da partida que não modificam diretamente o tabuleiro.
+function handleGameControlsClick(actionId, event, pressed) {
   if (actionId === 'levels') {
     campaignSelection.show(gameFor(currentGameId()), actionId);
-    return;
+    return true;
   }
   if (actionId === 'options') {
     openPanel = openPanel === actionId ? null : actionId;
     render();
     if (openPanel !== 'options')
       root.querySelector(`[data-action="${actionId}"]`)?.focus({ preventScroll: true });
-    return;
+    return true;
   }
   if (actionId === 'daily-game') {
     const today = dailyPuzzle(new Date(), currentGameId());
@@ -781,11 +792,11 @@ root.addEventListener('click', (event) => {
       go(today.key);
       renderScreen(event.detail === 0);
     }
-    return;
+    return true;
   }
   if (actionId === 'restart') {
     askRestart();
-    return;
+    return true;
   }
   if (actionId === 'try-first' && !viewingHub) {
     const first = campaignLevels(currentGameId())[0];
@@ -795,7 +806,7 @@ root.addEventListener('click', (event) => {
       go(campaignKey(currentGameId(), first.number));
       renderScreen(true);
     }
-    return;
+    return true;
   }
   if (actionId.startsWith('random-band-') && !viewingHub) {
     const choice = actionId.slice('random-band-'.length);
@@ -805,11 +816,11 @@ root.addEventListener('click', (event) => {
       randomGeneration.generate(choice, event.detail === 0);
       render();
     }
-    return;
+    return true;
   }
   if (actionId === 'share-result' && !viewingHub) {
     const s = gameState();
-    if (!won(currentGameId(), level, s)) return;
+    if (!won(currentGameId(), level, s)) return true;
     const round = dailyFromKey(save.active);
     const [, value, seed] = save.active.split(':');
     const phase = round
@@ -833,8 +844,13 @@ root.addEventListener('click', (event) => {
       t,
       opener: pressed
     });
-    return;
+    return true;
   }
+  return false;
+}
+
+// Após os controles anteriores, aplica a jogada e restaura o foco.
+function handleBoardClick(actionId, event) {
   const panelBeforeAction = openPanel;
   openPanel = null;
   const s = gameState(),
@@ -933,6 +949,23 @@ root.addEventListener('click', (event) => {
       preventScroll: changesScreen || actionId === 'hint'
     });
   }
+}
+
+root.addEventListener('click', (event) => {
+  const pressed = event.target.closest('button[data-action]');
+  if (!pressed) {
+    if (openPanel === 'levels' && !event.target.closest('.play-phase')) {
+      openPanel = null;
+      render();
+    }
+    return;
+  }
+  // O destaque diário reutiliza exatamente o destino do cartão correspondente.
+  const actionId = pressed.dataset.action.replace(/^featured-daily-(\d{2})$/, 'g$1');
+  if (handleCommonClick(actionId, event)) return;
+  if (handleHubClick(actionId, event)) return;
+  if (handleGameControlsClick(actionId, event, pressed)) return;
+  handleBoardClick(actionId, event);
 });
 root.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && (openPanel || randomOpen) && event.target.closest('.intro')) {

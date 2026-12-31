@@ -1877,6 +1877,10 @@ try {
     await page.locator('.tutorial[open]').waitFor();
     await page.locator('.tutorial header button').click();
     assert.equal(await page.locator('.tutorial[open]').count(), 0);
+    // O evento close remove o diálogo e restaura o foco depois de close().
+    // Aguardar essa transição evita que Enter seja recebido pelo abridor do tutorial.
+    await page.locator('.tutorial').waitFor({ state: 'detached' });
+    assert.equal(await page.evaluate(() => document.activeElement?.dataset.action), 'tutorial');
     await press('theme');
     await press('assist');
     assert.equal(await assist.getAttribute('aria-pressed'), 'true');

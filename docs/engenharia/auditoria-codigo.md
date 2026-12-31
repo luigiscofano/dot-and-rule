@@ -110,3 +110,7 @@ algoritmos. Não se deve afirmar equivalência em combinações que não foram
 executadas: aparelhos físicos, Safari instalado, impressão física e todos
 os ambientes do usuário ainda exigem validação. Os resultados automatizados
 e os limites ficam visíveis na CI e não substituem testes em dispositivos reais.
+
+## Atualização na quarta revisão
+
+Os dois principais trechos densos destacados acima (delegação de clique e geometria didática) foram separados posteriormente. A lista histórica de pendências da terceira revisão registra o estado em que a decisão foi tomada. Veja a [quarta revisão](fluxos-e-desenhos.md); o inventário CSV foi atualizado para refletir os novos módulos.

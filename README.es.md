@@ -1056,3 +1056,5 @@ El desarrollo usa JS/CSS y Python legibles, con comentarios útiles en portugué
 La aplicación separa los controladores de cuadernos, pistas, selección de niveles y generación aleatoria; las fachadas conservan las importaciones existentes. Consulte la [arquitectura de la aplicación](docs/engenharia/arquitetura-app.md).
 
 Los motores de Silk Mill, Crownwake, deducciones, coberturas, rutas y patrones separan generación, resolución y certificación, conservando las importaciones públicas y los resultados por semilla. Consulte el [inventario y la auditoría del código](docs/engenharia/auditoria-codigo.md).
+
+La cuarta revisión separa los comandos, la presentación del catálogo/partida y las capas SVG de las reglas rápidas. Consulte la [equivalencia de flujos y dibujos](docs/engenharia/fluxos-e-desenhos.md).

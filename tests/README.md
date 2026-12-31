@@ -216,3 +216,11 @@ Na segunda revisão, `node tools/compare-session-actions.mjs PASTA_BASE` confere
 A comparação de impressão percorre 336 publicações nos quatro idiomas com os layouts disponíveis, incluindo soluções calculadas, revistas e cadernos.
 
 A terceira revisão também confere o inventário de declarações dos motores e 49 saídas determinísticas de geração. Use `node tools/check-engine-equivalence.mjs COMMIT_BASE` e `node tools/compare-engine-generation.mjs PASTA_BASE`, além das provas de campanha, sessão, impressão e navegador. Consulte a [auditoria](../docs/engenharia/auditoria-codigo.md).
+
+A quarta revisão compara 424 SVGs didáticos e reconstrói os fluxos de renderização/clique do main. Execute `node tools/check-flow-equivalence.mjs COMMIT_BASE` e `node tools/compare-rule-plates.mjs PASTA_BASE`. Os cenários de navegador permanecem obrigatórios.
+
+No teste longo de navegação, o fechamento do tutorial aguarda a remoção pelo evento
+`close` e confere o foco devolvido ao botão original antes de pressionar Enter
+no seletor de tema. Isso evita uma corrida do próprio teste, reproduzida também
+na versão original com Chromium 140: o foco podia retornar ao tutorial após o
+teste selecionar o tema, fazendo Enter reabrir o diálogo. A aplicação não muda.
