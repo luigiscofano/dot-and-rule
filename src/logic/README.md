@@ -157,3 +157,7 @@ ligações plausíveis, cruzamentos de restrições e profundidade de percurso.
 ### Regras completas e dica de revisão
 
 O botão Como jogar distingue explicitamente jogadas permitidas e proibidas, incluindo casos-limite, nos quatro idiomas. O cartão de regras rápidas complementa os exemplos ilustrados com os totais e restrições essenciais. Quando a posição é comprovadamente impossível, a dica destaca em conjunto as marcas incompatíveis e as pontas ou regiões implicadas; explica a impossibilidade e indica como revisar, sem penalizar uma posição não verificada. A dica não modifica o estado nem o histórico.
+
+## Código legível e verificação de equivalência
+
+A lógica é formatada sem modificar operações, literais, IDs, pistas ou dados canônicos. A reserva gerada continua sob responsabilidade do gerador. Comentários explicativos devem ser em português brasileiro. Consulte o [procedimento detalhado](../../docs/engenharia/qualidade-codigo.md).

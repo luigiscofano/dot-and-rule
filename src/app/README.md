@@ -198,3 +198,7 @@ Halfway usa `campaign-halfway-relaxed.mjs` para os 100 mapas recalibrados. O mod
 
 - Split Vote interpreta cada pista como maioria real (três **ou quatro** símbolos iguais, ou exatamente dois de cada em =). O mesmo intervalo valida assistência, vitória, realce visual e texto acessível. A revisão recalibra mapas não dedutíveis, preservando IDs, larguras, faixas e créditos; rascunhos de versões incompatíveis não são restaurados.
 O atalho Dia usa uma grade: calendário e selo de conclusão/Brasa na primeira linha, rótulo na segunda, sem sobreposição. Em No Papel, as abas Meus cadernos e Cadernos prontos compartilham posição, estado selecionado e foco em todos os estados (estante vazia, biblioteca, editor e revistas); alternar não descarta os dados salvos.
+
+## Código legível e verificação de equivalência
+
+Estilos, módulos de apresentação e testes usam formatação padronizada. Os templates de HTML/SVG conservam os seus literais, inclusive espaços internos. Não altere IDs de ações, chaves de armazenamento, ordem do CSS ou formato de dados ao refatorar. Consulte o [procedimento detalhado](../../docs/engenharia/qualidade-codigo.md).

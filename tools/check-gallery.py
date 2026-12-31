@@ -1,4 +1,5 @@
 """Verifica o manifesto editorial e as imagens geradas pelo navegador."""
+
 import json
 import re
 import sys
@@ -8,10 +9,20 @@ from pathlib import Path
 from PIL import Image
 
 repository = Path(__file__).resolve().parents[1]
-expected_games = set(json.loads(subprocess.check_output(
-    ['node', '--input-type=module', '-e',
-     'import {games} from "./src/app/session.mjs"; console.log(JSON.stringify(games.map(g=>g.id)))'],
-    cwd=repository, text=True)))
+expected_games = set(
+    json.loads(
+        subprocess.check_output(
+            [
+                "node",
+                "--input-type=module",
+                "-e",
+                'import {games} from "./src/app/session.mjs"; console.log(JSON.stringify(games.map(g=>g.id)))',
+            ],
+            cwd=repository,
+            text=True,
+        )
+    )
+)
 expected_screens = {"menu", "levels", "random", "theme", "hint", "tutorial"}
 devices = {"desktop": 1440, "mobile": 390}
 variants = {("light", "initial"), ("dark", "interaction")}
@@ -20,7 +31,11 @@ variants = {("light", "initial"), ("dark", "interaction")}
 def check(root):
     # A galeria versionada guarda uma edição histórica anterior a Backbeat,
     # Crownwake e Silk Mill; a captura nova da CI cobre o catálogo completo.
-    edition_ids = (expected_games - {'30','31','32'}) | {'02','04','10','11','12','17','23'} if root.resolve() == repository/'docs'/'galeria' else expected_games
+    edition_ids = (
+        (expected_games - {"30", "31", "32"}) | {"02", "04", "10", "11", "12", "17", "23"}
+        if root.resolve() == repository / "docs" / "galeria"
+        else expected_games
+    )
     manifest = json.loads((root / "capturas.json").read_text(encoding="utf-8"))
     readme = (root / "README.md").read_text(encoding="utf-8")
     records = manifest["records"]

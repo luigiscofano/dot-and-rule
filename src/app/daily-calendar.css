@@ -1,136 +1,225 @@
 .daily-calendar-trigger {
-  width:44px;
-  min-height:44px;
-  justify-self:end;
-  display:grid;
-  place-items:center;
-  color:var(--fade);
-  background:var(--paper);
-  border:1px solid var(--fine);
-  border-radius:7px;
+  width: 44px;
+  min-height: 44px;
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  color: var(--fade);
+  background: var(--paper);
+  border: 1px solid var(--fine);
+  border-radius: 7px;
 }
-.daily-calendar-trigger:hover, .daily-calendar-dialog button:not(:disabled):hover { background:var(--wash); }
-.daily-calendar-trigger > svg { width:21px; height:21px; }
+.daily-calendar-trigger:hover,
+.daily-calendar-dialog button:not(:disabled):hover {
+  background: var(--wash);
+}
+.daily-calendar-trigger > svg {
+  width: 21px;
+  height: 21px;
+}
 /* O selo ocupa espaço próprio na faixa do calendário, sem sobrepor o rótulo. */
 .catalog-daily-mark {
-  display:grid; place-items:center;
-  box-sizing:border-box; width:15px; height:15px; border:1px solid currentColor;
-  border-radius:50%; background:var(--paper); color:var(--ink); pointer-events:none;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 15px;
+  height: 15px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  pointer-events: none;
 }
-.catalog-daily-mark[data-marker=streak] { color:var(--red); }
-.catalog-daily-mark > svg { width:11px; height:11px; display:block; }
+.catalog-daily-mark[data-marker='streak'] {
+  color: var(--red);
+}
+.catalog-daily-mark > svg {
+  width: 11px;
+  height: 11px;
+  display: block;
+}
 .daily-calendar-dialog {
-  box-sizing:border-box;
-  width:min(410px,calc(100% - 12px));
-  max-width:none;
-  padding:12px;
-  max-height:calc(100% - 20px);
-  overflow:auto;
-  color:var(--ink);
-  background:var(--paper);
-  border:1px solid var(--structure);
-  border-radius:9px;
+  box-sizing: border-box;
+  width: min(410px, calc(100% - 12px));
+  max-width: none;
+  padding: 12px;
+  max-height: calc(100% - 20px);
+  overflow: auto;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--structure);
+  border-radius: 9px;
 }
-.daily-calendar-dialog::backdrop { background:#151410a0; }
+.daily-calendar-dialog::backdrop {
+  background: #151410a0;
+}
 .daily-calendar-header {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0;
-  border:0;
-  gap:4px 8px;
-  flex-wrap:nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  border: 0;
+  gap: 4px 8px;
+  flex-wrap: nowrap;
 }
-.daily-calendar-header h2 { margin:0; font:700 20px/1.17 var(--serif); overflow-wrap:anywhere; }
-.daily-calendar-header h2 span { font-size:.8em; color:var(--fade); }
-.daily-calendar-dialog p { margin:4px 0 8px; color:var(--fade); font-size:.89rem; }
+.daily-calendar-header h2 {
+  margin: 0;
+  font: 700 20px/1.17 var(--serif);
+  overflow-wrap: anywhere;
+}
+.daily-calendar-header h2 span {
+  font-size: 0.8em;
+  color: var(--fade);
+}
+.daily-calendar-dialog p {
+  margin: 4px 0 8px;
+  color: var(--fade);
+  font-size: 0.89rem;
+}
 .daily-calendar-dialog button {
-  margin:0;
-  border:1px solid transparent;
-  background:transparent;
-  border-radius:6px;
+  margin: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 6px;
 }
-.daily-calendar-header button, .daily-calendar-nav button {
-  width:44px;
-  height:44px;
-  flex:0 0 44px;
-  padding:0;
-  color:var(--ink);
-  font-size:23px;
+.daily-calendar-header button,
+.daily-calendar-nav button {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  padding: 0;
+  color: var(--ink);
+  font-size: 23px;
 }
 .daily-calendar-nav {
-  display:grid;
-  grid-template-columns:44px minmax(0,1fr) 44px;
-  align-items:center;
-  text-align:center;
-  border-block:1px solid var(--fine);
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  text-align: center;
+  border-block: 1px solid var(--fine);
 }
-.daily-calendar-nav button:disabled { opacity:.42; cursor:default; }
+.daily-calendar-nav button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
 .daily-calendar-nav h3 {
-  margin:0;
-  font-size:1rem;
-  text-transform:capitalize;
-  overflow-wrap:anywhere;
+  margin: 0;
+  font-size: 1rem;
+  text-transform: capitalize;
+  overflow-wrap: anywhere;
 }
 .daily-calendar-dialog table {
-  border-spacing:2px;
-  table-layout:fixed;
-  width:100%;
-  text-align:center;
+  border-spacing: 2px;
+  table-layout: fixed;
+  width: 100%;
+  text-align: center;
 }
-.daily-calendar-dialog th { color:var(--fade); font-size:.73rem; min-width:0; }
-.daily-calendar-dialog th abbr { text-decoration:none; }
-.daily-calendar-dialog td { padding:0; }
+.daily-calendar-dialog th {
+  color: var(--fade);
+  font-size: 0.73rem;
+  min-width: 0;
+}
+.daily-calendar-dialog th abbr {
+  text-decoration: none;
+}
+.daily-calendar-dialog td {
+  padding: 0;
+}
 .daily-calendar-day {
-  display:grid;
-  grid-auto-flow:column;
-  justify-content:center;
-  align-items:center;
-  gap:1px;
-  width:100%;
-  min-height:38px;
-  padding:2px 0;
-  font-variant-numeric:tabular-nums;
-  font-size:.86rem;
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1px;
+  width: 100%;
+  min-height: 38px;
+  padding: 2px 0;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.86rem;
 }
 .daily-day-marker {
-  box-sizing:border-box;
-  display:grid;
-  place-items:center;
-  width:12px;
-  height:12px;
-  border:1px solid var(--fade);
-  border-radius:50%;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--fade);
+  border-radius: 50%;
 }
-.daily-day-marker[data-marker="solved"] {
-  color:var(--paper);
-  background:var(--ink);
-  border-color:var(--ink);
+.daily-day-marker[data-marker='solved'] {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
 }
-.daily-day-marker[data-marker="streak"] {
-  color:var(--red);
-  border:0;
+.daily-day-marker[data-marker='streak'] {
+  color: var(--red);
+  border: 0;
 }
-.daily-day-marker svg { width:9px; height:9px; }
-.daily-day-marker[data-marker="streak"] svg { width:13px; height:13px; }
-.daily-calendar-dialog .daily-calendar-day[aria-current="date"] { border-color:var(--ink); font-weight:700; }
-.daily-calendar-day[data-solved] { color:var(--red); font-weight:700; }
-.daily-calendar-unavailable { color:var(--fade); opacity:.67; }
+.daily-day-marker svg {
+  width: 9px;
+  height: 9px;
+}
+.daily-day-marker[data-marker='streak'] svg {
+  width: 13px;
+  height: 13px;
+}
+.daily-calendar-dialog .daily-calendar-day[aria-current='date'] {
+  border-color: var(--ink);
+  font-weight: 700;
+}
+.daily-calendar-day[data-solved] {
+  color: var(--red);
+  font-weight: 700;
+}
+.daily-calendar-unavailable {
+  color: var(--fade);
+  opacity: 0.67;
+}
 .daily-calendar-sr {
-  position:absolute;
-  width:1px;
-  height:1px;
-  margin:-1px;
-  overflow:hidden;
-  clip-path:inset(50%);
-  white-space:nowrap;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* O dia e a marca ficam em duas linhas, sem disputar espaço com a coluna vizinha. */
-.daily-calendar-day{grid-auto-flow:row;justify-items:center;gap:2px;min-height:45px;}
-.daily-day-marker{width:15px;height:15px;}
-.daily-day-marker svg{width:11px;height:11px;}
-.daily-day-marker[data-marker="streak"] svg{width:15px;height:15px;}
-.daily-day-marker[data-marker="solved"]{background:transparent;color:var(--red);border-color:var(--red);}
-.calendar-streak{margin-top:12px;padding:12px 2px 2px;border-top:1px solid var(--fine);display:flex;align-items:center;gap:8px;font-size:.9rem;}
-.calendar-streak svg{width:24px;height:24px;color:var(--red);}
+.daily-calendar-day {
+  grid-auto-flow: row;
+  justify-items: center;
+  gap: 2px;
+  min-height: 45px;
+}
+.daily-day-marker {
+  width: 15px;
+  height: 15px;
+}
+.daily-day-marker svg {
+  width: 11px;
+  height: 11px;
+}
+.daily-day-marker[data-marker='streak'] svg {
+  width: 15px;
+  height: 15px;
+}
+.daily-day-marker[data-marker='solved'] {
+  background: transparent;
+  color: var(--red);
+  border-color: var(--red);
+}
+.calendar-streak {
+  margin-top: 12px;
+  padding: 12px 2px 2px;
+  border-top: 1px solid var(--fine);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+.calendar-streak svg {
+  width: 24px;
+  height: 24px;
+  color: var(--red);
+}

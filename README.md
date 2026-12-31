@@ -1048,3 +1048,7 @@ Three thematic editions complement the per-game magazines: First steps (36), Wee
 `node --test tests/crownwake.test.mjs tests/silkmill.test.mjs`
 
 The Daily shortcut keeps its streak or completion badge beside the calendar, with the label on a separate row. In On Paper, **My booklets** and **Ready-made booklets** remain visible in the library and editor; switching tabs preserves saved booklets.
+
+## Code quality
+
+Development uses readable JS/CSS and Python, with purposeful Brazilian Portuguese comments. Install the pinned development tools with `npm ci` and `python -m pip install -r requirements-dev.txt`. Run `npm run format:check` and `python -m black --line-length 100 --check tools/*.py`. This does not add a production dependency. See [formatting, generated assets and parity checks](docs/engenharia/qualidade-codigo.md).

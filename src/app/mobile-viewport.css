@@ -7,23 +7,28 @@ html[data-touch-play] .play-layout,
 html[data-touch-play] .field,
 html[data-touch-play] dialog,
 html[data-touch-play] button {
-  touch-action:pan-y;
+  touch-action: pan-y;
 }
 
 /* Só nas marcas de Perforate o toque inicia um arrasto; nas casas vazias
    e fora do tabuleiro continua sendo possível rolar a página. */
 .play-layout .cover-22 .printed-pin:not(:disabled) {
-  touch-action:none;
-  user-select:none;
-  -webkit-user-select:none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .play-layout .cover-22 .perforate-preview {
-  pointer-events:none;
+  pointer-events: none;
 }
 .play-layout .cover-22 .perforate-preview-fill {
-  fill:var(--board-blue); fill-opacity:.065; stroke:none;
+  fill: var(--board-blue);
+  fill-opacity: 0.065;
+  stroke: none;
 }
 .play-layout .cover-22 .perforate-preview-edge {
-  fill:none; stroke:var(--board-blue); stroke-width:.06;
-  stroke-linecap:butt; stroke-linejoin:miter;
+  fill: none;
+  stroke: var(--board-blue);
+  stroke-width: 0.06;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
 }

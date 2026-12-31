@@ -1048,3 +1048,7 @@ Las revistas temáticas son Primeros pasos (36), Reto de la semana (28) y Para e
 `node --test tests/crownwake.test.mjs tests/silkmill.test.mjs`
 
 El atajo Día muestra la racha o marca de finalización junto al calendario, con la etiqueta en una fila separada. En papel, **Mis cuadernos** y **Cuadernos preparados** permanecen visibles tanto en la estantería como en el editor; cambiar de pestaña conserva los cuadernos guardados.
+
+## Calidad del código
+
+El desarrollo usa JS/CSS y Python legibles, con comentarios útiles en portugués brasileño. Instale las herramientas fijadas con `npm ci` y `python -m pip install -r requirements-dev.txt`. Ejecute `npm run format:check` y `python -m black --line-length 100 --check tools/*.py`. No hay nuevas dependencias en producción. Consulte la [guía de formato, datos generados y equivalencia](docs/engenharia/qualidade-codigo.md).

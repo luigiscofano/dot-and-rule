@@ -1,4 +1,5 @@
 """Converte uma captura PNG do navegador, preservando o original sem perdas."""
+
 import json
 import sys
 from io import BytesIO

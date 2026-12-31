@@ -1,4 +1,5 @@
 """Empacota apenas os arquivos públicos da aplicação, sem a referência com respostas."""
+
 from pathlib import Path
 import json
 import re
@@ -6,9 +7,9 @@ import sys
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-source = (ROOT / 'offline-assets.js').read_text(encoding='utf-8')
-settings = json.loads(re.search(r'self\.DOT_AND_RULE_ASSETS = (\{.*\});', source, re.S)[1])
-paths = ['offline-assets.js'] + [item[2:] for item in settings['entries'] if item != './']
+source = (ROOT / "offline-assets.js").read_text(encoding="utf-8")
+settings = json.loads(re.search(r"self\.DOT_AND_RULE_ASSETS = (\{.*\});", source, re.S)[1])
+paths = ["offline-assets.js"] + [item[2:] for item in settings["entries"] if item != "./"]
 instructions = """Dot and Rule. — prévia local / local preview
 
 PT: Extraia o ZIP e abra um terminal nesta pasta. Execute o comando abaixo.
@@ -27,10 +28,12 @@ Windows: py -m http.server 8765 --bind 127.0.0.1
 Luigi Scofano de Araujo
 """
 if len(sys.argv) != 2:
-    raise SystemExit('Uso: python3 tools/build-preview.py arquivo.zip')
-with ZipFile(sys.argv[1], 'w', compression=ZIP_DEFLATED, compresslevel=9) as archive:
-    for path, content in [(p, (ROOT / p).read_bytes()) for p in sorted(set(paths))] + [('LEIA-ME.txt', instructions.encode())]:
+    raise SystemExit("Uso: python3 tools/build-preview.py arquivo.zip")
+with ZipFile(sys.argv[1], "w", compression=ZIP_DEFLATED, compresslevel=9) as archive:
+    for path, content in [(p, (ROOT / p).read_bytes()) for p in sorted(set(paths))] + [
+        ("LEIA-ME.txt", instructions.encode())
+    ]:
         # Metadados fixos tornam a prévia reproduzível para o mesmo commit.
-        entry = ZipInfo('dot-and-rule/' + path, date_time=(2000, 1, 1, 0, 0, 0))
+        entry = ZipInfo("dot-and-rule/" + path, date_time=(2000, 1, 1, 0, 0, 0))
         entry.external_attr = 0o100644 << 16
         archive.writestr(entry, content, compress_type=ZIP_DEFLATED, compresslevel=9)

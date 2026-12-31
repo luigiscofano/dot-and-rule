@@ -89,3 +89,7 @@ Na revisão 2 de Silk Mill, `node tools/build-silkmill.mjs` regenera a campanha 
 A migração idempotente `tools/silk-daily-revision.mjs` também converte o acervo de Silk Mill da branch diária na exportação e antes da reposição, sem tocar os outros jogos ou trocar datas/faixas. O CLI usa a cópia migrada para a nova extensão do calendário.
 
 `node tools/build-split-vote-majority.mjs` reproduz somente as substituições de campanha necessárias à regra majoritária, sem reescrever as âncoras históricas. `--check` confere a geração. `tools/split-vote-daily-revision.mjs` migra o estoque existente antes da reposição, preservando data, faixa e mapas ainda dedutíveis; exporte com `node tools/daily-ledger.mjs export`. Os arquivos da referência com cotas exatas são preservados como registro histórico, nunca usados para validar partidas novas.
+
+## Código legível e verificação de equivalência
+
+Use `npm run format:check` para ferramentas JS e `python -m black --line-length 100 --check tools/*.py` para scripts Python. Os geradores continuam produzindo os mesmos artefatos; a verificação de equivalência usa `node tools/check-format-equivalence.mjs COMMIT --runtime`. Consulte o [procedimento detalhado](../docs/engenharia/qualidade-codigo.md).

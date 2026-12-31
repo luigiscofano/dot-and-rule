@@ -204,3 +204,7 @@ O teste catalog-controls-browser.mjs verifica os limites e a separação entre �
 
 
 `node tests/split-vote-booklet-browser.mjs` restaura uma biblioteca anterior à atualização, confere nome, chaves e ordem e compara folhas e gabaritos atuais com a mesma fase revisada. Com `DAR_PREVIOUS_URL`, gera o caderno na versão anterior em um perfil descartável e compara as duas versões na mesma origem, preservando as fases de controle.
+
+## Código legível e verificação de equivalência
+
+A regressão da formatação compara DOM e capturas de todas as telas em duas larguras e temas, jogadas, dados salvos e atualização offline. Use `DAR_BASE_DIR=/copia/da/base node tests/refactor-equivalence-browser.mjs` após instalar Playwright. O teste da paleta ignora espaços sintaticamente insignificantes do CSS, não os valores e seletores. Consulte o [procedimento detalhado](../docs/engenharia/qualidade-codigo.md).
