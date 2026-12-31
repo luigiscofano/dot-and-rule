@@ -82,3 +82,12 @@ O inventário registra o tamanho real e a localização de cada função, sem
 tratar automaticamente extensão como defeito. A manutenção exige a mesma
 prova antes de futuras alterações e validação em aparelhos físicos antes
 de afirmar equivalência em todos os ambientes.
+
+## Sincronização do teste de teclado
+
+No Chromium 140, a CI detectou uma corrida entre o clique em Fechar e a
+restauração assíncrona do foco do tutorial. A mesma sequência reproduziu
+a reabertura na versão publicada anterior às revisões e na terceira revisão.
+O teste longo passa a esperar a remoção real do diálogo e a confirmar a
+restauração do foco antes de acionar o tema pelo teclado. Os demais passos
+e verificações são preservados; nenhum arquivo da aplicação foi alterado.
