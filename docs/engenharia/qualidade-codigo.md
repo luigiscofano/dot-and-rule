@@ -90,3 +90,12 @@ as suítes de jogo, os dados e os navegadores. A modalidade de equivalência
 comparativa roda nas revisões de formatação da branch `qualidade/codigo-legivel`.
 Ela complementa, não substitui, os testes de interação e a verificação em
 aparelhos físicos.
+
+## Refatoração de responsabilidades
+
+A comparação de AST da formatação permanece disponível para a primeira revisão.
+Quando as funções realmente mudam de módulo, use a [prova estrutural própria](arquitetura-app.md):
+ela confere declarações relocadas, referências léxicas e o despachante
+reconstituído, verifica os literais de apresentação e executa ambas as versões
+em campanhas, jogadas e navegador. Não desative a prova da primeira revisão
+para aceitar mudanças de arquitetura.

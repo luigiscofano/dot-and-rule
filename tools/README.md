@@ -93,3 +93,9 @@ A migração idempotente `tools/silk-daily-revision.mjs` também converte o acer
 ## Código legível e verificação de equivalência
 
 Use `npm run format:check` para ferramentas JS e `python -m black --line-length 100 --check tools/*.py` para scripts Python. Os geradores continuam produzindo os mesmos artefatos; a verificação de equivalência usa `node tools/check-format-equivalence.mjs COMMIT --runtime`. Consulte o [procedimento detalhado](../docs/engenharia/qualidade-codigo.md).
+
+## Separação de responsabilidades
+
+`check-modular-equivalence.mjs` compara declarações relocadas e referências léxicas, reconstitui o despacho de jogadas e confere literais visuais; `compare-session-actions.mjs` executa as duas versões em paralelo lógico. O manifesto de cache continua produzido por `build-offline.mjs`. Consulte a [arquitetura](../docs/engenharia/arquitetura-app.md).
+
+`compare-print-format.mjs` compara as folhas, revistas e cadernos das duas versões, incluindo HTML/SVG e soluções calculadas.

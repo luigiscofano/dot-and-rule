@@ -1,5 +1,5 @@
 import { campaignEntry, campaignPosition } from './campaign-order.mjs';
-import { getLevel } from './session.mjs';
+import { getLevel } from './session-catalog.mjs';
 import { dailyFromKey } from './daily-menu.mjs';
 import { timerText } from './attempt-clock.mjs';
 import { dailyFingerprint } from '../logic/level-fingerprint.mjs';

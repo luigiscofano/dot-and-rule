@@ -227,3 +227,5 @@ o comportamento do modo livre e os limites das buscas.
 ## Qualidade do código
 
 [Convenções, formatação e verificações de equivalência antes de publicar](qualidade-codigo.md).
+
+- [Arquitetura da aplicação e prova de equivalência da segunda revisão](arquitetura-app.md).
