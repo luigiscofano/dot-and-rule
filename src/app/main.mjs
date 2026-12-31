@@ -5,6 +5,8 @@ import { action, restartIcon } from './ui-controls.mjs';
 import { createPaperController } from './paper-controller.mjs';
 import { renderPlayView } from './play-view.mjs';
 import { renderHubView } from './hub-view.mjs';
+import { mergeActivityDays } from './activity-streak.mjs';
+import { createStreakFlame } from './streak-flame.mjs';
 import { readProgressOrder, writeProgressOrder, openProgressOrder } from './progress-order.mjs';
 import { hubExtraCopy } from './hub-extras.mjs';
 import { writeBooklets } from './paper-booklets.mjs';
@@ -84,6 +86,7 @@ const storage = {
   setItem: (k, v) => window.localStorage.setItem(k, v)
 };
 const save = readSave(storage);
+const streakFlame = createStreakFlame(storage);
 let quickRulesExpanded = save.quickRulesOpen;
 const root = document.querySelector('#app');
 const t = (k) =>
@@ -567,7 +570,11 @@ function renderHubScreen(mast, language) {
     hubNavigation(action, t, hub) +
     view +
     (!stored ? `<p role="status">${t('saveError')}</p>` : '');
-  return;
+  if (hub === 'progress' && streakFlame.consume(save.activityDays, date)) {
+    root
+      .querySelector('.progress-streak-hero > .streak-flame')
+      ?.setAttribute('data-streak-celebration', 'true');
+  }
 }
 // Renderização da partida: relógio, vitória, persistência e apresentação.
 function renderActiveGame(mast, language) {
@@ -591,8 +598,13 @@ function renderActiveGame(mast, language) {
   // Comemore a transição real, não uma recarga ou a leitura de uma fase já concluída.
   const celebrate = done && victoryFrame?.key === save.active && !victoryFrame.done;
   victoryFrame = { key: save.active, done };
+  // A data é compartilhada entre o crédito real e a animação, inclusive na virada do dia.
+  const victoryDate = celebrate ? new Date() : null;
+  const previousDays = celebrate
+    ? mergeActivityDays(save.activityDays, readSave(storage).activityDays)
+    : null;
   if (celebrate) {
-    recordCompletion(save, save.active, session.assistanceUsed === true);
+    recordCompletion(save, save.active, session.assistanceUsed === true, victoryDate);
     mergeLatestPersonalBests(storage, save);
     const result = recordTimedCompletion(
       save.personalBests,
@@ -612,6 +624,7 @@ function renderActiveGame(mast, language) {
     victoryRecord = result.notice;
   } else if (done && !save.completed[save.active]) save.completed[save.active] = true;
   const stored = writeSave(storage, save);
+  if (celebrate) streakFlame.queue(previousDays, save.activityDays, victoryDate);
   renderPlayView({
     elements: { root, liveStatus },
     attempt: { save, session, game, level, done, clock, victoryRecord, celebrate, stored },

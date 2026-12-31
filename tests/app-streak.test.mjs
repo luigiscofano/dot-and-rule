@@ -187,3 +187,53 @@ test('diário localiza dados reais, preserva ordem e sugere uma chave oficial, n
     assert.equal((all.match(/campaign-badge--solo/g) || []).length, 18);
   }
 });
+
+test('chama celebra somente na primeira visita após uma vitória que aumenta a sequência', async () => {
+  const { createStreakFlame } = await import('../src/app/streak-flame.mjs');
+  const data = new Map();
+  const storage = {
+    getItem: (key) => data.get(key),
+    setItem: (key, value) => data.set(key, value)
+  };
+  const previous = ['2026-12-23'];
+  const increased = [...previous, '2026-12-24'];
+  const date = day('2026-12-24');
+  const flame = createStreakFlame(storage);
+
+  assert.equal(flame.consume(previous, date), false);
+  flame.queue(previous, increased, date);
+  // A primeira visita pode ocorrer após recarregar ou trocar de aba.
+  const reopened = createStreakFlame(storage);
+  assert.equal(reopened.consume(increased, date), true);
+  assert.equal(flame.consume(increased, date), false);
+
+  flame.queue(increased, increased, date);
+  // Mesmo uma aba desatualizada não pode rearmar a animação do mesmo dia.
+  flame.queue(previous, increased, date);
+  assert.equal(reopened.consume(increased, date), false);
+
+  const next = [...increased, '2026-12-25'];
+  flame.queue(increased, next, day('2026-12-25'));
+  assert.equal(reopened.consume(next, day('2026-12-26')), true);
+  assert.equal(flame.consume(next, day('2026-12-26')), false);
+
+  const later = [...next, '2026-12-29'];
+  flame.queue(next, later, day('2026-12-29'));
+  assert.equal(reopened.consume(later, day('2026-12-31')), false);
+});
+
+test('chama tolera armazenamento bloqueado e não cria celebração somente ao importar datas', async () => {
+  const { createStreakFlame } = await import('../src/app/streak-flame.mjs');
+  const storage = {
+    getItem: () => null,
+    setItem: () => {
+      throw Error('bloqueado');
+    }
+  };
+  const flame = createStreakFlame(storage);
+  const date = day('2026-12-24');
+  assert.equal(flame.consume(['2026-12-23', '2026-12-24'], date), false);
+  flame.queue([], ['2026-12-24'], date);
+  assert.equal(flame.consume(['2026-12-24'], date), true);
+  assert.equal(flame.consume(['2026-12-24'], date), false);
+});
