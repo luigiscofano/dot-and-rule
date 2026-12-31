@@ -101,6 +101,15 @@ try {
         await click('menu');
         await page.locator('[data-action="view-progress"]').click();
         assert.match(await page.locator('.progress-app-streak strong').textContent(), /^3 /);
+        const flame = page.locator('.progress-streak-hero > .streak-flame');
+        assert.equal(await flame.evaluate((el) => getComputedStyle(el).animationName), 'none');
+        assert.equal(
+          await flame
+            .locator('path')
+            .first()
+            .evaluate((el) => getComputedStyle(el).animationName),
+          'none'
+        );
         assert.equal(await page.locator('.app-streak-status').getAttribute('data-solved'), 'true');
         assert.equal(await total.getAttribute('value'), '4');
         assert.equal(await week.locator('[data-played=true]').count(), 3);
@@ -139,6 +148,80 @@ try {
         await page.locator('[data-campaign-close]').click();
         await page.close();
       }
+  // Testa a coreografia em telas reais de progresso, sem simular a vitória.
+  for (const [phone, reducedMotion] of [
+    [true, false],
+    [false, false],
+    [true, true]
+  ]) {
+    const page = await browser.newPage({
+      viewport: phone ? { width: 390, height: 844 } : { width: 1440, height: 900 },
+      hasTouch: phone,
+      isMobile: phone,
+      reducedMotion: 'no-preference',
+      serviceWorkers: 'block'
+    });
+    await page.clock.setFixedTime(new Date(today + 'T15:00:00Z'));
+    await page.addInitScript(
+      ({ yesterday, reducedMotion }) => {
+        if (!localStorage.getItem('dot-and-rule.save.v1'))
+          localStorage.setItem(
+            'dot-and-rule.save.v1',
+            JSON.stringify({
+              version: 1,
+              lang: 'pt-BR',
+              reduceMotion: reducedMotion,
+              activityDays: [yesterday]
+            })
+          );
+      },
+      { yesterday, reducedMotion }
+    );
+    const hero = page.locator('.progress-streak-hero > .streak-flame');
+    const outer = hero.locator('path').first();
+    const animation = (el) => el.evaluate((node) => getComputedStyle(node).animationName);
+    const marker = () => hero.getAttribute('data-streak-celebration');
+    await page.goto(url + '/#progress');
+    await hero.waitFor();
+    assert.equal(await marker(), null);
+    assert.equal(await animation(outer), reducedMotion ? 'none' : 'streak-flame-sway');
+    const solve = async () => {
+      await page.goto(url + '/#game-01');
+      const click = async (id) => {
+        const el = await revealPlayControl(page, id);
+        return phone ? el.tap() : el.click();
+      };
+      await click('l1');
+      for (const i of [3, 6, 11]) await click('c' + i);
+      await page.locator('.victory').waitFor();
+      await click('menu');
+    };
+    await solve();
+    // A vitória fica pendente mesmo após recarregar o catálogo.
+    await page.reload();
+    await page.locator('[data-action="view-progress"]').click();
+    await hero.waitFor();
+    assert.match(await page.locator('.progress-app-streak strong').textContent(), /^2 /);
+    assert.equal(await marker(), 'true');
+    assert.equal(await animation(hero), reducedMotion ? 'none' : 'streak-flame-celebrate');
+    if (!reducedMotion) {
+      // A animação intensa termina; a chama interna mantém seu movimento.
+      await hero.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
+      assert.equal(await hero.evaluate((el) => getComputedStyle(el).transform), 'none');
+      assert.equal(await animation(outer), 'streak-flame-sway');
+    }
+    await page.reload();
+    await hero.waitFor();
+    assert.equal(await marker(), null);
+    assert.equal(await animation(hero), 'none');
+    await solve();
+    await page.locator('[data-action="view-progress"]').click();
+    await hero.waitFor();
+    assert.equal(await marker(), null);
+    assert.match(await page.locator('.progress-app-streak strong').textContent(), /^2 /);
+    assert.equal(await animation(outer), reducedMotion ? 'none' : 'streak-flame-sway');
+    await page.close();
+  }
   console.log(
     'Sequência e progresso geral: 16 contextos reais, quatro idiomas, dois temas e tamanhos.'
   );

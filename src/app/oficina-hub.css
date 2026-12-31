@@ -634,3 +634,70 @@ body:has(.progress-editorial, .paper-redesign) {
     outline-color: #ffc2a5;
   }
 }
+
+/* A brasa mantém as duas formas originais. Cada parte respira com um ritmo
+   levemente diferente; somente a chama principal do Progresso se move. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-reduce-motion='true']) .progress-streak-hero > .streak-flame > path {
+    transform-box: view-box;
+    transform-origin: 50% 94%;
+    animation: streak-flame-sway 2.8s ease-in-out infinite;
+  }
+
+  :root:not([data-reduce-motion='true']) .progress-streak-hero > .streak-flame > path:last-of-type {
+    transform-origin: 50% 90%;
+    animation: streak-flame-core 2.2s ease-in-out infinite;
+  }
+
+  :root:not([data-reduce-motion='true'])
+    .progress-streak-hero
+    > .streak-flame[data-streak-celebration='true'] {
+    transform-origin: 50% 94%;
+    animation: streak-flame-celebrate 1.6s ease-in-out 1;
+  }
+
+  @keyframes streak-flame-sway {
+    0%,
+    100% {
+      transform: none;
+    }
+    32% {
+      transform: skewX(-2deg) scale(1.01, 1.015);
+    }
+    68% {
+      transform: skewX(2deg) scale(0.985, 0.985);
+    }
+  }
+
+  @keyframes streak-flame-core {
+    0%,
+    100% {
+      transform: none;
+    }
+    38% {
+      transform: skewX(2.5deg) scale(0.95, 1.035);
+    }
+    72% {
+      transform: skewX(-2deg) scale(1.035, 0.96);
+    }
+  }
+
+  @keyframes streak-flame-celebrate {
+    0%,
+    100% {
+      transform: none;
+    }
+    18% {
+      transform: rotate(-7deg) scale(1.04, 1.07);
+    }
+    40% {
+      transform: rotate(6deg) scale(1, 1.09);
+    }
+    62% {
+      transform: rotate(-4deg) scale(1.015, 1.045);
+    }
+    82% {
+      transform: rotate(2deg) scale(1, 1.02);
+    }
+  }
+}

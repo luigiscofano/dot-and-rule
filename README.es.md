@@ -1037,6 +1037,8 @@ Cómo jugar distingue jugadas permitidas y prohibidas, incluidos casos límite, 
 
 **Progreso y ajustes:** consulta las partidas resueltas con o sin ayuda, el próximo nivel pendiente y la racha diaria de cada juego. Los ajustes incluyen el tema del sistema y opciones independientes de sonido, vibración (si está disponible) y movimiento reducido. Exporta o importa una copia JSON de las conclusiones y cuadernos; la importación conserva los datos existentes y no importa partidas en curso.
 
+La llama principal de Progreso oscila suavemente. Al aumentar la racha, se balancea con más intensidad en la primera visita tras la victoria y vuelve al movimiento sutil. Las victorias repetidas el mismo día no reactivan el efecto; se respetan las preferencias de movimiento reducido.
+
 El catálogo muestra la dificultad de hoy junto al progreso. Niveles abre un cuadro con las cinco dificultades y un acceso al primer nivel sin resolver, sin desplazar el tablero. La racha usa la misma llama en el calendario y las tarjetas. Las transiciones solo mueven la nueva página y respetan la preferencia de movimiento reducido.
 
 Las revistas temáticas son Primeros pasos (36), Reto de la semana (28) y Para expertos (36).

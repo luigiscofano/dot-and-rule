@@ -1037,6 +1037,8 @@ How to play now distinguishes permitted and forbidden moves, including edge case
 
 **Progress and preferences:** see completions with and without assistance, the next unfinished level and each game’s daily streak. Settings include system appearance and independent sound, vibration (where supported), and reduced motion options. Export or import a JSON backup of completions and notebooks; importing preserves existing data and does not import unfinished games.
 
+The main flame in Progress gently flickers; a new streak day triggers a stronger sway on the first visit after the win, then returns to its subtle movement. Repeat wins on the same day do not replay the effect. Both reduced-motion settings are respected.
+
 The catalogue shows today's difficulty next to campaign progress. Levels opens an overlay with all five bands and a shortcut to the first unsolved level; the board stays in place. Calendar streaks use the same Brasa gradient flame throughout. Page transitions move only the newly opened page, respecting reduced motion.
 
 Three thematic editions complement the per-game magazines: First steps (36), Weekly challenge (28), For experts (36).

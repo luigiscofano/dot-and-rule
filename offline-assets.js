@@ -1,6 +1,6 @@
 // Gerado por tools/build-offline.mjs.
 self.DOT_AND_RULE_ASSETS = {
-  "version": "becbfe3da061fb11",
+  "version": "6ca1adff2fc6deb4",
   "entries": [
     "./",
     "./assets/ampersand.svg",
@@ -121,6 +121,7 @@ self.DOT_AND_RULE_ASSETS = {
     "./src/app/session-tandem.mjs",
     "./src/app/session.mjs",
     "./src/app/settings-data.mjs",
+    "./src/app/streak-flame.mjs",
     "./src/app/strings.mjs",
     "./src/app/style.css",
     "./src/app/tutorial-copy.mjs",

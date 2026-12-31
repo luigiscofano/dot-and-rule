@@ -1033,6 +1033,8 @@ Como jogar distingue jogadas permitidas e proibidas, inclusive casos-limite, em 
 
 **Progresso e ajustes:** consulte as conclusões com e sem ajuda, a próxima fase incompleta e a sequência de desafios por jogo. Os ajustes incluem tema do sistema e opções independentes de som, vibração (quando disponível) e movimento reduzido. Exporte ou importe uma cópia JSON das conclusões e dos cadernos; a importação não substitui dados existentes nem traz rascunhos de partidas em andamento.
 
+A chama principal do Progresso oscila suavemente. Ao aumentar a sequência, ela balança com mais intensidade na primeira visita após a vitória e volta ao movimento discreto. Repetições no mesmo dia não rearmam a animação; as preferências de movimento reduzido são respeitadas.
+
 O catálogo mostra a dificuldade de hoje ao lado do progresso. Fases abre uma janela com as cinco dificuldades e um atalho para a primeira fase ainda não resolvida, sem deslocar o tabuleiro. A sequência usa a mesma chama no calendário e nos cartões. As transições movem apenas a nova página e respeitam a preferência por movimento reduzido.
 
 Além das revistas por jogo, as edições temáticas são Primeiros passos (36), Desafio da semana (28) e Para especialistas (36).

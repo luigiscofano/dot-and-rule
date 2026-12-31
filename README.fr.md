@@ -1037,6 +1037,8 @@ Comment jouer distingue les coups permis et interdits, dont les cas limites, dan
 
 **Progression et réglages :** consultez les grilles résolues avec ou sans aide, le prochain niveau non résolu et les séries quotidiennes de chaque jeu. Les réglages incluent le thème du système, le son, la vibration (si disponible) et les animations réduites. Exportez ou importez une copie JSON des grilles résolues et carnets ; l’importation préserve les données existantes et n’importe pas les parties en cours.
 
+La flamme principale de Progression vacille doucement. Lorsqu’un jour prolonge la série, elle oscille plus fortement à la première visite après la victoire, puis retrouve son mouvement discret. Plusieurs victoires le même jour ne relancent pas cet effet ; les préférences de mouvement réduit sont respectées.
+
 Le catalogue affiche la difficulté du jour à côté de la progression. Niveaux ouvre une fenêtre contenant les cinq difficultés et un raccourci vers le premier niveau non résolu, sans déplacer le plateau. La série utilise la même flamme dans le calendrier et les cartes. Les transitions ne déplacent que la nouvelle page et respectent la préférence de mouvement réduit.
 
 Les éditions thématiques sont Premiers pas (36), Défi de la semaine (28) et Pour experts (36).
