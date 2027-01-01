@@ -18,7 +18,7 @@
 <details>
 <summary>Capturas e documentação</summary>
 
-O roteiro da galeria captura o catálogo diretamente na abertura, sem abrir uma partida para chegar ao menu.
+O roteiro da galeria captura o catálogo diretamente na abertura, sem abrir uma partida para chegar ao menu. Na nova primeira fase de Halfway, registra a seleção de um círculo sem resolver o único par.
 
 - `capture-gallery.mjs` registra telas reais em Playwright, inclusive o diálogo de seleção das cem fases; `gallery-webp.py` produz imagens otimizadas e o índice; `check-gallery.py` verifica a entrega.
 - `edition-data.mjs` reúne dados canônicos e textos em quatro idiomas.
@@ -78,7 +78,7 @@ O roteiro da galeria captura o catálogo diretamente na abertura, sem abrir uma 
 Crownwake e Silk Mill estreiam no calendário em 25/12/2026 e têm, cada um, blocos próprios de cinco faixas e o mesmo horizonte de reposição dos demais jogos. Os 60 exemplos certificados de reserva por jogo não retroagem no histórico nem reutilizam tabuleiros de campanha. `python tools/build-edition.py --games 31,32 --capture` gera as novas fichas com os renderizadores reais.
 
 
-`node tools/build-halfway-relaxed.mjs` gera a campanha atual inteira de Halfway, com pares curtos, 2–7 pares, 3×3–6×6, proibição de interseções nas posições 1–25, cruzamentos progressivos depois e soluções únicas por deduções forçadas. O construtor mantém os ID estáveis e elimina duplicatas do acervo histórico e simetrias.
+`node tools/build-halfway-accessible.mjs` reproduz os 100 tabuleiros simplificados de Halfway: 1–4 pares, 3 × 3 a 5 × 5, soluções únicas e forçadas, sem cruzamentos nas soluções até a posição 75. O construtor reutiliza a geometria e a prova de `halfway-campaign-candidates.mjs`, conserva os IDs e evita mapas históricos repetidos e simetrias dentro da campanha. O script `node tools/build-halfway-relaxed.mjs` reproduz a edição histórica de 25/12/2026 sem alterações.
 
 Na revisão 2 de Crownwake, o gerador certifica comprimentos dos trechos entre coroas consecutivas, eliminando duplicatas por reflexão e rotação; as pistas são indexadas por aresta.
 

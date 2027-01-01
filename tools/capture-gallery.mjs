@@ -3,7 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
-import { games } from '../src/app/session.mjs';
+import { games, getLevel } from '../src/app/session.mjs';
 import { revealPlayControl, togglePlayTheme } from '../tests/play-controls.mjs';
 
 const output = resolve(process.env.GALLERY_DIR ?? 'docs/galeria');
@@ -29,7 +29,8 @@ const interactions = {
   '21': ['c0'],
   '22': ['c6', 'c0'],
   '23': ['c6'],
-  '24': ['c3', 'c1'],
+  // A primeira fase tem um par: mostre a seleção, não a solução.
+  '24': ['c' + getLevel('24:1').solid[0]],
   '25': ['c0'],
   '26': ['l3', 'c0'],
   '27': ['c0'],
@@ -75,7 +76,7 @@ const moment = {
   '21': 'Primeiro traço numa linha com contagem de mudanças.',
   '22': 'Primeiro par ligado por um retângulo.',
   '23': 'Primeiro avanço da sequência de distâncias.',
-  '24': 'Primeira ligação com diamante no ponto médio.',
+  '24': 'Primeiro círculo selecionado para uma ligação com diamante no ponto médio.',
   '25': 'Primeira diagonal de um cruzamento.',
   '26': 'Uma faixa acionada na fase 3.',
   '27': 'Primeiro ponto colocado em relação às linhas de visão.',

@@ -6,7 +6,7 @@ Capturas do aplicativo real em Chromium (computador 1440 × 1000 e celular emula
 O arquivo original sem perdas abre ao clicar em cada miniatura; capturas de página inteira podem exceder a altura da janela.
 As imagens de interação mostram ações parciais, não gabaritos. Os exemplos de celular não são evidência de teste em aparelho físico.
 
-> As capturas de navegação registram o visual da data em que foram feitas; o catálogo publicado é a referência para os jogos disponíveis.
+> As capturas versionadas registram uma edição histórica, anterior à redução de dificuldade do Halfway de 31/12/2026; os tabuleiros atuais podem ser diferentes. O catálogo publicado é a referência para os jogos disponíveis. A captura gerada pela CI utiliza os mapas atuais.
 
 ## Navegação e ajuda
 

@@ -3,7 +3,7 @@ import { campaign } from './campaign.mjs';
 import { campaignExpansion } from './campaign-expansion.mjs';
 import { repairInflowCampaign } from './campaign-inflow-repairs.mjs';
 import { halfwayCalibration } from './campaign-halfway-calibration.mjs';
-import { halfwayRelaxed } from './campaign-halfway-relaxed.mjs';
+import { halfwayAccessible } from './campaign-halfway-accessible.mjs';
 import { splitVoteCalibration } from './campaign-split-vote-calibration.mjs';
 import { tandemCalibration } from './campaign-tandem-calibration.mjs';
 
@@ -24,7 +24,7 @@ const definitions = new Map(
     // Os mapas históricos continuam disponíveis para auditar e reabrir os diários.
     const calibration =
       id === '24'
-        ? halfwayRelaxed
+        ? halfwayAccessible
         : id === '28'
           ? tandemCalibration
           : id === '29'
@@ -38,9 +38,10 @@ const definitions = new Map(
             ...entry,
             data: calibration[entry.number],
             rebalance: true,
-            // Halfway já teve uma revisão intermediária em parte dos IDs.
+            // A edição acessível de Halfway sucede a revisão geral e a
+            // calibração intermediária (aplicada apenas a parte dos IDs).
             revision:
-              (entry.revision ?? 1) + (id === '24' && halfwayCalibration[entry.number] ? 2 : 1)
+              (entry.revision ?? 1) + (id === '24' ? (halfwayCalibration[entry.number] ? 3 : 2) : 1)
           }
         : entry
     );

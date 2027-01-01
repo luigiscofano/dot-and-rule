@@ -583,7 +583,7 @@ Arrowheads remain clear of the numbered nodes even on dense boards; opposing arr
 
 **Progression:** Start by reflecting endpoints around isolated diamonds. Later, several pairs can share a potential midpoint; preserving unique endpoints and unused diamonds becomes decisive.
 
-All 100 campaign levels are recalibrated: 2 pairs in levels 1–10, 3 in 11–25, 4 in 26–50, 5 in 51–75, 6 in 76–95 and 7 only in the final five. The first 25 forbid crossings, even without assistance; later crossings increase gradually, with at most three in the last five levels. Boards never exceed 6 × 6. Every board has a unique solution by forced links; historical dailies and completion credits remain intact.
+All 100 campaign levels were made much more accessible: one pair in levels 1–10, two in 11–50, three in 51–75 and four in 76–100. Boards are 3 × 3 to 5 × 5. The first 25 still forbid crossings; solutions through level 75 have none. The last two levels retain examples of shared midpoints, with at most two crossing or touching segments. Every board has a unique solution through forced links, without guessing. Measured editorial load is about 40–54% lower across all bands. Previously published daily puzzles, random seeds and completion credits are unchanged.
 
 [![Independent practice diagram: Halfway](docs/edition/24-halfway/practice.png)](docs/edition/24-halfway/practice.png)
 

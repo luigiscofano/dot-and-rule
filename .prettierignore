@@ -5,6 +5,7 @@ src/app/campaign-expansion.mjs
 src/app/campaign-crownwake.mjs
 src/app/campaign-halfway-calibration.mjs
 src/app/campaign-halfway-relaxed.mjs
+src/app/campaign-halfway-accessible.mjs
 src/app/campaign-silkmill.mjs
 src/app/campaign-split-vote-calibration.mjs
 src/app/campaign-tandem-calibration.mjs

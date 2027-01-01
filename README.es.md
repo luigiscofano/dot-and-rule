@@ -583,7 +583,7 @@ En Configuración se puede confirmar el uso de pistas, elegir si las reglas ráp
 
 **Progresión:** Empieza reflejando extremos alrededor de rombos aislados. Después, varias parejas pueden disputar un mismo punto medio; reservar extremos y rombos libres resulta decisivo.
 
-Los 100 niveles de campaña se recalibran: 2 parejas en 1–10, 3 en 11–25, 4 en 26–50, 5 en 51–75, 6 en 76–95 y 7 solo en los últimos cinco. Los primeros 25 prohíben cruces incluso sin ayuda; después aumentan gradualmente, hasta tres cruces en los cinco últimos. Ningún tablero excede 6 × 6. Todos tienen solución única por conexiones forzadas; se conservan los diarios históricos y créditos.
+Los 100 niveles de campaña son mucho más accesibles: una pareja en 1–10, dos en 11–50, tres en 51–75 y cuatro en 76–100. Los tableros tienen entre 3 × 3 y 5 × 5. Los primeros 25 siguen prohibiendo cruces; las soluciones hasta el 75 no tienen ninguno. Solo los dos últimos incluyen puntos medios compartidos, con un máximo de dos intersecciones en la solución. Todos tienen solución única por conexiones forzadas, sin adivinar. La carga editorial medida bajó aproximadamente un 40–54 % en cada franja. Los diarios publicados, las semillas anteriores y los créditos se conservan.
 
 [![Diagrama independiente de práctica: Halfway](docs/edition/24-halfway/practice.png)](docs/edition/24-halfway/practice.png)
 

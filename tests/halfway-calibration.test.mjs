@@ -13,6 +13,9 @@ import {
 } from '../src/app/session.mjs';
 import { solveHalfway, halfwayCrossings, halfwayLinksCross } from '../src/logic/paired-routes.mjs';
 import { halfwayCalibration } from '../src/app/campaign-halfway-calibration.mjs';
+import { halfwayRelaxed } from '../src/app/campaign-halfway-relaxed.mjs';
+import { halfwayAccessible } from '../src/app/campaign-halfway-accessible.mjs';
+import { timedBoardFingerprint, priorEdition } from '../src/app/personal-bests.mjs';
 import { halfwayDeductionProfile } from '../tools/halfway-deduction-profile.mjs';
 import { measure, compare } from '../tools/campaign-metrics.mjs';
 import { printablePhase } from '../src/app/print-phase.mjs';
@@ -41,60 +44,89 @@ function symmetryKey(level) {
     }
   return signatures.sort()[0];
 }
-test('Halfway tem 100 mapas distintos, solúveis por dedução e progressivos com menor carga', () => {
-  const levels = campaignLevels('24'),
-    seen = new Set();
+// Enumeração independente de todas as permutações dos círculos vazios.
+// As primeiras 25 fases têm ligações unívocas mesmo sem a regra de cruzamento.
+function countMatchings(level) {
+  const diamonds = new Set(level.c.map(([x, y]) => x + ',' + y));
+  function visit(index, remaining, used) {
+    if (index === level.solid.length) return used.size === diamonds.size ? 1 : 0;
+    const a = level.solid[index];
+    let solutions = 0;
+    for (const b of remaining) {
+      const x = (a % level.w) + (b % level.w);
+      const y = Math.floor(a / level.w) + Math.floor(b / level.w);
+      const center = x + ',' + y;
+      if (!diamonds.has(center) || used.has(center)) continue;
+      solutions += visit(
+        index + 1,
+        remaining.filter((cell) => cell !== b),
+        new Set([...used, center])
+      );
+    }
+    return solutions;
+  }
+  return visit(0, level.hollow, new Set());
+}
+
+test('Halfway oferece 100 tabuleiros distintos e uma carga muito menor em todas as faixas', () => {
+  const levels = campaignLevels('24');
+  const seen = new Set();
   assert.equal(levels.length, 100);
-  const previous = levels.map(
-      (e) => halfwayCalibration[e.number] ?? originalCampaignEntry('24', e.number).data
-    ),
-    now = levels.map((e) => e.data);
+  const previous = levels.map((entry) => halfwayRelaxed[entry.number]);
+  const now = levels.map((entry) => entry.data);
   const score = (level) => measure('24', level)[0];
   for (const [i, entry] of levels.entries()) {
-    const key = '24:' + entry.number,
-      level = entry.data,
-      proof = solveHalfway(level);
-    assert.equal(proof.exhaustive, true, key);
+    const key = '24:' + entry.number;
+    const level = entry.data;
+    assert.equal(level, halfwayAccessible[entry.number], key);
+    assert.notDeepEqual(level, previous[i], key);
+    const proof = solveHalfway(level);
+    assert.ok(proof.exhaustive, key);
     assert.equal(proof.solutions.length, 1, key);
+    assert.equal(countMatchings(level), 1, key);
+    const count = i < 10 ? 1 : i < 50 ? 2 : i < 75 ? 3 : 4;
     const logic = halfwayDeductionProfile(level);
     assert.ok(logic.solved, key);
-    assert.equal(logic.steps, level.solid.length, key);
+    assert.equal(logic.steps, count, key);
     assert.equal(logic.comparisons, 0, key);
-    const count = i < 10 ? 2 : i < 25 ? 3 : i < 50 ? 4 : i < 75 ? 5 : i < 95 ? 6 : 7;
-    const crossings = halfwayCrossings(proof.solutions[0], level.w);
     assert.equal(level.solid.length, count, key);
-    assert.ok(
-      level.w <= 6 && logic.candidates <= count + (i < 10 ? 0 : i < 75 ? 1 : i < 95 ? 2 : 3),
-      key
-    );
+    assert.equal(level.hollow.length, count, key);
+    assert.equal(level.c.length, count, key);
+    const crossings = halfwayCrossings(proof.solutions[0], level.w);
+    const shared = level.c.filter(
+      ([x, y]) =>
+        x % 2 === 0 &&
+        y % 2 === 0 &&
+        [...level.solid, ...level.hollow].includes((y / 2) * level.w + x / 2)
+    ).length;
+    assert.ok(level.w >= 3 && level.w <= 5, key);
+    assert.ok(logic.candidates <= count + (i < 50 ? 0 : i < 98 ? 1 : 2), key);
     assert.equal(Boolean(level.noCrossings), i < 25, key);
-    assert.ok(crossings <= (i < 25 ? 0 : i < 50 ? 1 : i < 95 ? 2 : 3), key);
-    if (i < 10)
-      assert.ok(
-        proof.solutions[0].every(
-          ([a, b]) =>
-            Math.max(
-              Math.abs((a % level.w) - (b % level.w)),
-              Math.abs(Math.floor(a / level.w) - Math.floor(b / level.w))
-            ) === 1
-        ),
-        key
+    assert.ok(crossings <= (i < 75 ? 0 : i < 98 ? 1 : 2), key);
+    assert.equal(shared, i < 98 ? 0 : i - 97, key);
+    for (const [a, b] of proof.solutions[0]) {
+      const gap = Math.max(
+        Math.abs((a % level.w) - (b % level.w)),
+        Math.abs(Math.floor(a / level.w) - Math.floor(b / level.w))
       );
+      assert.ok(gap >= 1 && gap <= (i < 25 ? 1 : 2), key);
+    }
     assert.ok(!seen.has(symmetryKey(level)), key);
     seen.add(symmetryKey(level));
     assert.equal(
       entry.difficulty,
       i < 10 ? 'easy' : i < 25 ? 'medium' : i < 50 ? 'hard' : i < 75 ? 'expert' : 'extreme'
     );
-    if (i) assert.ok(compare(measure('24', now[i - 1]), measure('24', level)) < 0, key);
+    if (i) assert.ok(compare(measure('24', now[i - 1]), measure('24', level)) <= 0, key);
+    assert.ok(score(level) < score(previous[i]), key);
     const state = newSession(level);
-    assert.ok(!won('24', level, state));
-    assert.ok(hint('24', level, state));
+    assert.ok(!won('24', level, state), key);
+    assert.ok(hint('24', level, state), key);
     for (const cell of proof.solutions[0].flat())
       assert.equal(chooseCell('24', level, state, cell), null, key);
     assert.ok(won('24', level, state), key);
-    for (let i = 0; i < 4; i++)
-      assert.equal((printablePhase(key, level, i).match(/<svg /g) ?? []).length, 2, key);
+    for (let layout = 0; layout < 4; layout++)
+      assert.equal((printablePhase(key, level, layout).match(/<svg /g) ?? []).length, 2, key);
   }
   for (const [start, end] of [
     [0, 10],
@@ -103,32 +135,44 @@ test('Halfway tem 100 mapas distintos, solúveis por dedução e progressivos co
     [50, 75],
     [75, 100]
   ]) {
-    const sum = (xs) => xs.slice(start, end).reduce((total, l) => total + score(l), 0);
-    assert.ok(sum(now) < sum(previous), 'Menor carga também em ' + (start + 1) + '–' + end);
+    const sum = (maps) => maps.slice(start, end).reduce((total, level) => total + score(level), 0);
+    assert.ok(
+      sum(now) <= 0.7 * sum(previous),
+      'Redução de pelo menos 30% também em ' + (start + 1) + '–' + end
+    );
   }
 });
-test('Revisão de Halfway guarda conclusão e limpa apenas rascunhos incompatíveis', () => {
+
+test('A edição acessível preserva a conclusão e os recordes históricos; só elimina rascunhos incompatíveis', () => {
   const levels = campaignLevels('24'),
     kept = levels[0].number,
     changed = levels.at(-1).number;
   const a = '24:' + kept,
-    b = '24:' + changed,
-    previous = originalCampaignEntry('24', changed);
-  assert.equal(campaignRevision(b), (previous.revision ?? 1) + 2);
-  assert.equal(campaignRevision(a), (originalCampaignEntry('24', kept).revision ?? 1) + 1);
-  const oldSession = {
-    ...newSession(halfwayCalibration[changed]),
-    campaignRevision: (previous.revision ?? 1) + 1
-  };
-  oldSession.board.shapes[halfwayCalibration[changed].solid[0]] =
-    halfwayCalibration[changed].hollow[0];
+    b = '24:' + changed;
+  const previousRevision = (number) =>
+    (originalCampaignEntry('24', number).revision ?? 1) + (halfwayCalibration[number] ? 2 : 1);
+  assert.equal(campaignRevision(b), previousRevision(changed) + 1);
+  assert.equal(campaignRevision(a), previousRevision(kept) + 1);
+  const oldLevel = halfwayRelaxed[changed];
+  const oldSession = { ...newSession(oldLevel), campaignRevision: previousRevision(changed) };
+  oldSession.board.shapes[oldLevel.solid[0]] = oldLevel.hollow[0];
   const validSession = { ...newSession(getLevel(a)), campaignRevision: campaignRevision(a) };
+  const record = {
+    key: b,
+    difficulty: levels.at(-1).difficulty,
+    mode: 'solo',
+    ms: 12345,
+    revision: previousRevision(changed),
+    fingerprint: timedBoardFingerprint('24', oldLevel),
+    position: 100
+  };
   let raw = JSON.stringify({
     version: 1,
     active: b,
     sessions: { [a]: validSession, [b]: oldSession },
     completed: { [a]: 'assisted', [b]: 'unassisted' },
-    lastCampaign: { '24': changed }
+    lastCampaign: { '24': changed },
+    personalBests: [record]
   });
   const storage = {
     getItem: () => raw,
@@ -143,6 +187,8 @@ test('Revisão de Halfway guarda conclusão e limpa apenas rascunhos incompatív
   assert.equal(save.completed[a], 'assisted');
   assert.equal(save.active, b);
   assert.equal(save.lastCampaign['24'], changed);
+  assert.deepEqual(save.personalBests, [record]);
+  assert.equal(priorEdition(record), true);
   writeSave(storage, save);
   assert.equal(readSave(storage).completed[b], 'unassisted');
 });

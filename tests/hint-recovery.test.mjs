@@ -79,8 +79,13 @@ function wrongSequence(id, l, s, candidates, start = 0, left = recoveryThreshold
   return null;
 }
 function setup(id) {
-  for (const number of [5, 6, 7, 8, 9, 10]) {
-    const l = getLevel(id + ':' + number),
+  // Halfway foi simplificado na campanha: use partidas aleatórias reais
+  // com sementes fixas para construir três contradições independentes.
+  const keys = [5, 6, 7, 8, 9, 10].map((number) =>
+    id === '24' ? id + ':hard:' + number : id + ':' + number
+  );
+  for (const key of keys) {
+    const l = getLevel(key),
       empty = newSession(l);
     const opening = completeBoard(id, l, empty.board);
     if (opening.status !== 'possible') continue;

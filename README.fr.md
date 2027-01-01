@@ -583,7 +583,7 @@ Les paramètres permettent de confirmer une demande d’indice, de choisir si le
 
 **Progression:** Commencez par réfléchir les extrémités autour de losanges isolés. Ensuite, plusieurs paires convoitent le même milieu ; réserver des extrémités et des losanges libres devient déterminant.
 
-Les 100 niveaux de campagne sont recalibrés : 2 paires aux niveaux 1–10, 3 aux 11–25, 4 aux 26–50, 5 aux 51–75, 6 aux 76–95 et 7 uniquement aux cinq derniers. Les 25 premiers interdisent les croisements même sans aide ; ensuite ils augmentent progressivement, jusqu’à trois aux cinq derniers. Aucune grille ne dépasse 6 × 6. Toutes ont une solution unique par liens forcés ; les défis historiques et les crédits restent intacts.
+Les 100 niveaux de campagne sont beaucoup plus accessibles : une paire aux niveaux 1–10, deux aux 11–50, trois aux 51–75 et quatre aux 76–100. Les grilles vont de 3 × 3 à 5 × 5. Les 25 premiers interdisent toujours les croisements ; les solutions jusqu’au niveau 75 n’en ont aucun. Seuls les deux derniers présentent des milieux partagés, avec deux intersections au maximum dans leur solution. Toutes ont une solution unique par liens forcés, sans deviner. La charge éditoriale mesurée baisse d’environ 40 à 54 % dans chaque bande. Les défis publiés, les anciennes graines et les crédits restent intacts.
 
 [![Diagramme indépendant d’entraînement: Halfway](docs/edition/24-halfway/practice.png)](docs/edition/24-halfway/practice.png)
 

@@ -83,7 +83,13 @@ for (const { id, title } of games) {
     );
     if (!hint(id, level, s)) issues.push('sem dica inicial em ' + (i + 1));
     const m = measure(id, level);
-    if (previous && compare(previous, m) >= 0) issues.push('progressão ' + i + ' → ' + (i + 1));
+    if (previous) {
+      const order = compare(previous, m);
+      // Halfway oferece exercícios diferentes com a mesma carga de propósito.
+      // Uma queda de dificuldade continua proibida; os demais jogos exigem subida estrita.
+      if (order > 0 || (order === 0 && id !== '24'))
+        issues.push('progressão ' + i + ' → ' + (i + 1));
+    }
     previous = m;
     if ([0, 9, 24, 49, 74, 99].includes(i)) {
       const measured = signals(id, level);

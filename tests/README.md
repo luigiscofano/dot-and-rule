@@ -34,7 +34,7 @@ O navegador testa a grade compacta em 320, 390 e 1440 px, a vista regular, os fi
 A regressão de navegação abre os 16 jogos por toque, clique e teclado, partindo do catálogo rolado, e verifica o topo e o título visível ao abrir um jogo, retornar ao catálogo e navegar pelo histórico. Os endereços dos quatorze legados voltam ao catálogo sem abrir um tabuleiro.
 
 - `node --test tests/board-hints.test.mjs`: segue as dicas nas 1600 fases oficiais e em amostras aleatórias dos 16 jogos nas quatro dificuldades; verifica correções, traduções, desenhos das peças, escolha de uma dedução local, soluções alternativas e que o histórico não muda.
-- `node --test tests/hint-recovery.test.mjs`: testa recuperação de Dica em todos os 16 motores, limiar, alternativas válidas, histórico não monotônico, prova desconhecida e reversibilidade. `node tests/hint-recovery-browser.mjs`: verifica a recuperação real pelo botão Dica no celular/computador, quatro idiomas, ausência de link extra, cooldown, cronômetro e preservação de créditos/recordes.
+- `node --test tests/hint-recovery.test.mjs`: testa recuperação de Dica em todos os 18 jogos, limiar, alternativas válidas, histórico não monotônico, prova desconhecida e reversibilidade. Halfway usa partidas aleatórias com sementes fixas para obter três escolhas incompatíveis, impossíveis de acumular nos primeiros mapas simplificados da campanha. `node tests/hint-recovery-browser.mjs`: verifica a recuperação real pelo botão Dica no celular/computador, quatro idiomas, ausência de link extra, cooldown, cronômetro e preservação de créditos/recordes.
 - `node --test tests/*.test.mjs`: ações, vitória, desfazer/refazer, anotações,
   retomada, geração por semente e chaves de dicas nos quatro idiomas.
 - `tests/browser.mjs`: navega com Chromium em 320×640, 390×844, 844×390 e
@@ -151,7 +151,7 @@ A suíte de navegador cobre as três páginas do hub, a persistência de idioma/
 
 - Os testes de impressão validam as 1600 folhas e a composição dos cadernos. Os testes verificam também seleção, cancelamento da exclusão, exclusão isolada e a persistência da biblioteca vazia. No Chromium, monte um caderno com a 100ª fase dos 16 jogos e exporte A4 para conferir que os gabaritos ficam em folhas próprias.
 
-`click-reversal.test.mjs` audita os ciclos, interruptores, canais e pares dos 16 jogos mantidos; verifica remoção por ambas as pontas, modo assistido, histórico e preservação de outras ligações. `click-reversal-browser.mjs` repete as ações pelo tabuleiro publicado localmente, com cliques e toques reais em 16 jogos.
+`click-reversal.test.mjs` audita os ciclos, interruptores, canais e pares dos 16 jogos mantidos; verifica remoção por ambas as pontas, modo assistido, histórico e preservação de outras ligações. `click-reversal-browser.mjs` repete as ações pelo tabuleiro publicado localmente, com cliques e toques reais em 18 jogos. No Halfway, ambos os testes selecionam uma fase de pelo menos três pares para conferir a remoção por ambas as pontas sem encerrar a partida.
 
 - `node --test tests/halfway-calibration.test.mjs`: verifica a redução de carga por faixa de Halfway, solução única por dedução, ausência de simetrias repetidas, impressão e migração de créditos de conclusão.
 
@@ -186,7 +186,7 @@ O teste print-browser.mjs verifica a estante separada, filtros de categorias, in
 `node tests/play-ludo-browser.mjs` percorre os 18 jogos em 320, 390 e 1440 px, claro e escuro: valida cores das categorias, área dos botões, borda das regras, dica neutra, abertura dos diálogos e o título com ponto colorido, sem emblema decorativo. Compara os estilos computados e a geometria de Menu, Progresso, No Papel, Configurações e do seletor aberto pelo catálogo com as folhas específicas das partidas habilitadas e desabilitadas; o escopo não deve vazar para as outras páginas. A suíte principal executa essa verificação também em Firefox e WebKit.
 
 
-`node --test tests/halfway-calibration.test.mjs` certifica os 100 novos mapas de Halfway, a progressão estrita, os limites de pares/cruzamentos, as soluções e o bloqueio de interseções em modo livre e assistido, sem perder crédito histórico.
+`node --test tests/halfway-calibration.test.mjs` certifica os 100 novos mapas de Halfway, unicidade também por enumeração independente, progressão não decrescente, redução de pelo menos 30% da carga editorial em cada faixa e limites de pares, grades, cruzamentos e centros compartilhados. Testa resolução por ações reais do motor, dicas, impressão, créditos e recordes anteriores. `node tests/halfway-accessible-browser.mjs` resolve posições representativas das cinco faixas nas telas de celular e computador e verifica controles e persistência.
 
 `node tests/crownwake-marks-browser.mjs` confere o X centralizado, com dimensões proporcionais ao assento, nas fases 1 e 100, temas claro e escuro, três larguras e ciclo reversível.
 

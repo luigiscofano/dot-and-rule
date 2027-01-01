@@ -1,6 +1,6 @@
 // Gerado por tools/build-offline.mjs.
 self.DOT_AND_RULE_ASSETS = {
-  "version": "6ca1adff2fc6deb4",
+  "version": "8330770e76dcaf66",
   "entries": [
     "./",
     "./assets/ampersand.svg",
@@ -28,6 +28,7 @@ self.DOT_AND_RULE_ASSETS = {
     "./src/app/campaign-crownwake.mjs",
     "./src/app/campaign-dialog.mjs",
     "./src/app/campaign-expansion.mjs",
+    "./src/app/campaign-halfway-accessible.mjs",
     "./src/app/campaign-halfway-calibration.mjs",
     "./src/app/campaign-halfway-relaxed.mjs",
     "./src/app/campaign-inflow-repairs.mjs",
