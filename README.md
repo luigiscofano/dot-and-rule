@@ -1060,3 +1060,8 @@ The application now has explicit controllers for printing, hints, campaign selec
 The puzzle engines for Silk Mill, Crownwake, deductions, covers, trails, and pattern grids separate generation from solving and certification, keeping the same public imports and seeded results. See the [source inventory and audit](docs/engenharia/auditoria-codigo.md).
 
 The fourth review separates the command dispatch, hub/game rendering and quick-rule SVG drawing layers. See the [flow and illustration parity checks](docs/engenharia/fluxos-e-desenhos.md).
+
+
+## Copyright and attribution
+
+© 2026–2027 Luigi Scofano de Araujo, as to original material for which he holds rights. Read the [reserved-rights notice](LICENSE) and [scope, third-party rights and attribution](COPYRIGHT.md). Earlier permissions, specific licenses and legal exceptions remain intact. No trademark registration is claimed.
